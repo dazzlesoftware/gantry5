@@ -541,9 +541,16 @@ ready(function() {
                             if (response.body.data.block && size(response.body.data.block)) {
                                 block = builder.get(parentID);
 
+                                // Column spans belong to the row layout picker. The particle
+                                // settings response can contain a stale/default copy of the
+                                // parent block's columns, which must not resize the live row
+                                // when applying otherwise unrelated particle settings.
+                                let columns = block.getAttribute('columns');
+
                                 block.setAttributes(response.body.data.block);
+                                if (columns) { block.setAttribute('columns', columns); }
                                 block.applyColumnClasses();
-                                builder.normalizeGridColumns(block.block[0].parentElement, block);
+                                builder.normalizeGridColumns(block.block[0].parentElement);
                             }
 
                             // particle inheritance

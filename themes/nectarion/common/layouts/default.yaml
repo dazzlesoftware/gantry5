@@ -114,6 +114,7 @@ structure:
   container-4685:
     attributes:
       boxed: ''
+      class: fp-standard-content
   extension:
     type: section
     attributes:

@@ -1,0 +1,31 @@
+#g-services {
+    padding-bottom: $section-padding;
+    border-bottom: 1px solid rgba($base-text-color, 0.1);
+
+    .row > .col {
+        display: flex;
+    }
+
+    .row > .col > .g-particle {
+        display: flex;
+        width: 100%;
+    }
+
+    .g-feature {
+        width: 100%;
+    }
+
+    .g-feature-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .g-feature-text {
+        flex: 1 1 auto;
+    }
+
+    .g-feature-buttons {
+        margin-top: auto;
+        padding-top: var(--gf-button-margin);
+    }
+}

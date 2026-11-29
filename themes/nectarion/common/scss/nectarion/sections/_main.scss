@@ -252,4 +252,10 @@
 
     .fp-side-notes,
     .fp-promoted-news { flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important; }
+
+    .fp-standard-content > .container > .row > [class*="col-"] {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
 }

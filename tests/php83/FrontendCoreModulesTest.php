@@ -230,6 +230,7 @@ final class FrontendCoreModulesTest extends TestCase
         $sidebar = $this->read('themes/nectarion/common/scss/nectarion/sections/_sidebar.scss');
 		$footer = $this->read('themes/nectarion/common/scss/nectarion/sections/_footer.scss');
 		$layout = $this->read('themes/nectarion/common/layouts/home.yaml');
+		$defaultLayout = $this->read('themes/nectarion/common/layouts/default.yaml');
 
 		self::assertStringContainsString('$breakpoints-mobile-menu-breakpoint', $main);
 		self::assertStringContainsString('$breakpoints-mobile-menu-breakpoint', $footer);
@@ -238,6 +239,12 @@ final class FrontendCoreModulesTest extends TestCase
 		self::assertStringContainsString('class: fp-home-content', $layout);
 		self::assertStringContainsString('class: fp-side-notes', $layout);
 		self::assertStringContainsString('class: fp-promoted-news', $layout);
+		self::assertMatchesRegularExpression('/\/slideshow\/[\s\S]*\/services\/[\s\S]*\/showcase\//', $layout);
+		self::assertStringContainsString("- 'feature-1664 4'", $layout);
+		self::assertStringContainsString("- 'feature-9146 4'", $layout);
+		self::assertStringContainsString("- 'feature-2321 4'", $layout);
+		self::assertStringContainsString('class: fp-standard-content', $defaultLayout);
+		self::assertStringContainsString('.fp-standard-content > .container > .row > [class*="col-"]', $main);
     }
 
     public function testMenuUsesTheConfiguredMobileMenuBreakpoint(): void
@@ -248,6 +255,28 @@ final class FrontendCoreModulesTest extends TestCase
         self::assertStringNotContainsString('"48rem"', $menu);
         self::assertStringContainsString('data-g-menu-breakpoint', $offcanvas);
         self::assertStringContainsString("styles.breakpoints.mobile-menu-breakpoint", $offcanvas);
+    }
+
+    public function testNectarionServiceButtonsAlignAcrossCards(): void
+    {
+        $services = $this->read('themes/nectarion/common/scss/nectarion/sections/_services.scss');
+
+        self::assertMatchesRegularExpression('/\.g-feature-content[\s\S]*display:\s*flex[\s\S]*flex-direction:\s*column/', $services);
+        self::assertMatchesRegularExpression('/\.g-feature-buttons[\s\S]*margin-top:\s*auto[\s\S]*padding-top:\s*var\(--gf-button-margin\)/', $services);
+    }
+
+    public function testNectarionSecondPresetUsesThePinkBrandPalette(): void
+    {
+        $presets = $this->read('themes/nectarion/common/genesis/presets.yaml');
+        $preset2 = strstr($presets, 'preset2:');
+
+        self::assertIsString($preset2);
+        $preset2 = strstr($preset2, 'preset3:', true);
+        self::assertIsString($preset2);
+        self::assertStringContainsString("color-1: '#e91e63'", $preset2);
+        self::assertStringContainsString("color-2: '#f06292'", $preset2);
+        self::assertStringContainsString("color-3: '#c2185b'", $preset2);
+        self::assertStringNotContainsString('#159f85', $preset2);
     }
 
     private function read(string $path): string

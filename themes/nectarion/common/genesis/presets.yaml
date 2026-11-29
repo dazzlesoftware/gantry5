@@ -60,7 +60,7 @@ preset2:
   image: 'genesis-admin://images/preset2.png'
   description: 'Preset 2'
   colors:
-    - '#159f85'
+    - '#e91e63'
     - '#ffffff'
     - '#000000'
 
@@ -69,9 +69,9 @@ preset2:
       background: '#ffffff'
       text-color: '#888888'
     accent:
-      color-1: '#159f85'
-      color-2: '#59c1ad'
-      color-3: '#006954'
+      color-1: '#e91e63'
+      color-2: '#f06292'
+      color-3: '#c2185b'
     font:
       family-default: 'lora, Helvetica, Tahoma, Geneva, Arial, sans-serif'
       family-title:   'lora, Helvetica, Tahoma, Geneva, Arial, sans-serif'
@@ -112,7 +112,7 @@ preset2:
     offcanvas:
       background: '#030202'
       text-color: '#ffffff'
-      toggle-color: '#159f85'
+      toggle-color: '#e91e63'
 
 preset3:
   image: 'genesis-admin://images/preset3.png'

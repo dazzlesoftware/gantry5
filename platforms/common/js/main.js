@@ -7914,9 +7914,13 @@
                     }
                     if (response2.body.data.block && size2(response2.body.data.block)) {
                       block = builder.get(parentID);
+                      let columns = block.getAttribute("columns");
                       block.setAttributes(response2.body.data.block);
+                      if (columns) {
+                        block.setAttribute("columns", columns);
+                      }
                       block.applyColumnClasses();
-                      builder.normalizeGridColumns(block.block[0].parentElement, block);
+                      builder.normalizeGridColumns(block.block[0].parentElement);
                     }
                     if (response2.body.data.inherit) {
                       delete response2.body.data.inherit.section;

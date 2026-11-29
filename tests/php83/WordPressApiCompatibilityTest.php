@@ -104,6 +104,20 @@ final class WordPressApiCompatibilityTest extends TestCase
         );
     }
 
+    public function testPresetCookieDeletionUsesAStringValue(): void
+    {
+        $theme = file_get_contents(
+            dirname(__DIR__, 2) . '/src/platforms/wordpress/classes/Genesis/Framework/Theme.php'
+        );
+
+        self::assertIsString($theme);
+        self::assertStringContainsString(
+            'protected function updateCookie(string $name, string $value, int $expire = 0): void',
+            $theme
+        );
+        self::assertStringNotContainsString('updateCookie($cookie, false', $theme);
+    }
+
     public function testWordPressPackagesDeclareCompatibilityMetadata(): void
     {
         $root = dirname(__DIR__, 2);

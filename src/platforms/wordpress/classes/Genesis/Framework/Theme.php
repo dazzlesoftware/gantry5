@@ -353,7 +353,7 @@ class Theme extends AbstractTheme
             if ($preset !== null) {
                 if ($preset === false) {
                     // Invalidate the cookie.
-                    $this->updateCookie($cookie, false, time() - 42000);
+                    $this->updateCookie($cookie, '', time() - 42000);
                 } else {
                     // Update the cookie.
                     $this->updateCookie($cookie, \sanitize_html_class($preset), 0);
@@ -371,7 +371,7 @@ class Theme extends AbstractTheme
     {
         $cookie = md5($this->name);
 
-        $this->updateCookie($cookie, false, time() - 42000);
+        $this->updateCookie($cookie, '', time() - 42000);
     }
 
     /**
@@ -636,7 +636,7 @@ class Theme extends AbstractTheme
      * @param string $value
      * @param int $expire
      */
-    protected function updateCookie(string $name, string|false $value, int $expire = 0): void
+    protected function updateCookie(string $name, string $value, int $expire = 0): void
     {
         $path   = SITECOOKIEPATH;
         $domain = COOKIE_DOMAIN;

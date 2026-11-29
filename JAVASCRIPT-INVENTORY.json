@@ -147,9 +147,9 @@
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 5839,
-      "lines": 141,
-      "sha256": "68a32364258b3110684d911e7272fabdf78b1de90880bad0a10d579499982652",
+      "bytes": 7209,
+      "lines": 172,
+      "sha256": "3ce4073c26a52bc70e0bca73d20d5f33c4682e02c02c9066676c69ccb4aa8fbf",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -208,9 +208,9 @@
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 2701,
-      "lines": 66,
-      "sha256": "5d88e4c37bfbb04a17321bfa00ae9dba683f5381d888702c6a724be77a7f25d8",
+      "bytes": 2901,
+      "lines": 69,
+      "sha256": "42db2fb6f013e893ff4de56c01592c49a1cec0b4bad668ac8bd70196790dcde3",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -2161,9 +2161,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 194757,
-      "lines": 5254,
-      "sha256": "0dcbd51f62cae1514fad54e4cb133059d4f9eab6d6dce2a559f667ae0d33172c",
+      "bytes": 195378,
+      "lines": 5281,
+      "sha256": "1f13d44026a9a0cb4efbba95cce4e1ed792df0a80d15f4ca1e1228dc4d0b01d7",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -4996,9 +4996,9 @@
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 43580,
-      "lines": 921,
-      "sha256": "c1385c2f3e3dae76f06f1bddcd72a9ee7fbf9c7db98048543ad4270ee92f2dff",
+      "bytes": 44109,
+      "lines": 928,
+      "sha256": "73dcfa73993350b215ced74b13e42105c8d04eb5c40aa6393acaef8586dc4ae1",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -7788,9 +7788,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 624722,
-      "lines": 15243,
-      "sha256": "fefc9395935ff3682ffd91f78a19c888de5d35a2487d3168bf67f5b46f2dab32",
+      "bytes": 624907,
+      "lines": 15247,
+      "sha256": "87736aac1fb36a19919537a0b8647461e263b96f5119350b725ef406a7271b66",
       "signals": {
         "commonjs": false,
         "esModule": false,

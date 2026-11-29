@@ -1,8 +1,8 @@
 version: 3
 preset:
   image: 'genesis-admin://images/layouts/home.png'
-  name: demo
-  timestamp: 1443176112
+  name: home
+  timestamp: 1788125228
 layout:
   /header/:
     -
@@ -16,6 +16,13 @@ layout:
   /slideshow/:
     -
       - featuresslider-5358
+  /services/:
+    grid-8705:
+      - textblock-3831
+    grid-grid-9627:
+      - 'feature-1664 4'
+      - 'feature-9146 4'
+      - 'feature-2321 4'
   /showcase/: {  }
   /feature/:
     -
@@ -68,6 +75,18 @@ structure:
     type: section
     attributes:
       boxed: ''
+  grid-8705:
+    attributes:
+      layoutPreset: bootstrap
+  grid-grid-9627:
+    attributes:
+      layoutPreset: bootstrap
+  services:
+    type: section
+    attributes:
+      boxed: ''
+      class: ''
+      variations: ''
   showcase:
     type: section
     attributes:
@@ -78,8 +97,14 @@ structure:
       boxed: ''
   mainbar:
     type: section
+    block:
+      columns:
+        xs: 8
   sidebar:
     type: section
+    block:
+      columns:
+        xs: 4
   container-3489:
     attributes:
       boxed: ''
@@ -102,9 +127,13 @@ structure:
 content:
   system-messages-6948:
     block:
+      columns:
+        xs: 12
       variations: 'nomarginall nopaddingall'
   logo-8575:
     block:
+      columns:
+        xs: 3
       class: g-logo-block
   horizontalmenu-6051:
     title: 'Top Menu'
@@ -116,9 +145,9 @@ content:
           link: 'https://codex.dazzlecms.org/basics/key-features'
           name: Features
         -
-          text: 'Genesis'
+          text: Genesis
           link: 'https://dazzlecms.org/'
-          name: 'Genesis'
+          name: Genesis
         -
           text: Particles
           link: 'https://codex.dazzlecms.org/particles'
@@ -131,8 +160,13 @@ content:
           text: Support
           link: 'https://dazzlesoftware.org/forum/joomla-template-nectarion'
           name: Support
+    block:
+      columns:
+        xs: 9
   menu-1228:
     block:
+      columns:
+        xs: 12
       class: g-nectarion-menu
   featuresslider-5358:
     title: 'Features Slider'
@@ -179,9 +213,81 @@ content:
           buttonclass: button-3
           name: 'New item'
     block:
+      columns:
+        xs: 12
       id: slideshow-slider
       class: flush
       variations: center
+  textblock-3831:
+    title: 'Text Block'
+    attributes:
+      title: 'Our Services'
+      heading: h1
+      text: 'At Dazzle Software, we bring decades of experience and technical expertise to every project. Whether you need seamless porting across platforms, top-tier engineering solutions, expert co-development, advanced optimization, or a dedicated strike team to tackle urgent challenges, we’re here to help. We thrive on solving complex problems and ensuring every game reaches its full potential. '
+      alignment: center
+    block:
+      columns:
+        xs: 12
+  feature-1664:
+    attributes:
+      stylesource: override
+      title: Porting
+      text: "<p>Our developers have decades of experience with PC and console hardware. We understand the nuances of each platform and ensure that every game we work on is a faithful port and appreciated by its audience.</p>\n\n<p>Discover more about our expert porting services.</p>"
+      mediaalignment: center
+      icon: 'fas fa-display'
+      iconsize: '100'
+      iconcolor: '#ed145b'
+      iconhovercolor: '#ed145b'
+      titlealignment: center
+      textalignment: center
+      buttonalignment: center
+      button1: 'Contact Us'
+      button1link: '#'
+      button1icon: 'fas fa-circle-play'
+      button1style: custom
+    block:
+      columns:
+        xs: 4
+  feature-9146:
+    attributes:
+      stylesource: override
+      title: Engineering
+      text: "<p>Engineering is the backbone of Dazzle Software. Whether it’s game engines, tools, mechanics, systems, or tackling complex technical challenges, our engineers are passionate about pushing boundaries to create outstanding games.</p>\n<p>Explore the innovations our team contributed to Fortnite.</p>"
+      mediaalignment: center
+      icon: 'fas fa-hammer'
+      iconsize: '100'
+      iconcolor: '#ed145b'
+      iconhovercolor: '#ed145b'
+      titlealignment: center
+      textalignment: center
+      buttonalignment: center
+      button1: 'Contact Us'
+      button1link: '#'
+      button1icon: 'fas fa-circle-play'
+      button1style: custom
+    block:
+      columns:
+        xs: 4
+  feature-2321:
+    attributes:
+      stylesource: override
+      title: Optimization
+      text: "<p>Game optimization isn’t just our expertise; it’s our passion. Whether your game runs on Unreal, Unity, or a proprietary engine, our skilled team excels at maximizing performance, ensuring every frame and memory resource is used efficiently to meet your targets.</p>\n<p>Discover how our optimization specialists can help your game reach its performance targets.</p>"
+      mediaalignment: center
+      icon: 'fas fa-chart-line'
+      iconsize: '100'
+      iconcolor: '#ed145b'
+      iconhovercolor: '#ed145b'
+      titlealignment: center
+      textalignment: center
+      buttonalignment: center
+      button1: 'Contact Us'
+      button1link: '#'
+      button1icon: 'fas fa-circle-play'
+      button1style: custom
+    block:
+      columns:
+        xs: 4
   tabbedcards-6819:
     title: 'Tabbed Cards'
     attributes:
@@ -430,6 +536,8 @@ content:
               target: _self
               class: ''
     block:
+      columns:
+        xs: 12
       id: feature-tabs
       class: flush
   headlines-8875:
@@ -445,7 +553,7 @@ content:
       items:
         -
           image: ''
-          desc: 'Genesis''s new layout manager features drag-and-drop functionality.'
+          desc: "Genesis's new layout manager features drag-and-drop functionality."
           link: '#'
           name: 'New item'
         -
@@ -459,6 +567,8 @@ content:
           link: '#'
           name: 'New item'
     block:
+      columns:
+        xs: 12
       id: feature-headlines
       variations: box1
   contenttabs-4945:
@@ -482,6 +592,8 @@ content:
           content: "<div class=\"g-infolist g-2cols\">\n\t<div class=\"g-infolist-item g-infolist-with-img\">\n\t\t<div class=\"g-infolist-item-img col left\"><img alt=\"Advanced multiple content filters\" src=\"genesis-media://demo/home/mainbar/img-01.jpg\"></div>\n\t\t<div class=\"g-infolist-item-text col\">\n\t\t\t<div class=\"g-infolist-item-title g-bold\">\n\t\t\t\t<a href=\"#\">Advanced multiple content filters</a>\n\t\t\t</div>\n\t\t\t<div class=\"g-infolist-tags\">\n\t\t\t\t<a href=\"#\"><span class=\"g-tag\">Addon</span></a> <span class=\"g-small\">Filters</span>\n\t\t\t</div>\n\t\t\t<div class=\"g-infolist-item-desc\">\n\t\t\t\tExtensive content filtering options\n\t\t\t</div>\n\t\t</div>\n\t</div>\n\t<div class=\"g-infolist-item g-infolist-with-img\">\n\t\t<div class=\"g-infolist-item-img col left\"><img alt=\"Multiple content providers\" src=\"genesis-media://demo/home/mainbar/img-01.jpg\"></div>\n\t\t<div class=\"g-infolist-item-text col\">\n\t\t\t<div class=\"g-infolist-item-title g-bold\">\n\t\t\t\t<a href=\"#\">Multiple content providers</a>\n\t\t\t</div>\n\t\t\t<div class=\"g-infolist-tags\">\n\t\t\t\t<a href=\"#\"><span class=\"g-tag\">Addon</span></a> <span class=\"g-small\">Provider</span>\n\t\t\t</div>\n\t\t\t<div class=\"g-infolist-item-desc\">\n\t\t\t\tChoose from multiple sources for content\n\t\t\t</div>\n\t\t</div>\n\t</div>\n\t<div class=\"g-infolist-item\">\n\t\t<div class=\"g-infolist-item-text\">\n\t\t\t<div class=\"g-infolist-item-title\">\n\t\t\t\t<a href=\"#\">Programmable stylesheets with SCSS</a>\n\t\t\t</div>\n\t\t\t<div class=\"g-infolist-tags\">\n\t\t\t\t<a href=\"#\"><span class=\"g-tag\">Code</span></a> <span class=\"g-small\">SCSS CSS</span>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n\t<div class=\"g-infolist-item\">\n\t\t<div class=\"g-infolist-item-text\">\n\t\t\t<div class=\"g-infolist-item-title\">\n\t\t\t\t<a href=\"#\">Built with the PHP templating engine Twig</a>\n\t\t\t</div>\n\t\t\t<div class=\"g-infolist-tags\">\n\t\t\t\t<a href=\"#\"><span class=\"g-tag\">Code</span></a> <span class=\"g-small\">Twig</span>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n\t<div class=\"g-infolist-item\">\n\t\t<div class=\"g-infolist-item-text\">\n\t\t\t<div class=\"g-infolist-item-title\">\n\t\t\t\t<a href=\"#\">Human readable configuration files</a>\n\t\t\t</div>\n\t\t\t<div class=\"g-infolist-tags\">\n\t\t\t\t<a href=\"#\"><span class=\"g-tag\">Code</span></a> <span class=\"g-small\">YAML Config</span>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n\t<div class=\"g-infolist-item\">\n\t\t<div class=\"g-infolist-item-text\">\n\t\t\t<div class=\"g-infolist-item-title\">\n\t\t\t\t<a href=\"#\">Responsive layout with mobile support</a>\n\t\t\t</div>\n\t\t\t<div class=\"g-infolist-tags\">\n\t\t\t\t<a href=\"#\"><span class=\"g-tag\">Layout</span></a> <span class=\"g-small\">Responsive</span>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n</div>"
           title: Articles
     block:
+      columns:
+        xs: 12
       id: mainbar-tabs
       class: fp-mainbar-tab
       variations: nopaddingall
@@ -522,6 +634,8 @@ content:
           note3image: 'genesis-media://demo/home/mainleft/img-01.jpg'
           note3link: '#'
     block:
+      columns:
+        xs: 5
       id: mainleft-headlines
       class: fp-side-notes
       variations: 'box3 nopaddingall'
@@ -546,6 +660,8 @@ content:
           content: "<div class=\"g-infolist g-1cols\">\n\t<div class=\"g-infolist-item\">\n\t\t<div class=\"g-infolist-item-text\">\n\t\t\t<div class=\"g-infolist-item-title\">\n\t\t\t\t<div class=\"g-title-hero\">\n\t\t\t\t\t<a href=\"#\">The powerhouse behind content creation</a>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<div class=\"g-infolist-tags\">\n\t\t\t\t<span class=\"g-small\">Template Specific Styling</span>\n\t\t\t</div>\n\t\t\t<div class=\"g-infolist-item-desc\">\n\t\t\t\t<div class=\"g-large\">\n\t\t\t\t\tGenesis is a powerful content application, with multiple options and an intuitive administrative interface.\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n\t<div class=\"g-infolist-item\">\n\t\t<div class=\"g-infolist-item-text\">\n\t\t\t<div class=\"g-infolist-item-title\">\n\t\t\t\t<a href=\"#\">Content Particles and Menu Editor</a>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n\t<div class=\"g-infolist-item\">\n\t\t<div class=\"g-infolist-item-text\">\n\t\t\t<div class=\"g-infolist-item-title\">\n\t\t\t\t<a href=\"#\">Multiple Layouts and Associated Themes</a>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n</div>"
           title: Rumors
     block:
+      columns:
+        xs: 7
       id: mainright-tabs
       class: fp-promoted-news
       variations: nopaddingall
@@ -556,6 +672,8 @@ content:
       promoimagetitle: '<span>Genesis particles intuitively faciliate content creation </span> <span><a href="#">Read More</a></span>'
       iconbutton: 'fa fa-heart'
     block:
+      columns:
+        xs: 12
       class: fp-promoimage
       variations: nopaddingall
   lists-4540:
@@ -593,18 +711,22 @@ content:
         -
           image: ''
           title: 'Particles System'
-          desc: 'Genesis''s Particles system makes it easy to create, configure, and manage content blocks on multiple levels.'
+          desc: "Genesis's Particles system makes it easy to create, configure, and manage content blocks on multiple levels."
           link: ''
           linktext: ''
           buttontarget: _self
           name: 'Particles System'
     block:
+      columns:
+        xs: 12
       variations: box4
   newsletter-6914:
     attributes:
       title: Newsletter
       uri: dazzlesoftware
     block:
+      columns:
+        xs: 12
       variations: nopaddingall
   stripsslider-3087:
     title: 'Strips Slider'
@@ -669,6 +791,8 @@ content:
           buttontarget: _self
           name: 'Item 6'
     block:
+      columns:
+        xs: 12
       id: bottom-slider
       variations: nopaddingall
   infolist-7644:
@@ -703,11 +827,16 @@ content:
           tag: ''
           subtag: ''
           title: 'Community forum for theme discussion'
+    block:
+      columns:
+        xs: 5
   custom-3631:
     title: 'About Nectarion'
     attributes:
       html: "<h2 class=\"g-title\">About Nectarion</h2>\n\n<p>All demo content is for sample purposes only, intended to represent a live site. All content images are licensed from <a href=\"http://tookapic.com\">tookapic.com</a>.</p>\n\n<p>Note: Nectarion is built on the latest version of Genesis Framework, version 5.</p>"
     block:
+      columns:
+        xs: 5
       class: fp-demo-info
   social-5385:
     attributes:
@@ -788,11 +917,19 @@ content:
           text: ''
           link: '#'
           name: Dropbox
+    block:
+      columns:
+        xs: 2
   copyright-6130:
     attributes:
       date:
         start: '2007'
     block:
+      columns:
+        xs: 12
       class: 'g-copyright center'
   mobile-menu-8876:
     title: 'Mobile Menu'
+    block:
+      columns:
+        xs: 12
