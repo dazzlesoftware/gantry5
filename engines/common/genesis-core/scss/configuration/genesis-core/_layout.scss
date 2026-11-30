@@ -19,7 +19,7 @@ $grid-row-columns:              6 !default;
 $enable-grid-classes:           true !default;
 $enable-negative-margins:       true !default;
 $enable-important-utilities:    true !default;
-$variable-prefix:               bs- !default;
+$prefix:                        bs- !default;
 
 $spacer:                        1rem !default;
 $spacers: (

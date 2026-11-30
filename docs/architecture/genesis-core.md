@@ -70,29 +70,41 @@ Outline Styles → Breakpoints        ($breakpoints-* SCSS variables, injected p
 configuration/genesis-core          $grid-breakpoints, $container-max-widths,
                                     grid, gutter and spacer variables (one definition)
             │
-   ┌────────┴──────────────────────────────┐
-   ▼                                       ▼
-genesis-core.css  (static, prebuilt)       Theme stylesheet  (compiled per outline)
-  Bootstrap reset, type, images,             genesis-core/responsive:
-  tables, forms, buttons, dropdown,            containers, .col-{bp}-*, .offset-{bp}-*,
-  nav, navbar, offcanvas, helpers,             .row-cols-{bp}-*, .g-{bp}-*,
-  base (xs) grid and utilities,                .d-{bp}-*, .flex-{bp}-*, .m/.p-{bp}-*, …
-  Genesis page shell, menus, forms,          Responsive visibility classes
-  layout variation classes, particles        Theme styles (media-breakpoint-* mixins)
+   ┌────────┴─────────────────────┬──────────────────────────────────┐
+   ▼                              ▼                                  ▼
+1. genesis-core.css           2. genesis-core-responsive.css     3. Theme stylesheets
+   static, prebuilt              compiled and cached per outline     compiled per outline
+   Bootstrap reset, type,        containers, .col-{bp}-*,            theme styles written with
+   images, tables, forms,        .offset-{bp}-*, .row-cols-{bp}-*,   media-breakpoint-* mixins
+   buttons, dropdown, nav,       .g-{bp}-*, .d-{bp}-*,
+   navbar, offcanvas, helpers,   .flex-{bp}-*, .m/.p-{bp}-*, …,
+   base (xs) grid and            responsive visibility classes
+   utilities, Genesis shell,
+   menus, layout variation
+   classes, particles
 ```
 
-`genesis-core.css` loads first and theme stylesheets load after it, so
+The three stylesheets load in that order (`page_head.html.twig`), so
 Bootstrap's mobile-first cascade is preserved: the base `.col-6` comes before
-the theme's `.col-md-4`.
+`.col-md-4`, and theme styles come last.
 
 ### Why the responsive output is compiled per theme
 
 Media queries cannot use CSS custom properties, so anything that depends on a
 breakpoint value has to be compiled with that value. Compiling all of
 Bootstrap at runtime takes about 33 seconds with scssphp, which is too slow.
-The breakpoint-dependent part on its own takes about 2–4 seconds, so only
-that part moved into the theme compile. It loads Bootstrap's functions and
-mixins but never Bootstrap's variables, so theme variables cannot be shadowed.
+The breakpoint-dependent part on its own compiles in about 6–7 seconds, so
+only that part is compiled per outline.
+
+It is a separate stylesheet (`genesis-core-responsive.scss`, linked from
+`page_head.html.twig`) rather than part of each theme's stylesheet. Compiled
+inside a theme it roughly doubled the theme compile (for example Nectarion
+went from 10 s to 19 s) because the theme's `@extend` rules had to be
+resolved against the extra selectors. As its own file, theme compile times
+are unchanged. Genesis compiles any `.scss` link through the theme compiler
+with the outline's variables and recompiles it when those variables change.
+The layer loads Bootstrap's functions and mixins but never Bootstrap's
+variables, so theme variables cannot be shadowed.
 
 ### Breakpoints
 
@@ -118,13 +130,15 @@ grid tier.
 | Item | Replacement |
 | --- | --- |
 | `nucleus` engine, `@nucleus` Twig namespace, `nucleus/…` SCSS paths | `genesis-core`, `@genesis-core`, `genesis-core/…` |
-| `nucleus.css` | `genesis-core.css` (static) plus the per-theme responsive layer |
+| `nucleus.css` | `genesis-core.css` (static) plus `genesis-core-responsive.css` (per outline) |
+| `nucleus/theme/breakpoints/base` theme import | Removed; the responsive stylesheet is linked by `page_head.html.twig` |
 | `genesis_nucleus` Joomla package (`media/genesis/engines/nucleus`) | `genesis_core` (`media/genesis/engines/genesis-core`) |
 | `breakpoint($range)` mixin | Bootstrap `media-breakpoint-up/down/only/between` |
 | `$mobile-only`, `$no-mobile`, `$tablet-range`, … string variables and `$media` | Bootstrap mixins (these variables were unused) |
 | Static responsive grid tiers and responsive utilities | Compiled per theme with the outline's breakpoints |
 | Static Bootstrap container caps (540–1140px) | `$container-max-widths` from the outline's breakpoints |
 | Joomla `bootstrap5.scss`, 16 Cassiopeia partials, `bootstrap5.css`, `bootstrap5-rtl.css` | Nothing loaded them; Bootstrap is compiled once into Genesis Core |
+| Joomla's Bootstrap 5.3 JavaScript (11 modules) loaded alongside the Genesis bundle | The Genesis frontend bundle is the only Bootstrap JavaScript; `registerBootstrap5()` is a no-op on every platform |
 | `.float-left`, `.float-right` aliases | Bootstrap `.float-start`, `.float-end` (all templates and SCSS migrated) |
 | `.hide` alias | Bootstrap `.d-none` (WordPress pagination and offcanvas migrated) |
 | `.full-height`, `.visible-print`, `.hidden-print` aliases | Unused; use `.min-vh-100`, `.d-print-block`, `.d-print-none` |
@@ -139,7 +153,7 @@ grid tier.
 | --- | --- |
 | Layout templates (`templates/layout/*.html.twig`) | Render Layout Manager sections, containers, rows (`.row`), blocks (`.col-*`) and particles |
 | `$breakpoints-*` inputs | Outline-configurable breakpoints; Bootstrap's are compile-time constants |
-| `genesis-core/responsive` | Compiles Bootstrap's responsive output against those inputs |
+| `genesis-core-responsive.scss` / `genesis-core/responsive` | Compiles Bootstrap's responsive output against those inputs |
 | Layout variation classes: `.center`, `.align-left/right`, `.nomargin*`, `.nopadding*`, `.g-flushed`, `.equal-height`, `.full-width` | Layout Manager vocabulary stored in saved layouts and theme variation pickers; several also reset the particle wrapper (`.genesis-content`) |
 | `.hidden` | State class toggled by the menu and offcanvas scripts |
 | Responsive visibility: `.hidden-{phone,tablet,desktop,large}`, `.visible-*` | Hide or show on one range without forcing a display value; Bootstrap's `.d-{bp}-*` always sets one |
@@ -150,22 +164,40 @@ grid tier.
 
 ## Bootstrap integration and customization
 
-- **Version.** Bootstrap 5.0.2 SCSS is vendored at
-  `engines/common/genesis-core/scss/vendor/bootstrap5`, and Bootstrap 5.0.2
-  JavaScript is bundled once into `assets/common/js/main.js`.
+- **Version.** Bootstrap 5.3.9. The SCSS is vendored, unmodified, at
+  `engines/common/genesis-core/scss/vendor/bootstrap5`, and the JavaScript
+  (from the `bootstrap` npm package in `assets/common`) is bundled once into
+  `assets/common/js/main.js`.
+- **Unmodified vendor tree.** Genesis customizations live outside the vendor
+  tree, so an upgrade is a straight copy of Bootstrap's `scss` folder:
+  - `genesis-core/_bootstrap.scss` sets the table variables to `inherit` and
+    overrides table cells to a single light border.
+  - `genesis-core/bootstrap/_buttons.scss` is Bootstrap's `_buttons.scss`
+    without the theme-colour variant loops. Themes style their own button
+    colours, so `.btn-primary`, `.btn-outline-*` and the other variants are
+    not generated.
 - **Static build.** `genesis-core/_bootstrap.scss` imports Bootstrap's
-  functions, variables, mixins and utilities map, then the component
-  partials, then the base grid
+  functions, variables, dark-mode variables, maps, mixins and utilities map,
+  then the component partials, then the base grid
   (`make-grid-columns($breakpoints: (xs: 0))`) and the utilities API limited
   to the `xs` tier.
-- **Customizing.** Grid, gutter, spacer and container variables are declared
-  in `configuration/genesis-core/_layout.scss` ahead of Bootstrap's variables.
-  Change them there, not in the vendor tree, so the static build and the theme
-  layer stay in sync. Other Bootstrap variables can be set before
-  `_bootstrap.scss` with `!default` semantics.
+- **Customizing.** Grid, gutter, spacer, container and `$prefix` variables are
+  declared in `configuration/genesis-core/_layout.scss` ahead of Bootstrap's
+  variables. Change them there, not in the vendor tree, so the static build
+  and the responsive layer stay in sync. Other Bootstrap variables can be set
+  in `_bootstrap.scss` before the vendor imports, with `!default` semantics.
 - **Responsive utilities.** `genesis-core/_responsive-utilities.scss` holds
-  Bootstrap's own definitions of every `responsive: true` utility, copied
-  unchanged. Update it whenever Bootstrap is upgraded.
+  Bootstrap's own definitions of every `responsive: true` utility (38 in
+  5.3.9), copied unchanged.
+- **Upgrading Bootstrap.**
+  1. Replace `vendor/bootstrap5` with the new release's `scss` folder, and
+     update `bootstrap` in `assets/common/package.json`.
+  2. Regenerate `genesis-core/_responsive-utilities.scss` from the new
+     `_utilities.scss` (every entry with `responsive: true`).
+  3. Recreate `genesis-core/bootstrap/_buttons.scss` from the new
+     `_buttons.scss`, removing the block between `scss-docs-start
+     btn-variant-loops` and `scss-docs-end btn-variant-loops`.
+  4. Run the asset build and the strict SCSS validators.
 - **Theme SCSS.** Use Bootstrap's mixins:
 
   | Former range | Bootstrap mixin |
@@ -199,6 +231,8 @@ engines/
     particles/                 Core particles (extend @genesis-core/partials/particle.html.twig)
     scss/
       genesis-core.scss        Static stylesheet entry point
+      genesis-core-responsive.scss
+                               Per-outline responsive stylesheet entry point
       configuration/genesis-core/
         _breakpoints.scss      $breakpoints-* inputs → $grid-breakpoints
         _layout.scss           Grid, gutter, spacer and container variables
@@ -207,11 +241,13 @@ engines/
         _bootstrap.scss        Static Bootstrap build
         _responsive.scss       Per-theme responsive Bootstrap output
         _responsive-utilities.scss
+        bootstrap/_buttons.scss  Bootstrap buttons without colour variants
         _utilities.scss        Layout variation classes
         functions/ mixins/     Genesis helpers; mixins/_breakpoints.scss loads Bootstrap's
-        theme/                 Theme-compiled partials (breakpoints/, mixins/, content, forms…)
+        theme/                 Theme-compiled partials (mixins/, content, forms…) and
+                               breakpoints/ (containers, visibility; used by the responsive entry)
         particles/             Core particle styles
-      vendor/bootstrap5/       Bootstrap 5.0.2 SCSS
+      vendor/bootstrap5/       Bootstrap 5.3.9 SCSS (unmodified)
     templates/                 @genesis-core Twig namespace (page, layout, content, partials)
   grav|joomla|phpbb|wordpress/genesis-core/
                                Platform templates, particles and platform SCSS
@@ -237,8 +273,20 @@ fallbacks or upgrade shims are kept for the old Nucleus names.
 ### Existing installations
 
 1. Install the new packages. On Joomla, `pkg_genesis` now installs
-   `genesis_core`; uninstall the old `genesis_nucleus` extension afterwards to
-   remove `media/genesis/engines/nucleus`.
+   `genesis_core`. The old `genesis_nucleus` file extension stays recorded as a
+   child of `pkg_genesis`, so Joomla refuses to uninstall it on its own
+   ("Extension not removed"). Detach it from the package, then uninstall it to
+   remove `media/genesis/engines/nucleus`:
+
+   ```sql
+   UPDATE `#__extensions` SET `package_id` = 0
+   WHERE `element` = 'genesis_nucleus' AND `type` = 'file';
+   ```
+
+   ```text
+   php cli/joomla.php extension:list            # note the genesis_nucleus ID
+   php cli/joomla.php extension:remove <ID>
+   ```
 2. Reinstall or update every theme so each `theme.yaml` declares
    `engine: genesis-core`.
 3. Clear the Genesis cache (compiled theme CSS, Twig and YAML caches) so theme
@@ -260,9 +308,16 @@ fallbacks or upgrade shims are kept for the old Nucleus names.
 | `class="float-left"`, `"float-right"`, `"hide"` | `float-start`, `float-end`, `d-none` |
 | Selectors that relied on `.container` max-width 1140px | Containers follow `$container-max-widths` |
 
-A theme's main SCSS entry must import `genesis-core/theme/breakpoints/base`
-(all packaged themes do). Without it the theme has no responsive grid tiers or
-page containers.
+Remove any `@import "nucleus/theme/breakpoints/base";` (or the renamed
+`genesis-core/theme/breakpoints/base`) from theme entries; the file no longer
+exists. Templates that override the `head_stylesheets` block of
+`@genesis-core/page_head.html.twig` must keep both the `genesis-core.css` link
+and the `genesis-core-responsive.scss` link, in that order, before the theme
+stylesheets. Without the second link a page has no responsive grid tiers,
+responsive utilities or page containers.
+
+Theme SCSS must not `@extend` responsive Bootstrap classes such as
+`.col-md-6`; they are no longer part of the theme compile.
 
 ### Layouts and custom particles
 
@@ -287,15 +342,108 @@ deliberately with a Bootstrap mixin if the original intent is wanted:
 | `themes/mythara/common/scss/mythara/particles/_strips.scss` | `breakpoint(mobile-range)` | `height: auto` |
 | `themes/akari/common/scss/akari/particles/_mediaquotes.scss` (2) | `breakpoint (small-mobile-only)` | quote and description font sizes |
 
+## Bootstrap 5.3 upgrade
+
+Bootstrap moved from 5.0.2 to 5.3.9, in both the SCSS and the bundled
+JavaScript. The 5.0.2 vendor tree carried Genesis edits; they were replaced as
+follows:
+
+| 5.0.2 vendor edit | 5.3.9 |
+| --- | --- |
+| Button colour variant loops deleted | Kept out, via `genesis-core/bootstrap/_buttons.scss` |
+| Table colour variables set to `inherit`; cell border fixed at `1px solid rgb(223, 227, 231)` without the state shadow | Same, set in `genesis-core/_bootstrap.scss` |
+| `@include transition()` replaced with a plain `transition` | Upstream mixin: same transitions, now disabled under `prefers-reduced-motion: reduce` |
+| `appearance: none` removed from `.form-check-input` (a 2021 compatibility edit) | Upstream: Bootstrap-styled checkboxes, radios and switches instead of native controls |
+
+Other visible differences come from Bootstrap 5.3 itself: components read CSS
+custom properties (`--bs-*`), `:root` defines the colour and typography
+variables, and `[data-bs-theme="dark"]` rules are present but inactive unless
+a page sets that attribute. Genesis's front-end scripts only use
+`getInstance()`, `getOrCreateInstance()`, `show()`, `hide()` and `dispose()`,
+which are unchanged.
+
+## Related fixes
+
+Found while validating this change and fixed with it:
+
+| Problem | Fix |
+| --- | --- |
+| 278 Sass `mixed-decls` deprecation warnings (138 of 288 entry points failed strict validation) | 132 declarations in 59 theme files moved above the nested rule they followed. That is where Sass already emitted them, so compiled CSS is byte-identical |
+| Theme CSS recompiled on every page request in development mode (about 30 s per page) | scssphp 2 reports imports as `file://` URLs. `ScssCompiler::getIncludedFiles()` now stores filesystem paths and `tryImport()` accepts both |
+| Every Joomla page with a Genesis template failed with a fatal error | `GenesisRouter::build()`/`parse()` declared `array` parameters, which PHP 8.5 rejects against Joomla's untyped `RouterInterface` |
+| `TypeError` from the assets atom when a CSS or JS entry has no priority | `assets.html.twig` passes `priority\|default(0)` |
+| `TypeError: is_dir(): Argument #1 must be of type string, false given` in Joomla template-style assignments | `AssignmentsStyle` checks the located path before calling `is_dir()` |
+| Joomla argon template rejected by the installer | Its manifest listed a `js` folder that does not exist |
+| `bin/build` reported success when it aborted on a malformed `CHANGELOG.md` first line | It now exits with status 1 |
+| Deploy `.bat` launchers passed no target to PowerShell | A trailing backslash escaped the closing quote; the repository root is now passed as `…\.` |
+
 ## Testing results
 
-See the validation report for this change; it is summarized here.
+All results below are from the working tree on 2026-11-30, compared against
+the code before this change (commit `d467331af`).
 
-TESTING_RESULTS_PLACEHOLDER
+| Check | Before | After |
+| --- | --- | --- |
+| Strict SCSS validation (`bin/validate-{joomla,wordpress,grav}-scss.php --strict-warnings`), 288 entry points | 150 pass, 138 with warnings (278 `mixed-decls`), 0 fail | **288 pass, 0 warnings, 0 fail** (Bootstrap 5.0.2 and again on 5.3.9) |
+| `genesis-core-responsive.scss` compiled with scssphp, default and custom breakpoints | — | 0 warnings; 88rem containers and 51rem tiers appear only when configured |
+| Compiled theme CSS after the `mixed-decls` fix (96 Joomla entry points) | — | Byte-identical, except Lilium's springboard colours, which use Sass `random()` and differ on every compile |
+| PHPUnit (`tests/php83`) | 80 tests: 8 errors, 4 failures | 88 tests: same 8 errors and 4 failures, no new ones; `GenesisCoreArchitectureTest` (7 tests) and `JoomlaTemplateIdentityTest` pass |
+| PHP lint of every changed PHP file | — | Pass |
+| Asset build (`assets-build.bat`, dev and `--prod`) | Pass | Pass |
+| Dev package build (`package-build.bat dev`) | Pass | Pass: 49 Joomla, 49 WordPress and 49 Grav archives plus phpBB |
+| WordPress deploy (`Genesis-Wordpress`, Nectarion) | — | Plugin and 48 themes install; home and search pages HTTP 200 with no PHP errors |
+| Joomla deploy (`Genesis-Joomla`) | Final check failed on Argon (`tmpl_` name) | Deploy script passes: package and 48 templates; Apex, Argon, Nectarion and Neon styles HTTP 200 with no errors on Bootstrap 5.3.9; Cassiopeia unaffected |
+| Stylesheet order on both platforms | — | `genesis-core.css` → `genesis-core-responsive.css` → theme files |
+| Bootstrap JavaScript copies on a Joomla Genesis page | 2 (Joomla 5.3.8 modules + Genesis bundle) | 1 (Genesis bundle) |
+| Repeat page load in development mode | 30–45 s (CSS recompiled every request) | 0.4 s (Joomla), 1–1.8 s (WordPress) |
+| Fresh theme compile time (scssphp) | Nectarion 10.2 s, Apex 11.1 s, Argon 2.5 s | Nectarion 10.0 s, Apex 10.7 s, Argon 2.4 s; the responsive stylesheet adds one ~6 s compile per outline |
+| Visual check, headless Chrome | — | WordPress at 1440px and 390px, Joomla Apex and Argon at 1440px, on Bootstrap 5.3.9: layouts render, containers use the configured width, mobile menu and stacked sidebar at 390px |
+
+### CSS size
+
+| Stylesheet | Nucleus, Bootstrap 5.0.2 (minified / gzip) | Genesis Core, Bootstrap 5.0.2 | Genesis Core, Bootstrap 5.3.9 |
+| --- | --- | --- | --- |
+| Shared core (`nucleus.css` → `genesis-core.css`) | 244 KB / 37.3 KB | 201 KB / 32.2 KB | 253 KB / 38.4 KB |
+| Responsive layer (`genesis-core-responsive.css`, per outline) | — | 44.5 KB / 5.4 KB | 47.6 KB / 5.7 KB |
+| Total downloaded per page | 37.3 KB gzip | 37.6 KB gzip | 44.1 KB gzip |
+| Joomla `bootstrap5.css` (built, never loaded) | 153 KB / 23.5 KB | Removed | Removed |
+
+The Nucleus removal itself left page weight unchanged; the gain is
+correctness (one breakpoint system, theme-correct container widths and a
+single Bootstrap JavaScript). Bootstrap 5.3 adds about 6.5 KB gzip, mostly its
+CSS custom properties; its dark-mode rules are about 4 KB of that and can be
+dropped with `$enable-dark-mode: false`.
+Possible savings: drop rarely used responsive utilities (negative margins,
+`order`, `align-content`) from `_responsive-utilities.scss`, or purge unused
+utilities per theme.
 
 ## Outstanding issues
 
-OUTSTANDING_PLACEHOLDER
+- **Argon and Neon on existing Joomla sites.** They now install as
+  `tpl_argon` and `tpl_neon`. Sites that installed the old `tmpl_Argon` /
+  `tmpl_neon` templates keep those as separate templates with their own
+  styles; uninstall them after moving any styles to the new templates.
+- **Breakpoint-suffixed component classes** (`navbar-expand-{bp}`,
+  `offcanvas-{bp}`, `dropdown-menu-{bp}-*`, `table-responsive-{bp}`) remain in
+  the static stylesheet at the default breakpoints. No template uses them
+  today.
+- **Joomla 3 / Bootstrap 2 compatibility rules** in
+  `engines/joomla/genesis-core/scss/joomla/theme/breakpoints/_bootstrap.scss`
+  (`.row-fluid`, `[class*="span"]`, mobile `.row` and `.container-fluid`
+  resets) are not part of Genesis Core and were left unchanged; they look
+  obsolete for Joomla 5 and 6.
+- **Joomla upgrades** leave `genesis_nucleus` installed as a child of
+  `pkg_genesis`; see the manual removal step above.
+- **Pre-existing test failures.** 12 PHPUnit tests in the JavaScript and
+  documentation-register suites fail before and after this change: they
+  expect documents that were moved out of the repository and
+  `assets/common/js/accordion.js`.
+- **Not covered here.** Interactive browser testing of the administrator and
+  Layout Manager (it needs a signed-in session), Grav and phpBB runtime
+  rendering, and a per-theme visual comparison of all 48 themes. Mobile
+  stacking of fixed column spans (for example a `col-4`/`col-8` footer) is
+  determined by each layout's responsive column settings and did not change
+  here.
 
 ## History
 

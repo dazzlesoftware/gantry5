@@ -18,7 +18,7 @@
     "yargs": "^17.7.2"
   },
   "dependencies": {
-    "bootstrap": "^5.0.2",
+    "bootstrap": "^5.3.9",
     "swiper": "14.0.7"
   },
   "overrides": {

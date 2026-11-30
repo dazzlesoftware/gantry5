@@ -31,7 +31,7 @@ configuration:
     engine: genesis-core
 
   theme:
-    parent: tmpl_Argon
+    parent: tpl_argon
     base: 'genesis-theme://common'
     file: 'genesis-theme://includes/theme.php'
     class: '\Genesis\Framework\Theme'

@@ -1,21 +1,36 @@
-// Bootstrap 5 is the Genesis Core foundation.
+// Bootstrap 5.3 is the Genesis Core foundation.
 //
 // This file builds the static, breakpoint-independent part of Bootstrap:
-// reset, typography, images, containers, tables, forms, buttons,
+// root variables, reset, typography, images, tables, forms, buttons,
 // transitions, dropdown, button groups, nav, navbar, close, offcanvas,
 // helpers, the base (xs) grid and the base utilities.
 //
-// Responsive grid tiers (.col-md-*, .offset-lg-*, .row-cols-sm-*, .g-xl-*)
-// and responsive utilities (.d-md-none, .text-lg-start, ...) depend on the
-// outline's breakpoint settings. They are compiled into each theme's own
-// stylesheet by genesis-core/responsive, so they always match the theme's
-// breakpoints. Theme stylesheets load after this one, preserving Bootstrap's
-// mobile-first cascade.
+// Responsive grid tiers (.col-md-*, .offset-lg-*, .row-cols-sm-*, .g-xl-*),
+// containers and responsive utilities (.d-md-none, .text-lg-start, ...) depend
+// on the outline's breakpoint settings. They are compiled per outline by
+// genesis-core-responsive.scss, which loads after this stylesheet and before
+// the theme stylesheets, preserving Bootstrap's mobile-first cascade.
 //
-// Grid, gutter and spacing variables live in configuration/genesis-core.
+// Grid, gutter, spacing and container variables live in
+// configuration/genesis-core. The vendor tree (vendor/bootstrap5) is an
+// unmodified copy of Bootstrap; Genesis customizations are made here and in
+// genesis-core/bootstrap/.
+
+// Tables inherit the theme's colours instead of Bootstrap's body colours.
+$table-color:                   inherit !default;
+$table-striped-color:           inherit !default;
+$table-striped-bg:              inherit !default;
+$table-active-color:            inherit !default;
+$table-active-bg:               inherit !default;
+$table-hover-color:             inherit !default;
+$table-hover-bg:                inherit !default;
+$table-border-color:            inherit !default;
+$table-group-separator-color:   inherit !default;
 
 @import "../vendor/bootstrap5/functions";
 @import "../vendor/bootstrap5/variables";
+@import "../vendor/bootstrap5/variables-dark";
+@import "../vendor/bootstrap5/maps";
 @import "../vendor/bootstrap5/mixins";
 @import "../vendor/bootstrap5/utilities";
 
@@ -25,7 +40,7 @@
 @import "../vendor/bootstrap5/images";
 @import "../vendor/bootstrap5/tables";
 @import "../vendor/bootstrap5/forms";
-@import "../vendor/bootstrap5/buttons";
+@import "bootstrap/buttons";
 @import "../vendor/bootstrap5/transitions";
 @import "../vendor/bootstrap5/dropdown";
 @import "../vendor/bootstrap5/button-group";
@@ -55,3 +70,9 @@ $genesis-core-grid-breakpoints: $grid-breakpoints;
 $grid-breakpoints: (xs: 0);
 @import "../vendor/bootstrap5/utilities/api";
 $grid-breakpoints: $genesis-core-grid-breakpoints;
+
+// Table cells use a single light rule instead of Bootstrap's state shadow.
+.table > :not(caption) > * > * {
+    border-bottom: 1px solid rgb(223, 227, 231);
+    box-shadow: none;
+}

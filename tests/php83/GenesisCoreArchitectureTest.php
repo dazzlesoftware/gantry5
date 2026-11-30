@@ -82,19 +82,28 @@ final class GenesisCoreArchitectureTest extends TestCase
         self::assertStringNotContainsString('vendor/bootstrap5/grid"', $bootstrap);
         self::assertStringNotContainsString('vendor/bootstrap5/containers"', $bootstrap);
 
-        $themeLayer = $this->read('engines/common/genesis-core/scss/genesis-core/theme/breakpoints/_base.scss');
-        self::assertStringContainsString('@import "../../responsive";', $themeLayer);
+        // The responsive layer is its own per-outline stylesheet, linked right
+        // after the static core so theme compiles stay as fast as before.
+        $head = $this->read('engines/common/genesis-core/templates/page_head.html.twig');
+        $static = strpos($head, 'css-compiled/genesis-core.css');
+        $perOutline = strpos($head, 'href="genesis-core-responsive.scss"');
+        $themeFiles = strpos($head, '{{ scss }}.scss');
+        self::assertIsInt($static);
+        self::assertIsInt($perOutline);
+        self::assertIsInt($themeFiles);
+        self::assertTrue($static < $perOutline && $perOutline < $themeFiles, 'Load order must be static core, responsive layer, theme.');
+
+        $entry = $this->read('engines/common/genesis-core/scss/genesis-core-responsive.scss');
+        foreach (['configuration/genesis-core/base', 'genesis-core/responsive', 'genesis-core/theme/breakpoints/containers', 'genesis-core/theme/breakpoints/utilities'] as $import) {
+            self::assertStringContainsString('@import "' . $import . '";', $entry);
+        }
 
         $responsive = $this->read('engines/common/genesis-core/scss/genesis-core/_responsive.scss');
         self::assertStringNotContainsString('vendor/bootstrap5/variables', $responsive, 'Bootstrap variables must not leak into theme compiles.');
 
-        foreach (glob($this->root . '/themes/*/common/scss/*.scss') ?: [] as $entry) {
-            $theme = basename(dirname($entry, 3));
-            if (basename($entry, '.scss') !== $theme) {
-                continue;
-            }
-
-            self::assertStringContainsString('@import "genesis-core/theme/breakpoints/base";', (string) file_get_contents($entry), $entry);
+        self::assertFileDoesNotExist($this->root . '/engines/common/genesis-core/scss/genesis-core/theme/breakpoints/_base.scss');
+        foreach (glob($this->root . '/themes/*/common/scss/*.scss') ?: [] as $themeEntry) {
+            self::assertStringNotContainsString('genesis-core/theme/breakpoints/base', (string) file_get_contents($themeEntry), $themeEntry);
         }
 
         $compiled = $this->read('engines/common/genesis-core/css-compiled/genesis-core.css');
@@ -110,6 +119,26 @@ final class GenesisCoreArchitectureTest extends TestCase
         self::assertFileDoesNotExist($this->root . '/engines/joomla/genesis-core/scss/bootstrap5.scss');
         self::assertFileDoesNotExist($this->root . '/engines/joomla/genesis-core/css-compiled/bootstrap5.css');
         self::assertStringNotContainsString('bootstrap5.scss', $this->read('gulpfile.js'));
+    }
+
+    public function testBootstrapIsVendoredUnmodifiedAtVersion53(): void
+    {
+        $package = json_decode($this->read('assets/common/package.json'), true);
+        self::assertMatchesRegularExpression('/^\^?5\.3\.\d+$/', (string) ($package['dependencies']['bootstrap'] ?? $package['devDependencies']['bootstrap'] ?? ''));
+
+        $vendorButtons = $this->read('engines/common/genesis-core/scss/vendor/bootstrap5/_buttons.scss');
+        self::assertStringContainsString('btn-variant-loops', $vendorButtons, 'The vendor tree must stay an unmodified Bootstrap copy.');
+        self::assertFileExists($this->root . '/engines/common/genesis-core/scss/vendor/bootstrap5/_maps.scss');
+
+        $genesisButtons = $this->read('engines/common/genesis-core/scss/genesis-core/bootstrap/_buttons.scss');
+        self::assertStringNotContainsString('.btn-#{$color}', $genesisButtons);
+
+        $bootstrap = $this->read('engines/common/genesis-core/scss/genesis-core/_bootstrap.scss');
+        self::assertStringContainsString('@import "bootstrap/buttons";', $bootstrap);
+        self::assertStringNotContainsString('vendor/bootstrap5/buttons"', $bootstrap);
+
+        $compiled = $this->read('engines/common/genesis-core/css-compiled/genesis-core.css');
+        self::assertDoesNotMatchRegularExpression('/^\.btn-primary\s*\{/m', $compiled);
     }
 
     public function testRetiredUtilityAliasesAreGone(): void

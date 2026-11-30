@@ -62,7 +62,8 @@ class AssignmentsStyle implements AssignmentsInterface
             /** @var UniformResourceLocator $locator */
             $locator = Genesis::instance()['locator'];
 
-            if ($outline && is_dir($locator("genesis-themes://{$theme}/custom/config/{$outline}"))) {
+            $outlinePath = $outline ? $locator("genesis-themes://{$theme}/custom/config/{$outline}") : false;
+            if ($outlinePath && is_dir($outlinePath)) {
                 $rules = ['id' => [$outline => $this->priority]];
             }
         }

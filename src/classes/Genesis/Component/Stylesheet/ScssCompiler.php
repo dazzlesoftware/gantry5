@@ -301,7 +301,12 @@ WARN;
      */
     protected function tryImport(string $url): ?string
     {
-        $url = str_replace('\\', '/', $url);
+        $url = str_replace('\\', '/', static::urlToPath($url));
+
+        // Imports outside every configured base are recorded as absolute paths.
+        if (preg_match('#^([a-zA-Z]:)?/#', $url) && is_file($url)) {
+            return $url;
+        }
         $files = [$url, preg_replace('/[^\/]+$/', '_\0', $url)];
 
         foreach ($this->realPaths as $base) {
@@ -372,6 +377,28 @@ WARN;
     }
 
     /**
+     * Convert a file:// URL (as reported by scssphp 2.x) to a filesystem path.
+     *
+     * @param string $url
+     * @return string
+     */
+    protected static function urlToPath(string $url): string
+    {
+        if (strncmp($url, 'file://', 7) !== 0) {
+            return $url;
+        }
+
+        $path = rawurldecode(substr($url, 7));
+
+        // file:///C:/path -> C:/path on Windows.
+        if (preg_match('#^/[a-zA-Z]:/#', $path)) {
+            $path = substr($path, 1);
+        }
+
+        return $path;
+    }
+
+    /**
      * @return array
      */
     protected function getIncludedFiles(): array
@@ -379,11 +406,19 @@ WARN;
         if ($this->result) {
             $list = [];
             foreach ($this->result->getIncludedFiles() as $filename) {
+                // scssphp 2.x reports included files as file:// URLs.
+                $filename = str_replace('\\', '/', static::urlToPath($filename));
                 $time = filemtime($filename);
-                // Convert real paths back to relative paths.
+                // Convert real paths back to paths relative to an import base.
                 foreach ($this->realPaths as $base) {
-                    if (strpos($filename, $base) === 0) {
-                        $filename = substr($filename, strlen($base) + 1);
+                    $realBase = realpath($base);
+                    if ($realBase === false) {
+                        continue;
+                    }
+
+                    $realBase = rtrim(str_replace('\\', '/', $realBase), '/') . '/';
+                    if (stripos($filename, $realBase) === 0) {
+                        $filename = substr($filename, strlen($realBase));
                         break;
                     }
                 }

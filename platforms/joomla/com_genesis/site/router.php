@@ -25,7 +25,7 @@ class GenesisRouter extends RouterBase
      * @param   array  &$query  An array of URL arguments
      * @return  array  The URL arguments to use to assemble the subsequent URL.
      */
-    public function build(array &$query): array
+    public function build(&$query): array
     {
         $segments = array();
 
@@ -40,7 +40,7 @@ class GenesisRouter extends RouterBase
      * @param   array  &$segments  The segments of the URL to parse.
      * @return  array  The URL attributes to be used by the application.
      */
-    public function parse(array &$segments): array
+    public function parse(&$segments): array
     {
         if ($segments) {
             return array('genesis_not_found' => 1);

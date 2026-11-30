@@ -1,0 +1,17 @@
+// Genesis Core responsive layer.
+//
+// Linked from page_head.html.twig as `genesis-core-responsive.scss`, so the
+// theme's SCSS compiler builds and caches it per outline with that outline's
+// Styles > Breakpoints values (it recompiles when they change). It holds every
+// breakpoint-dependent rule: Bootstrap containers, responsive grid tiers,
+// responsive utilities and the Genesis responsive visibility classes.
+//
+// Load order: genesis-core.css (static) -> this file -> theme stylesheets.
+
+@import "configuration/genesis-core/base";
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+@import "genesis-core/responsive";
+@import "genesis-core/theme/breakpoints/containers";
+@import "genesis-core/theme/breakpoints/utilities";

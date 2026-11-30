@@ -19,16 +19,6 @@
 @import "../vendor/bootstrap5/mixins/utilities";
 @import "responsive-utilities";
 
-// Bootstrap 5.0.2's row-cols() passes 100% to divide(), whose abs() call is
-// deprecated for percentages in the runtime compiler. Dividing the unitless
-// count first produces the same width without the deprecation.
-@mixin row-cols($count) {
-    > * {
-        flex: 0 0 auto;
-        width: percentage(divide(1, $count));
-    }
-}
-
 $genesis-responsive-breakpoints: map-remove($grid-breakpoints, xs);
 
 @if $enable-grid-classes {

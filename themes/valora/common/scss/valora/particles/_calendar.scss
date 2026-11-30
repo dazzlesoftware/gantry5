@@ -6,9 +6,9 @@
             @include responsive-font($responsive-font-size, $base-font-size, false, false);
 
             .controls {
-                @include responsive-font($responsive-font-size + 0.15, $base-font-size + 0.15, false, false);
                 background-color: $accent-color-1;
                 color: $white;
+                @include responsive-font($responsive-font-size + 0.15, $base-font-size + 0.15, false, false);
 
                 .clndr-previous-button, .clndr-next-button {
                     &:hover {

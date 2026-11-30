@@ -1,10 +1,10 @@
 // Responsive Bootstrap utilities
 //
-// Bootstrap 5.0.2's own definitions for every utility marked
+// Bootstrap 5.3.9's own definitions for every utility marked
 // `responsive: true` in vendor/bootstrap5/_utilities.scss, copied unchanged
 // (they depend only on $spacers and $negative-spacers). genesis-core/responsive
-// generates their -sm/-md/-lg/-xl variants inside each theme compile so they
-// follow the outline's breakpoints. Keep in sync when Bootstrap is upgraded.
+// generates their -sm/-md/-lg/-xl variants in genesis-core-responsive.scss so
+// they follow the outline's breakpoints. Regenerate when Bootstrap is upgraded.
 
 $genesis-responsive-utilities: (
   "float": (
@@ -17,12 +17,24 @@ $genesis-responsive-utilities: (
     )
   ),
 
+  "object-fit": (
+    responsive: true,
+    property: object-fit,
+    values: (
+      contain: contain,
+      cover: cover,
+      fill: fill,
+      scale: scale-down,
+      none: none,
+    )
+  ),
+
   "display": (
     responsive: true,
     print: true,
     property: display,
     class: d,
-    values: inline inline-block block grid table table-row table-cell flex inline-flex none
+    values: inline inline-block block grid inline-grid table table-row table-cell flex inline-flex none
   ),
 
   "flex": (
@@ -63,13 +75,6 @@ $genesis-responsive-utilities: (
     property: flex-wrap,
     class: flex,
     values: wrap nowrap wrap-reverse
-  ),
-
-  "gap": (
-    responsive: true,
-    property: gap,
-    class: gap,
-    values: $spacers
   ),
 
   "justify-content": (
@@ -282,6 +287,27 @@ $genesis-responsive-utilities: (
     responsive: true,
     property: padding-left,
     class: ps,
+    values: $spacers
+  ),
+
+  "gap": (
+    responsive: true,
+    property: gap,
+    class: gap,
+    values: $spacers
+  ),
+
+  "row-gap": (
+    responsive: true,
+    property: row-gap,
+    class: row-gap,
+    values: $spacers
+  ),
+
+  "column-gap": (
+    responsive: true,
+    property: column-gap,
+    class: column-gap,
     values: $spacers
   ),
 

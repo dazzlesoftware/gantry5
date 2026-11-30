@@ -1,6 +1,6 @@
-# Unreleased
+# 1.0.0
 
-## Genesis Core
+## Genesis Core (unreleased)
 
 1. [Common](#common)
 
@@ -8,12 +8,15 @@
 
       - Replaced the Nucleus engine with Genesis Core: `engines/*/genesis-core`, the `@genesis-core` Twig namespace, `genesis-core/…` SCSS imports, `engine: genesis-core` in theme manifests and the `genesis_core` Joomla package. No Nucleus aliases are kept.
       - Made Bootstrap's `$grid-breakpoints` the only breakpoint definition, derived from each outline's Styles → Breakpoints settings, and replaced every `breakpoint()` mixin call with Bootstrap's `media-breakpoint-*` mixins.
-      - Moved responsive Bootstrap output (containers, `.col-{bp}-*` tiers and responsive utilities) into each theme's compiled stylesheet so it follows the outline's breakpoints. The static `genesis-core.css` now holds only breakpoint-independent Bootstrap and Genesis styles.
+      - Moved responsive Bootstrap output (containers, `.col-{bp}-*` tiers, responsive utilities and visibility classes) into `genesis-core-responsive.scss`, compiled and cached per outline so it follows the outline's breakpoints. The static `genesis-core.css` now holds only breakpoint-independent Bootstrap and Genesis styles.
       - Fixed page containers being capped at Bootstrap's default 1140px; containers now use the configured breakpoint widths.
       - Removed the unused Joomla Bootstrap 5/Cassiopeia stylesheet build, the `.float-left`, `.float-right`, `.hide`, `.full-height`, `.visible-print` and `.hidden-print` aliases, and unused Nucleus functions and mixins.
+      - Stopped Joomla from loading its own Bootstrap JavaScript next to the bundled Genesis copy, which bound every `data-bs-*` toggle twice.
+      - Fixed all 278 Sass `mixed-decls` deprecation warnings; every theme entry point now passes strict validation with unchanged CSS output.
+      - Fixed theme CSS recompiling on every request (scssphp `file://` import URLs), the PHP 8.5 fatal error in the Joomla component router, and `TypeError`s in the assets atom and Joomla template-style assignments.
+      - Upgraded Bootstrap from 5.0.2 to 5.3.9 (SCSS and bundled JavaScript). The vendored SCSS is now unmodified; Genesis's button and table customizations live in Genesis Core files.
+      - Renamed the Argon and Neon Joomla templates from `tmpl_Argon`/`tmpl_neon` to `tpl_argon`/`tpl_neon`, matching every other theme.
       - Documented the architecture and migration steps in `docs/architecture/genesis-core.md`.
-
-# 1.0.0
 
 ## 08/28/2026
 

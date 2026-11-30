@@ -1,5 +1,5 @@
 .fade {
-  transition: $transition-fade;
+  @include transition($transition-fade);
 
   &:not(.show) {
     opacity: 0;
@@ -16,6 +16,12 @@
 .collapsing {
   height: 0;
   overflow: hidden;
-  transition: $transition-collapse;
+  @include transition($transition-collapse);
+
+  &.collapse-horizontal {
+    width: 0;
+    height: auto;
+    @include transition($transition-collapse-width);
+  }
 }
 // scss-docs-end collapse-classes

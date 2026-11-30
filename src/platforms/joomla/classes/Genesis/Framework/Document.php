@@ -14,10 +14,8 @@ namespace Genesis\Framework;
 use Genesis\Component\Content\Document\HtmlDocument;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
-use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Uri\Uri;
 // Joomla 5-only: no version switch needed here
-use Joomla\CMS\WebAsset\WebAssetManager;
 
 /**
  * Class Document
@@ -170,31 +168,9 @@ class Document extends HtmlDocument
 
     protected static function registerBootstrap5(): void
     {
-        if (!static::errorPage()) {
-            HTMLHelper::_('bootstrap.framework');
-
-            return;
-        }
-
-        /** @var WebAssetManager $wa */
-        $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
-
-        array_map(
-            static function (string $script) use ($wa): void {
-                $asset = $wa->getAsset('script', 'bootstrap.' . $script);
-
-                // Workaround for error document type.
-                static::addHeaderTag(
-                    [
-                        'tag' => 'script',
-                        'src' => $asset->getUri(true) . '?' . $asset->getVersion()
-                    ],
-                    'head',
-                    100
-                );
-            },
-            ['alert', 'button', 'carousel', 'collapse', 'dropdown', 'modal', 'offcanvas', 'popover', 'scrollspy', 'tab', 'toast']
-        );
+        // Bootstrap CSS is compiled into Genesis Core and its JavaScript is bundled
+        // into the shared Genesis frontend asset. Loading Joomla's Bootstrap modules
+        // as well would bind every data-bs-* toggle twice.
     }
 
     protected static function registerMootools(): void

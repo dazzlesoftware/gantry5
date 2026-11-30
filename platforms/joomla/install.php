@@ -274,7 +274,7 @@ class Pkg_GenesisInstallerScript
             ->from('#__extensions')
             ->where('type=' . $db->quote('template'))
             ->where('client_id=0')
-            ->where('element IN (' . $db->quote('tmpl_neon') . ',' . $db->quote('tmpl_Argon') . ')');
+            ->where('element IN (' . $db->quote('tpl_neon') . ',' . $db->quote('tpl_argon') . ')');
         $db->setQuery($query);
 
         $templates = (array) $db->loadObjectList();

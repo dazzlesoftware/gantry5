@@ -9,16 +9,16 @@
                detailsurl="https://updates.dazzlecms.org/joomla/genesis/pkg_genesis.xml"/>
     <extension name="Neon"
                description="Neon Template"
-               element="tmpl_neon"
+               element="tpl_neon"
                type="template"
                client="site"
                version="@version@"
-               detailsurl="http://updates.genesis.org/5.0/joomla/tmpl_neon.xml"/>
+               detailsurl="http://updates.genesis.org/5.0/joomla/tpl_neon.xml"/>
     <extension name="Argon"
                description="Argon Template"
-               element="tmpl_Argon"
+               element="tpl_argon"
                type="template"
                client="site"
                version="@version@"
-               detailsurl="http://updates.genesis.org/5.0/joomla/tmpl_argon.xml"/>
+               detailsurl="http://updates.genesis.org/5.0/joomla/tpl_argon.xml"/>
 </extensionset>

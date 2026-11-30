@@ -10,6 +10,8 @@
 {% assets with { priority: 10 } %}
     {% block head_stylesheets -%}
         <link rel="stylesheet" href="genesis-engine://css-compiled/genesis-core.css" type="text/css"/>
+        {# Breakpoint-dependent Bootstrap output, compiled per outline. #}
+        <link rel="stylesheet" href="genesis-core-responsive.scss" type="text/css"/>
         {% for scss in genesis.theme.configuration.css.persistent|default(genesis.theme.configuration.css.files|default([])) %}
         <link rel="stylesheet" href="{{ scss }}.scss" type="text/css"/>
         {%- endfor %}

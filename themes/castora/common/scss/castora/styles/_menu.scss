@@ -1,11 +1,11 @@
 %item-container {
     padding: $content-margin $content-margin + 0.3;
     font-size: $core-font-size - 0.2;
+    overflow-wrap: break-word;
+    word-break: break-all;
     @include responsive-font(1vw, $core-font-size - 0.2, $core-font-size, $core-font-size);
     & { font-weight: $font-weight-regular; }
     & { white-space: normal; }
-    overflow-wrap: break-word;
-    word-break: break-all;
     & { transition: 0.35s ease; }
 
     @include media-breakpoint-only(md) {

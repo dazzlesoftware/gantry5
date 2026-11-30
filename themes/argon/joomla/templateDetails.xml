@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <extension version="3.9" type="template" client="site" method="upgrade">
-    <name>tmpl_Argon</name>
+    <name>tpl_argon</name>
     <version>@version@</version>
     <creationDate>@versiondate@</creationDate>
     <author>Dazzle Software, LLC</author>
@@ -8,7 +8,7 @@
     <authorUrl>https://dazzlesoftware.org</authorUrl>
     <copyright>Copyright (C) 2026 Dazzle Software, LLC</copyright>
     <license>https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 and later</license>
-    <description>TPL_TMPL_ARGON_DESC</description>
+    <description>TPL_GENESIS_ARGON_DESC</description>
     <scriptfile>install.php</scriptfile>
     <files>
         <folder>admin</folder>
