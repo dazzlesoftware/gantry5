@@ -14,7 +14,7 @@
     .tabs-content {
         padding: 0 25px;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-top: 25px;
             margin-bottom: 25px;
             padding: 0;
@@ -33,11 +33,11 @@
     	margin-bottom: 0;
     	padding-bottom: 0;
 
-    	@include breakpoint(tablet-range) {
+    	@include media-breakpoint-only(md) {
     		margin-top: 20px;
     	}
 
-    	@include breakpoint(mobile-only) {
+    	@include media-breakpoint-down(md) {
     		margin-top: 0;
     		margin-bottom: 25px;
     	}

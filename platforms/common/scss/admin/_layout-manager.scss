@@ -80,7 +80,7 @@ $atom: #9055AF;
                 color: #888;
 
                 .container-title {
-                    @extend .float-left;
+                    @extend .float-start;
                     text-transform: capitalize;
                     font-size: 0.95rem;
 
@@ -90,7 +90,7 @@ $atom: #9055AF;
                 }
 
                 .container-actions {
-                    @extend .float-right;
+                    @extend .float-end;
 
                     .g-tooltip {
                         &:before {
@@ -533,7 +533,7 @@ $atom: #9055AF;
                 }
             }
 
-            .float-right {
+            .float-end {
                 position: absolute;
                 right: 13px;
                 top: 0;
@@ -923,7 +923,7 @@ $atom: #9055AF;
                 cursor: default;
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size - 0.2;
             }
 
@@ -1089,7 +1089,7 @@ $atom: #9055AF;
         z-index: inherit;
     }
 
-    // Row/column layout picker - see NUCLEUS_BOOTSTRAP_MIGRATION.md M3.
+    // Row/column layout picker - see docs/architecture/genesis-core.md M3.
     // First-pass styling, not yet verified in a browser.
     .grid-structure-menu {
         position: absolute;

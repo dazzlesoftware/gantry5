@@ -35,7 +35,7 @@
         &[data-testimonials-carousel-nav="true"] {
             padding: 0 3rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
             }
         }
@@ -43,7 +43,7 @@
         // Arrows
         .swiper-navigation {
             position: absolute;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 position: relative;
                 text-align: center;
             }
@@ -63,7 +63,7 @@
                 margin: 0;
                 top: 45%;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     position: relative;
                     margin-top: $content-padding;
                 }
@@ -74,13 +74,13 @@
 
                 &.swiper-button-prev {
                     left: 0;
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin-right: $content-padding;
                     }
                 }
                 &.swiper-button-next {
                     right: 0;
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin-left: $content-padding;
                     }
                 }

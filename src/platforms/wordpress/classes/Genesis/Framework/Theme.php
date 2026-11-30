@@ -646,7 +646,7 @@ class Theme extends AbstractTheme
 
     protected function loadTextDomains(): void
     {
-        $engineDomain = $this->details()->get('configuration.genesis.engine', 'nucleus');
+        $engineDomain = $this->details()->get('configuration.genesis.engine', 'genesis-core');
         $lookup = '/engines/' . $engineDomain . '/languages';
         if (!file_exists(GENESIS_PATH . $lookup)) {
             $lookup = '/engines/wordpress/' . $engineDomain . '/languages';

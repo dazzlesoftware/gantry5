@@ -21,7 +21,7 @@
     .g-pricingtable-4-col & {
         width: 25%;
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 50%;
         }
     }
@@ -34,7 +34,7 @@
         width: 16.66667%;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         width: 100% !important;
     }
 }

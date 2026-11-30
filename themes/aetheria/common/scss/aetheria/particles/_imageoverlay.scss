@@ -42,10 +42,10 @@
         line-height: $core-line-height - 0.2;
         padding: 1.75rem;
         position: absolute;
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             font-size: $core-font-size + 0.2;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $core-font-size;
         }
     }

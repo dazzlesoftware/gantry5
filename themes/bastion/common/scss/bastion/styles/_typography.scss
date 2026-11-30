@@ -147,7 +147,7 @@ hr {
         line-height: $core-line-height - 0.5;
         padding: 0;
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             font-size: $core-font-size - 1;
             line-height: $core-line-height - 0.25;
         }
@@ -159,7 +159,7 @@ hr {
         line-height: $core-line-height - 0.25;
         padding: 0;
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             font-size: $core-font-size + 0.75;
         }
     }
@@ -178,10 +178,10 @@ hr {
     font-weight: $font-weight-regular;
     margin: ($content-margin - 0.1) 0;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         font-size: $core-font-size + 1.9;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         font-size: $core-font-size + 0.9;
     }
 }
@@ -198,10 +198,10 @@ hr {
 .g-array-item .g-array-item-text {
     font-size: $core-font-size + 0.7;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         font-size: $core-font-size + 0.35;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         font-size: $core-font-size + 0.1;
     }
 }

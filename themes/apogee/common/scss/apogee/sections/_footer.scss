@@ -4,7 +4,7 @@
 
     // Simple Menu
     .g-simplemenu-particle {
-        @include breakpoint (mobile-only) {
+        @include media-breakpoint-down(md) {
             justify-content: center;
         }
     }

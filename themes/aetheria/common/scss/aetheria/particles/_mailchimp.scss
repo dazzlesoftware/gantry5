@@ -1,6 +1,6 @@
 .g-newsletter-particle {
     // General
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
 
         .title {
@@ -65,7 +65,7 @@
                     color: #999;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin-bottom: 5px;
                 }
 
@@ -80,11 +80,11 @@
                 white-space: nowrap;
                 border-radius: $border-radius;
 
-                @include breakpoint(desktop-range) {
+                @include media-breakpoint-only(lg) {
                     text-align: center;
                 }
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     text-align: center;
                 }
             }
@@ -132,7 +132,7 @@
                     margin-right: 0;
                     padding: 0;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 80%;
                     }
                 }
@@ -157,7 +157,7 @@
                     min-height: 0;
                     margin: 0;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin: 1rem 0 0;
                     }
 
@@ -174,12 +174,12 @@
                 .g-newsletter-inputbox {
                     width: 65%;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 80%;
                     }
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     flex-direction: column;
                 }
             }

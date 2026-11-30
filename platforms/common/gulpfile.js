@@ -17,7 +17,7 @@ const paths = {
     css: [{
         in: './scss/admin.scss',
         out: './css-compiled/g-admin.css',
-        load: '../../engines/common/nucleus/scss'
+        load: '../../engines/common/genesis-core/scss'
     }]
 };
 

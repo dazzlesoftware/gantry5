@@ -28,7 +28,7 @@
         background: $menustyle-background;
     }
 
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         white-space: nowrap;
     }
 
@@ -52,7 +52,7 @@
         >li {
             >.g-menu-item-container {
                 padding: ($content-padding + $content-margin + 0.5) $content-padding;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     padding: ($content-padding + $content-margin + 0.5) ($content-padding - 0.2); 
                 }
                 & { position: relative; }
@@ -191,7 +191,7 @@
                 a {
                     color: $menustyle-sublevel-text-color !important;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         color: $white !important;
                     }
                 }
@@ -265,7 +265,7 @@
     z-index: 19;
     display: none;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
 }

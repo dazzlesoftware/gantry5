@@ -145,7 +145,7 @@
         <phingcall target="build-joomla-installer" />
         <phingcall target="build-joomla-component" />
         <phingcall target="build-joomla-library" />
-        <phingcall target="build-joomla-nucleus" />
+        <phingcall target="build-joomla-genesis-core" />
         <phingcall target="build-joomla-plugins" />
         <phingcall target="build-joomla-themes" />
         <phingcall target="joomla-package" />

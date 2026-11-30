@@ -8,7 +8,7 @@
         background: $slideshow-background url($slideshow-background-image) no-repeat;
         background-size: cover;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           background-size: cover;
       }
   }
@@ -23,7 +23,7 @@
         &.g-simplecontent-layout-header {
             display: flex;
             align-items: flex-end;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: block;
                 text-align: center;
             } 
@@ -32,7 +32,7 @@
     .g-simplecontent-item-leading-content {
         @include responsive-font($responsive-font-size, $core-font-size - 0.1, false, false);
         & { margin-left: $content-padding * 3; }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-left: 0;
         }
         & { flex: 2; }

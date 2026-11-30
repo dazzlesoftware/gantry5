@@ -5,7 +5,7 @@
 	.g-inline-action-content {
 		display: flex;	
 		align-items: center;	
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: block;
 		}	
 	}
@@ -15,7 +15,7 @@
 	}
     .g-inline-action-button {
 		white-space: nowrap;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			margin: 0 0.75rem;
 		}		
 		.button {
@@ -30,13 +30,13 @@
 
     .fp-showcase-b {
     	.row {
-    		@include breakpoint(mobile-only) {
+    		@include media-breakpoint-down(md) {
     			flex-flow: row nowrap;
     			margin: 0 1rem;
     		}
     	}
     	.genesis-content {
-    		@include breakpoint(mobile-only) {
+    		@include media-breakpoint-down(md) {
 	    		margin: 0;
 	    		padding: 0;
     		}    		

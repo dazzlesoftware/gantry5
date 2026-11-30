@@ -3,7 +3,7 @@
     font-weight: $font-weight-regular;
     text-transform: uppercase;
     padding: $content-margin $content-margin + 0.3;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         font-size: 0.8rem;
     }
     & { white-space: normal; }
@@ -50,7 +50,7 @@
                 @extend %item-container;
                 border-radius: 6px;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     padding: $content-margin 0.35rem;
                 }
 
@@ -239,7 +239,7 @@
     z-index: 19;
     display: none;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
 }

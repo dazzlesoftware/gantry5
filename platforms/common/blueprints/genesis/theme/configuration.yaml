@@ -12,7 +12,7 @@ form:
     genesis.engine:
       type: input.text
       label: Engine
-      default: nucleus
+      default: genesis-core
 
     theme.parent:
       type: input.text

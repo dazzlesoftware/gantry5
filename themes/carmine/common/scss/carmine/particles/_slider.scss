@@ -61,7 +61,7 @@
 		.swiper-pagination {
 			bottom: 3%;
 			left: 45%;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				left: 35%;
 			}
 

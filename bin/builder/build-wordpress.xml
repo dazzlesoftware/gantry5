@@ -138,7 +138,7 @@
     </target>
 
     <target name="build-wordpress-media">
-        <echo message="Building Media (assets/nucleus).." />
+        <echo message="Building Media (assets/common).." />
 
         <copy todir="${tmp_dir}/wordpress/packages/plugin/genesis/assets" overwrite="true">
             <fileset dir="${path.assets}/common">

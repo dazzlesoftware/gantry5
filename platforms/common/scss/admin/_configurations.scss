@@ -9,7 +9,7 @@
     .outline-is-default {
         border-color: $tertiary-accent;
 
-        .float-right.font-small {
+        .float-end.font-small {
             color: $tertiary-accent;
         }
 
@@ -40,7 +40,7 @@
                 overflow-wrap: normal;
             }
 
-            &.float-right {
+            &.float-end {
                 margin-top: 5px;
                 color: lighten($dark-gray, 20%);
             }
@@ -53,7 +53,7 @@
         .admin-card-quarter {
             flex: 0 23%;
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 flex: 0 100%;
             }
         }

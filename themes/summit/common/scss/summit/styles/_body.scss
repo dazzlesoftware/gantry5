@@ -8,7 +8,7 @@ html {
         #g-page-surround {
             background: $pagesurround-background;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
             }
 

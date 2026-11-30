@@ -76,10 +76,10 @@
     .g-imagegrid-5cols {
         .g-imagegrid-item {
             width: 20%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 33.33333%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50%;
             }
         }

@@ -131,8 +131,8 @@ class Translator implements TranslatorInterface
 
         $section = strtolower($section);
         if ($section === 'engine') {
-            // TODO: add support for other engines than nucleus.
-            $section = 'nucleus';
+            // Genesis Core is the only rendering engine.
+            $section = 'genesis-core';
         }
 
         $filename = 'genesis-admin://translations/' . $language . '/' . $section . '.yaml';

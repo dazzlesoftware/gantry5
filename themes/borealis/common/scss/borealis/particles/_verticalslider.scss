@@ -39,11 +39,11 @@
             right: 10rem;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 70vw
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 65%;
             left: 5.5rem;
 
@@ -53,7 +53,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             justify-content: flex-end;
             bottom: 7rem;
             padding-bottom: 5rem;
@@ -166,7 +166,7 @@
             height: 100%;
             width: 80px;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 40px;
             }
 
@@ -187,7 +187,7 @@
         top: 45%;
         transform: translateY(-45%) !important;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             left: 0.25rem;
         }
 
@@ -196,7 +196,7 @@
             right: $content-padding;
             left: auto;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 right: 0.25rem;
             }
         }
@@ -310,7 +310,7 @@
         z-index: 25;
         pointer-events: none;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 40px;
         }
 

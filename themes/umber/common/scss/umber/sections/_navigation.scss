@@ -21,7 +21,7 @@
                     padding: $content-margin $content-margin + 0.6;
                     border-radius: $border-radius;
 
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         font-size: $core-font-size;
                     }
 

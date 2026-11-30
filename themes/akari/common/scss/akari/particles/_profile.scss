@@ -12,7 +12,7 @@
             border-radius: 5px;
         }
 
-        @include breakpoint (mobile-only) {
+        @include media-breakpoint-down(md) {
             max-width: 100%;
 
             img {
@@ -32,7 +32,7 @@
             margin-right: -$content-margin * 7;
         }
 
-        @include breakpoint (mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
             margin-left: 0;
 
@@ -60,7 +60,7 @@
                 margin-right: ($content-margin * 7) + 1.5rem;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin-left: 0;
 
                 .dir-rtl & {
@@ -75,7 +75,7 @@
             margin: 0 0 $content-margin * 3;
             line-height: $core-line-height - .3;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin-left: 10px;
 
                 .dir-rtl & {
@@ -84,7 +84,7 @@
                 }
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 font-size: $h1-font-size * 1.25;
             }
 
@@ -157,17 +157,17 @@
 }
 
 .g-profile-wrapper {
-    @include breakpoint (desktop-range) {
+    @include media-breakpoint-only(lg) {
         width: 100%;
         flex: 0 100%;
     }
 
-    @include breakpoint (tablet-range) {
+    @include media-breakpoint-only(md) {
         width: 100%;
         flex: 0 100%;
     }
 
-    @include breakpoint (mobile-only) {
+    @include media-breakpoint-down(md) {
         width: 100%;
         flex: 0 100%;
     }

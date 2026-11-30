@@ -4,7 +4,7 @@
 }
 
 .fp-feature {
-	@include breakpoint(small-mobile-range) {
+	@include media-breakpoint-down(sm) {
 	text-align: center;
     }
 }
@@ -12,10 +12,10 @@
 .fp-feature-content {
     margin-bottom: 0;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
 	width: 70%;
     }
-    @include breakpoint(large-mobile-range) {
+    @include media-breakpoint-only(sm) {
 	width: 70%;
     }
 }
@@ -33,10 +33,10 @@
 		            top: 0;
 		            margin-top: -80px;
 
-				    @include breakpoint(large-mobile-range) {
+				    @include media-breakpoint-only(sm) {
 					margin-top: -30px;
 				    }
-				    @include breakpoint(small-mobile-range) {
+				    @include media-breakpoint-down(sm) {
 						display: none;
 				    }
 		        }

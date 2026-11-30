@@ -20,7 +20,7 @@
         font-size: $core-font-size + 2.1;
         line-height: $core-line-height;
         font-weight: $font-weight-regular;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size + 1;
         }
     }
@@ -72,7 +72,7 @@
         .g-gridstatistic-item {
             width: 20%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 33.33333%;
             }
         }
@@ -85,7 +85,7 @@
     .g-gridstatistic-3cols,
     .g-gridstatistic-5cols {
         .g-gridstatistic-item {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -93,7 +93,7 @@
     .g-gridstatistic-4cols,
     .g-gridstatistic-6cols {
         .g-gridstatistic-item {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50%;
             }
         }

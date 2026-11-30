@@ -19,7 +19,7 @@ h3 {font-size: 160%;line-height: 150%;}
 h4 {font-size: 130%;line-height: 150%;}
 h5 {font-size: 120%;line-height: 130%;}
 
-@include breakpoint(desktop-range) {
+@include media-breakpoint-only(lg) {
 	h1 {font-size: 220%;line-height: 130%;}
 	h2 {font-size: 160%;line-height: 160%;}
 	h3 {font-size: 150%;line-height: 150%;}
@@ -27,7 +27,7 @@ h5 {font-size: 120%;line-height: 130%;}
 	h5 {font-size: 110%;line-height: 110%;}
 }	
 
-@include breakpoint(tablet-range) {
+@include media-breakpoint-only(md) {
 	h1 {font-size: 210%;line-height: 120%;}
 	h2 {font-size: 140%;line-height: 150%;}
 	h3 {font-size: 130%;line-height: 140%;}
@@ -35,7 +35,7 @@ h5 {font-size: 120%;line-height: 130%;}
 	h5 {font-size: 105%;line-height: 105%;}
 }
 
-@include breakpoint(large-mobile-range) {
+@include media-breakpoint-only(sm) {
 	h1 {font-size: 200%;line-height: 110%;}
 	h2 {font-size: 130%;line-height: 140%;}
 	h3 {font-size: 120%;line-height: 130%;}
@@ -43,7 +43,7 @@ h5 {font-size: 120%;line-height: 130%;}
 	h5 {font-size: 100%;line-height: 100%;}
 }
 
-@include breakpoint(small-mobile-range) {
+@include media-breakpoint-down(sm) {
 	h1 {font-size: 180%;line-height: 120%;}
 	h2 {font-size: 120%;line-height: 130%;}
 	h3 {font-size: 110%;line-height: 120%;}
@@ -142,7 +142,7 @@ h5 {font-size: 120%;line-height: 130%;}
 		width: 160px;
 		text-align: center;
 
-		@include breakpoint(small-mobile-range) {
+		@include media-breakpoint-down(sm) {
 			margin: 0 10px 10px 10px;
 		}
 	}

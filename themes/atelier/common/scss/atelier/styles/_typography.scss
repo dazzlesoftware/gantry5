@@ -26,7 +26,7 @@ h2 {
     &.g-title {
         @include responsive-font($responsive-font-size + 1, $core-font-size, false, false);
         & { font-weight: $font-weight-regular; }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size + 0.5;
         }
     }
@@ -80,7 +80,7 @@ hr {
         line-height: $core-line-height - 0.5;
         padding: 0;
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             font-size: $core-font-size - 1;
             line-height: $core-line-height - 0.25;
         }
@@ -92,7 +92,7 @@ hr {
         line-height: $core-line-height - 0.25;
         padding: 0;
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             font-size: $core-font-size + 0.75;
         }
     }

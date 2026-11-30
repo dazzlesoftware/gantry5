@@ -180,10 +180,10 @@
         </phingcall>
     </target>
 
-    <target name="build-joomla-nucleus" depends="build-joomla-installer">
-        <echo message="Building Nucleus.." />
+    <target name="build-joomla-genesis-core" depends="build-joomla-installer">
+        <echo message="Building Genesis Core.." />
 
-        <copy todir="${tmp_dir}/packages/genesis_nucleus" overwrite="true">
+        <copy todir="${tmp_dir}/packages/genesis_core" overwrite="true">
             <fileset dir="${path.engines}/common">
                 <exclude name="**/*.sh"/>
                 <exclude name="**/.sass-cache/"/>
@@ -197,20 +197,20 @@
             <fileset dir="${path.engines}/joomla">
                 <exclude name="**/*.sh"/>
             </fileset>
-            <fileset dir="${path.platforms}/joomla/genesis_nucleus"/>
+            <fileset dir="${path.platforms}/joomla/genesis_core"/>
         </copy>
 
         <!-- Add version information to all xml files -->
-        <copy todir="${tmp_dir}/packages/genesis_nucleus" overwrite="true">
+        <copy todir="${tmp_dir}/packages/genesis_core" overwrite="true">
             <filterchain refid="filter"/>
-            <fileset dir="${path.platforms}/joomla/genesis_nucleus">
+            <fileset dir="${path.platforms}/joomla/genesis_core">
                 <include name="*.xml"/>
             </fileset>
         </copy>
 
         <!-- Generate Manifest files -->
         <phingcall target="checksum">
-            <property name="source" value="${tmp_dir}/packages/genesis_nucleus/nucleus" />
+            <property name="source" value="${tmp_dir}/packages/genesis_core/genesis-core" />
         </phingcall>
     </target>
 

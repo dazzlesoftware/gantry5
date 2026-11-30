@@ -1,0 +1,99 @@
+#comments {
+    // Comments List
+    ol.commentlist {
+        list-style: none;
+        padding-left: 0;
+
+        // Children Lists
+        ol.children {
+            list-style: none;
+
+            @include media-breakpoint-down(md) {
+                padding-left: 0.5rem;
+            }
+        }
+
+        // Single Comment
+        li.comment {
+            margin: 20px 0 0;
+
+            .comment-author {
+                display: flex;
+                height: 48px;
+                line-height: 45px;
+
+                @include media-breakpoint-down(md) {
+                    overflow: hidden;
+                }
+
+                .author-avatar {
+                    flex: 0 48px;
+                    width: 48px;
+                    margin-right: 10px;
+                }
+
+                .author-meta {
+                    flex: 1;
+
+                    .author-name {
+                        font-size: 1.4rem;
+                        font-weight: bold;
+                        margin-right: 5px;
+
+                        @include media-breakpoint-down(md) {
+                            font-size: 1rem;
+                        }
+                    }
+
+                    time, .edit-link {
+                        font-size: 0.8rem;
+
+                        @include media-breakpoint-down(md) {
+                            display: none;
+                        }
+                    }
+                }
+            }
+
+            .comment-content {
+                padding: 10px 15px;
+
+                .comment-reply {
+                    text-align: right;
+                }
+            }
+        }
+    }
+
+    // Comments Pagination
+    #comments-nav {
+        display: flex;
+
+        .comments-next {
+            margin-left: auto;
+        }
+
+        @include media-breakpoint-down(md) {
+            a.button {
+                font-size: 0.8rem;
+            }
+        }
+    }
+
+    // Comments Reply Form
+    #respond {
+        margin-top: 20px;
+
+        .inputbox {
+            width: 100%;
+
+            &.respond-textarea {
+                min-height: 250px;
+            }
+        }
+
+        .button:focus {
+            outline: none;
+        }
+    }
+}

@@ -19,7 +19,7 @@
         }
     }
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		display: block;
 		text-align: center;
 		margin: -0.85rem 0;

@@ -2,12 +2,12 @@
     display: flex;
     justify-content: center;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex-direction: column;
         justify-content: space-between;
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         justify-content: space-around;
     }
 
@@ -21,7 +21,7 @@
 
     .g-simplemenu-container {
         padding: $content-padding * 2;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0 0 ($content-padding * 2);
             text-align: center;
         }

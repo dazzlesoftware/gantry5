@@ -17,11 +17,11 @@
        
         padding-top: 0.3rem;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding-top: 0.5rem;
         }
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-left: 2rem;
     }
     & { white-space: nowrap; }

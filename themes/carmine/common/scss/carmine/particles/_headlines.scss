@@ -6,7 +6,7 @@
         .g-swipercarousel-content {
             padding: 10px;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
         }
@@ -17,10 +17,10 @@
                 display: block;
                 padding: 10px 5px !important;
             }
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 display: none;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: none;
             }
         }

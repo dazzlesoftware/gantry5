@@ -18,13 +18,13 @@
 	width: 85%;
 	margin: 0 auto;
 
-	@include breakpoint(tablet-range) {
+	@include media-breakpoint-only(md) {
 		width: 100%;
 	}
 
     .g-pricingtable-4-col {
     	.g-pricingtable-col-item {
-	    	@include breakpoint(desktop-range) {
+	    	@include media-breakpoint-only(lg) {
 	        	width: 50%;
 	    	}
 	    }	

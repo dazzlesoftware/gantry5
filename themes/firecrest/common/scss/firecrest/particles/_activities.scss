@@ -21,7 +21,7 @@
         padding-right: 2rem;
         overflow: hidden;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0;
         }
 
@@ -127,7 +127,7 @@
         .g-activities-item {
             width: 50%;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -145,7 +145,7 @@
                     padding-right: 0;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     padding: 0;
                 }
             }
@@ -158,12 +158,12 @@
                     padding-left: 0;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     padding: 0;
                 }
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 margin-bottom: $content-padding;
             }
@@ -174,11 +174,11 @@
         .g-activities-item {
             width: 25%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -188,11 +188,11 @@
         .g-activities-item {
             width: 20%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 33.33333%;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50%;
             }
         }

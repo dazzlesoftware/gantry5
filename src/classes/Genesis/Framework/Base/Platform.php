@@ -186,7 +186,7 @@ abstract class Platform
      * @param string $name
      * @return array
      */
-    public function getEnginePaths(string $name = 'nucleus'): array
+    public function getEnginePaths(string $name = 'genesis-core'): array
     {
         return ['' => ['genesis-theme://engine', "genesis-engines://{$name}"]];
     }

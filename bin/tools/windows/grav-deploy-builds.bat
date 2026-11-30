@@ -29,7 +29,7 @@ echo ============================================================
 
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass ^
     -File "%~dp0grav-deploy-builds.ps1" ^
-    -RepositoryRoot "%REPOSITORY_ROOT%" ^
+    -RepositoryRoot "%REPOSITORY_ROOT%." ^
     -GravRoot "%grav_root%" ^
     -BuildSuffix "%build_suffix%"
 

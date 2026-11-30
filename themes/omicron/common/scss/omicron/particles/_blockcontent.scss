@@ -1,5 +1,5 @@
 .g-blockcontent-header {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       margin-left: 0;
       margin-right: 0;
       padding-left: 0;
@@ -54,7 +54,7 @@
     margin: 0 15px;
     line-height: $base-line-height - 0.1;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin: 0 5px;
     }    
 

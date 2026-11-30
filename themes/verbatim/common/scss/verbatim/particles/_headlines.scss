@@ -13,10 +13,10 @@
                 display: block;
                 padding: 10px 5px !important;
             }
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 display: none;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: none;
             }
         }

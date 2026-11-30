@@ -14,7 +14,7 @@ html {
                 background-size: 100% auto;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
             }
         }

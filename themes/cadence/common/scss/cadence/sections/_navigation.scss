@@ -17,7 +17,7 @@
         .g-main-nav {
             .g-toplevel {
                 > li {
-                    @include breakpoint(desktop-only) {
+                    @include media-breakpoint-up(lg) {
                         line-height: 3.7;
                     }
                 }

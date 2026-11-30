@@ -42,7 +42,7 @@
 
 			> li {
 				margin: 0 0.5rem;
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					margin: 0 0.2rem;
 				}
 				> .g-menu-item-container {
@@ -144,7 +144,7 @@
 		}
 	}
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}
 	}

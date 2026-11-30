@@ -6,7 +6,7 @@
         #g-loginform {
             width: 30%;
             margin: 0 auto;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               width: 80%;
             }
 
@@ -24,7 +24,7 @@
         #form-login {
             width: 30%;
             margin: 0 auto;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               width: 80%;
             }
 
@@ -42,7 +42,7 @@
         color: #a9a9a9;  
         .form-actions {
             margin-top: $content-margin;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
         }
@@ -51,7 +51,7 @@
             color: #fff;
         }
         .rememberme { 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 float: none;
                 display: block;
             }

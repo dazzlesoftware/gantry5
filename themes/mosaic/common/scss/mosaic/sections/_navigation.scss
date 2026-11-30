@@ -59,7 +59,7 @@
 	// Social Icons
 	.g-social {
 		text-align: right;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}		
 	}
@@ -179,7 +179,7 @@
 		}
 	}	
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}		
 	}	
@@ -222,7 +222,7 @@
 	display: table-cell;
 	vertical-align: middle;
 
-	@include breakpoint(tablet-range) {
+	@include media-breakpoint-only(md) {
 		min-width: 90px;
 	}
 

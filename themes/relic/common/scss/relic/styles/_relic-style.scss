@@ -6,14 +6,14 @@
             width: 50%;
 
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
 
             .g-simplecontent-item-content-title {
                 color: $white;
                 font-size: $core-font-size + 2;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   font-size: $core-font-size + 1;
                 }
             }
@@ -21,7 +21,7 @@
             .g-simplecontent-item-leading-content {
                 color: $base-text-color;
                 font-size: $core-font-size + 0.4;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   font-size: $core-font-size + 0.2;
                 }
             }
@@ -34,7 +34,7 @@
 // Slideshow
 .fp-slideshow-contentarray {
     padding-top: $content-padding * 2;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       padding-top: $content-padding;
     }
     .g-content-array {
@@ -68,10 +68,10 @@
                     margin-left: 30%;
                 }
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     margin: 0;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: 0;
                 }
                 p {
@@ -119,7 +119,7 @@
 .fp-header-audioplayer {
     .genesis-content {
         width: 100%;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
               overflow: hidden;
         }
         .g-audioplayer-fade-out {
@@ -194,18 +194,18 @@
 }
 // Copyright
 .fp-copyright {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
     }
 
     .row {
         @media only all and (max-width: 74.938rem) and (min-width: $breakpoints-tablet-container) {
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 flex-direction: row;
                 flex-wrap: wrap;
             }
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             flex-direction: row;
             flex-wrap: wrap;
         }
@@ -215,7 +215,7 @@
             flex: 33.3%;
             max-width: none;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             flex: 50%;
             max-width: none;
         }

@@ -1,7 +1,7 @@
 {% set files_mode = get_cookie('genesis_files_mode')|json_decode|default('thumbnails') %}
 
 <div class="g-particles-header filepicker-header settings-block clearfix">
-    <div class="float-right files-mode">
+    <div class="float-end files-mode">
         <div class="file-mode{{ files_mode == 'thumbnails' ? ' active' : '' }}" data-files-mode="thumbnails"><i class="fa fa-th-large" aria-hidden="true"></i></div>
         <div class="file-mode{{ files_mode == 'list' ? ' active' : '' }}" data-files-mode="list"><i class="fa fa-th-list" aria-hidden="true"></i></div>
     </div>
@@ -33,13 +33,13 @@
 </div>
 {#<div class="g-breadcrumbs">{{ base }}</div>#}
 <div class="g-particles-footer settings-block clearfix">
-    <div class="float-left footer-upload-info font-small">
+    <div class="float-start footer-upload-info font-small">
         {{ 'GENESIS_PLATFORM_FILEPICKER_UPLOAD_DESC'|trans|raw }}
         <br/>
         {{ 'GENESIS_PLATFORM_FILEPICKER_CURRENT_FILTERS'|trans }} {{ filter ? ('<code>' ~ filter ~ '</code>')|raw :
         ('<strong>' ~ 'GENESIS_PLATFORM_FILEPICKER_NO_FILTER'|trans ~ '</strong>')|raw }}
     </div>
-    <div class="float-right">
+    <div class="float-end">
         <button href="#" class="button button-primary" data-select="">{{ 'GENESIS_PLATFORM_SELECT'|trans }}</button>
         <button href="#" class="button genesis-dialog-close">{{ 'GENESIS_PLATFORM_CANCEL'|trans }}</button>
     </div>

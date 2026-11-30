@@ -1,0 +1,25 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+
+// Load Third Party Libraries
+
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
+
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+//-------------------------------------------
+
+// WORDPRESS
+@import "wordpress/typography";
+@import "wordpress/core";
+@import "wordpress/particles";
+@import "wordpress/utilities";
+@import "wordpress/captions";
+@import "wordpress/screen-readers";
+@import "wordpress/shortcodes";
+@import "wordpress/meta";
+@import "wordpress/pagination";
+@import "wordpress/comments";
+@import "wordpress/widgets";

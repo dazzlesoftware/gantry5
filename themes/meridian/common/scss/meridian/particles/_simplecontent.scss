@@ -30,16 +30,16 @@
             border-radius: 5px;
             font-weight: $font-weight-regular;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: 0;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0;
             text-align: center;
         }
@@ -55,15 +55,15 @@
             font-weight: $font-weight-light;
             line-height: $core-line-height;
 
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 font-size: $core-font-size + 1.75;
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size + 1.5;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size + 1;
             }
         }

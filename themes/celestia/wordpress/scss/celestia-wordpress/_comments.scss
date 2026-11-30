@@ -74,7 +74,7 @@
                             }
                         }
 
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             display: inline;
                         }
                     }

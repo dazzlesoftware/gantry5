@@ -41,7 +41,7 @@
         font-weight: 300;
         line-height: $core-line-height;
 
-        @include breakpoint(large-mobile-range) {
+        @include media-breakpoint-only(sm) {
             font-size: 1.35rem;
         }
 
@@ -52,11 +52,11 @@
         &.large-heading {
             font-size: $h2-font-size * 2;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $h2-font-size * 1.25;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $h2-font-size;
             }
         }

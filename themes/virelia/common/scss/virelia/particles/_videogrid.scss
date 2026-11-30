@@ -25,10 +25,10 @@
             @media only all and (max-width: 74.938rem) and (min-width: $breakpoints-tablet-container) {
                 font-size: $core-font-size + 0.4;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size + 0.4;
             }
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size + 0.4;
             }
 
@@ -37,10 +37,10 @@
                 @media only all and (max-width: 74.938rem) and (min-width: $breakpoints-tablet-container) {
                     font-size: $core-font-size + 0.2;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     font-size: $core-font-size + 0.2;
                 }
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     font-size: $core-font-size + 0.2;
                 }
                 & { font-weight: $font-weight-regular; }
@@ -151,7 +151,7 @@
         .g-videogrid-item {
             width: 50%;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -160,11 +160,11 @@
         .g-videogrid-item {
             width: 33.33333%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -177,10 +177,10 @@
                 width: 50%;
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -188,10 +188,10 @@
     .g-videogrid-5cols {
         .g-videogrid-item {
             width: 20%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 33.33333%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50%;
             }
         }

@@ -4,13 +4,13 @@
 			height: 500px;
 			position: relative;
 
-			@include breakpoint(desktop-range) {
+			@include media-breakpoint-only(lg) {
 				height: 470px;
 			}
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				height: 310px;
 			}
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				height: 130px;
 			}
 
@@ -35,7 +35,7 @@
 					width: auto;
 					margin: 20px auto;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					display: none;
 				}
 			}
@@ -44,13 +44,13 @@
 				width: 800px;
 				margin: 0 auto;
 
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					width: 580px;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					width: 435px;
 				}
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					width: 230px;
 				}
 			}
@@ -62,14 +62,14 @@
 			    margin-bottom: 10px;
 			    line-height: 1.3em;
 
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					font-size: 180%;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					font-size: 130%;
 					margin-top: 80px;
 				}
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					font-size: 16px !important;
 					margin-top: 35px;
 				}
@@ -82,13 +82,13 @@
 			padding: 0;
 			display: block;
 
-			@include breakpoint(desktop-range) {
+			@include media-breakpoint-only(lg) {
 					font-size: 100%;
 				}
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 					font-size: 100%;
 				}
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					display: none;
 				}
 		    }
@@ -105,7 +105,7 @@
 		.swiper-pagination {
 			bottom: 3%;
 			left: 45%;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				left: 35%;
 			}
 		}
@@ -124,7 +124,7 @@
 	            font-size: 2.2em;
 	            transition: opacity 0.2s ease-in;
 
-	            @include breakpoint(mobile-only) {
+	            @include media-breakpoint-down(md) {
 		padding: 20px;
 	            }
 
@@ -140,7 +140,7 @@
             button.swiper-button-prev {
                 left: 12%;
                 background: url(genesis-theme://images/utilities/bottom-left.png) no-repeat center center;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
 		left: 2%;
 					background-size: 10px;
 	            }
@@ -149,7 +149,7 @@
             button.swiper-button-next {
                 right: 12%;
                 background: url(genesis-theme://images/utilities/bottom-right.png) no-repeat center center;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
 		right: 2%;
 					background-size: 10px;
 	            }

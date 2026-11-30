@@ -12,11 +12,11 @@
 		}
 	}	
 	.g-logo-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}	
 		.genesis-content {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin: 0;
 				padding: 0;
 			}			
@@ -27,7 +27,7 @@
 		line-height: 2.5rem;
 		margin: $content-margin;
 		img {
-		    @include breakpoint(small-mobile-range) {
+		    @include media-breakpoint-down(sm) {
 		        width: 70%;
 		    }
 		}		
@@ -62,7 +62,7 @@
 	// Social Icons
 	.g-social {
 		text-align: right;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}		
 	}
@@ -173,7 +173,7 @@
 		}
 	}	
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}		
 	}	

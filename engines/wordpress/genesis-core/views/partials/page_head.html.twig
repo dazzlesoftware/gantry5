@@ -1,0 +1,22 @@
+{% extends "@genesis-core/page_head.html.twig" %}
+
+{% block head_title -%}
+    <meta http-equiv="Content-Type" content="text/html; charset={{ site.charset }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="profile" href="http://gmpg.org/xfn/11" />
+    <link rel="pingback" href="{{ site.pingback_url }}" />
+{%- endblock %}
+
+{% block head_application -%}
+    {{ wordpress.call('wp_head') }}
+{%- endblock %}
+
+{% block head_platform -%}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ url('genesis-engine://css-compiled/wordpress.css') }}" type="text/css" />
+    <link rel="stylesheet" href="{{ url('genesis-theme://style.css') }}" type="text/css" />
+{%- endblock %}
+
+{% block head -%}
+    {{ parent() }}
+{%- endblock %}

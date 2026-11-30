@@ -2,7 +2,7 @@
     overflow: hidden;
     padding: 35px 0;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0;
     }
 

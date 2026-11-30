@@ -54,7 +54,7 @@
                     padding: $content-margin $content-margin + 0.6;
                     white-space: nowrap;
 
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         font-size: $core-font-size;
                     }
 

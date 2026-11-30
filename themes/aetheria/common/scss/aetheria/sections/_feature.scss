@@ -20,7 +20,7 @@
     .g-feature-swiper-content,
 	.g-triangle-block {
         margin-top: -28vh;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			margin-top: 0;
 		}
         .genesis-content, .g-swiper {

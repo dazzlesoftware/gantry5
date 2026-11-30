@@ -7,7 +7,7 @@
         span {
             vertical-align: middle;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
 			padding: 0.1rem 0;
         }	
 	}

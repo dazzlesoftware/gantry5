@@ -4,7 +4,7 @@
     & { line-height: normal; }
     & { box-shadow: none !important; }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
         display: block;
         position: relative;

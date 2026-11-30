@@ -77,12 +77,12 @@ $css_size: "small", "med", "large";
     padding-left: 10%;
     padding-right: 10%;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding-left: 0;
         padding-right: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding-left: 0;
         padding-right: 0;
     }
@@ -93,12 +93,12 @@ $css_size: "small", "med", "large";
     padding-left: 5%;
     padding-right: 5%;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding-left: 0;
         padding-right: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding-left: 0;
         padding-right: 0;
     }
@@ -109,12 +109,12 @@ $css_size: "small", "med", "large";
     padding-left: 15%;
     padding-right: 15%;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding-left: 0;
         padding-right: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding-left: 0;
         padding-right: 0;
     }

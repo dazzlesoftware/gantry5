@@ -17,13 +17,13 @@
             $header-background;
             background-size: 26% 100%, 74% 100%;
 
-            @include breakpoint(tablet-range){
+            @include media-breakpoint-only(md){
                 background:
                 url($header-background-image) 0 no-repeat,
                 $header-background;
                 background-size: 100% 100%;
             }
-            @include breakpoint(mobile-only){
+            @include media-breakpoint-down(md){
                 background:
                 url($header-background-image) 0 no-repeat,
                 $header-background;
@@ -31,13 +31,13 @@
             }
         }
 
-        @include breakpoint(tablet-range){
+        @include media-breakpoint-only(md){
             background:
             url($header-background-image) 0 no-repeat,
             $header-background;
             background-size: 100% 100%;
         }
-        @include breakpoint(mobile-only){
+        @include media-breakpoint-down(md){
             background:
             url($header-background-image) 0 no-repeat,
             $header-background;
@@ -52,10 +52,10 @@
         .genesis-content {
             padding-top: 4rem;
             padding-bottom: 0.5rem;
-            @include breakpoint(tablet-range){
+            @include media-breakpoint-only(md){
                 padding: $content-padding;
             }
-            @include breakpoint(mobile-only){
+            @include media-breakpoint-down(md){
                 padding: $content-padding;
             }
         }
@@ -63,10 +63,10 @@
     #g-headerleft, #g-headerright, #g-headermain {
         .genesis-content {
             margin-top: 5.1rem;
-            @include breakpoint(tablet-range){
+            @include media-breakpoint-only(md){
                 margin: $content-margin;
             }
-            @include breakpoint(mobile-only){
+            @include media-breakpoint-down(md){
                 margin: $content-margin;
             }
         }
@@ -76,10 +76,10 @@
         width: 100%;
         @if $header-background-image2 {
             width: 85%;
-            @include breakpoint(tablet-range){
+            @include media-breakpoint-only(md){
                 width: 100%;
             }
-            @include breakpoint(mobile-only){
+            @include media-breakpoint-down(md){
                 width: 100%;
             }
         }
@@ -109,12 +109,12 @@
     }
     .g-swipercarousel-layout-showcase {
         z-index: 1;
-        @include breakpoint(mobile-only){
+        @include media-breakpoint-down(md){
             margin: 0 $content-margin;
             width: auto;
         }
     }
-    @include breakpoint(mobile-only){
+    @include media-breakpoint-down(md){
         .nomarginleft {
             margin-left: $content-margin;
         }
@@ -136,16 +136,16 @@
             width: 173%;
             box-shadow: 0 2px 30px rgba(0, 0, 0, 0.05);
             background: transparentize($white, 0.30);
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 margin-left: 0;
                 width: 100%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin-left: 0;
                 width: 100%;
             }
             .search, .search-wrapper {
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin-left: 0;
                 }
                 input[type="search"], input.search-input {
@@ -206,13 +206,13 @@
     }
 
     .search, .search-wrapper {
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             margin-left: 0;
             text-align: center;
         }
         &:before {
             display: inline-block;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 display: block;
                 margin-left: $content-padding;
                 .dir-rtl & {
@@ -251,13 +251,13 @@
     .g-item-title {
         font-size: $core-font-size + 2.8rem;
 
-        @include breakpoint(mobile-only){
+        @include media-breakpoint-down(md){
             font-size: $core-font-size + 1.2rem;
         }
 
         & { font-weight: $font-weight-regular; }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $core-font-size + 1.8rem;
         }
 
@@ -301,7 +301,7 @@
     .g-array-item-text {
         font-size: $core-font-size + 0.4;
 
-        @include breakpoint(mobile-only){
+        @include media-breakpoint-down(md){
             font-size: $core-font-size;
         }
 

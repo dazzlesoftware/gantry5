@@ -13,16 +13,16 @@
 		.g-newsletter-form {
 			width: 50%;
 			margin: 0 auto;
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				width: 75%;
 			}
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				width: 90%;
 			}
 			.g-newsletter-inputbox,
 			.g-newsletter-button {
 				border: 2px solid transparent;
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					height: 50px;
 				}		    
 			}			
@@ -40,12 +40,12 @@
 					border-left: 1px solid fade-out($bottom-text-color, 0.75);
 					border-bottom: 1px solid fade-out($bottom-text-color, 0.75);
 				}				
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					width: 73%;
 				}			
 			}
 			.g-newsletter-button {
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					width: 25%;
 				}		
 			}			

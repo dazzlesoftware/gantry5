@@ -34,7 +34,7 @@
     }
 
     .swiper-slide {
-        @include breakpoint(mobile-only) {}
+        @include media-breakpoint-down(md) {}
     }
 
     a {

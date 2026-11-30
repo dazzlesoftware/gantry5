@@ -19,7 +19,7 @@
             text-align: right;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding-top: $content-padding * 2;
             padding-left: $content-padding * 2;
 
@@ -29,7 +29,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding-top: $content-padding * 2;
             padding-left: $content-padding * 2;
 
@@ -54,7 +54,7 @@
                 right: 0;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -77,11 +77,11 @@
         flex-direction: column;
         max-width: 80%;
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding-left: $content-padding * 2;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding-left: $content-padding;
             padding-right: $content-padding;
             max-width: 100%;
@@ -91,12 +91,12 @@
             padding-left: $content-padding;
             padding-right: $content-padding * 5;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding-left: $content-padding;
                 padding-right: $content-padding * 2;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding-left: $content-padding;
                 padding-right: $content-padding;
             }
@@ -119,7 +119,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding-top: $content-padding * 2;
             max-width: 100%;
             padding-bottom: $content-padding * 2;
@@ -140,7 +140,7 @@
         }
 
         .g-simplecontent-item-readmore-container {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
 

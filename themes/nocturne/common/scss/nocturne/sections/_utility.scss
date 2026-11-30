@@ -8,12 +8,12 @@
 		    margin: 2rem 8px 0 8px;
 		}
 		.g-animatedblock-items[class*="cols"] .g-animatedblock-item {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin: 0.5rem 0;
 			}
 		}
 		.g-animatedblock-desc {
-			@include breakpoint(small-mobile-range) {
+			@include media-breakpoint-down(sm) {
 				font-size: $core-font-size - 0.2;
 			}
 		}

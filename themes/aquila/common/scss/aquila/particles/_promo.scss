@@ -16,7 +16,7 @@
       @include responsive-font($responsive-font-size + 0.4, $core-font-size, false, false);
       & { font-weight: $font-weight-regular; }
 
-      @include breakpoint(mobile-only) {
+      @include media-breakpoint-down(md) {
          margin: 0;
          padding: 0;
       }
@@ -28,7 +28,7 @@
    & { align-items: center; }
    & { padding: $content-padding * 2; }
    & { padding-bottom: 0; }
-   @include breakpoint(mobile-only) {
+   @include media-breakpoint-down(md) {
       padding: 0;
    }
    & { text-align: center; }

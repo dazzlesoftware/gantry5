@@ -69,7 +69,7 @@
 
             > li {
                 margin: 0 0.7rem;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     margin: 0 0.4rem;
                 }
                 > .g-menu-item-container {
@@ -220,7 +220,7 @@
         }
     }
     .g-menu-block {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
     }
@@ -250,7 +250,7 @@
                 background: $accent-color-2;
             }
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center !important;
         }
     }
@@ -258,7 +258,7 @@
 
 .g-offcanvas-toggle {
     display: none;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
 }

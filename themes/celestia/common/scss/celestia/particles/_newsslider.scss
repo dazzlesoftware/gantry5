@@ -31,11 +31,11 @@
             padding-left: 2rem;
             padding-right: 4rem;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 1.5rem;
             padding-left: 4rem;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: 1.5rem;
             padding-left: 4rem;
             font-size: $core-font-size - 0.1;
@@ -58,7 +58,7 @@
             &:hover {
                 background: $accent-color-1;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin-left: 0;
             }
 
@@ -75,7 +75,7 @@
     min-height: 0;
     flex: 0 1 68%;
     width: 68%;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex: 0 1 100%;
         width: 100%;
         min-height: 400px;
@@ -137,7 +137,7 @@
     .dir-rtl & {
         transform: rotate(0);
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         transform: rotate(270deg);
     }
 }
@@ -148,17 +148,17 @@
     font-weight: $font-weight-light;
     margin-top: 15rem;
     font-size: $core-font-size + 3;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         font-size: $core-font-size + 1;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         font-size: $core-font-size + 0.8;
         margin-top: 8rem;
     }
 }
 
 .g-newsslider-preview-desc {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: none;
     }
 }
@@ -167,7 +167,7 @@
     display: inline-block;
     margin: 1rem 0;
     .button {
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             font-size: 0.75rem;
             padding: 0.5rem 1rem;
         }
@@ -175,7 +175,7 @@
 }
 
 .g-newsslider-headlines-title {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         font-size: $core-font-size - 0.1;
     }
 
@@ -189,7 +189,7 @@
     flex: 0 1 32%;
     width: 32%;
     height: 100%;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex: 0 1 100% !important;
         width: 100% !important;
     }
@@ -291,7 +291,7 @@
         height: 100%;
         flex: 0 1 50%;
         width: 50%;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex: 0 1 100% !important;
             width: 100% !important;
         }

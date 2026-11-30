@@ -10,14 +10,14 @@
         color: $black;
         padding-top: $content-padding + 14;
         padding-bottom: $content-padding;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           padding-top: $content-padding;
         }
     }
 
     .g-simplecontent-item-leading-content {
         width: 40%;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           width: 100%;
         }
     }
@@ -32,7 +32,7 @@
     @if $slideshow-background-image {
         background: $slideshow-background url($slideshow-background-image) no-repeat;
         background-size: 50%;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           background-size: cover;
         }
         background-position: right

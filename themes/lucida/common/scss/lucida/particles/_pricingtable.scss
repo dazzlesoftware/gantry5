@@ -12,11 +12,11 @@
     color: fade-out($white, 0.25);
     @include responsive-font($responsive-font-size + 0.6, $core-font-size + 0.3, false, false);
 
-    @include breakpoint(large-desktop-range) {
+    @include media-breakpoint-up(xl) {
         margin-bottom: ($content-margin + $content-padding) * 3.5;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0 5%;
     }
 }
@@ -27,11 +27,11 @@
     color: fade-out($white, 0.5);
     font-size: $core-font-size + 0.25;
 
-    @include breakpoint(large-desktop-range) {
+    @include media-breakpoint-up(xl) {
         margin-top: ($content-margin + $content-padding) * 3.5;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0 5%;
     }
 }
@@ -66,12 +66,12 @@
         flex: auto 1 25%;
         width: 25%;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             flex: auto 1 50%;
             width: 50%;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             flex: auto 1 50%;
             width: 50%;
         }
@@ -87,7 +87,7 @@
         width: 16.66667%;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex: auto 1 100% !important;
         width: 100% !important;
     }
@@ -195,7 +195,7 @@
     &.g-pricingtable-col-item-highlight {
         z-index: 5;
 
-        @include breakpoint(no-mobile) {
+        @include media-breakpoint-up(md) {
             transform: scale(1.2);
         }
     }

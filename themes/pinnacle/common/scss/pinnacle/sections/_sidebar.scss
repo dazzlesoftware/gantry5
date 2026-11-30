@@ -3,7 +3,7 @@
 		.g-promoimage-caption {
 			height: 5rem;
 			text-align: left;
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				height: 6rem;
 			}
 		}

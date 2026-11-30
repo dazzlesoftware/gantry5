@@ -177,14 +177,14 @@
         margin-bottom: 1rem;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
 
         .col {
             flex: 0 0 auto;
             width: 45% !important;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0 auto !important;
             }
         }

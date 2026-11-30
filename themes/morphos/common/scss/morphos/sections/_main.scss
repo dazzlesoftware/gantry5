@@ -8,11 +8,11 @@
         margin-left: 4%;
         margin-right: 4%;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         margin-left: 0;
         margin-right: 0;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-left: 0;
         margin-right: 0;
     }

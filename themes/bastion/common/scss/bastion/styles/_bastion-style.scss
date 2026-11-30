@@ -7,12 +7,12 @@
     margin-top: 1rem;
     padding: ($content-padding * 2) 17%;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: ($content-padding * 2) 5%;
         margin-top: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         position: relative;
         margin: 0;
         padding: 0;
@@ -48,7 +48,7 @@
 .fp-above {
     border: $content-padding + $content-margin solid $white;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         border: 0 none;
     }
 }
@@ -61,14 +61,14 @@
 .fp-slideshow-video {
     .g-video .g-videolocal-play {
         bottom: 15%;
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             bottom: 35%;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             bottom: 35%;
         }
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         .genesis-content {
             margin: 0;
             padding: 0;
@@ -82,13 +82,13 @@
     text-align: center;
     top: 32%;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         top: 28%;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         top: 10%;
     }
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
         top: 0;
     }
 
@@ -101,7 +101,7 @@
         letter-spacing: 11px;
         text-transform: uppercase;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
     }
@@ -114,7 +114,7 @@
             font-size: 4.5vw;
             line-height: 2rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: 6vw;
                 font-weight: 300;
             }
@@ -125,7 +125,7 @@
             font-family: get-font-family($font-family-title);
             padding-top: 3vw;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: none;
             }
         }
@@ -137,10 +137,10 @@
     border-left: $content-padding + $content-margin solid $white;
     border-right: $content-padding + $content-margin solid $white;
     padding: 0 8%;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 0 2%;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0 0;
         border: 0 none;
     }
@@ -169,7 +169,7 @@
             flex: 1;
             justify-content: center;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0 100%;
             }
 
@@ -205,10 +205,10 @@
 .fp-header-simplecontent {
     .g-simplecontent-layout-header .g-simplecontent-item-leading-content {
         padding: 0px 8%;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: 0px 2%;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0;
         }
     }
@@ -221,11 +221,11 @@
             height: 100%;
             padding-top: ($content-padding * 2.5);
 
-            @include breakpoint(large-desktop-range) {
+            @include media-breakpoint-up(xl) {
                 padding-right: 4rem;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding-right: $content-padding;
             }
 
@@ -239,10 +239,10 @@
 // Showcase
 .fp-showcase {
     padding: 0px 8%;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 0px 2%;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0;
     }
     .title1 {
@@ -330,16 +330,16 @@
 // Feature Styling
 .fp-feature {
     padding: 4rem 8%;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 4rem 2%;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 4rem 0;
     }
     & { border: $content-padding + $content-margin solid $white; }
     & { border-bottom: 0 none; }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         border: 0 none;
     }
 }
@@ -349,7 +349,7 @@
     h2.g-title {
         font-size: $core-font-size + 1.9;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size + 1.3;
         }
         & { text-transform: uppercase; }
@@ -386,13 +386,13 @@
                 padding-right: 0;
                 padding-left: $content-margin;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: block;
                 font-size: $core-font-size + 2;
                 padding-left: 0;
                 padding-right: 0;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 text-align: center;
             }
 
@@ -408,7 +408,7 @@
             }
             color: transparentize($feature-text-color, 0.50);
             margin: 0;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding-left: 0;
                 padding-right: 0;
             }
@@ -420,7 +420,7 @@
                 padding-left: 0;
                 padding-right: $content-margin;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding-left: 0;
                 padding-right: 0;
             }
@@ -443,16 +443,16 @@
 // Expanded Styling
 .fp-expanded {
     padding: 2rem 8%;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 2rem 2%;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 2rem 0;
     }
     & { border-left: $content-padding + $content-margin solid $white; }
     & { border-right: $content-padding + $content-margin solid $white; }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         border: 0 none;
     }
 
@@ -470,7 +470,7 @@
             flex: 1;
             justify-content: center;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0 100%;
             }
         }
@@ -478,7 +478,7 @@
         .g-infolist-item-icon {
             color: $expanded-text-color;
             border-color: $expanded-text-color;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin-left: auto !important;
                 margin-right: auto !important;
             }
@@ -506,10 +506,10 @@
 // Extension Section
 .fp-extension {
     padding: 1.5rem 8%;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 1.5rem 2%;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 1.5rem 0;
     }
     .title1 .g-title {
@@ -523,7 +523,7 @@
             flex: 1;
             justify-content: center;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0 100%;
             }
             & { border: 1px solid $border-color-light; }
@@ -568,10 +568,10 @@
     border-right: $content-padding + $content-margin solid $white;
     border-bottom: $content-padding + $content-margin solid $white;
     padding: 4rem 8%;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 4rem 2%;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 4rem 0;
         border: 0 none;
     }
@@ -645,7 +645,7 @@
         flex: 1;
         justify-content: center;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex: 0 100%;
         }
         .demolocation-title {

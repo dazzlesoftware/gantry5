@@ -27,7 +27,7 @@
             }
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             li {
                 font-size: 1rem;
             }
@@ -36,7 +36,7 @@
 
     // Newsletter particle
     .g-newsletter-particle {
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             h2.g-title {
                 font-size: 1.35rem;
             }

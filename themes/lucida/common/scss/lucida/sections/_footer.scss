@@ -31,7 +31,7 @@
                 }
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50%;
 
                 h6 {
@@ -39,7 +39,7 @@
                 }
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: 100%;
             }
         }
@@ -69,12 +69,12 @@
             padding-bottom: 10px;
             width: 30%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
                 flex-direction: row;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 flex-direction: row;
             }

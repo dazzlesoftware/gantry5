@@ -10,10 +10,10 @@
     font-weight: $font-weight-ultrabold;
     text-transform: uppercase;
     margin: 1rem 0;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         font-size: $core-font-size + 3;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         font-size: $core-font-size + 1.5;
     }   
 }
@@ -22,10 +22,10 @@
     font-weight: $font-weight-regular;
     text-transform: uppercase;
     margin: 1rem 0;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         font-size: $core-font-size + 3;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         font-size: $core-font-size + 1.5;
     }   
 }
@@ -36,7 +36,7 @@
     font-weight: $font-weight-regular;
     text-transform: uppercase;
     letter-spacing: 0.25rem;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         font-size: $core-font-size + 0.25;
         line-height: $core-line-height - 0.35;
     }
@@ -49,10 +49,10 @@
     font-size: $core-font-size + 0.25;
     line-height: $core-line-height;
     opacity: 0.75;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         font-size: $core-font-size + 0.25;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         font-size: $core-font-size;
     }   
 }

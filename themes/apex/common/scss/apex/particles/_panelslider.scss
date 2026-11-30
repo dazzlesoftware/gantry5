@@ -18,7 +18,7 @@
             margin: 0;
             text-align:  center;
             justify-content: center;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               font-size: $core-font-size + 0.2;
             }
         }
@@ -27,7 +27,7 @@
             position: relative;
             margin-left: -3rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               margin-left: -2.5rem;
             }
         }
@@ -36,7 +36,7 @@
             position: relative;
             margin-right: -3rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               margin-right: -2.5rem;
           }
         }
@@ -64,7 +64,7 @@
                 text-align: center;
                 background: $accent-color-2;
                 padding: $content-padding 0;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   padding: $content-padding - 0.5 0;
                 }
                 & { position: relative; }
@@ -140,11 +140,11 @@
                 text-align: right;
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 top: 6vh;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               width: 95%;
               top: 6vh;
             }
@@ -159,7 +159,7 @@
                 align-items: center;
                 margin-top: $content-padding;
 
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     display: none;
                 }
 
@@ -170,7 +170,7 @@
                     border-radius: 100%;
                     box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5);
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         max-width: 60px;
                     }
                 }
@@ -187,7 +187,7 @@
                         font-size: $h3-font-size;
                         font-weight: $font-weight-semibold;
 
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                           font-size: $h3-font-size - 0.5;
                         }
                     }

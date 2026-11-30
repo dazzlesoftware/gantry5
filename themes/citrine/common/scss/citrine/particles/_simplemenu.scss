@@ -42,7 +42,7 @@
                 width: auto;
                 padding-right: $content-padding;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: auto;
                 }
             }

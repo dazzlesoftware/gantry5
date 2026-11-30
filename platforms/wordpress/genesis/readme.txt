@@ -23,7 +23,7 @@ Genesis is packed full of features created to empower the development of designs
 
 = Responsive Layout System =
 
-Genesis uses the **Nucleus** grid system, built from scratch using Flexbox and tied in to the **Layout Manager** to generate classes.
+Genesis renders layouts with the Bootstrap 5 grid. The **Layout Manager** stores Bootstrap column spans for each breakpoint and **Genesis Core** generates the matching `.row` and `.col-*` markup.
 
 = Cross-platform Support =
 

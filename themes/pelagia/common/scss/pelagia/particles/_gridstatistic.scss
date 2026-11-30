@@ -22,7 +22,7 @@
         line-height: $core-line-height;
         font-weight: $font-weight-regular;
         color: $black;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size + 1;
         }
     }
@@ -81,7 +81,7 @@
     .g-gridstatistic-3cols,
     .g-gridstatistic-5cols {
         .g-gridstatistic-item {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -89,7 +89,7 @@
     .g-gridstatistic-4cols,
     .g-gridstatistic-6cols {
         .g-gridstatistic-item {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50%;
             }
         }

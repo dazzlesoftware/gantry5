@@ -13,11 +13,11 @@
 
     // Social
     .g-social {
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             margin: $content-margin;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-bottom: $content-margin;
             padding-bottom: $content-padding;
         }

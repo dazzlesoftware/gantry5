@@ -22,7 +22,7 @@
             li {
                 width: auto;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: auto;
                 }
             }

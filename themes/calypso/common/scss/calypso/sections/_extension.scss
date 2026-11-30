@@ -24,7 +24,7 @@
     .container {
         padding-top: 4rem;
         padding-bottom: 4rem;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           padding-top: 2rem;
           padding-bottom: 2rem;
         }         

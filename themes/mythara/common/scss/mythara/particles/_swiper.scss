@@ -1,6 +1,6 @@
 .g-swiper {
     &.multislides {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             .g-swiper-title, .g-swiper-text {
                 font-size: $core-font-size !important;
             }
@@ -43,7 +43,7 @@
 
         > .swiper-pagination-bullets {
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 right: 0;
             }
 
@@ -51,7 +51,7 @@
                 right: auto;
                 left: 10px;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                    left: 0;
                 }
             }
@@ -61,7 +61,7 @@
     &.swiper-container-vertical {
         &.swiper-container-coverflow {
             > .swiper-pagination-bullets {
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     right: 10px;
 
                     .dir-rtl & {
@@ -95,7 +95,7 @@
                 align-items: center;
                 outline: 0;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 16px;
                     height: 16px;
                 }
@@ -114,7 +114,7 @@
                     background: $white;
                     position: absolute;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 4px;
                         height: 4px;
                     }
@@ -130,7 +130,7 @@
                         height: 8px;
                         background: $black;
 
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             width: 6px;
                             height: 6px;
                         }
@@ -166,11 +166,11 @@
                 z-index: 10;
                 width: 100%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     height: 100%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     height: 100%;
                 }
             }
@@ -209,7 +209,7 @@
                             & { max-width: 1200px; }
                             & { color: $white; }
 
-                            @include breakpoint(mobile-only) {
+                            @include media-breakpoint-down(md) {
                                 font-size: $core-font-size; 
                             }
                         }
@@ -221,7 +221,7 @@
                             & { margin: 1rem 3rem; }
                             & { color: $white; }
 
-                            @include breakpoint(mobile-only) {
+                            @include media-breakpoint-down(md) {
                                 font-size: $core-font-size + 0.2; 
                             }
                         }
@@ -230,7 +230,7 @@
                             background: $accent-color-1;
                             color: $white;
                             
-                            @include breakpoint(mobile-only) {
+                            @include media-breakpoint-down(md) {
                                 padding: 0.4rem 1rem;
                                 font-size: 0.8rem;
                             }
@@ -255,7 +255,7 @@
         justify-content: center;
         align-items: center;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: 3rem;
         }
     }
@@ -344,7 +344,7 @@ div[class*="g-swiper-thumbs"] {
             opacity: 1;
             z-index: 20;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: 2rem;
             }
         }

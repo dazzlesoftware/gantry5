@@ -43,7 +43,7 @@
 		background: linear-gradient(to bottom, darken($dark-grey, 5%) 0%,darken($dark-grey, 5%) 50%,$dark-grey 50%,$dark-grey 100%);
 		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='darken($dark-grey, 5%)', endColorstr='$dark-grey',GradientType=0 );
 		
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			font-size: 1.5rem;
 			width: 85px;
 			height: 50px;
@@ -52,7 +52,7 @@
 	}
 	.word {
 		text-transform: uppercase;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			font-size: 75%;
 		}
 	}

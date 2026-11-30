@@ -11,7 +11,7 @@
 	    	margin-top: -140px;
 	    	padding-top: 140px;
     	}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			.g-home &, .g-homepositions & {
                 background-position: center top;
 				margin-top: 0;
@@ -41,7 +41,7 @@
 
 		.g-promocontent {
 			padding: 5rem 0 2rem 0;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				padding: 0 0 2rem 0;
 			}
 		}
@@ -74,7 +74,7 @@
 	    letter-spacing: 1px;
 	    text-transform: none;
 	    margin-top: 5rem;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			margin-top: 2rem;
 		}
 	    &:hover {

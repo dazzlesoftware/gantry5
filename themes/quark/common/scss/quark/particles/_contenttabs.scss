@@ -32,11 +32,11 @@
                 color: $dark-grey;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 8px 15px;
             }    
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                width: 100%;
             }
 

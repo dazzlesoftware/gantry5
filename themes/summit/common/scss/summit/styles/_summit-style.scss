@@ -1,6 +1,6 @@
 // Logo
 .summit-logo {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         .genesis-content {
             padding: 0;
         }
@@ -11,7 +11,7 @@
 .fp-header {
     padding-bottom: $content-padding * 11;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding-bottom: 0;
     }
 }
@@ -20,10 +20,10 @@
 .fp-above {
     .row {
         margin-top: -20rem;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             margin-top: -15rem;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin: 0;
         }
     }

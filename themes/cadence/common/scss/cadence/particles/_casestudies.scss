@@ -10,7 +10,7 @@
         top: 10vw;
         pointer-events: none;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 130%;
         }
 
@@ -30,7 +30,7 @@
         align-items: center;
         position: relative;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: block;
         }
 
@@ -41,7 +41,7 @@
             & { color: $base-text-color; }
             & { padding-right: $content-padding; }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
                 padding-right: 0;
             }
@@ -57,14 +57,14 @@
                 top: 1rem;
                 left: $content-margin;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     display: block;
                     top: 0.75rem;
                 }
             }
 
             // Mobile menu
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 min-height: 6rem;
                 width: 100%;
             }
@@ -74,7 +74,7 @@
                 justify-content: center;
 
                 // Mobile menu
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     flex-direction: column;
                     width: 50%;
                     padding: 5px 0;
@@ -105,18 +105,18 @@
                     color: $white;
                     background: $black;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         background: none;
                         color: $black;
                     }
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     display: none;
                     padding: $content-margin - 0.2 $content-padding + 0.5;
                 }
                 &.selected {
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         display: block;
                     }
                 }
@@ -227,7 +227,7 @@
             .g-casestudies-grid-item, .g-casestudies-grid-sizer, {
                 width: 50%;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -237,10 +237,10 @@
             .g-casestudies-grid-item, .g-casestudies-grid-sizer, {
                 width: 33.3%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -250,10 +250,10 @@
             .g-casestudies-grid-item, .g-casestudies-grid-sizer, {
                 width: 25%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -263,10 +263,10 @@
             .g-casestudies-grid-item, .g-casestudies-grid-sizer, {
                 width: 20%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 55%;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 50%;
                 }
             }

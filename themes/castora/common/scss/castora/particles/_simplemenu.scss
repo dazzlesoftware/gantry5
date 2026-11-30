@@ -2,12 +2,12 @@
     display: flex;
     justify-content: flex-start;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex-direction: column;
         justify-content: space-between;
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         justify-content: space-around;
     }
 
@@ -28,12 +28,12 @@
                 padding-left: 0;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding-left: 0;
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0 0 ($content-padding * 2);
             text-align: center;
         }

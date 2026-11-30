@@ -19,7 +19,7 @@
     user-select: none;
 
 	padding: 0 0 75px 0;
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		padding: 0 0 45px 0;
 	}
 
@@ -33,7 +33,7 @@
 		    .viewport {
 		      .overview {
 			        width: 5520px;
-			        @include breakpoint(mobile-only) {
+			        @include media-breakpoint-down(md) {
 			          width: 3920px;
 			        }
 			        @media (max-width: 480px) {
@@ -47,7 +47,7 @@
 		    .viewport {
 		      .overview {
 			        width: 4830px;
-			        @include breakpoint(mobile-only) {
+			        @include media-breakpoint-down(md) {
 			          width: 3430px;
 			        }
 			        @media (max-width: 480px) {
@@ -61,7 +61,7 @@
 		    .viewport {
 		      .overview {
 			        width: 4140px;
-			        @include breakpoint(mobile-only) {
+			        @include media-breakpoint-down(md) {
 			          width: 2940px;
 			        }
 			        @media (max-width: 480px) {
@@ -75,7 +75,7 @@
 		    .viewport {
 		      .overview {
 			        width: 3450px;
-			        @include breakpoint(mobile-only) {
+			        @include media-breakpoint-down(md) {
 			          width: 2450px;
 			        }
 			        @media (max-width: 480px) {
@@ -89,7 +89,7 @@
 		    .viewport {
 		      .overview {
 			        width: 2760px;
-			        @include breakpoint(mobile-only) {
+			        @include media-breakpoint-down(md) {
 			          width: 1960px;
 			        }
 			        @media (max-width: 480px) {
@@ -103,7 +103,7 @@
 		    .viewport {
 		      .overview {
 			        width: 2020px;
-			        @include breakpoint(mobile-only) {
+			        @include media-breakpoint-down(md) {
 			          width: 1470px;
 			        }
 			        @media (max-width: 480px) {
@@ -118,7 +118,7 @@
 	    overflow: hidden;
 	    width: 100%;
 	    position: relative;
-	    @include breakpoint(mobile-only) {
+	    @include media-breakpoint-down(md) {
 		height: 330px;
 	}
 	@media (max-width: 480px) {
@@ -140,14 +140,14 @@
 					    display: inline-block;
 					    box-sizing: border-box;
 					    position: relative;
-					    @include breakpoint(mobile-only) {
+					    @include media-breakpoint-down(md) {
 						width: 480px !important;
 					    }
 					    @media (max-width: 480px) {
 						width: 320px !important;
 					    }
 					.item {
-						@include breakpoint(mobile-only) {
+						@include media-breakpoint-down(md) {
 							border-radius: 0;
 						}
 
@@ -172,13 +172,13 @@
 							position: relative;
 						    overflow: hidden;
 						    border-radius: 5px;
-						    @include breakpoint(mobile-only) {
+						    @include media-breakpoint-down(md) {
 							border-radius: 0px;
 						    }
 
 						    img {
 							border-radius: 5px;
-							@include breakpoint(mobile-only) {
+							@include media-breakpoint-down(md) {
 								border-radius: 0px;
 							}
 							& { transform: translateZ(0) scale3d(1,1,1); }
@@ -248,7 +248,7 @@
     clear: both;
     height: 17px;
     margin-top: 32px;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
 	margin-top: 10px;
     }
     & { position: absolute; }

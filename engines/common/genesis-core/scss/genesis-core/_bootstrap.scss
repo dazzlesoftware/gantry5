@@ -1,0 +1,57 @@
+// Bootstrap 5 is the Genesis Core foundation.
+//
+// This file builds the static, breakpoint-independent part of Bootstrap:
+// reset, typography, images, containers, tables, forms, buttons,
+// transitions, dropdown, button groups, nav, navbar, close, offcanvas,
+// helpers, the base (xs) grid and the base utilities.
+//
+// Responsive grid tiers (.col-md-*, .offset-lg-*, .row-cols-sm-*, .g-xl-*)
+// and responsive utilities (.d-md-none, .text-lg-start, ...) depend on the
+// outline's breakpoint settings. They are compiled into each theme's own
+// stylesheet by genesis-core/responsive, so they always match the theme's
+// breakpoints. Theme stylesheets load after this one, preserving Bootstrap's
+// mobile-first cascade.
+//
+// Grid, gutter and spacing variables live in configuration/genesis-core.
+
+@import "../vendor/bootstrap5/functions";
+@import "../vendor/bootstrap5/variables";
+@import "../vendor/bootstrap5/mixins";
+@import "../vendor/bootstrap5/utilities";
+
+@import "../vendor/bootstrap5/root";
+@import "../vendor/bootstrap5/reboot";
+@import "../vendor/bootstrap5/type";
+@import "../vendor/bootstrap5/images";
+@import "../vendor/bootstrap5/tables";
+@import "../vendor/bootstrap5/forms";
+@import "../vendor/bootstrap5/buttons";
+@import "../vendor/bootstrap5/transitions";
+@import "../vendor/bootstrap5/dropdown";
+@import "../vendor/bootstrap5/button-group";
+@import "../vendor/bootstrap5/nav";
+@import "../vendor/bootstrap5/navbar";
+@import "../vendor/bootstrap5/close";
+@import "../vendor/bootstrap5/offcanvas";
+
+@import "../vendor/bootstrap5/helpers";
+
+// Base grid: .row, .col, .col-1 ... .col-12, .offset-*, .row-cols-*, .g-*.
+@if $enable-grid-classes {
+    .row {
+        @include make-row();
+
+        > * {
+            @include make-col-ready();
+        }
+    }
+
+    @include make-grid-columns($breakpoints: (xs: 0));
+}
+
+// Base and print utilities. Bootstrap's API loops over $grid-breakpoints, so
+// it is limited to the xs tier here and restored afterwards.
+$genesis-core-grid-breakpoints: $grid-breakpoints;
+$grid-breakpoints: (xs: 0);
+@import "../vendor/bootstrap5/utilities/api";
+$grid-breakpoints: $genesis-core-grid-breakpoints;

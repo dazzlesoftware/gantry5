@@ -56,7 +56,7 @@
 	    visibility: hidden;
 	    box-sizing: border-box;
 	    transition: all 0.2s ease-in;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			padding: 25px;
 		}
 	    h3 {

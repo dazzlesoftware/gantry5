@@ -87,7 +87,7 @@
     margin-bottom: -45px !important;
     margin-left: -45px !important;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-right: 0 !important;
         margin-left: 0 !important;
     }
@@ -155,12 +155,12 @@
             padding-bottom: $content-padding + 0.25;
             font-size: $core-font-size + 3rem;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding-bottom: $content-padding;
                 font-size: $core-font-size + 1.5;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding-bottom: $content-padding;
                 font-size: $core-font-size + 1;
             }
@@ -172,12 +172,12 @@
             font-weight: $font-weight-bold;
             line-height: 1;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding-bottom: ($content-padding / 4);
                 font-size: $core-font-size + 1.5;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding-bottom: ($content-padding / 4);
                 font-size: $core-font-size + 0.5;
             }
@@ -189,12 +189,12 @@
             font-weight: $font-weight-regular;
             opacity: 0.75;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding-bottom: $content-padding;
                 font-size: $core-font-size + 0.75;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size;
             }
         }
@@ -219,7 +219,7 @@
             right: auto;
             left: 50px;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 left: 0;
             }
         }
@@ -228,7 +228,7 @@
             right: 50px;
             left: auto;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 right: 0;
             }
         }
@@ -238,7 +238,7 @@
                 right: 50px;
                 left: auto;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     right: 0;
                 }
             }
@@ -247,7 +247,7 @@
                 right: auto;
                 left: 50px;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     left: 0;
                 }
             }
@@ -257,11 +257,11 @@
     .swiper-pagination {
         bottom: 5rem;
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             bottom: 2.5rem;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             bottom: 1rem;
         }
 
@@ -272,7 +272,7 @@
             border: 3px solid $white;
             opacity: 1;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 15px;
                 height: 15px;
                 border-width: 2px;
@@ -297,7 +297,7 @@
         margin-left: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         width: auto;
         margin-right: 0;
         margin-left: 0;
@@ -340,7 +340,7 @@
                 transform: translateY(-20px);
                 transition: all 0.35s;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     letter-spacing: 1px;
                 }
             }
@@ -448,7 +448,7 @@
             right: auto;
             left: -50px;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 left: 0;
             }
 
@@ -456,7 +456,7 @@
                 right: -50px;
                 left: auto;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     right: 0;
                 }
             }
@@ -466,7 +466,7 @@
             right: -50px;
             left: auto;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 right: 0;
             }
 
@@ -474,7 +474,7 @@
                 right: auto;
                 left: -50px;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     left: 0;
                 }
             }

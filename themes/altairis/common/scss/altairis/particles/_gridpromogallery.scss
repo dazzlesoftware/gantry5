@@ -32,23 +32,23 @@
 		&:hover {
 			background: fade-out(mix(black, $accent-color-3, 20%), 0.20);
 		}
-		@include breakpoint(desktop-range) {
+		@include media-breakpoint-only(lg) {
 			padding: 1.5rem 1rem;
 		}	
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			padding: 1rem 0.5rem;
 		}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			padding: 2rem;
 		}		
 	}
 	.g-gridpromogallery-item-tag, .g-gridpromogallery-item-title, .g-gridpromogallery-item-desc {
 		display: block;
 		margin: 2rem 0;
-		@include breakpoint(desktop-range) {
+		@include media-breakpoint-only(lg) {
 			margin: 1.5rem 0;
 		}	
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			margin: 1rem 0;
 		}		
 	}
@@ -92,7 +92,7 @@
 			position: absolute;
 			bottom: 1rem;
 			right: 1.5rem;
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				bottom: 0.5rem;
 				right: 1rem;
 			}
@@ -100,7 +100,7 @@
 				content: "\f177";
 				right: inherit;
 				left: 1.5rem;
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					right: inherit;
 					bottom: 0.5rem;
 					left: 1rem;
@@ -137,17 +137,17 @@
 
 	.g-gridpromogallery-3cols, .g-gridpromogallery-5cols {
 		.g-gridpromogallery-item {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				width: 100%;
 			}	
 		}		
 	}
 	.g-gridpromogallery-2cols, .g-gridpromogallery-4cols, .g-gridpromogallery-6cols {
 		.g-gridpromogallery-item {
-			@include breakpoint(large-mobile-range) {
+			@include media-breakpoint-only(sm) {
 				width: 50%;
 			}	
-			@include breakpoint(small-mobile-range) {
+			@include media-breakpoint-down(sm) {
 				width: 100%;
 			}				
 		}			

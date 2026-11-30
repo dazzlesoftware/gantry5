@@ -21,7 +21,7 @@
             padding: 0.866% 0;
             font-size: $core-font-size;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
 
@@ -33,7 +33,7 @@
 
             .hex {
                 &.empty {
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         display: none;
                     }
                 }
@@ -71,7 +71,7 @@
                 & { -ms-transform: rotate(-60deg) skewY(30deg) translatez(-1px); }
                 & { transform: rotate(-60deg) skewY(30deg) translatez(-1px); }
 
-                @include breakpoint(desktop-only) {
+                @include media-breakpoint-up(lg) {
                     width: 19.2%; /* = (100-4) / 5 */
                     padding-bottom: 22.170%; /* =  width / sin(60deg) */
 
@@ -115,7 +115,7 @@
                     }
                 }
 
-                //@include breakpoint(tablet-range) {
+                //@include media-breakpoint-only(md) {
                 //    width: 24.25%; /* = (100-3) / 4 */
                 //    padding-bottom: 28.001%; /* =  width / sin(60deg) */
                 //
@@ -155,7 +155,7 @@
                 //    }
                 //}
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 32.666%; /* = (100-2) / 3 */
                     padding-bottom: 37.720%; /* =  width / sin(60) */
 
@@ -184,7 +184,7 @@
                     }
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 49.5%; /* = (100-1) / 2 */
                     padding-bottom: 57.158%; /* =  width / sin(60) */
 
@@ -279,7 +279,7 @@
                     //-ms-transform: translateY(-100%) translatez(-1px);
                     //transform: translateY(-100%) translatez(-1px);
                     //transform: translateY(-100%) translateZ(-1px);
-                    @include breakpoint (mobile-only) {
+                    @include media-breakpoint-down(md) {
                         font-size: $core-font-size + 0.1;
                         line-height: $core-line-height - 0.5;
                     }
@@ -303,7 +303,7 @@
                     //-ms-transform: translateY(100%) translatez(-1px);
                     //transform: translateY(100%) translatez(-1px);
                     //transform: translateY(100%) translateZ(-1px);
-                    @include breakpoint (mobile-only){
+                    @include media-breakpoint-down(md){
                         font-size: $core-font-size + 0.1;
                         line-height: $core-line-height - 0.5;
                     }

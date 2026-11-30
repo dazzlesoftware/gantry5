@@ -5,7 +5,7 @@
         & { padding-left: 1.2rem; }
         & { font-weight: $font-weight-extrabold; }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0;
         }
     }
@@ -14,7 +14,7 @@
         @include responsive-font($responsive-font-size + 0.5, $core-font-size + 0.5, false, false);
         & { color: transparentize($base-text-color, 0.25); }
         & { padding-left: 1.2rem; }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0;
         }
     }
@@ -36,7 +36,7 @@
                 margin: $content-margin;
                 padding: $content-margin;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin-right: 0 !important;
                     margin-left: 0 !important;
                     padding-left: 0;
@@ -142,7 +142,7 @@
                     text-align: right;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin-right: 0;
                 }
             }
@@ -279,7 +279,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             &[class*="cols"] {
                 .g-infolist-item {
                     width: 96%;

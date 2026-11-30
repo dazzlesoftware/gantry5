@@ -7,13 +7,13 @@
         justify-content: center;
         .g-simplemenu {
             display: flex;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               justify-content: center;
             }
             li {
                 padding-right: $content-padding;
                 white-space: nowrap;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   padding-right: $content-padding - 0.5;
                 }
             }
@@ -53,7 +53,7 @@
 // Slideshow Blockcontent
 .fp-slideshow {
     .g-blockcontent-subcontent {
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
           flex-direction: column;
         }
     }
@@ -72,13 +72,13 @@
 #g-navigation {
     &.g-default-navigation {
         padding-bottom: 25rem;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding-bottom: 0;
         }
     }
     &.fp-navigation {
         padding-bottom: 25rem;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding-bottom: 0;
         }
     }    

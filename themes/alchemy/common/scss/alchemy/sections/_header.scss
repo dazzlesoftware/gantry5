@@ -3,7 +3,7 @@
     background: $header-background;
 
     &.fp-header {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             background: transparent;
         }
     }   

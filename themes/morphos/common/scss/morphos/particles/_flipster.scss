@@ -3,23 +3,23 @@
     direction: ltr;
     .g-flipster-cards {
         .g-flipster-card {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
             .g-flipster-card-container {
                 text-align: center;
                 padding: ($content-padding * 2 + $content-margin);
                 border-radius: 1rem;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   padding: $content-padding;
                 }
                 .g-flipster-title {
                     font-weight: $font-weight-light;
                     font-size: $core-font-size + 2;
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                       font-size: $core-font-size + 1;
                     }
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                       font-size: $core-font-size + 1;
                     }
                 }

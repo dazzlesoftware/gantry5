@@ -26,19 +26,19 @@
 				left: 60px;
 				bottom: 60px;
 
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					width: 50%;
 					left: 45px;
 					bottom: 45px;
 				}
 
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					width: 50%;
 					left: 45px;
 					bottom: 30px;
 				}
 
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					position: relative;
 					width: 100%;
 					top: 0;
@@ -60,22 +60,22 @@
 					}
 				    }
 
-				    @include breakpoint(desktop-range) {
+				    @include media-breakpoint-only(lg) {
 						font-size: 3em;
 						line-height: 1.15em;
 					}
 
-					@include breakpoint(tablet-range) {
+					@include media-breakpoint-only(md) {
 						font-size: 2em;
 						line-height: 1.15em;
 					}
 
-					@include breakpoint(mobile-only) {
+					@include media-breakpoint-down(md) {
 						font-size: 1.5em;
 						line-height: 1.25em;
 					}
 
-					@include breakpoint(small-mobile-range) {
+					@include media-breakpoint-down(sm) {
 						margin-top: 5%;
 					}
 
@@ -94,22 +94,22 @@
 				line-height: 1.5em;
 				margin-top: 10px;
 
-				    @include breakpoint(desktop-range) {
+				    @include media-breakpoint-only(lg) {
 						font-size: 1.1em;
 						line-height: 1.5em;
 					}
 
-					@include breakpoint(tablet-range) {
+					@include media-breakpoint-only(md) {
 						font-size: 1em;
 						line-height: 1.5em;
 					}
 
-					@include breakpoint(large-mobile-range) {
+					@include media-breakpoint-only(sm) {
 						font-size: 1em;
 						line-height: 1em;
 					}
 
-					@include breakpoint(small-mobile-range) {
+					@include media-breakpoint-down(sm) {
 						display: none;
 					}
 
@@ -124,7 +124,7 @@
 					.fp-showcase & {
 						font-size: 1rem;
 					}
-					@include breakpoint(mobile-only) {
+					@include media-breakpoint-down(md) {
 						display: none;
 					}
 				}
@@ -216,18 +216,18 @@
 		width: 370px;
 		z-index: 10;
 
-		@include breakpoint(desktop-range) {
+		@include media-breakpoint-only(lg) {
 			right: 30px;
 			bottom: 30px;
 		}
 
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			width: 270px;
 			right: 25px;
 			bottom: 25px;
 		}
 
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			left: 0;
 			bottom: 5px;
 			width: 100%;
@@ -248,12 +248,12 @@
 			opacity: 1;
 		}
 
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 				width: 115px;
 				margin: 5px;
 		}
 
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 				width: 80px;
 				margin: 3px;
 		}

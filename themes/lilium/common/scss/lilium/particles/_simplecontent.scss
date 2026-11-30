@@ -23,10 +23,10 @@
         & { bottom: -6.5rem; }
         & { color: transparentize(saturate($accent-color-1, 10%), 0.50); }
         & { white-space: nowrap; }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             display: none;
         }
     }
@@ -41,15 +41,15 @@
         }
         .g-simplecontent-item-leading-content {
             width: 30%;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: 0;
             min-height: 54vw;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0;
             text-align: center;
             min-height: initial;
@@ -64,13 +64,13 @@
             font-size: $h1-font-size;
             font-weight: $font-weight-light;
             line-height: $core-line-height;
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 font-size: $core-font-size + 1.75;
             }
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size + 1.5;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size + 1;
             }
         }

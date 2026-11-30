@@ -7,7 +7,7 @@
 	// genesis-content
 	.genesis-content {
 		padding: 0;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			margin: 0;
 		}
 	}
@@ -19,7 +19,7 @@
 		font-weight: $font-weight-bold;
 		font-size: $core-font-size + 0.5;
 		transition: none;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			letter-spacing: 0;
 		}
 		span {
@@ -168,7 +168,7 @@
 		}
 	}
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}
 	}

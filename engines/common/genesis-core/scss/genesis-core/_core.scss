@@ -1,0 +1,58 @@
+// Genesis-specific shell rules. Browser normalization, typography reset,
+// media defaults, tables, and form controls are provided by Bootstrap 5.
+
+html {
+    height: 100%;
+}
+
+#g-page-surround {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+// Existing particle markup predates Bootstrap's `.img-fluid` class. This is a
+// semantic compatibility hook using the same responsive-image behavior.
+img {
+    @extend .img-fluid;
+    height: auto;
+}
+
+iframe,
+svg {
+    max-width: 100%;
+}
+
+table {
+    width: 100%;
+}
+
+tr,
+td,
+th {
+    vertical-align: middle;
+}
+
+th,
+td {
+    padding: ($leading-margin / 4) 0;
+}
+
+@media print {
+    body {
+        background: $white !important;
+        color: $black !important;
+    }
+}
+
+.plg_system_webauthn_login_button svg#Passkey {
+    width: 30px;
+    height: 30px;
+    vertical-align: middle;
+}
+
+#g-page-surround .mod-login button.input-password-toggle {
+    background-color: $gray-200;
+    border: $border-width solid $gray-400;
+    margin-left: -$border-width;
+}

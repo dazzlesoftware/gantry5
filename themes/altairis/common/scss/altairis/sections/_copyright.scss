@@ -3,7 +3,7 @@
 	color: $copyright-text-color;
 	font-size: $core-font-size - 0.1;
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		border-top: 0;
 	}
 
@@ -22,14 +22,14 @@
 
 	// Branding
 	.g-branding {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}
 	}
 
 	// Copyright Content
 	.g-copyright {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}
 	}
@@ -40,10 +40,10 @@
 		.dir-rtl & {
 			text-align: left;
 		}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}
-		@include breakpoint(small-mobile-range) {
+		@include media-breakpoint-down(sm) {
 			font-size: $core-font-size - 0.15;
 			li {
 				margin: 0 0.25rem;

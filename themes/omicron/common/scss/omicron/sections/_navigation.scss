@@ -3,7 +3,7 @@
     color: $navigation-text-color;
 
     &.accent-mobile {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			background: $accent-color-1 !important;
 		}
 	}
@@ -245,7 +245,7 @@
 		} 
 	}	
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}		
 	}	

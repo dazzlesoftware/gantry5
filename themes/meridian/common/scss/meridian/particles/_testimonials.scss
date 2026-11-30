@@ -40,7 +40,7 @@
     .g-testimonials-separator {
         width: 100%;
         text-align: center;
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 73%;
             margin: 0 auto;
         }
@@ -55,13 +55,13 @@
         font-size: $h5-font-size + 0.2;
         margin: 0 $content-padding * 2 $content-padding $content-padding * 2;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 80%;
             margin-left: auto;
             margin-right: auto;
         }
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 65%;
         }
     }
@@ -89,12 +89,12 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 80%;
             margin: 0 auto;
         }
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
 

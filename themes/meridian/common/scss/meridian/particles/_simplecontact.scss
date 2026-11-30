@@ -1,5 +1,5 @@
 .g-simplecontact-particle {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
     }
     li {
@@ -19,7 +19,7 @@
         flex-direction: row;
         justify-content: flex-start;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex-direction: column;
         }
     }

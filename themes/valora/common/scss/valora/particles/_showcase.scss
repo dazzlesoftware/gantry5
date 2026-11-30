@@ -7,7 +7,7 @@
 		    padding: 0 5px 0 0;
 		    width: 66.66667%;
 
-		    @include breakpoint(mobile-only) {
+		    @include media-breakpoint-down(md) {
 			float: none;
 			width: 100%;
 			padding: 5px;
@@ -19,7 +19,7 @@
 		width: 33.33333%;
 			padding: 0 15px;
 
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 			float: none;
 			width: 100%;
 			padding: 5px 5px 15px 5px;
@@ -32,7 +32,7 @@
 			line-height: 1.25em;
 			margin: 0;
 
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				font-size: 23.1px;
 			}
 
@@ -64,7 +64,7 @@
 		margin-left: 10px;
 		width: auto;
 
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			left: auto;
 			right: 0;
 		}

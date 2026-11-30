@@ -78,10 +78,10 @@
 // Booking Form Frontpage specific look
 .fp-showcase {
     margin-top: -20%;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         margin-top: 0;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-top: 0;
     }
 }
@@ -91,10 +91,10 @@
         padding: $content-padding - 1 $content-padding - 1 0 $content-padding - 1;
     }
     border-radius: $border-radius;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         border-radius: 0;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         border-radius: 0;
         width: 100%;
         flex: 0 100%;
@@ -105,26 +105,26 @@
 
     .g-bookingform-visible, .g-bookingform-hidden {
         display: flex;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex-flow: row wrap;
         }
 
         .g-bookingform-item {
             flex: 1 0 10rem;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0 0 100%;
             }
             & { margin-bottom: 0; }
         }
         .g-bookingform-spinner {
             flex: 0 0 10%;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0 0 100%;
             }
         }
         .g-bookingform-button1, .g-bookingform-button2, .g-bookingform-buttonback {
             flex: 0 0 auto;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0 0 100%;
             }
         }
@@ -145,7 +145,7 @@
     background: url('genesis-media://backgrounds/feature/img-05.jpg') no-repeat;
     background-size: cover;
     margin-bottom: $content-padding + $content-margin;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-bottom: 0;
     }
     & { display: flex; }
@@ -155,7 +155,7 @@
     .genesis-content {
         margin: 0 $content-margin;
         padding: 0 $content-padding;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin: $content-margin;
             padding: $content-padding;
         }
@@ -163,19 +163,19 @@
 
     .g-simplecontent-item-content-title {
         font-size: 2vw;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $h2-font-size - 0.5;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $h2-font-size;
         }
     }
     .g-simplecontent-item-leading-content {
         font-size: 1.2vw;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             display: none;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
     }
@@ -202,7 +202,7 @@
 }
 .fp-feature-simplemenu {
     .genesis-content {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             justify-content: center;
             display: flex;
         }
@@ -210,16 +210,16 @@
     .g-simplemenu-particle {
         .g-simplemenu {
             margin: 0 $content-padding * 2;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 margin: 0 $content-padding;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 0;
             }
         }
         & { display: flex; }
         & { justify-content: center; }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: block;
         }
         i {
@@ -238,7 +238,7 @@
             font-style: italic;
             font-weight: $font-weight-regular;
             font-size: $core-font-size + 0.5;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size + 0.2;
             }
         }
@@ -282,14 +282,14 @@
 .g-social-footer {
     text-align: right;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
     }
     .genesis-content {
         margin-left: 0;
         padding-left: 0;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-left: $content-margin;
             padding-left: $content-padding;
         }
@@ -313,10 +313,10 @@
         margin: 0;
         margin-right: $content-margin;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             display: none;
         }
     }
@@ -333,7 +333,7 @@
         margin-right: 0;
         padding-right: 0;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-right: $content-margin;
             padding-right: $content-padding;
         }
@@ -356,10 +356,10 @@
         font-weight: $font-weight-regular;
         color: $copyright-text-color;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             display: none;
         }
     }
@@ -381,7 +381,7 @@
         white-space: nowrap;
         a {
             font-size: $core-font-size + 0.15;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: 1.5vmax;
             }
             & { color: $copyright-text-color; }
@@ -414,7 +414,7 @@
             margin-right: 0;
             padding-left: 0;
             padding-right: 0;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: $content-margin;
                 padding: $content-padding;
             }

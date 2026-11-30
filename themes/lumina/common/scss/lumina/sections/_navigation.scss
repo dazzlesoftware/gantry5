@@ -58,10 +58,10 @@
   // Menu Styling
   .g-main-nav {
     margin-top: 0.5rem;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       margin-left: 5rem;
     }
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
       margin-left: 2.2rem;
     }
     & { font-family: get-font-family($font-family-default); }
@@ -72,13 +72,13 @@
       > li {
         margin: 0 0.5rem;
         margin-bottom: $content-padding + $content-margin;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
           margin: 0 0.2rem;
           margin-bottom: $content-padding + $content-margin;
         }
         > .g-menu-item-container {
           font-size: $core-font-size - 0.1;
-          @include breakpoint(tablet-range) {
+          @include media-breakpoint-only(md) {
             font-size: $core-font-size - 0.25;
           }
           & { color: fade-out($navigation-text-color, 0.55); }
@@ -185,7 +185,7 @@
     }
   }
   .g-menu-block {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       display: none;
     }
   }
@@ -213,7 +213,7 @@
         background: $accent-color-2;
       }
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       text-align: center !important;
     }
     .dir-rtl & {
@@ -224,7 +224,7 @@
 
 .g-offcanvas-toggle {
   display: none;
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     display: block;
   }
 }

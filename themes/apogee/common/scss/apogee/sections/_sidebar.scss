@@ -8,7 +8,7 @@
     color: $sidebar-color;
     height: 100%;
 
-    @include breakpoint(no-mobile) {
+    @include media-breakpoint-up(md) {
         @if $sidebar-position == fixed {
             position: fixed;
             width: inherit;

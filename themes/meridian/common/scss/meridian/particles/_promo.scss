@@ -20,7 +20,7 @@
    background-size: cover;
    background-repeat: no-repeat;
 
-   @include breakpoint(mobile-only) {
+   @include media-breakpoint-down(md) {
       min-height: 500px;
    }
    span.g-promo-headline {
@@ -47,7 +47,7 @@
    & { align-items: flex-start; }
    & { padding: $content-padding * 2; }
 
-   @include breakpoint(small-mobile-range) {
+   @include media-breakpoint-down(sm) {
       padding: $content-padding; 
    }
 }

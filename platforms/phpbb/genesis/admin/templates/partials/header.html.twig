@@ -9,7 +9,7 @@
 
             {% set settings_url = genesis.platform.settings %}
             {% set settings_key = genesis.platform.settings_key %}
-            <ul class="float-right">
+            <ul class="float-end">
                 <li {{ (location == 'configurations') ? 'class="active"' }}>
                     <a data-genesis-ajaxify=""
                        data-genesis-ajaxify-target="[data-genesis-content]"
@@ -43,7 +43,7 @@
                         {% set dev_mode = 'GENESIS_PLATFORM_DEVELOPMENT'|trans %}
                         <li data-g-devprod="{{ {0: dev_mode, 1: prod_mode}|json_encode|e('html_attr') }}">
                             <i class="fa fa-fw fa-wrench" aria-hidden="true"></i> <span class="devprod-mode">{{ genesis.global.production ? prod_mode : dev_mode }}</span>
-                            <div class="float-right">
+                            <div class="float-end">
                                 <span class="enabler" role="checkbox" aria-checked="{{ genesis.global.production ? 'true' : 'false'}}" tabindex="0" aria-label="{{ 'GENESIS_PLATFORM_PRODUCTION_MODE_ARIA_LABEL'|trans }}">
                                 <input type="hidden" name="production_mode" value="{{ genesis.global.production ? 1 : 0 }}">
                                     <span class="toggle"><span class="knob"></span></span>
@@ -52,7 +52,7 @@
                         </li>
                         <li data-g-admin-theme role="button" tabindex="0" aria-label="{{ 'GENESIS_PLATFORM_ADMIN_DARK_MODE'|trans }}">
                             <i class="fa fa-fw fa-moon" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_ADMIN_DARK_MODE'|trans }}</span>
-                            <div class="float-right">
+                            <div class="float-end">
                                 <span class="enabler" role="checkbox" aria-checked="false" tabindex="0">
                                     <input type="hidden" name="admin_color_mode" value="0">
                                     <span class="toggle"><span class="knob"></span></span>

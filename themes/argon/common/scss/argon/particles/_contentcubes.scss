@@ -8,7 +8,7 @@
         .cube-row {
             &.row {
                 &.image-position-right {
-                    @include breakpoint(no-mobile) {
+                    @include media-breakpoint-up(md) {
                         flex-flow: row-reverse wrap;
                     }
                 }
@@ -62,20 +62,20 @@
             padding: 6.5rem 0;
             margin: 0 auto;
 
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 padding: 4.6rem 0;
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 max-width: 18.5rem;
                 padding: 2.6rem 0;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 3rem 0;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 max-width: 14.5rem;
             }
 

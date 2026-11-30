@@ -14,7 +14,7 @@
     .fp-maintop {
         .genesis-content {
             padding: 100px;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                     padding: 25px;
             }
         }

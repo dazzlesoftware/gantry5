@@ -72,8 +72,8 @@ final class ThemeJavaScriptConsolidationTest extends TestCase
     public function testUniformParticlesResolveFromCoreWithoutThemeOverrides(): void
     {
         foreach (['button', 'progressbar', 'singlepagenav', 'tabimage'] as $particle) {
-            self::assertFileExists($this->root . '/engines/common/nucleus/particles/' . $particle . '.yaml');
-            self::assertFileExists($this->root . '/engines/common/nucleus/particles/' . $particle . '.html.twig');
+            self::assertFileExists($this->root . '/engines/common/genesis-core/particles/' . $particle . '.yaml');
+            self::assertFileExists($this->root . '/engines/common/genesis-core/particles/' . $particle . '.html.twig');
             self::assertSame([], glob($this->root . '/themes/*/common/particles/' . $particle . '.yaml'));
             self::assertSame([], glob($this->root . '/themes/*/common/particles/' . $particle . '.html.twig'));
         }

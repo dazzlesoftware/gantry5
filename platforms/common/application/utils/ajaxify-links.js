@@ -226,7 +226,7 @@ History.Adapter.bind(window, 'statechange', function() {
     }
 
     if (mainheader && Data.element && !Data.element.matches('a.menu-item, select.menu-select-wrap')) {
-        mainheader.querySelectorAll('.float-right li').forEach(function(item) { item.classList.remove('active'); });
+        mainheader.querySelectorAll('.float-end li').forEach(function(item) { item.classList.remove('active'); });
         if (Data.element.closest('#main-header')) {
             let headerItem = Data.element.closest('li');
             if (headerItem) { headerItem.classList.add('active'); }

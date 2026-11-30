@@ -2,11 +2,11 @@
 	background: $header-background;
 	color: $header-text-color;
 	.g-logo-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}	
 		.genesis-content {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin: 0;
 				padding: 0;
 			}			
@@ -38,16 +38,16 @@
 		> .col {
 			.container {
 				width: $breakpoints-large-desktop-container;
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					width: $breakpoints-desktop-container;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					width: $breakpoints-tablet-container;
 				}
-				@include breakpoint(large-mobile-range) {
+				@include media-breakpoint-only(sm) {
 					width: $breakpoints-large-mobile-container;
 				}
-				@include breakpoint(small-mobile-range) {
+				@include media-breakpoint-down(sm) {
 					width: $breakpoints-mobile-container;
 				}
 

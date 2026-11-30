@@ -21,7 +21,7 @@
             border-radius: 3px 3px 0 0;
             opacity: 1;
             color: #808080;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 8px;
             }    
             &:hover {
@@ -35,7 +35,7 @@
         margin: 0;
         background: $white;
         padding: 15px;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 15px 25px;
         }    
     }

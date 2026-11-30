@@ -23,7 +23,7 @@
             padding: 8px 18px;
             line-height: normal;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 8px 0px;
             }
 
@@ -68,7 +68,7 @@
     height: 100px;
     width: 100px;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin: 0 auto 25px auto;
     }
 

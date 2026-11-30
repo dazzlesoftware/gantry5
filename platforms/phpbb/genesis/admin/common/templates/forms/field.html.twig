@@ -27,7 +27,7 @@
         {% endif %}
         {% endblock %}
         {% block contents %}
-            <span class="settings-param-title float-left">
+            <span class="settings-param-title float-start">
                 {% block label %}
                     {% if field.description %}
                         {% set description = field.description|trans_key('GENESIS_FORM_FIELD', scope, name, 'DESC') %}

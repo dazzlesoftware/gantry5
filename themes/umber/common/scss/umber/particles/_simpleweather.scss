@@ -1,5 +1,5 @@
 .g-simpleweather {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         width: 100%;
         text-align: center;
     }

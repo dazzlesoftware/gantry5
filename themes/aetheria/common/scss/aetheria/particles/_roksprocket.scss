@@ -132,11 +132,11 @@
                 font-size: $core-font-size;
                 font-weight: normal;
                 margin: 1.5rem 0;
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     margin: 0.5rem 0;
                 }
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 .g-larger {
                     font-size: $core-font-size + 1;
                 }
@@ -174,7 +174,7 @@
     }
     .sprocket-padding {
         padding: $content-padding + 1.2;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: $content-padding + 0.5;
         }
     }
@@ -342,14 +342,14 @@
     .g-triangle {
         margin-top: -100px;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-top: 0;
     }
 }
 .fp-sprocket-features-stories {
     display: flex;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
     .genesis-content {
@@ -369,7 +369,7 @@
         flex-wrap: nowrap;
         flex-shrink: 0;
         flex-basis: 100%;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: block;
         }
     }
@@ -381,7 +381,7 @@
             & { font-weight: normal; }
             & { font-family: get-font-family($font-family-title); }
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             [class^="sprocket-features-index-"] {
                 .active {
                     img,
@@ -426,7 +426,7 @@
             font-size: $core-font-size;
             line-height: $core-line-height;
             margin: 1rem 0;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: none;
             }
         }
@@ -451,11 +451,11 @@
             overflow: hidden;
             li {
                 width: 120px;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 25%;
                 }
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 top: 0;
                 bottom: 0;
                 left: 0;
@@ -519,7 +519,7 @@
             padding-right: 0;
             margin: 0;
             line-height: $core-line-height;
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 padding-top: 1rem !important;
             }
         }
@@ -532,10 +532,10 @@
             font-size: $core-font-size + 0.05rem;
             line-height: $core-line-height - 0.2;
             text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.6);
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 display: none;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: none;
             }
         }
@@ -566,7 +566,7 @@
                         position: absolute;
                     }
                 }
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     width: 60px;
                     height: 20px;
                     line-height: 18px;
@@ -576,7 +576,7 @@
         .sprocket-features-pagination {
             left: 1rem;
             right: inherit;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 left: 1rem;
                 text-align: center;
                 bottom: 0;
@@ -588,7 +588,7 @@
                 height: 30px;
                 margin-bottom: 0.25rem;
                 color: $white;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 15px;
                     height: 15px;
                     display: inline-block;
@@ -613,61 +613,61 @@
 // Default RokSprocket Media
 
 // Grids
-@include breakpoint(tablet-range) {
+@include media-breakpoint-only(md) {
 .sprocket-grids-b-columns-3 > li, .sprocket-grids-b-columns-4 > li, .sprocket-grids-b-columns-5 > li, .sprocket-grids-b-columns-6 > li, .sprocket-grids-b-columns-7 > li, .sprocket-grids-b-columns-8 > li, .sprocket-grids-b-columns-9 > li, .sprocket-grids-b-columns-10 > li {width: 33.34%;}
 }
 
-@include breakpoint(large-mobile-range) {
+@include media-breakpoint-only(sm) {
 .sprocket-grids-b-columns-1 > li, .sprocket-grids-b-columns-2 > li, .sprocket-grids-b-columns-3 > li, .sprocket-grids-b-columns-4 > li, .sprocket-grids-b-columns-5 > li, .sprocket-grids-b-columns-6 > li, .sprocket-grids-b-columns-7 > li, .sprocket-grids-b-columns-8 > li, .sprocket-grids-b-columns-9 > li, .sprocket-grids-b-columns-10 > li {width: 100%;}
     .sprocket-grids-b-info {display: none;}
 }
 
-@include breakpoint(small-mobile-range) {
+@include media-breakpoint-down(sm) {
     .sprocket-grids-b-columns-1 > li, .sprocket-grids-b-columns-2 > li, .sprocket-grids-b-columns-3 > li, .sprocket-grids-b-columns-4 > li, .sprocket-grids-b-columns-5 > li, .sprocket-grids-b-columns-6 > li, .sprocket-grids-b-columns-7 > li, .sprocket-grids-b-columns-8 > li, .sprocket-grids-b-columns-9 > li, .sprocket-grids-b-columns-10 > li {width: 100%;}
     .sprocket-grids-b-content {text-align: center;}
     .sprocket-grids-b-info, .sprocket-grids-b-text {display: none;}
 }
 
 // Mosaic
-@include breakpoint(tablet-range) {
+@include media-breakpoint-only(md) {
 .sprocket-mosaic-columns-3 li, .sprocket-mosaic-columns-4 li, .sprocket-mosaic-columns-5 li, .sprocket-mosaic-columns-6 li, .sprocket-mosaic-g-columns-1 > li, .sprocket-mosaic-g-columns-2 > li, .sprocket-mosaic-g-columns-3 > li, .sprocket-mosaic-g-columns-4 > li, .sprocket-mosaic-g-columns-5 > li, .sprocket-mosaic-g-columns-6 > li {width: 33.34%;}
 }
 
-@include breakpoint(large-mobile-range) {
+@include media-breakpoint-only(sm) {
 .sprocket-mosaic-columns-1 li, .sprocket-mosaic-columns-2 li, .sprocket-mosaic-columns-3 li, .sprocket-mosaic-columns-4 li, .sprocket-mosaic-columns-5 li, .sprocket-mosaic-columns-6 li, .sprocket-mosaic-g-columns-1 > li, .sprocket-mosaic-g-columns-2 > li, .sprocket-mosaic-g-columns-3 > li, .sprocket-mosaic-g-columns-4 > li, .sprocket-mosaic-g-columns-5 > li, .sprocket-mosaic-g-columns-6 > li {width: 100%;}
     .sprocket-mosaic-g-info {display: none;}
 }
 
-@include breakpoint(small-mobile-range) {
+@include media-breakpoint-down(sm) {
     .sprocket-mosaic-columns-1 li, .sprocket-mosaic-columns-2 li, .sprocket-mosaic-columns-3 li, .sprocket-mosaic-columns-4 li, .sprocket-mosaic-columns-5 li, .sprocket-mosaic-columns-6 li, .sprocket-mosaic-g-columns-1 > li, .sprocket-mosaic-g-columns-2 > li, .sprocket-mosaic-g-columns-3 > li, .sprocket-mosaic-g-columns-4 > li, .sprocket-mosaic-g-columns-5 > li, .sprocket-mosaic-g-columns-6 > li {width: 100%;}
     .sprocket-mosaic-g-content {text-align: center;}
     .sprocket-mosaic-g-info, .sprocket-mosaic-g-tags, .sprocket-mosaic-g-text {display: none;}
 }
 
 // Quotes
-@include breakpoint(mobile-only) {
+@include media-breakpoint-down(md) {
     .sprocket-quotes .cols-1 > li, .sprocket-quotes .cols-2 > li, .sprocket-quotes .cols-3 > li, .sprocket-quotes .cols-4 > li {width: 100%;float: none;}
 }
 
 // Strips
-@include breakpoint(mobile-only) {
+@include media-breakpoint-down(md) {
     .sprocket-strips .cols-1 > li, .sprocket-strips .cols-2 > li, .sprocket-strips .cols-3 > li, .sprocket-strips .cols-4 > li, .sprocket-strips .cols-5 > li, .sprocket-strips .cols-6 > li, .sprocket-strips .cols-7 > li, .sprocket-strips .cols-8 > li, .sprocket-strips .cols-9 > li, .sprocket-strips .cols-10 > li, .sprocket-strips .cols-11 > li, .sprocket-strips .cols-12 > li {width: 98%;float: none;}
 }
 
-@include breakpoint(large-mobile-range) {
+@include media-breakpoint-only(sm) {
     .sprocket-strips-c-container .sprocket-strips-c-block, .sprocket-strips-p-container .sprocket-strips-p-block, .sprocket-strips-s-container .sprocket-strips-s-block {width: 50%;}
 }
 
-@include breakpoint(small-mobile-range) {
+@include media-breakpoint-down(sm) {
     .sprocket-strips-c-container .sprocket-strips-c-block, .sprocket-strips-p-container .sprocket-strips-p-block, .sprocket-strips-s-container .sprocket-strips-s-block {width: 100%;float: none;}
     .sprocket-strips-s-item img {width: auto;float: none;margin: 0;}
 }
 
 // Tables
-@include breakpoint(large-mobile-range) {
+@include media-breakpoint-only(sm) {
     .sprocket-tables-container .sprocket-tables-block {width: 50%;}
 }
 
-@include breakpoint(small-mobile-range) {
+@include media-breakpoint-down(sm) {
     .sprocket-tables-container .sprocket-tables-block {width: 100%;float: none;margin-bottom: 15px;}
 }

@@ -16,7 +16,7 @@
       display: flex;
       flex-flow: row nowrap;
       flex-wrap: none;
-      @include breakpoint(mobile-only) {
+      @include media-breakpoint-down(md) {
         flex-flow: row wrap;
         flex-wrap: wrap;
       }
@@ -64,13 +64,13 @@
         }
       }
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       margin-right: 0 !important;
       margin-left: 0 !important;
     }
   }
   .g-infolist-item-text {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       padding-top: 1rem;
     }
   }
@@ -80,7 +80,7 @@
     font-weight: $font-weight-regular;
     font-size: $core-font-size + 0.1;
     line-height: $core-line-height - 0.25;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       font-size: $core-font-size;
     }
   }
@@ -155,7 +155,7 @@
       }
     }
   }
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     &[class*="cols"] {
       .g-infolist-item {
         width: 96%;

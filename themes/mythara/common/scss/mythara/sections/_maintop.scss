@@ -5,10 +5,10 @@
 
 .fp-maintop {
 	.genesis-content {
-		@include breakpoint(large-desktop-range){
+		@include media-breakpoint-up(xl){
 			width: 60%;
 		}	
-		@include breakpoint(desktop-range){
+		@include media-breakpoint-only(lg){
 			width: 60%;
 		}	
 		& { margin: 35px auto 0; }
@@ -18,13 +18,13 @@
     	line-height: 160%;
     	margin-bottom: 0;
 
-		@include breakpoint(desktop-range) {
+		@include media-breakpoint-only(lg) {
 			font-size: 250%;
 		}
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			font-size: 200%;
 		}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			font-size: 160%;
 		}
 

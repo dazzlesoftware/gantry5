@@ -11,7 +11,7 @@ body {
 	.genesis-content {
 		margin: 0;
 		padding: 25px;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			padding: 15px 25px;
 		}
 		> .title {

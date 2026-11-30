@@ -2,7 +2,7 @@
     line-height: normal;
     white-space: nowrap;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
     }
 
@@ -10,7 +10,7 @@
         @include responsive-font($responsive-font-size, $core-font-size, false, false);
         & { border-radius: 2px; }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $core-font-size + 0.15;
         }
     }

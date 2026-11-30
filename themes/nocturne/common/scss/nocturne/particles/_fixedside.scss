@@ -37,7 +37,7 @@ $fixedside-position: 		left !default;
 		text-align: center;
 	}
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		display: none;
 	}	
 

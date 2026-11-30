@@ -21,7 +21,7 @@
 			}
 		}
 
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			margin-bottom: 20px;
 		}
 	}

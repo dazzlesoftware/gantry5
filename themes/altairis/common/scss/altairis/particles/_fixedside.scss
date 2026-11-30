@@ -11,26 +11,26 @@
     	right: 0;
 	} @else {
 		left: 0;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			top: 3.25rem;
 		}
 	}
 
-	@include breakpoint(tablet-range) {
+	@include media-breakpoint-only(md) {
 		width: $fixedside-width/1.5;
 	}
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		width: $fixedside-width/2;
 	}
 
 	// Container
 	.container {
 		width: $fixedside-width !important;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			width: $fixedside-width/1.5 !important;
 		}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			width: $fixedside-width/2 !important;
 		}
 	}
@@ -50,19 +50,19 @@
 				&:hover {
 					background: $accent-color-2;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					padding: ($content-margin + $content-padding)/2 0;
 				}
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					padding: ($content-margin + $content-padding)/2 0;
 				}
 			}
 			span {
 				font-size: $core-font-size + 0.5;
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					font-size: $core-font-size - 0.1;
 				}
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					font-size: $core-font-size - 0.2;
 				}
 			}

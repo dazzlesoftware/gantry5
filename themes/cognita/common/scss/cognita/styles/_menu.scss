@@ -20,7 +20,7 @@
 
 .g-main-nav {
     z-index: 20;
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         white-space: nowrap;
     }
 
@@ -41,7 +41,7 @@
                 @extend %item-container;
                 padding: 0 0.5rem;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     padding: $content-margin 0.35rem;
                 }
             }
@@ -241,7 +241,7 @@
     z-index: 19;
     display: none;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
 }

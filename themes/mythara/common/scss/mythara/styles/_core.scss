@@ -10,7 +10,7 @@ body {
 
 	.genesis-content {
 		padding: 60px 15px;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			padding: 30px 15px;
 		}
 	}

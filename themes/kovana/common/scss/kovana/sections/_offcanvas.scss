@@ -210,7 +210,7 @@
         width: 60%;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
         flex-direction: column;
 

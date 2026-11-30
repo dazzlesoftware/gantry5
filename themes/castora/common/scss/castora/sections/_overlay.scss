@@ -63,7 +63,7 @@
 	position: relative;
     z-index: 5;
 	padding: 1rem;
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		display: none;
 	}
 	.nav-toggle {
@@ -97,7 +97,7 @@
 	    padding: 10px 0px 16px 30px;
 	    position: absolute;
         right: 0;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
           right: 0.9rem;
         }
         .dir-rtl & {

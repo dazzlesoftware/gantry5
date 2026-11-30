@@ -140,7 +140,7 @@
         .g-imagegrid-item {
             width: 50%;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -150,11 +150,11 @@
         .g-imagegrid-item {
             width: 33.33333%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: 100%;
             }
         }
@@ -164,11 +164,11 @@
         .g-imagegrid-item {
             width: 25%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -178,14 +178,14 @@
         .g-imagegrid-item {
             width: 20%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 33.33333%;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50%;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: 100%;
             }
         }

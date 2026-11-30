@@ -6,7 +6,7 @@
         & { margin: 0 auto; }
         & { width: 60%; }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
         }
         span {

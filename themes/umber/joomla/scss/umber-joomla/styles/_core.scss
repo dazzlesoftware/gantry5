@@ -251,13 +251,13 @@ table.table-bordered {
                 color: $accent-color-1;
             }
         }
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             font-size: $core-font-size + 1.75;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $core-font-size + 1.5;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size + 1;
         }
     }
@@ -266,10 +266,10 @@ table.table-bordered {
 .blog p, .item-page p {
     font-size: $core-font-size + 0.15;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         font-size: $core-font-size + 0.1;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         font-size: $core-font-size;
     }
 }
@@ -286,10 +286,10 @@ dl.article-info {
         color: $base_text_color;
         font-size: $core-font-size;
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $core-font-size + 0.1;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size;
         }
 
@@ -375,10 +375,10 @@ p.readmore {
         font-size: $core-font-size + 0.5;
         padding-bottom: $content-padding * 2;
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $core-font-size + 0.25;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size;
         }
 

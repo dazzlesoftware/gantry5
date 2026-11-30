@@ -30,7 +30,7 @@
           width: 48%;
         }
         .g-testimonial-item {
-          @include breakpoint(mobile-only) {
+          @include media-breakpoint-down(md) {
             flex-basis: 100% !important;
             width: 100% !important;
           }

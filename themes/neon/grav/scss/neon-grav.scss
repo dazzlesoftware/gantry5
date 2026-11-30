@@ -4,8 +4,8 @@
 
 //-------------------------------------------
 
-// Load Nucleus Configuration Defaults
-@import "configuration/nucleus/base";
+// Load Genesis Core Configuration Defaults
+@import "configuration/genesis-core/base";
 
 // Load Grav Configuration Defaults
 @import "configuration/grav/base";
@@ -15,7 +15,7 @@
 
 //-------------------------------------------
 
-// Load Theme Variable Driven Nucleus Elements
+// Load Theme Variable Driven Genesis Core Elements
 @import "grav";
 
 //-------------------------------------------

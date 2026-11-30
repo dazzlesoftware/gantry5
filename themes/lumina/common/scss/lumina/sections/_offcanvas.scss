@@ -51,7 +51,7 @@
 	& { text-align: center; }
 	& { top: 0.2rem; }
 	& { left: 1.1rem; }
-  @include breakpoint(small-mobile-range) {
+  @include media-breakpoint-down(sm) {
     top: 0.2rem;
     left: 3rem;
   }
@@ -117,7 +117,7 @@
 	img {
 		margin-bottom: 1rem;
 	}
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		text-align: center;
 		.col {
 			flex: 0 0 auto;

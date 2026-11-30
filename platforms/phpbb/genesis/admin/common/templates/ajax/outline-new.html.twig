@@ -4,7 +4,7 @@
     <h4 id="g-modal-labelledby">{{ outline ? 'GENESIS_PLATFORM_CREATE_OUTLINE_FROM_X'|trans(outlines[outline]) : 'GENESIS_PLATFORM_CREATE_OUTLINE'|trans }}</h4>
     <div class="inner-params" id="g-modal-describedby">
         <div class="settings-param input-text">
-            <span class="settings-param-title float-left">
+            <span class="settings-param-title float-start">
                 <span data-tip="Outline Title" data-tip-place="top-right" aria-label="Outline Title" data-title="Outline Title">Title</span>
             </span>
             <div class="settings-param-field">
@@ -16,7 +16,7 @@
 
         {% if presets %}
         <div class="settings-param input-radios">
-            <span class="settings-param-title float-left">
+            <span class="settings-param-title float-start">
                 <span data-tip="Create from a Preset or from an Outline" data-tip-place="top-right" aria-label="Create from a Preset or from an Outline" data-title="Create from a Preset or from an Outline">Create From</span>
             </span>
             <div class="settings-param-field">
@@ -32,7 +32,7 @@
         </div>
 
         <div class="settings-param input-text g-create-from g-create-from-preset">
-            <span class="settings-param-title float-left">
+            <span class="settings-param-title float-start">
                 <span data-tip="Outline Preset" data-tip-place="top-right" aria-label="Outline Preset" data-title="Outline Preset">Preset</span>
             </span>
             <div class="settings-param-field">
@@ -52,7 +52,7 @@
         </div>
 
         <div class="settings-param input-text g-create-from g-create-from-outline" style="display: none;">
-            <span class="settings-param-title float-left">
+            <span class="settings-param-title float-start">
                 <span data-tip="Outline" data-tip-place="top-right" aria-label="Outline" data-title="Outline">Outline</span>
             </span>
             <div class="settings-param-field">
@@ -69,7 +69,7 @@
         {% endif %}
 
         <div class="settings-param input-multicheckbox g-create-from g-create-from-outline"{% if presets %} style="display: none;"{% endif %}>
-            <span class="settings-param-title float-left">
+            <span class="settings-param-title float-start">
                 <span data-tip="Inherit every Section and Children of the selected Outline. If left unchecked they will be cloned." data-tip-place="top-right" aria-label="Inherit every Section and Children of the selected Outline. If left unchecked they will be cloned." data-title="Inherit every Section and Children of the selected Outline. If left unchecked they will be cloned.">Inherit</span>
             </span>
             <div class="settings-param-field">

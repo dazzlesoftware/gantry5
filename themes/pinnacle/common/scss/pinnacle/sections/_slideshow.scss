@@ -21,7 +21,7 @@
       }
     .genesis-content {
       margin: $content-margin / 2;
-      @include breakpoint(mobile-only) {
+      @include media-breakpoint-down(md) {
         margin: ($content-margin / 2) ($content-margin * 2);
       }      
     }

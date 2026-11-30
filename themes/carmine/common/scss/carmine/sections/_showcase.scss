@@ -18,13 +18,13 @@
             margin: 0;
             padding: 0;
             height: 350px;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 height: 300px;
             }
         }
         .readon, .readon2 {
             width: 200px;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 80%;
                 margin-left: auto;
                 margin-right: auto;

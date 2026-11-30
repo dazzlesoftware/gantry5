@@ -23,7 +23,7 @@
     left: 0;
     top: 0;
     margin-top: -20vw;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       margin-top: -8vw;
     }
     & { pointer-events: none; }

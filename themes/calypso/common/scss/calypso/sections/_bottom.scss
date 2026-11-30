@@ -5,7 +5,7 @@
 	// Container
 	.container {
 		padding: ($content-margin + $content-padding)*2 0;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           padding-top: 2rem;
           padding-bottom: 2rem;
         } 		
@@ -27,7 +27,7 @@
 			&:last-child {
 				border-right: 0;
 			}
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				border: 0;
 			}
 		}
@@ -36,7 +36,7 @@
 			&:first-child {
 				border-left: 0;
 			}
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				border: 0;
 			}
 		}
@@ -53,7 +53,7 @@
 	// Title
     .g-title {
     	color: lighten($bottom-text-color, 50%);
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           margin-top: 1rem;
           margin-bottom: 0;
         }

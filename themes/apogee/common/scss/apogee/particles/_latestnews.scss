@@ -12,11 +12,11 @@
         display: flex;
         align-items: center;
         margin-bottom: $content-margin;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin: 0;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: block;
         }
 
@@ -26,7 +26,7 @@
             font-weight: $font-weight-bold;
             font-size: $core-font-size;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
         }
@@ -38,7 +38,7 @@
         margin: 0 (-1 * ($content-padding));
         overflow: visible !important;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin: 0 (-$content-padding);
         }
 
@@ -59,7 +59,7 @@
                 margin: $content-padding - .6;
                 transition: all 0.25s;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: $content-padding 0;
                 }
 
@@ -112,18 +112,18 @@
                                 right: 1rem;
                             }
 
-                            @include breakpoint(desktop-range) {
+                            @include media-breakpoint-only(lg) {
                                 font-size: $core-font-size + .2;
                                 bottom: 0;
                                 padding-bottom: $content-padding / 2;
                             }
 
-                            @include breakpoint(tablet-range) {
+                            @include media-breakpoint-only(md) {
                                 font-size: $core-font-size + .2;
                                 bottom: 0;
                             }
 
-                            @include breakpoint(small-mobile-range) {
+                            @include media-breakpoint-down(sm) {
                                 line-height: $core-line-height - .02;
                                 bottom: 0;
                             }
@@ -244,7 +244,7 @@
             .g-latestnews-grid-item,
             .g-latestnews-grid-sizer {
                 width: 50%;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -255,10 +255,10 @@
             .g-latestnews-grid-item,
             .g-latestnews-grid-sizer {
                 width: 33.3%;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -269,19 +269,19 @@
             .g-latestnews-grid-item,
             .g-latestnews-grid-sizer {
                 width: 25%;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 33.3%;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
 
                 &.photo-large {
                     width: 50%;
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         width: 50%;
                     }
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 100%;
                     }
                 }
@@ -293,10 +293,10 @@
             .g-latestnews-grid-item,
             .g-latestnews-grid-sizer {
                 width: 20%;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 33.3%;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }

@@ -42,27 +42,24 @@
         margin: auto;
         transform-style: preserve-3d;
 
-        @include breakpoint(very-large-desktop-range) {
-            width: $breakpoints-very-large-desktop-container;
-        }
 
-        @include breakpoint(large-desktop-range) {
+        @include media-breakpoint-up(xl) {
             width: $breakpoints-large-desktop-container;
         }
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             width: $breakpoints-desktop-container;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: ($breakpoints-tablet-container - 8rem);
         }
 
-        @include breakpoint(large-mobile-range) {
+        @include media-breakpoint-only(sm) {
             width: $breakpoints-large-mobile-container;
         }
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
     }
@@ -73,7 +70,7 @@
         justify-content: center;
         height: 100%;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             padding-top: 2.5rem;
         }
     }
@@ -83,7 +80,7 @@
         padding: $content-padding;
         text-align: center;
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding-top: 2.5rem;
         }
     }
@@ -95,18 +92,18 @@
         font-weight: $font-weight-medium;
         margin: ($content-margin * 2) ($content-margin * 2) $content-margin;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             font-size: 3rem;
             line-height: 3.875rem;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             margin-top: ($content-margin * 5);
             font-size: 2rem;
             line-height: 2.875rem;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-top: 0;
             font-size: 1.5rem;
             line-height: 2rem;
@@ -120,27 +117,27 @@
         line-height: $core-line-height - 0.5;
         font-weight: $font-weight-light;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             font-size: 1rem;
             line-height: 1.875rem;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding-bottom: 0;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
     }
 
     .g-swipercarousel-item-button {
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: 1rem 2.625rem;
             font-size: $core-font-size - 0.4;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
     }
@@ -174,15 +171,15 @@
     .swiper-pagination {
         bottom: 1.25rem;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             bottom: 1.25rem;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             bottom: 1rem;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             bottom: 0.5rem;
         }
     }
@@ -202,7 +199,7 @@
         }
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         .swiper-wrapper,
         .swiper-slide,
         .g-swipercarousel-item,
@@ -211,7 +208,7 @@
         }
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         .swiper-wrapper,
         .swiper-slide,
         .g-swipercarousel-item,

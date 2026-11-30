@@ -8,11 +8,11 @@
         align-items: center;
         margin-bottom: $content-padding;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin: 0;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: block;
         }
 
@@ -35,7 +35,7 @@
             background: transparent;
             font-weight: $font-weight-semibold;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 background: none;
                 color: $black;
                 border-color: transparent;
@@ -50,13 +50,13 @@
             text-decoration: underline;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
             padding: $content-margin - 0.2 $content-padding + 0.5;
         }
 
         &.selected {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: block;
             }
         }
@@ -84,7 +84,7 @@
         flex-wrap: wrap;
         overflow: visible !important;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin: 0 (-$content-padding);
         }
 
@@ -98,15 +98,11 @@
                     &::before {
                         font-size: $core-font-size * 6.4;
 
-                        @include breakpoint (tablet-range) {
+                        @include media-breakpoint-only(md) {
                             font-size: $core-font-size * 3.2;
                         }
 
-                        @include breakpoint (mobile-only) {
-                            font-size: $core-font-size * 3.2;
-                        }
-
-                        @include breakpoint (small-mobile-only) {
+                        @include media-breakpoint-down(md) {
                             font-size: $core-font-size * 3.2;
                         }
                     }
@@ -114,15 +110,11 @@
                     .g-mediaquotes-grid-item-description {
                         @include responsive-font($responsive-font-size + 1.5, $core-font-size + .3, false, false);
 
-                        @include breakpoint (tablet-range) {
+                        @include media-breakpoint-only(md) {
                             @include responsive-font($responsive-font-size + 0.5, $core-font-size + .3, false, false);
                         }
 
-                        @include breakpoint (mobile-only) {
-                            @include responsive-font($responsive-font-size + 0.5, $core-font-size + .3, false, false);
-                        }
-
-                        @include breakpoint (small-mobile-only) {
+                        @include media-breakpoint-down(md) {
                             @include responsive-font($responsive-font-size + 0.5, $core-font-size + .3, false, false);
                         }
                     }
@@ -152,7 +144,7 @@
                 margin: $content-padding;
                 transition: all 0.25s;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: $content-padding;
                 }
 
@@ -315,7 +307,7 @@
             .g-mediaquotes-grid-sizer {
                 width: 50%;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -327,20 +319,20 @@
             .g-mediaquotes-grid-sizer {
                 width: 33.3%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
 
                 &.quote-large {
                     width: 66.6%;
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         width: 50%;
                     }
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 100%;
                     }
                 }
@@ -353,11 +345,11 @@
             .g-mediaquotes-grid-sizer {
                 width: 25%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -369,11 +361,11 @@
             .g-mediaquotes-grid-sizer {
                 width: 20%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }

@@ -13,7 +13,7 @@ let paths;
 // They all execute the same command and it will be smart enough to know whether to install or update the deps
 if (process.argv.slice(2).join(',').match(/(-{1,2}update|-{1,2}up|-{1,2}install|-{1,2}inst|-{1,2}go|-{1,2}deps)/)) {
     gulp.task('default', function() {
-        paths = ['./', 'platforms/common', 'assets/common', 'engines/common/nucleus'];
+        paths = ['./', 'platforms/common', 'assets/common', 'engines/common/genesis-core'];
         var exec = require('child_process').exec, child;
         paths.forEach(function(path) {
             var nodes  = path.replace(/(\/$)/g, '') + '/' + 'node_modules',
@@ -69,17 +69,17 @@ paths = {
         { // admin
             in: './platforms/common/scss/admin.scss',
             out: './platforms/common/css-compiled/g-admin.css',
-            load: './engines/common/nucleus/scss'
+            load: './engines/common/genesis-core/scss'
         },
         { // admin - joomla
             in: './platforms/joomla/com_genesis/admin/scss/joomla-admin.scss',
             out: './platforms/joomla/com_genesis/admin/css-compiled/joomla-g-admin.css',
-            load: './engines/common/nucleus/scss'
+            load: './engines/common/genesis-core/scss'
         },
         { // admin - wordpress
             in: './platforms/wordpress/genesis/admin/scss/wordpress-admin.scss',
             out: './platforms/wordpress/genesis/admin/css-compiled/wordpress-g-admin.css',
-            load: './engines/common/nucleus/scss'
+            load: './engines/common/genesis-core/scss'
         },
         { // WordPress admin sidebar icon
             in: './assets/wordpress/scss/wordpress-admin-icon.scss',
@@ -88,26 +88,21 @@ paths = {
         { // admin - grav
             in: './platforms/grav/genesis/admin/scss/grav-admin.scss',
             out: './platforms/grav/genesis/admin/css-compiled/grav-g-admin.css',
-            load: './engines/common/nucleus/scss'
+            load: './engines/common/genesis-core/scss'
         },
-        { // nucleus
-            in: './engines/common/nucleus/scss/nucleus.scss',
-            out: './engines/common/nucleus/css-compiled/nucleus.css'
+        { // Genesis Core
+            in: './engines/common/genesis-core/scss/genesis-core.scss',
+            out: './engines/common/genesis-core/css-compiled/genesis-core.css'
         },
-        { // nucleus - joomla 3
-            in: './engines/joomla/nucleus/scss/joomla.scss',
-            out: './engines/joomla/nucleus/css-compiled/joomla.css',
-            load: './engines/common/nucleus/scss'
+        { // Genesis Core - Joomla
+            in: './engines/joomla/genesis-core/scss/joomla.scss',
+            out: './engines/joomla/genesis-core/css-compiled/joomla.css',
+            load: './engines/common/genesis-core/scss'
         },
-        { // bootstrap - joomla 4
-            in: './engines/joomla/nucleus/scss/bootstrap5.scss',
-            out: './engines/joomla/nucleus/css-compiled/bootstrap5.css',
-            load: './engines/common/nucleus/scss'
-        },
-        { // nucleus - wordpress
-            in: './engines/wordpress/nucleus/scss/wordpress.scss',
-            out: './engines/wordpress/nucleus/css-compiled/wordpress.css',
-            load: './engines/common/nucleus/scss'
+        { // Genesis Core - WordPress
+            in: './engines/wordpress/genesis-core/scss/wordpress.scss',
+            out: './engines/wordpress/genesis-core/css-compiled/wordpress.css',
+            load: './engines/common/genesis-core/scss'
         },
         { // shared Swiper carousel
             in: './assets/common/application/swiper.scss',

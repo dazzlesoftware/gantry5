@@ -19,7 +19,7 @@
     </div>
     <div class="g-modal-actions">
         {% if genesis.authorize('menu.edit', id, item.path) %}
-        {#<a class="button float-left">{{ 'GENESIS_PLATFORM_DEFAULTS'|trans }}</a>#}
+        {#<a class="button float-start">{{ 'GENESIS_PLATFORM_DEFAULTS'|trans }}</a>#}
         <button class="button button-primary" type="submit">{{ 'GENESIS_PLATFORM_APPLY'|trans }}</button>
         <button class="button button-primary" data-apply-and-save="">{{ 'GENESIS_PLATFORM_APPLY_SAVE'|trans }}</button>
         {% endif %}

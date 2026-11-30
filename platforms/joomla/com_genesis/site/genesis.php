@@ -123,4 +123,4 @@ $context = [
 ];
 
 // Render the particle.
-echo trim($theme->render('@nucleus/content/particle.html.twig', $context));
+echo trim($theme->render('@genesis-core/content/particle.html.twig', $context));

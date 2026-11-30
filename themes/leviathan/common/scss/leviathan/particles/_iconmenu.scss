@@ -1,7 +1,7 @@
 .g-iconmenu {
 	display: flex;
 	flex-flow: row wrap;	
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		margin: auto;
 		width: 50%;
 	}		
@@ -20,7 +20,7 @@
 		&:hover {
 			color: inherit;	
 		}		
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			border-right: 0;
 			padding: 0;
 		}		

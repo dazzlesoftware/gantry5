@@ -27,7 +27,7 @@ details:
 configuration:
   genesis:
     platform: joomla
-    engine: nucleus
+    engine: genesis-core
 
   theme:
     parent: tpl_celestia

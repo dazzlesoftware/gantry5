@@ -47,7 +47,7 @@ form#rokajaxsearch {
         background-color: darken($accent-color-1, 15%);
         text-shadow: none;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         body & {
             width: 95%;
         }

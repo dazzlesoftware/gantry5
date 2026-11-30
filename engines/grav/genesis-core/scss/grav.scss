@@ -1,0 +1,25 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+
+// Load Bourbon library
+
+//-------------------------------------------
+
+// Load Genesis Core Configuration Defaults
+@import "configuration/genesis-core/base";
+
+// Load Grav Configuration Defaults
+@import "configuration/grav/base";
+
+//-------------------------------------------
+
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+//-------------------------------------------
+
+// Load Alerts Highlighting
+@import "genesis-core/theme/alerts";
+
+// Load Grav Assets
+@import "grav/base";

@@ -177,13 +177,13 @@ table.table-bordered {
 				color: $accent-color-1;
 			}
 		}
-		@include breakpoint(desktop-range) {
+		@include media-breakpoint-only(lg) {
 			font-size: $core-font-size + 1.75;
 		}
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			font-size: $core-font-size + 1.5;
 		}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			font-size: $core-font-size + 1;
 		}
 	}

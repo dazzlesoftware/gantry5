@@ -6,7 +6,7 @@
     @include responsive-font($responsive-font-size + 1, $core-font-size + 0.5, false, false);
     & { box-shadow: none !important; }
     & { line-height: normal; }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-left: 2rem;
     }
 }

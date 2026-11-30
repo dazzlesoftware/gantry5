@@ -1,5 +1,5 @@
 #g-footer {
-	@media #{$media} and (max-width: #{$breakpoints-mobile-menu-breakpoint - 0.062}) {
+	@media all and (max-width: #{$breakpoints-mobile-menu-breakpoint - 0.062}) {
 		> .container > .row > [class*="col-"] {
 			flex: 0 0 100% !important;
 			width: 100% !important;
@@ -36,7 +36,7 @@
 	}
 	// Sample Sitemap
 	.g-sample-sitemap {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			.col {
 				flex: 0 0 auto;
 				width: 50% !important;

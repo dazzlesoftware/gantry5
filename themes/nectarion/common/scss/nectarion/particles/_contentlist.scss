@@ -11,7 +11,7 @@
 	}
 	.g-contentlist-text {
 		> .genesis-content {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				padding: $content-padding 0;
 			}
 		}
@@ -30,7 +30,7 @@
 		background-repeat: no-repeat;
 		background-size: cover;
 		background-position: center top;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			min-height: 15rem;
 			margin: 0 $content-margin;
 		}
@@ -132,7 +132,7 @@
 			    }
 			}
 		}
-		@include breakpoint(small-mobile-range) {
+		@include media-breakpoint-down(sm) {
 			&[class$="cols"] {
 				.g-listgrid-item {
 					width: 100%;

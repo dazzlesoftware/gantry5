@@ -207,7 +207,7 @@
 
     input:not(.settings-param-toggle):not(.g-keyvalue-input-key):not(.g-keyvalue-input-value):not([type="checkbox"]):not([type="radio"]), select, .collection-list ul, .g-colorpicker, .g-multi.g-selectize-control {
         width: 250px;
-        @include breakpoint(no-desktop) {
+        @include media-breakpoint-down(lg) {
             width: 100%;
         }
     }
@@ -221,10 +221,10 @@
         &.append, &.prepend {
             input {
                 width: 210px !important;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 100% !important;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100% !important;
                 }
             }
@@ -233,10 +233,10 @@
 
     .g-selectize-control.g-single {
         width: 250px !important;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 100% !important;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 92% !important;
         }
     }
@@ -314,7 +314,7 @@
 
     .settings-param {
         padding: 5px;
-        @include breakpoint(no-desktop) {
+        @include media-breakpoint-down(lg) {
             padding: 2px 5px;
             border: 0;
         }

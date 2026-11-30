@@ -3,11 +3,11 @@
     @include responsive-font($responsive-font-size + 0.3, $core-font-size + 0.2, false, false);
     & { box-shadow: none !important; }
     & { text-transform: lowercase; }
-    @include breakpoint (tablet-range){
+    @include media-breakpoint-only(md){
         padding-left: $content-margin * 2;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
         display: block;
         position: relative;

@@ -8,7 +8,7 @@
 		margin: 0;
 		padding: 10px;
 
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			padding: 0;
 		}
 	}
@@ -19,7 +19,7 @@
 		margin: 10px 10px 0 0;
 		padding-left: 0;
 
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			margin: 0;
    			padding: 15px;
 		}

@@ -11,17 +11,17 @@
     }
     .g-contenttabs-blocks {
         display: flex;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           flex-direction: column;
         }
         .g-contenttabs-block {
             border-radius: 1rem;
             padding: $content-padding + $content-margin;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
               padding: $content-padding;
             }
             & { margin-right: $content-margin - 0.3; }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               margin: 0;
               margin-bottom: $content-margin - 0.3;
             }
@@ -29,7 +29,7 @@
             & { flex-wrap: wrap; }
             & { justify-content: flex-start; }
             & { align-items: center; }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               display: block;
             }
             & { -ms-flex-direction: column; }
@@ -64,7 +64,7 @@
             .g-contenttabs-block-title {
                 font-weight: $font-weight-light;
                 font-size: $core-font-size + 2.5;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                   font-size: $core-font-size + 1.5;
                 }
             }
@@ -80,7 +80,7 @@
             .g-contenttabs-block-title {
                 font-weight: $font-weight-light;
                 font-size: $core-font-size + 2.5;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                   font-size: $core-font-size + 1.5;
                 }
             }
@@ -107,7 +107,7 @@
             margin-top: $content-padding * 3;
             padding-top: 3rem;
             -webkit-transform: translate3d(0px, 0px, 0px);
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 0rem;
                 margin-top: 1.5rem;
                 padding-top: 0.5rem;

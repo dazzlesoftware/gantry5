@@ -7,11 +7,11 @@
     		margin: 21px 0;
     		padding: 0;
 
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				margin: 21px 0 21px 35px;
 			}
 			
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin: 0 0 15px 0;
 				text-align: center;
 			}
@@ -63,7 +63,7 @@
 		font-family: get-font-family($font-family-alt2);
 		margin-right: 15px;
 
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			margin-right: 10px;
 		}
 
@@ -84,7 +84,7 @@
 						margin: 0 10px;
 						display: block;
 
-						@include breakpoint(tablet-range) {
+						@include media-breakpoint-only(md) {
 							margin: 0 8px;
 						}
 					}
@@ -217,7 +217,7 @@
 		} 
 	}	
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}		
 	}	

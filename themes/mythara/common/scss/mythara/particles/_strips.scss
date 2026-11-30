@@ -38,14 +38,11 @@
         background-repeat: no-repeat;
         background-position: 50% 100%;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             height: 285px;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             height: 225px;
-        }
-        @include breakpoint(mobile-range) {
-            height: auto;
         }
       }
     }
@@ -61,7 +58,7 @@
 	  flex-direction: column;
 	  justify-content: center;
 
-      @include breakpoint(large-mobile-range) {
+      @include media-breakpoint-only(sm) {
         padding-right: 5px;
         min-height: 90px;
       }
@@ -73,7 +70,7 @@
         margin-bottom: 0;
 		padding-top: 0;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           font-size: 0.85em;
           line-height: 1.55em;
         }
@@ -94,7 +91,7 @@
 	transform: translateX(-50%);
 	z-index: 20;
 
-      @include breakpoint(mobile-only) {
+      @include media-breakpoint-down(md) {
         display: none;
       }
 

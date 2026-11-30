@@ -1,5 +1,5 @@
 .g-blockcontent-header {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       margin-left: 0;
       margin-right: 0;
       padding-left: 0;
@@ -26,7 +26,7 @@
 .g-blockcontent-subcontent {
     margin: (-1 * ($content-margin + $content-padding));
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       margin: -$content-margin;
     }
 

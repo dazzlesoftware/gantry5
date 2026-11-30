@@ -21,7 +21,7 @@ html.genesis-dialog-open {
 
         .settings-block input:not(.settings-param-toggle):not(.g-keyvalue-input-key):not(.g-keyvalue-input-value):not([type="checkbox"]):not([type="radio"]), .settings-block select, .settings-block .collection-list ul, .settings-block .g-colorpicker, .settings-block .g-selectize-input {
             width: 250px;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 90% !important;
             }
         }
@@ -150,7 +150,7 @@ html.genesis-dialog-open {
             margin: 10px 1% !important;
         }*/
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             .settings-block {
                 width: 100% !important;
             }

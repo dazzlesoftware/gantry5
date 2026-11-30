@@ -139,7 +139,7 @@
     &.wiggle {
         position: relative;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             transform: translate(0, 0) !important;
         }
 
@@ -156,7 +156,7 @@
                 right: 2rem;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 top: 0;
                 left: 0;
                 transform: translate(0, 0) !important;
@@ -269,7 +269,7 @@
     &.wiggle {
         position: relative;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             transform: translate(0, 0) !important;
         }
 
@@ -286,7 +286,7 @@
                 right: 2rem;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 top: 0;
                 left: 0;
                 transform: translate(0, 0) !important;

@@ -13,11 +13,11 @@
 		}
 	}
 	.g-logo-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}
 		.genesis-content {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin: 0;
 				padding: 0;
 			}
@@ -28,12 +28,12 @@
 		font-family: get-font-family($font-family-alt2);
 		text-transform: uppercase;
 		font-weight: bold;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			margin: 0.5rem auto 0 auto;
 			text-align: center;
 		}
 		img {
-		    @include breakpoint(mobile-only) {
+		    @include media-breakpoint-down(md) {
 		        width: 100%;
 		        text-align: center;
 		    }
@@ -42,7 +42,7 @@
 	// Horizontal Menu
 	.g-menu-block {
 		> .genesis-content {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin-bottom: 0;
 			}
 		}
@@ -52,17 +52,17 @@
 		font-family: get-font-family($font-family-alt2);
 		text-transform: uppercase;
 		font-weight: bold;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}
 		li {
 			font-size: 0.8rem;
-			@include breakpoint(small-mobile-range) {
+			@include media-breakpoint-down(sm) {
 				font-size: 0.7rem;
 				margin: 0 0.25rem;
 			}
 			.g-style-preset2 &, .g-style-preset4 &, .g-style-preset6 & {
-				@include breakpoint(small-mobile-range) {
+				@include media-breakpoint-down(sm) {
 					font-size: 0.6rem;
 					margin: 0 0.05rem;
 				}
@@ -144,7 +144,7 @@
 			    span {
 					display: block;
 				}
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					display: none;
 				}
 		    }
@@ -154,7 +154,7 @@
 		.swiper-pagination {
 			bottom: 3%;
 			left: 45%;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				left: 35%;
 			}
 		}

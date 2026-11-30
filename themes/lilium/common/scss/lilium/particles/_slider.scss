@@ -19,7 +19,7 @@
                 z-index: 10;
                 top: -1rem;
                 pointer-events: none;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     display: none;
                 }
             }
@@ -88,7 +88,7 @@
                         .dir-rtl & {
                             transform: translate(-10px, -10px);
                         }
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             transform: translate(0, 0);
                         }
                     }

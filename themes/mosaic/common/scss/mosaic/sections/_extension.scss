@@ -21,7 +21,7 @@
         width: 80%;
         .form-field, .form-actions {
             display: inline-block;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: block;
             }
         }
@@ -48,7 +48,7 @@
             &.rt-secretkey-input {
                 width: 100px;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 5px auto;
                 height: 60px;
                 display: block;
@@ -74,7 +74,7 @@
 
         #form-login-username, #form-login-password, #form-login-submit {
             display: inline-block;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: block;
             }
         } 

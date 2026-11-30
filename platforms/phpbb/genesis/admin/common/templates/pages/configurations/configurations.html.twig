@@ -3,7 +3,7 @@
 {% block genesis %}
     <div id="configurations">
         <div class="menu-header">
-        <span class="float-right">
+        <span class="float-end">
             <button class="button button-back-to-conf" tabindex="0"
                     aria-label="{{ 'GENESIS_PLATFORM_BACK_SETUP'|trans }}"><i class="fa fa-fw fa-fw fa-arrow-left" aria-hidden="true"></i>
                 <span>{{ 'GENESIS_PLATFORM_BACK_SETUP'|trans }}</span></button>
@@ -51,7 +51,7 @@
                 {% set preset = genesis.outlines.layoutPreset(name) %}
                 <li class="card col admin-card-quarter">
                     <div class="page">
-                        <h4>{{ title }} <span class="float-right font-small">({{ 'GENESIS_PLATFORM_ID_X'|trans(name) }})</span></h4>
+                        <h4>{{ title }} <span class="float-end font-small">({{ 'GENESIS_PLATFORM_ID_X'|trans(name) }})</span></h4>
                         <div class="inner-params">
                             <img src="{{ url(preset.image|default('genesis-admin://images/layouts/default.png')) }}" />
                         </div>

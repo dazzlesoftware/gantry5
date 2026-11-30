@@ -2,7 +2,7 @@
     color: $slideshow-text-color;
     background-color: $slideshow-background;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         &.fp-slideshow {
             [data-aos] {
                 transition-duration: 0s !important;
@@ -13,7 +13,7 @@
     .swiper-container-horizontal {
          > .swiper-pagination-bullets {
             .swiper-pagination-bullet-active, .swiper-pagination-bullet {
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     background: $slideshow-text-color;
                 }
             }
@@ -21,7 +21,7 @@
         .navigation {
             .swiper-button-next,
             .swiper-button-prev {
-                @include breakpoint(no-mobile) {
+                @include media-breakpoint-up(md) {
                     color: $slideshow-text-color;
                 }
             }

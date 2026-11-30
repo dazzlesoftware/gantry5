@@ -7,7 +7,7 @@ cd /d "%REPOSITORY_ROOT%"
 call :cleanup "." || exit /b 1
 call :cleanup "assets\common" || exit /b 1
 call :cleanup "platforms\common" || exit /b 1
-call :cleanup "engines\common\nucleus" || exit /b 1
+call :cleanup "engines\common\genesis-core" || exit /b 1
 
 echo.
 echo All asset node_modules folders were removed successfully.

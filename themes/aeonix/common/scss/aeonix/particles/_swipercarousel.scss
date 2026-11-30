@@ -298,7 +298,7 @@
         .swiper-button-prev {
             left: 3rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 left: 2rem;
             }
 
@@ -311,7 +311,7 @@
         .swiper-button-next {
             right: 3rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 right: 2rem;
             }
 

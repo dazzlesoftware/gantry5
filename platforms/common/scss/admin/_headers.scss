@@ -59,7 +59,7 @@
                     padding: $content-padding;
                     color: $main-header-text;
                     transition: background 0.2s;
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         padding: $content-padding $content-padding - 0.3;
                     }
                     &:focus {
@@ -90,7 +90,7 @@
         background: darken($core-accent, 10%);
         border-radius: $core-border-radius;
         color: $white;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             margin-left: $content-padding - 0.3;
         }
 

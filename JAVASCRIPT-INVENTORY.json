@@ -119,7 +119,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -180,7 +180,7 @@
         "assets/common/application/main.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -320,7 +320,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -403,7 +403,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/alert.html.twig"
+        "engines/common/genesis-core/particles/alert.html.twig"
       ],
       "bytes": 939,
       "lines": 28,
@@ -434,7 +434,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/animatedheading.html.twig"
+        "engines/common/genesis-core/particles/animatedheading.html.twig"
       ],
       "bytes": 4505,
       "lines": 115,
@@ -469,7 +469,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/animatednumber.html.twig"
+        "engines/common/genesis-core/particles/animatednumber.html.twig"
       ],
       "bytes": 3309,
       "lines": 86,
@@ -507,7 +507,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/articlesscroller.html.twig"
+        "engines/common/genesis-core/particles/articlesscroller.html.twig"
       ],
       "bytes": 6783,
       "lines": 173,
@@ -548,7 +548,7 @@
       "entryPoint": false,
       "activeReferenceCount": 2,
       "consumers": [
-        "engines/common/nucleus/particles/audioplayer.html.twig",
+        "engines/common/genesis-core/particles/audioplayer.html.twig",
         "tests/php83/CoreAudioPlayerParticleTest.php"
       ],
       "bytes": 8887,
@@ -611,7 +611,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/blocknumber.html.twig"
+        "engines/common/genesis-core/particles/blocknumber.html.twig"
       ],
       "bytes": 1688,
       "lines": 46,
@@ -675,9 +675,9 @@
       "entryPoint": false,
       "activeReferenceCount": 3,
       "consumers": [
-        "engines/common/nucleus/particles/button.html.twig",
-        "engines/common/nucleus/particles/buttongroup.html.twig",
-        "engines/wordpress/nucleus/particles/loginform.html.twig"
+        "engines/common/genesis-core/particles/button.html.twig",
+        "engines/common/genesis-core/particles/buttongroup.html.twig",
+        "engines/wordpress/genesis-core/particles/loginform.html.twig"
       ],
       "bytes": 1588,
       "lines": 46,
@@ -707,7 +707,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/calendar.html.twig"
+        "engines/common/genesis-core/particles/calendar.html.twig"
       ],
       "bytes": 8082,
       "lines": 162,
@@ -846,7 +846,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/clients.html.twig"
+        "engines/common/genesis-core/particles/clients.html.twig"
       ],
       "bytes": 7037,
       "lines": 185,
@@ -976,7 +976,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/feature.html.twig"
+        "engines/common/genesis-core/particles/feature.html.twig"
       ],
       "bytes": 2897,
       "lines": 78,
@@ -1147,7 +1147,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/templates/page_head.html.twig"
+        "engines/common/genesis-core/templates/page_head.html.twig"
       ],
       "bytes": 1248481,
       "lines": 3039,
@@ -1196,7 +1196,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/templates/page_head.html.twig"
+        "engines/common/genesis-core/templates/page_head.html.twig"
       ],
       "bytes": 17731,
       "lines": 36,
@@ -1223,7 +1223,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/templates/page_head.html.twig"
+        "engines/common/genesis-core/templates/page_head.html.twig"
       ],
       "bytes": 1609877,
       "lines": 4716,
@@ -1275,7 +1275,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/templates/page_head.html.twig"
+        "engines/common/genesis-core/templates/page_head.html.twig"
       ],
       "bytes": 35192,
       "lines": 251,
@@ -1302,7 +1302,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/templates/page_head.html.twig"
+        "engines/common/genesis-core/templates/page_head.html.twig"
       ],
       "bytes": 1703440,
       "lines": 6433,
@@ -1354,7 +1354,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/templates/page_head.html.twig"
+        "engines/common/genesis-core/templates/page_head.html.twig"
       ],
       "bytes": 46448,
       "lines": 620,
@@ -1381,7 +1381,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/accordion.html.twig"
+        "engines/common/genesis-core/particles/accordion.html.twig"
       ],
       "bytes": 2772,
       "lines": 69,
@@ -1413,7 +1413,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/advancedprogressbar.html.twig"
+        "engines/common/genesis-core/particles/advancedprogressbar.html.twig"
       ],
       "bytes": 1427,
       "lines": 38,
@@ -1445,7 +1445,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/advancedtable.html.twig"
+        "engines/common/genesis-core/particles/advancedtable.html.twig"
       ],
       "bytes": 3378,
       "lines": 72,
@@ -1482,8 +1482,8 @@
       "entryPoint": false,
       "activeReferenceCount": 2,
       "consumers": [
-        "engines/common/nucleus/particles/contentcarousel.html.twig",
-        "engines/common/nucleus/particles/contentcarouselpro.html.twig"
+        "engines/common/genesis-core/particles/contentcarousel.html.twig",
+        "engines/common/genesis-core/particles/contentcarouselpro.html.twig"
       ],
       "bytes": 5397,
       "lines": 142,
@@ -1523,7 +1523,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/dynamictabs.html.twig"
+        "engines/common/genesis-core/particles/dynamictabs.html.twig"
       ],
       "bytes": 1928,
       "lines": 52,
@@ -1553,8 +1553,8 @@
       "entryPoint": false,
       "activeReferenceCount": 2,
       "consumers": [
-        "engines/common/nucleus/particles/flipbox.html.twig",
-        "engines/common/nucleus/particles/flipboxpro.html.twig"
+        "engines/common/genesis-core/particles/flipbox.html.twig",
+        "engines/common/genesis-core/particles/flipboxpro.html.twig"
       ],
       "bytes": 1236,
       "lines": 36,
@@ -1585,7 +1585,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/imagepopover.html.twig"
+        "engines/common/genesis-core/particles/imagepopover.html.twig"
       ],
       "bytes": 1967,
       "lines": 45,
@@ -1615,10 +1615,10 @@
       "entryPoint": false,
       "activeReferenceCount": 4,
       "consumers": [
-        "engines/common/nucleus/particles/image.html.twig",
-        "engines/common/nucleus/particles/imagelayouts.html.twig",
-        "engines/common/nucleus/particles/imageoverlay.html.twig",
-        "engines/common/nucleus/particles/instagramgallery.html.twig"
+        "engines/common/genesis-core/particles/image.html.twig",
+        "engines/common/genesis-core/particles/imagelayouts.html.twig",
+        "engines/common/genesis-core/particles/imageoverlay.html.twig",
+        "engines/common/genesis-core/particles/instagramgallery.html.twig"
       ],
       "bytes": 4282,
       "lines": 109,
@@ -1650,7 +1650,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/openstreetmap.html.twig"
+        "engines/common/genesis-core/particles/openstreetmap.html.twig"
       ],
       "bytes": 5502,
       "lines": 143,
@@ -1687,7 +1687,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/pieprogress.html.twig"
+        "engines/common/genesis-core/particles/pieprogress.html.twig"
       ],
       "bytes": 1954,
       "lines": 54,
@@ -1719,7 +1719,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/socialshare.html.twig"
+        "engines/common/genesis-core/particles/socialshare.html.twig"
       ],
       "bytes": 2503,
       "lines": 70,
@@ -1751,7 +1751,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/testimonialcarousel.html.twig"
+        "engines/common/genesis-core/particles/testimonialcarousel.html.twig"
       ],
       "bytes": 3175,
       "lines": 61,
@@ -1788,7 +1788,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/gmap.html.twig"
+        "engines/common/genesis-core/particles/gmap.html.twig"
       ],
       "bytes": 6324,
       "lines": 160,
@@ -1891,7 +1891,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/heading.html.twig"
+        "engines/common/genesis-core/particles/heading.html.twig"
       ],
       "bytes": 1741,
       "lines": 47,
@@ -2111,7 +2111,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/wordpress/nucleus/particles/loginform.html.twig"
+        "engines/wordpress/genesis-core/particles/loginform.html.twig"
       ],
       "bytes": 1980,
       "lines": 52,
@@ -2144,7 +2144,7 @@
       "consumers": [
         "assets/common/gulpfile.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/templates/page.html.twig",
+        "engines/common/genesis-core/templates/page.html.twig",
         "gulpfile.js",
         "platforms/common/gulpfile.js",
         "platforms/common/js/main.js",
@@ -2210,7 +2210,7 @@
       "entryPoint": false,
       "activeReferenceCount": 5,
       "consumers": [
-        "engines/common/nucleus/particles/modal.html.twig",
+        "engines/common/genesis-core/particles/modal.html.twig",
         "platforms/common/application/ui/index.js",
         "platforms/common/application/ui/togglers.js",
         "platforms/common/js/main.js",
@@ -2636,7 +2636,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/progressbar.html.twig"
+        "engines/common/genesis-core/particles/progressbar.html.twig"
       ],
       "bytes": 2713,
       "lines": 76,
@@ -2792,7 +2792,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/simplecounter.html.twig"
+        "engines/common/genesis-core/particles/simplecounter.html.twig"
       ],
       "bytes": 7863,
       "lines": 255,
@@ -3173,7 +3173,7 @@
       "activeReferenceCount": 196,
       "consumers": [
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/particles/swipercarousel.html.twig",
+        "engines/common/genesis-core/particles/swipercarousel.html.twig",
         "gulpfile.js",
         "themes/aeonix/common/particles/lists.html.twig",
         "themes/aeonix/common/particles/showcase.html.twig",
@@ -3551,7 +3551,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/teamcarousel.html.twig"
+        "engines/common/genesis-core/particles/teamcarousel.html.twig"
       ],
       "bytes": 6849,
       "lines": 179,
@@ -3665,7 +3665,7 @@
       "entryPoint": false,
       "activeReferenceCount": 1,
       "consumers": [
-        "engines/common/nucleus/particles/textblock.html.twig"
+        "engines/common/genesis-core/particles/textblock.html.twig"
       ],
       "bytes": 2073,
       "lines": 63,
@@ -3772,7 +3772,7 @@
       "entryPoint": false,
       "activeReferenceCount": 5,
       "consumers": [
-        "engines/common/nucleus/particles/video.html.twig",
+        "engines/common/genesis-core/particles/video.html.twig",
         "themes/bastion/common/particles/swipercarousel.html.twig",
         "themes/cognita/common/particles/videocarousel.html.twig",
         "themes/morphos/common/particles/swipercarousel.html.twig",
@@ -3884,7 +3884,7 @@
       }
     },
     {
-      "path": "engines/common/nucleus/gulpfile.js",
+      "path": "engines/common/genesis-core/gulpfile.js",
       "area": "build",
       "classification": "build_tool",
       "owner": "Genesis",
@@ -3956,7 +3956,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -4023,7 +4023,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
         "platforms/common/application/lm/blocks/section.js",
@@ -4114,7 +4114,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/lm/blocks/section.js",
@@ -4184,7 +4184,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -4577,7 +4577,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -4665,7 +4665,7 @@
       "entryPoint": false,
       "activeReferenceCount": 7,
       "consumers": [
-        "engines/grav/nucleus/particles/contentarray.html.twig",
+        "engines/grav/genesis-core/particles/contentarray.html.twig",
         "platforms/common/application/lm/blocks/index.js",
         "platforms/common/application/lm/blocks/position.js",
         "platforms/common/application/lm/blocks/spacer.js",
@@ -4969,7 +4969,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -5066,7 +5066,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -5385,7 +5385,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -5503,7 +5503,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -5567,7 +5567,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -5638,7 +5638,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -5699,7 +5699,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -5770,7 +5770,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -5835,7 +5835,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -5901,7 +5901,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -5957,7 +5957,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -6024,7 +6024,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -6097,7 +6097,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -6194,7 +6194,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -6269,7 +6269,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -6468,7 +6468,7 @@
         "assets/common/application/offcanvas/index.js",
         "assets/common/js/main.js",
         "bin/audit-javascript.mjs",
-        "engines/common/nucleus/package-lock.json",
+        "engines/common/genesis-core/package-lock.json",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
@@ -7553,9 +7553,9 @@
       "entryPoint": false,
       "activeReferenceCount": 23,
       "consumers": [
-        "engines/grav/nucleus/particles/contentarray.html.twig",
-        "engines/joomla/nucleus/particles/contentarray.html.twig",
-        "engines/wordpress/nucleus/particles/contentarray.html.twig",
+        "engines/grav/genesis-core/particles/contentarray.html.twig",
+        "engines/joomla/genesis-core/particles/contentarray.html.twig",
+        "engines/wordpress/genesis-core/particles/contentarray.html.twig",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
         "platforms/common/application/lm/index.js",

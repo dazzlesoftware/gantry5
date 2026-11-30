@@ -115,10 +115,10 @@
 
     .filtr-item {
         width: 33.3%;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 50%;
         }
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
 
@@ -179,14 +179,14 @@
 
             .g-product-container {
                 display: flex;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     flex-direction: column;
                 }
 
                 .g-product-actions {
                     justify-content: flex-start;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         flex-direction: column;
                     }
 
@@ -238,10 +238,10 @@
             padding: 10vw;
             padding-top: 5vw;
             display: flex;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 flex-direction: column;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex-direction: column;
             }
             .g-product-modal-img {
@@ -251,7 +251,7 @@
                     padding-right: 0;
                     padding-left: $content-padding;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: auto;
                     padding: 0;
                 }
@@ -280,7 +280,7 @@
                     }
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     padding-bottom: 3rem;
                 }
             }

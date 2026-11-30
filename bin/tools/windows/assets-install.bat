@@ -26,7 +26,7 @@ if errorlevel 1 (
 call :install "." || exit /b 1
 call :install "assets\common" || exit /b 1
 call :install "platforms\common" || exit /b 1
-call :install "engines\common\nucleus" || exit /b 1
+call :install "engines\common\genesis-core" || exit /b 1
 
 echo.
 echo All JavaScript and SCSS dependencies installed successfully.

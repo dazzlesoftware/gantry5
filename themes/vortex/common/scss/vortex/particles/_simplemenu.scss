@@ -2,17 +2,17 @@
     display: flex;
     justify-content: space-around;
 
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         padding: 0 ($content-padding * 2);
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex-direction: column;
         justify-content: space-between;
     }
 
     .g-simplemenu-container {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
         }
 
@@ -23,7 +23,7 @@
             @include responsive-font($responsive-font-size + 0.1, $core-font-size, false, false);
             & { font-weight: $font-weight-black; }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 0 0 ($content-margin * 2);
             }
         }
@@ -34,7 +34,7 @@
             font-weight: $font-weight-semibold;
             @include responsive-font($responsive-font-size + 0.2, $core-font-size, false, false);
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 0 0 ($content-margin * 2);
             }
 

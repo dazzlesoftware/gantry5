@@ -23,7 +23,7 @@
 		}
 
 		.g-swipercarousel-content, .g-swipercarousel-image-container {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 			    float: none;
 			width: 100%;
 			margin: auto;
@@ -42,14 +42,14 @@
 			border-radius: $base-border-radius;
 			transition: all 0.2s ease-in-out;
 
-			@include breakpoint(large-mobile-range) {
+			@include media-breakpoint-only(sm) {
 				width: 35px;
 			height: 35px;
 			line-height: 20px;
 			font-size: 1em;
 			}
 
-			@include breakpoint(small-mobile-range) {
+			@include media-breakpoint-down(sm) {
 				display: none;
 			}
 
@@ -88,7 +88,7 @@
 	      .swiper-button-prev {
 	        left: -100px;
 
-	        @include breakpoint(mobile-only) {
+	        @include media-breakpoint-down(md) {
 		right: 25px !important;
 	        }
 	        &:before {

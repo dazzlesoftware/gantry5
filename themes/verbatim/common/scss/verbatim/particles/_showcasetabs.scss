@@ -3,7 +3,7 @@
         .g-showcasetabs-content-wrapper-container {
             display: inline-block;
             width: 75%;
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 display: block;
                 width: 100%;
             }
@@ -39,7 +39,7 @@
             opacity: 0.6;
             transform: translate(-50%, -50%);
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: 0.9em;
             }
         }

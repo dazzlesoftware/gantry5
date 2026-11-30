@@ -25,12 +25,12 @@
     }
 
     .button {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             float: none;
         }
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
     }
 }
@@ -46,7 +46,7 @@
         padding: $content-padding;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
     }
 
@@ -60,7 +60,7 @@
         padding: $content-padding;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
     }
 }

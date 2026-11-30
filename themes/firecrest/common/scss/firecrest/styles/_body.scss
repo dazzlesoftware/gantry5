@@ -10,7 +10,7 @@ html {
             background-color: $pagesurround-background;
             margin: 3rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
                 margin: 0.5rem;
             }

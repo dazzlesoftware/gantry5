@@ -9,7 +9,7 @@ html {
         #g-page-surround {
             background-color: $pagesurround-background;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
             }
         }

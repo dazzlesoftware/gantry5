@@ -32,19 +32,19 @@
   font-family: get-font-family($font-family-promo);
   font-weight: $font-weight-bold;
   text-transform: uppercase;
-  @include breakpoint(desktop-range) {
+  @include media-breakpoint-only(lg) {
     font-size: $core-font-size + 2;
     line-height: $core-line-height - 0.65;
   }
-  @include breakpoint(tablet-range) {
+  @include media-breakpoint-only(md) {
     font-size: $core-font-size + 0.5;
     line-height: $core-line-height - 0.45;
   }
-  @include breakpoint(large-mobile-range) {
+  @include media-breakpoint-only(sm) {
     font-size: $core-font-size + 3.5;
     line-height: $core-line-height - 0.6;
   }
-  @include breakpoint(small-mobile-range) {
+  @include media-breakpoint-down(sm) {
     font-size: $core-font-size + 1;
     line-height: $core-line-height - 0.35;
   }
@@ -55,7 +55,7 @@
 }
 .g-animatedblock-body {
   padding: 0.5rem 1rem 0.75rem 1rem;
-  @include breakpoint(tablet-range) {
+  @include media-breakpoint-only(md) {
     padding: 0.25rem 1rem 0.5rem 1rem;
   }
 }
@@ -71,10 +71,10 @@
   a {
     font-weight: bold;
     color: $white;
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
       font-size: $core-font-size - 0.1;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       font-size: $core-font-size - 0.2;
     }
     &:hover {
@@ -85,10 +85,10 @@
 .g-animatedblock-desc {
   opacity: 0.75;
   margin: 0.6rem 0;
-  @include breakpoint(desktop-range) {
+  @include media-breakpoint-only(lg) {
     font-size: $core-font-size - 0.1;
   }
-  @include breakpoint(tablet-range) {
+  @include media-breakpoint-only(md) {
     font-size: $core-font-size - 0.2;
   }
 }
@@ -212,7 +212,7 @@
       }
     }
   }
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     &[class*="cols"] {
       .g-animatedblock-item {
         width: 96%;

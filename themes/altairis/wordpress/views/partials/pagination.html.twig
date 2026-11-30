@@ -17,7 +17,7 @@
 
         <ul class="pagination-list">
             {% if pagination.prev %}
-                <li class="pagination-list-item pagination-prev {{ pagination.prev.link|length ? '' : 'hide' }}">
+                <li class="pagination-list-item pagination-prev {{ pagination.prev.link|length ? '' : 'd-none' }}">
                     <a href="{{ pagination.prev.link }}" class="prev">{{ __('Prev', textdomain) }}</a>
                 </li>
             {% endif %}
@@ -33,7 +33,7 @@
             {% endfor %}
 
             {% if pagination.next %}
-                <li class="pagination-list-item pagination-next {{ pagination.next.link|length ? '' : 'hide' }}">
+                <li class="pagination-list-item pagination-next {{ pagination.next.link|length ? '' : 'd-none' }}">
                     <a href="{{ pagination.next.link }}" class="next">{{ __('Next', textdomain) }}</a>
                 </li>
             {% endif %}

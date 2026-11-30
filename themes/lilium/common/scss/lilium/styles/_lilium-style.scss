@@ -4,7 +4,7 @@
 
     .genesis-content.g-particle {
         height: 100%;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             height: 0;
         }
     }
@@ -29,7 +29,7 @@
 
 // Slideshow
 #g-slideshow.fp-slideshow {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         .g-swipercarousel-carousel {
             .swiper-slide {
                 .g-carousel-image-wrapper {
@@ -65,7 +65,7 @@
     .g-logo {
         display: block;
 
-        @include breakpoint(no-mobile) {
+        @include media-breakpoint-up(md) {
             position: absolute;
             bottom: 0;
 

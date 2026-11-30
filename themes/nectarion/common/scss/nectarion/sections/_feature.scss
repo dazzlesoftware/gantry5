@@ -108,7 +108,7 @@
         opacity: 0.65;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         .g-tabbedcards-layout {
             flex-direction: column;
         }
@@ -146,7 +146,7 @@
         width: 25%;
         margin: 1.25rem 1rem;
         padding: 5px 5px 5px 0 !important;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             float: none;
             width: 100%;
             text-align: center;
@@ -170,7 +170,7 @@
             font-weight: bold;
             font-size: 1.75rem;
             margin-left: -1px;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: 1.5rem;
             }
             &:hover {
@@ -225,20 +225,20 @@
                     font-weight: $font-weight-bold;
                     font-size: 1.5rem;
                     line-height: $core-line-height - 0.5;
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         font-size: 1.15rem;
                         line-height: $core-line-height - 0.35;
                     }
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         font-size: 1.25rem;
                         line-height: $core-line-height - 0.25;
                     }
                     .g-style-preset2 &, .g-style-preset4 &, .g-style-preset6 & {
                         font-size: 1.35rem;
-                        @include breakpoint(tablet-range) {
+                        @include media-breakpoint-only(md) {
                             font-size: 1rem;
                         }
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             font-size: 1.15rem;
                         }
                     }

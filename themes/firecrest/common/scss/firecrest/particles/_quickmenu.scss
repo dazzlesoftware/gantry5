@@ -2,11 +2,8 @@
     margin: 0 auto;
     padding: $content-padding * 2;
 
-    @include breakpoint(tablet) {
-        width: 100%;
-    }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         width: 100%;
     }
 
@@ -15,11 +12,11 @@
         .swiper-slide {
             padding: 0 $content-margin;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding: 0 ($content-margin + 0.2);
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0 ($content-margin * 1.5);
             }
 
@@ -30,7 +27,7 @@
                     padding-right: 0;
                     padding-left: $content-margin;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         padding-left: $content-margin * 1.5;
                     }
                 }

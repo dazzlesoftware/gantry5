@@ -32,7 +32,7 @@
       border-color: $accent-color-1;
     }
 
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
       bottom: 0.5rem;
       font-size: $core-font-size - 0.3;
     }
@@ -76,7 +76,7 @@
   position: relative;
   z-index: 2;
 
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     margin-right: 0 !important;
     margin-left: 0 !important;
   }
@@ -126,23 +126,23 @@
   inset: 0;
   transform-style: preserve-3d;
 
-  @include breakpoint(large-desktop-range) {
+  @include media-breakpoint-up(xl) {
     width: $breakpoints-large-desktop-container;
   }
 
-  @include breakpoint(desktop-range) {
+  @include media-breakpoint-only(lg) {
     width: $breakpoints-desktop-container;
   }
 
-  @include breakpoint(tablet-range) {
+  @include media-breakpoint-only(md) {
     width: $breakpoints-tablet-container;
   }
 
-  @include breakpoint(large-mobile-range) {
+  @include media-breakpoint-only(sm) {
     width: $breakpoints-large-mobile-container;
   }
 
-  @include breakpoint(small-mobile-range) {
+  @include media-breakpoint-down(sm) {
     width: 100%;
   }
 }
@@ -183,13 +183,13 @@
   padding-bottom: $content-padding * 2;
   margin-bottom: $content-margin;
 
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     display: none;
   }
 }
 
 .g-swipercarousel-item-button {
-  @include breakpoint(small-mobile-range) {
+  @include media-breakpoint-down(sm) {
     padding: 0.25rem 1rem;
     font-weight: $font-weight-regular;
     font-size: $core-font-size - 0.2;
@@ -206,7 +206,7 @@
     font-weight: $font-weight-regular;
     font-style: italic;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       display: block;
       padding-top: 2rem;
     }

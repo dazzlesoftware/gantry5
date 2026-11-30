@@ -1,0 +1,99 @@
+// Responsive visibility classes (Layout Manager vocabulary).
+//
+// hidden-{phone|tablet|desktop|large} hide an element on one device range
+// without forcing a display value elsewhere, and visible-* show it only on that
+// range. Bootstrap has no equivalent: its .d-{bp}-* utilities always set an
+// explicit display. Ranges come from $grid-breakpoints: phone < md,
+// tablet = md, desktop = lg (and up for hidden-/visible-desktop), large = xl+.
+
+// Visibility
+.visible-large,
+.visible-desktop,
+.visible-tablet,
+.visible-phone,
+.col.visible-large,
+.col.visible-desktop,
+.col.visible-tablet,
+.col.visible-phone {
+  display: none !important;
+}
+
+@include media-breakpoint-down(md) {
+  .visible-phone {
+    display: block !important;
+  }
+  .col.visible-phone {
+    display: block !important;
+  }
+}
+
+@include media-breakpoint-only(md) {
+  .visible-tablet {
+    display: block !important;
+  }
+  .col.visible-tablet {
+    display: block !important;
+  }
+}
+
+@include media-breakpoint-only(lg) {
+  .visible-desktop {
+    display: block !important;
+  }
+  .col.visible-desktop {
+    display: block !important;
+  }
+}
+
+@include media-breakpoint-up(xl) {
+  .visible-large {
+    display: block !important;
+  }
+  .col.visible-large {
+    display: block !important;
+  }
+  .visible-desktop {
+    display: block !important;
+  }
+  .col.visible-desktop {
+    display: block !important;
+  }
+}
+
+// Invisibility
+@include media-breakpoint-down(md) {
+  .hidden-phone {
+    display: none !important;
+  }
+}
+
+@include media-breakpoint-only(md) {
+  .hidden-tablet {
+    display: none !important;
+  }
+}
+
+@include media-breakpoint-only(lg) {
+  .hidden-desktop {
+    display: none !important;
+  }
+}
+
+@include media-breakpoint-up(xl) {
+  .hidden-large {
+    display: none !important;
+  }
+  .hidden-desktop {
+    display: none !important;
+  }
+}
+
+// Alignment
+@include media-breakpoint-down(md) {
+  .align-right {
+    text-align: inherit !important;
+  }
+  .align-left {
+    text-align: inherit !important;
+  }
+}

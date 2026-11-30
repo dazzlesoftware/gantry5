@@ -4,12 +4,12 @@
     .genesis-content.g-particle {
         height: 100%;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             padding-left: ($content-padding / 2);
             padding-right: ($content-padding / 2);
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: 0;
         }
     }
@@ -61,7 +61,7 @@ span.icon-vertical-menu {
     @include responsive-font($responsive-font-size - 0.2, $core-font-size - 0.1, false, false);
     & { font-weight: $font-weight-bold; }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         background: $black;
         position: fixed;
     }
@@ -80,7 +80,7 @@ span.icon-vertical-menu {
 .menu__level {
     position: absolute;
     top: 1rem;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         top: 0;
     }
     & { left: 0; }
@@ -103,7 +103,7 @@ span.icon-vertical-menu {
 .menu__item {
     display: block;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         text-align: left;
 
         .dir-rtl & {
@@ -120,25 +120,25 @@ span.icon-vertical-menu {
     -webkit-transition: color 0.1s;
     transition: color 0.1s;
 
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         padding: 0.8rem 0.5em;
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 0.8rem 0.5em;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0.8rem 2rem;
         text-align: left;
     }
 
     .dir-rtl & {
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             padding: 0.8rem 0.5em 0.8rem 1.5em;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: right;
         }
     }
@@ -153,7 +153,7 @@ span.icon-vertical-menu {
     padding: 0 0.75em;
     transform: translateY(-50%);
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         right: 1rem;
     }
 
@@ -162,7 +162,7 @@ span.icon-vertical-menu {
         right: auto;
         left: 0;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             left: 1rem;
         }
     }
@@ -319,11 +319,11 @@ span.icon-vertical-menu {
     position: relative;
     padding: 0 2.5em 0.5em;
 
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         padding: 0 1.5em 0.5em;
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 0 1.5em 0.5em;
     }
 }
@@ -438,7 +438,7 @@ span.icon-vertical-menu {
     }
 }
 
-@include breakpoint(mobile-only) {
+@include media-breakpoint-down(md) {
     .action--open,
     .action--close {
         display: block;

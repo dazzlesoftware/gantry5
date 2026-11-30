@@ -4,14 +4,14 @@
     .g-slider-slides {
         .g-slider-slides-slide {
             display: flex;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex-direction: column;
             }
             .g-slider-slides-content {
                 width: 40%;
                 margin-top: 10rem;
                 padding: 0 $content-padding * 4;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     padding: 0 $content-padding * 2;
                     width: 50%;
                 }
@@ -19,7 +19,7 @@
                     margin-right: ($content-margin + $content-padding);
                     margin-left: auto;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     z-index: 3;
                     text-align: center;
                     margin-top: $content-padding;
@@ -37,18 +37,18 @@
             }
             .g-slider-slides-image {
                 min-height: 500px;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     min-height: 300px;
                 }
                 & { width: 60%; }
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
                 & { background-size: cover; }
                 & { background-repeat: no-repeat; }
                 & { background-position: center; }
                 & { position: relative; }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                     position: absolute;
                 }
@@ -58,11 +58,11 @@
                     bottom: 0;
                     width: 100%;
                     height: 10vw;
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         height: 100%;
                     }
                     & { background: linear-gradient(to top, $slideshow-background 0%, rgba(15, 15, 15, 0) 50%); }
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         background-color: transparent !important;
                         background: linear-gradient(to top, $slideshow-background 0%, rgba(15, 15, 15, 0) 130%);
                     }
@@ -74,12 +74,12 @@
             width: 40%;
             position: absolute;
             top: 12rem;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
             & { left: 0; }
             & { padding-right: $content-padding; }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: none;
             }
             & { display: flex; }
@@ -106,7 +106,7 @@
         padding: 0 $content-padding * 3;
         position: relative;
         bottom: 0rem;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             bottom: 0rem;
             padding-top: $content-padding;
         }

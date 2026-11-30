@@ -19,7 +19,7 @@
     #g-footermain {
         border-bottom: 1px solid transparentize($white, 0.95);
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             .g-simplemenu-particle {
                 text-align: center;
 

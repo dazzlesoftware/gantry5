@@ -5,7 +5,7 @@
     .g-audioplayer-info {
         display: flex;
         flex-wrap: wrap;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: block;
         }
     }
@@ -15,11 +15,11 @@
             padding: 0;
             padding-left: $content-padding + $content-margin;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: 0;
             margin-bottom: $content-padding + $content-margin;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0;
             margin-bottom: $content-padding + $content-margin;
         }
@@ -27,10 +27,10 @@
             border-radius: 3px;
             min-width: 200px;
             max-width: 200px;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 100%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -53,7 +53,7 @@
         display: block;
         font-size: $core-font-size + 0.4;
         font-weight: $font-weight-medium;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           font-size: $core-font-size + 0.3;
         }
         ol {
@@ -84,18 +84,18 @@
     }
     .g-audioplayer-button {
         float: right;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             float: none;
         }
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             float: none;
         }
         .button {
             padding: 0.4rem 1.4rem;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 margin: 0;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 margin: 0;
             }
         }

@@ -1,12 +1,12 @@
 #g-offsidebar,
 #g-offsidebar .container {
-    @include breakpoint(large-desktop-range) {
+    @include media-breakpoint-up(xl) {
         width: $offsidebar-large-desktop-width !important;
     }
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         width: $offsidebar-desktop-width !important;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         width: $offsidebar-tablet-width !important;
     }
 }
@@ -61,7 +61,7 @@
     }
 
     // Hide this section on Mobile layout
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: none;
     }
 
@@ -256,7 +256,7 @@
     }
 
     .g-menu-block {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
     }
@@ -308,13 +308,13 @@
 .g-body-pushed {
     overflow: hidden;
     #g-page-surround {
-        @include breakpoint(large-desktop-range) {
+        @include media-breakpoint-up(xl) {
             transform: translateX($offsidebar-large-desktop-width);
         }
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             transform: translateX($offsidebar-desktop-width);
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             transform: translateX($offsidebar-tablet-width);
         }
     }
@@ -327,13 +327,13 @@
 
 .dir-rtl.g-body-pushed  {
     #g-page-surround {
-        @include breakpoint(large-desktop-range) {
+        @include media-breakpoint-up(xl) {
             transform: translateX(-$offsidebar-large-desktop-width);
         }
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             transform: translateX(-$offsidebar-desktop-width);
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             transform: translateX(-$offsidebar-tablet-width);
         }
 

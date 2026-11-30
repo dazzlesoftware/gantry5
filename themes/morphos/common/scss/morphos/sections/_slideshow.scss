@@ -15,13 +15,13 @@
         padding: 6rem 10%;
         padding-top: 18rem;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           padding: $content-padding;
         }
         .g-simplecontent-item-content-title {
             font-size: $core-font-size + 3.5;
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 font-size: $core-font-size + 1.5;
             }
         }

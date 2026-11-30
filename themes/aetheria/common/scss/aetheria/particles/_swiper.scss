@@ -11,13 +11,13 @@
         .g-swiper-desc {
             opacity: 0.5;
             margin: 1rem 0;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: none;
             }
         }
         .g-button-arrow {
             color: $accent-color-2;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 1rem 0 8rem 0;
             }
         }

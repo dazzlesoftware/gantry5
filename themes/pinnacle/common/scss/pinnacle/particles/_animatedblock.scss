@@ -16,10 +16,10 @@
 		left: 1rem;
 		font-size: 5rem;
 		line-height: 1;
-		@include breakpoint(desktop-range) {
+		@include media-breakpoint-only(lg) {
 			font-size: 3.5rem;
 		}
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			font-size: 2.5rem;
 		}
 	}
@@ -46,7 +46,7 @@
 			right: inherit;
 			left: 2rem;
 		}	
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			font-size: 2rem;
 			bottom: -0.25rem;
 		}			
@@ -115,7 +115,7 @@
 			transform: scale(1);
 		}		
 		.g-animatedblock-desc {
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				font-size: 0.85rem;
 			}	
 		}		
@@ -133,7 +133,7 @@
 					border: 2px solid darken($white, 15%);
 					color: darken($white, 15%) !important;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					padding: 0.5rem 1rem;
 				}				
 			}		
@@ -171,10 +171,10 @@
 			.g-animatedblock-desc {
 				transform: translateY(-330%);
 
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					transform: translateY(-250%);
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					transform: scale(0);
 				}				
 			}			

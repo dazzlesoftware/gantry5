@@ -4,7 +4,7 @@
 	// container
 	.container {
 		border-top: 1px solid $rule-color;
-		@include breakpoint(small-mobile-range) {
+		@include media-breakpoint-down(sm) {
 			text-align: center;
 		}		
 	}
@@ -19,7 +19,7 @@
 	.g-copyright > .genesis-content {
 		font-size: $core-font-size - 0.2;
 		line-height: 1.8;	
-		@include breakpoint(small-mobile-range) {
+		@include media-breakpoint-down(sm) {
 			padding: 0;
 		}			
 	}
@@ -31,11 +31,11 @@
 	}
 	// Horizontal Menu
 	.g-horizontalmenu li {
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			font-size: 0.75rem;
 			margin: 0 0.15rem;
 		}	
-		@include breakpoint(large-mobile-range) {
+		@include media-breakpoint-only(sm) {
 			font-size: 0.8rem;
 			margin: 0 0.25rem;
 		}				

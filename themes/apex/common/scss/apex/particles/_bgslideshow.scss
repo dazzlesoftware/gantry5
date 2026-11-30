@@ -136,12 +136,12 @@
     .fp-responsive & {
         padding-top: 16vw;
         padding-bottom: 13vw;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           padding-bottom: 5vw;
         }
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding-top: $content-padding;
         padding-bottom: $content-padding * 2;
     }
@@ -160,7 +160,7 @@
             @include responsive-font($responsive-font-size + 0.6, $core-font-size + 0.1, false, false);
             & { font-weight: $font-weight-semibold; }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               margin: $content-margin 0;
             }
         }
@@ -168,7 +168,7 @@
         .g-bgslideshow-slides-item-link .button {
             margin: 1rem 0 0.5rem 0;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               margin: 0.5rem 0 0.5rem 0;
             }
         }

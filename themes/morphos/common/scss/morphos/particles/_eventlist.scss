@@ -4,10 +4,10 @@
     justify-content: center;
     flex-wrap: wrap;
     flex-direction: row;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         flex-direction: column;
     }
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
         flex-direction: column;
     }
     & { border-bottom: 2px solid transparentize($black, 0.90); }
@@ -27,10 +27,10 @@
         }
         padding-top: $content-margin;
         padding-bottom: $content-margin;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: $content-margin 0;
         }
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             padding: $content-margin 0;
         }
         .g-eventlist-date-line1 {
@@ -45,10 +45,10 @@
     .g-eventlist-location {
         flex-grow: 1;
         display: flex;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             justify-content: center;
         }
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             justify-content: center;
         }
         & { line-height: $core-line-height - 0.3; }
@@ -78,10 +78,10 @@
     .g-eventlist-buttons {
         padding-top: $content-margin;
         padding-bottom: $content-margin;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             text-align: center;
         }
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             text-align: center;
         }
     }

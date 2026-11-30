@@ -6,11 +6,11 @@
 	@if $feature-background-image {
     	background: $feature-background url($feature-background-image) center no-repeat;
     	background-size: cover;
-    	@include breakpoint(tablet-range) {
+    	@include media-breakpoint-only(md) {
 			background-position: 30% center;
 			color: lighten($feature-text-color, 25%);
     	}	    	
-    	@include breakpoint(mobile-only) {
+    	@include media-breakpoint-down(md) {
 			background-position: 20% center;
 			color: lighten($feature-text-color, 25%);
     	}	    	
@@ -25,16 +25,16 @@
 	.g-overlay {
 		padding: 3rem;
 		background: linear-gradient(to right, rgba(0, 0, 0, 0.25), rgba($utility-background, 1)) repeat;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			background: transparent;
 		}		
 	}	
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		opacity: 0.9;
 	}
 	&:before {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			position: absolute;
 			content: "";
 			background: fade-out(darken($feature-background, 25%), 0.30);

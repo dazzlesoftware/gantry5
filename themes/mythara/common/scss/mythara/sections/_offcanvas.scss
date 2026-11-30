@@ -92,7 +92,7 @@
 
 // Preset Thumbnails
 .g-preset-thumbnails {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         img {
             margin-bottom: 1rem;
         }

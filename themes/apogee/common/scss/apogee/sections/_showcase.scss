@@ -3,12 +3,12 @@
     background: $showcase-background;
     position: relative;
 
-    @include breakpoint (mobile-only){
+    @include media-breakpoint-down(md){
         overflow: hidden;
     }
 
     .g-logo {
-        @include breakpoint (mobile-only){
+        @include media-breakpoint-down(md){
         height: 300px;
         overflow: hidden;
         }
@@ -23,7 +23,7 @@
             margin: $content-margin;
             position: absolute;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
                 padding-right: 0;
             }

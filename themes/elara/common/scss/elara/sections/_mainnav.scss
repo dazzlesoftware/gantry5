@@ -108,7 +108,7 @@
 .g-menu-overlay.g-menu-overlay-open {
     z-index: 19;
     display: none;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
 }

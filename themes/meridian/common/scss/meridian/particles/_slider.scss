@@ -2,10 +2,10 @@
     position: relative;
     z-index: 20;
     overflow: visible;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         background-color: $accent-color-3;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         background-color: $accent-color-3;
     }
 
@@ -26,7 +26,7 @@
             right: 3%;
         }
         width: 35%;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             position: relative;
             width: 100%;
             left: 0;
@@ -36,7 +36,7 @@
             }
             align-items: stretch;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             position: relative;
             width: 100%;
             left: 0;
@@ -49,10 +49,10 @@
 
         .g-slider-carousel-content-wrapper {
             padding: $content-padding * 2 + $content-margin;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding: $content-padding;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: $content-padding;
             } 
         }
@@ -97,17 +97,17 @@
         pointer-events: none;
         svg {
             width: 50%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 61%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 61%;
             }
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             bottom: 15rem;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             top: 1rem;
             svg {
                 width: 74%;
@@ -124,7 +124,7 @@
             right: 30%;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             left: 48% !important;
 
             .dir-rtl & {
@@ -157,11 +157,11 @@
             -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
             transition: opacity, 0.25s;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: 3rem;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: 3rem;
             }
 

@@ -15,19 +15,19 @@
 		&.layout-slideshow, [id^="g-swipercarousel-featuresslider-"] {
 			.sprocket-features-img-container, .g-swipercarousel-item-image {
 				height: min(70vh, 500px);
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					height: 450px;
 				}
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					height: 500px;
 				}
 			}
 			.sprocket-features-title, .g-swipercarousel-item-title {
 				padding-top: min(50vh, 320px);
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					padding-top: 320px;
 				}
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					padding-top: 280px;
 					width: 60%;
 					font-size: 1.35rem;
@@ -37,10 +37,10 @@
 			.sprocket-features-arrows .arrow, .swiper-navigation .swiper-button-prev, .swiper-navigation .swiper-button-next {
 				background: transparent;
 				top: min(50vh, 320px);
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					top: 320px;
 				}
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					top: 280px;
 				}
 			}

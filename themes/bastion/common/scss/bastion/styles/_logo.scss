@@ -5,7 +5,7 @@
     font-family: get-font-family($font-family-logo);
     line-height: $core-line-height + 1rem;
     
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
         display: block;
         position: relative;

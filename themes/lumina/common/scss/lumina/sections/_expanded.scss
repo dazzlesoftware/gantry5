@@ -25,7 +25,7 @@
       margin-right: 0;
       margin-left: 45px;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-right: 0;
     }
     .g-contenttabs-tab-title, .g-contenttabs-content-tag-text, .g-contenttabs-content-text {

@@ -36,7 +36,7 @@
             .g-swiper-container {
                 margin: 0 80px;
 
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     margin: 0;
                 }
             }
@@ -44,7 +44,7 @@
                 width: 60%;
                 padding: 0 15px;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                     padding: 0;
                 }
@@ -52,11 +52,11 @@
             .g-swipercarousel-image-container {
                 width: 40%;
 
-                @include breakpoint(large-desktop-range) {
+                @include media-breakpoint-up(xl) {
                     padding: 0 15px;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }

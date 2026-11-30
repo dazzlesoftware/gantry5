@@ -2,16 +2,16 @@
     #g-header {
         .genesis-content {
             padding: 1.5rem $content-padding;
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
                 padding: 1.5rem $content-padding;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 padding: 1rem $content-padding;
             }
         }
     }
     #g-copyright {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             .genesis-content {
                 text-align: center;
                 padding-bottom: 0;
@@ -33,7 +33,7 @@
         max-width: 32rem; 
         .form-actions {
             margin-top: $content-margin;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
         }
@@ -44,7 +44,7 @@
             }
         }
         .rememberme { 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 float: none;
                 display: block;
             }

@@ -13,7 +13,7 @@
             background-position: left;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           background-size: cover;
         }
     }
@@ -26,7 +26,7 @@
         padding-top: $content-padding * 3;
         padding-bottom: $content-padding;
         text-shadow: 1px 1px 6px transparentize($black, 0.50);
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           padding-top: $content-padding;
         }
     }
@@ -34,7 +34,7 @@
     .g-simplecontent-item-leading-content {
         width: 40%;
         text-shadow: 1px 1px 6px transparentize($black, 0.50);
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           width: 100%;
         }
     }

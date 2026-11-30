@@ -1,6 +1,6 @@
 .g-newsletter-particle {
     // General
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
 
         .g-title {
@@ -32,7 +32,7 @@
             font-size: $core-font-size;
             margin-top: ($content-margin * 2);
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 margin-right: 0;
                 margin-bottom: $content-padding / 2;
             }
@@ -63,7 +63,7 @@
                     color: fade-out($base-text-color, 0.5);
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin-bottom: 5px;
                 }
 
@@ -98,17 +98,17 @@
                 font-size: $core-font-size + 0.25;
                 border-radius: $border-radius;
 
-                @include breakpoint(desktop-range) {
+                @include media-breakpoint-only(lg) {
                     text-align: center;
                     width: 100%;
                 }
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     text-align: center;
                     width: 100%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -148,15 +148,15 @@
                 margin: auto;
             }
 
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 width: 50%;
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 65%;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -194,7 +194,7 @@
                     margin: 0;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     flex-direction: column;
                 }
             }
@@ -208,7 +208,7 @@
                 .g-newsletter-button {
                     margin: 0;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin: 1rem 0 0;
                     }
 
@@ -221,7 +221,7 @@
                 .g-newsletter-inputbox {
                     width: 65%;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 100%;
                     }
                 }
@@ -243,7 +243,7 @@
                 .g-newsletter-inputbox {
                     width: 65%;
 
-                    @include breakpoint(small-mobile-range) {
+                    @include media-breakpoint-down(sm) {
                         width: 55%;
                     }
                 }

@@ -26,12 +26,12 @@
             font-size: $core-font-size + 0.8;
             line-height: 3.5rem;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size + 1;
                 line-height: $core-line-height + 0.1;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size + 0.6;
                 line-height: $core-line-height + 0.1;
             }
@@ -50,7 +50,7 @@
     .g-content-array {
         padding-top: 7rem;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0 2rem 0;
         }
 

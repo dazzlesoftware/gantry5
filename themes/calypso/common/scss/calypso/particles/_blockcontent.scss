@@ -4,7 +4,7 @@
     font-size: $core-font-size + 1;
     font-weight: $font-weight-regular;
     line-height: $core-line-height - 0.25;
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
       font-size: $core-font-size + 0.75;
     }
     &:not(.g-blockcontent-headline) {

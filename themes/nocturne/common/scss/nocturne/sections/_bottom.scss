@@ -9,7 +9,7 @@
 			margin-top: 2rem;
 			.g-title {
 				color: darken($bottom-text-color, 50%);
-				@include breakpoint(small-mobile-range) {
+				@include media-breakpoint-down(sm) {
 					font-size: $core-font-size + 1;
 					margin-bottom: 1rem;
 				}				
@@ -25,7 +25,7 @@
 			    }	
 			}	
 			.g-gridcontent-6cols .g-gridcontent-item {
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					width: 33.33333%;
 				}				
 			}		
@@ -51,7 +51,7 @@
 			}
 		}
 		.g-gridcontent-title-desc {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				text-align: center;
 			}			
 		}		

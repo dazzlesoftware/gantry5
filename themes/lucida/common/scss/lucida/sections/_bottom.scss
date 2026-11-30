@@ -6,15 +6,15 @@
         width: 40%;
         margin: 0 auto;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             width: 70%;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 80%;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
         }
 

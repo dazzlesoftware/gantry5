@@ -19,13 +19,13 @@
 		font-family: get-font-family($font-family-promo);	
 		font-weight: $font-weight-ultrabold;
 		text-transform: uppercase;	
-	    @include breakpoint(desktop-range) {
+	    @include media-breakpoint-only(lg) {
 	    	font-size: $core-font-size + 0.5;
 	    }	
-	    @include breakpoint(tablet-range) {
+	    @include media-breakpoint-only(md) {
 	    	font-size: $core-font-size + 0.25;
 	    }
-	    @include breakpoint(mobile-only) {
+	    @include media-breakpoint-down(md) {
 	    	font-size: $core-font-size + 0.1;
 	    }	    		    	
 	}
@@ -34,13 +34,13 @@
 		font-size: $core-font-size + 3;
 		font-family: get-font-family($font-family-title);
 		font-weight: $font-weight-bold;
-	    @include breakpoint(desktop-range) {
+	    @include media-breakpoint-only(lg) {
 	    	font-size: $core-font-size + 2;
 	    }	
-	    @include breakpoint(tablet-range) {
+	    @include media-breakpoint-only(md) {
 	    	font-size: $core-font-size + 2;
 	    }
-	    @include breakpoint(mobile-only) {
+	    @include media-breakpoint-down(md) {
 	    	font-size: $core-font-size + 0.5;
 	    }			
 	}

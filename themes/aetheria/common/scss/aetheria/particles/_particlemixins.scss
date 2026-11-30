@@ -2,7 +2,7 @@
 @mixin g-swiper-title($font-size: $core-font-size + 1.25, $line-height: 2.75rem, $m-font-size: $core-font-size + 0.5, $m-line-height: 1.75rem) {
 	font-size: $font-size;
 	line-height: $line-height;
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		font-size: $m-font-size;
 		line-height: $m-line-height;
 	}
@@ -14,11 +14,11 @@
 	line-height: $line-height;
 	position: relative;
 	top: -0.3rem;
-	@include breakpoint(desktop-range) {
+	@include media-breakpoint-only(lg) {
 		font-size: $d-font-size;
 		line-height: $d-line-height;
 	}
-	@include breakpoint(tablet-range) {
+	@include media-breakpoint-only(md) {
 		font-size: $t-font-size;
 		line-height: $t-line-height;
 	}

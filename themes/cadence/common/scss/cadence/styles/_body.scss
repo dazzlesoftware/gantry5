@@ -30,7 +30,7 @@ html {
             padding-top: 5vw;
             padding-bottom: 5vw;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
             }
 

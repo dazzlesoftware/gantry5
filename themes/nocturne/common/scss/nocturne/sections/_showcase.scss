@@ -18,10 +18,10 @@
         .g-gridstatistic {
             width: 80%;
             margin: auto;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 100%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }                        
         }

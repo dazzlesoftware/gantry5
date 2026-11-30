@@ -43,16 +43,16 @@
             max-width: 50%;
             padding-bottom: 5px;
             font-size: 110px;
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
               font-size: 70px;
             }
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
               font-size: 80px;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               font-size: 70px;
             }
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
               font-size: 80px;
             }
             & { opacity: 0; }
@@ -109,10 +109,10 @@
     .g-imagegrid-4cols {
         .g-imagegrid-item {
             width: 25%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -120,10 +120,10 @@
     .g-imagegrid-5cols {
         .g-imagegrid-item {
             width: 20%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 33.33333%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50%;
             }
         }

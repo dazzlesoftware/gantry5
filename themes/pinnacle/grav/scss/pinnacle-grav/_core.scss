@@ -1,7 +1,7 @@
 #g-page-surround {
     #grav-login {
         .secondary-accent {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
 
@@ -18,7 +18,7 @@
             .rememberme {
                 padding-top: 12px;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     display: block;
                     float: none;
                 }

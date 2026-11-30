@@ -22,7 +22,7 @@
 .g-main-nav {
     z-index: 20;
 
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         white-space: nowrap;
     }
 
@@ -46,7 +46,7 @@
                 transition: all 0.2s ease-in-out;
                 top: 0;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     padding: $content-margin 0.35rem;
                 }
 
@@ -157,7 +157,7 @@
                 @extend %item-container;
                 color: $menustyle-sublevel-text-color !important;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     margin: $content-margin;
                 }
 
@@ -220,7 +220,7 @@
                 color: $menustyle-sublevel-text-color-active !important;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 color: $white !important;
 
                 &:hover {
@@ -266,7 +266,7 @@
     z-index: 19;
     display: none;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
 }

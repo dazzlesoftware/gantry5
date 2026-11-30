@@ -12,7 +12,7 @@
             background-position: left;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             background-size: auto 90%;
             background-position: right bottom;
 

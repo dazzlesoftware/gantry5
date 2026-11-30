@@ -10,7 +10,7 @@
 
         .g-simplecontent-item-content-title {
             padding-bottom: $content-padding * 2;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               padding: 0;
             }
         }

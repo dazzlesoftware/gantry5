@@ -8,7 +8,7 @@ let modal     = __module0.modal,
 
 // Preset column splits, all in Bootstrap's 12-column vocabulary. Matches
 // the row/column picker referenced from Genesis's admin design notes
-// (NUCLEUS_BOOTSTRAP_MIGRATION.md M3) - pick a split, get that many empty
+// (docs/architecture/genesis-core.md M3) - pick a split, get that many empty
 // (droppable) blocks pre-sized to it.
 const PRESETS = [
     [12],

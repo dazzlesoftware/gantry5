@@ -37,7 +37,7 @@
         margin-bottom: 2rem;
         font-size: $h5-font-size + 0.2;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-left: auto;
             margin-right: auto;
         }
@@ -61,12 +61,12 @@
             padding-right: $content-padding * .6;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 80%;
             margin: 0 auto;
         }
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
     }
@@ -87,7 +87,7 @@
             padding-right: $content-padding * .7;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             right: 10%;
 
             .dir-rtl & {

@@ -17,49 +17,49 @@
     }
     .g-mosaicgrid-2-col & {
         width: 50%;
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
     }
     .g-mosaicgrid-3-col & {
         width: 33.33333%;
-        @include breakpoint(large-mobile-range) {
+        @include media-breakpoint-only(sm) {
             width: 50%;
         }
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
     }
     .g-mosaicgrid-4-col & {
         width: 25%;
-        @include breakpoint(large-mobile-range) {
+        @include media-breakpoint-only(sm) {
             width: 50%;
         }
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
     }
     .g-mosaicgrid-5-col & {
         width: 20%;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 33.33333%;
         }
-        @include breakpoint(large-mobile-range) {
+        @include media-breakpoint-only(sm) {
             width: 50%;
         }
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
     }
     .g-mosaicgrid-6-col & {
         width: 16.66667%;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 33.33333%;
         }
-        @include breakpoint(large-mobile-range) {
+        @include media-breakpoint-only(sm) {
             width: 50%;
         }
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
     }

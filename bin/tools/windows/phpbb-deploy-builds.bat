@@ -33,7 +33,7 @@ echo ============================================================
 
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass ^
     -File "%~dp0phpbb-deploy-builds.ps1" ^
-    -RepositoryRoot "%REPOSITORY_ROOT%" ^
+    -RepositoryRoot "%REPOSITORY_ROOT%." ^
     -PhpbbRoot "%phpbb_root%" ^
     -BuildSuffix "%build_suffix%" ^
     -PhpExecutable "%php_executable%"

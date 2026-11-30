@@ -10,13 +10,13 @@
             margin-right: 0;
             margin-left: 0.5rem;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
     }
     .g-newsticker-innerwrap {
         width: 80%;
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 75%;
         }
     }
@@ -29,7 +29,7 @@
         span {
             .dir-rtl & {
                 display: inline-block;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     display: inline;
                 }
             }            

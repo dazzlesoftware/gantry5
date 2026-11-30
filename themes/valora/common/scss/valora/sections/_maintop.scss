@@ -7,7 +7,7 @@
 	.genesis-content {
 		margin: 10px 25px;
 
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			margin: 15px;
     		padding: 10px;
 		}
@@ -19,7 +19,7 @@
 		margin: 0;
     	padding: 10px 25px 10px 0;
 
-    	@include breakpoint(mobile-only) {
+    	@include media-breakpoint-down(md) {
     		padding: 0 15px 15px 15px;
     	}
 

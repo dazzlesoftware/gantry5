@@ -4,7 +4,7 @@
 
 	.fp-footer-a .rt-icon-badge {
 		padding-bottom: 100px;
-		@include breakpoint(small-mobile-range) {
+		@include media-breakpoint-down(sm) {
 			padding-bottom: 125px;
 		}
 	}

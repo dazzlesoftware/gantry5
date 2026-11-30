@@ -4,15 +4,15 @@
     position: relative;
     padding: $content-padding * 2;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: $content-padding * 1.5;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: $content-padding;
     }
 
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
         padding: 0;
     }
 

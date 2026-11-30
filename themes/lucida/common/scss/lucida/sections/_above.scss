@@ -21,26 +21,26 @@
     }
 
     .columns {
-        @include breakpoint(large-desktop-range) {
+        @include media-breakpoint-up(xl) {
             margin-top: 50%;
             transform: translateY(-50%);
         }
 
         &.left-column {
             text-align: right;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: left;
             }
         }
 
         &.right-column {
             text-align: left;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: left;
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-top: 0;
             transform: translate(0);
         }

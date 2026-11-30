@@ -12,11 +12,11 @@
             padding-right: 0;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           padding-right: 0;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
           padding-right: 0;
         }
 

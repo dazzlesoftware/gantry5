@@ -25,7 +25,7 @@
 	}
 
 	// Disable the Parallax on Mobile
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		background-position: top center !important;
 		background-size: cover;
 		background-repeat: no-repeat;

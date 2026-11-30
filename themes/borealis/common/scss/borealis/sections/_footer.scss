@@ -9,7 +9,7 @@
         }
     }
     .g-simplecontent, .g-simplemenu-particle  {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
         }
         .g-simplecontent-item-content-title, .g-simplemenu-container h6 {
@@ -30,7 +30,7 @@
         display: flex;
         margin-bottom: $content-margin;
         @include responsive-font($responsive-font-size + 0.1, $core-font-size, false, false);
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
         display: block;
         text-align: center;
         }

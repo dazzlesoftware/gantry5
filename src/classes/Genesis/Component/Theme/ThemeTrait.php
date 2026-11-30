@@ -809,7 +809,7 @@ trait ThemeTrait
         /** @var Document $document */
         $document = $genesis['document'];
         $document::push();
-        $html = trim($this->render("@nucleus/content/{$item->type}.html.twig", $context));
+        $html = trim($this->render("@genesis-core/content/{$item->type}.html.twig", $context));
         $content = $document::pop()->setContent($html);
 
         if (isset($file)) {

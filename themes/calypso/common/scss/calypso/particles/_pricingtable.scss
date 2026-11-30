@@ -31,7 +31,7 @@
         flex: auto 1 16.66667%;
         width: 16.66667%;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex: auto 1 100% !important;
         width: 100% !important;
     }
@@ -83,13 +83,13 @@
         text-transform: uppercase;
         line-height: $core-line-height - 0.5;
         padding: ($content-margin + $content-padding) $content-padding;
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             font-size: $core-font-size + 0.5;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $core-font-size + 0.25;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size + 0.1;
         }
     }
@@ -104,10 +104,10 @@
         font-weight: $font-weight-light;
         line-height: $core-line-height - 0.5;
         padding: 0 $content-padding;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $core-font-size + 1.5;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size + 1;
         }
     }

@@ -20,7 +20,7 @@
 
 .g-main-nav {
     z-index: 20;
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         white-space: nowrap;
     }
 
@@ -44,7 +44,7 @@
                 padding-bottom: 0.5rem;
                 border-radius: $border-radius;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     padding: $content-margin 0.35rem;
                 }
             }
@@ -232,7 +232,7 @@
     z-index: 19;
     display: none;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
 }

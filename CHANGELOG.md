@@ -1,3 +1,18 @@
+# Unreleased
+
+## Genesis Core
+
+1. [Common](#common)
+
+   1.
+
+      - Replaced the Nucleus engine with Genesis Core: `engines/*/genesis-core`, the `@genesis-core` Twig namespace, `genesis-core/…` SCSS imports, `engine: genesis-core` in theme manifests and the `genesis_core` Joomla package. No Nucleus aliases are kept.
+      - Made Bootstrap's `$grid-breakpoints` the only breakpoint definition, derived from each outline's Styles → Breakpoints settings, and replaced every `breakpoint()` mixin call with Bootstrap's `media-breakpoint-*` mixins.
+      - Moved responsive Bootstrap output (containers, `.col-{bp}-*` tiers and responsive utilities) into each theme's compiled stylesheet so it follows the outline's breakpoints. The static `genesis-core.css` now holds only breakpoint-independent Bootstrap and Genesis styles.
+      - Fixed page containers being capped at Bootstrap's default 1140px; containers now use the configured breakpoint widths.
+      - Removed the unused Joomla Bootstrap 5/Cassiopeia stylesheet build, the `.float-left`, `.float-right`, `.hide`, `.full-height`, `.visible-print` and `.hidden-print` aliases, and unused Nucleus functions and mixins.
+      - Documented the architecture and migration steps in `docs/architecture/genesis-core.md`.
+
 # 1.0.0
 
 ## 08/28/2026

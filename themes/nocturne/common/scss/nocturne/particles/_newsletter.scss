@@ -8,7 +8,7 @@
 	.g-newsletter-inputbox,
 	.g-newsletter-button {
 	    height: 50px;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			height: 40px;
 		}		    
 	}	
@@ -23,7 +23,7 @@
 		margin-right: 0.25rem;
 		vertical-align: top;
 		box-shadow: none;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			padding: 0.7rem 0.5rem;
 			width: 53%;
 		}			
@@ -32,7 +32,7 @@
 		width: 25%;
 		padding-left: inherit;
 		padding-right: inherit;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			width: 40%;
 		}		
 	}

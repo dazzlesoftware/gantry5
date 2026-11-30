@@ -4,7 +4,7 @@
     font-weight: $font-weight-bold;
 
     div[id^="copyright-"][id$="-particle"] {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
         }
 

@@ -99,7 +99,7 @@ class listener implements EventSubscriberInterface
         }
 
         try {
-            $rendered_page = $this->getTheme()->render('@nucleus/index.html.twig', [
+            $rendered_page = $this->getTheme()->render('@genesis-core/index.html.twig', [
                 'content' => $body,
                 'phpbb_head' => $head,
             ]);

@@ -21,7 +21,7 @@
 .g-main-nav {
     z-index: 20;
 
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         white-space: nowrap;
     }
 
@@ -41,7 +41,7 @@
                 transition: all 0.2s ease-in-out;
                 top: 0;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     padding: $content-margin 0.35rem;
                 }
 
@@ -118,7 +118,7 @@
             top: -27px;
 
             // TODO: FIX FOR THE TABLET VIEW - REMOVE IN NEXT THEME
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 top: -22px;
             }
         }
@@ -138,7 +138,7 @@
         border-radius: 10px;
 
         // TODO: FIX FOR THE TABLET VIEW - REMOVE IN NEXT THEME
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             &:before {
                 top: -35px !important;
                 border-top-width: 35px !important;
@@ -170,7 +170,7 @@
                 margin: ($content-margin * 1.5);
                 padding: $content-margin;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     margin: $content-margin;
                 }
 
@@ -235,7 +235,7 @@
                 color: $menustyle-sublevel-text-color-active !important;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 color: $white !important;
 
                 &:hover {
@@ -276,7 +276,7 @@
     z-index: 19;
     display: none;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
 }

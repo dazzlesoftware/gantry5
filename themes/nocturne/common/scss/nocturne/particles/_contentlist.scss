@@ -11,7 +11,7 @@
     }
     .g-contentlist-text {
         > .genesis-content {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: $content-padding 0;
             }
         }
@@ -30,7 +30,7 @@
         background-repeat: no-repeat;
         background-size: cover;
         background-position: center top;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             min-height: 15rem;
             margin: 0 $content-margin;
         }
@@ -87,7 +87,7 @@
                 position: absolute;
                 left: 0;
                 padding-top: 0.25rem;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     padding-top: 0;
                 }
                 .dir-rtl & {
@@ -99,7 +99,7 @@
         &.g-listgrid-2cols {
             .g-listgrid-item {
                 width: 50%;
-                @include breakpoint(no-mobile) {
+                @include media-breakpoint-up(md) {
                     &:last-child, &:nth-last-child(2) {
                         a {
                             border-bottom: 0;
@@ -111,7 +111,7 @@
         &.g-listgrid-3cols {
             .g-listgrid-item {
                 width: 33.33333%;
-                @include breakpoint(no-mobile) {
+                @include media-breakpoint-up(md) {
                     &:last-child, &:nth-last-child(2), &:nth-last-child(3) {
                         a {
                             border-bottom: 0;
@@ -123,7 +123,7 @@
         &.g-listgrid-4cols {
             .g-listgrid-item {
                 width: 25%;
-                @include breakpoint(no-mobile) {
+                @include media-breakpoint-up(md) {
                     &:last-child, &:nth-last-child(2), &:nth-last-child(3), &:nth-last-child(4) {
                         a {
                             border-bottom: 0;
@@ -135,7 +135,7 @@
         &.g-listgrid-5cols {
             .g-listgrid-item {
                 width: 20%;
-                @include breakpoint(no-mobile) {
+                @include media-breakpoint-up(md) {
                     &:last-child, &:nth-last-child(2), &:nth-last-child(3), &:nth-last-child(4), &:nth-last-child(5) {
                         a {
                             border-bottom: 0;
@@ -146,14 +146,14 @@
         }
         &[class$="cols"] {
             .g-listgrid-item {
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     &:last-child {
                         a {
                             border-bottom: 0;
                         }
                     }
                 }
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     width: 100%;
                 }
             }

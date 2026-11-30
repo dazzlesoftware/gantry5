@@ -11,7 +11,7 @@
             .col {
                 &:last-child {
                     .g-array-item {
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             margin-bottom: 0;
                         }
                     }
@@ -23,11 +23,11 @@
             border-bottom: 2px solid $border-color-light;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-bottom: 0;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             &:not(:first-child) {
                 .genesis-content {
                     padding-top: 2.5rem;

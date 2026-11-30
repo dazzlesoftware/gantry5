@@ -43,7 +43,7 @@ class Translator extends BaseTranslator
 
         if (null === $textdomain) {
             $textdomain = $theme->details()->get('configuration.theme.textdomain', false);
-            $enginedomain = $theme->details()->get('configuration.genesis.engine', 'nucleus');
+            $enginedomain = $theme->details()->get('configuration.genesis.engine', 'genesis-core');
         }
 
         // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText,WordPress.WP.I18n.NonSingularStringLiteralDomain -- Runtime translation values are intentional.

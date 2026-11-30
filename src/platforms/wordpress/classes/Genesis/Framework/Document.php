@@ -213,7 +213,7 @@ class Document extends HtmlDocument
 
     protected static function registerBootstrap5(): void
     {
-        // Bootstrap CSS is compiled into Nucleus and its JavaScript is bundled
+        // Bootstrap CSS is compiled into Genesis Core and its JavaScript is bundled
         // into the shared Genesis frontend asset.
     }
 

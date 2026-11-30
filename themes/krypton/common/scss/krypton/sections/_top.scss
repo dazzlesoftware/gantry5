@@ -21,7 +21,7 @@
 				left: 0;
 			}
 		}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}		
 	}
@@ -30,7 +30,7 @@
 			margin-right: 0;
 			padding-right: 0;
 			padding-top: 1.25rem;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin: 0;
 				padding: 0;
 			}	
@@ -43,7 +43,7 @@
 		}
 		.g-social {
 			text-align: right;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				text-align: center !important;
 			}	
 			.dir-rtl & {

@@ -1,4 +1,4 @@
-{% extends '@nucleus/partials/particle.html.twig' %}
+{% extends '@genesis-core/partials/particle.html.twig' %}
 
 {% set attr_extra = particle.extra|attribute_array %}
 
@@ -165,8 +165,8 @@
 
                 {% if total > limit.total and limit.pagination_buttons %}
                     <div class="g-contentshowcase-pagination">
-                        <button class="button float-left contentshowcase-button contentshowcase-pagination-button pagination-button-prev" data-id="{{ id }}" data-start="{{ max(0, start - limit.total) }}"{{ start - limit.total < 0 ? ' disabled' }}>Prev</button>
-                        <button class="button float-right contentshowcase-button contentshowcase-pagination-button pagination-button-next" data-id="{{ id }}" data-start="{{ start + limit.total }}"{{ start + limit.total >= total ? ' disabled' }}>Next</button>
+                        <button class="button float-start contentshowcase-button contentshowcase-pagination-button pagination-button-prev" data-id="{{ id }}" data-start="{{ max(0, start - limit.total) }}"{{ start - limit.total < 0 ? ' disabled' }}>Prev</button>
+                        <button class="button float-end contentshowcase-button contentshowcase-pagination-button pagination-button-next" data-id="{{ id }}" data-start="{{ start + limit.total }}"{{ start + limit.total >= total ? ' disabled' }}>Next</button>
                         <div class="clearfix"></div>
                     </div>
                 {% endif %}

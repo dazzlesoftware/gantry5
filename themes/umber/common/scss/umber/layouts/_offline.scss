@@ -5,12 +5,12 @@
     }
     #grav-login {
         max-width: 36rem;
-        @include breakpoint(mobile-only) { 
+        @include media-breakpoint-down(md) { 
             padding: 1rem 2rem 3rem 2rem;
         }    
         .form-actions {
             margin-top: $content-margin;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
         }
@@ -18,7 +18,7 @@
             text-transform: capitalize;
         }
         .rememberme { 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 float: none;
                 display: block;
             }

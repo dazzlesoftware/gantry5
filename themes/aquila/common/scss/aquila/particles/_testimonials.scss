@@ -44,7 +44,7 @@
             right: auto;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             right: 0;
 
             h2 {
@@ -57,7 +57,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
 
 
@@ -74,7 +74,7 @@
             .g-testimonials-element {
                 width: 50%;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -86,11 +86,11 @@
             .g-testimonials-element {
                 width: 33.3%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -102,22 +102,22 @@
             .g-testimonials-element {
                 width: 25%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
 
                 &.photo-large {
                     width: 50%;
 
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         width: 50%;
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 100%;
                     }
                 }
@@ -133,12 +133,12 @@
         margin-bottom: 2rem;
         font-size: $h5-font-size + 0.2;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 80%;
             margin-left: auto;
             margin-right: auto;
         }
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
     }
@@ -152,12 +152,12 @@
             padding-right: $content-padding * .6;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 80%;
             margin: 0 auto;
         }
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 100%;
         }
 

@@ -1,0 +1,101 @@
+// Genesis layout classes
+//
+// These names are the Layout Manager vocabulary: themes offer them as section
+// and block variations (theme.yaml section-variations / block-variations) and
+// saved layouts store them in `variations` and `class` values. They are not a
+// separate utility framework. Each one is implemented with Bootstrap 5
+// utilities, and several also apply to the particle wrapper
+// (.genesis-content) inside the section or block, which a single Bootstrap
+// utility cannot express.
+//
+// New markup should use Bootstrap utilities directly (.text-center, .m-0,
+// .p-0, .d-flex, .d-none, .float-start, ...).
+
+// Alignment variations.
+.center { @extend .text-center; }
+.align-right { @extend .text-end; }
+.align-left { @extend .text-start; }
+
+// Spacing variations: remove spacing from the section/block and its
+// particle wrappers.
+.nomarginall {
+    @extend .m-0;
+    .genesis-content { @extend .m-0; }
+}
+.nomargintop {
+    @extend .mt-0;
+    .genesis-content { @extend .mt-0; }
+}
+.nomarginbottom {
+    @extend .mb-0;
+    .genesis-content { @extend .mb-0; }
+}
+.nomarginleft {
+    @extend .ms-0;
+    .genesis-content { @extend .ms-0; }
+}
+.nomarginright {
+    @extend .me-0;
+    .genesis-content { @extend .me-0; }
+}
+
+.nopaddingall {
+    @extend .p-0;
+    .genesis-content { @extend .p-0; }
+}
+.nopaddingtop {
+    @extend .pt-0;
+    .genesis-content { @extend .pt-0; }
+}
+.nopaddingbottom {
+    @extend .pb-0;
+    .genesis-content { @extend .pb-0; }
+}
+.nopaddingleft {
+    @extend .ps-0;
+    .genesis-content { @extend .ps-0; }
+}
+.nopaddingright {
+    @extend .pe-0;
+    .genesis-content { @extend .pe-0; }
+}
+
+// Flushed sections and blocks: no wrapper spacing and full-width containers.
+.g-flushed {
+    @extend .p-0;
+
+    .genesis-content {
+        @extend .p-0;
+        @extend .m-0;
+    }
+
+    .container {
+        @extend .w-100;
+        max-width: none;
+    }
+}
+
+// Full-width row member (used by section layouts and admin cards).
+.full-width {
+    @extend .col-12;
+
+    .col {
+        @extend .col-12;
+    }
+}
+
+// Visibility state toggled by the front-end menu and offcanvas scripts.
+.hidden {
+    @extend .d-none;
+    @extend .invisible;
+}
+
+// Equal-height columns: the block becomes a flex container and its particle
+// wrappers stretch to fill it.
+.equal-height {
+    @extend .d-flex;
+
+    .genesis-content {
+        @extend .flex-fill;
+    }
+}

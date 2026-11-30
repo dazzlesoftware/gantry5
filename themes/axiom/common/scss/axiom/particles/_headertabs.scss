@@ -35,7 +35,7 @@
             z-index: 2;
             cursor: pointer;
             padding: 1.75rem;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding: 1rem;
             }
             & { margin: 0; }
@@ -58,7 +58,7 @@
                 display: block;
                 outline: none;
                 font-size: $core-font-size + 0.5;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     font-size: $core-font-size + 0.2;
                 }
                 & { font-weight: $font-weight-light; }

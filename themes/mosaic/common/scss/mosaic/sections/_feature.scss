@@ -6,7 +6,7 @@
 .photo-gallery .genesis-content {
 	margin: 10px 0;
 	padding: 15px 0;
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		margin: 0.625rem;
 	    padding: 0.938rem;
 	}

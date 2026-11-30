@@ -31,8 +31,8 @@ $root = dirname(__DIR__);
 require $root . '/' . $vendorAutoload;
 
 $enginePaths = [
-    $root . '/engines/common/nucleus/scss',
-    $root . "/engines/{$platform}/nucleus/scss",
+    $root . '/engines/common/genesis-core/scss',
+    $root . "/engines/{$platform}/genesis-core/scss",
 ];
 $themeDirectories = glob($root . '/themes/*', GLOB_ONLYDIR) ?: [];
 $failures = [];

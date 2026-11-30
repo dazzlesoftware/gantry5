@@ -8,11 +8,11 @@
         > .col {
             margin-top: -7.35rem !important;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 margin-top: -9.25rem !important;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin-top: -12rem !important;
             }
         }

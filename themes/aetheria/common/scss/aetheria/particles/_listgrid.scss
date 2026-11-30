@@ -26,14 +26,14 @@
 			width: 20%;
 		}	
 	}
-	@include breakpoint(large-mobile-range) {
+	@include media-breakpoint-only(sm) {
 		&[class$="cols"] {
 			.g-listgrid-item {
 				width: 100%;
 			}
 		}
 	}
-	@include breakpoint(small-mobile-range) {
+	@include media-breakpoint-down(sm) {
 		&[class$="cols"] {
 			.g-listgrid-item {
 				width: 100%;

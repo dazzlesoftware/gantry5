@@ -13,7 +13,7 @@
             right: auto;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 50%;
             bottom: 2rem;
             right: 6rem;
@@ -24,7 +24,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             position: relative;
             right: 4rem;
             width: 100%;
@@ -37,7 +37,7 @@
         }
 
         &[data-slider-carousel-nav="true"] {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0 4rem;
                 right: auto;
             }
@@ -118,7 +118,7 @@
                 right: 0;
                 opacity: 1;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   color: $accent-color-1;
                 }
 
@@ -156,7 +156,7 @@
                 left: auto;
                 right: -4rem;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   right: 4rem;
                 }
 
@@ -208,11 +208,11 @@
                 left: 0;
                 right: 0;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     top: 55%;
                 }
                 .button {
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         padding: 0.25rem 1.8rem;
                         padding-bottom: 0.65rem;
                     }

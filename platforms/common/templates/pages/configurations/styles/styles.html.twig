@@ -7,7 +7,7 @@
 <div id="styles">
     {% set stored_data = get_cookie('genesis-collapsed')|default(get_cookie('genesis-collapsed'))|default('{}')|json_decode %}
     <form method="post" action="{{ genesis.route('configurations', configuration, 'styles') }}">
-        <span class="float-right">
+        <span class="float-end">
             <a href="{{ genesis.route('configurations', configuration, 'styles/compile') }}"
                title="{{ 'GENESIS_PLATFORM_RECOMPILE_CSS'|trans }}"
                aria-label="{{ 'GENESIS_PLATFORM_RECOMPILE_CSS'|trans }}"
@@ -107,7 +107,7 @@
         {% endfor %}
 
         <div class="g-footer-actions">
-            <span class="float-right">
+            <span class="float-end">
                 <a href="{{ genesis.route('configurations', configuration, 'styles/compile') }}"
                    role="button"
                    title="{{ 'GENESIS_PLATFORM_RECOMPILE_CSS'|trans }}"

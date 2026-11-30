@@ -3,17 +3,17 @@
     font-weight: $font-weight-ultrabold;
     font-size: $core-font-size + 0.5;
 
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
         font-weight: $font-weight-bold;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
         display: block;
         position: relative;
         z-index: 1;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         text-align: center;
         display: block;
         position: relative;

@@ -6,7 +6,7 @@
         #g-loginform {
             width: 50%;
             margin: 0 auto;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               width: 80%;
             }
 
@@ -24,7 +24,7 @@
         #form-login {
             width: 50%;
             margin: 0 auto;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               width: 80%;
             }
 
@@ -41,7 +41,7 @@
         max-width: 32rem; 
         .form-actions {
             margin-top: $content-margin;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
         }
@@ -49,7 +49,7 @@
             text-transform: capitalize;
         }
         .rememberme { 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 float: none;
                 display: block;
             }

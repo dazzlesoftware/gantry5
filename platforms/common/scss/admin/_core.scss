@@ -49,7 +49,7 @@ body.g-prime {
 
     .col {
         position: relative;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex: 0 100%;
         }
     }
@@ -64,7 +64,7 @@ body.g-prime {
         box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         color: $core-text;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin: 0;
         }
     }
@@ -113,7 +113,7 @@ body.g-prime {
         column-count: 2;
         column-gap: 20px;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             column-count: 1;
         }
 

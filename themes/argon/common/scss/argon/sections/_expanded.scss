@@ -3,7 +3,7 @@
     color: $expanded-text-color;
     padding: $section-padding;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 0;
     }
 }

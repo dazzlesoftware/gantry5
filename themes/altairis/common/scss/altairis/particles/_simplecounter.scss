@@ -26,7 +26,7 @@
 		margin-bottom: 0.5rem;
 		color: $white;
 		background: linear-gradient(darken($accent-color-1, 10%) 0%, darken($accent-color-1, 10%) 50%, $accent-color-1 50%, $accent-color-1 100%);
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			font-size: 1.5rem;
 			width: 85px;
 			height: 50px;
@@ -35,7 +35,7 @@
 	}
 	.word {
 		text-transform: uppercase;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			font-size: 75%;
 		}
 	}

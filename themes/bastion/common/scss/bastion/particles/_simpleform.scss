@@ -9,7 +9,7 @@
             margin-left: $content-margin;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-bottom: $content-margin;
         }
 
@@ -18,7 +18,7 @@
             display: block;
         }
         &.g-simpleform-spinner {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -42,14 +42,14 @@
         label {
             margin-bottom: $content-margin;
             display: block;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: none;
             }
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-top: $content-padding - 1;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
         }
 

@@ -22,7 +22,7 @@
   .g-pricingtable-4-col & {
     flex: auto 1 25%;
     width: 25%;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       flex: auto 1 50%;
       width: 50%;
     }
@@ -35,7 +35,7 @@
     flex: auto 1 16.66667%;
     width: 16.66667%;
   }
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     flex: auto 1 100% !important;
     width: 100% !important;
   }
@@ -83,10 +83,10 @@
     font-weight: $font-weight-bold;
     line-height: $core-line-height - 0.5;
     padding: ($content-margin + $content-padding) 0;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       font-size: $core-font-size + 0.25;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       font-size: $core-font-size + 0.1;
     }
   }
@@ -100,13 +100,13 @@
     font-size: $core-font-size * 3;
     font-weight: $font-weight-light;
     line-height: $core-line-height - 0.5;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       font-size: $core-font-size + 1;
     }
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
       font-size: $core-font-size + 1.5;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       font-size: $core-font-size + 1;
     }
   }

@@ -13,7 +13,7 @@
     	left: 0;
     	padding: 0.25rem 0;
     	color: $accent-color-1;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}    	
 		&:hover {
@@ -49,7 +49,7 @@
 	.g-logo {
 	    display: block;
 	    margin: -5px 0;		
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: block;
 			width: 100%;
 			text-align: center;
@@ -59,7 +59,7 @@
 	// Social Icons
 	.g-social {
 		text-align: right;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}		
 		a {
@@ -89,10 +89,10 @@
 							padding-right: 0;
 							padding-left: 2.5rem;
 						}
-						@include breakpoint(desktop-range) {
+						@include media-breakpoint-only(lg) {
 							padding-right: 1.75rem;
 						}						
-						@include breakpoint(tablet-range) {
+						@include media-breakpoint-only(md) {
 							font-size: 0.75rem;
 							padding-right: 1rem;
 						}						
@@ -225,7 +225,7 @@
 		}
 	}	
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}		
 	}	

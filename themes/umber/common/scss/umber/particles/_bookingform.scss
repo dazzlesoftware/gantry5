@@ -10,17 +10,17 @@
             margin-left: $content-margin;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-bottom: $content-margin;
         }
 
         input[type="text"] {
             font-size: 1.1vw;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size;
             }
             & { color: lighten($base-text-color, 20%); }
@@ -30,7 +30,7 @@
             display: block;
         }
         &.g-bookingform-spinner {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -54,24 +54,24 @@
         label {
             margin-bottom: $content-margin;
             display: block;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: none;
             }
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-top: $content-padding - 1;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
         }
 
         .button {
             margin-bottom: 0;
             font-size: 1.1vw;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 font-size: $core-font-size;
             }

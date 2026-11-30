@@ -12,7 +12,7 @@
 
     // Simple Content
     .g-simplecontent {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
         }
 
@@ -24,7 +24,7 @@
             font-weight: $font-weight-bold;
             line-height: 1.5;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 0 0 ($content-margin * 2);
             }
         }

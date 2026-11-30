@@ -35,7 +35,7 @@
         &[data-testimonials-carousel-nav="true"] {
             padding: 0 3rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
             }
         }
@@ -48,7 +48,7 @@
             top: 0;
             left: 0;
             z-index: -1;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 position: relative;
                 text-align: center;
             }
@@ -64,7 +64,7 @@
                     color: $base-text-color;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     position: relative;
                     margin-top: $content-padding;
                 }
@@ -75,13 +75,13 @@
 
                 &.swiper-button-prev {
                     left: 0;
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin-right: $content-padding;
                     }
                 }
                 &.swiper-button-next {
                     right: 0;
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin-left: $content-padding;
                     }
                 }

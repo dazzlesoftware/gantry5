@@ -56,7 +56,7 @@ $fixedside-position: 		left !default;
 		text-align: center;
 	}
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		display: none;
 	}
 
@@ -71,7 +71,7 @@ $fixedside-position: 		left !default;
 		position: relative;
 		margin-bottom: 2rem;
 		transition: none;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			letter-spacing: 0;
 		}
 		img {
@@ -271,7 +271,7 @@ $fixedside-position: 		left !default;
 		}
 	}
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}
 	}
@@ -315,7 +315,7 @@ $fixedside-position: 		left !default;
 	}
 }
 
-@include breakpoint(no-mobile) {
+@include media-breakpoint-up(md) {
 	.g-offcanvas-toggle {
 		.dir-ltr & {
 			margin-left: ($fixedside-width - 7 )!important;
@@ -388,7 +388,7 @@ only screen and (min-width: $breakpoints-desktop-container) and
 	}
 }
 
-@include breakpoint(desktop-range) {
+@include media-breakpoint-only(lg) {
 	#g-header {
 		.g-carousel {
 			.swiper-slide-content {
@@ -398,7 +398,7 @@ only screen and (min-width: $breakpoints-desktop-container) and
 	}
 }
 
-@include breakpoint(tablet-range) {
+@include media-breakpoint-only(md) {
 	#g-header {
 		.g-vertical-slides .g-swiper-slide-content-title {
 		    font-size: $core-font-size + 1.15;

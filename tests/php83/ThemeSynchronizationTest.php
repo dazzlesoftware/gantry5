@@ -101,7 +101,7 @@ final class ThemeSynchronizationTest extends TestCase
             }
             self::assertTrue($usesWidth, $themeName . ' does not consume $menu-col-width');
 
-            $usesVisibility = str_contains($entry, '@import "nucleus/theme/menu-visibility";');
+            $usesVisibility = str_contains($entry, '@import "genesis-core/theme/menu-visibility";');
             if (!$usesVisibility) {
                 foreach ($widthConsumers as $path) {
                     $source = file_get_contents($path);

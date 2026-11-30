@@ -3,7 +3,7 @@
     opacity: 0;
 
 
-    @include breakpoint(desktop-only) {
+    @include media-breakpoint-up(lg) {
         margin: -2.1rem;
     }
 
@@ -20,7 +20,7 @@
         & { font-weight: $font-weight-light; }
         & { padding-right: $content-padding; }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
             padding-right: 0;
         }
@@ -37,7 +37,7 @@
             @include responsive-font($responsive-font-size + 1, $core-font-size, false, false);
             & { font-weight: $font-weight-regular; }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size + 0.5;
                 text-align: center;
                 padding-right: 0;
@@ -61,7 +61,7 @@
         margin: 0 (-1 * ($content-padding));
         overflow: visible !important;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin: 0 (-$content-padding);
         }
 
@@ -80,7 +80,7 @@
                 margin: $content-padding * .5;
                 transition: all 0.25s;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: $content-padding;
                 }
 
@@ -170,7 +170,7 @@
             .g-latestblogs-grid-sizer {
                 width: 50%;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -183,11 +183,11 @@
             .g-latestblogs-grid-sizer {
                 width: 33.3%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -200,22 +200,22 @@
             .g-latestblogs-grid-sizer {
                 width: 25%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
 
                 &.photo-large {
                     width: 50%;
 
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         width: 50%;
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 100%;
                     }
                 }
@@ -229,11 +229,11 @@
             .g-latestblogs-grid-sizer {
                 width: 20%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }

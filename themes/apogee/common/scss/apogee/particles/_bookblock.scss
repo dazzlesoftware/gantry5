@@ -1,5 +1,5 @@
 .bb-main-wrapper {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         height: auto !important;
     }
 }
@@ -55,7 +55,7 @@
 
             &.bb-nav-prev {
                 i {
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         transform: rotate(-90deg);
                     }
 
@@ -69,7 +69,7 @@
 
             &.bb-nav-next {
                 i {
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         transform: rotate(-90deg);
                     }
 
@@ -172,14 +172,14 @@
         line-height: $core-line-height;
         color: $accent-color-1;
 
-        @include breakpoint (mobile-only){
+        @include media-breakpoint-down(md){
             font-size: $core-font-size + 0.5;
         }
     }
 
     .bb-item-intro {
         font-size: $core-font-size + 0.2;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size + 0.1;
         }
         & { padding-bottom: $content-padding; }
@@ -221,7 +221,7 @@
 
         .bb-image-desc {
             font-size: $core-font-size + 0.2;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size + 0.1;
             }
             & { text-align: center; }
@@ -435,7 +435,7 @@
 
     height: 100%;
     background: $accent-color-1;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         width: 100%;
         float: none;
         height: 300px !important;
@@ -466,10 +466,10 @@
         float: right;
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 0 4vw;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         width: 100%;
         float: none;
         height: auto !important;

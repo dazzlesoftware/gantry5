@@ -1,4 +1,4 @@
-{% extends '@nucleus/partials/particle.html.twig' %}
+{% extends '@genesis-core/partials/particle.html.twig' %}
 {% block particle %}
     <div id="{{ id }}" class="g-slideshow swiper-container {{ particle.class|e }}" data-slideshow-id="{{ id }}"  data-slideshow-effect="{{ particle.effect }}" data-slideshow-autoplay="{% if particle.autoplay == "enabled" %}true{% else %}false{% endif %}" data-slideshow-loop="{% if particle.loop == "enabled" %}true{% else %}false{% endif %}" data-slideshow-timeout="{{ particle.autoplayTimeout }}" data-slideshow-speed="{{ particle.speed }}" data-slideshow-touchmove="{% if particle.touchmove == "enabled" %}true{% else %}false{% endif %}"
     data-slideshow-direction="{% if particle.direction == "horizontal" %}horizontal{% else %}vertical{% endif %}" {% if genesis.page.direction == 'rtl' %}dir="rtl"{% endif %}>

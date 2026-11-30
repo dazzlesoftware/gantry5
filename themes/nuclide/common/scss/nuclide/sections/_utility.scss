@@ -10,13 +10,13 @@
 			padding: 1rem 2rem;
 			width: 60%;
 			margin: 0 auto;
-      @include breakpoint(desktop-range) {
+      @include media-breakpoint-only(lg) {
     		width: 75%;
     	}
-      @include breakpoint(tablet-range) {
+      @include media-breakpoint-only(md) {
     		width: 85%;
     	}
-      @include breakpoint(mobile-only) {
+      @include media-breakpoint-down(md) {
     		width: 100%;
     	}
 			.g-tags li {
@@ -35,7 +35,7 @@
 				margin-top: 2rem;
 				padding: 2rem;
 				position: relative;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
       		padding: 2rem 0;
       	}
 				&:before {

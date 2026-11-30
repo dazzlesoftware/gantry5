@@ -503,7 +503,7 @@ INSERT INTO `#__extensions` (`package_id`, `name`, `type`, `element`, `folder`, 
 (@package_id,'plg_quickicon_genesis','plugin','genesis','quickicon',0,1,1,0,'','{}',''),
 (@package_id,'plg_genesis_preset','plugin','preset','genesis',0,1,1,0,'','{\"preset\":\"presets\",\"reset\":\"reset-settings\"}',''),
 (@package_id,'mod_genesis_particle','module','mod_genesis_particle','',0,1,0,0,'','{\"cache\":\"1\",\"cache_time\":\"900\",\"cachemode\":\"static\"}',''),
-(@package_id,'genesis_nucleus','file','genesis_nucleus','',0,1,0,0,'','{}',''),
+(@package_id,'genesis_core','file','genesis_core','',0,1,0,0,'','{}',''),
 (@package_id,'com_genesis','component','com_genesis','',1,1,0,0,'','{}',''),
 (@package_id,'Genesis Framework','library','genesis','',0,1,1,0,'','{}','');
 

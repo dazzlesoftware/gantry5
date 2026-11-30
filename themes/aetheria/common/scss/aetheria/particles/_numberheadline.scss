@@ -46,7 +46,7 @@
         left: (-1 * ($content-padding));
         right: (-1 * ($content-padding));
     }
-	@include breakpoint(tablet-range) {
+	@include media-breakpoint-only(md) {
 		margin: 0 -0.5rem -0.5rem;
 		padding: 0 0.5rem;
 	}
@@ -59,7 +59,7 @@
 .g-numberheadline {
 	.g-numberheadline-block {
 		padding: 1.2rem;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			padding: 0.5rem;
 		}
 	}

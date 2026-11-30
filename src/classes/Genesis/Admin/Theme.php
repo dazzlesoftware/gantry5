@@ -79,7 +79,7 @@ class Theme extends AbstractTheme
         /** @var UniformResourceLocator $locator */
         $locator = $genesis['locator'];
 
-        $nucleus = $patform->getEnginePaths('nucleus')[''];
+        $enginePaths = $patform->getEnginePaths('genesis-core')[''];
         if (strpos($this->path, '://') !== false) {
             $relpath = $this->path;
         } else {
@@ -88,7 +88,7 @@ class Theme extends AbstractTheme
         $patform->set(
             'streams.genesis-admin.prefixes', [
                 ''        => ['genesis-theme://admin', $relpath, $relpath . '/common', 'genesis-engine://admin'],
-                'assets/' => array_merge([$relpath, $relpath . '/common'], $nucleus, ['genesis-assets://'])
+                'assets/' => array_merge([$relpath, $relpath . '/common'], $enginePaths, ['genesis-assets://'])
             ]
         );
 

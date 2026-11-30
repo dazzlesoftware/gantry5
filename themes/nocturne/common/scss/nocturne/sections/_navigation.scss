@@ -9,7 +9,7 @@
 	> .container {
 		position: relative;
 		padding: 0.5rem 0;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			padding: 0;
 		}	
 	}
@@ -17,7 +17,7 @@
 	// genesis-content
 	.genesis-content {
 		padding: 0;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			margin: 0;
 		}			
 	}
@@ -34,7 +34,7 @@
     	.g-iconmenu-item {
     		margin: 0;
     		padding: 0;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				display: none;
 			}    		
     	}
@@ -217,7 +217,7 @@
 		}
 	}	
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}		
 	}	

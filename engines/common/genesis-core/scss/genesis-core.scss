@@ -1,0 +1,98 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+
+// Load Third Party Libraries
+
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
+
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+//-------------------------------------------
+
+// LOAD GENESIS CORE COMPONENTS
+
+// Bootstrap 5 foundation (reset, grid, forms, navigation, offcanvas and
+// utilities; see docs/architecture/genesis-core.md).
+@import "genesis-core/bootstrap";
+
+// Genesis-specific page shell and platform integration.
+@import "genesis-core/core";
+
+// Navigation
+@import "genesis-core/nav";
+@import "genesis-core/mobilemenu";
+
+// Typography
+@import "genesis-core/typography";
+
+// Forms
+@import "genesis-core/forms";
+
+// Utilities
+@import "genesis-core/utilities";
+
+// OffCanvas
+@import "genesis-core/offcanvas";
+
+// Audio Player
+@import "genesis-core/particles/audioplayer";
+@import "genesis-core/particles/calendar";
+
+// Tabbed Cards
+@import "genesis-core/particles/tabbedcards";
+
+// Tab Image
+@import "genesis-core/particles/tabimage";
+@import "genesis-core/particles/imagecarousel";
+
+// Text Block
+@import "genesis-core/particles/textblock";
+
+// Testimonial
+@import "genesis-core/particles/testimonialcard";
+
+// Articles Scroller
+@import "genesis-core/particles/articlesscroller";
+@import "genesis-core/particles/animatedheading";
+@import "genesis-core/particles/feature";
+@import "genesis-core/particles/teamcarousel";
+@import "genesis-core/particles/clients";
+@import "genesis-core/particles/gmap";
+@import "genesis-core/particles/divider";
+@import "genesis-core/particles/heading";
+@import "genesis-core/particles/modal";
+@import "genesis-core/particles/accordion";
+@import "genesis-core/particles/alert";
+@import "genesis-core/particles/animatednumber";
+@import "genesis-core/particles/blocknumber";
+@import "genesis-core/particles/button";
+@import "genesis-core/particles/buttongroup";
+@import "genesis-core/particles/contentcarousel";
+@import "genesis-core/particles/contentcarouselpro";
+@import "genesis-core/particles/socialshare";
+@import "genesis-core/particles/flipbox";
+@import "genesis-core/particles/flipboxpro";
+@import "genesis-core/particles/pieprogress";
+@import "genesis-core/particles/openstreetmap";
+@import "genesis-core/particles/pricelist";
+@import "genesis-core/particles/pricing";
+@import "genesis-core/particles/icon";
+@import "genesis-core/particles/iconsgroup";
+@import "genesis-core/particles/image";
+@import "genesis-core/particles/imagecontent";
+@import "genesis-core/particles/imagelayouts";
+@import "genesis-core/particles/imageoverlay";
+@import "genesis-core/particles/instagramgallery";
+@import "genesis-core/particles/medialightbox";
+@import "genesis-core/particles/soundcloud";
+@import "genesis-core/particles/dynamictabs";
+@import "genesis-core/particles/advancedtable";
+@import "genesis-core/particles/testimonialcarousel";
+@import "genesis-core/particles/timeline";
+@import "genesis-core/particles/person";
+@import "genesis-core/particles/imagepopover";
+@import "genesis-core/particles/advancedprogressbar";
+@import "genesis-core/particles/progressbar";
+@import "genesis-core/particles/simplecounter";

@@ -9,7 +9,7 @@
             &:first-child:not(.col-12) {
                 > section:first-child {
                     border-radius: 0.3rem 0 0 0;
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         border-radius: 0.3rem 0.3rem 0 0;
                     }
                     .dir-rtl & {

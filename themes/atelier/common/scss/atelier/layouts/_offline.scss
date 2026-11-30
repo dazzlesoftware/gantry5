@@ -19,7 +19,7 @@
         #g-loginform {
             width: 50%;
             margin: 0 auto;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               width: 80%;
             }
 
@@ -37,7 +37,7 @@
         #form-login {
             width: 50%;
             margin: 0 auto;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               width: 80%;
             }
 
@@ -52,7 +52,7 @@
     }
     #grav-login .form-actions {
         margin-top: $content-margin;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
         }
 
@@ -63,7 +63,7 @@
         }
     }
     #grav-login .rememberme {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             float: none;
             display: block;
         }

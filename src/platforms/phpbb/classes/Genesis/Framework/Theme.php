@@ -77,7 +77,7 @@ class Theme extends AbstractTheme
             // lifetime -- and that Lexer is NOT safely reusable indefinitely across this many
             // renders in one request: by the time Genesis's own first render happens, its
             // accumulated internal state causes a genuine mis-tokenization of otherwise-valid
-            // template source (confirmed live: engines/common/nucleus/particles/menu.html.twig
+            // template source (confirmed live: engines/common/genesis-core/particles/menu.html.twig
             // -- byte-for-byte identical, confirmed via md5 -- threw "A hash key must be followed
             // by a colon" from phpBB's shared environment, but parsed cleanly through the exact
             // same environment object with nothing else changed except installing a fresh Lexer
@@ -170,8 +170,8 @@ class Theme extends AbstractTheme
     }
 
     /**
-     * Engine templates (@nucleus/page.html.twig etc) reference some includes without the
-     * `@nucleus/` namespace prefix (e.g. 'partials/page_head.html.twig'). Those paths must be
+     * Engine templates (@genesis-core/page.html.twig etc) reference some includes without the
+     * `@genesis-core/` namespace prefix (e.g. 'partials/page_head.html.twig'). Those paths must be
      * ADDED to the default Twig namespace, not set as a replacement for it: the default
      * namespace is owned by phpBB's active style (its own template/ folder), which our own
      * captured page body still depends on (forumlist_body.html, navbar_header.html, ...).

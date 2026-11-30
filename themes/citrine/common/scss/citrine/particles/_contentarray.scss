@@ -11,7 +11,7 @@
             .col {
                 &:last-child {
                     .g-array-item {
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             margin-bottom: 0;
                         }
                     }
@@ -19,7 +19,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-bottom: 0;
         }
     }
@@ -31,7 +31,7 @@
     }
 
     .g-array-item {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-bottom: ($content-margin + $content-padding) * 1.5;
         }
     }

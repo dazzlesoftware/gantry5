@@ -2,14 +2,14 @@
 .g-newsslider {
     display: flex;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex-direction: column;
     }
 
     .g-newsslider-carousel {
         width: 28.6%;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
             display: none;
         }
@@ -46,12 +46,12 @@
                 bottom: $content-padding + $content-margin;
                 margin: 0 ($content-padding + $content-margin);
 
-                @include breakpoint(desktop-range) {
+                @include media-breakpoint-only(lg) {
                     bottom: $content-margin;
                     margin: 0 $content-margin;
                 }
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     bottom: $content-margin;
                     margin: 0 $content-margin;
                 }
@@ -71,7 +71,7 @@
     .g-newsslider-slides {
         width: 71.4%;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
             height: 500px;
         }
@@ -159,7 +159,7 @@
             right: 0;
             height: 5rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 &.disabled {
                     display: block;
                 }
@@ -175,7 +175,7 @@
                 right: 0;
                 opacity: 1;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     color: $accent-color-1;
                 }
 
@@ -213,7 +213,7 @@
                 left: auto;
                 right: 1rem;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     right: 1rem;
                 }
 

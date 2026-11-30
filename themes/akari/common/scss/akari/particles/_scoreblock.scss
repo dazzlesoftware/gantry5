@@ -40,7 +40,7 @@
             background: $white;
             color: $black;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 top: 0;
             }
         }

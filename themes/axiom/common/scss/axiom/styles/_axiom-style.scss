@@ -9,12 +9,12 @@
         margin-right: 4%;
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         margin-left: 0;
         margin-right: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-left: 0;
         margin-right: 0;
     }
@@ -33,12 +33,12 @@
         margin-right: 4%;
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         margin-left: 0;
         margin-right: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-left: 0;
         margin-right: 0;
     }
@@ -47,10 +47,10 @@
 .g-promo {
     h1 {
         padding: 0 10%;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: 0;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0;
         }
         & { font-weight: $font-weight-ultrabold; }
@@ -62,10 +62,10 @@
     .genesis-content {
         .g-simplecontent {
             padding: 0 8%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding: 0;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
             }
         }
@@ -91,31 +91,31 @@
 
 // Home Header
 .g-home-header {
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding: 0 2%;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0 2%;
     }
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         padding-left: 10%;
         padding-right: 0 !important;
         margin-right: -4%;
     }
-    @include breakpoint(large-desktop-range) {
+    @include media-breakpoint-up(xl) {
         padding-left: 10%;
         padding-right: 0 !important;
         margin-right: -4%;
     }
 
     .dir-rtl & {
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             padding-right: 10% !important;
             padding-left: 0;
             margin-left: -4%;
             margin-right: 0;
         }
-        @include breakpoint(large-desktop-range) {
+        @include media-breakpoint-up(xl) {
             padding-right: 10% !important;
             padding-left: 0;
             margin-left: -4%;
@@ -152,12 +152,12 @@
         margin-right: 4%;
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         margin-left: 0;
         margin-right: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-left: 0;
         margin-right: 0;
     }
@@ -174,12 +174,12 @@
             margin-right: 4%;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             margin-left: 0;
             margin-right: 0;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-left: 0;
             margin-right: 0;
         }

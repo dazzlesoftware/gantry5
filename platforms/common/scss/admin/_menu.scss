@@ -17,7 +17,7 @@ $submenu-ratio:                 60px;
         opacity: 0;
         position: absolute;
         transition: opacity 0.2s;
-        @include breakpoint(no-desktop) {
+        @include media-breakpoint-down(lg) {
             opacity: 1;
         }
     }
@@ -180,7 +180,7 @@ $submenu-ratio:                 60px;
             margin: 0;
             padding: $content-padding;
             font-size: $core-font-size + 0.1;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size;
                 padding: $content-padding $content-padding - 0.2;
             }
@@ -360,7 +360,7 @@ $submenu-ratio:                 60px;
             cursor: ew-resize;
             opacity: 0;
 
-            @include breakpoint(no-desktop) {
+            @include media-breakpoint-down(lg) {
                 opacity: 1;
             }
         }

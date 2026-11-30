@@ -1,0 +1,28 @@
+// ---------------------------------------------------------------------------
+// Mobile Menu particle
+//
+// Container target inside the Bootstrap Offcanvas body. The Menu particle
+// flagged as `mobileTarget` is moved into this container below the configured
+// breakpoint by assets/common/application/menu/index.js. Compound scope lets
+// theme CSS loaded after genesis-core.css reliably override these defaults.
+// ---------------------------------------------------------------------------
+
+#g-mobilemenu-container.g-mobilemenu {
+    .navbar-nav.g-toplevel {
+        flex-direction: column;
+    }
+
+    .dropdown-menu.g-dropdown {
+        position: static;
+        float: none;
+        width: 100%;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+    }
+}
+
+#g-mobilemenu-container.g-mobilemenu.g-mobilemenu-custom {
+    background: var(--gmobilemenu-bg, inherit);
+    color: var(--gmobilemenu-color, inherit);
+}

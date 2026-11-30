@@ -133,11 +133,11 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
     .dir-ltr & {
       left: 50%;
       margin-left: -20rem;
-      @include breakpoint(large-mobile-range) {
+      @include media-breakpoint-only(sm) {
         left: 75px;
         margin-left: 0;
       }
-      @include breakpoint(small-mobile-range) {
+      @include media-breakpoint-down(sm) {
         left: 25px;
         margin-left: 0;
       }
@@ -145,11 +145,11 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
     .dir-rtl & {
       right: 50%;
       margin-right: -20rem;
-      @include breakpoint(large-mobile-range) {
+      @include media-breakpoint-only(sm) {
         right: 75px;
         margin-right: 0;
       }
-      @include breakpoint(small-mobile-range) {
+      @include media-breakpoint-down(sm) {
         right: 25px;
         margin-right: 0;
       }
@@ -159,11 +159,11 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
     .dir-ltr & {
       right: 50%;
       margin-right: -15rem;
-      @include breakpoint(large-mobile-range) {
+      @include media-breakpoint-only(sm) {
         right: 150px;
         margin-right: 0
       }
-      @include breakpoint(small-mobile-range) {
+      @include media-breakpoint-down(sm) {
         right: 100px;
         margin-right: 0
       }
@@ -171,11 +171,11 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
     .dir-rtl & {
       left: 50%;
       margin-left: -15rem;
-      @include breakpoint(large-mobile-range) {
+      @include media-breakpoint-only(sm) {
         left: 150px;
         margin-left: 0
       }
-      @include breakpoint(small-mobile-range) {
+      @include media-breakpoint-down(sm) {
         left: 100px;
         margin-left: 0
       }
@@ -372,13 +372,13 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
     text-align: center;
     margin: auto;
     padding: 13rem 2rem 10rem 2rem;
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
   		padding: 9.5rem 2rem;
   	}
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
   		padding: 8.5rem 1.5rem;
   	}
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
   		padding: 8rem 1rem;
   	}
   }
@@ -387,19 +387,19 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
     text-transform: uppercase;
     font-size: $core-font-size + 0.5;
     letter-spacing: 0.5rem;
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
       font-size: $core-font-size + 0.4;
       letter-spacing: 0.4rem;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       font-size: $core-font-size + 0.3;
       letter-spacing: 0.3rem;
     }
-    @include breakpoint(large-mobile-range) {
+    @include media-breakpoint-only(sm) {
       font-size: $core-font-size + 0.2;
       letter-spacing: 0.2rem;
     }
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
       font-size: $core-font-size - 0.1;
       letter-spacing: 0.1rem;
     }
@@ -414,33 +414,33 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
     span {
       font-weight: bold;
       color: $accent-color-1;
-      @include breakpoint(small-mobile-range) {
+      @include media-breakpoint-down(sm) {
         display: block;
       }
     }
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
       font-size: $core-font-size + 4;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       font-size: $core-font-size + 3;
     }
-    @include breakpoint(large-mobile-range) {
+    @include media-breakpoint-only(sm) {
       font-size: $core-font-size + 2;
     }
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
       font-size: $core-font-size + 1;
       line-height: $core-line-height - 0.35;
     }
   }
   .g-flexslider-slideshow-item-desc {
     margin-bottom: 1.5rem;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       font-size: $core-font-size - 0.1;
     }
   }
     
   .g-flexslider-slideshow-item-overlay {
-      @include breakpoint(mobile-only) {
+      @include media-breakpoint-down(md) {
         background-position: top center !important;
       }
 
@@ -476,13 +476,13 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
     text-align: center;
     margin: auto;
     padding: 13rem 2rem 10rem 2rem;
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
       padding: 9.5rem 2rem;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       padding: 8.5rem 1.5rem;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       padding: 8rem 1rem;
     }
   }
@@ -496,20 +496,20 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
     span {
       font-weight: bold;
       color: $accent-color-1;
-      @include breakpoint(small-mobile-range) {
+      @include media-breakpoint-down(sm) {
         display: block;
       }
     }
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
       font-size: $core-font-size + 4;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       font-size: $core-font-size + 3;
     }
-    @include breakpoint(large-mobile-range) {
+    @include media-breakpoint-only(sm) {
       font-size: $core-font-size + 2;
     }
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
       font-size: $core-font-size + 1;
       line-height: $core-line-height - 0.35;
     }
@@ -537,13 +537,13 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
   position: relative;
   .g-flexslider-showcase-item-content{
     padding: 13rem 2rem 10rem 2rem;
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
       padding: 9.5rem 2rem;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       padding: 8.5rem 1.5rem;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       padding: 8rem 1rem;
     }
   }
@@ -557,7 +557,7 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
   .g-flexslider-showcase-item-image, .g-flexslider-showcase-item-content {
     flex: 0 0 auto;
     width: 50%;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
   		width: 100%;
   	}
   }
@@ -583,20 +583,20 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
     span {
       font-weight: bold;
       color: $accent-color-1;
-      @include breakpoint(small-mobile-range) {
+      @include media-breakpoint-down(sm) {
         display: block;
       }
     }
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
       font-size: $core-font-size + 3;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
       font-size: $core-font-size + 2;
     }
-    @include breakpoint(large-mobile-range) {
+    @include media-breakpoint-only(sm) {
       font-size: $core-font-size + 1;
     }
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
       font-size: $core-font-size + 0.75;
       line-height: $core-line-height - 0.35;
     }
@@ -604,13 +604,13 @@ html[xmlns] .flexslider .g-flexslider-slideshow-slides {
   .g-flexslider-showcase-item-desc {
     font-size: $core-font-size + 0.25;
     margin-bottom: 1.5rem;
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
   		font-size: $core-font-size + 0.2;
   	}
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
   		font-size: $core-font-size + 0.15;
   	}
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
   		font-size: $core-font-size + 0.1;
   	}
   }

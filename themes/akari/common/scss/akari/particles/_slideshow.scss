@@ -1,7 +1,7 @@
 // Slideshow Styling
 .swiper {
     overflow: visible;
-    @include breakpoint (mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0 0;
     }
 }
@@ -10,7 +10,7 @@
     position: relative;
     z-index: 20;
 
-    @include breakpoint (mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-bottom: 2rem;
     }
 
@@ -48,7 +48,7 @@
                 box-shadow: 0 0px 38px 0px transparentize($black, 0.70);
                 display: flex;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: 0;
                 }
 
@@ -88,7 +88,7 @@
                     right: 0;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     font-size: $core-font-size + 0.5;
                     line-height: $core-line-height;
                 }
@@ -131,11 +131,11 @@
             .swiper-button-prev {
                 left: 15%;
 
-                @include breakpoint(large-desktop-range) {
+                @include media-breakpoint-up(xl) {
                     left: 20%;
                 }
 
-                @include breakpoint(large-mobile-range) {
+                @include media-breakpoint-only(sm) {
                     left: 20%;
                 }
 
@@ -148,11 +148,11 @@
             .swiper-button-next {
                 right: 15%;
 
-                @include breakpoint(large-desktop-range) {
+                @include media-breakpoint-up(xl) {
                     right: 20%;
                 }
 
-                @include breakpoint(large-mobile-range) {
+                @include media-breakpoint-only(sm) {
                     right: 20%;
                 }
 
@@ -172,7 +172,7 @@
             right: $content-padding;
             z-index: 2;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 bottom: $content-padding;
             }
 

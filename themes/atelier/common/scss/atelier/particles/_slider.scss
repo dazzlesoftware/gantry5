@@ -92,7 +92,7 @@
             -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
             transition: opacity, 0.25s;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: 3rem;
             }
 
@@ -130,7 +130,7 @@
 
 // Thumbs
 .thumbs-slider {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: none;
     }
 }

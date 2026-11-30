@@ -34,16 +34,16 @@
 		// Promo Content
 		.g-superpromo {
 			color: lighten($extension-text-color, 25%);
-			@include breakpoint(desktop-range) {
+			@include media-breakpoint-only(lg) {
 				font-size: $core-font-size + 3;
 			}   
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				font-size: $core-font-size + 2;
 			}
-			@include breakpoint(large-mobile-range) {
+			@include media-breakpoint-only(sm) {
 				font-size: $core-font-size + 1;
 			} 
-			@include breakpoint(small-mobile-range) {
+			@include media-breakpoint-down(sm) {
 				font-size: $core-font-size + 0.5;
 			} 			 			
 		}

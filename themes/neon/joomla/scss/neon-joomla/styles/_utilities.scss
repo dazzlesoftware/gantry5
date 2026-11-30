@@ -130,7 +130,7 @@ a.text-info:focus {
 }
 
 // Resets
-@include breakpoint(mobile-only) {
+@include media-breakpoint-down(md) {
     body {
         padding-right: 0;
         padding-left: 0;

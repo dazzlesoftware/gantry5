@@ -33,7 +33,7 @@
             left: 1rem;
             opacity: 0;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 top: 0;
                 bottom: 0;
                 left: 0;
@@ -67,7 +67,7 @@
             padding: $content-padding 0;
             @include responsive-font($responsive-font-size - 0.15, $core-font-size + 0.1, false, false);
             & { text-align: left; }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               text-align: center;
             }
         }

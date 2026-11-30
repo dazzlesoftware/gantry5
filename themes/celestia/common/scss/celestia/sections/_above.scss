@@ -18,10 +18,10 @@
         background-image: url($above-background-image);
         background-repeat: no-repeat;
         background-size: cover;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             background-position: right;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             background-position: right;
         }
         .dir-rtl & {

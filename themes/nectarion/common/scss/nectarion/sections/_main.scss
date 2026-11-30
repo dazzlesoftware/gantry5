@@ -11,12 +11,12 @@
 			position: absolute;
 			z-index: 11;
 			margin: 1rem;
-			@include breakpoint(small-mobile-range) {
+			@include media-breakpoint-down(sm) {
 				font-size: 0.7rem;
 				margin: 1.25rem 1rem;
 			}
 			.g-style-preset2 &, .g-style-preset4 &, .g-style-preset6 & {
-				@include breakpoint(small-mobile-range) {
+				@include media-breakpoint-down(sm) {
 					display: none;
 				}
 			}
@@ -34,7 +34,7 @@
 	.g-roksprocket-headlines-style-2, .fp-side-notes {
 		.g-infolist .g-infolist-item-title {
 			.g-style-preset2 &, .g-style-preset4 &, .g-style-preset6 & {
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					font-size: 0.85rem;
 				}
 			}
@@ -147,10 +147,10 @@
                         line-height: 1.2em;
                         font-size: 1.2em;
                         padding: 10px 25px 10px 10px;
-                        @include breakpoint(desktop-range) {
+                        @include media-breakpoint-only(lg) {
                             padding: 10px 15px 10px 10px;
                         }
-                        @include breakpoint(tablet-range) {
+                        @include media-breakpoint-only(md) {
                             padding: 10px 15px 10px 10px;
                         }
 				}
@@ -228,7 +228,7 @@
 	}
 }
 
-@media #{$media} and (max-width: #{$breakpoints-mobile-menu-breakpoint - 0.062}) {
+@media all and (max-width: #{$breakpoints-mobile-menu-breakpoint - 0.062}) {
     .fp-home-content > .container > .row > [class*="col-"] {
         flex: 0 0 100% !important;
         width: 100% !important;

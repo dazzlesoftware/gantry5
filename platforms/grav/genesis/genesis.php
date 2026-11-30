@@ -233,11 +233,11 @@ class GenesisPlugin extends Plugin
             /** @var Platform $platform */
             $platform = $genesis['platform'];
 
-            $nucleus = $platform->getEnginePaths('nucleus')[''];
+            $enginePaths = $platform->getEnginePaths('genesis-core')[''];
             $platform->set(
                 'streams.genesis-admin.prefixes', [
                     ''        => ['genesis-theme://admin', 'plugins://genesis/admin', 'plugins://genesis/admin/common', 'genesis-engine://admin'],
-                    'assets/' => array_merge(['plugins://genesis/admin', 'plugins://genesis/admin/common'], $nucleus, ['genesis-assets://'])
+                    'assets/' => array_merge(['plugins://genesis/admin', 'plugins://genesis/admin/common'], $enginePaths, ['genesis-assets://'])
                 ]
             );
 
@@ -527,7 +527,7 @@ class GenesisPlugin extends Plugin
     }
 
     /**
-     * Initialize nucleus layout engine.
+     * Initialize the Genesis Core layout engine.
      */
     public function onThemeTwigTemplatePaths(): void
     {
@@ -537,7 +537,7 @@ class GenesisPlugin extends Plugin
     }
 
     /**
-     * Initialize nucleus layout engine.
+     * Initialize the Genesis Core layout engine.
      */
     public function onThemeTwigInitialized(): void
     {

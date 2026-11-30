@@ -63,7 +63,7 @@
   position: relative;
   min-height: 300px;
   height: auto !important;
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     width: 50%;
   }   
   .dir-rtl & {
@@ -92,10 +92,10 @@
   font-weight: $font-weight-bold;
   margin: 1rem 0;
   font-size: $core-font-size + 1;
-  @include breakpoint(tablet-range) {
+  @include media-breakpoint-only(md) {
     font-size: $core-font-size + 0.5;
   } 
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     font-size: $core-font-size + 0.25;
   }   
 }
@@ -104,19 +104,19 @@
   font-size: $core-font-size + 0.35;
   font-weight: $font-weight-regular;
   line-height: $core-line-height;
-  @include breakpoint(tablet-range) {
+  @include media-breakpoint-only(md) {
     font-size: $core-font-size + 0.15;
   }
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     font-size: $core-font-size + 0.1;
   }   
-  @include breakpoint(small-mobile-range) {
+  @include media-breakpoint-down(sm) {
     display: none;
   } 
 }
 
 .g-newsslider-preview-desc {
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     display: none;
   }    
 }
@@ -126,7 +126,7 @@
   opacity: 0.7;
   display: block;
   margin-top: 0.5rem;
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     display: none;
   }    
 }
@@ -135,7 +135,7 @@
   display: inline-block;
   margin: 1rem 0;
   .button {
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
       font-size: 0.75rem;
       padding: 0.5rem 1rem;
     }  
@@ -147,13 +147,13 @@
   font-size: $core-font-size - 0.2;
   opacity: 0.7;
   margin: 0 1rem;  
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     display: none;
   }   
 }
 
 .g-newsslider-headlines-title {
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     font-size: $core-font-size - 0.2;
   } 
 }
@@ -163,7 +163,7 @@
   width: 40%;
   position: relative;
   float: left;
-  @include breakpoint(mobile-only) {
+  @include media-breakpoint-down(md) {
     width: 50%;
   }
   &:hover {

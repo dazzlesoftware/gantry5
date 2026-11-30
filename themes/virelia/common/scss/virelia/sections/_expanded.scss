@@ -6,20 +6,20 @@
         .g-simplecontent-item-content-title {
             text-transform: uppercase;
             font-size: $core-font-size + 0.2;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size;
             }
             & { opacity: 0.5; }
         }
         .g-simplecontent-item-leading-content {
             font-size: $core-font-size + 1.8;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size + 1;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size + 1;
             }
             & { font-style: italic; }
@@ -27,10 +27,10 @@
         }
         .g-simplecontent-item-main-content {
             font-size: $core-font-size + 0.2;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $core-font-size;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size;
             }
             span {

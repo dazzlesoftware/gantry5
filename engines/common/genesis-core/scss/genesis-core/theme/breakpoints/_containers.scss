@@ -1,0 +1,7 @@
+// Page containers are Bootstrap containers whose max-widths come from the
+// outline's breakpoint settings (see genesis-core/responsive and
+// $container-max-widths). A flushed container spans the full viewport.
+.container.g-flushed {
+	width: 100%;
+	max-width: none;
+}

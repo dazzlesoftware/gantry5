@@ -42,7 +42,7 @@
 
 	@if $offcanvas-toggle-visibility == 1 {
 		display: none;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 		  display: block;
 		}
 	} @else {
@@ -132,7 +132,7 @@
 	img {
 		margin-bottom: 1rem;
 	}
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		text-align: center;
 		.col {
 			flex: 0 0 auto;
@@ -157,7 +157,7 @@
 		position: relative;
 		margin-bottom: 3rem;
 		transition: none;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			letter-spacing: 0;
 		}
 		img {

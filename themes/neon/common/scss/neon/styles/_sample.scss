@@ -14,7 +14,7 @@
 	.sample-description {
 		font-size: $core-font-size + 0.2;
 	}
-	@include breakpoint(no-mobile) {
+	@include media-breakpoint-up(md) {
 		.device-promo {
 			width: 356px;
 			height: 203px;
@@ -76,10 +76,10 @@
 		color: #ddd;
 		margin-top: 1.5rem;
 		font-size: 10rem;
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			font-size: 8rem;
 		}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			float: none !important;
 			margin-right: 0;
 		}
@@ -98,7 +98,7 @@
 	}
 }
 
-@include breakpoint(desktop-only) {
+@include media-breakpoint-up(lg) {
 	#g-showcase {
 		.sample-description {
 			padding: 0 6rem;
@@ -106,7 +106,7 @@
 	}
 }
 
-@include breakpoint(desktop-only) {
+@include media-breakpoint-up(lg) {
 	#g-subfeature {
 		.sample-content {
 			.genesis-content {
@@ -117,7 +117,7 @@
 	}
 }
 
-@include breakpoint(no-mobile) {
+@include media-breakpoint-up(md) {
 	#g-main {
 		.sample-content {
 			text-align: inherit;

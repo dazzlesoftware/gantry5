@@ -3,12 +3,12 @@
     flex-direction: row;
     justify-content: space-evenly;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex-direction: column;
     }
 
     .g-simplemenu-container {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
 
             &:not(:first-child) {
@@ -25,7 +25,7 @@
             font-weight: $font-weight-medium;
             text-transform: uppercase;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 0 0 ($content-margin * 2);
             }
         }
@@ -35,7 +35,7 @@
             margin: 0;
             font-size: $core-font-size - 0.1;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 0 0 ($content-margin * 2);
             }
 

@@ -23,7 +23,7 @@
     z-index: 1001;
     width: 270px;
     margin: 10px;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       margin: 10px 0;
       width: 255px;
     }

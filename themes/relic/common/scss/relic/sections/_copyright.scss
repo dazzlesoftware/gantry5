@@ -23,7 +23,7 @@
             text-align: left;
         }
         white-space: nowrap;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
         }
 

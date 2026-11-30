@@ -3,15 +3,15 @@
 // Load Theme Configuration
 @import "configuration/base";
 
-// Load Nucleus Configuration
-@import "configuration/nucleus/base";
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
 
-// Load Nucleus Mixins and Functions
-@import "nucleus/functions/base";
-@import "nucleus/mixins/base";
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
 
-// Load Theme Variable Driven Nucleus Elements
-@import "nucleus/theme/mixins/base";
+// Load Theme Variable Driven Genesis Core Elements
+@import "genesis-core/theme/mixins/base";
 
 // Load Theme Configuration
 @import "mixins/base";

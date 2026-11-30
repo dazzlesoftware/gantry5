@@ -10,7 +10,7 @@
         flex-direction: column;
         align-items: center;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex-direction: row;
             justify-content: space-evenly;
         }
@@ -19,7 +19,7 @@
             display: block;
             margin-bottom: $content-padding * 2;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin-bottom: 0;
                 width: 100%;
             }

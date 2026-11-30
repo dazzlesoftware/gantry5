@@ -15,7 +15,7 @@
             right: auto;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
         }
 
@@ -32,7 +32,7 @@
             background-size: cover;
             background-position: 50% 42%;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -64,7 +64,7 @@
             padding: $content-padding;
             z-index: 1;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: $content-padding 3.5rem;
             }
 
@@ -88,7 +88,7 @@
                 color: lighten($base-text-color, 15%);
                 @include responsive-font($responsive-font-size - 0.1, $core-font-size + 0.1, false, false);
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin-top: ($content-margin * 2);
                 }
             }

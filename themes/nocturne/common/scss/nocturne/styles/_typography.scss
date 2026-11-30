@@ -35,15 +35,15 @@ h4 {
 	font-weight: $font-weight-bold;
 	text-transform: uppercase;
 	margin: 1rem 0;
-	@include breakpoint(desktop-range) {
+	@include media-breakpoint-only(lg) {
 		font-size: $core-font-size + 4;
 		line-height: $core-line-height - 0.45;
 	}	
-	@include breakpoint(tablet-range) {
+	@include media-breakpoint-only(md) {
 		font-size: $core-font-size + 3;
 		line-height: $core-line-height - 0.45;
 	}
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		font-size: $core-font-size + 2;
 		line-height: $core-line-height - 0.35;
 	}	
@@ -55,11 +55,11 @@ h4 {
 	font-weight: $font-weight-bold;
 	text-transform: uppercase;
 	margin: 1rem 0;
-	@include breakpoint(tablet-range) {
+	@include media-breakpoint-only(md) {
 		font-size: $core-font-size + 2.25;
 		line-height: $core-line-height - 0.45;
 	}
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		font-size: $core-font-size + 1.25;
 		line-height: $core-line-height - 0.35;
 	}	
@@ -70,11 +70,11 @@ h4 {
 	font-family: get-font-family($font-family-subpromo);
 	font-weight: $font-weight-regular;
 	letter-spacing: -2px;
-	@include breakpoint(tablet-range) {
+	@include media-breakpoint-only(md) {
 		font-size: $core-font-size + 1.25;
 		line-height: $core-line-height - 0.35;
 	}
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		font-size: $core-font-size + 1.1;
 		line-height: $core-line-height - 0.35;
 	}	
@@ -82,10 +82,10 @@ h4 {
 .g-textpromo {
 	font-size: $core-font-size + 0.5;
 	line-height: $core-line-height - 0.25;
-	@include breakpoint(tablet-range) {
+	@include media-breakpoint-only(md) {
 		font-size: $core-font-size + 0.25;
 	}
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		font-size: $core-font-size;
 	}	
 }

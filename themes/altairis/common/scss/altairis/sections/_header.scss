@@ -42,15 +42,15 @@
 		    font-weight: $font-weight-regular;
 		    text-transform: uppercase;
 		    letter-spacing: 1.75rem;
-		    @include breakpoint(desktop-range) {
+		    @include media-breakpoint-only(lg) {
 		    	font-size: 10rem;
 		    	top: 5.75rem;
 		    }
-		    @include breakpoint(tablet-range) {
+		    @include media-breakpoint-only(md) {
 		    	font-size: 7rem;
 		    	top: 6.5rem;
 		    }
-		    @include breakpoint(mobile-only) {
+		    @include media-breakpoint-down(md) {
 		    	display: none;
 		    }
 		}
@@ -88,16 +88,16 @@
 			margin: 7rem auto 4rem auto;
 			text-shadow: none;
 			transform: scale(1);
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin: 4rem auto 1rem auto;
 			}
 			& { transition: all 0.2s; }
 		}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			padding-bottom: 4rem;
 		}
 		.g-block-action-button, .g-promocontent-altlink {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin-top: 0;
 			}
 		}
@@ -117,7 +117,7 @@
 	.fp-header-b {
 		.g-promo {
 			color: $white;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				color: lighten($black, 10%);
 				margin-top: -3rem;
 			}

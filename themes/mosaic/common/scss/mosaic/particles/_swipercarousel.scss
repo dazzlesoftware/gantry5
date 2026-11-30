@@ -290,7 +290,7 @@
         .swiper-button-prev {
             left: 3rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 left: 2rem;
             }
 
@@ -303,7 +303,7 @@
         .swiper-button-next {
             right: 3rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 right: 2rem;
             }
 
@@ -321,15 +321,15 @@
         width: 100%;
         text-align: center;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             bottom: 5%;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             bottom: 1rem;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             bottom: 0.5rem;
         }
 

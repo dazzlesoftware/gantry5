@@ -13,15 +13,15 @@
             font-weight: $font-weight-thin;
             text-align: center;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 70%;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 85%;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: 90%;
                 font-size: $core-font-size + 0.5;
             }

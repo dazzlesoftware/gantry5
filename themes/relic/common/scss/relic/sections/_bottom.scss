@@ -9,14 +9,14 @@
             margin: 0 auto;
             width: 50%;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
 
             .g-simplecontent-item-content-title {
                 color: $white;
                 font-size: $core-font-size + 2;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                  font-size: $core-font-size + 1;
                 }
             }
@@ -24,7 +24,7 @@
             .g-simplecontent-item-leading-content {
                 color: $bottom-text-color;
                 font-size: $core-font-size + 0.4;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   font-size: $core-font-size + 0.2;
                 }
             }

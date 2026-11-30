@@ -17,19 +17,19 @@
         font-weight: $font-weight-bold;
         font-size: $core-font-size + 0.1;
         line-height: $core-line-height - 0.25;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $core-font-size;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size + 0.5;
         }
     }
     .g-flippingcontent-item-desc {
         font-size: $core-font-size - 0.1;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             font-size: $core-font-size - 0.2;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size - 0.2;
         }        
     }
@@ -75,10 +75,10 @@
     .g-flippingcontent-2cols {
         .g-flippingcontent-item {
             margin-bottom: 3rem;
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: 100%;
             }
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 .g-typography & {
                   width: 100%;
                 }
@@ -88,33 +88,33 @@
     .g-flippingcontent-3cols {
         .g-flippingcontent-item {
             margin-bottom: 3rem;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
     }
     .g-flippingcontent-4cols {
         .g-flippingcontent-item {
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
                 width: 50%;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: 100%;
             }
         }
     }
     .g-flippingcontent-5cols, .g-flippingcontent-6cols {
         .g-flippingcontent-item {
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 width: 25%;
             }              
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 33.33333%;
             }            
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
                 width: 50%;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: 100%;
             }
         }
@@ -126,7 +126,7 @@
     float: left;
     min-height: 165px;
     margin-bottom: 1rem;
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
         margin-bottom: 2rem;
     }    
 }

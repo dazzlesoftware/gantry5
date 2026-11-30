@@ -16,7 +16,7 @@
 // Imageblock
 .g-imageblock {	
 	> .row {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: block;
 		}		
 	}
@@ -77,7 +77,7 @@
 	.g-imageblock-title {
 		display: block;
 		line-height: 1.5rem;
-		@include breakpoint(large-desktop-range) {
+		@include media-breakpoint-up(xl) {
 			line-height: 1.75rem;
 		}
 		a {

@@ -34,7 +34,7 @@
 		background: darken($navigation-background, 8%);
 	}
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		// Center the brand while the hamburger occupies its own left-side lane.
 		.g-logo-block,
 		.g-logo {
@@ -68,7 +68,7 @@
 	// Social Icons
 	.g-social {
 		text-align: right;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}		
 	}
@@ -173,7 +173,7 @@
 		}
 	}	
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}		
 	}	

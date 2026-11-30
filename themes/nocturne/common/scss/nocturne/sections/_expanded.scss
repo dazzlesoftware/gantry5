@@ -35,13 +35,13 @@
 			.g-infolist-item-title {
 				font-family: get-font-family($font-family-default);
 				font-size: $core-font-size - 0.05;
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					font-size: $core-font-size - 0.1;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					font-size: $core-font-size - 0.2;
 				}		
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					font-size: $core-font-size - 0.1;
 				}	
 				a {
@@ -60,7 +60,7 @@
 			}
 			&.g-2cols {
 				.g-infolist-item {
-					@include breakpoint(mobile-only) {
+					@include media-breakpoint-down(md) {
 						width: 47% !important;
 					}						
 				}
@@ -73,12 +73,12 @@
 		margin-top: (-1 * ($content-padding + $content-margin));
 		margin-bottom: -6rem;
 		.g-gridpromogallery-item-text {
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				padding: 3rem 2rem;
 			}				
 		}
 		.g-gridpromogallery-item-title {
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				font-size: 1rem;
 			}			
 		}

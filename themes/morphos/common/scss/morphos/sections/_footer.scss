@@ -6,11 +6,11 @@
         padding-bottom: 0;
         .g-simplecontent-item-content-title {
             font-size: $h4-font-size;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 font-size: $h4-font-size - 0.1;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $h4-font-size - 0.3;
             }
         }

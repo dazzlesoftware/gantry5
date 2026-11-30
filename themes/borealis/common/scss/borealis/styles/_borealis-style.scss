@@ -15,7 +15,7 @@
 // Showcase
 .fp-showcase {
     margin-top: $content-padding * 5;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       margin-top: $content-padding;
     }
 }

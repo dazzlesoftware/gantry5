@@ -7,7 +7,7 @@
         {% if assignments %}
             <form method="post">
                 {% if edit %}
-                <span class="float-right">
+                <span class="float-end">
                     <button type="submit" class="button button-primary button-save" data-save="Assignments">
                         <i class="fa fa-fw fa-check" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_SAVE_ASSIGNMENTS'|trans }}</span>
                     </button>
@@ -53,7 +53,7 @@
                             <div class="card settings-block">
                                 <h4>
                                     {{ list.label }}
-                                    <div class="g-panel-filters float-right align-right">
+                                    <div class="g-panel-filters float-end align-right">
                                         <div class="search settings-block">
                                             <input type="text" placeholder="{{ 'GENESIS_PLATFORM_FILTER_ELI'|trans }}" aria-label="{{ 'GENESIS_PLATFORM_FILTER_ELI'|trans }}">
                                             <i class="fa fa-fw fa-search" aria-hidden="true"></i>
@@ -102,7 +102,7 @@
 
                 {% if edit %}
                 <div class="g-footer-actions">
-                    <span class="float-right">
+                    <span class="float-end">
                         <button type="submit" class="button button-primary button-save" data-save="{{ 'GENESIS_PLATFORM_ASSIGNMENTS'|trans }}">
                             <i class="fa fa-fw fa-check" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_SAVE_ASSIGNMENTS'|trans }}</span>
                         </button>

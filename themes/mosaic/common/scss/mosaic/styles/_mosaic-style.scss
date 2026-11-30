@@ -36,7 +36,7 @@ div[id^="totop"] {
 // Genesis Branding
 
 .rt-branding {
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		margin-top: 25px !important;
 	    margin-bottom: 0;
     }
@@ -50,7 +50,7 @@ div[id^="totop"] {
 	transform: translateZ(0px);
     transition: opacity 0.2s ease-in;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
     	margin: 0 auto;
     }
 
@@ -163,7 +163,7 @@ body .rt-center {
 
 .genesis-width-10, .genesis-width-20, .genesis-width-25, .genesis-width-30, .genesis-width-33, .genesis-width-40, .genesis-width-50, .genesis-width-60, .genesis-width-66, .genesis-width-70, .genesis-width-75, .genesis-width-80, .genesis-width-90 {
 	float: left;
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		width: 100%;
 	}
 }
@@ -319,7 +319,7 @@ ul.menu, ul.mod-list {
 	text-transform: lowercase;
 }
 
-@include breakpoint(mobile-only) {
+@include media-breakpoint-down(md) {
 	.rt-phone-center, .features-title {
 	    text-align: center;
 	}

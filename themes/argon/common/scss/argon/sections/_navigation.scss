@@ -29,7 +29,7 @@
 
     // Social Particle
     .g-social-header {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex: 0 0 100%;
             width: 100%;
             max-width: 100%;
@@ -45,7 +45,7 @@
         text-align: right;
         line-height: 3.125;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: flex;
             flex-direction: row;
             flex-wrap: nowrap;
@@ -71,7 +71,7 @@
             > li {
                 margin: 0 0.5rem;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     margin: 0 0.2rem;
                 }
 
@@ -214,7 +214,7 @@
     }
 
     .g-menu-block {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
     }

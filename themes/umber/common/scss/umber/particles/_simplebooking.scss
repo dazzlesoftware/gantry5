@@ -1,7 +1,7 @@
 .g-simplebooking-form {
     .g-simplebooking-visible, .g-simplebooking-hidden {
         display: flex;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex-flow: row wrap;
         }
 
@@ -14,17 +14,17 @@
                 margin-left: $content-margin;
             }
             flex: 1 0 10rem;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0 0 100%;
                 margin-bottom: $content-margin;
             }
             input[type="text"] {
                 font-size: 1.1vw;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     font-size: $core-font-size;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     font-size: $core-font-size;
                 }
                 & { color: lighten($base-text-color, 20%); }
@@ -34,7 +34,7 @@
                 display: block;
             }
             &.g-simplebooking-spinner {
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -55,24 +55,24 @@
             label {
                 margin-bottom: $content-margin;
                 display: block;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     display: none;
                 }
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin-top: $content-padding - 1;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
 
             .button {
                 margin-bottom: 0;
                 font-size: 1.1vw;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     font-size: $core-font-size;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                     font-size: $core-font-size;
                 }
@@ -87,26 +87,26 @@
         }
         .g-simplebooking-spinner {
             flex: 0 0 10%;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0 0 100%;
             }
         }
         .g-simplebooking-button {
             flex: 0 0 3rem;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0 0 100%;
             }
             label {
                 margin-bottom: $content-margin;
                 display: block;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     display: none;
                 }
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin-top: $content-padding - 1;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
 
@@ -120,10 +120,10 @@
                 &:hover {
                     color: $base-text-color;
                 }
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     font-size: $core-font-size;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     font-size: $core-font-size + 2;
                     text-align: center;
                 }
@@ -181,7 +181,7 @@
             align-content: stretch;
             padding: $content-padding;
             flex-flow: row nowrap;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex-flow: row wrap;
                 display: block;
                 width: auto;
@@ -204,7 +204,7 @@
             position: relative;
             margin: $content-margin $content-padding;
             margin-left: 0;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: block;
                 width: auto;
                 height: auto;
@@ -220,7 +220,7 @@
                 border-radius: $border-radius;
                 width: 150px;
                 height: inherit;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }
@@ -229,7 +229,7 @@
                 position: relative;
                 width: 100%;
                 height: 100%;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     display: block;
                     width: auto;
                     height: auto;
@@ -293,7 +293,7 @@
         .g-simplebooking-item-content {
             flex: 2 1 auto;
             padding: $content-margin;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding-left: 0;
 
                 .dir-rtl & {
@@ -307,7 +307,7 @@
                 font-size: $core-font-size + 0.5;
                 display: flex;
                 align-items: baseline;
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     display: block;
                 }
 
@@ -321,11 +321,11 @@
                             margin-left: auto;
                             margin-right: 5px;
                         }
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             margin: 0;
                         }
                     }
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         display: block;
                         margin: 0;
                     }
@@ -340,7 +340,7 @@
         .g-simplebooking-item-pricing {
             flex: 1 0 auto;
             padding: $content-margin;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: inline-block;;
                 padding: 0;
             }
@@ -364,7 +364,7 @@
                 padding-left: 0;
                 text-align: left;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: inline-block;;
                 float: right;
                 padding: 0;

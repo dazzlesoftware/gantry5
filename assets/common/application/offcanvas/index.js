@@ -1,7 +1,7 @@
 // Genesis Offcanvas section controller.
 //
 // #g-offcanvas is a real Bootstrap 5 Offcanvas component now (see
-// engines/common/nucleus/templates/layout/offcanvas.html.twig) — Bootstrap's
+// engines/common/genesis-core/templates/layout/offcanvas.html.twig) — Bootstrap's
 // own bundled JS drives show/hide/backdrop/focus-trap/Escape entirely via
 // the header toggle button's data-bs-toggle="offcanvas" attribute. No custom
 // drag/slide/touch code is needed for that anymore.

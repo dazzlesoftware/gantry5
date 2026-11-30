@@ -171,7 +171,7 @@ ready(function() {
     layoutmanager = new LayoutManager('[data-lm-container]', {
         delegate: '[data-lm-root] .row:not([data-lm-preset-grid="bootstrap"]) > .col:has(> [data-lm-blocktype]:not([data-lm-nodrag])), [data-lm-root] [data-lm-preset-grid="bootstrap"] > .col > [data-lm-blocktype]:not([data-lm-nodrag]), .genesis-lm-particles-picker [data-lm-blocktype], [data-lm-root] .col > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="div"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag])',
         droppables: '[data-lm-dropzone]',
-        exclude: '.section-header .button, .section-header .fa, .lm-newblocks .float-right .button, [data-lm-nodrag], [data-lm-disabled]',
+        exclude: '.section-header .button, .section-header .fa, .lm-newblocks .float-end .button, [data-lm-nodrag], [data-lm-disabled]',
         resize_handles: '[data-lm-root] .row > .col:not(:last-child)',
         builder: builder,
         history: lmhistory,
@@ -879,7 +879,7 @@ ready(function() {
 
     // Row/column layout picker - "+" on a section/offcanvas adds a new row;
     // the per-grid icon (see grid.js) reopens the picker to change an
-    // existing row's split. See NUCLEUS_BOOTSTRAP_MIGRATION.md M3.
+    // existing row's split. See docs/architecture/genesis-core.md M3.
     body.delegate('click', '.section-addrow', function(event, element) {
         event.preventDefault();
 

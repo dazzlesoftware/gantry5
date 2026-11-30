@@ -598,12 +598,12 @@ body.genesis.admin-color-sunrise #wpfooter a {
   color: #DD823B;
 }
 
-@media only all and (min-width: 60rem) {
+@media (min-width: 60rem) {
   body.genesis [data-genesis-container] .genesis-dialog {
     padding-left: 160px;
   }
 }
-@media only all and (min-width: 48rem) and (max-width: 59.99rem) {
+@media (min-width: 48rem) and (max-width: 59.98rem) {
   body.genesis [data-genesis-container] .genesis-dialog {
     padding-left: 36px;
   }
@@ -611,17 +611,17 @@ body.genesis.admin-color-sunrise #wpfooter a {
 body.genesis [data-genesis-container] .genesis-dialog-loading-spinner.genesis-dialog-theme-default {
   top: 3em;
 }
-@media only all and (min-width: 60rem) {
+@media (min-width: 60rem) {
   body.genesis [data-genesis-container] .genesis-dialog-loading-spinner.genesis-dialog-theme-default {
     left: 160px;
   }
 }
-@media only all and (min-width: 48rem) and (max-width: 59.99rem) {
+@media (min-width: 48rem) and (max-width: 59.98rem) {
   body.genesis [data-genesis-container] .genesis-dialog-loading-spinner.genesis-dialog-theme-default {
     left: 36px;
   }
 }
-@media only all and (max-width: 47.99rem) {
+@media (max-width: 47.98rem) {
   body.genesis [data-genesis-container] .genesis-dialog-loading-spinner.genesis-dialog-theme-default {
     top: 4em;
   }

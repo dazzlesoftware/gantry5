@@ -27,16 +27,16 @@
 				&:after {
 					display: none;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					font-size: $core-font-size - 0.1;
 					margin: 0 0.35rem;
 				}
-				@include breakpoint(small-mobile-range) {
+				@include media-breakpoint-down(sm) {
 					font-size: $core-font-size - 0.2;
 					margin: 0 0.25rem;
 				}
 			}	
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				text-align: center;
 			}					
 		}
@@ -48,7 +48,7 @@
 		.dir-rtl & {
 			text-align: left;
 		}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}		
 		a {
@@ -57,7 +57,7 @@
 			&:hover {
 				color: $accent-color-1;
 			}
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				margin: 0 0.5rem;
 			}			
 		}
@@ -79,13 +79,13 @@
 			.g-infolist-item-title {
 				font-size: $core-font-size - 0.1;
 				text-transform: uppercase;
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					font-size: $core-font-size - 0.1;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					font-size: $core-font-size - 0.2;
 				}		
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					font-size: $core-font-size - 0.1;
 				}					
 				a {
@@ -97,7 +97,7 @@
 			}
 			&.g-2cols {
 				.g-infolist-item {
-					@include breakpoint(mobile-only) {
+					@include media-breakpoint-down(md) {
 						width: 47% !important;
 					}						
 				}
@@ -117,13 +117,13 @@
 	.g-contact {
 		&.g-office-hours {
 			.g-contact-item {
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					padding-left: 0;
 					padding-right: 0;
 				}				
 			}
 			.g-contact-icon {
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					display: none;
 				}				
 			}
@@ -132,14 +132,14 @@
 
 	// Sample Sitemap
 	.g-sample-sitemap {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			.col {
 				flex: 0 0 auto;
 				width: 50% !important;
 			}
 		}
 		li a {
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				font-size: $core-font-size - 0.2;
 			}
 		}			

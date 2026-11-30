@@ -54,7 +54,7 @@
 	// Stay below Bootstrap's backdrop (1040) and Offcanvas (1045).
 	& { z-index: 1030; }
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		left: 0.75rem;
 		right: auto;
 		top: 0.5rem;
@@ -122,7 +122,7 @@
 	img {
 		margin-bottom: 1rem;
 	}
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		text-align: center;
 		.col {
 			flex: 0 0 auto;

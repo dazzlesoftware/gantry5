@@ -316,7 +316,7 @@ class plgSystemGenesis extends CMSPlugin implements SubscriberInterface
                     ]
                 ];
 
-                $html = trim($theme->render('@nucleus/content/particle.html.twig', $context));
+                $html = trim($theme->render('@genesis-core/content/particle.html.twig', $context));
             }
         } else {
             $particle = $layout->find($identifier);

@@ -11,7 +11,7 @@
     li {
     	padding: 15px 25px;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
 		border-width: 1px;
 	}
 }

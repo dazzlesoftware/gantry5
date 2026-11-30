@@ -6,7 +6,7 @@
 		> .genesis-content {
 			margin: 0;
 			padding: 6rem;
-		    @include breakpoint(mobile-only) {
+		    @include media-breakpoint-down(md) {
 		      padding: 3rem ($content-padding + $content-margin);
 		    } 			
 		}

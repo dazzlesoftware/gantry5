@@ -1,6 +1,6 @@
 @import "dependencies";
 
-@include breakpoint(mobile-only) {
+@include media-breakpoint-down(md) {
     .headroom-bg-section {
 
         .disable-mobile & {

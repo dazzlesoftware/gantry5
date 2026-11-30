@@ -31,7 +31,7 @@
         color: #a9a9a9;  
         .form-actions {
             margin-top: $content-margin;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
         }
@@ -39,7 +39,7 @@
             text-transform: capitalize;
         }
         .rememberme { 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 float: none;
                 display: block;
             }

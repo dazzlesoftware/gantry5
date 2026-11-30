@@ -18,7 +18,7 @@
 .fp-content-top {
 	.genesis-content {
 		padding: 0;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			padding: 15px 25px;
 
 			&.g-blockcontent-subcontent-block-content {
@@ -44,7 +44,7 @@
 	width: 88%;
 	margin: 25px auto;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
 	.genesis-right {
 		float: left !important;
 		margin-left: 0;

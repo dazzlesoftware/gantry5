@@ -39,7 +39,7 @@
         .g-cards-subcontent-footer {
             font-weight: $font-weight-medium;
             margin: $content-padding 0;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 margin: $content-padding;
             }
             & { display: flex; }
@@ -67,11 +67,11 @@
                   margin-right: $content-padding;
                 }
 
-                @include breakpoint(desktop-range) {
+                @include media-breakpoint-only(lg) {
                     display: none;
                 }
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     display: none;
                 }
             }
@@ -90,7 +90,7 @@
     &.g-cards-columns-2 {
         .g-cards-subcontent-block {
             width: 50%;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 margin-bottom: $content-margin;
             }
@@ -100,10 +100,10 @@
     &.g-cards-columns-3 {
         .g-cards-subcontent-block {
             width: 33.3%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 margin-bottom: $content-margin;
             }
@@ -113,10 +113,10 @@
     &.g-cards-columns-4 {
         .g-cards-subcontent-block {
             width: 25%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 margin-bottom: $content-margin;
             }

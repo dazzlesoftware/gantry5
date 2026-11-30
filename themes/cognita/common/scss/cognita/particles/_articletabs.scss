@@ -37,7 +37,7 @@
                 margin-left: $content-padding;
             }
 
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 margin-right: $content-padding - 0.7;
 
                 .dir-rtl & {
@@ -46,7 +46,7 @@
                 }
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 margin-right: $content-padding - 0.7;
 
                 .dir-rtl & {
@@ -64,7 +64,7 @@
                 border-color: $black;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 0 0.35rem;
 
                 a {
@@ -120,7 +120,7 @@
                 padding-top: $content-padding;
                 display: flex;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     flex-direction: column;
                 }
 
@@ -134,7 +134,7 @@
                         padding-left: $content-padding + $content-margin;
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         padding-right: 0;
                         padding-bottom: $content-padding + $content-margin;
                     }
@@ -152,7 +152,7 @@
                 .g-articletabs-column-second { 
                     width: 80%; // ie11fix
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 100%;
                     }
                 }
@@ -207,11 +207,11 @@
                         padding-bottom: $content-padding;
                         border-bottom: 1px solid transparentize($black, 0.90);
 
-                        @include breakpoint(desktop-range) {
+                        @include media-breakpoint-only(lg) {
                             flex-direction: column;
                         }
 
-                        @include breakpoint(tablet-range) {
+                        @include media-breakpoint-only(md) {
                             flex-direction: column;
                         }
 
@@ -233,15 +233,15 @@
                                 padding-left: $content-padding + $content-margin;
                             }
 
-                            @include breakpoint(desktop-range) {
+                            @include media-breakpoint-only(lg) {
                                 margin-bottom: 1rem;
                             }
 
-                            @include breakpoint(tablet-range) {
+                            @include media-breakpoint-only(md) {
                                 margin-bottom: 1rem;
                             }
 
-                            @include breakpoint(mobile-only) {
+                            @include media-breakpoint-down(md) {
                                 flex: auto;
                                 padding-right: $content-padding;
 
@@ -256,7 +256,7 @@
                             flex: 1 0 0;
                             align-self: flex-end;
 
-                            @include breakpoint(mobile-only) {
+                            @include media-breakpoint-down(md) {
                                 flex: auto;
                             }
                         }

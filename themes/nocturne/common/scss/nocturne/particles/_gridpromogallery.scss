@@ -33,13 +33,13 @@
 		&:hover {
 			background: fade-out($accent-color-1, 0.25);
 		}
-		@include breakpoint(desktop-range) {
+		@include media-breakpoint-only(lg) {
 			padding: 3rem 1rem;
 		}	
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			padding: 3rem 0.5rem;
 		}
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			padding: 2rem;
 		}		
 	}
@@ -101,17 +101,17 @@
 
 	.g-gridpromogallery-3cols, .g-gridpromogallery-5cols {
 		.g-gridpromogallery-item {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				width: 100%;
 			}	
 		}		
 	}
 	.g-gridpromogallery-2cols, .g-gridpromogallery-4cols, .g-gridpromogallery-6cols {
 		.g-gridpromogallery-item {
-			@include breakpoint(large-mobile-range) {
+			@include media-breakpoint-only(sm) {
 				width: 50%;
 			}	
-			@include breakpoint(small-mobile-range) {
+			@include media-breakpoint-down(sm) {
 				width: 100%;
 			}				
 		}			

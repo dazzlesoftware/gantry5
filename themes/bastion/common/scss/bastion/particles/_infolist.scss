@@ -88,7 +88,7 @@
     }
 
     .g-infolist-item-text {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding-top: 1rem;
         }
     }
@@ -189,7 +189,7 @@
         }
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         &[class*="cols"] {
             .g-infolist-item {
                 width: 96%;

@@ -1,0 +1,54 @@
+// Content Block Spacing Variables
+//
+// Genesis keeps a zero-gutter grid: the visible spacing between layout
+// columns comes from the particle wrapper (.genesis-content), not from
+// Bootstrap gutters. Use Bootstrap's .g-*, .gx-* and .gy-* classes to opt a
+// row into real gutters.
+$content-margin:				0.625rem !default;
+$content-padding:				0.938rem !default;
+
+// Bootstrap grid and spacing configuration.
+//
+// These are Bootstrap's own variables. They are declared here, ahead of
+// Bootstrap's variables file, so the static Genesis Core stylesheet and the
+// per-theme responsive layer (compiled with the outline's breakpoints) are
+// generated from one definition.
+$grid-columns:                  12 !default;
+$grid-gutter-width:             0 !default;
+$grid-row-columns:              6 !default;
+$enable-grid-classes:           true !default;
+$enable-negative-margins:       true !default;
+$enable-important-utilities:    true !default;
+$variable-prefix:               bs- !default;
+
+$spacer:                        1rem !default;
+$spacers: (
+    0: 0,
+    1: $spacer * .25,
+    2: $spacer * .5,
+    3: $spacer,
+    4: $spacer * 1.5,
+    5: $spacer * 3,
+) !default;
+$gutters:                       $spacers !default;
+
+// Page containers use the outline's breakpoint values as their width at each
+// tier (100% below sm), matching the Styles > Breakpoints "container sizes".
+$container-padding-x:           $grid-gutter-width * .5 !default;
+$container-max-widths: (
+    sm: $breakpoints-large-mobile-container,
+    md: $breakpoints-tablet-container,
+    lg: $breakpoints-desktop-container,
+    xl: $breakpoints-large-desktop-container
+) !default;
+
+// Equivalent to Bootstrap's negativify-map($spacers), written out because
+// configuration is loaded before Bootstrap's function library.
+$negative-spacers: () !default;
+@if $enable-negative-margins and length($negative-spacers) == 0 {
+    @each $key, $value in $spacers {
+        @if $key != 0 {
+            $negative-spacers: map-merge($negative-spacers, ("n#{$key}": -$value));
+        }
+    }
+}

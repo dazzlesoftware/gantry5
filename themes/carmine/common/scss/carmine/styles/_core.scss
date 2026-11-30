@@ -9,7 +9,7 @@ body {
 	}
 
 	.container {
-		@include breakpoint(large-mobile-range) {
+		@include media-breakpoint-only(sm) {
 			width: $breakpoints-mobile-container;
 		}	
 	}

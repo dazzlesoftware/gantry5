@@ -1,12 +1,12 @@
 .g-swipercarousel-testimonials {
     margin: 0 (-$content-padding);
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
      margin: 0;
     }
     .g-testimonials {
         // Outer
         .swiper {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 overflow: visible;
             }
         }
@@ -15,7 +15,7 @@
         .g-testimonial {
             padding: $content-padding * 2;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: $content-padding;
             }
 
@@ -23,7 +23,7 @@
             & { border: 1px solid rgba(0, 0, 0, 0.18); }
             & { margin: 0 $content-padding; }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin: 0 $content-padding - 1;
             }
 
@@ -50,7 +50,7 @@
         &[data-testimonials-carousel-nav="true"] {
             padding: 0 3rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
             }
         }
@@ -58,7 +58,7 @@
         // Arrows
         .swiper-navigation {
             position: absolute;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 position: relative;
                 text-align: center;
             }
@@ -78,7 +78,7 @@
                 margin: 0;
                 top: 45%;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     position: relative;
                     margin-top: $content-padding;
                 }
@@ -89,13 +89,13 @@
 
                 &.swiper-button-prev {
                     left: 0;
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin-right: $content-padding;
                     }
                 }
                 &.swiper-button-next {
                     right: 0;
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin-left: $content-padding;
                     }
                 }

@@ -1,7 +1,7 @@
 // Slideshow Styling
 .swiper {
     overflow: visible;
-    @include breakpoint (mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0 0;
     }
 }
@@ -50,13 +50,13 @@
                 transition: all 850ms cubic-bezier(.51, .4, .35, .9) 70ms;
                 box-shadow: 0 0px 38px 0px transparentize($black, 0.70);
                 display: flex;
-                @include breakpoint (tablet-range){
+                @include media-breakpoint-only(md){
                     min-height: 400px !important;
                 }
-                @include breakpoint(large-mobile-range) {
+                @include media-breakpoint-only(sm) {
                     min-height: 300px !important;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: 0;
                     min-height: 300px !important;
                 }
@@ -109,7 +109,7 @@
                         left: auto;
                         right: 0;
                     }
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         font-size: $core-font-size + 0.5;
                         line-height: $core-line-height;
                     }
@@ -167,7 +167,7 @@
             bottom: $content-padding * 2;
             right: $content-padding;
             z-index: 2;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 bottom: $content-padding;
             }
             .dir-rtl & {

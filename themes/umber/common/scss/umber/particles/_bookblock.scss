@@ -38,7 +38,7 @@
             }
             &.bb-nav-prev {
                 i {
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         transform: rotate(-90deg);
                     }
                     &::before {
@@ -50,7 +50,7 @@
             }
             &.bb-nav-next {
                 i {
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         transform: rotate(-90deg);
                     }
                     &::before {
@@ -139,7 +139,7 @@
         font-weight: $font-weight-regular;
         font-size: $core-font-size + 1;
 
-        @include breakpoint(mobile-only){
+        @include media-breakpoint-down(md){
             font-size: $core-font-size + 0.5;
         }
 
@@ -148,7 +148,7 @@
     .bb-item-intro {
         font-size: $core-font-size + 0.2;
 
-        @include breakpoint(mobile-only){
+        @include media-breakpoint-down(md){
             font-size: $core-font-size + 0.1;
         }
 
@@ -184,7 +184,7 @@
         .bb-image-desc {
             font-size: $core-font-size + 0.2;
 
-            @include breakpoint(mobile-only){
+            @include media-breakpoint-down(md){
                 font-size: $core-font-size + 0.1;
             }
 
@@ -394,7 +394,7 @@
     }
     height: 100%;
     background: $accent-color-1;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         width: 100%;
         float: none;
         height: auto;
@@ -424,7 +424,7 @@
     }
     padding: $content-padding - 0.2;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         width: 100%;
         float: none;
         height: auto;

@@ -24,7 +24,7 @@ section[id*="g-"]:not(#g-navigation), header[id*="g-"] {
 
     &.fp-navigation {
         // Social
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             div[id^="social-"][id$="-particle"] {
                 margin: 0;
                 padding: 0;

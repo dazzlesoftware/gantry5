@@ -68,10 +68,10 @@
 						display: block;
 						margin: 0.5rem 0;
 						opacity: 0.75;
-						@include breakpoint(desktop-range) {
+						@include media-breakpoint-only(lg) {
 							font-size: $core-font-size + 1.5;
 						}
-						@include breakpoint(tablet-range) {
+						@include media-breakpoint-only(md) {
 							font-size: $core-font-size + 1;
 						}
 					}
@@ -158,7 +158,7 @@
 		}
 	}
 	.g-menu-block {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}
 	}
@@ -174,7 +174,7 @@
 .g-overlaytoggle {
 	position: relative;
 	padding: 1rem;
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		display: none;
 	}
 	.nav-toggle {

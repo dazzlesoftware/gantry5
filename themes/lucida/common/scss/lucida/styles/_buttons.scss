@@ -21,7 +21,7 @@
         border-color: $accent-color-1;
         cursor: pointer;
     }
-    @include breakpoint(mobile-only){
+    @include media-breakpoint-down(md){
         width: 100%;
     }
 }

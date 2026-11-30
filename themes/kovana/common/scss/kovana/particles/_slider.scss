@@ -5,13 +5,13 @@
         display: flex;
         flex-direction: row;
         align-items: flex-end;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: $content-padding;
             margin: $content-margin;
             flex-direction: column;
             align-items: flex-start;
         }
-        @include breakpoint (mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0;
             margin: 0;
             margin-bottom: 0;
@@ -25,7 +25,7 @@
             display: flex;
             align-items: flex-start;
             flex-direction: column;
-            @include breakpoint (mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex-direction: column;
             }
             .title {
@@ -38,16 +38,16 @@
                 font-weight: $font-weight-light;
                 font-size: $core-font-size * 1.5;
                 max-width: 80%;
-                @include breakpoint (tablet-range){
+                @include media-breakpoint-only(md){
                     max-width: 100%;
                 }
             }
         }// Custom Nav
             .custom-swiper-navigation {
-                @include breakpoint(tablet-range){
+                @include media-breakpoint-only(md){
                     padding: 0 $content-padding;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: 0 auto;
                 }
                 & { display: flex; }
@@ -155,7 +155,7 @@
                     z-index: 1;
                     background: transparentize($black, 0.4);
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: 0;
                 }
                 a {
@@ -190,7 +190,7 @@
                 & { left: 0; }
                 & { margin-bottom: $content-margin * 2.5; }
                 & { width: 90%; }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     font-size: $core-font-size + 0.5;
                     line-height: $core-line-height;
                 }
@@ -220,7 +220,7 @@
             bottom: $content-padding * 2;
             right: $content-padding;
             z-index: 2;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 bottom: $content-padding;
             }
             .dir-rtl & {

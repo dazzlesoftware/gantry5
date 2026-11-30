@@ -176,7 +176,7 @@ class Platform extends BasePlatform
             $attribs['style'] = 'none';
         }
 
-        return trim($theme->render('@nucleus/partials/module.html.twig', $attribs + ['inContent' => true, 'segment' => $module]));
+        return trim($theme->render('@genesis-core/partials/module.html.twig', $attribs + ['inContent' => true, 'segment' => $module]));
     }
 
     /**

@@ -233,7 +233,7 @@ abstract class AbstractTheme
         /** @var UniformResourceLocator $locator */
         $locator = $genesis['locator'];
 
-        $loader->setPaths($locator->findResources('genesis-engine://templates'), 'nucleus');
+        $loader->setPaths($locator->findResources('genesis-engine://templates'), 'genesis-core');
         $loader->setPaths($locator->findResources('genesis-particles://'), 'particles');
 
         return $loader;

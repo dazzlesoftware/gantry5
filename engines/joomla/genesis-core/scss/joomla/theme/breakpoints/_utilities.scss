@@ -1,0 +1,38 @@
+@include media-breakpoint-down(md) {
+	div.modal {
+		position: fixed;
+		top: 20px;
+		right: 20px;
+		left: 20px;
+		width: auto;
+		margin: 0;
+	}
+	div.modal.fade {
+		top: -100px;
+	}
+	div.modal.fade.in {
+		top: 20px;
+	}
+}
+
+@include media-breakpoint-down(sm) {
+	div.modal {
+		top: 10px;
+		right: 10px;
+		left: 10px;
+	}
+}
+
+@include media-breakpoint-down(md) {
+    .pull-right {
+        &.item-image {
+            margin-left: 0;
+        }
+    }
+
+    .pull-left {
+        &.item-image {
+            margin-right: 0;
+        }
+    }
+}

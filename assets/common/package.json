@@ -20,5 +20,11 @@
   "dependencies": {
     "bootstrap": "^5.0.2",
     "swiper": "14.0.7"
+  },
+  "overrides": {
+    "brace-expansion@^1": "^1.1.22",
+    "decode-uri-component": "^0.5.1",
+    "source-map-js": "^1.2.2",
+    "shell-quote": "^1.12.0"
   }
 }

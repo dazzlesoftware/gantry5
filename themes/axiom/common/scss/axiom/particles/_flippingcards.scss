@@ -7,7 +7,7 @@
 
     .g-flippingcards-row {
         display: flex;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex-direction: column;
         }
         & { flex-flow: row wrap; }
@@ -20,7 +20,7 @@
         display: inline-block;
         margin: $content-margin;
         flex: 1 1 0%;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
            flex: 100%;
         }
 

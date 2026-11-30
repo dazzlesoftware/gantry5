@@ -1,6 +1,6 @@
 // Body Sidebar
 #g-bodysidebar {
-    @include breakpoint(no-mobile) {
+    @include media-breakpoint-up(md) {
         .social-sidebar {
             position: absolute;
             bottom: 0;
@@ -23,12 +23,12 @@
         padding: ($content-padding + 0.5) ($content-padding * 3);
         margin-right: 0;
 
-        @include breakpoint(desktop-range){
+        @include media-breakpoint-only(lg){
             padding: $content-padding ($content-padding * 2);
             justify-content: center;
         }
 
-        @include breakpoint(no-desktop){
+        @include media-breakpoint-down(lg){
             padding: $content-padding ($content-padding * 2);
             justify-content: center;
         }

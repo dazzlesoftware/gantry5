@@ -1,7 +1,7 @@
 .g-newsletter-particle {
 
     // General
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
 
         .title {
@@ -54,7 +54,7 @@
                 }
 
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin-bottom: 5px;
                 }
 
@@ -76,11 +76,11 @@
                     }
                 }
 
-                @include breakpoint(desktop-range) {
+                @include media-breakpoint-only(lg) {
                     text-align: center;
                 }
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     text-align: center;
                 }
             }
@@ -122,7 +122,7 @@
                     min-height: 0;
                     margin: 0;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin: 1rem 0 0;
                     }
 
@@ -140,7 +140,7 @@
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     flex-direction: column;
                 }
             }

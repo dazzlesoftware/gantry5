@@ -21,7 +21,7 @@
             transform: rotate(1deg) translateY(-50%);
         }
 
-        @include breakpoint(large-desktop-range) {
+        @include media-breakpoint-up(xl) {
             height: 75%;
         }
     }
@@ -85,12 +85,12 @@
             transform: rotate(-1deg) translateY(-50%);
         }
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             width: 50%;
             height: 82%;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 50%;
             height: 72%;
             left: 8%;
@@ -101,7 +101,7 @@
             }
         }
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             width: 80%;
         }
 
@@ -131,7 +131,7 @@
             transform: rotate(.5deg);
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             right: 0;
 
             h2 {
@@ -144,7 +144,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 70%;
             right: 15%;
 
@@ -164,7 +164,7 @@
         margin-bottom: 2rem;
         @include responsive-font($responsive-font-size + 1, $core-font-size + 0.2, false, false);
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
         }
     }
@@ -183,7 +183,7 @@
             right: auto;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             right: 10%;
 
             .dir-rtl & {
@@ -203,7 +203,7 @@
         margin-top: -0.5rem;
         align-self: center;
 
-        @include breakpoint(large-desktop-range) {
+        @include media-breakpoint-up(xl) {
             margin-top: 1.25rem;
             height: 70%;
         }
@@ -237,7 +237,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
 
@@ -316,7 +316,7 @@
         color: lighten($accent-color-2, 10%);
         align-items: center;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: flex;
         }
 

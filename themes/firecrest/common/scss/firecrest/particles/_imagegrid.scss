@@ -101,7 +101,7 @@
         .g-imagegrid-item {
             width: 50%;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -117,7 +117,7 @@
                     padding-right: 0;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   padding: 0;
                 }
             }
@@ -130,12 +130,12 @@
                     padding-left: 0;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   padding: 0;
                 }
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 margin-bottom: $content-padding;
             }
@@ -144,10 +144,10 @@
     .g-imagegrid-4cols {
         .g-imagegrid-item {
             width: 25%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -155,10 +155,10 @@
     .g-imagegrid-5cols {
         .g-imagegrid-item {
             width: 20%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 33.33333%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50%;
             }
         }

@@ -201,7 +201,7 @@ select {
         .dir-rtl & {
             margin-top: -5px;
 
-             @include breakpoint(mobile-only) {
+             @include media-breakpoint-down(md) {
                 margin-top: 4px;
             }
         }

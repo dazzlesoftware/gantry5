@@ -1,7 +1,7 @@
 .g-miniplayer {
     display: flex;
     flex-wrap: wrap;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
     .g-miniplayer-item-wrapper {
@@ -107,7 +107,7 @@
     .g-miniplayer-item-wrapper {
         width: 50%;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
         }
     }
@@ -120,11 +120,11 @@
                 width: 50%;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 50%;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
         }
     }
@@ -141,10 +141,10 @@
                 width: 50%;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 50%;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
         }
     }

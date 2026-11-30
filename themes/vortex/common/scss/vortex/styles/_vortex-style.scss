@@ -1,6 +1,6 @@
 // Navigation
 #g-navigation.g-fluid-navigation {
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         .col {
             flex: auto;
             width: auto;
@@ -10,7 +10,7 @@
         }
     }
 
-    @include breakpoint(large-desktop-range) {
+    @include media-breakpoint-up(xl) {
         .col {
             flex: auto;
             width: auto;
@@ -20,7 +20,7 @@
         }
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         .col {
             flex: auto;
             width: auto;
@@ -70,7 +70,7 @@
         height: 60%;
         position: absolute;
         background: $border-color-light;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           display: none;
         }
     }
@@ -93,7 +93,7 @@
 
     .fp-cards {
         .genesis-content {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               margin: 0;
               padding: 0;
             }

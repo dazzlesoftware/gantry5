@@ -29,7 +29,7 @@ echo ============================================================
 
 powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass ^
     -File "%~dp0wordpress-deploy-builds.ps1" ^
-    -RepositoryRoot "%REPOSITORY_ROOT%" ^
+    -RepositoryRoot "%REPOSITORY_ROOT%." ^
     -WordPressContent "%wp_content%" ^
     -BuildSuffix "%build_suffix%"
 

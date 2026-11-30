@@ -88,12 +88,12 @@
         flex: auto 1 25%;
         width: 25%;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             flex: auto 1 50%;
             width: 50%;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             flex: auto 1 50%;
             width: 50%;
         }
@@ -109,7 +109,7 @@
         width: 16.66667%;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex: auto 1 100% !important;
         width: 100% !important;
     }
@@ -215,7 +215,7 @@
     &.g-pricingtable-col-item-highlight {
         z-index: 5;
 
-        @include breakpoint(no-mobile) {
+        @include media-breakpoint-up(md) {
             transform: scale(1.2);
         }
     }

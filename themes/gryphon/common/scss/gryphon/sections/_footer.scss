@@ -29,7 +29,7 @@
             border-bottom: 2px solid fade-out($grey, 0.5);
             width: 40%;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 flex-direction: row;
             }
@@ -68,7 +68,7 @@
             padding: 0 0.4rem;
             color: fade-out($footer-text-color, 0.50);
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 padding: 0 0.2rem;
             }
 

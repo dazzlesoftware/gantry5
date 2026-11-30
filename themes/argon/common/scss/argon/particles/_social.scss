@@ -3,7 +3,7 @@
         padding: 0.1875rem 0.4rem;
         text-decoration: none;
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding: 0.1875rem 0.25rem;
         }
     }

@@ -11,7 +11,7 @@
     }
 
     .g-simplecontent-item-main-content {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           margin: 0;
           padding: 0;
         }

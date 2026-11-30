@@ -12,10 +12,10 @@
         right: $content-padding + $content-margin;
         top: $content-padding;
         position: absolute;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             display: none;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
     }
@@ -67,10 +67,10 @@
                 white-space: nowrap;
                 padding: $content-padding;
                 font-size: $core-font-size;
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     padding: $content-padding $content-padding - 0.2;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     text-align: center;
                     padding: $content-padding $content-padding + 0.1;
                 }
@@ -83,7 +83,7 @@
                 i {
                     margin-right: 0.6rem;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin: 0;
                         font-size: $core-font-size + 0.3;
                     }
@@ -91,7 +91,7 @@
 
                 span {
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         display: none;
                     }
                 }
@@ -104,7 +104,7 @@
             top: 0.6rem;
             padding: 0 $content-padding;
             float: left;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding: 0 $content-padding - 0.2;
             }
 

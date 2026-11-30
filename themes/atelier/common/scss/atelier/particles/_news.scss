@@ -18,10 +18,10 @@
 
 .news-wrapper {
     position: relative;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         margin: 0 2rem;
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin: 0 3rem;
     }
 }
@@ -46,7 +46,7 @@
         margin-bottom: 2rem;
         font-size: $h5-font-size;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-left: auto;
             margin-right: auto;
         }
@@ -88,14 +88,14 @@
             opacity: 1;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: 3rem;
         }
     }
 
     .news-button-next {
         right: -4rem;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             right: -3rem;
         }
         & { top: 50%; }
@@ -106,7 +106,7 @@
 
     .news-button-prev {
         left: -4rem;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             left: -3rem;
         }
         & { top: 50%; }

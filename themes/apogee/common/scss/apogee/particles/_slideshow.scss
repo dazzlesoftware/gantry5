@@ -33,7 +33,7 @@
                     font-weight: $font-weight-regular;
                     line-height: 1.2;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         font-size: $core-font-size + 0.5;
                         max-width: 90%;
                     }
@@ -45,7 +45,7 @@
                     max-width: 60%;
                     margin-bottom: 3rem;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         font-size: $core-font-size + 1.25;
                         max-width: 90%;
                     }

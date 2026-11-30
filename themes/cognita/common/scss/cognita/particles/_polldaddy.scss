@@ -31,11 +31,11 @@
                           float: right;
                         }
 
-                        @include breakpoint(desktop-range) {
+                        @include media-breakpoint-only(lg) {
                             width: auto;
                         }
 
-                        @include breakpoint(tablet-range) {
+                        @include media-breakpoint-only(md) {
                             width: auto;
                         }
                     }

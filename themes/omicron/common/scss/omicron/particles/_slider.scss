@@ -12,7 +12,7 @@
 
 		.g-swipercarousel-text {
 
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin-bottom: 25px;
 			}
 
@@ -94,7 +94,7 @@
 				line-height: $base-line-height + 1 !important;
 			}
 
-			@include breakpoint(small-mobile-range) {
+			@include media-breakpoint-down(sm) {
 				display: none;
 			}
 
@@ -112,7 +112,7 @@
 	      }
 
 	      .swiper-button-next {
-		@include breakpoint(large-desktop-range) {
+		@include media-breakpoint-up(xl) {
 			right: 2rem;
 		    }
 		    & { right: 0rem; }
@@ -129,7 +129,7 @@
 	.g-swipercarousel-text, .g-swipercarousel-image-container {
 		float: left;
 
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			float: none;
 			text-align: center;
 		}

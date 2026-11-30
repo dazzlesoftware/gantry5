@@ -15,7 +15,7 @@ html {
                 background-position: top;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
             }
         }

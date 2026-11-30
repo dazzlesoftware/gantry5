@@ -17,10 +17,10 @@
 
     .g-home-particles & {
         padding-bottom: $content-padding * 3;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           padding-bottom: $content-padding;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
           padding-bottom: $content-padding;
         }
     }

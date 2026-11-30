@@ -2,7 +2,7 @@
     &.g-argon-style {
         // Navigation Section
         #g-navigation {
-            @include breakpoint(no-mobile) {
+            @include media-breakpoint-up(md) {
                 background: transparent;
 
                 // Logo Particle
@@ -22,14 +22,14 @@
                 a {
                     color: fade-out($white, 0.5);
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         color: inherit;
                     }
 
                     &:hover {
                         color: $white;
 
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             color: $accent-color-1;
                         }
                     }
@@ -42,12 +42,12 @@
             text-align: center;
             padding: 0;
 
-            @include breakpoint(no-mobile) {
+            @include media-breakpoint-up(md) {
                 margin-top: -9.5rem;
                 padding: 0;
             }
 
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
                 padding-top: 2rem;
             }
 
@@ -85,13 +85,13 @@
         // Features
         .fp-features {
             .row {
-                @include breakpoint(no-mobile) {
+                @include media-breakpoint-up(md) {
                     row-gap: 4.5rem;
                 }
             }
 
             .col {
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     &:not(:last-child) {
                         margin-bottom: 4.5rem;
                     }
@@ -169,7 +169,7 @@
         // Multi Column Text
         .fp-multi-column-text {
             [class*="col-"] {
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     // Also fixes existing saved outlines that still use col-6.
                     flex: 0 0 100%;
                     width: 100%;
@@ -180,7 +180,7 @@
                     padding: 0 5rem;
                     border-left: 1px solid $base-border-color;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         border: none;
                     }
                 }
@@ -191,7 +191,7 @@
                         padding-right: 5rem;
                         border-left: none;
 
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             padding: 0;
                         }
                     }
@@ -202,7 +202,7 @@
                         padding-right: 0;
                         padding-left: 5rem;
 
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             padding: 0;
                         }
                     }

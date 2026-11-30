@@ -8,7 +8,7 @@ body {
         background: $pagesurround-background;
         margin: 1.5rem;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           margin: 0;
         }
 

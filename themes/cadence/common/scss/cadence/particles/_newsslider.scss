@@ -2,14 +2,14 @@
 .g-newsslider {
     display: flex;
     flex-direction: row-reverse;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex-direction: column;
     }
 
     .g-newsslider-carousel {
         width: 26%;
         position: relative;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
             display: none;
         }
@@ -76,7 +76,7 @@
     // Slide styling
     .g-newsslider-slides {
         width: 75%;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
             height: 350px;
         }
@@ -102,7 +102,7 @@
                 a {
                     color: $white;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     position: relative;
                     padding: 0;
                     margin: 0;
@@ -119,7 +119,7 @@
                     max-width: 40px;
                     border-radius: 100%;
                     margin-bottom: $content-margin;
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin: 0 auto;
                     }
                 }
@@ -143,7 +143,7 @@
                     right: auto;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     position: relative;
                     padding: 0;
                     margin: 0;
@@ -157,7 +157,7 @@
                 background-repeat: no-repeat;
                 background-position: center bottom;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     background-position: center;
                 }
             }
@@ -182,7 +182,7 @@
                     display: flex;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     text-align: center;
                 }
             }
@@ -201,7 +201,7 @@
                 right: auto;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 text-align: center;
                 right: 0;

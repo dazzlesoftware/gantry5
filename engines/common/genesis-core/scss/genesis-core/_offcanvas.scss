@@ -1,0 +1,32 @@
+// ---------------------------------------------------------------------------
+// Offcanvas layout section
+//
+// #g-offcanvas is now a real Bootstrap 5 Offcanvas component (see
+// templates/layout/offcanvas.html.twig) — Bootstrap's own CSS/JS drives
+// show/hide/backdrop/positioning entirely. This file only keeps the header
+// toggle button's own positioning and the "hide when empty" utility class
+// (toggled by assets/common/application/offcanvas/index.js), neither of
+// which Bootstrap provides.
+// ---------------------------------------------------------------------------
+
+.g-offcanvas-toggle {
+	display: block;
+	position: absolute;
+	top: 0.7rem;
+	left: 0.7rem;
+	z-index: 10;
+	line-height: 1;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	padding: 0;
+}
+
+body .g-offcanvas-hide {
+    @extend .d-none;
+}
+
+.g-offcanvas-toggle-end {
+	left: auto;
+	right: 0.7rem;
+}

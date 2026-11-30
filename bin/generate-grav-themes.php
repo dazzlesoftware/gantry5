@@ -248,7 +248,7 @@ function gravScss(string $slug): string
 \$output-bourbon-deprecation-warnings: false;
 @import "vendor/bourbon/bourbon";
 
-@import "configuration/nucleus/base";
+@import "configuration/genesis-core/base";
 @import "configuration/grav/base";
 @import "configuration/base";
 

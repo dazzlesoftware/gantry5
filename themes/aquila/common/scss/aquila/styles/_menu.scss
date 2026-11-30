@@ -28,7 +28,7 @@
         background: $menustyle-background;
     }
 
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         white-space: nowrap;
     }
 
@@ -59,7 +59,7 @@
                 transition: all 0.2s ease-in-out;
                 top: 0;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     padding: $content-margin 0.45rem;
                 }
 
@@ -242,7 +242,7 @@
                 a {
                     color: $menustyle-sublevel-text-color !important;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         color: $white !important;
                     }
                 }
@@ -316,7 +316,7 @@
     z-index: 19;
     display: none;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         display: block;
     }
 }

@@ -250,7 +250,7 @@
     font-weight: $font-weight-bold;  
     text-transform: uppercase;
     opacity: 0.75;  
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       font-size: $core-font-size - 0.1;   
       margin-bottom: 1rem;    
     }    
@@ -268,7 +268,7 @@
   .g-popupgrid-description-preview-readmore {
     margin: 1rem 0;
     .button {
-      @include breakpoint(small-mobile-range) {
+      @include media-breakpoint-down(sm) {
         padding: 0.5rem 1rem;
         font-size: 0.75rem;        
       }

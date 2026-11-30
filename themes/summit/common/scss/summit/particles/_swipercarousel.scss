@@ -280,7 +280,7 @@
         &.swiper-button-prev {
             margin-right: $content-padding * 5;
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 margin-right: $content-padding * 2;
             }
 
@@ -288,7 +288,7 @@
                 margin-right: 0;
                 margin-left: $content-padding * 5;
 
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     margin-right: 0;
                     margin-left: $content-padding * 2;
                 }
@@ -335,7 +335,7 @@
     margin-bottom: -45px !important;
     margin-left: -45px !important;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-right: 0 !important;
         margin-left: 0 !important;
     }
@@ -384,23 +384,23 @@
     right: 0;
     transform-style: preserve-3d;
 
-    @include breakpoint(large-desktop-range) {
+    @include media-breakpoint-up(xl) {
         width: $breakpoints-large-desktop-container;
     }
 
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         width: $breakpoints-desktop-container;
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         width: $breakpoints-tablet-container;
     }
 
-    @include breakpoint(large-mobile-range) {
+    @include media-breakpoint-only(sm) {
         width: $breakpoints-large-mobile-container;
     }
 
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
         width: 100%;
     }
 }
@@ -444,7 +444,7 @@
 }
 
 .g-swipercarousel-item-button {
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
         padding: 0.25rem 1rem;
         font-weight: $font-weight-regular;
         font-size: $core-font-size - 0.2;

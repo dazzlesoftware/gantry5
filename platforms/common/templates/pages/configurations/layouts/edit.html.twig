@@ -40,7 +40,7 @@
         </div>
     </div>
     <div class="main-block">
-        <span class="float-right">
+        <span class="float-end">
             {#<a href="#" class="button"><i class="fa fa-fw fa-sign-in" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_IMPORT'|trans }}</span></a>
             <a href="#" class="button"><i class="fa fa-fw fa-sign-out" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_EXPORT'|trans }}</span></a>#}
             <button href="#"
@@ -86,7 +86,7 @@
 
         <div class="lm-newblocks clearfix" data-lm-blocktypes="">
             {#<a class="button" href="{{ genesis.route('picker/particles')|e }}" data-lm-addparticle=""><i class="fa fa-plus" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_NEW_PARTICLE'|trans }}</span></a>#}
-            <span class="float-right">
+            <span class="float-end">
                 <button data-lm-back="" href="#" class="button disabled"><i class="fa fa-fw fa-arrow-left" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_UNDO'|trans }}</button>
                 {#<a href="#" class="button"><i class="fa fa-fw fa-history" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_HISTORY'|trans }}</span></a>#}
                 <button data-lm-forward="" href="#" class="button disabled">{{ 'GENESIS_PLATFORM_REDO'|trans }} <i class="fa fa-fw fa-arrow-right" aria-hidden="true"></i></button>
@@ -111,7 +111,7 @@
             {% endif %}
 
             <div class="g-footer-actions">
-            <span class="float-right">
+            <span class="float-end">
                 <a href="#" class="button" data-lm-switcher="{{ genesis.route(switcher_url) }}">
                     <i class="fa fa-fw fa-code-branch" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LOAD'|trans }}</span>
                 </a>

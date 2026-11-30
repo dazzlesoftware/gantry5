@@ -14,7 +14,7 @@
                 background-repeat: no-repeat;
                 margin-bottom: $content-padding;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: 0;
                 }
 
@@ -30,7 +30,7 @@
                         left: 20%;
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         display: none;
                     }
 
@@ -93,7 +93,7 @@
             right: $content-padding;
             z-index: 2;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 bottom: $content-padding;
             }
 

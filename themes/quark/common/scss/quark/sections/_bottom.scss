@@ -8,7 +8,7 @@
 }
 
 .fp-totop {
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		.genesis-content {
 			margin-top: 0;
 			padding-top: 0;

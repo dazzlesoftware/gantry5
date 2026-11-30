@@ -27,7 +27,7 @@
                     margin-right: -10%;
                 }
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     margin-left: 0;
 
                     .dir-rtl & {
@@ -35,7 +35,7 @@
                     }
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin-left: 0;
                     
                     .dir-rtl & {

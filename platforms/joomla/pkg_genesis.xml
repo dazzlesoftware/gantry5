@@ -26,7 +26,7 @@
         <!-- Genesis framework library -->
         <file type="library"                      id="genesis"              enabled="1">lib_genesis_v@version@.zip</file>
         <!-- Common media files -->
-        <file type="file"                         id="genesis_nucleus"      enabled="1">genesis_nucleus_v@version@.zip</file>
+        <file type="file"                         id="genesis_core"      enabled="1">genesis_core_v@version@.zip</file>
         <!-- Administration component -->
         <file type="component"                    id="com_genesis"          enabled="1">com_genesis_v@version@.zip</file>
     </files>

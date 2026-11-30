@@ -18,7 +18,7 @@
         font-size: $core-font-size - 0.9;
         vertical-align: middle;
         margin: 0 $content-margin - 0.2;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
           margin: 0 $content-margin - 0.255;
         }
       }

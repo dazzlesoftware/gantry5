@@ -27,7 +27,7 @@
             background: $accent-color-1;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             .rt-text-large {
                 font-size: $base-font-size + 6;
             }

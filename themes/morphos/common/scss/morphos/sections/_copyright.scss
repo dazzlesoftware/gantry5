@@ -3,7 +3,7 @@
     color: $copyright-text-color;
 
     .g-branding {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
         }
     }

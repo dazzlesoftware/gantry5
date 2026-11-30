@@ -19,23 +19,23 @@
         .g-video {
             min-height: 500px;
             padding-bottom: 0;
-            @include breakpoint (tablet-range){
+            @include media-breakpoint-only(md){
                 min-height: 400px;
             }
-            @include breakpoint (mobile-only){
+            @include media-breakpoint-down(md){
                 min-height: 250px;
             }
-            @include breakpoint (small-mobile-range){
+            @include media-breakpoint-down(sm){
                 min-height: 45vw;
             }
         }
     }
 }
 .fp-header {
-    @include breakpoint (tablet-range){
+    @include media-breakpoint-only(md){
         padding-top: 2rem;
     }
-    @include breakpoint (mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 4rem 2rem 0;
     }
 }
@@ -46,7 +46,7 @@
         align-items: center;
         .g-above-content {
             .g-simplecontent {
-                @include breakpoint (mobile-only){
+                @include media-breakpoint-down(md){
                     padding: 3%;
                 }
                 h2.g-title {
@@ -70,17 +70,17 @@
         }
         .g-above-content-padding {
             padding-left: 25%;
-            @include breakpoint (tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding-left: 10%;
             }
-            @include breakpoint (mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding: 0;
             }
 
         }
         .g-above-column {
             column-count: 2;
-            @include breakpoint (small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 column-count: 1;
             }
         }
@@ -93,7 +93,7 @@
 
 .g-swiper {
     &.multislides {
-        @include breakpoint (mobile-only) {
+        @include media-breakpoint-down(md) {
             .g-swiper-title, .g-swiper-text {
                 font-size: $core-font-size !important;
             }

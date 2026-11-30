@@ -8,7 +8,7 @@
 // THEME COMPONENTS
 
 // Base
-@import "nucleus/theme/base";
+@import "genesis-core/theme/base";
 
 // Core
 @import "elara/styles/core";
@@ -154,7 +154,7 @@
 //-------------------------------------------
 
 // BREAKPOINTS
-@import "nucleus/theme/menu-visibility";
-@import "nucleus/theme/breakpoints/base";
+@import "genesis-core/theme/menu-visibility";
+@import "genesis-core/theme/breakpoints/base";
 
 //-------------------------------------------

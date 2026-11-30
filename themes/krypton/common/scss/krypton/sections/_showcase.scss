@@ -9,7 +9,7 @@
 			padding: 0;
 		}
 		.g-popupgrid, .g-popupgrid-item {
-		  @include breakpoint(mobile-only) {
+		  @include media-breakpoint-down(md) {
 		    width: 100% !important;
 		  }
 		}		

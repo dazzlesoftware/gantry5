@@ -1,7 +1,7 @@
 div[id*="mailchimp"] {
     .g-newsletter-particle {
         // General
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
 
             .title {
@@ -67,7 +67,7 @@ div[id*="mailchimp"] {
                         color: #999;
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         margin-bottom: 5px;
                     }
 
@@ -93,11 +93,11 @@ div[id*="mailchimp"] {
                         outline: none;
                     }
 
-                    @include breakpoint(desktop-range) {
+                    @include media-breakpoint-only(lg) {
                         text-align: center;
                     }
 
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         text-align: center;
                     }
                 }
@@ -153,7 +153,7 @@ div[id*="mailchimp"] {
                             width: 50%;
                             margin: 0 auto 10px !important;
 
-                            @include breakpoint(mobile-only) {
+                            @include media-breakpoint-down(md) {
                                 width: 75%;
                             }
                         }
@@ -185,7 +185,7 @@ div[id*="mailchimp"] {
                         min-height: 0;
                         margin: 0;
 
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             margin: 1rem 0 0;
                         }
 
@@ -203,7 +203,7 @@ div[id*="mailchimp"] {
                         width: 65%;
                         margin-right: 10px;
 
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             width: 80%;
                             margin-right: 0;
                         }
@@ -213,7 +213,7 @@ div[id*="mailchimp"] {
                         }
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         flex-direction: column;
                     }
                 }

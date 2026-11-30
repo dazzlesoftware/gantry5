@@ -31,7 +31,7 @@
             right: 0;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             top: -5rem;
         }
     }

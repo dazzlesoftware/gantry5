@@ -5,7 +5,7 @@
 	p {
 		@extend .g-para;
 	}
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		.g-horizontalmenu li {
 			display: block;
 			margin: 0;

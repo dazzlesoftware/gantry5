@@ -37,16 +37,16 @@
     .col {
         .container {
             width: $breakpoints-large-desktop-container;
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 width: $breakpoints-desktop-container;
             }
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: $breakpoints-tablet-container;
             }
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
                 width: $breakpoints-large-mobile-container;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: $breakpoints-mobile-container;
             }
         }

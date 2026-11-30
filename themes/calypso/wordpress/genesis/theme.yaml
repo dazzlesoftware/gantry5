@@ -27,7 +27,7 @@ details:
 configuration:
   genesis:
     platform: wordpress
-    engine: nucleus
+    engine: genesis-core
 
   theme:
     parent: wp_calypso

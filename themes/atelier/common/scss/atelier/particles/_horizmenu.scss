@@ -9,12 +9,12 @@
                 padding-left: 0;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding-left: 0;
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0 0 ($content-padding * 2);
             text-align: center;
         }
@@ -25,7 +25,7 @@
             display: flex;
             justify-content: center;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex-direction: column;
             }
 

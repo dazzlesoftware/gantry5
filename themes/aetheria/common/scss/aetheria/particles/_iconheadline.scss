@@ -10,7 +10,7 @@
 	position: relative;
     padding-left: 75px;
     margin: 1rem 0.5rem;
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         margin: 0;
     } 
 }
@@ -28,7 +28,7 @@
 		}
 	}
   &.g-iconheadline-tablet-100 {
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
       .g-listgrid-item {
         width: 100%;
         flex-basis: 100;

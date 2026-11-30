@@ -4,7 +4,7 @@
         display: flex;
         flex-direction: row;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex-direction: column;
         }
 
@@ -13,7 +13,7 @@
             padding-right: 10%;
             padding-left: 4rem;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 padding: 0;
             }
@@ -51,11 +51,11 @@
         color: darken($accent-color-2, 30%);
     }
 
-    @include breakpoint(large-desktop-range) {
+    @include media-breakpoint-up(xl) {
         margin-bottom: ($content-margin + $content-padding) * 3.5;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin: ($content-margin + $content-padding) 0;
         padding: 0;
         text-align: left;
@@ -67,11 +67,11 @@
     padding: 0 20%;
     font-size: $core-font-size + 0.25;
 
-    @include breakpoint(large-desktop-range) {
+    @include media-breakpoint-up(xl) {
         margin-top: ($content-margin + $content-padding) * 3.5;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0 5%;
     }
 }
@@ -197,7 +197,7 @@
         	    transform: rotate(-3deg);
         	}
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 top: 0;
                 margin: 0;
             }
@@ -207,7 +207,7 @@
             }
 
             .dir-rtl & {
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: 0;
                 }
             }
@@ -222,7 +222,7 @@
         	    transform: rotate(3deg);
         	}
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 top: 0;
                 margin: 0;
             }
@@ -235,7 +235,7 @@
                 margin-right: -3rem;
                 margin-left: 3rem;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: 0;
                 }
             }
@@ -257,7 +257,7 @@
         	    transform: rotate(-5deg);
         	}
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 top: 0;
                 margin: 0;
             }
@@ -270,7 +270,7 @@
                 margin-right: 3rem;
                 margin-left: -3rem;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: 0;
                 }
             }
@@ -290,7 +290,7 @@
         	    transform: rotate(3deg);
         	}
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 top: 0;
                 margin: 0;
             }
@@ -303,7 +303,7 @@
                 margin-left: 3rem;
                 margin-right: -3rem;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin: 0;
                 }
             }
@@ -315,7 +315,7 @@
         width: 25%;
 
         // Rotation
-        @include breakpoint(large-desktop-range) {
+        @include media-breakpoint-up(xl) {
             &:nth-child(4n+1) {
                 top: 4rem;
                 margin-right: -1rem;
@@ -386,7 +386,7 @@
         width: 20%;
 
         // Rotation
-        @include breakpoint(large-desktop-range) {
+        @include media-breakpoint-up(xl) {
             &:nth-child(5n+1) {
                 top: 4rem;
                 margin-right: -1rem;
@@ -477,7 +477,7 @@
         width: 16.66667%;
 
         // Rotation
-        @include breakpoint(large-desktop-range) {
+        @include media-breakpoint-up(xl) {
             &:nth-child(6n+1) {
                 top: 5rem;
                 margin-right: -1.5rem;
@@ -586,7 +586,7 @@
     .g-pricingtable-4-col &,
     .g-pricingtable-5-col &,
     .g-pricingtable-6-col & {
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             flex: auto 1 50%;
             width: 50%;
 
@@ -621,7 +621,7 @@
             }
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             flex: auto 1 50%;
             width: 50%;
 
@@ -657,7 +657,7 @@
         }
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex: auto 1 100% !important;
         width: 100% !important;
 
@@ -762,7 +762,7 @@
             & { padding-bottom: $content-margin; }
 
             // Rotation
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 &:nth-child(even) {
                 	.tilt & {
                 	    transform: rotate(-1deg);
@@ -822,7 +822,7 @@
     &.g-pricingtable-col-item-highlight {
         z-index: 5;
 
-        @include breakpoint(no-mobile) {
+        @include media-breakpoint-up(md) {
             transform: scale(1.2);
         }
     }

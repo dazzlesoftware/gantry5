@@ -2,15 +2,15 @@
     .g-contentshowcase-container {
         position: relative;
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             padding-left: ($content-padding * 0.25);
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding-left: 0;
         }
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             padding-left: 0;
         }
 

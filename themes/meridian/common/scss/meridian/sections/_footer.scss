@@ -13,7 +13,7 @@
     }
 
     .g-simplecontent-item {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
         }
     }

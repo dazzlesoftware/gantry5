@@ -12,13 +12,13 @@
 		.g-gridcontent-item-text2 {
 		    margin: 2rem auto;
 		    width: 60%;		
-			@include breakpoint(desktop-range) {
+			@include media-breakpoint-only(lg) {
 				width: 70%;
 			}
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				width: 80%;
 			}	
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				width: 90%;
 			}							    	
 		}

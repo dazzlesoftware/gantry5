@@ -18,12 +18,12 @@
     }
 
     &.fp-above {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             .g-showcase-content, .g-showcase-image {
                 padding-right: $content-padding + $content-margin;
             }            
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             .g-showcase-image {
                 padding-right: $content-padding + $content-margin;
             }

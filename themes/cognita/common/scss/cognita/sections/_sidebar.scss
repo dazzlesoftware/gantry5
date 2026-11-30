@@ -45,7 +45,7 @@
 
     // Video Carousel
     .g-swipercarousel-video-carousel {
-        @include breakpoint(no-mobile) {
+        @include media-breakpoint-up(md) {
             .swiper-wrapper {
                 margin-right: calc(2px - #{$content-margin + $content-padding});
 

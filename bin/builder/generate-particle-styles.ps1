@@ -1,5 +1,5 @@
 param(
-    [string]$ParticlesPath = (Join-Path $PSScriptRoot '..\..\engines\common\nucleus\particles'),
+    [string]$ParticlesPath = (Join-Path $PSScriptRoot '..\..\engines\common\genesis-core\particles'),
     [string]$StylesPath = (Join-Path $PSScriptRoot '..\..\themes\argon\common\blueprints\styles')
 )
 

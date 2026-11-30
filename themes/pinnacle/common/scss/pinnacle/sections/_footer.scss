@@ -22,7 +22,7 @@
 	}
 	// Sample Sitemap
 	.g-sample-sitemap {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			.col {
 				flex: 0 0 auto;
 				width: 50% !important;

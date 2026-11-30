@@ -8,7 +8,7 @@
         padding: $content-padding;
         font-weight: $font-weight-medium;
         @include responsive-font($responsive-font-size + 0.2, $core-font-size - 0.2, false, false);
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             flex-direction: column;
         }
         .g-cards-subcontent-headline1 {
@@ -21,7 +21,7 @@
 
     .g-cards-subcontent-title {
         margin: $content-padding  $content-padding * 2;
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             margin: $content-padding;
         }
         & { margin-top: $content-padding + 3; }
@@ -57,7 +57,7 @@
         .g-cards-subcontent-footer {
             font-weight: $font-weight-medium;
             margin: $content-padding $content-padding * 2;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 margin: $content-padding;
             }
             & { padding-bottom: $content-padding + 3; }
@@ -92,7 +92,7 @@
     &.g-cards-columns-2 {
         .g-cards-subcontent-block {
             width: 50%;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 margin-bottom: $content-margin;
             }
@@ -102,10 +102,10 @@
     &.g-cards-columns-3 {
         .g-cards-subcontent-block {
             width: 33.3%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 margin-bottom: $content-margin;
             }
@@ -115,10 +115,10 @@
     &.g-cards-columns-4 {
         .g-cards-subcontent-block {
             width: 25%;
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50%;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
                 margin-bottom: $content-margin;
             }

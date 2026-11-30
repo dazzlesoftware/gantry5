@@ -1,5 +1,5 @@
 #g-navigation.g-fluid-navigation {
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         .col {
             flex: auto;
             width: auto;
@@ -9,7 +9,7 @@
         }
     }
 
-    @include breakpoint(large-desktop-range) {
+    @include media-breakpoint-up(xl) {
         .col {
             flex: auto;
             width: auto;
@@ -19,7 +19,7 @@
         }
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         .col {
             flex: auto;
             width: auto;
@@ -97,7 +97,7 @@
         height: 100%;
 
         .genesis-content {
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 margin: $content-margin 0;
                 padding: $content-padding 0;
             }
@@ -107,7 +107,7 @@
 
 // Home Bottom Section
 .fp-bottom {
-    @include breakpoint(no-mobile) {
+    @include media-breakpoint-up(md) {
         margin-bottom: -6rem;
         padding-bottom: 0;
     }
@@ -116,7 +116,7 @@
 // Home Footer Section
 .fp-footer {
     &.section-vertical-paddings {
-        @include breakpoint(no-mobile) {
+        @include media-breakpoint-up(md) {
             padding-top: 10rem;
             padding-bottom: 0;
         }

@@ -63,7 +63,7 @@
 			    font-size: 120%;
 			    padding: 0;
 			    width: 60%;
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					display: none;
 				}
 		    }
@@ -81,7 +81,7 @@
 		.swiper-pagination {
 			bottom: 3%;
 			left: 45%;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				left: 35%;
 			}
 		}
@@ -107,7 +107,7 @@
 				background-image: none !important;
 				transition: opacity 0.2s ease-in;
 
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					width: 44px;
 					height: 44px;
 				}
@@ -129,7 +129,7 @@
 					border-top: 2px solid currentColor;
 					border-right: 2px solid currentColor;
 
-					@include breakpoint(mobile-only) {
+					@include media-breakpoint-down(md) {
 						width: 11px;
 						height: 11px;
 					}
@@ -144,7 +144,7 @@
 					margin-left: 5px;
 				}
 
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					left: 2%;
 				}
 			}
@@ -157,7 +157,7 @@
 					margin-right: 5px;
 				}
 
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					right: 2%;
 				}
 			}

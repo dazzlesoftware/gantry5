@@ -80,7 +80,7 @@
                     font-weight: $font-weight-regular;
                     font-size: $core-font-size + 0.6;
 
-                    @include breakpoint(mobile-only){
+                    @include media-breakpoint-down(md){
                         font-size: $core-font-size + 0.2;
                     }
 

@@ -16,7 +16,7 @@
                 margin: $content-margin;
                 padding: $content-margin;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin-right: 0 !important;
                     margin-left: 0 !important;
                     padding-left: 0;
@@ -144,7 +144,7 @@
                     text-align: right;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     margin-right: 0;
                 }
             }
@@ -281,7 +281,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             &[class*="cols"] {
                 .g-infolist-item {
                     width: 96%;

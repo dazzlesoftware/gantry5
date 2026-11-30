@@ -2,25 +2,25 @@
 	background: $footer-background;
 	color: $footer-text-color;
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		background: rgba(255, 255, 255, 0.5);
 	}
 
 	// Container
 	.container {
 		padding: 1.5rem 0;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}		
 	}
 	.genesis-content {
 		padding: 0 $content-padding;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			padding: $content-padding/2 $content-padding 0 $content-padding;
 		}		
 	}
 
-	@include breakpoint(large-mobile-range) {
+	@include media-breakpoint-only(sm) {
 		margin: 0 0 1rem 0;
 		border-radius: 0 0 $border-radius $border-radius;
 	}
@@ -28,7 +28,7 @@
 	.fp-footer-a,
 	.fp-footer-b {
 		.g-infolist.g-2cols .g-infolist-item {
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				width: 45% !important;
 			}
 		}	
@@ -70,13 +70,13 @@
 			.g-infolist-item-title {
 				font-size: $core-font-size - 0.1;
 				text-transform: uppercase;
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					font-size: $core-font-size - 0.1;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					font-size: $core-font-size - 0.2;
 				}		
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					font-size: $core-font-size - 0.1;
 				}					
 				a {
@@ -88,7 +88,7 @@
 			}
 			&.g-2cols {
 				.g-infolist-item {
-					@include breakpoint(mobile-only) {
+					@include media-breakpoint-down(md) {
 						width: 47% !important;
 					}						
 				}
@@ -108,13 +108,13 @@
 	.g-contact {
 		&.g-office-hours {
 			.g-contact-item {
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					padding-left: 0;
 					padding-right: 0;
 				}				
 			}
 			.g-contact-icon {
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					display: none;
 				}				
 			}
@@ -123,14 +123,14 @@
 
 	// Sample Sitemap
 	.g-sample-sitemap {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			.col {
 				flex: 0 0 auto;
 				width: 50% !important;
 			}
 		}
 		li a {
-			@include breakpoint(tablet-range) {
+			@include media-breakpoint-only(md) {
 				font-size: $core-font-size - 0.2;
 			}
 		}			

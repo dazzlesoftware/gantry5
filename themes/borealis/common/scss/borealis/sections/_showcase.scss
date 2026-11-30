@@ -11,7 +11,7 @@
     }
     .g-infolist-desc {
         padding-bottom: $content-padding;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           padding-bottom: 0;
         }
         & { @include responsive-font($responsive-font-size + 0.6, $core-font-size + 0.3, false, false); }
@@ -21,7 +21,7 @@
     }
     .g-infolist {
         margin: -$content-padding;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
           margin: 0;
         }
     }

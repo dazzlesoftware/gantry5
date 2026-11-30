@@ -5,7 +5,7 @@
         flex-wrap: wrap;
         margin: 0 (-1 * ($content-margin));
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             flex-direction: column;
         }
 
@@ -13,7 +13,7 @@
             padding: $content-padding $content-margin;
             flex: 50%;
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 flex: 100%;
             }
 
@@ -32,7 +32,7 @@
 
     .g-topiclist-featured {
         display: flex;
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             flex-direction: column;
         }
 
@@ -52,7 +52,7 @@
 
         img {
             max-width: 20%;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 max-width: 100%;
                 height: auto;
             }
@@ -72,12 +72,12 @@
                 padding-left: 0;
                 padding-right: $content-padding * 2;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     padding-right: 0;
                 }
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 padding-left: 0;
             }
         }

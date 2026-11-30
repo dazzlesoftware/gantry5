@@ -14,7 +14,7 @@
         min-width: 0;
         min-height: 0;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-bottom: 0;
         }
 
@@ -22,7 +22,7 @@
             display: flex;
             flex-flow: row nowrap;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex-flow: row wrap;
             }
         }
@@ -81,7 +81,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin-right: 0 !important;
             margin-left: 0 !important;
         }
@@ -194,7 +194,7 @@
         }
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         &[class*="cols"] {
             &:not(.g-mobile-keep-grid) {
                 .g-infolist-item {

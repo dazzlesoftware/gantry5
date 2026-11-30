@@ -1,6 +1,6 @@
 .g-newsletter {
     // General
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
     }
 
@@ -25,7 +25,7 @@
             margin-right: 0;
         }
 
-        @include breakpoint(small-mobile-range) {
+        @include media-breakpoint-down(sm) {
             float: none;
             margin-right: 0;
             margin-bottom: $content-padding / 2;
@@ -43,7 +43,7 @@
             border-bottom: 1px solid $accent-color-1;
             font-size: $core-font-size + 0.5;
             text-align: center;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 font-size: $core-font-size + 0.2;
             }
             & { font-weight: $font-weight-light; }
@@ -68,7 +68,7 @@
                 color: $accent-color-1;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }
@@ -78,7 +78,7 @@
         .g-newsletter-button-submit {
             margin-bottom: 0;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
             & { white-space: nowrap; }
@@ -110,15 +110,15 @@
             margin: auto;
         }
 
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             width: 50%;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 65%;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
         }
     }
@@ -170,7 +170,7 @@
             .g-newsletter-button {
                 margin: 0;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     flex: 1 1 auto;
                     margin: 0;
                 }
@@ -184,7 +184,7 @@
             .g-newsletter-inputbox {
                 width: 75%;
 
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     width: 60%;
                 }
             }

@@ -4,28 +4,28 @@
 	font-size: $core-font-size - 0.1;
 	border-top: 1px solid fade-out($copyright-text-color, 0.75);
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		border-top: 0;
 	}
 
 	// Container
 	.genesis-content {
 		padding-bottom: $content-padding/2;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			padding: $content-padding/2 $content-padding 0 $content-padding;
 		}
 	}
 
 	// Branding
 	.g-branding {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center;
 		}
 	}
 
 	// To Top
 	.g-totop {
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			text-align: center !important;
 		}
 	}

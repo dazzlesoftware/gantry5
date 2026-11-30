@@ -18,7 +18,7 @@
         align-items: center;
         position: relative;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: block;
         }
 
@@ -29,7 +29,7 @@
             font-weight: $font-weight-bold;
             color: $black;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0;
             }
 
@@ -98,7 +98,7 @@
                 color: $black;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 flex: 0;
             }
             & { @include responsive-font($responsive-font-size + 0.1, $core-font-size, false, false); }
@@ -238,7 +238,7 @@
                         text-align: right;
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         text-align: center;
                     }
                     & { @include responsive-font($responsive-font-size, $core-font-size + 0.2, false, false); }
@@ -253,7 +253,7 @@
                         text-align: right;
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         text-align: center;
                     }
                     & { @include responsive-font($responsive-font-size - 0.15, $core-font-size + 0.1, false, false); }

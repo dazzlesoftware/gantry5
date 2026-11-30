@@ -1,11 +1,11 @@
 .g-simplemenu-particle {
     display: flex;
     justify-content: flex-end;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         flex-direction: column;
         justify-content: space-between;
     }
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         justify-content: space-around;
     }
     h6 {
@@ -21,12 +21,12 @@
         .dir-rtl & {
             padding-right: $content-padding * 2 + $content-margin;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding-left: 0;
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0 0 $content-padding * 2;
             text-align: center;
         }

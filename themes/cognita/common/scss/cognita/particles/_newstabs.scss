@@ -40,7 +40,7 @@
             right: auto;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             right: 0;
 
             &.dir-rtl {

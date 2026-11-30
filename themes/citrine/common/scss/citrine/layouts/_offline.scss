@@ -3,17 +3,17 @@
         .genesis-content {
             padding: 1.5rem $content-padding;
 
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
                 padding: 1.5rem $content-padding;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 padding: 1rem $content-padding;
             }
         }
     }
     #g-container-copyright {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             .genesis-content {
                 text-align: center;
                 padding-bottom: 0;
@@ -39,7 +39,7 @@
         padding: 1rem 2rem 3rem 3rem;  
         .form-actions {
             margin-top: $content-margin;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
         }
@@ -49,7 +49,7 @@
             color: $white;
         }
         .rememberme { 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 float: none;
                 display: block;
             }

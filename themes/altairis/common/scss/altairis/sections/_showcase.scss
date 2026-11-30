@@ -16,10 +16,10 @@
         // Container
         .container {
         	padding: 11rem 0 8rem 0;
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
               padding: 2rem 0 11rem 0;
             }              
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
               padding: 2rem 0 16rem 0;
             }            
         }

@@ -28,7 +28,7 @@
 			color: $white;
 		}
 	}
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		text-align: center;
 	}
 }
@@ -36,7 +36,7 @@
 // Social Buttons
 .rt-social-buttons {
 	float: right;
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		float: none;
 	}
 	.social-button {

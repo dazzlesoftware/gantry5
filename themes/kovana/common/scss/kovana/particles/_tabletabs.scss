@@ -4,7 +4,7 @@
     padding: $content-padding /2 $content-padding *1.5 $content-padding *1.5;
     border-radius: 5px;
 
-    @include breakpoint (mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: $content-padding /2 $content-padding *.5 $content-padding *1.5;
     }
 
@@ -28,7 +28,7 @@
             align-items: center;
             justify-content: space-evenly;
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 align-items: normal;
                 flex-direction: column;
             }
@@ -134,17 +134,17 @@
 }
 
 .g-table-tabs-wrapper {
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         width: 100%;
         flex: 0 100%;
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         width: 100%;
         flex: 0 100%;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         width: 100%;
         flex: 0 100%;
     }

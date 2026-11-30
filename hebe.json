@@ -13,8 +13,8 @@
                         "destination":"/administrator/manifests/libraries/genesis.xml"
                     },
                     {
-                        "source":"platforms/joomla/genesis_nucleus/genesis_nucleus.xml",
-                        "destination":"/administrator/manifests/files/genesis_nucleus.xml"
+                        "source":"platforms/joomla/genesis_core/genesis_core.xml",
+                        "destination":"/administrator/manifests/files/genesis_core.xml"
                     }
                 ],
                 "components":[

@@ -4,16 +4,16 @@
     width: 100%;
 
     .g-logo {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             max-width: 200px;
             margin: 0 auto;
         }
         img {
-            @include breakpoint(no-mobile) {
+            @include media-breakpoint-up(md) {
                 width: 150px;
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 min-width: 150px;
             }
 

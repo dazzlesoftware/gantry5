@@ -1,11 +1,11 @@
 // Load Admin Configuration
 @import "configuration/admin/base";
-@import "configuration/nucleus/layout";
-@import "configuration/nucleus/breakpoints";
+@import "configuration/genesis-core/layout";
+@import "configuration/genesis-core/breakpoints";
 
-// Load Optional Nucleus Assets
-@import "nucleus/theme/alerts";
-@import "nucleus/mixins/breakpoints";
+// Load Optional Genesis Core Assets
+@import "genesis-core/theme/alerts";
+@import "genesis-core/mixins/breakpoints";
 
 // Core
 @import "grav-admin/core";

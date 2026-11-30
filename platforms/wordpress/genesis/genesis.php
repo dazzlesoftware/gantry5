@@ -186,7 +186,7 @@ function genesis_load_textdomain(): void
 function genesis_modify_locale(string $locale, ?string $domain = null): string
 {
     // Revert the genesis domain locale to en_US
-    if ($domain === 'genesis' || $domain === 'nucleus') {
+    if ($domain === 'genesis' || $domain === 'genesis-core') {
         $locale = 'en_US';
     }
 

@@ -36,11 +36,11 @@
             padding-right: 4% !important;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             padding-right: 0 !important;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding-right: 0 !important;
         }
     }
@@ -51,7 +51,7 @@
 }
 
 .fp-feature-slider .genesis-content {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       padding: 0;
       margin: 0;
     }
@@ -59,14 +59,14 @@
 
 // Showcase
 .fp-showcase {
-    @include breakpoint(desktop-range) {
+    @include media-breakpoint-only(lg) {
         .col {
             flex: 100%;
             width: 100%;
         }
     }
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         .col {
             flex: 100%;
             width: 100%;

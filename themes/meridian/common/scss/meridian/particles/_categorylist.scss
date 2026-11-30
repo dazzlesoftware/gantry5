@@ -1,8 +1,8 @@
 .g-categorylist {
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         margin-left: $content-padding * 2
     }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
     }
     h2 {

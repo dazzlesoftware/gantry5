@@ -1,0 +1,9 @@
+// Breakpoints
+//
+// Genesis uses Bootstrap's breakpoint mixins directly:
+//   media-breakpoint-up($name), media-breakpoint-down($name),
+//   media-breakpoint-between($lower, $upper), media-breakpoint-only($name).
+// They read $grid-breakpoints from configuration/genesis-core/breakpoints.
+// The file defines mixins and functions only, so it is safe to load into
+// every theme compile.
+@import "../../vendor/bootstrap5/mixins/breakpoints";

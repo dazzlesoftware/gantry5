@@ -31,11 +31,11 @@
                 width: calc(100% / #{$columns});
                 padding-right: if($columns == 1, 0, $content-padding);
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: if($columns > 2, 50%, calc(100% / #{$columns}));
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                     padding-right: 0;
                     margin-bottom: $content-margin;

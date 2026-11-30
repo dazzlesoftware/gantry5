@@ -35,7 +35,7 @@
             }
 
             clip-path: polygon(0% 0, 98% 0, 100% 100%, 2% 100%);
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 clip-path: none;
             }
             .slide {
@@ -52,7 +52,7 @@
                     & { margin-bottom: $content-padding; }
                     & { font-weight: $font-weight-extrabold; }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         font-size: $core-font-size + 1.25;
                         width: 90%;
                     }
@@ -68,7 +68,7 @@
         transform: translateX(-50%);
         width: auto;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             bottom: 10%;
         }
 
@@ -85,7 +85,7 @@
             align-items: center;
             outline: 0;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 16px;
                 height: 16px;
             }
@@ -104,7 +104,7 @@
                 background: $white;
                 position: absolute;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 4px;
                     height: 4px;
                 }
@@ -120,7 +120,7 @@
                     height: 8px;
                     background: $black;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 6px;
                         height: 6px;
                     }

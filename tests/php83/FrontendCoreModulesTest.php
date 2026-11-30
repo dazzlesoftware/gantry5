@@ -77,9 +77,9 @@ final class FrontendCoreModulesTest extends TestCase
 
     public function testMobileMenuIsOwnedByBootstrapOffcanvas(): void
     {
-        $layout = $this->read('engines/common/nucleus/templates/layout/offcanvas.html.twig');
-        $page = $this->read('engines/common/nucleus/templates/page.html.twig');
-        $legacyParticle = $this->read('engines/common/nucleus/particles/mobile-menu.html.twig');
+        $layout = $this->read('engines/common/genesis-core/templates/layout/offcanvas.html.twig');
+        $page = $this->read('engines/common/genesis-core/templates/page.html.twig');
+        $legacyParticle = $this->read('engines/common/genesis-core/particles/mobile-menu.html.twig');
         $menu = $this->read('assets/common/application/menu/index.js');
 
         self::assertStringContainsString('class="offcanvas {{ bs_side }}', $layout);
@@ -99,8 +99,8 @@ final class FrontendCoreModulesTest extends TestCase
 
     public function testGenesisFeaturesUsesResponsiveBootstrapGridClasses(): void
     {
-        $particle = $this->read('engines/common/nucleus/particles/genesisfeatures.html.twig');
-        $blueprint = $this->read('engines/common/nucleus/particles/genesisfeatures.yaml');
+        $particle = $this->read('engines/common/genesis-core/particles/genesisfeatures.html.twig');
+        $blueprint = $this->read('engines/common/genesis-core/particles/genesisfeatures.yaml');
 
         self::assertStringContainsString('col col-12 col-md-{{ columns|e }}', $particle);
         self::assertStringNotContainsString('col-{{ particle.columns', $particle);
@@ -123,7 +123,7 @@ final class FrontendCoreModulesTest extends TestCase
         self::assertSame(2, substr_count($particle, 'class="col-12 col-md-6"'));
         self::assertStringNotContainsString('class="col col-6"', $particle);
         self::assertMatchesRegularExpression(
-            '/image-position-right[\s\S]*breakpoint\(no-mobile\)[\s\S]*flex-flow:\s*row-reverse wrap/',
+            '/image-position-right[\s\S]*media-breakpoint-up\(md\)[\s\S]*flex-flow:\s*row-reverse wrap/',
             $styles
         );
         self::assertStringContainsString('width: 100%;', $styles);
@@ -134,11 +134,11 @@ final class FrontendCoreModulesTest extends TestCase
         $navigation = $this->read('themes/argon/common/scss/argon/sections/_navigation.scss');
 
         self::assertMatchesRegularExpression(
-            '/\.g-social-header[\s\S]*breakpoint\(mobile-only\)[\s\S]*flex:\s*0 0 100%[\s\S]*max-width:\s*100%/',
+            '/\.g-social-header[\s\S]*media-breakpoint-down\(md\)[\s\S]*flex:\s*0 0 100%[\s\S]*max-width:\s*100%/',
             $navigation
         );
         self::assertMatchesRegularExpression(
-            '/\.g-social[\s\S]*breakpoint\(mobile-only\)[\s\S]*flex-direction:\s*row[\s\S]*flex-wrap:\s*nowrap[\s\S]*justify-content:\s*flex-end/',
+            '/\.g-social[\s\S]*media-breakpoint-down\(md\)[\s\S]*flex-direction:\s*row[\s\S]*flex-wrap:\s*nowrap[\s\S]*justify-content:\s*flex-end/',
             $navigation
         );
     }
@@ -153,7 +153,7 @@ final class FrontendCoreModulesTest extends TestCase
         self::assertSame(2, substr_count($section, 'class=\"col-12 col-md-6\"'));
         self::assertStringNotContainsString('class=\"col col-6\"', $section);
         self::assertMatchesRegularExpression(
-            '/\.fp-multi-column-text[\s\S]*\[class\*=\"col-\"\][\s\S]*breakpoint\(mobile-only\)[\s\S]*flex:\s*0 0 100%[\s\S]*max-width:\s*100%[\s\S]*padding:\s*0/',
+            '/\.fp-multi-column-text[\s\S]*\[class\*=\"col-\"\][\s\S]*media-breakpoint-down\(md\)[\s\S]*flex:\s*0 0 100%[\s\S]*max-width:\s*100%[\s\S]*padding:\s*0/',
             $styles
         );
     }
@@ -163,11 +163,11 @@ final class FrontendCoreModulesTest extends TestCase
         $footer = $this->read('themes/argon/common/scss/argon/sections/_footer.scss');
 
         self::assertMatchesRegularExpression(
-            '/#g-footer[\s\S]*breakpoint\(mobile-only\)[\s\S]*> \.container > \.row[\s\S]*> \[class\*=\"col-\"\][\s\S]*flex:\s*0 0 100%[\s\S]*max-width:\s*100%/',
+            '/#g-footer[\s\S]*media-breakpoint-down\(md\)[\s\S]*> \.container > \.row[\s\S]*> \[class\*=\"col-\"\][\s\S]*flex:\s*0 0 100%[\s\S]*max-width:\s*100%/',
             $footer
         );
         self::assertMatchesRegularExpression(
-            '/\.g-horizontalmenu[\s\S]*breakpoint\(mobile-only\)[\s\S]*display:\s*flex[\s\S]*flex-wrap:\s*wrap[\s\S]*justify-content:\s*center/',
+            '/\.g-horizontalmenu[\s\S]*media-breakpoint-down\(md\)[\s\S]*display:\s*flex[\s\S]*flex-wrap:\s*wrap[\s\S]*justify-content:\s*center/',
             $footer
         );
     }
@@ -191,7 +191,7 @@ final class FrontendCoreModulesTest extends TestCase
         $offcanvas = $this->read('themes/nectarion/common/scss/nectarion/sections/_offcanvas.scss');
 
         self::assertMatchesRegularExpression(
-            '/\.g-offcanvas-toggle[\s\S]*breakpoint\(mobile-only\)[\s\S]*left:\s*0\.75rem[\s\S]*right:\s*auto[\s\S]*width:\s*44px[\s\S]*height:\s*44px/',
+            '/\.g-offcanvas-toggle[\s\S]*media-breakpoint-down\(md\)[\s\S]*left:\s*0\.75rem[\s\S]*right:\s*auto[\s\S]*width:\s*44px[\s\S]*height:\s*44px/',
             $offcanvas
         );
     }
@@ -201,7 +201,7 @@ final class FrontendCoreModulesTest extends TestCase
         $navigation = $this->read('themes/nectarion/common/scss/nectarion/sections/_navigation.scss');
 
         self::assertMatchesRegularExpression(
-            '/breakpoint\(mobile-only\)[\s\S]*\.g-logo-block[\s\S]*\.g-logo[\s\S]*margin-left:\s*auto[\s\S]*margin-right:\s*auto/',
+            '/media-breakpoint-down\(md\)[\s\S]*\.g-logo-block[\s\S]*\.g-logo[\s\S]*margin-left:\s*auto[\s\S]*margin-right:\s*auto/',
             $navigation
         );
     }
@@ -219,7 +219,7 @@ final class FrontendCoreModulesTest extends TestCase
         $header = $this->read('themes/nectarion/common/scss/nectarion/sections/_header.scss');
 
         self::assertMatchesRegularExpression(
-            '/\.container[\s\S]*breakpoint\(mobile-only\)[\s\S]*> \.row > \[class\*=\"col-\"\][\s\S]*flex:\s*0 0 100%[\s\S]*max-width:\s*100%/',
+            '/\.container[\s\S]*media-breakpoint-down\(md\)[\s\S]*> \.row > \[class\*=\"col-\"\][\s\S]*flex:\s*0 0 100%[\s\S]*max-width:\s*100%/',
             $header
         );
     }
@@ -250,7 +250,7 @@ final class FrontendCoreModulesTest extends TestCase
     public function testMenuUsesTheConfiguredMobileMenuBreakpoint(): void
     {
         $menu = $this->read('assets/common/application/menu/index.js');
-        $offcanvas = $this->read('engines/common/nucleus/templates/layout/offcanvas.html.twig');
+        $offcanvas = $this->read('engines/common/genesis-core/templates/layout/offcanvas.html.twig');
 
         self::assertStringNotContainsString('"48rem"', $menu);
         self::assertStringContainsString('data-g-menu-breakpoint', $offcanvas);

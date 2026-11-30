@@ -43,20 +43,20 @@ body #admin-main .admin-block {
         top: 0;
         right: 0;
         left: 240px;
-        @include breakpoint(desktop-range) {
+        @include media-breakpoint-only(lg) {
             left: 50px;
         }
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             left: 50px;
         }
         height: $grav-header-height;
 
         .genesis-content {
             padding: 0 3em !important;
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 padding: 0 0.7em 0 3em !important;
             }
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding: 0 0.7em 0 3em !important;
             }
         }
@@ -64,7 +64,7 @@ body #admin-main .admin-block {
         .theme-title {
             line-height: $grav-header-height;
             small {
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     display: none;
                 }
             }
@@ -72,10 +72,10 @@ body #admin-main .admin-block {
 
         ul li a {
             padding: 1.33rem 0.938rem;
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 padding: 1.33rem 0.638rem;
             }
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 padding: 1.33rem 0.638rem;
             }
         }

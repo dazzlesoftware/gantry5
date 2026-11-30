@@ -2,14 +2,14 @@
     .g-showcase-slides {
         min-height: 50vw;
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             min-height: 60vw;
         }
     }
     .mobile {
         display: none;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: block;
         }
 
@@ -29,7 +29,7 @@
     }
 
     .desktop {
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             margin: 0 $content-padding;
         }
         .g-showcase-slides-set {
@@ -92,7 +92,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: none;
         }
 
@@ -132,7 +132,7 @@
             transition: transform 1.2s;
             transform: translate(0, 20%);
 
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 bottom: -5vw;
 
                 .g-showcase-slides-slide-content {
@@ -140,7 +140,7 @@
                 }
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 bottom: -7vw;
 
                 .g-showcase-slides-slide-content {
@@ -176,7 +176,7 @@
     }
 
     .swiper {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 99%;
         }
     }
@@ -210,7 +210,7 @@
                 margin-top: $content-padding;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 position: static;
                 width: auto;
                 margin: $content-padding;

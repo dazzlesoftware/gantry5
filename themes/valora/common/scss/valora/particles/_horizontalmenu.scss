@@ -7,7 +7,7 @@
 		font-family: get-font-family($font-family-alt2);
 		margin: 0 -15px;
 
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			margin: 0;
 		}
 	}
@@ -17,12 +17,12 @@
 		font-size: $base-font-size;
 
 		.fp-utility & {
-			@include breakpoint(large-desktop-range) {
+			@include media-breakpoint-up(xl) {
 				&.visible-large, &.visible-desktop {
 					display: inline-block !important;
 				}
 			}
-			@include breakpoint(desktop-range) {
+			@include media-breakpoint-only(lg) {
 				&.visible-desktop {
 					display: inline-block !important;
 				}

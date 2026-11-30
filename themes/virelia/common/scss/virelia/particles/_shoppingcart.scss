@@ -1,5 +1,5 @@
 div[id*="shoppingcart"] {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         position: absolute;
         top: 0.5rem;
         right: 0;
@@ -8,10 +8,10 @@ div[id*="shoppingcart"] {
     }    
 
     .g-shoppingcart {
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
           white-space: nowrap;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
         }
         a {
@@ -29,7 +29,7 @@ div[id*="shoppingcart"] {
 
 .snip-layout.snip-active .snip-layout__close {
     font-size: 30px;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         top: .2em;
     }
 }

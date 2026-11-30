@@ -10,11 +10,11 @@ $base-item-height: 190px;
         align-items: center;
         margin-bottom: $content-padding;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             margin: 0;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: block;
         }
     }
@@ -56,15 +56,15 @@ $base-item-height: 190px;
         .g-photocollage-grid-item {
             width: $base-column-width;
 
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 width: $base-column-width * 2;
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: $base-column-width * 3;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 height: $base-item-height * 3;
                 width: $base-column-width * 6;
             }
@@ -140,12 +140,12 @@ $base-item-height: 190px;
 
             display: flex;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 height: $base-item-height * 2;
                 width: $base-column-width * 6;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 height: $base-item-height;
                 width: $base-column-width * 6;
             }
@@ -154,20 +154,20 @@ $base-item-height: 190px;
         .width-2 {
             width: $base-column-width * 2;
 
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 width: $base-column-width * 2;
             }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: $base-column-width * 3;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 height: $base-item-height * 2;
                 width: $base-column-width * 6;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 height: $base-item-height;
                 width: $base-column-width * 6;
             }
@@ -176,16 +176,16 @@ $base-item-height: 190px;
         .width-3 {
             width: $base-column-width * 3;
 
-            @include breakpoint(desktop-range) {
+            @include media-breakpoint-only(lg) {
                 width: $base-column-width * 2;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 height: $base-item-height * 2;
                 width: $base-column-width * 6;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 height: $base-item-height;
                 width: $base-column-width * 6;
             }
@@ -194,12 +194,12 @@ $base-item-height: 190px;
         .height-2 {
             height: $base-item-height * 2.1;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 height: $base-item-height * 2;
                 width: $base-column-width * 6;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 height: $base-item-height;
                 width: $base-column-width * 6;
             }
@@ -208,12 +208,12 @@ $base-item-height: 190px;
         .height-3 {
             height: $base-item-height * 3.1;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 height: $base-item-height * 2;
                 width: $base-column-width * 6;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 height: $base-item-height;
                 width: $base-column-width * 6;
             }
@@ -222,12 +222,12 @@ $base-item-height: 190px;
         .height-4 {
             height: $base-item-height * 3;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 height: $base-item-height * 2;
                 width: $base-column-width * 6;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 height: $base-item-height;
                 width: $base-column-width * 6;
             }

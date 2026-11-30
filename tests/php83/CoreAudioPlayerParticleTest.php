@@ -17,7 +17,7 @@ final class CoreAudioPlayerParticleTest extends TestCase
 
     public function testCoreParticlePreservesTheStoredConfigurationSchema(): void
     {
-        $blueprint = $this->read('engines/common/nucleus/particles/audioplayer.yaml');
+        $blueprint = $this->read('engines/common/genesis-core/particles/audioplayer.yaml');
 
         foreach (['nowplaying:', 'scrollbar:', 'overflow:', 'items:', '.artist:', '.tracktitle:', '.cover:', '.source:', '.externalurl:', '.localurl:', '.link:', '.linktext:'] as $field) {
             self::assertStringContainsString($field, $blueprint);
@@ -26,7 +26,7 @@ final class CoreAudioPlayerParticleTest extends TestCase
 
     public function testCoreRendererUsesTheSharedNativeController(): void
     {
-        $template = $this->read('engines/common/nucleus/particles/audioplayer.html.twig');
+        $template = $this->read('engines/common/genesis-core/particles/audioplayer.html.twig');
         $controller = $this->read('assets/common/js/audioplayer.js');
 
         self::assertStringContainsString('data-audioplayer', $template);

@@ -123,7 +123,7 @@
         .g-imagegrid-set {
             width: 50%;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100% !important;
             }
         }
@@ -133,17 +133,17 @@
         .g-imagegrid-set {
             width: 33.33333%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50% !important;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: 100% !important;
             }
         }
 
         &.g-imagegrid-customcols {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 .g-imagegrid-set {
                     width: 100% !important;
                 }
@@ -155,17 +155,17 @@
         .g-imagegrid-set {
             width: 25%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50% !important;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100% !important;
             }
         }
 
         &.g-imagegrid-customcols {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 .g-imagegrid-set {
                     width: 100% !important;
                 }
@@ -177,21 +177,21 @@
         .g-imagegrid-set {
             width: 20%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 33.33333% !important;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50% !important;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: 100% !important;
             }
         }
 
         &.g-imagegrid-customcols {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 .g-imagegrid-set {
                     width: 100% !important;
                 }
@@ -203,21 +203,21 @@
         .g-imagegrid-set {
             width: 16.66666%;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 33.3% !important;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 50% !important;
             }
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 width: 100% !important;
             }
         }
 
         &.g-imagegrid-customcols {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 .g-imagegrid-set {
                     width: 100% !important;
                 }

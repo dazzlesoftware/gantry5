@@ -8,7 +8,7 @@
         & { font-weight: $font-weight-bold; }
         & { padding: $content-padding ($content-padding * 2); }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             text-align: center;
             padding-right: 0;
         }
@@ -24,7 +24,7 @@
             & { letter-spacing: 5px; }
             & { text-transform: uppercase; }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
                 padding-right: 0;
             }
@@ -73,22 +73,22 @@
             .g-socialfeed-grid-sizer {
                 width: 25%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
 
                 &.photo-large {
                     width: 50%;
 
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         width: 50%;
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 100%;
                     }
                 }
@@ -101,11 +101,11 @@
             .g-socialfeed-grid-sizer {
                 width: 12.5%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 25%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 50%;
                 }
             }
@@ -117,11 +117,11 @@
             .g-socialfeed-grid-sizer {
                 width: 10%;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 50%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
             }

@@ -163,7 +163,7 @@ class Theme extends AbstractTheme
         $language = $application->getLanguage();
 
         // FIXME: Do not hardcode this file.
-        $language->load('files_genesis_nucleus', JPATH_SITE);
+        $language->load('files_genesis_core', JPATH_SITE);
 
         if ($application->isClient('site')) {
             // Load our custom positions file as frontend requires the strings to be there.

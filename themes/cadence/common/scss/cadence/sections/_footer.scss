@@ -4,7 +4,7 @@
 
     // Simple Menu Particle
     .g-simplemenu-particle {
-        @include breakpoint(no-mobile) {
+        @include media-breakpoint-up(md) {
             margin-top: $content-margin;
             padding-top: $content-padding;
         }

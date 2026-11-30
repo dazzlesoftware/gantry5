@@ -11,7 +11,7 @@
             padding-left: 0;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding: 0;
             text-align: center;
         }
@@ -31,11 +31,11 @@
         position: relative;
         z-index: 10;
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             height: 500px;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             height: 450px;
         }
     }
@@ -56,11 +56,11 @@
         @include responsive-font($responsive-font-size + 1.6, $core-font-size + .6, false, false);
         & { width: 50%; }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 80%;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 60%;
         }
     }
@@ -93,7 +93,7 @@
             margin: 0 $content-margin !important;
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             display: none;
         }
     }
@@ -105,11 +105,11 @@
         display: none;
         align-items: center;
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             display: flex;
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: flex;
         }
 
@@ -130,7 +130,7 @@
                 left: auto;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 right: 5%;
             }
 
@@ -156,7 +156,7 @@
                 right: auto;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 left: 5%;
             }
 
@@ -182,12 +182,12 @@
             position: relative;
             transition: 400ms;
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 width: 50px !important;
                 height: 50px !important;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 display: none;
             }
 
@@ -211,7 +211,7 @@
                 span {
                     opacity: 1;
                     top: -25%;
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         top: -38%;
                     }
                 }

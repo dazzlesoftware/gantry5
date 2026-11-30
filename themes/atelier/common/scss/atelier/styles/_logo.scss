@@ -23,12 +23,12 @@
        
         padding-top: 0.3rem;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             padding-top: 0.5rem;
         }
     }
     // Center logo on mobile
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin: 0 auto;
     }
     & { white-space: nowrap; }

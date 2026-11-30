@@ -1,6 +1,6 @@
 // Pagination
 .pagination, .page-links {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         .pagination-list-item {
             margin-bottom: 0.8rem;
         }

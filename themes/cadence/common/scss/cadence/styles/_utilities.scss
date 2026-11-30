@@ -8,7 +8,7 @@
     }
 }
 
-@include breakpoint(mobile-only) {
+@include media-breakpoint-down(md) {
     .flush-mobile {
         margin: 0 !important;
         > .container,
@@ -90,12 +90,12 @@ $css_size: "small", "med", "large";
     padding-left: 10%;
     padding-right: 10%;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding-left: 0;
         padding-right: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding-left: 0;
         padding-right: 0;
     }
@@ -106,12 +106,12 @@ $css_size: "small", "med", "large";
     padding-left: 5%;
     padding-right: 5%;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding-left: 0;
         padding-right: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding-left: 0;
         padding-right: 0;
     }
@@ -122,12 +122,12 @@ $css_size: "small", "med", "large";
     padding-left: 15%;
     padding-right: 15%;
 
-    @include breakpoint(tablet-range) {
+    @include media-breakpoint-only(md) {
         padding-left: 0;
         padding-right: 0;
     }
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding-left: 0;
         padding-right: 0;
     }
@@ -183,7 +183,7 @@ $css_size: "small", "med", "large";
 
 .g-menuspacer {
     padding-top: $content-padding * 3;
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: 0;
     }
 }
@@ -216,7 +216,7 @@ $css_size: "small", "med", "large";
 }
 
 .g-mobile-center-compact {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         .container {
             padding: $content-padding 0;
         }
@@ -230,7 +230,7 @@ $css_size: "small", "med", "large";
 }
 
 // Lightcase
-@include breakpoint(mobile-only) {
+@include media-breakpoint-down(md) {
     .lightcase-fullScreenMode {
         #lightcase-info {
             padding-left: 50px;
@@ -240,7 +240,7 @@ $css_size: "small", "med", "large";
 }
 
 html[data-lc-type=inline] #lightcase-case, html[data-lc-type=ajax] #lightcase-case {
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
       top: 40% !important;
       padding: 0 $content-padding !important;
     }

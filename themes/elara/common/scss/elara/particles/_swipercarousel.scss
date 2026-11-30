@@ -208,7 +208,7 @@
         &.swiper-button-prev {
             margin-right: $content-padding * 5;
 
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 margin-right: $content-padding * 2;
             }
         }
@@ -220,7 +220,7 @@
             &.swiper-button-next {
                 margin-left: $content-padding * 5;
 
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     margin-left: $content-padding * 2;
                 }
             }
@@ -233,7 +233,7 @@
 }
 
 .swiper-controls {
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
         text-align: center;
     }
 }
@@ -263,7 +263,7 @@
     margin-bottom: -45px !important;
     margin-left: -45px !important;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         margin-right: 0 !important;
         margin-left: 0 !important;
     }
@@ -314,7 +314,7 @@
         line-height: 1;
     }
 
-    @include breakpoint(small-mobile-range) {
+    @include media-breakpoint-down(sm) {
         width: 20px;
         height: 20px;
         line-height: 1;
@@ -361,20 +361,20 @@
                     right: 40px;
                 }
 
-                @include breakpoint(desktop-range) {
+                @include media-breakpoint-only(lg) {
                     width: 44%;
                 }
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     width: 55%;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 55%;
                     padding-top: 0;
                 }
 
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     top: 20px;
                     left: 1rem;
                 }
@@ -392,22 +392,22 @@
                     margin: 0;
                     padding: 10px;
 
-                    @include breakpoint(desktop-range) {
+                    @include media-breakpoint-only(lg) {
                         font-size: $core-font-size + 1.5;
                         line-height: $core-line-height - 0.4;
                     }
 
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         font-size: $core-font-size + 1;
                         line-height: $core-line-height - 0.5;
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         font-size: $core-font-size + 0.3;
                         padding-top: 0;
                     }
 
-                    @include breakpoint(small-mobile-range) {
+                    @include media-breakpoint-down(sm) {
                         font-size: $core-font-size + 0.2;
                     }
                 }
@@ -418,11 +418,11 @@
                     line-height: $core-line-height - 0.2;
                     padding: 10px;
 
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         font-size: $core-font-size;
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         display: none;
                     }
 
@@ -445,7 +445,7 @@
         margin: 0;
         counter-reset: elara-slide;
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             right: 1rem;
             left: 1rem;
             width: auto;
@@ -482,7 +482,7 @@
                 font-weight: bold;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 15px;
                 height: 15px;
                 display: inline-block;
@@ -606,7 +606,7 @@
             .swiper {
                 width: 100%;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     width: 100%;
                 }
 
@@ -653,7 +653,7 @@
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             display: block;
 
             .g-swipercarousel .swiper-slide {

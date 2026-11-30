@@ -1,0 +1,34 @@
+// Breakpoints
+//
+// The $breakpoints-* values are the outline's Styles > Breakpoints settings.
+// Genesis injects them into every runtime theme compile. They are inputs
+// only: Bootstrap's $grid-breakpoints map below is the single breakpoint
+// definition used by the grid, the responsive utilities, the page containers
+// and every media query (through Bootstrap's media-breakpoint-* mixins).
+$breakpoints-large-desktop-container:		75.000rem !default;
+$breakpoints-desktop-container:				60.000rem !default;
+$breakpoints-tablet-container:				48.000rem !default;
+$breakpoints-large-mobile-container:		30.000rem !default;
+$breakpoints-mobile-container:				100% !default;
+
+// The mobile menu switch point is a separate navigation setting, not a grid
+// tier, so it is intentionally not part of $grid-breakpoints.
+$breakpoints-mobile-menu-breakpoint:        48.000rem !default;
+
+// Former Genesis range names map onto Bootstrap tiers as follows:
+//   small-mobile-range   media-breakpoint-down(sm)
+//   large-mobile-range   media-breakpoint-only(sm)
+//   mobile-only          media-breakpoint-down(md)
+//   no-mobile            media-breakpoint-up(md)
+//   tablet-range         media-breakpoint-only(md)
+//   no-desktop           media-breakpoint-down(lg)
+//   desktop-only         media-breakpoint-up(lg)
+//   desktop-range        media-breakpoint-only(lg)
+//   large-desktop-range  media-breakpoint-up(xl)
+$grid-breakpoints: (
+    xs: 0,
+    sm: $breakpoints-large-mobile-container,
+    md: $breakpoints-tablet-container,
+    lg: $breakpoints-desktop-container,
+    xl: $breakpoints-large-desktop-container
+) !default;

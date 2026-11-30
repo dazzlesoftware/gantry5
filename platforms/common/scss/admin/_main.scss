@@ -3,7 +3,7 @@
 .main-block {
     background-color: $main-bg;
 
-    @include breakpoint(no-mobile) {
+    @include media-breakpoint-up(md) {
     	min-height: 75vh;
     }
 

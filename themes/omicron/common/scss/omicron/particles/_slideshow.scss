@@ -12,27 +12,27 @@
 		.bg-image-container {
 			min-height: 680px;
 
-			@include breakpoint(desktop-range) {
+			@include media-breakpoint-only(lg) {
 				min-height: 630px;
 			}
 
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				min-height: 630px;
 			}
 
 			.container {
 				position: relative;
 				width: $breakpoints-large-desktop-container;
-				@include breakpoint(desktop-range) {
+				@include media-breakpoint-only(lg) {
 					width: $breakpoints-desktop-container;
 				}
-				@include breakpoint(tablet-range) {
+				@include media-breakpoint-only(md) {
 					width: $breakpoints-tablet-container;
 				}
-				@include breakpoint(large-mobile-range) {
+				@include media-breakpoint-only(sm) {
 					width: $breakpoints-large-mobile-container;
 				}
-				@include breakpoint(small-mobile-range) {
+				@include media-breakpoint-down(sm) {
 					width: $breakpoints-mobile-container;
 				}
 			}
@@ -43,7 +43,7 @@
 			left: 20px;
 			width: 100%;
 
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				position: relative;
 				left: 0;
 				top: 25px;
@@ -58,7 +58,7 @@
 			&.bottom, &.top {
 				width: 96%;
 
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					width: 100%;
 				}
 			}
@@ -66,7 +66,7 @@
 				width: 47%;
 				float: left;
 
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					width: 100%;
 					float: none;
 					text-align: center;
@@ -78,14 +78,14 @@
 			width: auto;
 			display: inline-block;
 
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				display: block;
 			}
 
 			.fp-showcase & {
 				margin: 25px 0;
 
-				@include breakpoint (mobile-only) {
+				@include media-breakpoint-down(md) {
 					margin: 0;
 				}
 			}
@@ -96,7 +96,7 @@
 			&.bottom, &.top {
 				width: 96%;
 
-				@include breakpoint(mobile-only) {
+				@include media-breakpoint-down(md) {
 					width: 100%;
 				}
 			}
@@ -104,7 +104,7 @@
 			    width: 47%;
 			    float: left;
 
-			    @include breakpoint(mobile-only) {
+			    @include media-breakpoint-down(md) {
 					width: 100%;
 					float: none;
 					text-align: center !important;
@@ -119,22 +119,22 @@
 				line-height: 1.1em;
 			    margin-bottom: 25px;
 
-			    @include breakpoint(desktop-range) {
+			    @include media-breakpoint-only(lg) {
 				font-size: 2em;
 				line-height: 135%;
 			    }
 
-			    @include breakpoint(tablet-range) {
+			    @include media-breakpoint-only(md) {
 					font-size: 125%;
 				line-height: 125%;
 			    }
 
-			    @include breakpoint(large-mobile-range) {
+			    @include media-breakpoint-only(sm) {
 				font-size: 120%;
 				line-height: 120%;
 			    }
 
-			    @include breakpoint(small-mobile-range) {
+			    @include media-breakpoint-down(sm) {
 				font-size: 110%;
 				line-height: 110%;
 			    }
@@ -207,7 +207,7 @@
 				line-height: $base-line-height + 1 !important;
 			}
 
-			@include breakpoint(small-mobile-range) {
+			@include media-breakpoint-down(sm) {
 				display: none;
 			}
 

@@ -43,12 +43,12 @@
                 0 10px 10px rgba(0,0,0,.2),
                 0 20px 20px rgba(0,0,0,.3);
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     letter-spacing: -1px;
                     font-size: 7rem;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     font-size: 3.5rem;
                     letter-spacing: -1px;
                     line-height: normal;
@@ -62,7 +62,7 @@
                         line-height: 15rem;
                         transition: all 0.25s;
 
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             line-height: normal;
                         }
 
@@ -70,11 +70,11 @@
                             cursor: default;
                             font-size: 15rem;
 
-                            @include breakpoint(tablet-range) {
+                            @include media-breakpoint-only(md) {
                                 font-size: 10rem;
                             }
 
-                            @include breakpoint(mobile-only) {
+                            @include media-breakpoint-down(md) {
                                 font-size: 3.5rem;
                             }
                         }
@@ -92,11 +92,11 @@
                 text-align: center;
                 color: $white;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     font-size: 7rem;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     font-size: 5rem;
                     margin-bottom: ($content-padding * 2);
                 }
@@ -104,7 +104,7 @@
                 span {
                     text-shadow: 0.25rem -0.25rem $accent-color-1, -0.25rem -0.25rem $accent-color-2, 0 0.5rem $base-text-color;
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         text-shadow: 0.15rem -0.15rem $accent-color-1, -0.15rem -0.15rem $accent-color-2, -0.1rem 0.4rem $base-text-color;
                     }
                 }
@@ -119,7 +119,7 @@
                             cursor: default;
                             text-shadow: 0.6rem 0.1rem magenta, -0.35rem -0.35rem cyan, 0.1rem 0.6rem yellow;
 
-                            @include breakpoint(mobile-only) {
+                            @include media-breakpoint-down(md) {
                                 text-shadow: 0.5rem 0rem magenta, -0.25rem -0.25rem cyan, 0 0.5rem yellow;
                             }
                         }
@@ -198,7 +198,7 @@
                 -11px 10px $white,
                 -12px 11px $white;
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     letter-spacing: 0.2em;
                     font-size: 5rem;
                     text-shadow: -2px 1px $white,
@@ -208,7 +208,7 @@
                     -6px 5px $white;
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     font-size: 2.5rem;
                     letter-spacing: 0.1em;
                     margin-bottom: ($content-padding * 2);
@@ -250,7 +250,7 @@
                         }
                     }
 
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         @keyframes revolve {
                             to {
                                 opacity: 1;
@@ -263,7 +263,7 @@
                         }
                     }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         @keyframes revolve {
                             to {
                                 opacity: 1;
@@ -320,7 +320,7 @@
                     }
                 }
 
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     font-size: 7rem;
 
                     span {
@@ -330,7 +330,7 @@
                     }
                 }
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     font-size: 2.5rem;
                     margin-bottom: ($content-padding * 2);
 
@@ -366,7 +366,7 @@
         text-align: center;
         color: fade-out($white, 0.70);
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             font-size: $core-font-size + 0.5;
         }
     }

@@ -38,15 +38,15 @@
             background-size: contain;
             cursor: pointer;
             opacity: 1;
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 height: 12vw;
                 width: 12vw;
             }
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 height: 12vw;
                 width: 12vw;
             }
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 height: 6vw;
                 width: 6vw;
             }
@@ -78,12 +78,12 @@
         .g-video {
             margin-right: $content-padding;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               margin: 0;
             }
         }
 
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
             margin-bottom: $content-margin;
         }
@@ -99,15 +99,15 @@
         .g-video {
             margin-right: $content-padding;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               margin: 0;
             }
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 50%;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
             margin-bottom: $content-margin;
         }
@@ -124,15 +124,15 @@
         .g-video {
             margin-right: $content-padding;
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
               margin: 0;
             }
         }
 
-        @include breakpoint(tablet-range) {
+        @include media-breakpoint-only(md) {
             width: 50%;
         }
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             width: 100%;
             margin-bottom: $content-margin;
         }
@@ -147,7 +147,7 @@
     false,
     false);
     & { padding: $content-padding + 1 0; }
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         padding: $content-padding 0;
     }
     & { color: $base-text-color; }

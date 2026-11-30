@@ -2,7 +2,7 @@
 	display: flex;
 	flex-flow: row wrap;
   flex-wrap: wrap;
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		margin: auto;
 		width: 50%;
 	}		
@@ -24,7 +24,7 @@
 			    color: darken($accent-color-1, 25%);			
 			}
 		}		
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			border-right: 0;
 			padding: 0;
 		}		
@@ -48,7 +48,7 @@
 		font-weight: $font-weight-bold;
 		font-size: $core-font-size - 0.2;
 		padding: 5px 0;
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			display: none;
 		}		
 	}

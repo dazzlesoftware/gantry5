@@ -3,7 +3,7 @@
     font-weight: $font-weight-bold;
     text-align: right;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
         text-align: center;
     }
 }

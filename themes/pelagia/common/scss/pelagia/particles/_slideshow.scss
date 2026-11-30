@@ -36,11 +36,11 @@
                 align-items: center;
 
                 .fp-slideshow & {
-                  @include breakpoint(tablet-range) {
+                  @include media-breakpoint-only(md) {
                       background: none !important;
                   }
 
-                  @include breakpoint(mobile-only) {
+                  @include media-breakpoint-down(md) {
                       background: none !important;
                   }
                 }
@@ -48,12 +48,12 @@
                 .slide-content {
                     width: 50%;
                     margin-left: 5%;
-                    @include breakpoint(tablet-range) {
+                    @include media-breakpoint-only(md) {
                         width: 100%;
                         text-align: center;
                         margin: 0 15%;
                     }
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         width: 100%;
                         text-align: center;
                         margin: 0 15%;
@@ -63,10 +63,10 @@
                         margin-left: 0;
                         margin-right: 5%;
 
-                        @include breakpoint(tablet-range) {
+                        @include media-breakpoint-only(md) {
                             margin: 0 15%;
                         }
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             margin: 0 15%;
                         }
                     }
@@ -78,7 +78,7 @@
                     & { font-weight: $font-weight-regular; }
                     & { line-height: 1.2; }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         font-size: $core-font-size + 0.5;
                     }
                 }
@@ -90,7 +90,7 @@
                     & { line-height: 1.2; }
                     & { margin-bottom: 3rem; }
 
-                    @include breakpoint(mobile-only) {
+                    @include media-breakpoint-down(md) {
                         font-size: $core-font-size + 1.25;
                     }
                 }
@@ -109,7 +109,7 @@
                     & { font-weight: $font-weight-bold; }
                     & { border-bottom: 4px solid #000000; }
                     & { padding-bottom: 0.2rem; }
-                    @include breakpoint(small-mobile-range) {
+                    @include media-breakpoint-down(sm) {
                         font-size: 0.85rem;
                     }
                 }

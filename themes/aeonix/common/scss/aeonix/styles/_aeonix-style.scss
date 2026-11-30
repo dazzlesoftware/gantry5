@@ -1,7 +1,7 @@
 // Genesis Branding
 
 .rt-branding {
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		margin-top: 25px !important;
 	    margin-bottom: 0;
     }
@@ -15,7 +15,7 @@
 	transform: translateZ(0px);
     transition: opacity 0.2s ease-in;
 
-    @include breakpoint(mobile-only) {
+    @include media-breakpoint-down(md) {
     	margin: 0 auto;
     }
 
@@ -95,7 +95,7 @@ body .rt-center {
 
 .genesis-width-10, .genesis-width-20, .genesis-width-25, .genesis-width-30, .genesis-width-33, .genesis-width-40, .genesis-width-50, .genesis-width-60, .genesis-width-66, .genesis-width-70, .genesis-width-75, .genesis-width-80, .genesis-width-90 {
 	float: left;
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		width: 100%;
 	}
 }
@@ -248,7 +248,7 @@ ul.menu, .mod-list {
 	text-transform: lowercase;
 }
 
-@include breakpoint(mobile-only) {
+@include media-breakpoint-down(md) {
 	.rt-phone-center, .features-title {
 	    text-align: center;
 	}
@@ -259,11 +259,11 @@ ul.menu, .mod-list {
 		font-size: $base-font-size * 2.5;
 		line-height: $base-line-height * 2;
 
-		@include breakpoint(tablet-range) {
+		@include media-breakpoint-only(md) {
 			font-size: $base-font-size * 2;
 		}
 
-		@include breakpoint(mobile-only) {
+		@include media-breakpoint-down(md) {
 			font-size: $base-font-size * 1.6;
 		}
 	}
@@ -298,7 +298,7 @@ ul.menu, .mod-list {
 
 .g-logo {
 	margin: 9px 25px 0 25px;
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		display: block;
 		margin: 18px auto;
 		text-align: center;

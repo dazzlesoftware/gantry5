@@ -13,11 +13,11 @@
 		margin-top: 0;
 	}
 
-	@include breakpoint(mobile-only) {
+	@include media-breakpoint-down(md) {
 		margin-top: 0;
 	}
 
-	@include breakpoint(small-mobile-range) {
+	@include media-breakpoint-down(sm) {
 		border-radius: 0;
 	}	
 
@@ -32,7 +32,7 @@
 		.g-flexslider-slideshow-item-desc {
 			width: 63%;
 			margin: 0.5rem auto 1rem auto;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				width: 90%;
 			}			
 		}

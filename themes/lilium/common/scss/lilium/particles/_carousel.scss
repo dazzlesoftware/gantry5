@@ -17,7 +17,7 @@
                 padding-right: 4vw;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
                 padding: 4rem 2rem;
             }
@@ -45,12 +45,12 @@
             & { font-weight: $font-weight-regular; }
             & { width: 30%; }
 
-            @include breakpoint(tablet-range) {
+            @include media-breakpoint-only(md) {
                 margin-top: 1rem;
                 width: 60%;
             }
 
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 width: 100%;
             }
         }

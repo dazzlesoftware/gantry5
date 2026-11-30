@@ -1011,7 +1011,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
      * breakpoints where 2+ siblings already have an explicit override are
      * touched — a block with no `columns` override at all is left alone, so
      * no data is fabricated for a breakpoint nothing was ever authored for.
-     * See NUCLEUS_BOOTSTRAP_MIGRATION.md M2b.
+     * See docs/architecture/genesis-core.md M2b.
      *
      * @param array $children
      * @internal

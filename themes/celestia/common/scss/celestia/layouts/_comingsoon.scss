@@ -2,10 +2,10 @@
     #g-header {
         .genesis-content {
             padding: 3.5rem $content-padding;
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
                 padding: 1.5rem $content-padding;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 padding: 1rem $content-padding;
             }
         }
@@ -15,17 +15,17 @@
                 text-transform: none;
                 font-size: 3.5rem;
                 line-height: 5rem;
-                @include breakpoint(large-mobile-range) {
+                @include media-breakpoint-only(sm) {
                     line-height: 4rem;
                 }
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     font-size: 2rem;
                     line-height: 3rem;
                 }
             }
             .g-infolist-item-desc {
                 font-weight: $font-weight-regular;
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     font-size: 1rem;
                     line-height: 1.5rem;
                 }
@@ -41,10 +41,10 @@
             text-transform: none;
             font-size: 3.5rem;
             line-height: 5rem;
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
                 line-height: 4rem;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 font-size: 2rem;
                 line-height: 3rem;
             }
@@ -58,7 +58,7 @@
             font-family: get-font-family($font-family-default);
             font-weight: $font-weight-regular;
             margin: 0;
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 font-size: 1rem;
                 line-height: 1.5rem;
             }
@@ -68,7 +68,7 @@
         }
     }
     #g-copyright {
-        @include breakpoint(mobile-only) {
+        @include media-breakpoint-down(md) {
             .genesis-content {
                 text-align: center;
                 padding-bottom: 0;
@@ -85,10 +85,10 @@
             text-transform: none;
             font-size: 3.5rem;
             line-height: 5rem;
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
                 line-height: 4rem;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 font-size: 2rem;
                 line-height: 3rem;
             }
@@ -102,7 +102,7 @@
             font-family: get-font-family($font-family-default);
             font-weight: $font-weight-regular;
             margin: 0;
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 font-size: 1rem;
                 line-height: 1.5rem;
             }

@@ -13,7 +13,7 @@
                         margin: 0;
                         padding: 1rem ($content-margin + $content-padding);
                         border-bottom: 1px solid fade-out($black, 0.95);
-                        @include breakpoint(mobile-only) {
+                        @include media-breakpoint-down(md) {
                             border-bottom: 0;
                         }
                     }
@@ -33,7 +33,7 @@
                     background: $accent-color-1;
                 }
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 background: $navigation-background;
                 color: $navigation-text-color;
             }
@@ -43,26 +43,26 @@
             margin-top: -5em;
             position: relative;
             z-index: 10;
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 margin-top: -6rem;
             }
-            @include breakpoint(small-mobile-range) {
+            @include media-breakpoint-down(sm) {
                 margin-top: 0;
             }
             .g-swipercarousel-item-content-wrapper {
-                @include breakpoint(large-desktop-range) {
+                @include media-breakpoint-up(xl) {
                     margin-top: -4%;
                 }
-                @include breakpoint(desktop-range) {
+                @include media-breakpoint-only(lg) {
                     margin-top: 0;
                 }
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                     margin-top: 4%;
                 }
-                @include breakpoint(large-mobile-range) {
+                @include media-breakpoint-only(sm) {
                     margin-top: 10%;
                 }
-                @include breakpoint(small-mobile-range) {
+                @include media-breakpoint-down(sm) {
                     margin-top: 5%;
                 }
             }
@@ -79,13 +79,13 @@
                 position: absolute;
                 text-align: center;
                 width: 100%;
-                @include breakpoint(large-desktop-range) {
+                @include media-breakpoint-up(xl) {
                   bottom: 28%;
                 }
-                @include breakpoint(desktop-range) {
+                @include media-breakpoint-only(lg) {
                   bottom: 10%;
                 }
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                   bottom: 22%;
                 }
             }
@@ -100,23 +100,23 @@
                 margin-bottom: 0;
             }
             .g-mosaicgrid {
-                @include breakpoint(large-desktop-range) {
+                @include media-breakpoint-up(xl) {
                   margin-top: -14rem;
                 }
-                @include breakpoint(desktop-range) {
+                @include media-breakpoint-only(lg) {
                   margin-top: -5rem;
                 }
-                @include breakpoint(tablet-range) {
+                @include media-breakpoint-only(md) {
                   margin-top: -2rem;
                 }
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                   margin-top: 0;
                 }
             }
         }
 
         .g-offcanvas-toggle {
-            @include breakpoint(large-mobile-range) {
+            @include media-breakpoint-only(sm) {
                 color: fade-out($black, 0.5);
             }
         }

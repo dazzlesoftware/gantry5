@@ -219,7 +219,7 @@ hr {
 			font-size: $base-font-size;
 			line-height: $base-line-height;
 			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-			@include breakpoint(mobile-only) {
+			@include media-breakpoint-down(md) {
 				margin: 15px auto;
 				width: 80%;
     			height: 60px;
