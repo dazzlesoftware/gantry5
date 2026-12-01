@@ -14,6 +14,7 @@ namespace Genesis\Admin\Controller\Html\Configurations;
 
 use Genesis\Admin\Events\SettingsEvent;
 use Genesis\Admin\Particles;
+use Genesis\Admin\Validator;
 use Genesis\Component\Admin\HtmlController;
 use Genesis\Component\Config\Config;
 use Genesis\Component\Response\JsonResponse;
@@ -227,7 +228,15 @@ class Settings extends HtmlController
 
         $data->join($path, $this->request->post->getArray('data'));
 
-        // TODO: validate
+        // The form of one field (e.g. a collection item): only its values are validated.
+        $blueprints = $particles->getBlueprintForm($particle);
+        Validator::validate(
+            $blueprints,
+            $data->toArray(),
+            [],
+            sprintf('particle "%s"', $blueprints->get('name') ?: $particle),
+            (string) strstr($path . '.', '.', true)
+        );
 
         return new JsonResponse(['data' => $data->get($path)]);
     }
@@ -254,6 +263,11 @@ class Settings extends HtmlController
             throw new \RuntimeException('Unable to create the particle configuration folder', 500);
         }
 
+        // Validate everything first: nothing is saved when a value is invalid.
+        foreach ($data as $name => $values) {
+            $this->validateItem((string) $name, $values);
+        }
+
         foreach ($data as $name => $values) {
             $this->saveItem($name, $values, $save_dir);
         }
@@ -268,6 +282,32 @@ class Settings extends HtmlController
         $this->container->fireEvent('admin.settings.save', $event);
 
         return $id ? $this->display($id) : $this->index();
+    }
+
+    /**
+     * Validates the posted settings of a particle against its blueprint (the settings form).
+     * Fields the outline does not override are not posted: they fall back to the inherited values.
+     *
+     * @param string $id
+     * @param mixed $data
+     */
+    protected function validateItem(string $id, mixed $data): void
+    {
+        // Particle names come from the posted keys (checked again when saving).
+        if (!is_array($data) || !preg_match('/^[\w-]+$/', $id)) {
+            return;
+        }
+
+        /** @var Particles $particles */
+        $particles = $this->container['particles'];
+        $blueprints = $particles->getBlueprintForm($id);
+
+        // The base outline's configuration with the blueprint defaults: what an outline inherits,
+        // and the stored values of the base outline (the "config" service is not loaded here: the
+        // page shown after the save would have the values from before it).
+        $fallback = (array) $this->container['defaults']->get("particles.{$id}");
+
+        Validator::validate($blueprints, $data, $fallback, sprintf('particle "%s"', $blueprints->get('name') ?: $id));
     }
 
     /**

@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Genesis\Admin\Controller\Json;
 
+use Genesis\Admin\Validator;
 use Genesis\Component\Admin\JsonController;
 use Genesis\Component\Config\BlueprintSchema;
 use Genesis\Component\Config\BlueprintForm;
@@ -176,7 +177,14 @@ class Particle extends JsonController
             $data->join('options.block', $block);
         }
 
-        // TODO: validate
+        // The particle settings against the blueprint of the form (Particle::particle()). The
+        // fields the instance does not override fall back to the particle defaults.
+        Validator::validate(
+            $blueprints,
+            (array) $data->get('options.particle'),
+            (array) $this->container['config']->get("particles.{$name}"),
+            sprintf('particle "%s"', $blueprints->get('name') ?: $name)
+        );
 
         // Fill parameters to be passed to the template file.
         $this->params['item'] = (object) $data->toArray();

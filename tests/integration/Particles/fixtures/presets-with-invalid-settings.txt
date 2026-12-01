@@ -1,0 +1,35 @@
+# Settings of layout preset particles that the administration posts but does not accept
+# (Genesis\Admin\Validator; tests/integration/Particles/ThemeSettingsValidationTest.php).
+# Theme data issues: the browser rejects these values too. Fix the preset (or the blueprint)
+# and remove the line; the list may only shrink.
+# <theme>/<preset>:<particle id>: <message>
+#
+# Position "global_messages" (Joomla Genesis 4 center presets): the position particle's Key
+# field has the pattern [A-Za-z0-9\x2D]+, which has no underscore.
+# Nectarion particles_2: test filler text ("Responsive particle test content for item 1.") in
+# the logo's Override Maximum Height, which has a CSS length pattern.
+aeonix/_joomla_-_genesis4_-_center:position-8533: Invalid settings: Invalid input in field: "Key"
+aetheria/_joomla_-_genesis4_-_center:position-5701: Invalid settings: Invalid input in field: "Key"
+altairis/_joomla_-_genesis4_-_center:position-4878: Invalid settings: Invalid input in field: "Key"
+bastion/_joomla_-_genesis4_-_center:position-4220: Invalid settings: Invalid input in field: "Key"
+calypso/_joomla_-_genesis4_-_center:position-5136: Invalid settings: Invalid input in field: "Key"
+carmine/_joomla_-_genesis4_-_center:position-8533: Invalid settings: Invalid input in field: "Key"
+celestia/_joomla_-_genesis4_-_center:position-9060: Invalid settings: Invalid input in field: "Key"
+citrine/_joomla_-_genesis4_-_center:position-3283: Invalid settings: Invalid input in field: "Key"
+elara/_joomla_-_genesis4_-_center:position-3393: Invalid settings: Invalid input in field: "Key"
+krypton/_joomla_-_genesis4_-_center:position-7202: Invalid settings: Invalid input in field: "Key"
+leviathan/_joomla_-_genesis4_-_center:position-3671: Invalid settings: Invalid input in field: "Key"
+lumina/_joomla_-_genesis4_-_center:position-6435: Invalid settings: Invalid input in field: "Key"
+mosaic/_joomla_-_genesis4_-_center:position-8533: Invalid settings: Invalid input in field: "Key"
+mythara/_joomla_-_genesis4_-_center:position-8533: Invalid settings: Invalid input in field: "Key"
+nectarion/_joomla_-_genesis4_-_center:position-8533: Invalid settings: Invalid input in field: "Key"
+nectarion/particles_2:logo-2109: Invalid settings: Invalid input in field: "Override Maximum Height"
+nectarion/particles_2:logo-2209: Invalid settings: Invalid input in field: "Override Maximum Height"
+nocturne/_joomla_-_genesis4_-_center:position-5120: Invalid settings: Invalid input in field: "Key"
+nuclide/_joomla_-_genesis4_-_center:position-8041: Invalid settings: Invalid input in field: "Key"
+omicron/_joomla_-_genesis4_-_center:position-8533: Invalid settings: Invalid input in field: "Key"
+pinnacle/_joomla_-_genesis4_-_center:position-5409: Invalid settings: Invalid input in field: "Key"
+quark/_joomla_-_genesis4_-_center:position-8533: Invalid settings: Invalid input in field: "Key"
+umber/_joomla_-_genesis4_-_center:position-7186: Invalid settings: Invalid input in field: "Key"
+valora/_joomla_-_genesis4_-_center:position-8533: Invalid settings: Invalid input in field: "Key"
+verbatim/_joomla_-_genesis4_-_center:position-8533: Invalid settings: Invalid input in field: "Key"

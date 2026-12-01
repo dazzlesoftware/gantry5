@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Genesis\Admin\Controller\Html\Configurations;
 
 use Genesis\Admin\Events\LayoutEvent;
+use Genesis\Admin\Validator;
 use Genesis\Component\Admin\HtmlController;
 use Genesis\Component\Config\BlueprintSchema;
 use Genesis\Component\Config\BlueprintForm;
@@ -487,7 +488,26 @@ class Layout extends HtmlController
             $data->join('children', !empty($item->children) ? $item->children : []);
         }
 
-        // TODO: validate
+        // The settings against the blueprints of the form (Layout::particle()). The particle
+        // fields the item does not override are not posted: they fall back to the particle defaults.
+        if ($particle) {
+            $blueprints = $this->container['particles']->getBlueprintForm($particle);
+            $fallback = (array) $this->container['config']->get("particles.{$particle}");
+            $context = sprintf('particle "%s"', $blueprints->get('name') ?: $particle);
+        } else {
+            // Wrappers and grids have no settings form.
+            $blueprints = file_exists("genesis-admin://blueprints/layout/{$type}.yaml")
+                ? BlueprintForm::instance("layout/{$type}.yaml", 'genesis-admin://blueprints')
+                : null;
+            $fallback = [];
+            $context = $type;
+        }
+        if ($blueprints) {
+            Validator::validate($blueprints, (array) $data->get('options'), $fallback, $context);
+        }
+        if ($block) {
+            Validator::validate(BlueprintForm::instance('layout/block.yaml', 'genesis-admin://blueprints'), $block, [], 'the block');
+        }
 
         return new JsonResponse(['data' => $data->toArray()]);
     }

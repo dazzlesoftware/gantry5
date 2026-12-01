@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Genesis\Admin\Controller\Html\Configurations;
 
 use Genesis\Admin\Events\PageEvent;
+use Genesis\Admin\Validator;
 use Genesis\Component\Admin\HtmlController;
 use Genesis\Component\Config\BlueprintSchema;
 use Genesis\Component\Config\Config;
@@ -102,6 +103,11 @@ class Page extends HtmlController
     public function save(?string $id = null): string
     {
         $data = $id ? [$id => $this->request->post->getArray()] : $this->request->post->getArray('page');
+
+        // Validate everything first: nothing is saved when a value is invalid.
+        foreach ($data as $name => $values) {
+            $this->validateItem((string) $name, $values);
+        }
 
         foreach ($data as $name => $values) {
             $this->saveItem($name, $values);
@@ -214,7 +220,14 @@ class Page extends HtmlController
 
         $data->join($path, $this->request->post->getArray('data'));
 
-        // TODO: validate
+        // The form of one field (e.g. a collection item): only its values are validated.
+        Validator::validate(
+            $validator,
+            $data->toArray(),
+            [],
+            sprintf('page settings "%s"', $validator->get('name') ?: $particle),
+            (string) strstr($path . '.', '.', true)
+        );
 
         return new JsonResponse(['data' => $data->get($path)]);
     }
@@ -302,12 +315,43 @@ class Page extends HtmlController
             $data->join('inherit', $inherit);
         }
 
-        // TODO: validate
+        // The atom settings, against the atom blueprint (as the atom form). The fields the
+        // atom does not override are not posted: they fall back to the atom defaults.
+        Validator::validate(
+            $blueprints,
+            (array) $data->get('attributes'),
+            (array) $this->container['config']->get("particles.{$name}"),
+            sprintf('atom "%s"', $blueprints->get('name') ?: $name)
+        );
 
         // Fill parameters to be passed to the template file.
         $this->params['item'] = (object) $data->toArray();
 
         return new JsonResponse(['item' => $data->toArray()]);
+    }
+
+    /**
+     * Validates the posted page settings of a blueprint (the page settings form). Fields the
+     * outline does not override are not posted: they fall back to the inherited values.
+     *
+     * @param string $id
+     * @param mixed $data
+     */
+    protected function validateItem(string $id, mixed $data): void
+    {
+        // Blueprint names come from the posted keys (checked again when saving).
+        if (!is_array($data) || !preg_match('/^[\w-]+$/', $id)) {
+            return;
+        }
+
+        $blueprints = $this->container['page']->getBlueprintForm($id);
+
+        // The base outline's configuration with the blueprint defaults: what an outline inherits,
+        // and the stored values of the base outline (the "config" service is not loaded here: the
+        // page shown after the save would have the values from before it).
+        $fallback = (array) $this->container['defaults']->get("page.{$id}");
+
+        Validator::validate($blueprints, $data, $fallback, sprintf('page settings "%s"', $blueprints->get('name') ?: $id));
     }
 
     /**

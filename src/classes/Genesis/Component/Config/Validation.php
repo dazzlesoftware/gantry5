@@ -62,7 +62,7 @@ class Validation
         // TODO: translate
         $message = (string) isset($field['validate']['message'])
             ? sprintf($field['validate']['message'])
-            : sprintf('Invalid input in field: ') . ' "' . $name . '"';
+            : sprintf('Invalid input in field:') . ' "' . $name . '"';
 
         $success = self::$method($value, $validate, $field);
 
@@ -153,7 +153,9 @@ class Validation
             return false;
         }
 
-        if ((!isset($params['multiline']) || !$params['multiline']) && preg_match('/\R/um', $value)) {
+        // Line breaks as an HTML text input has none (it strips CR and LF): other separators
+        // such as U+2028 can be typed or pasted into it, and saved.
+        if ((!isset($params['multiline']) || !$params['multiline']) && preg_match('/[\r\n]/', $value)) {
             return false;
         }
 
@@ -351,6 +353,75 @@ class Validation
     public static function type_Select_Select(mixed $value, array $params, array $field): bool
     {
         return self::typeArray((array) $value, $params, $field);
+    }
+
+    /**
+     * Custom select: selectize (one value, or a list with `multiple`)
+     *
+     * Values must be options unless the field lets the editor create them (`selectize.create`).
+     *
+     * @param  mixed  $value   Value to be validated.
+     * @param  array  $params  Validation parameters.
+     * @param  array  $field   Blueprint for the field.
+     * @return bool   True if validation succeeded.
+     */
+    public static function type_Select_Selectize(mixed $value, array $params, array $field): bool
+    {
+        if (!empty($field['selectize']['create'])) {
+            unset($field['options']);
+        }
+
+        foreach ((array) $value as $item) {
+            if (!is_scalar($item)) {
+                return false;
+            }
+        }
+
+        return self::typeArray((array) $value, $params, $field);
+    }
+
+    /**
+     * Custom input: collection list (a list of items, posted as JSON)
+     *
+     * The items are validated by the rules of the child fields, when the blueprint has them
+     * directly below the collection (".field"); this checks the list itself.
+     *
+     * @param  mixed  $value   Value to be validated.
+     * @param  array  $params  Validation parameters.
+     * @param  array  $field   Blueprint for the field.
+     * @return bool   True if validation succeeded.
+     */
+    public static function type_Collection_List(mixed $value, array $params, array $field): bool
+    {
+        return \is_array($value);
+    }
+
+    /**
+     * Custom input: key/value collection (a list of [key => value] pairs, posted as JSON)
+     *
+     * @param  mixed  $value   Value to be validated.
+     * @param  array  $params  Validation parameters.
+     * @param  array  $field   Blueprint for the field.
+     * @return bool   True if validation succeeded.
+     */
+    public static function type_Collection_Keyvalue(mixed $value, array $params, array $field): bool
+    {
+        if (!\is_array($value)) {
+            return false;
+        }
+
+        foreach ($value as $pair) {
+            if (!\is_array($pair)) {
+                return false;
+            }
+            foreach ($pair as $item) {
+                if ($item !== null && !is_scalar($item)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -747,7 +818,15 @@ class Validation
      */
     public static function validate_Pattern(mixed $value, mixed $params): bool
     {
-        return is_scalar($value) && (bool) preg_match("`^{$params}$`u", (string) $value);
+        if (!is_scalar($value)) {
+            return false;
+        }
+
+        // As the HTML pattern attribute: the whole value matches the whole pattern ("a|b" is "^(?:a|b)$").
+        $matched = @preg_match('`^(?:' . str_replace('`', '\`', (string) $params) . ')$`u', (string) $value);
+
+        // Browsers ignore an invalid pattern.
+        return $matched === false || $matched === 1;
     }
 
 

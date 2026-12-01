@@ -205,6 +205,90 @@ class BlueprintSchema extends BlueprintSchemaBase
     }
 
     /**
+     * Field types whose templates render the HTML `pattern`, `minlength` and `maxlength`
+     * attributes on a text control (platforms/common/templates/forms/fields).
+     */
+    protected const TEXT_TYPES = [
+        'input.text', 'input.email', 'input.password', 'input.search', 'input.tel', 'input.url',
+        'input.colorpicker', 'key.key', 'genesis.module',
+    ];
+
+    /**
+     * Field types whose templates render `minlength` and `maxlength` only.
+     */
+    protected const TEXTAREA_TYPES = ['textarea.textarea', 'textarea.editor'];
+
+    /**
+     * Field types whose templates render the HTML `min`, `max` and `step` attributes on a number control.
+     */
+    protected const NUMBER_TYPES = ['input.number', 'input.range'];
+
+    /**
+     * Blueprints give the form constraints as HTML attributes of the field (`required`,
+     * `pattern`, `min`, `max`, `step`, `minlength`, `maxlength`), which the browser enforces.
+     * They become validation rules too, so the server enforces what the browser does. Rules
+     * in `validate` win.
+     *
+     * @param string $key
+     * @param array $properties
+     */
+    protected function parseProperties($key, array &$properties)
+    {
+        parent::parseProperties($key, $properties);
+
+        $rules = static::htmlRules($properties);
+        if (!empty($properties['array'])) {
+            // A field with "array: true" and no child fields holds a list (e.g. the page atoms,
+            // posted as JSON) whatever its type renders: it must be a list, its items are not checked.
+            $rules += ['type' => 'novalidate', 'array' => true];
+        }
+        if ($rules) {
+            $properties['validate'] = (isset($properties['validate']) ? (array) $properties['validate'] : []) + $rules;
+        }
+    }
+
+    /**
+     * Validation rules for the HTML constraint attributes of a field (as the field templates render them).
+     *
+     * @param array $field
+     * @return array
+     */
+    public static function htmlRules(array $field): array
+    {
+        $type = isset($field['type']) && is_string($field['type']) ? $field['type'] : '';
+        $rules = [];
+
+        // Templates: {% if field.required in ['on', 'true', 1] %}.
+        if (isset($field['required']) && in_array($field['required'], [true, 1, '1', 'on', 'true'], true)) {
+            $rules['required'] = true;
+        }
+
+        if (in_array($type, static::TEXT_TYPES, true) && isset($field['pattern']) && is_string($field['pattern']) && $field['pattern'] !== '') {
+            $rules['pattern'] = $field['pattern'];
+        }
+
+        if (in_array($type, static::TEXT_TYPES, true) || in_array($type, static::TEXTAREA_TYPES, true)) {
+            // Text lengths: "min" and "max" of the text rules.
+            foreach (['minlength' => 'min', 'maxlength' => 'max'] as $attribute => $rule) {
+                if (isset($field[$attribute]) && is_numeric($field[$attribute])) {
+                    $rules[$rule] = $field[$attribute];
+                }
+            }
+        }
+
+        if (in_array($type, static::NUMBER_TYPES, true)) {
+            foreach (['min', 'max', 'step'] as $attribute) {
+                // step: "any" (no step) is not a number.
+                if (isset($field[$attribute]) && is_numeric($field[$attribute])) {
+                    $rules[$attribute] = $field[$attribute];
+                }
+            }
+        }
+
+        return $rules;
+    }
+
+    /**
      * @param array $data
      * @param array $fields
      * @return array

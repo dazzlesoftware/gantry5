@@ -32,6 +32,9 @@ final class ValidationTest extends TestCase
             // Length a whole number of steps: 4 and 6 for step 2.
             ['abcd', ['validate' => ['step' => 2]], true],
             ['abcde', ['validate' => ['step' => 2]], false],
+            // Only CR and LF are line breaks (an HTML text input strips them; U+2028 can be typed).
+            ["two\rlines", [], false],
+            ["one\u{2028}line", [], true],
         ],
         'type_Textarea_Textarea' => [["two\nlines", [], true], [[], [], false]],
         'type_Input_Password' => [['secret', [], true], [['x'], [], false]],
@@ -48,6 +51,25 @@ final class ValidationTest extends TestCase
         'type_Toggle_Toggle' => [['1', ['options' => [0 => 'Off', 1 => 'On']], true], ['5', ['options' => [0 => 'Off', 1 => 'On']], false]],
         'type_Input_File' => [[['name' => 'a.pdf'], [], true]],
         'type_Select_Select' => [['b', ['options' => ['a' => 'A', 'b' => 'B']], true], ['x', ['options' => ['a' => 'A', 'b' => 'B']], false]],
+        'type_Select_Selectize' => [
+            ['b', ['options' => ['a' => 'A', 'b' => 'B']], true],
+            ['x', ['options' => ['a' => 'A', 'b' => 'B']], false],
+            // multiple: a list of options.
+            [['a', 'b'], ['options' => ['a' => 'A', 'b' => 'B'], 'multiple' => true], true],
+            [['a', 'x'], ['options' => ['a' => 'A', 'b' => 'B'], 'multiple' => true], false],
+            [[['a']], ['options' => ['a' => 'A']], false],
+            // Options given to selectize (no field options), or created by the editor.
+            ['anything', ['selectize' => ['options' => [['value' => 'a']]]], true],
+            ['new', ['options' => ['a' => 'A'], 'selectize' => ['create' => true]], true],
+        ],
+        'type_Collection_List' => [[[['title' => 'First'], ['title' => 'Second']], [], true], [[], [], true], ['First', [], false]],
+        'type_Collection_Keyvalue' => [
+            [[['author' => 'Ada'], ['year' => 1843]], [], true],
+            [[], [], true],
+            ['author=Ada', [], false],
+            [['author'], [], false],
+            [[['author' => ['nested']]], [], false],
+        ],
         'type_Input_Number' => [
             ['12', [], true],
             ['1.5', [], true],
@@ -81,7 +103,15 @@ final class ValidationTest extends TestCase
      */
     private const RULES = [
         'validate_Required' => [['', true, false], ['0', true, true], [[], true, false], [['a'], true, true], ['', false, true]],
-        'validate_Pattern' => [['abc', '[a-z]+', true], ['abc1', '[a-z]+', false], [123, '\d+', true], [['x'], '.*', false]],
+        'validate_Pattern' => [
+            ['abc', '[a-z]+', true], ['abc1', '[a-z]+', false], [123, '\d+', true], [['x'], '.*', false],
+            // As the HTML attribute: the whole value matches the whole pattern.
+            ['ab', 'a|b', false], ['b', 'a|b', true],
+            ['10px', '\d+(\.\d+){0,1}(rem|em|px)', true], ['10', '\d+(\.\d+){0,1}(rem|em|px)', false],
+            ['a`b', 'a`b', true],
+            // Browsers ignore an invalid pattern.
+            ['abc', '[a-', true],
+        ],
         'validate_Alpha' => [['abc', true, true], ['ab1', true, false], [12, true, false]],
         'validate_Alnum' => [['ab1', true, true], ['ab-1', true, false], [12, true, true]],
         'validate_Bool' => [[true, true, true], ['0', true, true], ['maybe', true, false]],
@@ -255,6 +285,67 @@ final class ValidationTest extends TestCase
     {
         self::assertSame([], Validation::validate('text', ['type' => 'input.icon', 'name' => 'icon']));
         self::assertNotSame([], Validation::validate(['x'], ['type' => 'input.icon', 'name' => 'icon']));
+    }
+
+    /**
+     * The blueprints give the form constraints as HTML attributes of the field (the browser
+     * enforces them): BlueprintSchema turns them into validation rules, as the field templates
+     * render them (pattern and lengths on text controls, min/max/step on numbers, required
+     * when "on", "true" or 1). Rules in "validate" win.
+     */
+    public function testBlueprintSchemaValidatesTheHtmlConstraints(): void
+    {
+        $schema = new BlueprintSchema();
+        $schema->embed('', ['form' => ['fields' => [
+            'title' => ['type' => 'input.text', 'label' => 'Title', 'required' => true, 'maxlength' => 5],
+            'size' => ['type' => 'input.text', 'label' => 'Size', 'pattern' => '\d+(px|em)'],
+            'count' => ['type' => 'input.number', 'label' => 'Count', 'min' => 1, 'max' => 10, 'step' => 'any'],
+            'ratio' => ['type' => 'input.number', 'label' => 'Ratio', 'min' => 0.1, 'step' => 0.1],
+            'note' => ['type' => 'textarea.textarea', 'label' => 'Note', 'minlength' => 2],
+            'optional' => ['type' => 'input.text', 'label' => 'Optional', 'required' => 'enabled'],
+            'own' => ['type' => 'input.number', 'label' => 'Own', 'min' => 1, 'validate' => ['min' => 5]],
+            // A select has no pattern attribute (its template does not render one).
+            'pick' => ['type' => 'select.select', 'label' => 'Pick', 'pattern' => '\d+', 'options' => ['a' => 'A']],
+            // A list without child fields (e.g. the page atoms, posted as JSON).
+            'list' => ['type' => 'input.hidden', 'label' => 'List', 'array' => true],
+        ]]]);
+
+        $valid = ['title' => 'Home', 'size' => '10px', 'count' => '2.5', 'ratio' => '0.3', 'note' => 'ok', 'own' => '5', 'pick' => 'a', 'list' => [['id' => 'x']]];
+        $schema->validate($valid);
+        $this->addToAssertionCount(1);
+
+        $invalid = [
+            'title' => ['title' => ''],
+            'title ' => ['title' => 'Too long'],
+            'size' => ['size' => '10'],
+            'count' => ['count' => '0'],
+            'count ' => ['count' => '11'],
+            'ratio' => ['ratio' => '0.25'],
+            'note' => ['note' => 'x'],
+            'own' => ['own' => '4'],
+            'list' => ['list' => 'not a list'],
+        ];
+        foreach ($invalid as $field => $values) {
+            try {
+                $schema->validate($values + $valid);
+                self::fail('Invalid data was accepted: ' . json_encode($values));
+            } catch (\Genesis\Component\Config\ValidationException $e) {
+                self::assertSame([trim($field)], array_keys($e->getMessages()), json_encode($values));
+            }
+        }
+
+        // Missing required field.
+        $data = $valid;
+        unset($data['title']);
+        try {
+            $schema->validate($data);
+            self::fail('A missing required field was accepted.');
+        } catch (\Genesis\Component\Config\ValidationException $e) {
+            self::assertStringContainsString("required field 'Title'", $e->getMessage());
+        }
+
+        // "required: enabled" is not required (the templates only accept on/true/1).
+        $schema->validate(['optional' => ''] + $valid);
     }
 
     /**

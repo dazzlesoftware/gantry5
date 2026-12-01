@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Genesis\Admin\Controller\Html;
 
 use Genesis\Admin\Events\MenuEvent;
+use Genesis\Admin\Validator;
 use Genesis\Component\Admin\HtmlController;
 use Genesis\Component\Config\BlueprintSchema;
 use Genesis\Component\Config\BlueprintForm;
@@ -363,7 +364,17 @@ class Menu extends HtmlController
 
         $data->join('options.block', $block);
 
-        // TODO: validate
+        // The particle and block settings against the blueprints of the form (Menu::particle()).
+        // The particle fields the item does not override fall back to the particle defaults.
+        Validator::validate(
+            $blueprints,
+            (array) $data->get('options.particle'),
+            (array) $this->container['config']->get("particles.{$name}"),
+            sprintf('particle "%s"', $blueprints->get('name') ?: $name)
+        );
+        if ($block) {
+            Validator::validate(BlueprintForm::instance('menu/block.yaml', 'genesis-admin://blueprints'), $block, [], 'the block');
+        }
 
         // Fill parameters to be passed to the template file.
         $this->params['item'] = (object) $data->toArray();
@@ -463,7 +474,7 @@ class Menu extends HtmlController
         // Create configuration from the defaults.
         $data = new Config($this->request->post->getArray(), $callable);
 
-        // TODO: validate
+        Validator::validate($validator, $data->toArray(), [], 'the menu');
 
         return new JsonResponse(['settings' => (array) $data->get('settings')]);
     }
@@ -492,12 +503,11 @@ class Menu extends HtmlController
         // Create configuration from the defaults.
         $data = new Config($this->request->post->getArray(), $callable);
 
-        // TODO: validate
-
         $item = $resource->get(implode('/', $path));
         if (!$item) {
             throw new \RuntimeException('Menu item not found', 404);
         }
+        // In memory only: nothing is saved here (the menu is saved by save()).
         $item->update($data->toArray());
         $group = $resource->get(implode('/', array_slice($path, 0, 2)))->group;
 
@@ -509,6 +519,16 @@ class Menu extends HtmlController
         if (!$item->title) {
             throw new \RuntimeException('Title from the Menu Item should not be empty', 400);
         }
+
+        // The posted fields, as an item of the "items" collection of the blueprint; a title
+        // that is not posted is the item's own.
+        Validator::validate(
+            $validator,
+            ['items' => ['item' => $data->toArray() + ['title' => (string) $item->title]]],
+            [],
+            sprintf('menu item "%s"', $item->title),
+            'items'
+        );
 
         $html = $this->render('@genesis-admin/menu/item.html.twig', $this->params);
 

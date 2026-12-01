@@ -12,6 +12,8 @@ declare(strict_types=1);
 namespace Genesis\Admin\Controller\Html\Configurations;
 
 use Genesis\Admin\Events\StylesEvent;
+use Genesis\Admin\Styles as StyleBlocks;
+use Genesis\Admin\Validator;
 use Genesis\Component\Admin\HtmlController;
 use Genesis\Component\Config\Config;
 use Genesis\Component\Response\JsonResponse;
@@ -217,11 +219,15 @@ class Styles extends HtmlController
         $config = $this->container['config'];
 
         if ($id) {
+            $posted = [$id => $this->request->post->getArray()];
             $data = (array) $config->get('styles');
-            $data[$id] = $this->request->post->getArray();
+            $data[$id] = $posted[$id];
         } else {
-            $data = $this->request->post->getArray('styles');
+            $data = $posted = $this->request->post->getArray('styles');
         }
+
+        // Validate the posted blocks first: nothing is saved when a value is invalid.
+        $this->validateStyles($posted);
 
         /** @var UniformResourceLocator $locator */
         $locator = $this->container['locator'];
@@ -271,6 +277,39 @@ class Styles extends HtmlController
         }
 
         return new JsonResponse(['html' => 'The CSS was successfully compiled', 'title' => 'CSS Compiled']);
+    }
+
+    /**
+     * Validates the posted style blocks against their blueprints (the styles form). Fields the
+     * outline does not override are not posted: they fall back to the inherited values.
+     *
+     * @param array $posted
+     */
+    protected function validateStyles(array $posted): void
+    {
+        /** @var StyleBlocks $styles */
+        $styles = $this->container['styles'];
+        $blocks = $styles->all();
+
+        // The base outline's configuration with the blueprint defaults: what an outline inherits,
+        // and the stored values of the base outline (the "config" service is not loaded here: the
+        // page shown after the save would have the values from before it).
+        $inherited = $this->container['defaults'];
+
+        foreach ($posted as $block => $values) {
+            // Blocks without a blueprint (removed from the theme) have nothing to validate against.
+            if (!is_array($values) || !isset($blocks[$block])) {
+                continue;
+            }
+
+            $blueprints = $styles->getBlueprintForm((string) $block);
+            Validator::validate(
+                $blueprints,
+                $values,
+                (array) $inherited->get("styles.{$block}"),
+                sprintf('style "%s"', $blueprints->get('name') ?: $block)
+            );
+        }
     }
 
     /**

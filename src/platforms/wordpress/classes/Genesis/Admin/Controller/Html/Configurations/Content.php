@@ -12,11 +12,13 @@ declare(strict_types=1);
 namespace Genesis\Admin\Controller\Html\Configurations;
 
 use Genesis\Admin\Content as ContentConfig;
+use Genesis\Admin\Events\ContentEvent;
+use Genesis\Admin\Validator;
 use Genesis\Component\Admin\HtmlController;
+use Genesis\Component\Config\BlueprintForm;
 use Genesis\Component\Config\Config;
 use Genesis\Component\Response\JsonResponse;
 use Genesis\Framework\Services\ConfigServiceProvider;
-use Genesis\Component\Event\Event;
 use DazzleSoftware\Toolbox\File\YamlFile;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 
@@ -224,7 +226,17 @@ class Content extends HtmlController
 
         $data->join($path, $this->request->post->getArray('data'));
 
-        // TODO: validate
+        // The form of one field (e.g. a collection item): only its values are validated, in the
+        // shape of the blueprint (field path without the trailing "validate").
+        $field = array_slice($segments, 0, -1);
+        if ($field) {
+            $posted = $this->request->post->getArray('data');
+            foreach (array_reverse($field) as $segment) {
+                $posted = [$segment => $posted];
+            }
+            $blueprints = $content->getBlueprintForm("{$group}/{$id}");
+            Validator::validate($blueprints, $posted, [], sprintf('content settings "%s"', $blueprints->get('name') ?: "{$group}/{$id}"), (string) $field[0]);
+        }
 
         return new JsonResponse(['data' => $data->get($path)]);
     }
@@ -238,6 +250,13 @@ class Content extends HtmlController
     {
         $data = $id ? [$group => [$id => $this->request->post->getArray()]] : $this->request->post->getArray('content');
 
+        // Validate everything first: nothing is saved when a value is invalid.
+        foreach ($data as $groupName => $subgroups) {
+            foreach ((array) $subgroups as $name => $values) {
+                $this->validateItem((string) $groupName, (string) $name, $values);
+            }
+        }
+
         foreach ($data as $groupName => $subgroups) {
             foreach ($subgroups as $name => $values) {
                 $this->saveItem($groupName, $name, $values);
@@ -245,7 +264,7 @@ class Content extends HtmlController
         }
 
         // Fire save event.
-        $event = new Event;
+        $event = new ContentEvent();
         $event->genesis = $this->container;
         $event->theme = $this->container['theme'];
         $event->controller = $this;
@@ -253,6 +272,37 @@ class Content extends HtmlController
         $this->container->fireEvent('admin.content.save', $event);
 
         return $id ? $this->display($group, $id) : $this->index();
+    }
+
+    /**
+     * Validates the posted content settings against their blueprint (the content settings form).
+     * Fields the outline does not override are not posted: they fall back to the inherited values.
+     *
+     * @param string $group
+     * @param string $id
+     * @param mixed $data
+     */
+    protected function validateItem(string $group, string $id, mixed $data): void
+    {
+        if (!is_array($data)) {
+            return;
+        }
+
+        /** @var ContentConfig $content */
+        $content = $this->container['admin_content'];
+        $blueprints = $content->getBlueprintForm("{$group}/{$id}");
+
+        // The base outline's configuration with the blueprint defaults: what an outline inherits,
+        // and the stored values of the base outline (the "config" service is not loaded here: the
+        // page shown after the save would have the values from before it).
+        $inherited = $this->container['defaults'];
+
+        Validator::validate(
+            $blueprints,
+            $data,
+            (array) $inherited->get("content.{$group}.{$id}"),
+            sprintf('content settings "%s"', $blueprints->get('name') ?: "{$group}/{$id}")
+        );
     }
 
     /**

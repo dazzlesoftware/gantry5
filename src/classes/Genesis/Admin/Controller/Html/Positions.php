@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Genesis\Admin\Controller\Html;
 
+use Genesis\Admin\Validator;
 use Genesis\Component\Admin\HtmlController;
 use Genesis\Component\Config\BlueprintSchema;
 use Genesis\Component\Config\BlueprintForm;
@@ -289,7 +290,20 @@ class Positions extends HtmlController
 
         $data->set('assignments', $assignments);
 
-        // TODO: validate
+        // The particle and chrome settings against the blueprints of the form (Positions::particle()).
+        // The particle fields the module does not override fall back to the particle defaults.
+        Validator::validate(
+            $blueprints,
+            (array) $data->get('options.attributes'),
+            (array) $this->container['config']->get("particles.{$name}"),
+            sprintf('particle "%s"', $blueprints->get('name') ?: $name)
+        );
+        Validator::validate(
+            BlueprintForm::instance('position/chrome.yaml', 'genesis-admin://blueprints'),
+            (array) $data->get('chrome'),
+            [],
+            'the module chrome'
+        );
 
         // Fill parameters to be passed to the template file.
         $this->params['position'] = $position;
