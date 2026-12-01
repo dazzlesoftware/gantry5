@@ -28,7 +28,8 @@ class Export extends HtmlController
      */
     public function index(): never
     {
-        if (!class_exists('Genesis\Framework\Exporter')) {
+        // The WordPress Exporter only exports widget positions (no theme export).
+        if (!class_exists('Genesis\Framework\Exporter') || !method_exists('Genesis\Framework\Exporter', 'all')) {
             $this->forbidden();
         }
 

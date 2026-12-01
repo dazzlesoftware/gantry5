@@ -55,6 +55,20 @@ abstract class ThemeInstaller
         }
     }
 
+    /**
+     * Select the theme to install (the admin Install page). Platforms with extension records
+     * (Joomla) override this; elsewhere the id is the theme name.
+     *
+     * @param int|string|array $id
+     */
+    public function loadExtension(int|string|array $id): void
+    {
+        $name = \is_array($id) ? ($id['element'] ?? null) : $id;
+        if ($name !== null && $name !== '') {
+            $this->name = (string) $name;
+        }
+    }
+
     abstract public function getPath(): string;
 
     /**
