@@ -26,6 +26,8 @@ final class HtmlDocumentTest extends IntegrationTestCase
         $this->genesis['document'];
         new Document();
         $this->timestampAge = HtmlDocument::$timestamp_age;
+        // The default (a week; IntegrationTestCase disables the timestamps for the other tests).
+        HtmlDocument::$timestamp_age = (int) (new \ReflectionProperty(HtmlDocument::class, 'timestamp_age'))->getDefaultValue();
     }
 
     protected function tearDown(): void

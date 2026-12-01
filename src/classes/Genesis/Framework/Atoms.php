@@ -59,7 +59,7 @@ class Atoms implements \ArrayAccess, \Iterator, ExportInterface
         // Outline ids are often array keys, and numeric ids (Joomla styles) are integers there.
         $outline = (string) $outline;
         if (!isset(static::$instances[$outline])) {
-            $file = CompiledYamlFile::instance("genesis-theme://config/{$outline}/page/head.yaml");
+            $file = CompiledYamlFile::instance("genesis-config://{$outline}/page/head.yaml");
             $head = (array)$file->content();
             static::$instances[$outline] = new static(isset($head['atoms']) ? $head['atoms'] : [], $outline);
             $file->free();
@@ -175,8 +175,8 @@ class Atoms implements \ArrayAccess, \Iterator, ExportInterface
             /** @var UniformResourceLocator $locator */
             $locator = Genesis::instance()['locator'];
 
-            $loadPath = $locator->findResource("genesis-theme://config/{$this->name}/page/head.yaml");
-            $savePath = $locator->findResource("genesis-theme://config/{$this->name}/page/head.yaml", true, true);
+            $loadPath = $locator->findResource("genesis-config://{$this->name}/page/head.yaml");
+            $savePath = $locator->findResource("genesis-config://{$this->name}/page/head.yaml", true, true);
 
             if ($loadPath && $savePath) {
                 $file = CompiledYamlFile::instance($loadPath);

@@ -79,6 +79,7 @@ abstract class Genesis extends Container
         // Layouts and atoms are cached per outline name; a restarted container may be another site or theme.
         \Genesis\Component\Layout\Layout::reset();
         \Genesis\Framework\Atoms::reset();
+        \Genesis\Admin\ThemeList::reset();
         self::$instance = static::init();
 
         return self::$instance;

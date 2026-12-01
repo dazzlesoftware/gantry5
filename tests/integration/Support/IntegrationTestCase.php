@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Genesis\Tests\Integration\Support;
 
 use Genesis\Component\Config\Config;
+use Genesis\Component\Content\Document\HtmlDocument;
 use Genesis\Component\File\CompiledYamlFile;
 use Genesis\Framework\Genesis;
 use Genesis\Framework\Platform;
@@ -60,10 +61,17 @@ abstract class IntegrationTestCase extends TestCase
 
         // Set by the platform routers at runtime.
         CompiledYamlFile::$defaultCachePath = $this->site . '/cache/compiled/yaml';
+
+        // No "?<mtime>" on asset URLs: it is added to files changed in the last week, so the
+        // output depended on file dates (a fresh clone or checkout has only new files).
+        // Tests of the timestamps enable it (HtmlDocumentTest).
+        HtmlDocument::$timestamp_age = 0;
     }
 
     protected function tearDown(): void
     {
+        HtmlDocument::$timestamp_age = (int) (new \ReflectionProperty(HtmlDocument::class, 'timestamp_age'))->getDefaultValue();
+
         if (is_dir($this->site)) {
             $iterator = new \RecursiveIteratorIterator(
                 new \RecursiveDirectoryIterator($this->site, \FilesystemIterator::SKIP_DOTS),

@@ -217,7 +217,7 @@ class OutlineCollection extends Collection
         $list = [];
 
         foreach ($this->items as $name => $title) {
-            $file = CompiledYamlFile::instance("genesis-theme://config/{$name}/page/head.yaml");
+            $file = CompiledYamlFile::instance("genesis-config://{$name}/page/head.yaml");
             $index = (array)$file->content();
             $file->free();
             if (isset($index['atoms'])) {
@@ -291,7 +291,7 @@ class OutlineCollection extends Collection
     {
         $list = [];
 
-        $file = CompiledYamlFile::instance("genesis-theme://config/{$outline}/page/head.yaml");
+        $file = CompiledYamlFile::instance("genesis-config://{$outline}/page/head.yaml");
         $head = (array)$file->content();
         $file->free();
         if (isset($head['atoms'])) {
@@ -316,7 +316,7 @@ class OutlineCollection extends Collection
     {
         $list = [];
         foreach ($this->items as $name => $title) {
-            $file = CompiledYamlFile::instance("genesis-theme://config/{$name}/page/head.yaml");
+            $file = CompiledYamlFile::instance("genesis-config://{$name}/page/head.yaml");
             $head = (array)$file->content();
             $file->free();
 

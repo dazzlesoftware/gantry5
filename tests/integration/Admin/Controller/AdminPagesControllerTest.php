@@ -93,9 +93,8 @@ final class AdminPagesControllerTest extends IntegrationTestCase
     public function testTheAboutPage(): void
     {
         $this->siteFile('themes/test/genesis/theme.yaml', Yaml::dump(['details' => ['name' => 'Test <Theme>', 'version' => '1.2.3', 'author' => ['name' => 'Someone']]], 10));
+        // A new request (Genesis::restart()) reads the themes again.
         $this->nextRequest();
-        // The theme list is kept for the request (static): a new request reads the themes again.
-        (new \ReflectionProperty(\Genesis\Admin\ThemeList::class, 'items'))->setValue(null, null);
 
         $html = $this->adminRequest('GET', 'about')->getContent();
 
@@ -106,8 +105,6 @@ final class AdminPagesControllerTest extends IntegrationTestCase
 
     public function testHtmlPagesAreReturnedAsJson(): void
     {
-        (new \ReflectionProperty(\Genesis\Admin\ThemeList::class, 'items'))->setValue(null, null);
-
         // "about" has no JSON controller: the router returns the HTML page in a JSON response.
         $json = $this->adminJson('GET', 'about');
 

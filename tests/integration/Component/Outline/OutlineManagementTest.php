@@ -53,6 +53,31 @@ final class OutlineManagementTest extends IntegrationTestCase
     }
 
     /**
+     * Regression: atoms were read and saved through the theme's own configuration
+     * (genesis-theme://config) instead of the configuration stream: atoms saved in the site
+     * were not found, and saving wrote into the (read-only) theme.
+     */
+    public function testAtomsUseTheConfigurationStream(): void
+    {
+        $name = $this->outlines->create(null, 'Atoms', 'home');
+        $this->siteFile("theme/config/{$name}/page/head.yaml", Yaml::dump(['atoms' => [
+            ['id' => 'analytics-1', 'type' => 'analytics', 'title' => 'Analytics', 'attributes' => ['enabled' => '1']],
+        ]], 10));
+        $themeHead = GENESIS_ROOT . "/themes/nectarion/common/config/{$name}/page/head.yaml";
+
+        self::assertArrayHasKey('analytics-1', $this->outlines->getAtomInstances($name, 'analytics'));
+        self::assertArrayHasKey($name, $this->outlines->getOutlinesWithAtom('analytics'));
+
+        $atoms = \Genesis\Framework\Atoms::instance($name);
+        self::assertNotSame([], $atoms->id('analytics-1'), 'The saved atom is loaded.');
+
+        $atoms->save();
+        self::assertFileDoesNotExist($themeHead, 'Nothing is written into the theme.');
+        $saved = Yaml::parseFile("{$this->config}/{$name}/page/head.yaml");
+        self::assertSame('analytics-1', $saved['atoms'][0]['id'] ?? null);
+    }
+
+    /**
      * Duplicating copies the layout and the outline's settings, but not its assignments
      * (regression: duplicated outlines took over the pages of the original, #1719).
      */

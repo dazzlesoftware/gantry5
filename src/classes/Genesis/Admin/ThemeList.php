@@ -25,7 +25,15 @@ class ThemeList
     protected static ?array $items = null;
 
     /**
-     * @return array
+     * Forget the loaded themes (Genesis::restart(): another site or theme folder).
+     */
+    public static function reset(): void
+    {
+        static::$items = null;
+    }
+
+    /**
+     * @return ThemeDetails[]
      */
     public static function getThemes(): array
     {

@@ -70,11 +70,11 @@ class Particles
         $locator = $this->container['locator'];
 
         if ($particle) {
-            $resource = $locator->findResources("genesis-theme://config/{$outline}/particles/{$particle}.yaml");
+            $resource = $locator->findResources("genesis-config://{$outline}/particles/{$particle}.yaml");
             return !empty($resource);
         }
 
-        $resource = $locator->findResources("genesis-theme://config/{$outline}/particles");
+        $resource = $locator->findResources("genesis-config://{$outline}/particles");
         return !empty($resource);
     }
 

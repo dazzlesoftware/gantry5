@@ -782,13 +782,10 @@ class HtmlDocument
      */
     protected static function getObject(): HtmlDocument
     {
-        static $object;
-
-        if (!$object) {
-            // We need to initialize document for backwards compatibility (RokSprocket/RokGallery in WP).
-            /** @var HtmlDocument $object */
-            $object = Genesis::instance()['document'];
-        }
+        // We need to initialize document for backwards compatibility (RokSprocket/RokGallery in WP).
+        // Not cached here: the container keeps one document, and Genesis::restart() creates a new one.
+        /** @var HtmlDocument $object */
+        $object = Genesis::instance()['document'];
 
         return $object;
     }
