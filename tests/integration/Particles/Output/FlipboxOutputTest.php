@@ -73,8 +73,9 @@ final class FlipboxOutputTest extends ParticleOutputTestCase
         $out = $this->renderParticle('flipbox', $settings);
         self::assertNoInjectedMarkup($out);
         self::assertSame(self::XSS_ATTR, $out->attr(self::byClass('g-flipbox'), 'data-behavior'));
-        // url() treats the value as a relative path ("/" prefix, spaces encoded); it stays inside the attribute.
-        self::assertSame("background-image:url('/\"><img%20src=x%20onerror=alert(1)>')", $out->attr(self::FRONT, 'style'));
+        // url() treats the value as a relative path ("/" prefix, spaces encoded); css_url encodes the quotes and
+        // parentheses, so it stays inside url() and the attribute.
+        self::assertSame("background-image:url('/%22%3E%3Cimg%20src=x%20onerror=alert%281%29%3E')", $out->attr(self::FRONT, 'style'));
 
         self::assertRawHtmlField($this->renderParticle('flipbox', ['backtext' => '<i class="raw"></i>']), self::BACK . '/i[@class="raw"]', 'Back text is HTML by design.');
     }

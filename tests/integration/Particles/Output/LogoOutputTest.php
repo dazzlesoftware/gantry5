@@ -118,7 +118,7 @@ final class LogoOutputTest extends ParticleOutputTestCase
         $link = $out->one(self::ROOT . '/a[@title]');
         self::assertSame(self::XSS_ATTR_ONLY, $link->getAttribute('class'), 'The class stays in the class attribute.');
         self::assertSame(self::XSS_ATTR, $link->getAttribute('title'));
-        self::assertSame('max-height: ' . self::XSS_ATTR_ONLY, $out->attr('//img', 'style'), 'The height stays in the style attribute.');
+        self::assertSame('max-height: ', $out->attr('//img', 'style'), 'A height that is not a CSS value is dropped (css_value).');
         self::assertSame(self::XSS_SCRIPT, $out->text('//span[@class="g-logo-tagline"]'));
 
         $out = $this->renderParticle('logo', ['link' => false, 'class' => self::XSS_ATTR_ONLY]);

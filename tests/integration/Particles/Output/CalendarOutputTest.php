@@ -82,7 +82,9 @@ final class CalendarOutputTest extends ParticleOutputTestCase
         $out = $this->renderParticle('calendar', $attributes);
 
         self::assertNoInjectedMarkup($out);
-        self::assertSame(self::XSS_ATTR . 'px', self::cssVars($out->attr('//div[@id="g-calendar-1"]', 'style'))['--g-calendar-title-size']);
+        // Not a CSS value: dropped (css_value), so it cannot end the declaration either.
+        self::assertSame('px', self::cssVars($out->attr('//div[@id="g-calendar-1"]', 'style'))['--g-calendar-title-size']);
+        self::assertSame('12px', self::cssVars($this->renderParticle('calendar', ['titlefontsize' => '12'])->attr('//div[@id="g-calendar-1"]', 'style'))['--g-calendar-title-size']);
     }
 
     public function testIdsFollowTheParticleId(): void

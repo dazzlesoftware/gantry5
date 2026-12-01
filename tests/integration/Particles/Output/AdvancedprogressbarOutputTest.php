@@ -134,7 +134,8 @@ final class AdvancedprogressbarOutputTest extends ParticleOutputTestCase
         self::assertSame(self::XSS_SCRIPT, trim($out->first(self::ROOT . "/div[@class='g-advanced-progress-heading']/span")->textContent));
         self::assertSame(self::XSS_ATTR, $out->attr(self::ROOT, 'data-animate'));
         self::assertSame(self::XSS_ATTR_ONLY, $out->attr(self::ROOT, 'data-duration'));
-        self::assertStringContainsString('--gap-custom:' . self::XSS_ATTR . ';', $out->attr(self::ROOT, 'style'));
+        // Values that are not CSS values are dropped (css_value): they cannot end the declaration.
+        self::assertStringContainsString('--gap-custom:;', $out->attr(self::ROOT, 'style'));
     }
 
     public function testTitleAcceptsHtmlByDesign(): void

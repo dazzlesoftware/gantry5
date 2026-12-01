@@ -113,7 +113,7 @@ final class DividerOutputTest extends ParticleOutputTestCase
 
         self::assertNoInjectedMarkup($out);
         $wrap = $out->one(self::WRAP);
-        self::assertStringContainsString('--gdivider-border-color:' . self::XSS_ATTR . ';', $wrap->getAttribute('style'), 'Values stay in the style attribute.');
+        self::assertStringContainsString('--gdivider-border-color:;', $wrap->getAttribute('style'), 'Values that are not CSS values are dropped (css_value).');
         self::assertSame(1, $out->count('//div[@role="separator"]'));
     }
 

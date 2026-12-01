@@ -128,7 +128,7 @@ final class PersonOutputTest extends ParticleOutputTestCase
         self::assertSame(self::XSS_ATTR, $out->attr("//a[@class='g-person-profile-link']", 'href'));
         $links = $out->all("//div[@class='g-person-socials']/a");
         self::assertSame(self::XSS_ATTR, $links[0]->getAttribute('aria-label'));
-        self::assertSame('color:' . self::XSS_ATTR_ONLY, $links[0]->getAttribute('style'));
+        self::assertSame('color:', $links[0]->getAttribute('style'), 'Not a CSS value: dropped (css_value).');
         self::assertJavascriptUrlKept($out, "//div[@class='g-person-socials']/a[@aria-label='JS']/@href");
     }
 
