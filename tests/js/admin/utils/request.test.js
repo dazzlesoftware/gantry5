@@ -42,6 +42,16 @@ describe('utils/request', () => {
         expect(fetchMock.mock.calls[0][1]).not.toHaveProperty('body');
     });
 
+    it('sends a request without a URL to the current page, like a form without action (regression)', async () => {
+        const fetchMock = mockFetch(() => ({ success: true }));
+
+        await send(request('post', undefined, { a: 1 }));
+        await new Promise((resolve) => request('get', null, { q: 'x' }, resolve));
+
+        // fetch(undefined) used to request the relative URL "undefined".
+        expect(fetchMock.calls.map((call) => call.url)).toEqual(['', '?q=x']);
+    });
+
     it('serialises JSON when the content type asks for it', async () => {
         const fetchMock = mockFetch(() => ({ success: true }));
         const instance = request().method('put').url('/ajax/json')

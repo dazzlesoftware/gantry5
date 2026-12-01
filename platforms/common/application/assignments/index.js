@@ -122,8 +122,12 @@ const Assignments = {
         event.preventDefault();
         if (event.target instanceof Element && event.target.closest('.knob, .toggle')) return;
 
-        const input = element.querySelector('input[type="hidden"]:not([disabled])');
-        if (!input) return;
+        // Unassigned items have a disabled input (it is not posted), so the label must not
+        // skip disabled inputs: it would only ever unassign. Items that cannot be assigned
+        // show a ban icon instead of a toggle and are left alone, like their toggle.
+        const enabler = element.querySelector('.enabler');
+        const input = enabler && enabler.querySelector('input[type="hidden"]');
+        if (!input || !enabler.querySelector('.toggle')) return;
         input.value = Number(!Boolean(Number(input.value)));
         emitChange(input);
         return false;

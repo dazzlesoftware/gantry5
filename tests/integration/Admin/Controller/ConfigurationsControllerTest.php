@@ -141,6 +141,33 @@ final class ConfigurationsControllerTest extends IntegrationTestCase
         self::assertStringContainsString('new__b_name__b_', $json['outline']);
     }
 
+    /**
+     * Regression: the card returned for a new, duplicated or renamed outline had no Duplicate
+     * button until the page was reloaded. The template asked genesis.outlines, a copy of the
+     * collection loaded before the change (the 'outlines' service is a factory of copies).
+     */
+    public function testReturnedOutlineCardsOfferTheDuplicateAndDeleteActions(): void
+    {
+        $cards = [];
+        $cards['created'] = $this->adminJson('POST', 'configurations/create/new', ['title' => 'Fresh', 'preset' => 'home']);
+        $this->nextRequest('default', 'nectarion');
+        $cards['duplicated'] = $this->adminJson('POST', 'configurations/fresh/duplicate/new', ['title' => 'Twin']);
+        $this->nextRequest('default', 'nectarion');
+        $cards['created from an outline'] = $this->adminJson('POST', 'configurations/create/new', ['from' => 'outline', 'outline' => 'fresh', 'title' => 'Triplet']);
+        $this->nextRequest('default', 'nectarion');
+        $cards['renamed'] = $this->adminJson('POST', 'configurations/twin/rename', ['title' => 'Renamed Twin']);
+
+        $ids = ['created' => 'fresh', 'duplicated' => 'twin', 'created from an outline' => 'triplet', 'renamed' => 'renamed_twin'];
+        foreach ($cards as $action => $json) {
+            self::assertTrue($json['success'], "The {$action} outline is saved.");
+            $xpath = $this->xpath($json['outline']);
+            $id = $ids[$action];
+            self::assertSame(1, $xpath->query("//*[@id='outline-{$id}']")->length, "The {$action} card is returned.");
+            self::assertSame(1, $xpath->query("//a[@data-genesis-outline-duplicate and contains(@href, '{$id}')]")->length, "The {$action} card has a Duplicate button.");
+            self::assertSame(1, $xpath->query("//button[@data-g-config='delete' and contains(@data-g-config-href, '{$id}')]")->length, "The {$action} card has a Delete button.");
+        }
+    }
+
     public function testRenameRejectsReservedAndEmptyNames(): void
     {
         $this->adminJson('POST', 'configurations/create/new', ['title' => 'Keep', 'preset' => 'home']);

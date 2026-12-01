@@ -76,7 +76,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": true,
-      "activeReferenceCount": 29,
+      "activeReferenceCount": 30,
       "consumers": [
         "assets/common/gulpfile.js",
         "assets/common/js/main.js",
@@ -94,6 +94,7 @@
         "platforms/phpbb/genesis/admin/templates/partials/layout.html.twig",
         "platforms/wordpress/genesis/admin/templates/partials/inline.html.twig",
         "tests/README.md",
+        "tests/integration/Component/Content/HtmlDocumentTest.php",
         "tests/integration/Fields/Support/FormSubmission.php",
         "tests/js/README.md",
         "tests/js/admin/main-boot.test.js",
@@ -305,9 +306,9 @@
         "tests/js/frontend/totop/index.test.js",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 2906,
-      "lines": 69,
-      "sha256": "6681897878cbb6d17adf703c1b3c0bd7257d8ab076c05514149e7c034b6bfa18",
+      "bytes": 3493,
+      "lines": 76,
+      "sha256": "40eb95653db0df3e3826b470395a4ab86754aaaa24ce78efb830e026c616d053",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -2353,7 +2354,7 @@
       "owner": "Genesis",
       "generatedFrom": "assets/common/application/main.js",
       "entryPoint": false,
-      "activeReferenceCount": 29,
+      "activeReferenceCount": 30,
       "consumers": [
         "assets/common/gulpfile.js",
         "bin/audit-javascript.mjs",
@@ -2371,6 +2372,7 @@
         "platforms/phpbb/genesis/admin/templates/partials/layout.html.twig",
         "platforms/wordpress/genesis/admin/templates/partials/inline.html.twig",
         "tests/README.md",
+        "tests/integration/Component/Content/HtmlDocumentTest.php",
         "tests/integration/Fields/Support/FormSubmission.php",
         "tests/js/README.md",
         "tests/js/admin/main-boot.test.js",
@@ -2385,9 +2387,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 197457,
-      "lines": 5435,
-      "sha256": "6b2fe39ab3b940c4a1eb3193eb061baa32cf3ab23d9fc471bce7d23e652a35db",
+      "bytes": 197825,
+      "lines": 5440,
+      "sha256": "be6ecfd96decae6c20855f8d1b87edc4efd9162ac83385e6d90f114c3164f58c",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -4277,9 +4279,9 @@
         "tests/js/frontend/totop/index.test.js",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 7167,
-      "lines": 173,
-      "sha256": "6fbbd43a06694d83a8efb3b42bfcf5d640e27330859e27a16566d2ca11a4cb4f",
+      "bytes": 7528,
+      "lines": 177,
+      "sha256": "23c089f76ec37630acdd5533f79c7364d4f157aae7b31321e31496a2ee362e6f",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -4413,9 +4415,9 @@
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/js/admin/configurations/dropdown-edit.test.js"
       ],
-      "bytes": 5183,
-      "lines": 122,
-      "sha256": "4f2774b92c984377a9d09aac5b634010896daa25733aa381190ecdf44d4a0855",
+      "bytes": 5355,
+      "lines": 124,
+      "sha256": "3c93ecfa2b4fa3fbdc3a40002145826990a027f4f353de0e29848da8b2aa3fbd",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -4951,9 +4953,9 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js"
       ],
-      "bytes": 1643,
+      "bytes": 1670,
       "lines": 38,
-      "sha256": "1771ce8cc695d361385d0e32bbb844aa76b235bab688103e809147cba45c5249",
+      "sha256": "24aff62a280a6a3546a61c4b145e5c81e96c4dba04e10fd5b972dc175b51bbd2",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -4964,6 +4966,7 @@
         "globals": [],
         "customEvents": [],
         "dataAttributes": [
+          "lm-blocksubtype",
           "lm-blocktype",
           "lm-div-addrow",
           "lm-id",
@@ -5148,7 +5151,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 7,
+      "activeReferenceCount": 8,
       "consumers": [
         "engines/grav/genesis-core/particles/contentarray.html.twig",
         "platforms/common/application/lm/blocks/index.js",
@@ -5156,7 +5159,8 @@
         "platforms/common/application/lm/blocks/spacer.js",
         "platforms/common/application/lm/blocks/system.js",
         "platforms/common/js/main.js",
-        "platforms/phpbb/genesis/admin/common/js/main.js"
+        "platforms/phpbb/genesis/admin/common/js/main.js",
+        "tests/integration/Component/Content/HtmlDocumentTest.php"
       ],
       "bytes": 5773,
       "lines": 134,
@@ -5701,9 +5705,9 @@
         "tests/js/admin/lm/layoutmanager-drop.test.js",
         "tests/js/admin/lm/layoutmanager.test.js"
       ],
-      "bytes": 25269,
+      "bytes": 25271,
       "lines": 617,
-      "sha256": "1c3a477a9ec33b7de0aaff4f7c3fc0261f0898e5d8f513b9249d987f79ec3f31",
+      "sha256": "944e51ee190e20c413623e2a2a6252fb15bf3e9fe14394f3a0e6880dfd0bb5a3",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5802,7 +5806,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": true,
-      "activeReferenceCount": 29,
+      "activeReferenceCount": 30,
       "consumers": [
         "assets/common/gulpfile.js",
         "assets/common/js/main.js",
@@ -5820,6 +5824,7 @@
         "platforms/phpbb/genesis/admin/templates/partials/layout.html.twig",
         "platforms/wordpress/genesis/admin/templates/partials/inline.html.twig",
         "tests/README.md",
+        "tests/integration/Component/Content/HtmlDocumentTest.php",
         "tests/integration/Fields/Support/FormSubmission.php",
         "tests/js/README.md",
         "tests/js/admin/main-boot.test.js",
@@ -6301,9 +6306,9 @@
         "tests/js/frontend/totop/index.test.js",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 12762,
-      "lines": 260,
-      "sha256": "94c5ed6e7eecb930e503c97779bc8eec4de2f97870afce989736680208ad1cd5",
+      "bytes": 12913,
+      "lines": 262,
+      "sha256": "5724826c84be885962c6518c6e89e5a7cc8b95b120697c383d5c4a8debc240be",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -6618,9 +6623,9 @@
         "tests/js/frontend/totop/index.test.js",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 30959,
-      "lines": 802,
-      "sha256": "ac58f3d809a42e285fefd954870c3526c6c4328e8b6b0dc835a77be2fb1c8598",
+      "bytes": 31138,
+      "lines": 804,
+      "sha256": "fdfeac8ca8d1f2efb154866426ebf24f8aab003d01a644824ef0702db824d654",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -7951,9 +7956,9 @@
         "tests/js/admin/utils/ajaxify-links.test.js",
         "tests/php83/FinalJavaScriptEs6CleanupTest.php"
       ],
-      "bytes": 19204,
-      "lines": 460,
-      "sha256": "962d8d895ccc6718e1ef3fc72ab2ae1a4de46eebfb17bffbfbce881ba0c4e67f",
+      "bytes": 19338,
+      "lines": 462,
+      "sha256": "959c1edb51fd4afbcf4f5c7fa5eaf3cc000e3655b8880a396692166543b219d4",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -8033,9 +8038,9 @@
         "tests/js/admin/ui/collapse.test.js",
         "tests/js/admin/utils/cookie.test.js"
       ],
-      "bytes": 982,
-      "lines": 25,
-      "sha256": "af3972eb48b3b600d3692033cddbb0390992a04bf728b4f4249a025e6e4b4127",
+      "bytes": 1106,
+      "lines": 26,
+      "sha256": "aa072a5e3227423544ddf8beb45cee416a2ed77808832f3c1940eb942f404418",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -8850,9 +8855,9 @@
         "tests/php83/AdministrationDomFacadeRemovalTest.php",
         "tests/php83/FinalJavaScriptEs6CleanupTest.php"
       ],
-      "bytes": 6583,
-      "lines": 192,
-      "sha256": "8225362793f1897316d534cca16890dfb766836de0472957bbd1636ff0f7b439",
+      "bytes": 6781,
+      "lines": 194,
+      "sha256": "08e003e1754d28e75cae1921a6fcb0af269204fa49e57bf6c6591490f1d136ce",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -9048,7 +9053,7 @@
       "owner": "Genesis",
       "generatedFrom": "platforms/common/application/main.js",
       "entryPoint": false,
-      "activeReferenceCount": 28,
+      "activeReferenceCount": 29,
       "consumers": [
         "assets/common/gulpfile.js",
         "assets/common/js/main.js",
@@ -9065,6 +9070,7 @@
         "platforms/phpbb/genesis/admin/templates/partials/layout.html.twig",
         "platforms/wordpress/genesis/admin/templates/partials/inline.html.twig",
         "tests/README.md",
+        "tests/integration/Component/Content/HtmlDocumentTest.php",
         "tests/integration/Fields/Support/FormSubmission.php",
         "tests/js/README.md",
         "tests/js/admin/main-boot.test.js",
@@ -9079,9 +9085,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 633935,
-      "lines": 15453,
-      "sha256": "7a6ef641bd1c94e31d70368e3ab475263a1d373082f1e6470b998891adbd2e85",
+      "bytes": 634308,
+      "lines": 15460,
+      "sha256": "ee1f733770856c0fc08be8ed6bcedf2daec9cb5c9d095d2baadb60a352349fc5",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -9354,7 +9360,7 @@
       "owner": "Genesis",
       "generatedFrom": "platforms/common/application/main.js",
       "entryPoint": false,
-      "activeReferenceCount": 28,
+      "activeReferenceCount": 29,
       "consumers": [
         "assets/common/gulpfile.js",
         "assets/common/js/main.js",
@@ -9371,6 +9377,7 @@
         "platforms/phpbb/genesis/admin/templates/partials/layout.html.twig",
         "platforms/wordpress/genesis/admin/templates/partials/inline.html.twig",
         "tests/README.md",
+        "tests/integration/Component/Content/HtmlDocumentTest.php",
         "tests/integration/Fields/Support/FormSubmission.php",
         "tests/js/README.md",
         "tests/js/admin/main-boot.test.js",
@@ -9385,9 +9392,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 633935,
-      "lines": 15453,
-      "sha256": "7a6ef641bd1c94e31d70368e3ab475263a1d373082f1e6470b998891adbd2e85",
+      "bytes": 634308,
+      "lines": 15460,
+      "sha256": "ee1f733770856c0fc08be8ed6bcedf2daec9cb5c9d095d2baadb60a352349fc5",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -9636,9 +9643,9 @@
         "tests/e2e/README.md",
         "tests/e2e/package.json"
       ],
-      "bytes": 6782,
-      "lines": 136,
-      "sha256": "3ccd4ffb34c34a0fb242261ece5f77bcc11c51fe067e383a2f836b78dda9e497",
+      "bytes": 6986,
+      "lines": 140,
+      "sha256": "e898beafe11c6588ab876f6dd5d6e5250f6c493c58f522e56ee60a34d864237c",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -9689,9 +9696,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 10521,
-      "lines": 214,
-      "sha256": "cb8522ad5f4085396d77571f685cb1433b4e283fb4a6829ee0bff346e0542559",
+      "bytes": 11914,
+      "lines": 242,
+      "sha256": "884902437fb099d84ba91598469f9e851345eacc3fe5727f6bed8846d534edda",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -9749,9 +9756,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 6608,
-      "lines": 139,
-      "sha256": "eb928b53cfaba7e7f25b761bbf86132fdcf0655f1e5d778e816f78f46531101c",
+      "bytes": 7001,
+      "lines": 149,
+      "sha256": "01fff22f1472a77ca6667b2f1b6daee0afd3e2c4a41bee2e5480bce4f77aa4b7",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -10032,9 +10039,9 @@
       "consumers": [
         "tests/js/admin/lm/normalize-grid-columns.test.js"
       ],
-      "bytes": 13337,
-      "lines": 260,
-      "sha256": "290de0d761fe1d986bac7dbd3508754a4e7b8ec7dad2a46c4083df4f2c72840e",
+      "bytes": 14064,
+      "lines": 271,
+      "sha256": "b76c300aa8546a019d6b984683f57f4519f7897d1cb317bcb61ef055b5e4d49a",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -10402,9 +10409,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 19492,
-      "lines": 407,
-      "sha256": "691656f1ae4ddec25d39ac9990f017d6b66ac3d606b9508bdd024e62dad840e8",
+      "bytes": 19906,
+      "lines": 415,
+      "sha256": "49be0631555fe0348966fb8ddbf6091b57a069a3935534ca06db2b92aa6fc36e",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -10962,9 +10969,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 18786,
-      "lines": 367,
-      "sha256": "a7bdf7b4c9b109fdce6a39f713d68b819c6e813ef7bbae5e71a2071fae382cf7",
+      "bytes": 19340,
+      "lines": 377,
+      "sha256": "5b5b99bc459fd89a3be4439f58b87da49f8406faaab27671c825a5cb7a0de4f3",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -11128,9 +11135,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 28436,
-      "lines": 575,
-      "sha256": "22dd9aa433623817345d08a7042a8a86e507aac6cc9e3dfeba97891097f419a5",
+      "bytes": 28645,
+      "lines": 577,
+      "sha256": "268650f7a02e12441f03922658e7a22b55c5fc866a69168da2cd49c47b31efb9",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -11908,9 +11915,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 27598,
-      "lines": 538,
-      "sha256": "9f6acc507ea84b47700324a62e5ff64ef2ca7c85324b1eeb67e7eae474f54107",
+      "bytes": 27929,
+      "lines": 545,
+      "sha256": "111075f49e9f9669cf31c96977aefc09b0be1797b07128f6ef347c034d3dca49",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -11971,9 +11978,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 1915,
-      "lines": 41,
-      "sha256": "f89a410c6c39833abfed6b8b9e5bb9e27210a685931bfd1bd59dc78c8b218759",
+      "bytes": 2527,
+      "lines": 53,
+      "sha256": "0d156177afeea7f89a4da7a4bffb82af0027d20f79565e924c96960ade229179",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -12500,9 +12507,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 9619,
-      "lines": 225,
-      "sha256": "0ee80970a8d894008ef87fdd0102013c9bd0083c5775da6b4d36c37a8f21211e",
+      "bytes": 10103,
+      "lines": 235,
+      "sha256": "7137d5e5a032cf4c233a072e2c8505ed06314ad44b4d71b80df0bdfcbbdece30",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -12689,9 +12696,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 2925,
-      "lines": 70,
-      "sha256": "c51814ea10fb3bb2c03d1294a64d68f720909240512b8deb97668a442bba3052",
+      "bytes": 4262,
+      "lines": 93,
+      "sha256": "aa934a06c740ac5da5fea7ff7d41ee927c6dd23b3947bf385292a06271556929",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -12954,9 +12961,9 @@
       "consumers": [
         "themes/alchemy/common/particles/latestblogs.html.twig"
       ],
-      "bytes": 1615,
+      "bytes": 1586,
       "lines": 30,
-      "sha256": "60deaa1dbda5ac775bea0700226c9730333935dbecca02d1461c266524f2a503",
+      "sha256": "ab0ed4d111b7265766d6950259170d3c7b0bdd290912b8be080c244b570b3b03",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -12984,9 +12991,9 @@
       "consumers": [
         "themes/alchemy/common/particles/quickmenu.html.twig"
       ],
-      "bytes": 769,
+      "bytes": 748,
       "lines": 22,
-      "sha256": "4c8623f2d9a243d2005c3bd65fa153d67967c63b27247baa6aff13f1dab86cf3",
+      "sha256": "fbf5e138100a30da7eca50a5d4f69d8ebc590d08ec025d7153f7190fa070c323",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13013,9 +13020,9 @@
       "consumers": [
         "themes/alchemy/common/particles/slideshow.html.twig"
       ],
-      "bytes": 1541,
+      "bytes": 1500,
       "lines": 42,
-      "sha256": "0c55ee5efd5a697a68183932bc6ea980552d2f7f1ea4001f8494ecda67196da8",
+      "sha256": "103e528ecf166d57b79ffa57bf920eb00aadcff60b0e5bf348e7588b49f5e131",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13049,9 +13056,9 @@
       "consumers": [
         "themes/apogee/common/particles/slideshow.html.twig"
       ],
-      "bytes": 1559,
+      "bytes": 1518,
       "lines": 42,
-      "sha256": "17339d73c6accb338b2d25863856f4d307a179d4d2914b7a3c5413e4fbcac124",
+      "sha256": "56a0828a7d9265a8e23ce9fcee2c78edaf44f4148ac676eb8f264c2c0c6d00ca",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13085,9 +13092,9 @@
       "consumers": [
         "themes/aquila/common/particles/slider.html.twig"
       ],
-      "bytes": 3881,
+      "bytes": 3785,
       "lines": 97,
-      "sha256": "c037755d72445f5587ed96da1be5c89e608acb2258bd5bcd8d773efa312189ce",
+      "sha256": "d031b19bb70fde37f00078ed373de0dd0adf0ddd79c98c828a31ffa3a80bbebe",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13243,9 +13250,9 @@
       "consumers": [
         "themes/atelier/common/particles/comments.html.twig"
       ],
-      "bytes": 4019,
+      "bytes": 3915,
       "lines": 105,
-      "sha256": "d16482e6fac69af757d43e581a720b2d25b5d27867bfbc52039354560be66911",
+      "sha256": "9766cdfdf4a56c2107fbc131d4540bbb1ed9c925476c7ec0b434ae94c84ffe3f",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13294,9 +13301,9 @@
       "consumers": [
         "themes/atelier/common/particles/news.html.twig"
       ],
-      "bytes": 3180,
+      "bytes": 3106,
       "lines": 75,
-      "sha256": "87aab6dc59b6e315500194fff446cf2788c331b51142c48b32c9d8242259e9c2",
+      "sha256": "b44380c68cc3d3a59e516253b071983a202876b81b713f0c6b37c0517c063630",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13345,9 +13352,9 @@
       "consumers": [
         "themes/atelier/common/particles/slider.html.twig"
       ],
-      "bytes": 3679,
+      "bytes": 3588,
       "lines": 92,
-      "sha256": "1f5853acf043473fb6770d66698e5be79f54f700169646a6a95eee354120ca15",
+      "sha256": "febeb72487f45643331e3af2a6745b8755ef4a3bd5cfbff7b7d956d1a5e3826e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13396,9 +13403,9 @@
       "consumers": [
         "themes/bastion/common/particles/simpleform.html.twig"
       ],
-      "bytes": 1452,
+      "bytes": 1423,
       "lines": 30,
-      "sha256": "bd7bcf597db6af65d14abb28bc40fab5715051b07fd82b33a2623ac05c18fdfc",
+      "sha256": "94719bb44874a30a5984eb023da6fc2de7b7d343859b7bd1603bf411c11f5a93",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13489,9 +13496,9 @@
       "consumers": [
         "themes/firecrest/common/particles/slider.html.twig"
       ],
-      "bytes": 3346,
+      "bytes": 3269,
       "lines": 78,
-      "sha256": "0eeea310a2ea1fb94dbcbe8cdb2ece0c0a918cbd8c51da03bd53717bf0457586",
+      "sha256": "f711309974d2da566ada5aa4b4b5ae691eee03f61ffd20a76d0cff253d12162e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13574,9 +13581,9 @@
       "consumers": [
         "themes/gryphon/common/particles/recentreviews.html.twig"
       ],
-      "bytes": 1629,
+      "bytes": 1600,
       "lines": 30,
-      "sha256": "0f23231a3bfd71d27569c9d1eff663e576a4978175cb78a77975f9252bd3d982",
+      "sha256": "746055c279735f741ed701c0abbc2c1104b55ff4d266364ccd31ed70e0ccbcd4",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13756,9 +13763,9 @@
       "consumers": [
         "themes/lucida/common/particles/slideshow.html.twig"
       ],
-      "bytes": 1605,
+      "bytes": 1563,
       "lines": 43,
-      "sha256": "77a5e6e2dad8c659c69052199a6b293d1eb5047a3597a0739c3871ae7bdab91f",
+      "sha256": "fd70c015780f4f14956d43344143eb4160b5b4478160da9aeac33155a310a9c7",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13793,9 +13800,9 @@
       "consumers": [
         "themes/lucida/common/particles/verticalslideshow.html.twig"
       ],
-      "bytes": 1152,
+      "bytes": 1126,
       "lines": 27,
-      "sha256": "51307cb254bdad42527515cf0dbbc9079933103aacd4e4f286bdcfb69d08d1a0",
+      "sha256": "8df12a250dc39c4060c3471cd7e120b3c254aff1f9647945646391d52920350e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13827,9 +13834,9 @@
       "consumers": [
         "themes/meridian/common/particles/featureslider.html.twig"
       ],
-      "bytes": 1576,
+      "bytes": 1530,
       "lines": 47,
-      "sha256": "872d7ed36057d07c580a2c111184fae1eb09db23d8517a27a37acc6c2a43c234",
+      "sha256": "495559ad3e38fdbbb8efa79075e041b762b7542d266280545befe82d525ea560",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13862,9 +13869,9 @@
       "consumers": [
         "themes/meridian/common/particles/slider.html.twig"
       ],
-      "bytes": 1252,
+      "bytes": 1214,
       "lines": 39,
-      "sha256": "1dcc6d358ec9719318e3653c3a6aca610449318c2f6b43a4e20c508e644ac780",
+      "sha256": "b7c104be35a9fbbce081b3942ccaeff390688d1e45a5e8276a2b7148d60d450e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13928,9 +13935,9 @@
       "consumers": [
         "themes/pelagia/common/particles/latestnews.html.twig"
       ],
-      "bytes": 3166,
+      "bytes": 3109,
       "lines": 61,
-      "sha256": "07bfd971b7067ed53ec4850984a105ffaf2a7d28167ccc8db8b9b7acaa60869b",
+      "sha256": "9e0bed48a62001c56e9269b644fbd79bde17c1d41d7e9e6e917c97f3f760615a",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13961,9 +13968,9 @@
       "consumers": [
         "themes/pelagia/common/particles/slideshow.html.twig"
       ],
-      "bytes": 1471,
+      "bytes": 1432,
       "lines": 40,
-      "sha256": "79acf3d7ec8b86079fbbf7757b3a24f173d239842844eb7ae54a0a1f0430ffc6",
+      "sha256": "8280a5a82b1b5cc8e08818897e15c13473c8993e18ffe8222469562cb7dec260",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13996,9 +14003,9 @@
       "consumers": [
         "themes/pelagia/common/particles/team.html.twig"
       ],
-      "bytes": 2272,
+      "bytes": 2234,
       "lines": 42,
-      "sha256": "8fabde637a1b0e81494393760ebdaf2f28677233d500e4f5b94f88e2746ce3b3",
+      "sha256": "b34b81041319bb355c06c03c72f7cdd2b1f7eb1088841f41e441e9d0ed594e58",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14027,9 +14034,9 @@
       "consumers": [
         "themes/relic/common/particles/miniplayer.html.twig"
       ],
-      "bytes": 1656,
+      "bytes": 1620,
       "lines": 37,
-      "sha256": "242a82385d552efec4c8d0c21fa769b884af0fd68834073c55e25696b0d05f11",
+      "sha256": "7475d4873bfccc7940c75e368820fb5b4876fab22f1c3fe300dabcbf776cb177",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14061,9 +14068,9 @@
       "consumers": [
         "themes/umber/common/particles/bookingform.html.twig"
       ],
-      "bytes": 2182,
+      "bytes": 2138,
       "lines": 45,
-      "sha256": "8a3c9d20c67226dbdf155c78b4e8b8b39a900421ee445c51ca983827b7a7a448",
+      "sha256": "112a8da9f5d02a5d63a944c8a95e2ea91dfdf00024ae47ced064786d5989615e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14091,9 +14098,9 @@
       "consumers": [
         "themes/umber/common/particles/simplebooking.html.twig"
       ],
-      "bytes": 4753,
+      "bytes": 4673,
       "lines": 81,
-      "sha256": "6a11c6e786a5f73ddfee89d46d1870f925d36885b106b9c95cf50698ac1fee9d",
+      "sha256": "3596d5877ddd567142491e189e5ed3cdd34332d93ad65a454c7be259313347f3",
       "signals": {
         "commonjs": false,
         "esModule": false,

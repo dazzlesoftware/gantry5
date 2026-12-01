@@ -588,7 +588,7 @@
       this._running = true;
       this._controller = new AbortController();
       const method = this._method || "POST";
-      let url = this._url;
+      let url = this._url == null ? "" : String(this._url);
       let data = this._data == null ? null : this._data;
       const contentType = (this._headers["Content-Type"] || "").split(";")[0];
       if (data != null && typeof data !== "string") {
@@ -4005,7 +4005,7 @@
     write: function(name, value) {
       let date = /* @__PURE__ */ new Date();
       date.setTime(date.getTime() + 3600 * 1e3 * 24 * 365 * 1);
-      let host = window.location.host.toString(), domain = host.substring(host.lastIndexOf(".", host.lastIndexOf(".") - 1) + 1);
+      let host = window.location.host.toString().replace(/:\d+$/, ""), domain = host.substring(host.lastIndexOf(".", host.lastIndexOf(".") - 1) + 1);
       if (host.match(/^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/)) {
         domain = host;
       }
@@ -5137,7 +5137,7 @@
   var Div = class extends Base7 {
     layout() {
       let settingsUri = getAjaxURL10(this.getPageId() + "/layout/div/" + this.getId());
-      return '<div class="g-lm-div" data-lm-id="' + this.getId() + '" data-lm-blocktype="div" data-lm-nodrag><div class="g-lm-div-header"><span class="g-lm-div-title"><i class="fa fa-vector-square" aria-hidden="true"></i> ' + translate7("GENESIS_PLATFORM_JS_LM_DIV") + '</span><span class="g-lm-div-actions"><button type="button" data-lm-nodrag data-lm-div-addrow aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_ADD_NESTED_ROW") + '"><i class="fa fa-plus" aria-hidden="true"></i></button><i class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '" aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Div") + '"></i><button type="button" data-lm-nodrag data-lm-structure-menu aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
+      return '<div class="g-lm-div" data-lm-id="' + this.getId() + '" data-lm-blocktype="div" data-lm-blocksubtype="div" data-lm-nodrag><div class="g-lm-div-header"><span class="g-lm-div-title"><i class="fa fa-vector-square" aria-hidden="true"></i> ' + translate7("GENESIS_PLATFORM_JS_LM_DIV") + '</span><span class="g-lm-div-actions"><button type="button" data-lm-nodrag data-lm-div-addrow aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_ADD_NESTED_ROW") + '"><i class="fa fa-plus" aria-hidden="true"></i></button><i class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '" aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Div") + '"></i><button type="button" data-lm-nodrag data-lm-structure-menu aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
     }
   };
   Div.prototype.options = {
@@ -6236,7 +6236,7 @@
           this.builder.remove(id);
           obj.block.remove();
         } else if (options.emptyInherits && (type == "section" || type == "offcanvas" || type == "container")) {
-          if (obj.hasInheritance) {
+          if (obj.hasInheritance()) {
             obj.inherit = {};
             obj.disableInheritance();
           }
@@ -10247,7 +10247,7 @@
       if (!editable.gConfEditAttached) {
         editable.gConfEditAttached = true;
         editable.addEventListener("genesis:title-edit-end", function(titleEvent) {
-          let detail = titleEvent.detail || {}, title = String(detail.title || "").trim(), original = detail.original, canceled = detail.canceled;
+          let detail = titleEvent.detail || { canceled: true }, title = String(detail.title || "").trim(), original = detail.original, canceled = detail.canceled;
           let finish = function() {
             selectized.style.display = "inline-block";
             editable.style.display = "none";
@@ -11471,7 +11471,7 @@
       }
       let target = Data.parent && Data.element ? Data.element.closest(Data.parent) : Data.target ? document.querySelector(Data.target) : null, destination = target || document.querySelector("[data-genesis-content]") || body;
       document.dispatchEvent(new CustomEvent("genesis:content-replacing"));
-      destination.innerHTML = result.html || result;
+      destination.innerHTML = result.html || "";
       let fader = destination.matches("[data-genesis-content]") ? destination : destination.querySelector("[data-genesis-content]");
       if (fader) {
         fader.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease" });
@@ -11794,8 +11794,9 @@
       event.stopPropagation();
       event.preventDefault();
       if (event.target instanceof Element && event.target.closest(".knob, .toggle")) return;
-      const input = element.querySelector('input[type="hidden"]:not([disabled])');
-      if (!input) return;
+      const enabler = element.querySelector(".enabler");
+      const input = enabler && enabler.querySelector('input[type="hidden"]');
+      if (!input || !enabler.querySelector(".toggle")) return;
       input.value = Number(!Boolean(Number(input.value)));
       emitChange2(input);
       return false;
@@ -12989,6 +12990,9 @@
               return item.value;
             });
             categories.find("small").text(this.filters.categories.length);
+            if (cats.includes("local-fonts")) {
+              this.filters.categories.push("local-fonts");
+            }
             this.search();
           }).bind(this));
         }, this);
@@ -14186,6 +14190,9 @@
       let cloneLink = clone3.querySelector("a");
       if (cloneLink && templateLink) {
         cloneLink.href = templateLink.href.replace(/%id%/g, items.length + 1);
+      }
+      while (data.length <= index) {
+        data.push({});
       }
       data.splice(index, 0, JSON.parse(JSON.stringify(data[index])));
       dataField.value = JSON.stringify(data);

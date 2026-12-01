@@ -97,6 +97,16 @@ describe('particles/collections list editing', () => {
         expect(editAll().style.display).toBe('inline-block');
     });
 
+    it('duplicates an item that has no data yet as an empty item (regression: JSON.parse(undefined) threw)', () => {
+        document.querySelector('[data-collection-data]').value = '';
+        const change = vi.fn();
+        document.querySelector('[data-collection-data]').addEventListener('change', change);
+        expect(() => click(items()[1].querySelector('[data-collection-duplicate]'))).not.toThrow();
+        expect(items()).toHaveLength(3);
+        expect(data()).toEqual([{}, {}, {}]);
+        expect(change).toHaveBeenCalledOnce();
+    });
+
     it('reorders the data when an item is moved with the keyboard', () => {
         fire(document.querySelector('.collection-list ul'), 'mouseover');
         fire(items()[0].querySelector('.fa-reorder'), 'keydown', { key: 'ArrowDown', altKey: true }, KeyboardEvent);

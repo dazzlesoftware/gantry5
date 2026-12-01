@@ -107,7 +107,7 @@ class Configurations extends HtmlController
 
         $id = $outlines->create(null, $title, $preset);
 
-        $html = $this->render('@genesis-admin/layouts/outline.html.twig', ['name' => $id, 'title' => $outlines[$id]]);
+        $html = $this->render('@genesis-admin/layouts/outline.html.twig', ['name' => $id, 'title' => $outlines[$id], 'outlines' => $outlines]);
 
         return new JsonResponse(['html' => 'Outline created.', 'id' => "outline-{$id}", 'outline' => $html]);
     }
@@ -128,7 +128,7 @@ class Configurations extends HtmlController
 
         $id = $outlines->rename($outline, $title);
 
-        $html = $this->render('@genesis-admin/layouts/outline.html.twig', ['name' => $id, 'title' => $outlines[$id]]);
+        $html = $this->render('@genesis-admin/layouts/outline.html.twig', ['name' => $id, 'title' => $outlines[$id], 'outlines' => $outlines]);
 
         return new JsonResponse(['html' => 'Outline renamed.', 'id' => "outline-{$outline}", 'outline' => $html]);
     }
@@ -171,7 +171,7 @@ class Configurations extends HtmlController
 
         $id = $outlines->duplicate($outline, $title, $inherit);
 
-        $html = $this->render('@genesis-admin/layouts/outline.html.twig', ['name' => $id, 'title' => $outlines[$id]]);
+        $html = $this->render('@genesis-admin/layouts/outline.html.twig', ['name' => $id, 'title' => $outlines[$id], 'outlines' => $outlines]);
 
         return new JsonResponse(['html' => 'Outline duplicated.', 'id' => $id, 'outline' => $html]);
     }

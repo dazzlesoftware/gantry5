@@ -378,6 +378,14 @@ describe('lm/layoutmanager: stopAnimation, clear and options', () => {
         expect(history.get().data).toEqual(before);
     });
 
+    it('clear() leaves sections without inheritance alone (regression: hasInheritance was not called)', () => {
+        const section = builder.get('s1');
+        const disable = vi.spyOn(section, 'disableInheritance');
+        expect(section.hasInheritance()).toBeFalsy();
+        lm.clear(null, { save: false, dropLastGrid: false, emptyInherits: true });
+        expect(disable).not.toHaveBeenCalled();
+    });
+
     it('clear() resets inheritance on sections it empties', () => {
         builder.get('s1').setInheritance({ outline: 'home', include: ['children'] });
         builder.get('s1').enableInheritance();

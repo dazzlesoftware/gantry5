@@ -5353,9 +5353,14 @@
         const mobileText = mobileContainer ? mobileContainer.textContent.trim().length : 0;
         const body = this.offcanvas.querySelector(".offcanvas-body");
         const hasMenu = Boolean(body && body.querySelector(".g-menu-item"));
-        const hasOtherContent = Boolean(body && Array.from(body.children).some(
-          (child) => child !== mobileContainer && !child.classList.contains("hidden") && (child.textContent.trim().length || child.children.length)
-        ));
+        const hasContent = (element) => {
+          if (element === mobileContainer || element.classList.contains("hidden")) return false;
+          if (mobileContainer && element.contains(mobileContainer)) {
+            return Array.from(element.childNodes).some((node) => node.nodeType === Node.ELEMENT_NODE ? hasContent(node) : node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0);
+          }
+          return Boolean(element.textContent.trim().length || element.children.length);
+        };
+        const hasOtherContent = Boolean(body && Array.from(body.children).some(hasContent));
         const shouldCollapse = !hasMenu && !hasOtherContent;
         togglers.forEach((toggler) => {
           toggler.classList.toggle("g-offcanvas-hide", Boolean(shouldCollapse));

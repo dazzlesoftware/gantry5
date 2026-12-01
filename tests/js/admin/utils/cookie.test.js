@@ -25,6 +25,18 @@ describe('utils/cookie', () => {
         expect(writes[0].startsWith('mode="list"; expires=')).toBe(true);
     });
 
+    it('leaves the port out of the cookie domain (regression)', () => {
+        const writes = [];
+        vi.spyOn(document, 'cookie', 'set').mockImplementation((value) => writes.push(value));
+        vi.spyOn(window, 'location', 'get').mockReturnValue({ host: 'admin.example.com:8080' });
+        Cookie.write('mode', 'list');
+        expect(writes[0]).toContain('; domain=.example.com; path=/;');
+
+        vi.spyOn(window, 'location', 'get').mockReturnValue({ host: '192.168.1.20:8443' });
+        Cookie.write('mode', 'list');
+        expect(writes[1]).toContain('; domain=.192.168.1.20; path=/;');
+    });
+
     it('reads and decodes JSON cookies, escaping regex characters in the name', () => {
         vi.spyOn(document, 'cookie', 'get').mockReturnValue('other=1; genesis_files_mode=%22grid%22; a.b=%7B%22x%22%3A1%7D');
         expect(Cookie.read('genesis_files_mode')).toBe('grid');

@@ -102,7 +102,9 @@ class Request {
         this._controller = new AbortController();
 
         const method = this._method || 'POST';
-        let url = this._url;
+        // Like a form without an action, a request without a URL goes to the current page
+        // (fetch(undefined) would request the relative URL "undefined").
+        let url = this._url == null ? '' : String(this._url);
         let data = this._data == null ? null : this._data;
         const contentType = (this._headers['Content-Type'] || '').split(';')[0];
 

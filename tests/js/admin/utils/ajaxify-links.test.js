@@ -325,6 +325,13 @@ describe('navigation edge cases', () => {
         expect(navbar.hidden).toBe(false);
     });
 
+    it('empties the target for a successful response without markup instead of writing "[object Object]" (regression)', async () => {
+        respond(() => ({ success: true }));
+        click(document.querySelector('#targeted'));
+        await flush();
+        expect(document.querySelector('#panel').innerHTML).toBe('');
+    });
+
     it('swaps the content on pages without a side navigation', async () => {
         document.querySelector('#navbar').remove();
         respond(() => ({ success: true, html: '<p id="new">New</p>' }));

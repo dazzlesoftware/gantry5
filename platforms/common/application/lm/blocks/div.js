@@ -11,7 +11,7 @@ let Base       = __module0,
 class Div extends Base {
     layout() {
         let settingsUri = getAjaxURL(this.getPageId() + '/layout/div/' + this.getId());
-        return '<div class="g-lm-div" data-lm-id="' + this.getId() + '" data-lm-blocktype="div" data-lm-nodrag>' +
+        return '<div class="g-lm-div" data-lm-id="' + this.getId() + '" data-lm-blocktype="div" data-lm-blocksubtype="div" data-lm-nodrag>' +
             '<div class="g-lm-div-header">' +
                 '<span class="g-lm-div-title"><i class="fa fa-vector-square" aria-hidden="true"></i> ' +
                     translate('GENESIS_PLATFORM_JS_LM_DIV') + '</span>' +

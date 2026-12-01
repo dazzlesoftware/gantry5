@@ -258,7 +258,9 @@ History.Adapter.bind(window, 'statechange', function() {
             destination = target || document.querySelector('[data-genesis-content]') || body;
 
         document.dispatchEvent(new CustomEvent('genesis:content-replacing'));
-        destination.innerHTML = result.html || result;
+        // A successful response is an object: without markup the destination is emptied
+        // instead of showing "[object Object]".
+        destination.innerHTML = result.html || '';
         let fader = destination.matches('[data-genesis-content]') ? destination : destination.querySelector('[data-genesis-content]');
         if (fader) {
             fader.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease' });

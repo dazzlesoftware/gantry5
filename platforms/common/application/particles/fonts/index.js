@@ -597,6 +597,8 @@ class Fonts {
                     checked = content[0].querySelectorAll('input[type="checkbox"]:checked');
                     this.filters.categories = Array.from(checked, function(item) { return item.value; });
                     categories.find('small').text(this.filters.categories.length);
+                    // Local fonts have no checkbox here: keep them listed.
+                    if (cats.includes('local-fonts')) { this.filters.categories.push('local-fonts'); }
                     this.search();
                 }.bind(this));
             }, this);

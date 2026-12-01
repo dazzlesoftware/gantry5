@@ -154,11 +154,39 @@ describe('assignments', () => {
         expect(value('menu][about')).toBe('1');
     });
 
-    it('leaves a label without an enabled input alone', () => {
+    it('assigns an unassigned item from its label although its input is disabled (regression)', () => {
+        // The template disables the input of unassigned items so they are not posted; the
+        // label skipped disabled inputs and could only ever unassign.
         const row = rowOf('About Us');
+        const input = row.querySelector('input');
+        input.disabled = true;
+        click(row.querySelector('.settings-param-title'));
+        expect(value('menu][about')).toBe('1');
+        expect(input.disabled).toBe(false);
+        click(row.querySelector('.settings-param-title'));
+        expect(value('menu][about')).toBe('0');
+        expect(input.disabled).toBe(true);
+    });
+
+    it('leaves the label of an item that cannot be assigned alone', () => {
+        // Such items show a ban icon instead of the toggle (enable field "turned_off").
+        const row = rowOf('About Us');
+        row.querySelector('.toggle').outerHTML = '<span><i class="fa fa-ban"></i></span>';
         row.querySelector('input').disabled = true;
         click(row.querySelector('.settings-param-title'));
         expect(value('menu][about')).toBe('0');
+
+        const home = rowOf('Home Page');
+        home.querySelector('.toggle').remove();
+        click(home.querySelector('.settings-param-title'));
+        expect(value('menu][home')).toBe('1');
+    });
+
+    it('leaves a label without an input alone', () => {
+        const row = rowOf('About Us');
+        row.querySelector('input').remove();
+        expect(() => click(row.querySelector('.settings-param-title'))).not.toThrow();
+        expect(row.querySelector('.enabler').children).toHaveLength(1);
     });
 
     it('does nothing for a global toggle when no card offers that toggle', () => {

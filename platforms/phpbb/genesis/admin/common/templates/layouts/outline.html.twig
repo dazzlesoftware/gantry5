@@ -1,7 +1,11 @@
+{#- The outlines controller passes the collection it changed (create, duplicate, rename):
+    genesis.outlines returns a copy of the collection loaded at the start of the request,
+    which does not know the new outline yet. -#}
+{% set outlines = outlines ?? genesis.outlines %}
 {% try %}
-{% set preset = genesis.outlines.layoutPreset(name) %}
+{% set preset = outlines.layoutPreset(name) %}
 {% catch %}
-{% set preset = genesis.outlines.layoutPreset('default') %}
+{% set preset = outlines.layoutPreset('default') %}
 {% endtry %}
 
 <div id="outline-{{ name }}" class="page">
@@ -39,7 +43,7 @@
             >
                 <i class="fa fa-fw fa-pencil fa-pencil-alt" aria-hidden="true"></i>
             </a>
-            {% if genesis.authorize('outline.create') and genesis.outlines.canDuplicate(name) %}
+            {% if genesis.authorize('outline.create') and outlines.canDuplicate(name) %}
             <a href="{{ genesis.route('configurations', name, 'duplicate') }}"
                data-tip="{{ 'GENESIS_PLATFORM_DUPLICATE'|trans }}"
                title="{{ 'GENESIS_PLATFORM_DUPLICATE_X'|trans(title) }}"
@@ -48,7 +52,7 @@
                 <i class="fa fa-fw fa-copy" aria-hidden="true"></i>
             </a>
             {% endif %}
-            {% if name != 'default' and genesis.authorize('outline.delete') and genesis.outlines.canDelete(name) %}
+            {% if name != 'default' and genesis.authorize('outline.delete') and outlines.canDelete(name) %}
             <button data-title="{{ 'GENESIS_PLATFORM_DELETE'|trans }}"
                     data-tip="{{ 'GENESIS_PLATFORM_DELETE'|trans }}"
                     title="{{ 'GENESIS_PLATFORM_DELETE_X'|trans(title) }}"

@@ -155,6 +155,8 @@ dom.ready(function() {
         let cloneLink = clone.querySelector('a');
         if (cloneLink && templateLink) { cloneLink.href = templateLink.href.replace(/%id%/g, items.length + 1); }
 
+        // Items without saved data yet (data shorter than the list) duplicate as empty items.
+        while (data.length <= index) { data.push({}); }
         data.splice(index, 0, JSON.parse(JSON.stringify(data[index])));
         dataField.value = JSON.stringify(data);
         if (items.length >= 1 && editAll) { editAll.style.display = 'inline-block'; }

@@ -224,7 +224,8 @@ describe('particles/fonts filters', () => {
         expect(inputs.map((input) => input.value)).toEqual(['sans-serif', 'serif']);
         inputs[0].checked = false;
         fire(inputs[0], 'change');
-        expect(visibleFonts()).toEqual(['Lora', 'Roboto Slab']);
+        // The local font (latin) stays listed: it has no category checkbox (regression).
+        expect(visibleFonts()).toEqual(['MyLocal', 'Lora', 'Roboto Slab']);
         // Only the checked categories are counted (local-fonts is not offered here).
         expect(document.querySelector('.font-category small').textContent).toBe('1');
     });
@@ -502,7 +503,8 @@ describe('particles/fonts selection edge cases', () => {
         categories.show();
         const states = Array.from(categories.$target[0].querySelectorAll('input'), (input) => [input.value, input.checked]);
         expect(states).toEqual([['sans-serif', true], ['serif', false]]);
-        expect(visibleFonts()).toEqual(['Open Sans']);
+        // Local fonts have no category checkbox and stay listed (regression: they were hidden).
+        expect(visibleFonts()).toEqual(['MyLocal', 'Open Sans']);
     });
 
     it('falls back to the script sentence for an empty preview and skips unchanged previews', async () => {

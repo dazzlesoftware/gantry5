@@ -58,7 +58,9 @@ dom.ready(function() {
         if (!editable.gConfEditAttached) {
             editable.gConfEditAttached = true;
             editable.addEventListener('genesis:title-edit-end', function(titleEvent) {
-                let detail = titleEvent.detail || {},
+                // An event without detail carries no new title: treat it as canceled
+                // instead of renaming the outline to an empty title.
+                let detail = titleEvent.detail || { canceled: true },
                     title = String(detail.title || '').trim(),
                     original = detail.original,
                     canceled = detail.canceled;

@@ -66,6 +66,16 @@ describe('outline selector inline rename', () => {
         expect(parts().editable.hasAttribute('contenteditable')).toBe(false);
     });
 
+    it('does not send an empty rename for an edit-end event without detail (regression)', async () => {
+        const fetch = mockFetch();
+        startEditing();
+        endEdit(null);
+        await flush();
+        expect(fetch).not.toHaveBeenCalled();
+        expect(parts().control.style.display).toBe('inline-block');
+        expect(parts().editable.style.display).toBe('none');
+    });
+
     it('renames the outline and updates the selectize option label', async () => {
         const fetch = mockFetch(() => ({ success: true }));
         startEditing();

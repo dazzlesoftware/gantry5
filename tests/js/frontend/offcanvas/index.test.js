@@ -44,6 +44,29 @@ describe('frontend Offcanvas', () => {
         expect(document.querySelector('.col').classList.contains('hidden')).toBe(true);
     });
 
+    it('hides the togglers when the only content is an empty mobile-menu container inside a row (regression)', async () => {
+        // The row around the empty container used to count as content.
+        page('<div class="g-grid"><div class="col"><div class="g-content">\n<div id="g-mobilemenu-container"></div>\n</div></div></div>');
+        new Offcanvas();
+        await flush();
+        expect(document.querySelector('.toggler').classList.contains('g-offcanvas-hide')).toBe(true);
+        expect(document.querySelector('.col').classList.contains('hidden')).toBe(true);
+    });
+
+    it('keeps the togglers for content next to an empty mobile-menu container in the same row', async () => {
+        page('<div class="g-grid"><div class="col"><div id="g-mobilemenu-container"></div></div><div class="col"><p>Login</p></div></div>');
+        new Offcanvas();
+        await flush();
+        expect(document.querySelector('.toggler').classList.contains('g-offcanvas-hide')).toBe(false);
+    });
+
+    it('keeps the togglers for text next to an empty mobile-menu container', async () => {
+        page('<div class="g-grid">Follow us<div id="g-mobilemenu-container"></div></div>');
+        new Offcanvas();
+        await flush();
+        expect(document.querySelector('.toggler').classList.contains('g-offcanvas-hide')).toBe(false);
+    });
+
     it('re-checks the togglers when content is added to an empty off-canvas', async () => {
         page('<div id="g-mobilemenu-container"></div>');
         new Offcanvas();

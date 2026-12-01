@@ -124,7 +124,7 @@ let LayoutManagerDefinition = {
                 this.builder.remove(id);
                 obj.block.remove();
             } else if (options.emptyInherits && (type == 'section' || type == 'offcanvas' || type == 'container')) {
-                if (obj.hasInheritance) {
+                if (obj.hasInheritance()) {
                     obj.inherit = {};
                     obj.disableInheritance();
                 }

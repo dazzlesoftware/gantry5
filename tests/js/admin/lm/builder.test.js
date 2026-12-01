@@ -233,6 +233,17 @@ describe('lm/builder', () => {
         expect(serial[1]).toEqual({ id: 'stray', type: 'spacer', subtype: false, title: 'Untitled', attributes: {}, inherit: {}, children: [] });
     });
 
+    it('serialises a Div with its "div" subtype, also one saved without it (regression)', () => {
+        const builder = new Builder([{ id: 's', type: 'section', subtype: 'main', children: [
+            { id: 'div-1', type: 'div', subtype: 'div', attributes: { tag: 'div' }, children: [] },
+            { id: 'div-2', type: 'div', subtype: false, attributes: { tag: 'div' }, children: [] }
+        ] }]);
+        builder.load();
+        const divs = builder.serialize()[0].children;
+        expect(divs.map((div) => [div.id, div.type, div.subtype])).toEqual([['div-1', 'div', 'div'], ['div-2', 'div', 'div']]);
+        expect(builder.serialize(null, true).find((item) => item['div-1'])['div-1'].subtype).toBe('div');
+    });
+
     it('reset without data empties the layout, also without a root element', () => {
         const builder = new Builder(layout());
         builder.load();
