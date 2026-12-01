@@ -28,7 +28,8 @@ class Genesis extends Base\Genesis
      */
     public function admin(): bool
     {
-        return \is_admin();
+        // is_admin() is also true for anonymous admin-ajax.php requests: require an administrator.
+        return \is_admin() && \function_exists('current_user_can') && \current_user_can('manage_options');
     }
 
     /**

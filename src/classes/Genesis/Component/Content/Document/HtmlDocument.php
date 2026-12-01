@@ -558,11 +558,13 @@ class HtmlDocument
             $list = [];
             foreach ($schemes as $scheme) {
                 if (strpos($scheme, 'genesis-') === 0) {
-                    $list[] = substr($scheme, 7);
+                    // The scheme without its "genesis-" prefix (8 characters).
+                    $list[] = substr($scheme, 8);
                 }
             }
             if (empty($list)) {
-                return $html;
+                // Put the tokenized PRE, CODE and SCRIPT tags back.
+                return static::replaceTokens($tokens, $html);
             }
 
             $match = '(genesis-(' . implode('|', $list). ')://.*?)';
@@ -672,7 +674,8 @@ class HtmlDocument
     public static function _escape_html_attr_callback(array $matches): string
     {
         $chr = $matches[0];
-        $ord = \ord($chr);
+        // First byte: ord() of a multibyte character is deprecated on PHP 8.5.
+        $ord = \ord($chr[0]);
 
         /*
          * The following replaces characters undefined in HTML with the

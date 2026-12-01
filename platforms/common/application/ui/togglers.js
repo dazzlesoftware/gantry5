@@ -79,6 +79,8 @@ ready(() => {
                     }
                 });
                 input.value = input.value === '1' ? '0' : '1';
+                const enabler = input.closest('.enabler');
+                if (enabler) enabler.setAttribute('aria-checked', input.value === '1' ? 'true' : 'false');
             } else {
                 const label = parent.querySelector('.devprod-mode');
                 if (label) label.textContent = labels[response.body.mode] || 'Unknown';

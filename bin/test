@@ -6,7 +6,7 @@
  *   php bin/test                      all suites on PHP 8.3, 8.4 and 8.5
  *   php bin/test --php=8.4            one PHP version (repeatable: --php=8.3 --php=8.5)
  *   php bin/test --current            only the PHP running this script (CI)
- *   php bin/test --suite=php85        one suite (repeatable): php83, php84, php85, integration
+ *   php bin/test --suite=php85        one suite (repeatable): php83, php84, php85, integration, themes
  *   php bin/test --filter=Layout      passed on to PHPUnit
  *
  * Suites (one folder per PHP version; every suite runs on every PHP version):
@@ -17,6 +17,8 @@
  *   php85        tests/php85: what PHP 8.5 deprecates or removes.
  *   integration  tests/integration: the real classes and libraries on the
  *                test platform. Needs the libraries from `composer build-dev`.
+ *   themes       tests/integration, group theme-particles: every particle of
+ *                every theme, one PHP process per theme (themes/<name>).
  *
  * PHP binaries: GENESIS_TEST_PHP_<MAJOR><MINOR> (e.g. GENESIS_TEST_PHP_84=/usr/bin/php8.4),
  * then php8.4 / php84 on PATH, then the WampServer folders (C:/wamp64/bin/php).
@@ -33,7 +35,8 @@ const SUITES = [
     'php83' => ['phpunit.xml.dist', 'php83'],
     'php84' => ['phpunit.xml.dist', 'php84'],
     'php85' => ['phpunit.xml.dist', 'php85'],
-    'integration' => ['phpunit.integration.xml.dist', null],
+    'integration' => ['phpunit.integration.xml.dist', null, ['--exclude-group', 'theme-particles']],
+    'themes' => ['phpunit.integration.xml.dist', null, ['--group', 'theme-particles']],
 ];
 
 $root = dirname(__DIR__);
@@ -92,7 +95,17 @@ foreach ($binaries as $version => $binary) {
 
         echo "\n=== PHP {$version} - {$suite} ===\n";
         [$configuration, $testsuite] = SUITES[$suite];
-        $command = array_merge([$binary, $phpunit, '--configuration', $configuration], $testsuite ? ['--testsuite', $testsuite] : [], $phpunitArgs);
+        $extra = SUITES[$suite][2] ?? [];
+        $base = array_merge([$binary, $phpunit, '--configuration', $configuration], $testsuite ? ['--testsuite', $testsuite] : [], $extra);
+
+        if ($suite === 'themes') {
+            // One process per theme: compiled templates of all themes do not fit in one process.
+            [$summary, $exitCode] = run_themes($base, $phpunitArgs, $root);
+            $results[] = [$version, $suite, $summary, $exitCode];
+            continue;
+        }
+
+        $command = array_merge($base, $phpunitArgs);
         $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes);
         $summary = '';
         while (($line = fgets($pipes[1])) !== false) {
@@ -115,6 +128,42 @@ foreach ($results as [$version, $suite, $summary, $exitCode]) {
 }
 
 exit($failed ? 1 : 0);
+
+/**
+ * Runs the theme particle tests once per theme and adds up the results.
+ *
+ * @return array{string, int}
+ */
+function run_themes(array $base, array $phpunitArgs, string $root): array
+{
+    $totals = ['tests' => 0, 'assertions' => 0, 'failed' => []];
+    // Themes with particles of their own (child themes have none).
+    $themes = array_map(static fn (string $dir): string => basename(dirname($dir, 2)), glob($root . '/themes/*/common/particles', GLOB_ONLYDIR) ?: []);
+    foreach ($themes as $theme) {
+        $command = array_merge($base, ['--filter', '"' . $theme . '/'], $phpunitArgs);
+        $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes);
+        $output = (string) stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        $exitCode = proc_close($process);
+
+        preg_match('/OK \((\d+) tests?, (\d+) assertions?\)|Tests: (\d+), Assertions: (\d+)/', $output, $m);
+        $totals['tests'] += (int) (($m[1] ?? '') !== '' ? $m[1] : ($m[3] ?? 0));
+        $totals['assertions'] += (int) (($m[2] ?? '') !== '' ? $m[2] : ($m[4] ?? 0));
+        if ($exitCode !== 0) {
+            $totals['failed'][] = $theme;
+            echo "--- {$theme} ---\n", $output;
+        } else {
+            echo "{$theme}: ", trim((string) ($m[0] ?? 'no tests')), "\n";
+        }
+    }
+
+    $summary = sprintf('%d tests, %d assertions, %d themes', $totals['tests'], $totals['assertions'], count($themes));
+    if ($totals['failed']) {
+        $summary .= '; failing: ' . implode(', ', $totals['failed']);
+    }
+
+    return [$summary, $totals['failed'] ? 1 : 0];
+}
 
 function find_php(string $version): ?string
 {

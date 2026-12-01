@@ -660,7 +660,7 @@ content:
           \ <span class=\"g-small\">Responsive</span>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n</div>"
         title: Articles
     block:
-      id: mainbar-tabs
+      id: mainbar-tabs-2
       class: nopaddingall
   dynamictabs-5104:
     title: Dynamictabs — Mainbar
@@ -1934,7 +1934,7 @@ content:
           \ <span class=\"g-small\">Responsive</span>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n</div>"
         title: Articles
     block:
-      id: mainbar-tabs
+      id: mainbar-tabs-3
       class: nopaddingall
   dynamictabs-5401:
     title: Dynamictabs — Feature

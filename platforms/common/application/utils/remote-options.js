@@ -55,7 +55,11 @@ const remoteLoader = (input, remote) => function(query, callback) {
 
     fetchOptions(input, remote, { q: query })
         .then((items) => callback(items))
-        .catch(() => callback());
+        .catch((error) => {
+            // Keep the field usable (no results) but say why the search failed.
+            console.warn('Genesis: searching options failed.', error);
+            callback();
+        });
 };
 
 // Replaces the raw ids of selected values with their titles.
@@ -65,8 +69,10 @@ const resolveSelected = (input, remote, instance) => {
 
     fetchOptions(input, remote, { ids: ids.join(',') })
         .then((items) => {
+            // Registered options live in `Options`; `options` holds the settings.
+            const registered = instance.Options || instance.options;
             items.forEach((item) => {
-                if (instance.updateOption && instance.options && instance.options[item.value]) {
+                if (instance.updateOption && registered && registered[item.value]) {
                     instance.updateOption(item.value, item);
                 } else if (instance.addOption) {
                     instance.addOption(item);
@@ -74,7 +80,10 @@ const resolveSelected = (input, remote, instance) => {
             });
             if (instance.refreshItems) { instance.refreshItems(); }
         })
-        .catch(() => {});
+        .catch((error) => {
+            // The selected values stay visible as ids; say why their titles are missing.
+            console.warn('Genesis: loading the titles of selected options failed.', error);
+        });
 };
 
 export default { remoteLoader, resolveSelected };

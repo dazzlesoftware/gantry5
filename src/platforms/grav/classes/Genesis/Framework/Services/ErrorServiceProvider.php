@@ -22,6 +22,22 @@ use Pimple\ServiceProviderInterface;
 class ErrorServiceProvider implements ServiceProviderInterface
 {
     /**
+     * Detailed error pages are only allowed for logged-in Grav administrators. Shared code calls
+     * this before registering the provider (this class replaces the shared one on Grav).
+     *
+     * @param Container $container
+     * @return bool
+     */
+    public static function allowed(Container $container): bool
+    {
+        try {
+            return $container['platform']->canViewErrorDetails();
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    /**
      * @param Container $container
      */
     public function register(Container $container): void

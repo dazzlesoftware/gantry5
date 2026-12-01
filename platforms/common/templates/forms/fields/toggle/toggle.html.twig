@@ -14,7 +14,7 @@
                     class="{{ field.highlight == '' ~ key ? 'highlight' : '' }}"
                 {% endif %}
                 {% if '' ~ key == '' ~ value %}checked="checked" {% endif %}
-                {% if field.validate.required in ['on', 'true', 1] %}required="required"{% endif %}
+                {% if field.required in ['on', 'true', 1] %}required="required"{% endif %}
                 />
         <label for="{{ id }}">{{ text }}</label>
         <a></a>

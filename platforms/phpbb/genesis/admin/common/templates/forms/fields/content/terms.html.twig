@@ -1,0 +1,18 @@
+{% extends 'forms/fields/input/selectize.html.twig' %}
+
+{# Searchable taxonomy term picker (categories, tags, authors, custom
+   taxonomies) for the source selected in field.source. #}
+{% block global_attributes %}
+    {% set source_field = (scope ~ field.source|default('content.source'))|fieldName %}
+    {% set field = field|merge({selectize: {
+        create: false,
+        delimiter: ',',
+        placeholder: field.placeholder|default('Type to search...'),
+        remote: {view: 'content/terms', params: {taxonomy: field.taxonomy|default('category')}, source: source_field, minLength: 1}
+    }}) %}
+    data-selectize="{{ field.selectize|json_encode|e('html_attr') }}"
+    {% if field.class is defined %} class="{{ field.class }}" {% endif %}
+    {% if field.id is defined %} id="{{ field.id }}" {% endif %}
+    {% if field.style is defined %} style="{{ field.style }}" {% endif %}
+    aria-label="{{ (field.label ? field.label|trans_key('GENESIS_FORM_FIELD', scope, name, 'LABEL') : (scope ~ name)|replace({'.': ' '})|title)|trim }}"
+{% endblock %}

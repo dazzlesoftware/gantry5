@@ -11,8 +11,10 @@ declare(strict_types=1);
 defined('_JEXEC') or die;
 
 use Genesis\Admin\Router;
+use Genesis\Component\Admin\ModuleEditorAccess;
 use Genesis\Framework\Genesis;
 use Genesis\Loader;
+use Joomla\CMS\Access\Exception\NotAllowed;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -21,13 +23,17 @@ use Joomla\CMS\Language\Text;
 $app = Factory::getApplication();
 $user = $app->getIdentity();
 
+$hasGenesisAccess = $user && (
+    $user->authorise('core.manage', 'com_genesis')
+    || $user->authorise('core.manage', 'com_templates')
+);
+
+// Editing a particle module makes AJAX calls to the Genesis component: module managers get
+// restricted access to the few JSON views the module editor needs (ModuleEditorAccess).
+$restricted = $user && !$hasGenesisAccess && $user->authorise('core.manage', 'com_modules');
+
 // ACL for Genesis admin access.
-if (!$user || (
-    !$user->authorise('core.manage', 'com_genesis')
-    && !$user->authorise('core.manage', 'com_templates')
-    // Editing particle module makes AJAX call to Genesis component, but has restricted access to json only.
-    && !($user->authorise('core.manage', 'com_modules') && strtolower($app->input->getCmd('format', 'html')) === 'json')
-)) {
+if (!$hasGenesisAccess && !$restricted) {
     $app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
 
     return false;
@@ -54,6 +60,17 @@ try {
     Loader::setup();
 
     $genesis = Genesis::instance();
+
+    if ($restricted) {
+        // Same method as the admin router (POST METHOD field and X-HTTP-METHOD-OVERRIDE included).
+        $method = $genesis['request']->getMethod();
+        if (!ModuleEditorAccess::isAllowed($app->input->getString('view', ''), $app->input->getCmd('format', 'html'), $method)) {
+            // Thrown after the try/catch, so the request gets a real HTTP 403.
+            $forbidden = new NotAllowed(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+        $genesis['admin.restricted'] = true;
+    }
+
     $genesis['router'] = function ($c) {
         return new Router($c);
     };
@@ -62,6 +79,10 @@ try {
     $app->enqueueMessage(Text::sprintf($e->getMessage()), 'error');
 
     return;
+}
+
+if (isset($forbidden)) {
+    throw $forbidden;
 }
 
 // Dispatch to the controller.

@@ -47,7 +47,7 @@
                                     {{ item.subtitle|html|raw }}
                                 </div>
                                 {% if item.linklabel %}
-                                    <a href="{{ item.url }}" class="{{ item.buttonclass|e|default('readon') }}" target="{{ item.target|default('_blank') }}">{{ item.linklabel|default('Read More') }}</a>
+                                    <a href="{{ item.url }}" class="{{ item.buttonclass|default('readon')|e }}" target="{{ item.target|default('_blank') }}">{{ item.linklabel|default('Read More') }}</a>
                                 {% endif %}
                                 {% if particle.tag == "enabled" %}<div class="g-mosaic-tag">{{ case.title }}</div>{% endif %}
                             </div>
@@ -70,7 +70,6 @@
 {% endblock %}
 
 {% block javascript_footer %}
-<script src="{{ url('//cdn.polyfill.io/v2/polyfill.min.js?features=default,fetch,Array.prototype.includes') }}"></script>
 <script src="{{ url('genesis-assets://js/native-grid.js') }}"></script>
 <script src="{{ url('genesis-assets://js/mosaic.js') }}"></script>
 {% endblock %}

@@ -8,8 +8,8 @@
                 <ul class="nav__list">
                     {% for group in particle.group %}
                     <li>
-                        <input id="group-{{ loop.index }}" type="checkbox" hidden />
-                        <label for="group-{{ loop.index }}"><span class="indicator"></span> {{ group.title }}</label>
+                        <input id="group-{{ id }}-{{ loop.index }}" type="checkbox" hidden />
+                        <label for="group-{{ id }}-{{ loop.index }}"><span class="indicator"></span> {{ group.title }}</label>
                         {% if group.items %}
                         <ul class="group-list">
                             {% for item in group.items %}

@@ -1,0 +1,11 @@
+{# Test platform: the document's queued head assets (the CMS adds them on real platforms). #}
+{% extends "@genesis-core/page_head.html.twig" %}
+
+{% block head_title -%}
+    <title>Test Site</title>
+{%- endblock %}
+
+{% block head_application -%}
+    {{ genesis.styles('head')|join("\n")|raw }}
+    {{ genesis.scripts('head')|join("\n")|raw }}
+{%- endblock %}

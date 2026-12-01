@@ -11,7 +11,7 @@
 
 {% block particle %}
 
-    <div id="{{ id }}" class="g-testimonialslider {{ particle.class|e }}" data-testimonialslider-id="{{ id }}" data-testimonialslider-speed="{{ particle.speed|default('10') }}" data-testimonialslider-rtl="{% if genesis.page.direction == 'rtl' %}true{% else %}false{% endif %}" data-testimonialslider-matchheight="{{ particle.matchheight|default('enabled') }}" data-testimonialslider-mobile="{{ genesis.config.get('styles.breakpoints.mobile-menu-breakpoint')|default('51rem') }}" {{ attr_extra }}>
+    <div id="{{ id }}" class="g-testimonialslider {{ particle.class|e }}" data-testimonialslider-id="{{ id }}" data-testimonialslider-speed="{{ particle.speed|default('10') }}" data-testimonialslider-rtl="{% if genesis.page.direction == 'rtl' %}true{% else %}false{% endif %}" data-testimonialslider-matchheight="{{ particle.matchheight|default('enabled') }}" data-testimonialslider-mobile="{{ genesis.config.get('styles.breakpoints.mobile-menu-breakpoint')|default('51rem') }}" {{ attr_extra|raw }}>
         <div class="g-testimonialslider-carousel" data-testimonialslider-carousel-id="{{ id }}" {% if particle.matchheight == 'enabled' %}style="height: 50px;"{% elseif particle.matchheight == 'disabled' and particle.fixedheight %}style="height: {{ particle.fixedheight }}px;"{% endif %}>
 
             {% for item in particle.items %}
@@ -27,7 +27,7 @@
                         <div class="g-testimonialslider-carousel-item-author-details">
                             {% if item.avatar %}
                                 <div class="g-testimonialslider-carousel-item-avatar">
-                                    <img src="{{ item.avatar|e }}" alt="{{ item.author|e }}" />
+                                    <img src="{{ url(item.avatar)|e }}" alt="{{ item.author|e }}" />
                                 </div>
                             {% endif %}
 

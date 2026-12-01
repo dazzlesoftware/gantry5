@@ -413,6 +413,16 @@ class Platform extends BasePlatform
 
         return parent::authorize($action, $id);
     }
+
+    /**
+     * Detailed error pages: logged-in administrators only (is_admin() is also true for anonymous
+     * admin-ajax.php requests, so it is not enough).
+     */
+    public function canViewErrorDetails(): bool
+    {
+        return \function_exists('is_user_logged_in') && \function_exists('current_user_can')
+            && \is_user_logged_in() && \current_user_can('manage_options');
+    }
     /**
      * Writes uploaded files with WP_Filesystem.
      */

@@ -1,0 +1,6 @@
+{# Test platform page (like engines/joomla/genesis-core/twig/index.html.twig): the CMS content goes into the content block. #}
+{% extends "@genesis-core/page.html.twig" %}
+
+{% block content %}
+    {{ page_content|raw }}
+{% endblock %}

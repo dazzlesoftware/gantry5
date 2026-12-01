@@ -5,7 +5,7 @@
     {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
 
     <div class="g-flippingcards-wrapper g-flippingcards-columns-{{ particle.cols }}">
-        {% for row in particle.items|batch(particle.cols) %}
+        {% for row in (particle.items ?? [])|batch(particle.cols) %}
         <div class="g-flippingcards-row" data-flippingcards-id="{{ id }}{{ loop.index }}" data-flippingcards-autosize="{% if particle.autoSize == 'enabled' %}true{% else %}false{% endif %}" data-flippingcards-forcewidth="{% if particle.forceWidth == 'enabled' %}true{% else %}false{% endif %}" data-flippingcards-forceheight="{% if particle.forceHeight == 'enabled' %}true{% else %}false{% endif %}" data-flippingcards-axis="{{ particle.axis }}"  data-flippingcards-trigger="{{ particle.trigger }}" data-flippingcards-speed="{{ particle.speed }}">
 
 

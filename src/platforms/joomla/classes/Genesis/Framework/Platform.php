@@ -650,6 +650,20 @@ class Platform extends BasePlatform
     }
 
     /**
+     * Detailed error pages: logged-in super users (core.admin) only.
+     */
+    public function canViewErrorDetails(): bool
+    {
+        try {
+            $user = Factory::getApplication()->getIdentity();
+
+            return $user && !$user->guest && $user->authorise('core.admin');
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    /**
      * @param $action
      * @param int|string|null $id
      * @return bool

@@ -10,7 +10,8 @@
 	}
 }
 
-#feature-tabs {
+#feature-tabs,
+#feature-tabs-2 {
     margin-bottom: -2rem;
 
     .g-tabbedcards-layout {
@@ -186,7 +187,9 @@
     }
 }
 
-#feature-headlines {
+#feature-headlines,
+#feature-headlines-2,
+#feature-headlines-3 {
     > .genesis-content {
         // The red bar is drawn by this element. Use it as the navigation
         // boundary so the black control fills the bar from edge to edge.

@@ -12,7 +12,21 @@ const writeStorage = (storage) => {
 };
 
 const config = (element) => JSON.parse(element.getAttribute('data-g-collapse') || '{}');
-const panelFor = (element, data) => data.target ? element.querySelector(data.target) : element;
+// Targets are relative to the toggle, as in the Twig templates ("~ .inner-params").
+// querySelector() cannot resolve a leading sibling/child combinator.
+const panelFor = (element, data) => {
+    if (!data.target) return element;
+    const relative = String(data.target).trim().match(/^([~+>])\s*(.+)$/);
+    if (!relative) return element.querySelector(data.target);
+
+    const [, combinator, selector] = relative;
+    if (combinator === '>') return Array.from(element.children).find((child) => child.matches(selector)) || null;
+    for (let sibling = element.nextElementSibling; sibling; sibling = sibling.nextElementSibling) {
+        if (sibling.matches(selector)) return sibling;
+        if (combinator === '+') break;
+    }
+    return null;
+};
 const cardFor = (panel) => panel.closest('.card') || panel;
 const handleFor = (element, data) => data.handle ? element.querySelector(data.handle) : element.querySelector('.g-collapse');
 
@@ -24,6 +38,8 @@ const setTooltip = (handle, text) => {
 
 const applyState = (element, data, collapsed) => {
     const panel = panelFor(element, data);
+    // A relative target ("+ .x", "> .x") that matches nothing: nothing to collapse.
+    if (!panel) return false;
     const card = cardFor(panel);
     panel.removeAttribute('style');
     card.classList.toggle('g-collapsed', collapsed);
@@ -32,6 +48,7 @@ const applyState = (element, data, collapsed) => {
     data.collapsed = collapsed;
     element.setAttribute('data-g-collapse', JSON.stringify(data));
     setTooltip(handleFor(element, data), collapsed ? data.expand : data.collapse);
+    return true;
 };
 
 const loadFromStorage = () => {
@@ -52,7 +69,7 @@ ready(() => {
         const storage = data.store === false ? {} : readStorage();
         const collapsed = storage[data.id] === undefined ? Boolean(data.collapsed) : Boolean(storage[data.id]);
         const next = !collapsed;
-        applyState(element, data, next);
+        if (!applyState(element, data, next)) return;
         if (data.store !== false) {
             storage[data.id] = next;
             writeStorage(storage);

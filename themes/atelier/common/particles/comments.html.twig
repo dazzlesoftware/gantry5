@@ -38,7 +38,7 @@ data-swiper-mobile-breakpoint="{{ genesis.config.get('styles.breakpoints.large-m
 					<div class="slide">
 						<div class="g-comments-thumbs-wrapper">
 							{% if item.avatar %}
-								<img src="{{ item.avatar }}" alt="{{ item.name }}">
+								<img src="{{ url(item.avatar)|e }}" alt="{{ item.name }}">
 							{% endif %}
 							<div class="g-comments-thumbs-name">
 							<strong>{{ item.name }}</strong>
@@ -52,6 +52,7 @@ data-swiper-mobile-breakpoint="{{ genesis.config.get('styles.breakpoints.large-m
 		</div>
 	</div>
 	{% endif %}
+</div>
 </div>
 
 {% endblock %}

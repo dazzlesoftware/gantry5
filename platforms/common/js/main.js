@@ -440,13 +440,13 @@
     const definition = String(expression || "div");
     const tag = (definition.match(tagPattern) || [null, "div"])[1];
     const element = (ownerDocument || document).createElement(tag);
-    const id2 = definition.match(idPattern);
+    const id = definition.match(idPattern);
     const classes = [];
     let match;
     while (match = classPattern.exec(definition)) {
       classes.push(match[1]);
     }
-    if (id2) element.id = id2[1];
+    if (id) element.id = id[1];
     if (classes.length) element.className = classes.join(" ");
     while (match = attributePattern.exec(definition)) {
       const value = match[2] !== void 0 ? match[2] : match[3] !== void 0 ? match[3] : match[4] !== void 0 ? match[4] : "";
@@ -778,10 +778,10 @@
       const normalizedQuery = normalizeText(query, this.settings.diacritics).trim();
       const score = options.score || this.getScoreFunction(normalizedQuery, options);
       const results = [];
-      Object.keys(this.items).forEach((id2) => {
-        const itemScore = normalizedQuery ? score(this.items[id2]) : 1;
+      Object.keys(this.items).forEach((id) => {
+        const itemScore = normalizedQuery ? score(this.items[id]) : 1;
         if (!normalizedQuery || options.filter === false || itemScore > 0) {
-          results.push({ score: itemScore, id: id2 });
+          results.push({ score: itemScore, id });
         }
       });
       const sort = this.getSortFunction(normalizedQuery, options);
@@ -1067,31 +1067,31 @@
     return element && element.nodeType === Node.ELEMENT_NODE && element.matches(expression || "*");
   };
   var adjacentSiblings = function(expression) {
-    let siblings2 = [];
+    let siblings = [];
     this.forEach(function(element) {
       let previous = element.previousElementSibling, next = element.nextElementSibling;
-      if (matches2(previous, expression) && siblings2.indexOf(previous) === -1) {
-        siblings2.push(previous);
+      if (matches2(previous, expression) && siblings.indexOf(previous) === -1) {
+        siblings.push(previous);
       }
-      if (matches2(next, expression) && siblings2.indexOf(next) === -1) {
-        siblings2.push(next);
+      if (matches2(next, expression) && siblings.indexOf(next) === -1) {
+        siblings.push(next);
       }
     });
-    return dom3(siblings2);
+    return dom3(siblings);
   };
   var matchingSiblings = function(expression) {
-    let siblings2 = [];
+    let siblings = [];
     this.forEach(function(element) {
       if (!element.parentElement) {
         return;
       }
       Array.prototype.forEach.call(element.parentElement.children, function(sibling) {
-        if (sibling !== element && matches2(sibling, expression) && siblings2.indexOf(sibling) === -1) {
-          siblings2.push(sibling);
+        if (sibling !== element && matches2(sibling, expression) && siblings.indexOf(sibling) === -1) {
+          siblings.push(sibling);
         }
       });
     });
-    return dom3(siblings2);
+    return dom3(siblings);
   };
   dom3.implement({
     style: function() {
@@ -1175,15 +1175,16 @@
         indicator.hide(node);
       });
     },
+    // dom() returns a new wrapper on every call: the slide state lives on the node.
     slideDown: function(animation, callback) {
-      let element = this, size3 = this.getRealSize(), callbackStart = function() {
-        element.gSlideCollapsed = false;
+      let element = this, node = this[0], size3 = this.getRealSize(), callbackStart = function() {
+        node.gSlideCollapsed = false;
       }, callbackEnd = function() {
-        element.attribute("style", element.gSlideStyle);
+        element.attribute("style", node.gSlideStyle);
       };
       callback = typeof animation === "function" ? animation : callback || function() {
       };
-      if (this.gSlideCollapsed === false) {
+      if (node.gSlideCollapsed === false) {
         return callback();
       }
       callback = sequence(callbackStart, callback, callbackEnd);
@@ -1195,17 +1196,18 @@
       this.animate({ height: size3.height }, animation);
     },
     slideUp: function(animation, callback) {
-      if (typeof this.gSlideCollapsed === "undefined") {
-        this.gSlideStyle = this.attribute("style");
+      let node = this[0];
+      if (typeof node.gSlideCollapsed === "undefined") {
+        node.gSlideStyle = this.attribute("style");
       }
       let element = this, callbackStart = function() {
-        element.gSlideCollapsed = true;
+        node.gSlideCollapsed = true;
       }, callbackEnd = function() {
         element.style("visibility", "hidden").attribute("aria-hidden", true);
       };
       callback = typeof animation === "function" ? animation : callback || function() {
       };
-      if (this.gSlideCollapsed === true) {
+      if (node.gSlideCollapsed === true) {
         return callback();
       }
       callback = sequence(callbackStart, callback, callbackEnd);
@@ -1217,7 +1219,7 @@
     },
     slideToggle: function(animation, callback) {
       let size3 = this.getRealSize();
-      return this[size3.height && !this.gSlideCollapsed ? "slideUp" : "slideDown"](animation, callback);
+      return this[size3.height && !this[0].gSlideCollapsed ? "slideUp" : "slideDown"](animation, callback);
     },
     getRealSize: function() {
       let style = this.attribute("style"), size3;
@@ -1311,16 +1313,20 @@
     if (!query || query.length < (remote.minLength || 2)) {
       return callback();
     }
-    fetchOptions(input, remote, { q: query }).then((items) => callback(items)).catch(() => callback());
+    fetchOptions(input, remote, { q: query }).then((items) => callback(items)).catch((error) => {
+      console.warn("Genesis: searching options failed.", error);
+      callback();
+    });
   };
   var resolveSelected = (input, remote, instance2) => {
-    const ids = String(input.value || "").split(",").map((id2) => id2.trim()).filter(Boolean);
+    const ids = String(input.value || "").split(",").map((id) => id.trim()).filter(Boolean);
     if (!ids.length || !instance2) {
       return;
     }
     fetchOptions(input, remote, { ids: ids.join(",") }).then((items) => {
+      const registered = instance2.Options || instance2.options;
       items.forEach((item) => {
-        if (instance2.updateOption && instance2.options && instance2.options[item.value]) {
+        if (instance2.updateOption && registered && registered[item.value]) {
           instance2.updateOption(item.value, item);
         } else if (instance2.addOption) {
           instance2.addOption(item);
@@ -1329,7 +1335,8 @@
       if (instance2.refreshItems) {
         instance2.refreshItems();
       }
-    }).catch(() => {
+    }).catch((error) => {
+      console.warn("Genesis: loading the titles of selected options failed.", error);
     });
   };
   var remote_options_default = { remoteLoader, resolveSelected };
@@ -1612,7 +1619,7 @@
           if (selection.length) {
             value = value.substring(0, selection.start) + value.substring(selection.start + selection.length);
           } else if (keyCode === KEY_BACKSPACE && selection.start) {
-            value = value.substring(0, selection.start - 1) + value.substring(selection.start + 1);
+            value = value.substring(0, selection.start - 1) + value.substring(selection.start);
           } else if (keyCode === KEY_DELETE && typeof selection.start !== "undefined") {
             value = value.substring(0, selection.start) + value.substring(selection.start + 1);
           }
@@ -1716,7 +1723,8 @@
       this.setOptions(options);
       let computedStyle = window.getComputedStyle && window.getComputedStyle(input[0], null);
       let dir = computedStyle ? computedStyle.getPropertyValue("direction") : input[0].currentStyle && input[0].currentStyle.direction;
-      dir = dir || input.parents("[dir]:first").attr("dir") || "";
+      let dirParent = dir ? null : input.parents("[dir]:first");
+      dir = dir || dirParent && dirParent.attribute("dir") || "";
       this.rand = "selectize-id-" + (Math.random() + 1).toString(36).substring(5);
       this.input = input;
       this.input.selectizeInstance = this;
@@ -1727,7 +1735,7 @@
       this.tagType = input.tag() == "select" ? TAG_SELECT : TAG_INPUT;
       this.rtl = /rtl/i.test(dir);
       this.highlightedValue = null;
-      this.isRequired = input.attribute("required");
+      this.isRequired = input.hasAttribute("required");
       forEach(["isOpen", "isDisabled", "isInvalid", "isLocked", "isFocused", "isInputHidden", "isSetup", "isShiftDown", "isCmdDown", "isCtrlDown", "ignoreFocus", "ignoreBlur", "ignoreHover", "hasOptions"], function(option) {
         this[option] = false;
       }, this);
@@ -2101,7 +2109,7 @@
         case KEY_TAB:
           if (this.options.selectOnTab && this.isOpen && this.$activeOption) {
             this.onOptionSelect({ currentTarget: this.$activeOption });
-            if (!self.isFull()) {
+            if (!this.isFull()) {
               e.preventDefault();
             }
           }
@@ -2256,7 +2264,7 @@
       }
     },
     getValue: function(value) {
-      if (this.tagType === TAG_SELECT && this.input.attribute("multiple")) {
+      if (this.tagType === TAG_SELECT && this.input.hasAttribute("multiple")) {
         return value || this.items;
       } else {
         return (value || this.items).join(this.options.delimiter);
@@ -2266,7 +2274,6 @@
       let events = silent ? [] : ["change"];
       debounce_events(this, events, function() {
         this.clear(silent);
-        this.previousValue = this.getValue() || value;
         this.addItems(value, silent);
       });
     },
@@ -2462,13 +2469,13 @@
             groups[optgroup] = document.createDocumentFragment();
             groups_order.push(optgroup);
           }
-          groups[optgroup].appendChild(option_html);
+          groups[optgroup].appendChild(j ? option_html.cloneNode(true) : option_html);
         }
       }
       if (this.options.lockOptgroupOrder) {
-        groups_order.sort(function(a, b) {
-          let a_order = this.Optgroups[a].$order || 0;
-          let b_order = this.Optgroups[b].$order || 0;
+        groups_order.sort((a, b) => {
+          let a_order = this.Optgroups[a] && this.Optgroups[a].$order || 0;
+          let b_order = this.Optgroups[b] && this.Optgroups[b].$order || 0;
           return a_order - b_order;
         });
       }
@@ -2490,12 +2497,16 @@
       $dropdown_content.html(domToString(html));
       if (this.options.highlight && results.query.length && results.tokens.length) {
         for (i = 0, n = results.tokens.length; i < n; i++) {
-          highlight($dropdown_content, results.tokens[i].regex);
+          let token = results.tokens[i];
+          highlight($dropdown_content, token && token.regex ? token.regex : new RegExp(String(token).replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&"), "i"));
         }
       }
       if (!this.options.hideSelected) {
         for (i = 0, n = this.items.length; i < n; i++) {
-          this.getOption(this.items[i]).addClass("g-selected").attribute("aria-selected", true);
+          let $selected = this.getOption(this.items[i]);
+          if ($selected) {
+            $selected.addClass("g-selected").attribute("aria-selected", true);
+          }
         }
       }
       has_create_option = this.canCreate(query);
@@ -2561,17 +2572,17 @@
       this.Optgroups[key] = data;
       return key;
     },
-    addOptionGroup: function(id2, data) {
-      data[this.options.optgroupValueField] = id2;
-      if (id2 = this.registerOptionGroup(data)) {
-        this.emit("optgroup_add", id2, data);
+    addOptionGroup: function(id, data) {
+      data[this.options.optgroupValueField] = id;
+      if (id = this.registerOptionGroup(data)) {
+        this.emit("optgroup_add", id, data);
       }
     },
-    removeOptionGroup: function(id2) {
-      if (this.Optgroups.hasOwnProperty(id2)) {
-        delete this.Optgroups[id2];
+    removeOptionGroup: function(id) {
+      if (this.Optgroups.hasOwnProperty(id)) {
+        delete this.Optgroups[id];
         this.renderCache = {};
-        this.emit("optgroup_remove", id2);
+        this.emit("optgroup_remove", id);
       }
     },
     clearOptionGroups: function() {
@@ -2721,6 +2732,9 @@
     removeItem: function(value, silent) {
       let $item, i, idx;
       $item = value && value[0] && typeof value.attribute === "function" ? value : this.getItem(value);
+      if (!$item) {
+        return;
+      }
       value = hash_key($item.attribute("data-value"));
       i = this.items.indexOf(value);
       if (i !== -1) {
@@ -2833,7 +2847,7 @@
           label = this.Options[this.items[i]][this.options.labelField] || "";
           options.push('<option value="' + escapeHTML(this.items[i]) + '" selected="selected">' + escapeHTML(label) + "</option>");
         }
-        if (!options.length && !this.input.attribute("multiple")) {
+        if (!options.length && !this.input.hasAttribute("multiple")) {
           options.push('<option value="" selected="selected"></option>');
         }
         this.input.html(options.join(""));
@@ -2889,6 +2903,7 @@
     },
     clear: function(silent) {
       if (!this.items.length) return;
+      this.previousValue = this.getValue();
       let non_input = this.$control.children(":not(input)");
       if (non_input) non_input.remove();
       this.items = [];
@@ -2966,10 +2981,9 @@
       return true;
     },
     advanceSelection: function(direction, e) {
-      let tail, selection, idx, valueLength, cursorAtEdge, $tail;
+      let selection, idx, valueLength, cursorAtEdge, $active, tail;
       if (direction === 0) return;
       if (this.rtl) direction *= -1;
-      tail = direction > 0 ? "last-child" : "first-child";
       selection = getSelection(this.$control_input[0]);
       if (this.isFocused && !this.isInputHidden) {
         valueLength = this.$control_input.value().length;
@@ -2978,9 +2992,10 @@
           this.advanceCaret(direction, e);
         }
       } else {
-        $tail = this.$control.children(".g-active:" + tail);
-        if ($tail) {
-          idx = indexOf(this.$control.children(":not(input)"), $tail);
+        $active = this.$control.children(".g-active");
+        if ($active) {
+          tail = direction > 0 ? last($active) : $active[0];
+          idx = indexOf(this.$control.children(":not(input)"), tail);
           this.setActiveItem(null);
           this.setCaret(direction > 0 ? idx + 1 : idx);
         }
@@ -3048,14 +3063,20 @@
       this.off();
       this.$wrapper.remove();
       this.$dropdown.remove();
-      this.input.html("").appendChild(revertSettings.$children).attribute("tabindex", null).removeClass("selectized").attribute({ tabindex: revertSettings.tabindex }).show();
+      this.input.html("");
+      if (revertSettings.$children) {
+        revertSettings.$children.forEach(function(child) {
+          this.input[0].appendChild(child);
+        }, this);
+      }
+      this.input.attribute("tabindex", null).removeClass("selectized").attribute({ tabindex: revertSettings.tabindex }).show();
       delete this.$control_input.selectizeGrow;
       delete this.input.selectizeInstance;
       delete this.input[0].selectizeInstance;
       delete this.input[0].selectize;
     },
     render: function(templateName, data) {
-      let value, id2, label;
+      let value, id, label;
       let name = "";
       let cache2 = false;
       let regex_tag = /^[\t \r\n]*<([a-z][a-z0-9\-_]*(?:\:[a-z][a-z0-9\-_]*)?)/i;
@@ -3077,8 +3098,8 @@
         html = html.data("selectable", "");
       }
       if (templateName === "optgroup") {
-        id2 = data[this.options.optgroupValueField] || "";
-        name = escape_replace(escapeHTML(id2));
+        id = data[this.options.optgroupValueField] || "";
+        name = escape_replace(escapeHTML(id));
         html = html.data("group", name).attribute("role", "group").attribute("aria-label", name);
       }
       if (templateName === "option" || templateName === "item") {
@@ -3189,21 +3210,21 @@
           }
         };
         let addGroup = function(optgroup) {
-          let i2, n2, id2, optgrp, options2;
+          let i2, n2, id, optgrp, options2;
           optgroup = dom4(optgroup);
-          id2 = optgroup.attribute("label");
-          if (id2) {
+          id = optgroup.attribute("label");
+          if (id) {
             optgrp = readData2(optgroup) || {};
-            optgrp[field_optgroup_label] = id2;
-            optgrp[field_optgroup_value] = id2;
+            optgrp[field_optgroup_label] = id;
+            optgrp[field_optgroup_value] = id;
             settings_element.Optgroups.push(optgrp);
           }
           options2 = optgroup.search("option") || [];
           for (i2 = 0, n2 = options2.length; i2 < n2; i2++) {
-            addOption(options2[i2], id2);
+            addOption(options2[i2], id);
           }
         };
-        settings_element.maxItems = input.attribute("multiple") ? null : 1;
+        settings_element.maxItems = input.hasAttribute("multiple") ? null : 1;
         children = input.children() || 0;
         for (i = 0, n = children.length; i < n; i++) {
           tagName = children[i].tagName.toLowerCase();
@@ -3412,7 +3433,7 @@
             this.hideLoading();
             return;
           }
-          elements.content.html(response.body.html || response.body);
+          elements.content.html(response.body.html || response.body.message || response.body);
           if (!response.body.success) {
             if (!response.body.html && !response.body.message) {
               elements.content.style({ width: "90%" });
@@ -3475,18 +3496,18 @@
       let options = this.options;
       return dom5("." + options.baseClassNames.container + ":not(." + options.baseClassNames.closing + ") ." + options.baseClassNames.content);
     }
-    getByID(id2) {
+    getByID(id) {
       let all = this.getAll();
       if (!all) {
         return [];
       }
       return dom5(all.filter(function(element) {
         element = dom5(element);
-        return storage.get(element).dialog.id === id2;
+        return storage.get(element).dialog.id === id;
       }));
     }
     getLast() {
-      let ids, id2;
+      let ids, id;
       ids = Array.prototype.map.call(this.getAll() || [], function(element) {
         element = dom5(element);
         return storage.get(element).dialog.id;
@@ -3496,16 +3517,16 @@
       }
       return Math.max.apply(Math, ids);
     }
-    close(id2) {
-      if (!id2) {
+    close(id) {
+      if (!id) {
         let all = this.getAll(), element;
         if (!all || !all.length) {
           return false;
         }
         element = dom5(all[all.length - 1]);
-        id2 = storage.get(element).dialog.id;
+        id = storage.get(element).dialog.id;
       }
-      return this.closeByID(id2);
+      return this.closeByID(id);
     }
     closeAll() {
       let ids;
@@ -3516,13 +3537,13 @@
       if (!ids.length) {
         return false;
       }
-      ids.reverse().forEach(function(id2) {
-        return this.closeByID(id2);
+      ids.reverse().forEach(function(id) {
+        return this.closeByID(id);
       }, this);
       return true;
     }
-    closeByID(id2) {
-      let content = this.getByID(id2);
+    closeByID(id) {
+      let content = this.getByID(id);
       if (!content || !content.length) {
         return false;
       }
@@ -3557,22 +3578,22 @@
       return true;
     }
     closeByEscape() {
-      let id2 = this.getLast();
-      if (id2 === false) {
+      let id = this.getLast();
+      if (id === false) {
         return false;
       }
-      let element = this.getByID(id2);
+      let element = this.getByID(id);
       if (!storage.get(element).dialog.escapeToClose) {
         return false;
       }
-      return this.closeByID(id2);
+      return this.closeByID(id);
     }
     enableCloseByOverlay() {
-      let id2 = this.getLast();
-      if (id2 === false) {
+      let id = this.getLast();
+      if (id === false) {
         return false;
       }
-      let elements = storage.get(this.getByID(id2)).dialog.elements;
+      let elements = storage.get(this.getByID(id)).dialog.elements;
       elements.container.on("click", this._overlayClick.bind(this, elements.container[0]));
       elements.overlay.on("click", this._overlayClick.bind(this, elements.overlay[0]));
       elements.content.on("click", function() {
@@ -3697,7 +3718,7 @@
       this.map = /* @__PURE__ */ new Map();
     }
     mergeOptions(options) {
-      return merge2(this.options, options || {});
+      return merge2({}, this.options, options || {});
     }
     base(message, title, options) {
       options = this.mergeOptions(options);
@@ -3966,6 +3987,8 @@
             }
           });
           input.value = input.value === "1" ? "0" : "1";
+          const enabler = input.closest(".enabler");
+          if (enabler) enabler.setAttribute("aria-checked", input.value === "1" ? "true" : "false");
         } else {
           const label = parent.querySelector(".devprod-mode");
           if (label) label.textContent = labels[response.body.mode] || "Unknown";
@@ -4006,7 +4029,18 @@
     Cookie2.write("genesis-collapsed", storage5);
   };
   var config = (element) => JSON.parse(element.getAttribute("data-g-collapse") || "{}");
-  var panelFor = (element, data) => data.target ? element.querySelector(data.target) : element;
+  var panelFor = (element, data) => {
+    if (!data.target) return element;
+    const relative = String(data.target).trim().match(/^([~+>])\s*(.+)$/);
+    if (!relative) return element.querySelector(data.target);
+    const [, combinator, selector] = relative;
+    if (combinator === ">") return Array.from(element.children).find((child) => child.matches(selector)) || null;
+    for (let sibling = element.nextElementSibling; sibling; sibling = sibling.nextElementSibling) {
+      if (sibling.matches(selector)) return sibling;
+      if (combinator === "+") break;
+    }
+    return null;
+  };
   var cardFor = (panel) => panel.closest(".card") || panel;
   var handleFor = (element, data) => data.handle ? element.querySelector(data.handle) : element.querySelector(".g-collapse");
   var setTooltip = (handle, text) => {
@@ -4016,6 +4050,7 @@
   };
   var applyState = (element, data, collapsed) => {
     const panel = panelFor(element, data);
+    if (!panel) return false;
     const card = cardFor(panel);
     panel.removeAttribute("style");
     card.classList.toggle("g-collapsed", collapsed);
@@ -4024,11 +4059,12 @@
     data.collapsed = collapsed;
     element.setAttribute("data-g-collapse", JSON.stringify(data));
     setTooltip(handleFor(element, data), collapsed ? data.expand : data.collapse);
+    return true;
   };
   var loadFromStorage = () => {
     const storage5 = readStorage();
-    Object.entries(storage5).forEach(([id2, collapsed]) => {
-      const element = document.querySelector('[data-g-collapse-id="'.concat(CSS.escape(id2), '"]'));
+    Object.entries(storage5).forEach(([id, collapsed]) => {
+      const element = document.querySelector('[data-g-collapse-id="'.concat(CSS.escape(id), '"]'));
       if (element) applyState(element, config(element), Boolean(collapsed));
     });
   };
@@ -4041,7 +4077,7 @@
       const storage5 = data.store === false ? {} : readStorage();
       const collapsed = storage5[data.id] === void 0 ? Boolean(data.collapsed) : Boolean(storage5[data.id]);
       const next = !collapsed;
-      applyState(element, data, next);
+      if (!applyState(element, data, next)) return;
       if (data.store !== false) {
         storage5[data.id] = next;
         writeStorage(storage5);
@@ -4169,7 +4205,7 @@
     return true;
   };
   var field_validation_default = (input) => {
-    const field = input && input[0] ? input[0] : input;
+    const field = input && !input.nodeType && input[0] ? input[0] : input;
     if (!field || !["INPUT", "TEXTAREA", "SELECT"].includes(field.tagName)) return true;
     if (typeof field.checkValidity === "function") {
       if (field.classList.contains("custom-validation-field")) {
@@ -4251,11 +4287,11 @@
     if (options.type !== "particle") parts.push(options.type);
     if (options.subtype) parts.push(options.subtype);
     const key = parts.join("-");
-    let id2;
+    let id;
     do {
-      id2 = randomId();
-    } while (existing.has("".concat(key, "-").concat(id2)));
-    return "".concat(key, "-").concat(id2);
+      id = randomId();
+    } while (existing.has("".concat(key, "-").concat(id)));
+    return "".concat(key, "-").concat(id);
   };
 
   // platforms/common/application/utils/translate.js
@@ -4547,13 +4583,13 @@
       }
     }
     hasChanged(state) {
-      let parent = this.block.parent('[data-lm-blocktype="section"]'), id2 = parent ? parent.data("lm-id") : false;
+      let parent = this.block.parent('[data-lm-blocktype="section"]'), id = parent ? parent.data("lm-id") : false;
       this.changeState = state;
-      if (!parent || !id2) {
+      if (!parent || !id) {
         return;
       }
       if (this.options.builder) {
-        this.options.builder.get(id2).emit("changed", state, this);
+        this.options.builder.get(id).emit("changed", state, this);
       }
     }
   };
@@ -4768,8 +4804,8 @@
         segments.forEach(function(element) {
           ids.push(element.getAttribute("data-lm-id"));
         });
-        ids.reverse().forEach(function(id2) {
-          this.options.builder.remove(id2);
+        ids.reverse().forEach(function(id) {
+          this.options.builder.remove(id);
         }, this);
         block.replaceWith(elementFromHTML2(this.deprecated));
         this._attachRedirect();
@@ -5245,15 +5281,15 @@
       }
     }
     add(block) {
-      let id2 = typeof block === "string" ? block : block.id;
-      this.map[id2] = block;
+      let id = typeof block === "string" ? block : block.id;
+      this.map[id] = block;
       if (block && typeof block.isNew === "function") {
         block.isNew(false);
       }
     }
     remove(block) {
-      let id2 = typeof block === "string" ? block : block.id;
-      delete this.map[id2];
+      let id = typeof block === "string" ? block : block.id;
+      delete this.map[id];
     }
     clearChildren(root) {
       root = root ? root.nodeType ? root : root[0] : null;
@@ -5271,8 +5307,8 @@
       return this;
     }
     get(block) {
-      let id2 = typeof block === "string" ? block : block.id;
-      return Object.prototype.hasOwnProperty.call(this.map, id2) ? this.map[id2] : block;
+      let id = typeof block === "string" ? block : block.id;
+      return Object.prototype.hasOwnProperty.call(this.map, id) ? this.map[id] : block;
     }
     load(data) {
       this.recursiveLoad(data);
@@ -5295,9 +5331,9 @@
         return child.hasAttribute("data-lm-id");
       });
       forEachCollection(blocks, function(node) {
-        let id2 = node.getAttribute("data-lm-id"), type = node.getAttribute("data-lm-blocktype"), subtype = node.getAttribute("data-lm-blocksubtype") || false, hasChildren = Array.from(node.children).filter(function(child) {
+        let id = node.getAttribute("data-lm-id"), type = node.getAttribute("data-lm-blocktype"), subtype = node.getAttribute("data-lm-blocksubtype") || false, hasChildren = Array.from(node.children).filter(function(child) {
           return child.hasAttribute("data-lm-id");
-        }), mapped = this.map[id2], children;
+        }), mapped = this.map[id], children;
         if (flat) {
           children = hasChildren.length ? hasChildren.map(function(child) {
             return child.getAttribute("data-lm-id");
@@ -5306,7 +5342,7 @@
           children = hasChildren.length ? this.serialize(node) : [];
         }
         let serial = {
-          id: id2,
+          id,
           type,
           subtype,
           title: mapped ? mapped.getTitle() : "Untitled",
@@ -5316,7 +5352,7 @@
         };
         if (flat) {
           let keyed = {};
-          keyed[id2] = serial;
+          keyed[id] = serial;
           serial = keyed;
         }
         serializedChildren.push(serial);
@@ -5802,7 +5838,7 @@
       if (this.element.data("lm-blocktype") == "grid" && (this.element.parent().data("lm-blocktype") === "container" && this.element.parent().parent().parent().data("lm-root")) || this.element.parent().data("lm-blocktype") === "section" && this.element.parent().parent().parent().data("lm-root")) {
         columns = false;
       }
-      if (offset < 6 && this.element.parent().find(":last-child") !== this.element || columns && offset > 3 && offset < 10) {
+      if (offset < 6 && (this.element.parent().find(":last-child") || [])[0] !== this.element[0] || columns && offset > 3 && offset < 10) {
         if (this.element.parent('[data-lm-blocktype="atoms"]')) {
           return false;
         }
@@ -6133,9 +6169,12 @@
       }
     },
     cleanup: function(builder2, dropLast, start2) {
-      let emptyGrids = start2 ? start2.search("> .row:empty") : dom8('[data-lm-blocktype="section"] > .row:empty, [data-lm-blocktype="container"] > .row:empty, [data-lm-blocktype="offcanvas"] > .row:empty');
+      let emptyGrids = start2 ? start2.search("> .row") : dom8('[data-lm-blocktype="section"] > .row, [data-lm-blocktype="container"] > .row, [data-lm-blocktype="offcanvas"] > .row');
       if (emptyGrids) {
         emptyGrids.forEach(function(grid) {
+          if (grid.querySelector(":scope > [data-lm-id]")) {
+            return;
+          }
           grid = dom8(grid);
           if (grid.nextSibling("[data-lm-id]") || dropLast) {
             builder2.remove(grid.data("lm-id"));
@@ -6181,8 +6220,8 @@
         return dom8(element).data("lm-id");
       });
       options = options || { save: true, dropLastGrid: false, emptyInherits: false };
-      forEach2(this.builder.map, function(obj, id2) {
-        if (filter.length && !contains(filter, id2)) {
+      forEach2(this.builder.map, function(obj, id) {
+        if (filter.length && !contains(filter, id)) {
           return;
         }
         if (!options.emptyInherits && obj.block.parent(".g-inheriting")) {
@@ -6194,7 +6233,7 @@
           child = child.data("lm-blocktype");
         }
         if (contains(["particle", "spacer", "position", "widget", "system", "block"], type) && (type == "block" && (child && (child !== "section" && child !== "container")))) {
-          this.builder.remove(id2);
+          this.builder.remove(id);
           obj.block.remove();
         } else if (options.emptyInherits && (type == "section" || type == "offcanvas" || type == "container")) {
           if (obj.hasInheritance) {
@@ -6217,19 +6256,19 @@
         save.showIndicator("changes-indicator far fa-fw fa-circle");
       }
       flags.set("pending", !equals);
-      let saved, current, id2;
+      let saved, current, id;
       serialData.forEach(function(block) {
-        id2 = keys(block)[0];
+        id = keys(block)[0];
         saved = find(saveData, function(data) {
-          return data[id2];
+          return data[id];
         });
         current = find(serialData, function(data) {
-          return data[id2];
+          return data[id];
         });
         different = !deepEquals2(saved, current);
-        id2 = this.builder.get(id2);
-        if (id2) {
-          id2.emit("changed", different);
+        id = this.builder.get(id);
+        if (id) {
+          id.emit("changed", different);
         }
       }, this);
     },
@@ -6286,9 +6325,9 @@
           backfaceVisibility: "hidden"
         }).find("[data-lm-blocktype]");
         if (this.block.getType() === "grid") {
-          let siblings2 = this.block.block.siblings(":not(.original-placeholder):not(.section-header):not(.g-inherit):not(:empty)");
-          if (siblings2) {
-            siblings2.search("[data-lm-id]").style({ "pointer-events": "none" });
+          let siblings = this.block.block.siblings(":not(.original-placeholder):not(.section-header):not(.g-inherit):not(:empty)");
+          if (siblings) {
+            siblings.search("[data-lm-id]").style({ "pointer-events": "none" });
           }
         }
         this.placeholder.before(element);
@@ -6330,20 +6369,14 @@
       if (dataType === "grid" && (target.parent().data("lm-root") || target.parent().data("lm-blocktype") === "container" && target.parent().parent().data("lm-root"))) {
         return;
       }
-      let exclude = ':not(.placeholder):not([data-lm-id="' + this.original.data("lm-id") + '"])', adjacents = {
-        before: this.original.previousSiblings(exclude),
-        after: this.original.nextSiblings(exclude)
+      let exclude = ':not(.placeholder):not([data-lm-id="' + this.original.data("lm-id") + '"])', before = this.original.previousSibling(exclude), after = this.original.nextSibling(exclude), adjacents = {
+        before: before ? before[0] : null,
+        after: after ? after[0] : null
       };
-      if (adjacents.before) {
-        adjacents.before = dom8(adjacents.before[0]);
-      }
-      if (adjacents.after) {
-        adjacents.after = dom8(adjacents.after[0]);
-      }
-      if (dataType === "block" && (adjacents.before === target && location.x === "after" || adjacents.after === target && location.x === "before")) {
+      if (dataType === "block" && (adjacents.before === target[0] && location.x === "after" || adjacents.after === target[0] && location.x === "before")) {
         return;
       }
-      if (dataType === "grid" && (adjacents.before === target && location.y === "below" || adjacents.after === target && location.y === "above")) {
+      if (dataType === "grid" && (adjacents.before === target[0] && location.y === "below" || adjacents.after === target[0] && location.y === "above")) {
         return;
       }
       let nonVisible = target.parent('[data-lm-blocktype="atoms"]'), child = this.block.block.find("[data-lm-id]");
@@ -6487,10 +6520,11 @@
         this.eraser.hide();
         return;
       }
+      let siblings = null;
       if (this.block.getType() === "grid") {
-        let siblings2 = this.block.block.siblings(":not(.original-placeholder):not(.section-header):not(.g-inherit):not(:empty)");
-        if (siblings2) {
-          siblings2.search("[data-lm-id]").style({ "pointer-events": "inherit" });
+        siblings = this.block.block.siblings(":not(.original-placeholder):not(.section-header):not(.g-inherit):not(:empty)");
+        if (siblings) {
+          siblings.search("[data-lm-id]").style({ "pointer-events": "inherit" });
         }
       }
       if (!this.block.isNew()) {
@@ -6886,8 +6920,9 @@
       this.element.emit("beforeshow.popover", this);
       if (!this.options.cache || !this._poped) {
         this.setTitle(this.getTitle());
-        if (!this.options.closeable) {
-          target.find(".close").off("click").remove();
+        let close = target.find(".close");
+        if (!this.options.closeable && close) {
+          close.off("click").remove();
         }
         if (!this.isAsync()) {
           this.setContent(this.getContent());
@@ -6958,7 +6993,7 @@
         }, this);
       }
       if (!this.options.padding) {
-        targetContent.css("height", targetContent.position().height);
+        targetContent.style("height", targetContent.position().height);
         this.$target.addClass("genesis-popover-no-padding");
       }
       targetWidth = target[0].offsetWidth;
@@ -6973,7 +7008,7 @@
         let iframe = target.find("iframe");
         iframe.style({
           width: target.position().width,
-          height: iframe.parent().position.height
+          height: iframe.parent().position().height
         });
       }
       if (!this.options.arrow) {
@@ -7008,6 +7043,9 @@
     }
     setTitle(title) {
       let element = this.getTitleElement();
+      if (!element) {
+        return;
+      }
       if (title) {
         element.html(title);
       } else {
@@ -7020,7 +7058,7 @@
     getContent() {
       if (this.options.url) {
         if (this.options.type === "iframe") {
-          this.content = dom9('<iframe frameborder="0"></iframe>').attribute("src", this.options.url);
+          this.content = dom9('<iframe frameborder="0"></iframe>').attribute("src", this.options.url)[0].outerHTML;
         }
       } else if (!this.content) {
         let content = "";
@@ -7406,10 +7444,10 @@
           return;
         }
         Object.keys(IDsMap).forEach(function(option) {
-          let id2 = IDsMap[option];
-          id2 = id2.panel || id2;
-          id2 = !Array.isArray(id2) ? [id2] : id2;
-          id2.forEach(function(currentID) {
+          let id = IDsMap[option];
+          id = id.panel || id;
+          id = !Array.isArray(id) ? [id] : id;
+          id.forEach(function(currentID) {
             let shouldRefresh = includes.includes(option), isAvailable = available.includes(option);
             if ((shouldRefresh || !isAvailable) && responseData.html && responseData.html[currentID] && (refreshed = container.querySelector("#" + currentID))) {
               refreshed.innerHTML = responseData.html[currentID];
@@ -7502,17 +7540,17 @@
       "#g-inherit-particle .fa-info-circle, #g-inherit-atom .fa-info-circle",
       function(event, element) {
         event.preventDefault();
-        let container = getModalContainer(), outline = container && container.querySelector('[name="inherit[outline]"]'), parent = element.parentElement, id2 = parent && parent.querySelector(
+        let container = getModalContainer(), outline = container && container.querySelector('[name="inherit[outline]"]'), parent = element.parentElement, id = parent && parent.querySelector(
           'input[name="inherit[particle]"], input[name="inherit[atom]"]'
         );
-        if (!id2 || !outline) {
+        if (!id || !outline) {
           return false;
         }
-        let URI = id2.name === "inherit[atom]" ? "atoms/instance" : "layouts/particle";
+        let URI = id.name === "inherit[atom]" ? "atoms/instance" : "layouts/particle";
         modal5.open({
           content: "Loading",
           method: "post",
-          data: { id: id2.value, outline: outline.value || getCurrentOutline3() },
+          data: { id: id.value, outline: outline.value || getCurrentOutline3() },
           remote: parseAjaxURI5(getAjaxURL11(URI) + getAjaxSuffix5()),
           remoteLoaded: function(response) {
             if (!response.body.success) {
@@ -7528,9 +7566,9 @@
       if (!listItem || !listItem.classList.contains("active")) {
         return false;
       }
-      let container = getModalContainer(), anchor = element.closest("a"), isLocked = element.classList.contains("fa-lock"), id2 = anchor ? anchor.id.replace(/\-tab$/, "") : "", prop = Object.keys(IDsMap).find(function(key) {
+      let container = getModalContainer(), anchor = element.closest("a"), isLocked = element.classList.contains("fa-lock"), id = anchor ? anchor.id.replace(/\-tab$/, "") : "", prop = Object.keys(IDsMap).find(function(key) {
         let value = IDsMap[key];
-        return value === id2 || value.tab === id2 || collectionContains(value, id2);
+        return value === id || value.tab === id || collectionContains(value, id);
       }), input = container && container.querySelector(
         '[data-multicheckbox-field][value="' + prop + '"]'
       ), mode = container && getMode(container), radios = container && container.querySelector(
@@ -7566,7 +7604,7 @@
   var openRowPicker2 = row_picker_default;
   var reportInvalidFields = function(invalid) {
     let fields2 = invalid.map(function(input) {
-      let element = input && input[0] ? input[0] : input, container = element ? element.closest(".settings-param, .card-overrideable") : null, label = container ? container.querySelector(".settings-param-title, label") : null;
+      let element = input && !input.nodeType && input[0] ? input[0] : input, container = element ? element.closest(".settings-param, .card-overrideable") : null, label = container ? container.querySelector(".settings-param-title, label") : null;
       if (element) {
         element.classList.add("field-invalid");
         element.setAttribute("aria-invalid", "true");
@@ -7575,7 +7613,7 @@
     }).filter(function(value, index, values) {
       return values.indexOf(value) === index;
     });
-    let first = invalid[0] && (invalid[0][0] || invalid[0]);
+    let first = invalid[0] && (invalid[0].nodeType ? invalid[0] : invalid[0][0] || invalid[0]);
     if (first) {
       first.scrollIntoView({ behavior: "smooth", block: "center" });
       first.focus({ preventScroll: true });
@@ -7716,13 +7754,9 @@
       if (panes.search("> [aria-expanded]")) {
         panes.search("> [aria-expanded]").attribute("aria-expanded", "false");
       }
-      if (parent.search("> [aria-expanded]")) {
-        parent.search("> [aria-expanded]").attribute("aria-expanded", "false");
-      }
+      links.attribute("aria-expanded", "false").attribute("aria-selected", "false");
       panes.find("> .g-pane:nth-child(" + index + ")").attribute("aria-expanded", "true");
-      if (parent.find("> ul >li:nth-child(" + index + ") [aria-expanded]")) {
-        parent.find("> ul > li:nth-child(" + index + ") > [aria-expanded]").attribute("aria-expanded", "true");
-      }
+      element.attribute("aria-expanded", "true").attribute("aria-selected", "true");
     });
     body.delegate("statechangeBefore", "[data-genesis-lm-picker]", function() {
       modal6.close();
@@ -7762,7 +7796,7 @@
         event.preventDefault();
       }
       SWITCHER_HIT = element;
-      if (!element.PopoverDefined) {
+      if (!element[0].PopoverDefined) {
         element.getPopover({
           type: "async",
           width: "500",
@@ -7840,8 +7874,8 @@
                   return false;
                 }
                 flags2.set("lm:switcher:" + window.btoa(uri), true);
-                dom11([confirm, cancel]).attribute("disabled");
-                body.emit("mousedown", { target: element });
+                dom11([confirm, cancel]).attribute("disabled", true);
+                body.emit("mousedown", { target: element[0] });
                 modal6.close();
               });
               cancel.on("click", function(e) {
@@ -7849,7 +7883,7 @@
                 if (this.attribute("disabled")) {
                   return false;
                 }
-                dom11([confirm, cancel]).attribute("disabled");
+                dom11([confirm, cancel]).attribute("disabled", true);
                 flags2.set("lm:switcher:" + window.btoa(uri), false);
                 modal6.close();
                 if (SWITCHER_HIT) {
@@ -7862,7 +7896,7 @@
           });
           return false;
         }
-        let preset2 = response.body.preset || { name: "default" }, preset_name = response.body.title || "Default", structure = response.body.data, notice = dom11("#lm-no-layout"), title = dom11(".layout-title .title small");
+        let preset2 = response.body.preset || JSON.stringify({ name: "default" }), preset_name = response.body.title || "Default", structure = response.body.data, notice = dom11("#lm-no-layout"), title = dom11(".layout-title .title small");
         root.data("lm-root", JSON.stringify(structure));
         root[0].replaceChildren();
         root.data("lm-preset", preset2);
@@ -7897,7 +7931,8 @@
         data2.id = builder.get(element.data("lm-id")).getId() || null;
         data2.type = builder.get(element.data("lm-id")).getType() || element.data("lm-blocktype") || false;
         data2.subtype = builder.get(element.data("lm-id")).getSubType() || element.data("lm-blocksubtype") || false;
-        data2.title = (element.find("h4") || element.find(".title")).text() || data2.type || "Untitled";
+        let heading = element.find("h4") || element.find(".title");
+        data2.title = (heading ? heading.text() : "") || data2.type || "Untitled";
         data2.options = builder.get(element.data("lm-id")).getAttributes() || {};
         data2.inherit = builder.get(element.data("lm-id")).getInheritance() || {};
         data2.block = parent && parentType !== "wrapper" ? builder.get(parent.data("lm-id")).getAttributes() || {} : {};
@@ -8358,12 +8393,12 @@
     }) : [];
   };
   var previousSiblings = function(element) {
-    let siblings2 = [], previous = element ? element.previousElementSibling : null;
+    let siblings = [], previous = element ? element.previousElementSibling : null;
     while (previous) {
-      siblings2.unshift(previous);
+      siblings.unshift(previous);
       previous = previous.previousElementSibling;
     }
-    return siblings2;
+    return siblings;
   };
   var clamp = function(value, min, max) {
     return Math.min(max, Math.max(min, value));
@@ -8398,8 +8433,8 @@
     }
     getBlock(element) {
       element = typeof element === "string" ? element : asElement4(element);
-      let id2 = typeof element === "string" ? element : element && element.dataset.lmId || "";
-      return this.map ? this.map[id2] : void 0;
+      let id = typeof element === "string" ? element : element && element.dataset.lmId || "";
+      return this.map ? this.map[id] : void 0;
     }
     getAttribute(element, prop) {
       return this.getBlock(element).getAttribute(prop);
@@ -8434,7 +8469,7 @@
         pc.value = precision(size3, 1);
       }
     }
-    start(event, element, siblings2, offset) {
+    start(event, element, siblings, offset) {
       if (event && event.type.match(/^touch/i)) {
         event.preventDefault();
       }
@@ -8457,7 +8492,7 @@
       parent.classList.add("moving");
       this.siblings = {
         occupied: 0,
-        elements: asElements(siblings2),
+        elements: asElements(siblings),
         next: nextColumn,
         prevs: previousSiblings(current),
         sizeBefore: 0
@@ -8514,10 +8549,10 @@
       diff = precision(diff - size3, 0);
       this.setSize(this.element, size3);
       this.setSize(this.siblings.next, diff);
-      let siblings2 = this.siblings.elements, amount = siblings2 ? siblings2.length + 1 : 1;
+      let siblings = this.siblings.elements, amount = siblings ? siblings.length + 1 : 1;
       if (amount == 3 || amount == 6 || amount == 7 || amount == 8 || amount == 9 || amount == 11 || amount == 12) {
         let total = 0, blocks;
-        blocks = asElements(siblings2).concat(this.element.closest("[data-mm-id]"));
+        blocks = asElements(siblings).concat(this.element.closest("[data-mm-id]"));
         blocks.forEach(function(block, index) {
           size3 = this.getSize(block);
           if (size3 % 1) {
@@ -8655,6 +8690,18 @@
   var deepClone = function(value) {
     return cloneValue2(value, /* @__PURE__ */ new WeakMap());
   };
+  var appendToList = function(element, list2) {
+    let slot = list2.children(".menu-root-dropzone, .submenu-add-slot");
+    if (slot) {
+      element.before(slot[0]);
+    } else {
+      element.bottom(list2);
+    }
+    return element;
+  };
+  var sameNode = function(a, b) {
+    return Boolean(a && b && a[0] === b[0]);
+  };
   var MenuManagerDefinition = {
     options: {},
     initialize: function(element, options) {
@@ -8712,10 +8759,10 @@
         return true;
       }
       if (element.find("[data-genesis-ajaxify]")) {
-        let siblings2 = element.siblings();
+        let siblings = element.siblings();
         element.addClass("active");
-        if (siblings2) {
-          siblings2.removeClass("active");
+        if (siblings) {
+          siblings.removeClass("active");
         }
       }
       element.emit("click");
@@ -8730,10 +8777,10 @@
       if (!itemID || !columns) {
         return;
       }
-      let siblings2 = element.siblings();
+      let siblings = element.siblings();
       element.addClass("active");
-      if (siblings2) {
-        siblings2.removeClass("active");
+      if (siblings) {
+        siblings.removeClass("active");
       }
       if (!this.ordering[itemID]) {
         this.ordering[itemID] = [[]];
@@ -8747,8 +8794,8 @@
         this.resizer.updateMaxValues(submenuBlocks);
       }
     },
-    resize: function(event, element, siblings2, offset) {
-      this.resizer.start(event, element, siblings2, offset);
+    resize: function(event, element, siblings, offset) {
+      this.resizer.start(event, element, siblings, offset);
     },
     start: function(event, element) {
       let root = element.parent(".menu-selector") || element.parent(".submenu-column") || element.parent(".submenu-selector") || element.parent(".genesis-mm-particles-picker"), size3 = dom12(element).position(), coords = dom12(element)[0].getBoundingClientRect();
@@ -8831,11 +8878,7 @@
           return;
         }
         this.placeholder.style({ display: "block" });
-        if (target.matches("[data-mm-root-dropzone]")) {
-          this.placeholder.before(target);
-        } else {
-          this.placeholder.bottom(rootTarget);
-        }
+        appendToList(this.placeholder, rootTarget);
         this.addNewItem = rootTarget;
         this.targetLevel = 1;
         this.dragdrop.matched = false;
@@ -8847,7 +8890,7 @@
           this.dragdrop.matched = false;
           return;
         }
-        this.placeholder.style({ display: "block" }).bottom(submenu_items);
+        appendToList(this.placeholder.style({ display: "block" }), submenu_items);
         this.addNewItem = submenu_items;
         this.targetLevel = 2;
         this.dragdrop.matched = false;
@@ -8859,7 +8902,7 @@
           this.dragdrop.matched = false;
           return;
         }
-        this.placeholder.style({ display: "block" }).bottom(submenu_items);
+        appendToList(this.placeholder.style({ display: "block" }), submenu_items);
         this.addNewItem = submenu_items;
         this.targetLevel = 2;
         this.dragdrop.matched = false;
@@ -8874,7 +8917,8 @@
           this.dragdrop.matched = false;
           return;
         }
-        if (dataLevel > 2 && target.parent("ul") != this.block.parent("ul")) {
+        let targetList = target.parent("ul"), blockList = this.block.parent("ul");
+        if (dataLevel > 2 && (!targetList || !blockList || targetList[0] !== blockList[0])) {
           this.dragdrop.matched = false;
           return;
         }
@@ -8883,19 +8927,11 @@
         before: this.original.previousSiblings(exclude),
         after: this.original.nextSiblings(exclude)
       };
-      if (adjacents.before) {
-        adjacents.before = dom12(adjacents.before[0]);
-      }
-      if (adjacents.after) {
-        adjacents.after = dom12(adjacents.after[0]);
-      }
-      if (targetType === "main" && (adjacents.before === target && location.x === "after" || adjacents.after === target && location.x === "before")) {
+      let isBefore = sameNode(adjacents.before && dom12(adjacents.before[adjacents.before.length - 1]), target), isAfter = sameNode(adjacents.after, target);
+      if ((targetType === "main" || targetType === "column") && (isBefore && location.x === "after" || isAfter && location.x === "before")) {
         return;
       }
-      if (targetType === "column" && (adjacents.before === target && location.x === "after" || adjacents.after === target && location.x === "before")) {
-        return;
-      }
-      if (targetType === "columns_items" && (adjacents.before === target && location.y === "below" || adjacents.after === target && location.y === "above")) {
+      if (targetType === "columns_items" && (isBefore && location.y === "below" || isAfter && location.y === "above")) {
         return;
       }
       switch (targetType) {
@@ -8922,10 +8958,10 @@
       if (!element || !element.data("mm-original-type")) {
         return;
       }
-      let itemID = element.data("mm-id"), level = Number(element.data("mm-level")) || 1, columnParent = element.parent("[data-mm-id]"), baseParent = element.parent("[data-mm-base]"), base2 = baseParent ? baseParent.data("mm-base") : "", column = level > 2 ? 0 : Number(((columnParent ? columnParent.data("mm-id") : "").match(/\d+$/) || [0])[0]), orderingKey = base2 == null ? "" : base2;
+      let itemID = element.data("mm-id"), level = Number(element.data("mm-level")) || 1, columnParent = element.parent("[data-mm-id]"), baseParent = element.parent("[data-mm-base]"), base = baseParent ? baseParent.data("mm-base") : "", column = level > 2 ? 0 : Number(((columnParent ? columnParent.data("mm-id") : "").match(/\d+$/) || [0])[0]), orderingKey = base == null ? "" : base;
       if (this.ordering[orderingKey] && this.ordering[orderingKey][column]) {
-        this.ordering[orderingKey][column] = this.ordering[orderingKey][column].filter(function(id2) {
-          return id2 !== itemID;
+        this.ordering[orderingKey][column] = this.ordering[orderingKey][column].filter(function(id) {
+          return id !== itemID;
         });
       }
       delete this.items[itemID];
@@ -8961,21 +8997,21 @@
       this.emit("dragEnd", this.map, "reorder");
     },
     beginSubmenuAdd: function(type, list2) {
-      let source = document.querySelector('.genesis-mm-particles-picker [data-mm-blocktype="' + CSS.escape(type) + '"]'), slot = list2 && list2.querySelector(":scope > .submenu-add-slot"), base2 = list2 && list2.getAttribute("data-mm-base");
-      if (!source || !list2 || !slot || base2 == null || this.isNewParticle) {
+      let source = document.querySelector('.genesis-mm-particles-picker [data-mm-blocktype="' + CSS.escape(type) + '"]'), slot = list2 && list2.querySelector(":scope > .submenu-add-slot"), base = list2 && list2.getAttribute("data-mm-base");
+      if (!source || !list2 || !slot || base == null || this.isNewParticle) {
         return;
       }
-      let block = source.cloneNode(true), temporaryID = ltrim(base2 + "/__" + type, "/"), columnParent = list2.closest("[data-mm-id]"), column = Number(((columnParent && columnParent.getAttribute("data-mm-id") || "").match(/\d+$/) || [0])[0]);
+      let block = source.cloneNode(true), temporaryID = ltrim(base + "/__" + type, "/"), columnParent = list2.closest("[data-mm-id]"), column = Number(((columnParent && columnParent.getAttribute("data-mm-id") || "").match(/\d+$/) || [0])[0]);
       block.setAttribute("data-mm-id", temporaryID);
       block.setAttribute("data-mm-level", String((Number(list2.getAttribute("data-mm-base-level")) || 1) + 1));
       list2.insertBefore(block, slot);
-      if (!this.ordering[base2]) {
-        this.ordering[base2] = [];
+      if (!this.ordering[base]) {
+        this.ordering[base] = [];
       }
-      if (!this.ordering[base2][column]) {
-        this.ordering[base2][column] = [];
+      if (!this.ordering[base][column]) {
+        this.ordering[base][column] = [];
       }
-      this.ordering[base2][column].push(temporaryID);
+      this.ordering[base][column].push(temporaryID);
       this.block = dom12(block);
       this.element = block;
       this.itemID = temporaryID;
@@ -8990,12 +9026,12 @@
       if (!this.isNewParticle || !this.pendingMenuItem) {
         return;
       }
-      let id2 = this.pendingMenuItem.getAttribute("data-mm-id");
-      Object.keys(this.ordering).forEach(function(base2) {
-        (this.ordering[base2] || []).forEach(function(column, index) {
+      let id = this.pendingMenuItem.getAttribute("data-mm-id");
+      Object.keys(this.ordering).forEach(function(base) {
+        (this.ordering[base] || []).forEach(function(column, index) {
           if (Array.isArray(column)) {
-            this.ordering[base2][index] = column.filter(function(itemID) {
-              return itemID !== id2;
+            this.ordering[base][index] = column.filter(function(itemID) {
+              return itemID !== id;
             });
           }
         }, this);
@@ -9049,9 +9085,12 @@
       if (this.wasActive) {
         element.addClass("active");
       }
+      let id, base;
       if (this.isParticle) {
-        let id2 = last2(this.itemID.split("/")), targetItem = target || this.itemTo, base2 = targetItem[target && !target.hasClass("col") ? "parent" : "find"]("[data-mm-base]").data("mm-base");
-        this.itemID = base2 ? base2 + "/" + id2 : id2;
+        let targetItem = target || this.itemTo, baseElement = targetItem.matches("[data-mm-base]") ? targetItem : targetItem[target && !target.hasClass("col") ? "parent" : "find"]("[data-mm-base]");
+        id = last2(this.itemID.split("/"));
+        base = baseElement.data("mm-base");
+        this.itemID = base ? base + "/" + id : id;
         this.itemLevel = this.targetLevel;
         this.block.data("mm-id", this.itemID).data("mm-level", this.targetLevel);
       }
@@ -9059,7 +9098,7 @@
       path.splice(this.itemLevel - 1);
       path = path.join("/");
       if (this.itemFrom || this.itemTo) {
-        let sources = this.itemFrom == this.itemTo ? [this.itemFrom] : [this.itemFrom, this.itemTo];
+        let levelChanged = this.isParticle && this.targetLevel != this.currentLevel, sources = sameNode(this.itemFrom, this.itemTo) ? [this.itemFrom] : [levelChanged ? null : this.itemFrom, this.itemTo];
         sources.forEach(function(source) {
           if (!source) {
             return;
@@ -9105,7 +9144,7 @@
     },
     stopAnimation: function() {
       let flex = null;
-      if (this.type == "column") {
+      if (this.block && this.block.hasClass("col")) {
         flex = this.resizer.getSize(this.block);
       }
       if (this.root) {
@@ -9114,7 +9153,7 @@
       if (this.block) {
         this.block.attribute("style", null);
         if (flex) {
-          this.block.style("flex", "0 1 " + flex + " %");
+          this.block.style("flex", "0 1 " + flex + "%");
         }
       }
       if (this.original) {
@@ -9152,7 +9191,7 @@
   var menumanager_default = MenuManager;
 
   // platforms/common/application/utils/draggable-group.js
-  var directItems = (list2, selector, excluded) => Array.from(list2.children).filter((item) => item !== excluded && item.matches(selector));
+  var directItems = (list2, selector, excluded) => Array.from(list2.children).filter((item) => item !== excluded && (!selector || item.matches(selector)));
   var previewStyleProperties = [
     "display",
     "boxSizing",
@@ -9198,7 +9237,7 @@
       this.root = root;
       this.options = Object.assign({
         lists: "ul",
-        items: ":scope > *",
+        items: null,
         handle: null,
         filter: null,
         cloneFrom: null,
@@ -9239,7 +9278,9 @@
     getItem(target) {
       const handle = this.options.handle ? target.closest(this.options.handle) : target;
       if (!handle || !this.root.contains(handle)) return null;
-      const item = handle.closest(this.options.items);
+      let item = handle;
+      if (this.options.items) item = handle.closest(this.options.items);
+      else while (item && !this.lists.includes(item.parentElement)) item = item.parentElement;
       const list2 = item && this.getList(item);
       if (!item || !list2 || item.parentElement !== list2) return null;
       if (this.options.filter && item.matches(this.options.filter)) return null;
@@ -9717,20 +9758,20 @@
               });
             } else if (!picker) {
               if (menumanager) {
-                let element = asElement5(menumanager.element), id2 = randomID(5), baseParent = element.closest("[data-mm-base]"), columnParent = element.closest("[data-mm-id]"), base2 = baseParent && baseParent.getAttribute("data-mm-base"), col = ((columnParent && columnParent.getAttribute("data-mm-id") || "").match(/\d+$/) || [0])[0], index = directChildren2(element.parentElement, "[data-mm-id]").indexOf(element);
-                let path = base2 ? base2 + "/" + id2 : id2;
+                let element = asElement5(menumanager.element), id = randomID(5), baseParent = element.closest("[data-mm-base]"), columnParent = element.parentElement && element.parentElement.closest("[data-mm-id]"), base = baseParent && baseParent.getAttribute("data-mm-base"), col = ((columnParent && columnParent.getAttribute("data-mm-id") || "").match(/\d+$/) || [0])[0], index = directChildren2(element.parentElement, "[data-mm-id]").indexOf(element);
+                let path = base ? base + "/" + id : id;
                 while (menumanager.items[path]) {
-                  id2 = randomID(5);
-                  path = base2 ? base2 + "/" + id2 : id2;
+                  id = randomID(5);
+                  path = base ? base + "/" + id : id;
                 }
                 menumanager.items[path] = submitResult.item;
-                if (!menumanager.ordering[base2]) {
-                  menumanager.ordering[base2] = [];
+                if (!menumanager.ordering[base]) {
+                  menumanager.ordering[base] = [];
                 }
-                if (!menumanager.ordering[base2][col]) {
-                  menumanager.ordering[base2][col] = [];
+                if (!menumanager.ordering[base][col]) {
+                  menumanager.ordering[base][col] = [];
                 }
-                menumanager.ordering[base2][col].splice(index, 1, path);
+                menumanager.ordering[base][col].splice(index, 1, path);
                 element.setAttribute("data-mm-id", path);
                 if (submitResult.html) {
                   element.innerHTML = submitResult.html;
@@ -9928,7 +9969,7 @@
     });
     dom14.delegate(body, "keydown", ".percentage input", function(event) {
       if ([46, 8, 9, 27, 13, 110, 190].includes(event.keyCode) || // Allow: [Ctrl|Cmd]+A | [Ctrl|Cmd]+R
-      event.keyCode == 65 && (event.ctrlKey === true || event.ctrlKey === true) || event.keyCode == 82 && (event.ctrlKey === true || event.metaKey === true) || // Allow: home, end, left, right, down, up
+      event.keyCode == 65 && (event.ctrlKey === true || event.metaKey === true) || event.keyCode == 82 && (event.ctrlKey === true || event.metaKey === true) || // Allow: home, end, left, right, down, up
       event.keyCode >= 35 && event.keyCode <= 40) {
         return;
       }
@@ -10001,11 +10042,11 @@
     });
     ["click", "touchend"].forEach(function(evt) {
       dom14.delegate(body, evt, "[data-genesis-menu-columns] .submenu-items:empty", function(event, element) {
-        let point = event.changedTouches && event.changedTouches[0], bounding = element.getBoundingClientRect(), x = event.pageX || point && point.pageX || 0, y = event.pageY || point && point.pageY || 0, selector = element.closest(".submenu-selector"), siblings2 = selector ? selector.querySelectorAll(":scope > [data-mm-id]") : [], deleter = {
+        let point = event.changedTouches && event.changedTouches[0], bounding = element.getBoundingClientRect(), x = event.pageX || point && point.pageX || 0, y = event.pageY || point && point.pageY || 0, selector = element.closest(".submenu-selector"), siblings = selector ? selector.querySelectorAll(":scope > [data-mm-id]") : [], deleter = {
           width: 36,
           height: 36
         };
-        if (siblings2.length <= 1) {
+        if (siblings.length <= 1) {
           return false;
         }
         if (x >= bounding.left + bounding.width - deleter.width && x <= bounding.left + bounding.width && Math.abs(window.scrollY - y) - bounding.top < deleter.height) {
@@ -10016,9 +10057,9 @@
             return;
           }
           parent.remove();
-          siblings2 = container.querySelectorAll(":scope > [data-mm-id]");
+          siblings = container.querySelectorAll(":scope > [data-mm-id]");
           menumanager2.ordering[path].splice(index, 1);
-          menumanager2.resizer.evenResize(siblings2);
+          menumanager2.resizer.evenResize(siblings);
         }
       });
     });
@@ -10310,9 +10351,9 @@
             } else {
               editable.setAttribute("data-title", title);
               editable.setAttribute("data-tip", title);
-              let dummy = elementFromHTML3(result.outline), card = editable.closest(".card"), id2 = dummy && dummy.querySelector("h4 span:last-child"), actions = dummy && dummy.querySelector(".outline-actions"), cardId = card && card.querySelector("h4 span:last-child"), cardActions = card && card.querySelector(".outline-actions");
-              if (id2 && cardId) {
-                cardId.innerHTML = id2.innerHTML;
+              let dummy = elementFromHTML3(result.outline), card = editable.closest(".card"), id = dummy && dummy.querySelector("h4 span:last-child"), actions = dummy && dummy.querySelector(".outline-actions"), cardId = card && card.querySelector("h4 span:last-child"), cardActions = card && card.querySelector(".outline-actions");
+              if (id && cardId) {
+                cardId.innerHTML = id.innerHTML;
               }
               if (actions && cardActions) {
                 cardActions.innerHTML = actions.innerHTML;
@@ -10371,11 +10412,11 @@
                 modal10.open({ content: result ? result.html || result.message || result : error.message });
                 return;
               }
-              let base2 = document.querySelector("#configurations ul li"), created = document.createElement("li");
-              if (base2) {
-                created.className = base2.className;
+              let base = document.querySelector("#configurations ul li"), created = document.createElement("li");
+              if (base) {
+                created.className = base.className;
                 created.innerHTML = result.outline;
-                base2.after(created);
+                base.after(created);
                 attachEditables(created.querySelectorAll("[data-title-editable]"));
               }
               toastr5.success(result.html || "Action successfully completed.", result.title || "");
@@ -11069,7 +11110,7 @@
         return;
       }
       if (originals.get(name) !== fieldValue(element) || isNewWidget) {
-        if (override && event.forceOverride && !override.checked) {
+        if (override && !override.checked) {
           override.click();
         }
         showIndicator(target, "changes-indicator font-small far fa-circle fa-fw");
@@ -11525,10 +11566,10 @@
       }
       indicator8.show(element);
       if (outlineDeleted == currentOutline) {
-        let selectize2 = Selectize5.getInstance(confSelector), ids = selectize2 ? Object.keys(selectize2.Options) : [], id2 = ids.shift();
+        let selectize2 = Selectize5.getInstance(confSelector), ids = selectize2 ? Object.keys(selectize2.Options) : [], id = ids.shift();
         body.outlineDeleted = null;
-        if (id2) {
-          item.href = item.href.replace("/" + outlineDeleted + "/", "/" + id2 + "/").replace("style=" + outlineDeleted, "style=" + id2);
+        if (id) {
+          item.href = item.href.replace("/" + outlineDeleted + "/", "/" + id + "/").replace("style=" + outlineDeleted, "style=" + id);
         }
       }
       item.click();
@@ -12031,7 +12072,7 @@
       };
       MOUSEDOWN.forEach(function(mousedown) {
         tabs.delegate(mousedown, "> div", (function(event, element) {
-          if (element == this.tabs.transparent) {
+          if (element[0] === this.tabs.transparent[0]) {
             this.opacity = 0;
             let sliderHeight = this.opacitySlider.position().height;
             this.opacityPicker.style({ "top": clamp3(sliderHeight - sliderHeight * this.opacity, 0, sliderHeight) });
@@ -12600,7 +12641,7 @@
           return;
         }
         let viewport = container.find("ul.g-fonts-list") || container, elements = inViewport(viewport, "> li:not(.g-font-hide)", 550 * 7), list2 = [];
-        if (!elements) {
+        if (!elements || !elements.length) {
           return;
         }
         dom21(elements).forEach(function(element) {
@@ -12712,11 +12753,11 @@
     }
     select(element, variant) {
       let baseVariant = element.data("variant"), isLocal = !baseVariant;
-      if (!this.selected || this.selected.element != element) {
+      if (!this.selected || this.selected.element[0] !== element[0]) {
         if (variant && this.selected) {
           let charsetSelected = this.selected.element.find(".font-charsets-selected");
           if (charsetSelected) {
-            let subsetsLength = element.data("subsets").split(",").length;
+            let subsetsLength = this.selected.element.data("subsets").split(",").length;
             charsetSelected.html('(<i class="fa fa-fw fa-check-square-o" aria-hidden="true"></i>  <span class="font-charsets-details">1 of ' + subsetsLength + "</span> selected)");
           }
         }
@@ -12843,7 +12884,7 @@
     }
     attachCharsets(container) {
       container.delegate("mouseover", ".font-charsets-selected", (function(event, element) {
-        if (!element.PopoverDefined) {
+        if (!element[0].PopoverDefined) {
           let popover = element.getPopover({
             placement: "auto",
             width: "200",
@@ -12875,7 +12916,7 @@
     }
     attachLocalVariants(container) {
       container.delegate("mouseover", ".g-font-variants-list", (function(event, element) {
-        if (!element.PopoverDefined) {
+        if (!element[0].PopoverDefined) {
           let popover = element.getPopover({
             placement: "auto",
             width: "200",
@@ -12981,7 +13022,7 @@
     }
     search(input) {
       input = input || dom21(".g-particles-header input.font-search");
-      let list2 = dom21(".g-fonts-list"), value = input.value(), name, subsets, category, data;
+      let list2 = dom21(".g-fonts-list"), value = input.value(), escaped = String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), name, subsets, category, data;
       list2.search("> [data-font]").forEach(function(font) {
         font = dom21(font);
         name = font.data("font");
@@ -12999,7 +13040,7 @@
           font.addClass("g-font-hide");
           return;
         }
-        if (!name.match(new RegExp("^" + value + "|\\s" + value, "gi"))) {
+        if (!name.match(new RegExp("^" + escaped + "|\\s" + escaped, "gi"))) {
           font.addClass("g-font-hide");
         } else {
           font.removeClass("g-font-hide");
@@ -13268,7 +13309,7 @@
               targetEvents: false,
               delay: 1
             });
-            popover.on("hidden.popover", function(instance2) {
+            popover.element.on("hidden.popover", function(instance2) {
               if (instance2.$target) {
                 instance2.$target.remove();
               }
@@ -13276,7 +13317,9 @@
           });
           icons.forEach(function(icon) {
             let iconName = icon.getAttribute("data-g-icon");
-            if (!value.includes(iconName)) {
+            if (!iconName || !iconName.split(" ").filter(Boolean).every(function(name) {
+              return value.includes(name);
+            })) {
               return;
             }
             icon.classList.add("active");
@@ -13862,7 +13905,9 @@
     constructor(list2, options = {}) {
       this.list = list2;
       this.options = Object.assign({
-        item: ":scope > *",
+        // Items are always direct children of the list (see getItem); ':scope'
+        // cannot express that because matches()/closest() scope to the item itself.
+        item: "*",
         handle: null,
         filter: null,
         sortingClass: "",
@@ -13890,8 +13935,9 @@
       });
     }
     getItem(target) {
-      const item = target.closest(this.options.item);
-      if (!item || item.parentElement !== this.list) return null;
+      let item = target;
+      while (item && item.parentElement !== this.list) item = item.parentElement;
+      if (!item || !item.matches(this.options.item)) return null;
       if (this.options.filter && item.matches(this.options.filter)) return null;
       return item;
     }
@@ -15167,10 +15213,11 @@
       element.href(redirect);
     });
     body.delegate("mouseover", ".button-save", function(event, element) {
-      if (!element.lastSaved) {
+      let lastSaved = element[0].gLastSaved;
+      if (!lastSaved) {
         return true;
       }
-      let feedback = translate20("GENESIS_PLATFORM_LAST_SAVED") + ": " + prettyDate.format(element.lastSaved);
+      let feedback = translate20("GENESIS_PLATFORM_LAST_SAVED") + ": " + prettyDate.format(lastSaved);
       element.data("tip", feedback).data("title", feedback);
     });
     body.delegate("click", ".button-save", function(event, element) {
@@ -15237,7 +15284,10 @@
         return;
       }
       if (page == "other") {
-        dom26(".settings-param-title, .card.settings-block > h4").hideIndicator();
+        let titles = dom26(".settings-param-title, .card.settings-block > h4");
+        if (titles) {
+          titles.hideIndicator();
+        }
       }
       body[0].dispatchEvent(new CustomEvent("updateOriginalFields"));
       request17("post", saveURL, data, function(error, response) {
@@ -15265,7 +15315,7 @@
         saves.disabled(false);
         saves.hideIndicator();
         saves.forEach(function(save) {
-          dom26(save).lastSaved = /* @__PURE__ */ new Date();
+          save.gLastSaved = /* @__PURE__ */ new Date();
         });
         if (page == "layout") {
           lm.layoutmanager.updatePendingChanges();
@@ -15286,7 +15336,7 @@
       if (element.hasClass("disabled")) {
         return false;
       }
-      let $title = element.siblings("[data-title-editable]") || element.previousSiblings().find("[data-title-editable]") || element.nextSiblings().find("[data-title-editable]"), title;
+      let previous = element.previousSiblings(), next = element.nextSiblings(), $title = element.siblings("[data-title-editable]") || previous && previous.find("[data-title-editable]") || next && next.find("[data-title-editable]"), title;
       if (!$title) {
         return true;
       }
@@ -15299,12 +15349,12 @@
       selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      $title.storedTitle = trim5($title.text());
-      $title.titleEditCanceled = false;
-      $title.emit("title-edit-start", $title.storedTitle);
+      title.gStoredTitle = trim5($title.text());
+      title.gTitleEditCanceled = false;
+      $title.emit("title-edit-start", title.gStoredTitle);
       $title[0].dispatchEvent(new CustomEvent("genesis:title-edit-start", {
         bubbles: true,
-        detail: { title: $title.storedTitle }
+        detail: { title: title.gStoredTitle }
       }));
     });
     body.delegate("keydown", "[data-title-editable]", function(event, element) {
@@ -15315,9 +15365,9 @@
         case 27:
           event.stopPropagation();
           if (event.keyCode == 27) {
-            if (typeof element.storedTitle !== "undefined") {
-              element.text(element.storedTitle);
-              element.titleEditCanceled = true;
+            if (typeof element[0].gStoredTitle !== "undefined") {
+              element.text(element[0].gStoredTitle);
+              element[0].gTitleEditCanceled = true;
             }
           }
           element.attribute("contenteditable", null);
@@ -15339,7 +15389,7 @@
       element.attribute("contenteditable", null);
       element.data("title-editable", trim5(element.text()));
       window.getSelection().removeAllRanges();
-      let title = element.data("title-editable"), original = element.storedTitle, canceled = element.titleEditCanceled;
+      let title = element.data("title-editable"), original = element[0].gStoredTitle, canceled = element[0].gTitleEditCanceled;
       element.emit("title-edit-end", title, original, canceled);
       element[0].dispatchEvent(new CustomEvent("genesis:title-edit-end", {
         bubbles: true,

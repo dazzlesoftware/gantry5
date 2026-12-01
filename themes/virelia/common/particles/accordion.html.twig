@@ -17,7 +17,7 @@
         <ul class="accordion" id="{{ id }}" data-accordion-id="{{ id }}">
 
             {% for item in items %}
-                <li id="accordion-id{{ loop.index }}">
+                <li id="{{ id }}-accordion-id{{ loop.index }}">
                     {% if particle.source and particle.source == 'joomla' %}
                         <div class="accordion-item-title">{{ item.title }}
                             <div class="toggle"><i class="fa fa-plus"></i></div>

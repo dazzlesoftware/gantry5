@@ -279,6 +279,26 @@ abstract class Platform
         return $text;
     }
 
+    /**
+     * Truncates text for the truncate_text and truncate_html Twig filters.
+     *
+     * Neutral default for platforms without a CMS helper (phpBB): the Joomla, WordPress
+     * and Grav adapters override it. Without it the filters failed with "Call to undefined
+     * method Platform::truncate()". HTML input is truncated as plain text.
+     */
+    public function truncate(string $text, int $length, bool $html = false): string
+    {
+        $plain = trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        if ($html && mb_strlen($plain) <= $length) {
+            return $text;
+        }
+        if (!$length || mb_strlen($plain) <= $length) {
+            return $html ? $text : $plain;
+        }
+
+        return rtrim(mb_substr($plain, 0, $length)) . '…';
+    }
+
     public function finalize(): void
     {
         $genesis = Genesis::instance();
@@ -304,6 +324,19 @@ abstract class Platform
     public function authorize(string $action, string|int|null $id = null): bool
     {
         return true;
+    }
+
+    /**
+     * Whether the current user may see detailed error pages (Whoops: stack traces, request and
+     * environment data). Only logged-in administrators: never anonymous visitors, even when the
+     * site is in development mode or debugging is on. Platforms override this with their own
+     * administrator check; unknown platforms show no details.
+     *
+     * @return bool
+     */
+    public function canViewErrorDetails(): bool
+    {
+        return false;
     }
 
     /**

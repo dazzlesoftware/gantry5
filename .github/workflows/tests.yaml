@@ -15,7 +15,8 @@ jobs:
       matrix:
         php: [ 8.3, 8.4, 8.5 ]
         os: [ubuntu-latest]
-    timeout-minutes: 10
+    # Every theme's full pages are rendered with compiled stylesheets (tests/integration/Layouts).
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v3
       - name: Setup Node.js
@@ -50,6 +51,10 @@ jobs:
         run: composer build-dev
       # Static suite (source checks and compiling every PHP file of every platform)
       # and integration suite (real classes and libraries on the test platform).
+      - name: Static analysis (PHPStan)
+        run: |
+          composer install --no-interaction --no-progress
+          vendor/bin/phpstan analyse --no-progress --memory-limit=2G
       - name: Run PHP tests
         run: php bin/test --current
 

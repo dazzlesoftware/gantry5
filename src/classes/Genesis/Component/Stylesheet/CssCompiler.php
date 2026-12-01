@@ -371,6 +371,14 @@ abstract class CssCompiler implements CssCompilerInterface
     abstract public function findImport(string $url): ?string;
 
     /**
+     * Resolve an import recorded in the compiled file's metadata (needsCompile()).
+     *
+     * @param string $url
+     * @return string|null
+     */
+    abstract protected function tryImport(string $url): ?string;
+
+    /**
      * @param int $len
      * @return string
      */

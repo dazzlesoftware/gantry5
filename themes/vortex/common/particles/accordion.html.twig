@@ -14,7 +14,7 @@
                 {% set items = article_finder.order('publish_up', 'ASC').limit(particle.joomla.articles|default('1')).start(0).find() %}
 
                 {% for item in items %}
-                    <li id="accordion-id{{ loop.index }}" >
+                    <li id="{{ id }}-accordion-id{{ loop.index }}" >
                         <div class="accordion-item-title">{% if item.title %}{{ item.title|e }}{% endif %}
                             <span class="indicator"><span>+</span></span>
                         </div>
@@ -34,7 +34,7 @@
 
                 {# Particle Content #}
                 {% for item in particle.items %}
-                    <li id="accordion-id{{ loop.index }}" >
+                    <li id="{{ id }}-accordion-id{{ loop.index }}" >
                         <div class="accordion-item-title">{{ item.title }}
                             <span class="indicator"><span>+</span></span>
                         </div>

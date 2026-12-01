@@ -144,7 +144,9 @@ dom.ready(function() {
         if (!target || !originals || originals.get(name) == null) { return; }
 
         if (originals.get(name) !== fieldValue(element) || isNewWidget) {
-            if (override && event.forceOverride && !override.checked) { override.click(); }
+            // Changing a value in an outline overrides the inherited value: without the override
+            // toggle the change would not be saved (the save script skips non-overridden fields).
+            if (override && !override.checked) { override.click(); }
             showIndicator(target, 'changes-indicator font-small far fa-circle fa-fw');
         } else {
             if (override && event.forceOverride && override.checked) { override.click(); }

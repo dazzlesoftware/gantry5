@@ -7,7 +7,7 @@
         {% if particle.description %}<div>{{ particle.description|raw }}</div>{% endif %}
 
         <div class="g-tabbedcards-layout">
-            <ul class="nav nav-tabs g-tabbedcards-tabs" id="g-tabbedcards-nav-{{ id }}" role="tablist" aria-label="{{ particle.title|default('Tabbed cards')|e('html_attr') }}">
+            <ul class="nav nav-tabs g-tabbedcards-tabs" id="g-tabbedcards-nav-{{ id }}" role="tablist" aria-label="{{ particle.title|default('Tabbed cards')|striptags|e('html_attr') }}">
                 {% for tab in particle.tabs|default([]) %}
                     <li class="nav-item" role="presentation">
                         <button

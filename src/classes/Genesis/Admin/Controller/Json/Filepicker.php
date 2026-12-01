@@ -14,6 +14,7 @@ namespace Genesis\Admin\Controller\Json;
 
 use Genesis\Component\Admin\JsonController;
 use Genesis\Component\Filesystem\Folder;
+use Genesis\Component\Filesystem\PathGuard;
 use Genesis\Component\Response\JsonResponse;
 use Genesis\Framework\Genesis;
 use DazzleSoftware\Toolbox\File\File;
@@ -22,6 +23,12 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 
 /**
  * Class Filepicker
+ *
+ * Every client-supplied path goes through {@see PathGuard}: the picker only lists and serves files
+ * inside the media, theme images/custom and assets folders, only writes (uploads, deletes) inside
+ * the media and theme images/custom folders, and never lists, serves, uploads or deletes
+ * server-side code or configuration files.
+ *
  * @package Genesis\Admin\Controller\Json
  */
 class Filepicker extends JsonController
@@ -32,17 +39,12 @@ class Filepicker extends JsonController
     protected string $value = '';
     /** @var bool */
     protected string|false $filter = false;
-    /** @var array Extensions allowed through upload(); anything server-executable is deliberately excluded. */
-    protected static array $allowedUploadExtensions = [
-        // images
-        'jpg', 'jpeg', 'png', 'gif', 'ico', 'svg', 'bmp', 'webp',
-        // fonts
-        'woff', 'woff2', 'ttf', 'eot', 'otf',
-        // documents / media
-        'pdf', 'zip', 'mp4', 'webm', 'ogg', 'mp3', 'doc', 'docx',
-        // web assets
-        'css', 'js', 'json', 'txt', 'md', 'less', 'scss',
-    ];
+    /** @var PathGuard|null */
+    protected ?PathGuard $pathGuard = null;
+    /** @var string[] Streams the picker may list and read. */
+    protected static array $readSchemes = ['genesis-media', 'genesis-theme', 'genesis-assets'];
+    /** @var string[] Streams the picker may write to (upload, delete). */
+    protected static array $writeSchemes = ['genesis-media', 'genesis-theme'];
     /** @var array */
     protected array $httpVerbs = [
         'GET'    => [
@@ -91,21 +93,31 @@ class Filepicker extends JsonController
             $filter       = $this->request->post['filter'];
             $this->filter = isset($filter) && $filter !== 'false' ? (string) $filter : false;
             $this->value  = (string) ($this->request->post['value'] ?: '');
+
+            // Ignore filters that are not valid regular expressions.
+            if ($this->filter !== false && @preg_match('/' . $this->filter . '/i', '') === false) {
+                $this->filter = false;
+            }
         }
 
+        $guard = $this->getPathGuard();
+
         foreach ($drives as $drive) {
-            // cleanup of the path so it's chrooted.
-            $drive  = str_replace('..', '', (string) $drive);
+            // Only folders inside the allowed roots (media, theme images/custom, assets).
+            try {
+                $drive = PathGuard::assertCleanInput((string) $drive);
+            } catch (\RuntimeException $e) {
+                continue;
+            }
 
             $isStream = $locator->isStream($drive);
             $path     = rtrim($this->base, '/') . '/' . ltrim($drive, '/');
 
-            // It's a stream but the scheme doesn't exist. we skip it.
-            if (!$isStream && (strpos($drive, '://') !== false || !file_exists($path))) {
-                continue;
-            }
-
-            if ($isStream && !$locator->findResources($drive)) {
+            if ($isStream) {
+                if (!in_array(explode('://', $drive, 2)[0], static::$readSchemes, true) || !$locator->findResources($drive)) {
+                    continue;
+                }
+            } elseif (strpos($drive, '://') !== false || !file_exists($path) || !$guard->isUnderRoots($path)) {
                 continue;
             }
 
@@ -116,6 +128,11 @@ class Filepicker extends JsonController
                     ? [$locator->getIterator($drive)]
                     : [rtrim(Folder::getRelativePath($path), '/') . '/'];
             }
+        }
+
+        // Nothing allowed left: open the media folder.
+        if (!count($bookmarks) && $locator->findResources('genesis-media://')) {
+            $bookmarks['genesis-media://'] = [$locator->getIterator('genesis-media://')];
         }
 
         if (!count($bookmarks)) {
@@ -159,6 +176,11 @@ class Filepicker extends JsonController
                         continue;
                     }
 
+                    // Never list server-side code or configuration files.
+                    if (!$info->isDir() && PathGuard::isForbiddenFile($info->getFilename())) {
+                        continue;
+                    }
+
                     $file = new \stdClass();
                     $this->attachData($file, $info, $folder);
 
@@ -168,13 +190,6 @@ class Filepicker extends JsonController
                         }
 
                         $folders[$key][$folder]->append($file);
-                    } else {
-                        /*if ($filter && !preg_match("/" . $filter . "/i", $file->filename)) {
-                            continue;
-                        }
-                        if ((!$index && !$this->value) || (in_array(dirname($file->pathname), $active))) {
-                            $files->append($file);
-                        }*/
                     }
                 }
 
@@ -208,7 +223,7 @@ class Filepicker extends JsonController
                 ]
             );
         } else {
-            $current = isset($folder) && isset($folders[$key][$folder]) ? $folders[$key][$folder] : null;
+            $current = isset($folders[$key][$folder]) ? $folders[$key][$folder] : null;
             $count = $current ? $current->count() : 0;
             if ($current && $count) {
                 $response['subfolder'] = $this->render(
@@ -260,13 +275,33 @@ class Filepicker extends JsonController
     {
         $isStream = $this->isStream($folder);
         $locator  = $this->container['locator'];
-        $iterator = $isStream ? new \IteratorIterator($locator->getIterator($folder)) : new \DirectoryIterator($this->base . '/' . ltrim($folder, '/'));
         $files    = new \ArrayObject();
+
+        // The active folder can come from the request (value): list only folders inside the allowed roots.
+        try {
+            $folder = PathGuard::assertCleanInput($folder);
+        } catch (\RuntimeException $e) {
+            return $files;
+        }
+        if ($isStream) {
+            if (!in_array(explode('://', $folder, 2)[0], static::$readSchemes, true)) {
+                return $files;
+            }
+        } elseif (!$this->getPathGuard()->isUnderRoots($this->base . '/' . ltrim($folder, '/'))) {
+            return $files;
+        }
+
+        $iterator = $isStream ? new \IteratorIterator($locator->getIterator($folder)) : new \DirectoryIterator($this->base . '/' . ltrim($folder, '/'));
 
         /** @var \DirectoryIterator $info */
         foreach ($iterator as $info) {
             // no dot files nor files beginning with dot
             if ($info->isDot() || substr($info->getFilename(), 0, 1) === '.') {
+                continue;
+            }
+
+            // Never list server-side code or configuration files.
+            if (PathGuard::isForbiddenFile($info->getFilename())) {
                 continue;
             }
 
@@ -319,10 +354,13 @@ class Filepicker extends JsonController
     }
 
     /**
+     * Validates and resolves a file to display or download.
+     *
      * @param string $path
      * @param bool $download
+     * @return array{path:string,inline:bool,mime:?string,name:string}
      */
-    protected function doDownload(string $path, bool $download): never
+    protected function prepareDownload(string $path, bool $download): array
     {
         if (!$this->authorize('filemanager.manage')) {
             throw new \RuntimeException('Not authorized.', 403);
@@ -332,16 +370,33 @@ class Filepicker extends JsonController
             throw new \RuntimeException('No file specified', 400);
         }
 
-        $path = $this->sanitizePath($path);
+        $targetPath = $this->resolveRequestPath($path, false);
 
-        // TODO: handle streams
-        $targetPath = GENESIS_ROOT . '/' . $path;
-
-        if (!file_exists($targetPath)) {
-            throw new \RuntimeException('File not found.', 404);
+        if (!is_file($targetPath) || PathGuard::isForbiddenFile($targetPath)) {
+            throw new \RuntimeException('Access denied.', 403);
         }
 
-        $this->assertWithinRoot($targetPath);
+        // Only raster images are displayed inline (SVG or HTML could run scripts in the admin origin).
+        $info = @getimagesize($targetPath);
+        $safeInlineMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/avif', 'image/bmp', 'image/x-icon', 'image/vnd.microsoft.icon'];
+        $inline = !$download && is_array($info) && isset($info['mime']) && in_array($info['mime'], $safeInlineMimes, true);
+
+        return [
+            'path'   => $targetPath,
+            'inline' => $inline,
+            'mime'   => $inline ? $info['mime'] : null,
+            'name'   => str_replace(['"', '\\', "\r", "\n"], '', Genesis::basename($targetPath)),
+        ];
+    }
+
+    /**
+     * @param string $path
+     * @param bool $download
+     */
+    protected function doDownload(string $path, bool $download): never
+    {
+        $prepared = $this->prepareDownload($path, $download);
+        $targetPath = $prepared['path'];
 
         $hash = md5_file($targetPath);
 
@@ -359,22 +414,17 @@ class Filepicker extends JsonController
         }
 
         // Set file headers.
+        header('X-Content-Type-Options: nosniff');
         header('ETag: ' . $hash);
         header('Pragma: public');
         header('Last-Modified: ' . gmdate('D, d M Y H:i:s', filemtime($targetPath)) . ' GMT');
 
-        // Get the image file information.
-        $info    = getimagesize($targetPath);
-        $isImage = (bool)$info;
-
-        if (!$download && $isImage) {
-            $fileType = $info['mime'];
-
+        if ($prepared['inline']) {
             // Force re-validate.
             header('Expires: 0');
             header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
-            header('Content-type: ' . $fileType);
-            header('Content-Disposition: inline; filename="' . Genesis::basename($targetPath) . '"');
+            header('Content-type: ' . $prepared['mime']);
+            header('Content-Disposition: inline; filename="' . $prepared['name'] . '"');
         } else {
             // Force file download.
             header('Expires: 0');
@@ -383,7 +433,7 @@ class Filepicker extends JsonController
             header('Content-Type: application/force-download');
             header('Content-Type: application/octet-stream');
             header('Content-Type: application/download');
-            header('Content-Disposition: attachment; filename="' . Genesis::basename($targetPath) . '"');
+            header('Content-Disposition: attachment; filename="' . $prepared['name'] . '"');
         }
 
         header('Content-Transfer-Encoding: binary');
@@ -426,7 +476,7 @@ class Filepicker extends JsonController
             $path = urldecode(base64_decode($path));
         }
 
-        $path = $this->sanitizePath($path);
+        $path = PathGuard::assertCleanInput($path);
 
         if (!isset($_FILES['file']) || !is_array($_FILES['file'])) {
             throw new \RuntimeException('No file sent', 400);
@@ -465,28 +515,25 @@ class Filepicker extends JsonController
             $uploadedName = sanitize_file_name($uploadedName);
         }
         $tmpName = isset($uploadedFile['tmp_name']) ? (string) $uploadedFile['tmp_name'] : '';
-        if ($uploadedName === '' || $tmpName === '' || !is_uploaded_file($tmpName)) {
+        if ($uploadedName === '' || $tmpName === '' || !$this->isUploadedFile($tmpName)) {
             throw new \RuntimeException('Invalid uploaded file.', 400);
         }
 
-        $fileParts = Genesis::pathinfo($uploadedName);
-        $fileExt   = isset($fileParts['extension']) ? strtolower($fileParts['extension']) : '';
-
-        if ($fileExt === '' || !in_array($fileExt, static::$allowedUploadExtensions, true)) {
-            throw new \RuntimeException('File type not allowed.', 400);
-        }
+        // Name, extension and content (detected MIME type, no scripts in SVG files).
+        PathGuard::assertUploadAllowed($uploadedName, $tmpName);
 
         $targetPath = $this->getUploadTargetPath($path, $locator);
+        $guard = $this->getPathGuard();
 
-        if (!$locator->schemeExists(explode('://', $path, 2)[0])) {
-            $this->assertWithinRoot($targetPath);
+        // The target folder must be (or be created) inside a write root.
+        if (!is_dir($targetPath)) {
+            if (!$guard->canCreateDirectory($targetPath)) {
+                throw new \RuntimeException('Access denied.', 403);
+            }
+            Folder::create($targetPath);
         }
 
-        // Upload it
-        $destination = sprintf('%s/%s', $targetPath, $uploadedName);
-        $destination = preg_replace('#//#', '/', $destination);
-
-        Folder::create($targetPath);
+        $destination = str_replace('\\', '/', $guard->resolveNewFile($targetPath, $uploadedName));
 
         if (!$this->writeUploadedFile($tmpName, $destination)) {
             throw new \RuntimeException('Failed to move uploaded file.', 500);
@@ -539,10 +586,14 @@ class Filepicker extends JsonController
      */
     protected function getUploadTargetPath(string $path, UniformResourceLocator $locator): string
     {
-        $path = str_replace('\\', '/', $path);
+        $path = PathGuard::assertCleanInput($path);
 
         $stream = explode('://', $path, 2);
         $scheme = $stream[0];
+
+        if (count($stream) === 2 && !in_array($scheme, static::$writeSchemes, true)) {
+            throw new \RuntimeException('Access denied.', 403);
+        }
 
         if ($locator->schemeExists($scheme)) {
             $directory = $this->getUploadDirectory($path);
@@ -564,7 +615,7 @@ class Filepicker extends JsonController
         $directory = dirname($path);
         $directory = $directory === '.' ? '' : trim($directory, '/');
 
-        return rtrim(GENESIS_ROOT, '/\\') . ($directory ? '/' . $directory : '');
+        return rtrim($this->getSiteRoot(), '/\\') . ($directory ? '/' . $directory : '');
     }
 
     /**
@@ -628,9 +679,7 @@ class Filepicker extends JsonController
             throw new \RuntimeException('Not authorized.', 403);
         }
 
-        /** @var UniformResourceLocator $locator */
-        $locator = $this->container['locator'];
-        $path    = implode('/', $pathParts);
+        $path = implode('/', $pathParts);
 
         if (base64_decode($path, true) !== false) {
             $path = urldecode(base64_decode($path));
@@ -640,21 +689,10 @@ class Filepicker extends JsonController
             throw new \RuntimeException('No file specified for delete', 400);
         }
 
-        $path = $this->sanitizePath($path);
+        $targetPath = $this->resolveRequestPath($path, true);
 
-        $stream = explode('://', $path);
-        $scheme = $stream[0];
-
-        $isStream = $locator->schemeExists($scheme);
-        if ($isStream) {
-            $targetPath = $locator->findResource($path, true, true);
-        } else {
-            $targetPath = GENESIS_ROOT . '/' . $path;
-            $this->assertWithinRoot($targetPath);
-        }
-
-        if (!is_string($targetPath) || $targetPath === '') {
-            throw new \RuntimeException('File not found.', 404);
+        if (!is_file($targetPath) || PathGuard::isForbiddenFile($targetPath)) {
+            throw new \RuntimeException('Access denied.', 403);
         }
 
         $file = File::instance($targetPath);
@@ -670,50 +708,109 @@ class Filepicker extends JsonController
         }
         $file->free();
 
-        return new JsonResponse(['success', 'File deleted: ' . $targetPath]);
+        // Do not disclose the absolute path.
+        return new JsonResponse(['success', 'File deleted: ' . Genesis::basename($targetPath)]);
     }
 
     /**
-     * Reject directory traversal / null-byte injection in a client-supplied filepicker path.
+     * Site root that relative (non-stream) picker paths are resolved against.
      *
-     * This does not by itself guarantee containment (symlinks can still point outside the
-     * root), which is why non-stream callers additionally run the result through
-     * {@see assertWithinRoot()} once the final filesystem path has been built.
+     * @return string
+     */
+    protected function getSiteRoot(): string
+    {
+        return GENESIS_ROOT;
+    }
+
+    /**
+     * @param string $tmpName
+     * @return bool
+     */
+    protected function isUploadedFile(string $tmpName): bool
+    {
+        return is_uploaded_file($tmpName);
+    }
+
+    /**
+     * Resolves a client-supplied path (stream or relative to the site root) to an existing file or
+     * folder inside the allowed read (or write) roots. Symbolic links are resolved first.
      *
      * @param string $path
+     * @param bool $write
      * @return string
      */
-    protected function sanitizePath(string $path): string
+    protected function resolveRequestPath(string $path, bool $write = false): string
     {
-        $path = str_replace('\\', '/', (string)$path);
+        $path = PathGuard::assertCleanInput($path);
+        $guard = $this->getPathGuard();
 
-        if (strpos($path, "\0") !== false || preg_match('#(^|/)\.\.(/|$)#', $path)) {
-            throw new \RuntimeException('Invalid path.', 400);
+        if (strpos($path, '://') !== false) {
+            /** @var UniformResourceLocator $locator */
+            $locator = $this->container['locator'];
+
+            $scheme = explode('://', $path, 2)[0];
+            if (!in_array($scheme, $write ? static::$writeSchemes : static::$readSchemes, true)) {
+                throw new \RuntimeException('Access denied.', 403);
+            }
+
+            $resolved = $locator->findResource($path, true);
+            if (!is_string($resolved) || $resolved === '') {
+                throw new \RuntimeException('File not found.', 404);
+            }
+
+            return $guard->resolveExisting($resolved, $write);
         }
 
-        return $path;
+        return $guard->resolveExisting(rtrim($this->getSiteRoot(), '/\\') . '/' . ltrim($path, '/'), $write);
     }
 
     /**
-     * Verify that a resolved filesystem path is actually contained within GENESIS_ROOT.
+     * Folders the picker may read (assets) and write (media, theme images and custom files).
      *
-     * @param string $targetPath
-     * @return string
+     * @return array{read:string[],write:string[]}
      */
-    protected function assertWithinRoot(string $targetPath): string
+    protected function getGuardRoots(): array
     {
-        $root = realpath(GENESIS_ROOT);
-        $real = realpath($targetPath);
+        /** @var UniformResourceLocator $locator */
+        $locator = $this->container['locator'];
 
-        // Not everything we check exists yet (e.g. an upload directory about to be created),
-        // so fall back to the un-resolved path; sanitizePath() has already ruled out '..'.
-        $check = $real !== false ? $real : $targetPath;
+        $roots = ['read' => [], 'write' => []];
+        $resources = [
+            'genesis-media://' => 'write',
+            'genesis-theme://images' => 'write',
+            'genesis-theme://custom' => 'write',
+            'genesis-assets://' => 'read',
+        ];
 
-        if ($root === false || strpos($check, $root) !== 0) {
-            throw new \RuntimeException('Invalid path.', 400);
+        foreach ($resources as $uri => $type) {
+            try {
+                foreach ($locator->findResources($uri, true, true) as $path) {
+                    $roots[$type][] = $path;
+                }
+            } catch (\Exception $e) {
+                // Missing stream.
+            }
         }
 
-        return $targetPath;
+        if (isset($this->container['theme.path'])) {
+            $roots['write'][] = $this->container['theme.path'] . '/images';
+            $roots['write'][] = $this->container['theme.path'] . '/custom';
+        }
+
+        return $roots;
+    }
+
+    /**
+     * @return PathGuard
+     */
+    protected function getPathGuard(): PathGuard
+    {
+        if (!$this->pathGuard) {
+            $roots = $this->getGuardRoots();
+            $this->pathGuard = new PathGuard($this->getSiteRoot(), $roots['read'], $roots['write']);
+        }
+
+        return $this->pathGuard;
     }
 
     /**

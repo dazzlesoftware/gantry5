@@ -42,7 +42,7 @@ layout:
       -
         'aboveleft 1': {  }
       -
-        'abovemain 11':
+        'abovemain 10':
           -
             - simplecontent-5468
       -
@@ -52,7 +52,7 @@ layout:
       -
         'sidebar 1': {  }
       -
-        'mainbar 11':
+        'mainbar 10':
           -
             - custom-9195
           -
@@ -86,7 +86,7 @@ layout:
       -
         'showcaseleft 1': {  }
       -
-        'showcasemain 11':
+        'showcasemain 10':
           -
             - custom-6133
       -
@@ -96,7 +96,7 @@ layout:
       -
         'slideshowleft 4': {  }
       -
-        'slideshowmain 5': {  }
+        'slideshowmain 4': {  }
       -
         'slideshowright 4': {  }
   /container-utility/:
@@ -112,7 +112,7 @@ layout:
             - 'custom-4334 6'
             - 'custom-3488 6'
       -
-        'utilitymain 5':
+        'utilitymain 4':
           -
             - custom-9921
           -

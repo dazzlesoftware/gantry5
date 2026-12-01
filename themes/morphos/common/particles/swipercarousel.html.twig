@@ -8,11 +8,11 @@
         {% for item in particle.items %}
             {% if item.videothumb %}
                 <style>
-                    #g-swipercarousel-{{ id }} #video-item-{{ loop.index }} .swiper-video-tn {
+                    #g-swipercarousel-{{ id }} #video-item-{{ id }}-{{ loop.index }} .swiper-video-tn {
                         background: url('{{ url(item.videothumb)|e }}') !important;
                         background-size: cover !important;
                     }
-                    #g-swipercarousel-{{ id }} #video-item-{{ loop.index }} .swiper-video-tn img {
+                    #g-swipercarousel-{{ id }} #video-item-{{ id }}-{{ loop.index }} .swiper-video-tn img {
                         opacity: 0;
                     }
                 </style>

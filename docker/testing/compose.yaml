@@ -1,0 +1,144 @@
+# Genesis end-to-end test environments (Joomla 5, WordPress 6, Grav 1.7).
+#
+# TEST ONLY. Every port is published on 127.0.0.1 only, no service has a restart policy,
+# and every volume is disposable. Credentials below are fixed test values, never real ones.
+#
+#   docker compose -f docker/testing/compose.yaml up -d --wait     # start (normally done by bin/e2e)
+#   docker compose -f docker/testing/compose.yaml down -v          # stop and delete all test data
+#
+# Built packages are mounted read-only from ../../dist (see tests/e2e/README.md).
+
+name: genesis-e2e
+
+x-db-env: &db-env
+  MARIADB_ROOT_PASSWORD: e2e-root-test-only
+  MARIADB_USER: e2e
+  MARIADB_PASSWORD: e2e-test-only
+
+x-db-health: &db-health
+  test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+  interval: 3s
+  timeout: 5s
+  retries: 60
+
+services:
+  joomla-db:
+    image: mariadb:11.4
+    restart: "no"
+    environment:
+      <<: *db-env
+      MARIADB_DATABASE: joomla
+    volumes:
+      - joomla-db:/var/lib/mysql
+    healthcheck: *db-health
+
+  joomla:
+    image: joomla:5-php8.3-apache
+    restart: "no"
+    depends_on:
+      joomla-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18081:80"
+    environment:
+      JOOMLA_DB_HOST: joomla-db
+      JOOMLA_DB_USER: e2e
+      JOOMLA_DB_PASSWORD: e2e-test-only
+      JOOMLA_DB_NAME: joomla
+      JOOMLA_DB_TYPE: mysqli
+      JOOMLA_DB_PREFIX: e2e_
+      # Automatic installation by the image entrypoint (installation/joomla.php install).
+      JOOMLA_SITE_NAME: Genesis E2E Joomla
+      JOOMLA_ADMIN_USER: E2E Admin
+      JOOMLA_ADMIN_USERNAME: e2eadmin
+      JOOMLA_ADMIN_PASSWORD: Genesis-E2E-Test-2026
+      JOOMLA_ADMIN_EMAIL: e2eadmin@example.test
+    volumes:
+      - joomla-html:/var/www/html
+      - ../../dist:/packages:ro
+      - ./provision:/provision:ro
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /var/www/html/configuration.php && test ! -d /var/www/html/installation && curl -fsS -o /dev/null http://localhost/"]
+      interval: 3s
+      timeout: 10s
+      retries: 100
+
+  wordpress-db:
+    image: mariadb:11.4
+    restart: "no"
+    environment:
+      <<: *db-env
+      MARIADB_DATABASE: wordpress
+    volumes:
+      - wordpress-db:/var/lib/mysql
+    healthcheck: *db-health
+
+  wordpress:
+    image: wordpress:6-php8.3-apache
+    restart: "no"
+    depends_on:
+      wordpress-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18082:80"
+    environment:
+      WORDPRESS_DB_HOST: wordpress-db
+      WORDPRESS_DB_USER: e2e
+      WORDPRESS_DB_PASSWORD: e2e-test-only
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_TABLE_PREFIX: e2e_
+    volumes:
+      - wordpress-html:/var/www/html
+      - ../../dist:/packages:ro
+      - ./provision:/provision:ro
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /var/www/html/wp-config.php && curl -sS -o /dev/null http://localhost/"]
+      interval: 3s
+      timeout: 10s
+      retries: 100
+
+  # WP-CLI, used only by the provisioning step: docker compose run --rm wpcli ...
+  wpcli:
+    image: wordpress:cli-php8.3
+    restart: "no"
+    profiles: ["tools"]
+    user: "33:33"
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: wordpress-db
+      WORDPRESS_DB_USER: e2e
+      WORDPRESS_DB_PASSWORD: e2e-test-only
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_TABLE_PREFIX: e2e_
+      HOME: /tmp
+    volumes:
+      - wordpress-html:/var/www/html
+      - ../../dist:/packages:ro
+      - ./provision:/provision:ro
+    entrypoint: ["sh", "/provision/wordpress.sh"]
+
+  grav:
+    build:
+      context: ./grav
+    image: genesis-e2e-grav:1.7.53.12
+    restart: "no"
+    ports:
+      - "127.0.0.1:18083:80"
+    volumes:
+      - grav-html:/var/www/html
+      - ../../dist:/packages:ro
+      - ./provision:/provision:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sS -o /dev/null http://localhost/ || true"]
+      interval: 3s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  joomla-db:
+  joomla-html:
+  wordpress-db:
+  wordpress-html:
+  grav-html:

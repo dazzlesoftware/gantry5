@@ -326,6 +326,25 @@ class Platform extends BasePlatform
     }
 
     /**
+     * Detailed error pages: logged-in Grav administrators only.
+     */
+    public function canViewErrorDetails(): bool
+    {
+        try {
+            $grav = Grav::instance();
+            if (!isset($grav['user'])) {
+                return false;
+            }
+            /** @var UserInterface $user */
+            $user = $grav['user'];
+
+            return !empty($user->authenticated) && ($user->authorize('admin.super') || $user->authorize('admin.login'));
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    /**
      * @param string $action
      * @param int|string|null $id
      * @return bool

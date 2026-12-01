@@ -22,7 +22,7 @@ use Genesis\Component\Response\JsonResponse;
 class Changelog extends JsonController
 {
     /** @var string */
-    protected string $url = 'https://raw.githubusercontent.com/genesis/genesis';
+    protected string $url = 'https://raw.githubusercontent.com/dazzlesoftware/genesis';
     /** @var string */
     protected string $fullurl = 'https://github.com/dazzlesoftware/genesis/blob/develop';
     /** @var string */
@@ -45,7 +45,10 @@ class Changelog extends JsonController
      */
     public function index(): JsonResponse
     {
-        $version = $this->request->post['version'];
+        $version = (string) $this->request->post['version'];
+        if ($version === '') {
+            throw new \RuntimeException('Version not given', 400);
+        }
         $lookup = $version;
 
         if ($version === '@version@') {
@@ -62,7 +65,8 @@ class Changelog extends JsonController
         $changelog = RemoteResponse::get($url);
 
         if ($changelog) {
-            $found = preg_match("/(#\\s" . $lookup . ".+?\\n.*?)(?=\\n{1,}#|$)/uis", $changelog, $changelog);
+            // The section of the version: up to the next version heading ("# x.y.z"), with its subsections ("## ...").
+            $found = preg_match("/(#\\s" . preg_quote((string) $lookup, '/') . ".+?\\n.*?)(?=\\n+#\\s|$)/uis", $changelog, $changelog);
 
             if ($found) {
                 $changelog = \Parsedown::instance()->parse($changelog[0]);

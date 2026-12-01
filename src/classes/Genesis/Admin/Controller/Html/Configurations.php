@@ -98,8 +98,10 @@ class Configurations extends HtmlController
         /** @var OutlinesObject $outlines */
         $outlines = $this->container['outlines'];
         $title = (string) $this->request->post['title'];
+        // The outline form posts the name of a layout preset. A posted array is not a preset:
+        // used as the layout structure, it broke the layout ("Attempt to read property on string").
         $preset = $this->request->post['preset'];
-        if (!is_array($preset) && !is_string($preset)) {
+        if (!is_string($preset)) {
             $preset = null;
         }
 

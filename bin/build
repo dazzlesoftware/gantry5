@@ -99,6 +99,26 @@ if (!extension_loaded('zip')) {
     }
 }
 
+// Packages copy the platforms' vendor folders as they are: refuse to package development
+// dependencies (PHPUnit and its libraries in a web-reachable plugin folder). `composer build-dev`
+// and `composer build-prod` install without them first (bin/composer-install: --no-dev).
+$devVendors = [];
+foreach (glob("{$base}/platforms/*/*/vendor/composer/installed.json") ?: [] as $installed) {
+    $data = json_decode((string) file_get_contents($installed), true);
+    $vendor = dirname($installed, 2);
+    foreach ((array) ($data['dev-package-names'] ?? []) as $package) {
+        if (is_dir("{$vendor}/{$package}")) {
+            $devVendors[] = substr(str_replace('\\', '/', $vendor), strlen(str_replace('\\', '/', $base)) + 1);
+            break;
+        }
+    }
+}
+if ($devVendors) {
+    fwrite(STDERR, "These vendor folders have development dependencies installed:\n  " . implode("\n  ", $devVendors)
+        . "\nRun `composer build-dev` (or `php bin/composer-install` first) so packages do not ship them.\n");
+    exit(1);
+}
+
 $escapedArgs = array_map('escapeshellarg', $argv);
 $command = $phpCommand . ' vendor/bin/phing ' . implode(' ', $escapedArgs);
 if (false === system($command, $result) || $result) {

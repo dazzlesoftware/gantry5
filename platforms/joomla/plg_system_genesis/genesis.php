@@ -23,7 +23,9 @@ use Joomla\CMS\Table\Extension;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Registry\Registry;
+use Joomla\Event\EventInterface;
 use Joomla\Event\SubscriberInterface;
+use Joomla\CMS\Event\Result\ResultAwareInterface;
 use Genesis\Loader;
 use Genesis\Component\Config\Config;
 use Genesis\Component\File\CompiledYamlFile;
@@ -128,20 +130,52 @@ class plgSystemGenesis extends CMSPlugin implements SubscriberInterface
         $this->onContentBeforeSave($event->getContext(), $event->getItem(), $event->getIsNew(), $event->getData());
     }
 
-    public function handleExtensionBeforeSave(Model\BeforeSaveEvent $event): void
+    // The onExtension* events arrive either as typed model events or, from Joomla's com_templates StyleModel
+    // (save, duplicate, delete of template styles = Genesis outlines), as legacy generic events with positional
+    // arguments (CMSApplication::triggerEvent()). Accept both.
+    public function handleExtensionBeforeSave(EventInterface $event): void
     {
-        $this->onExtensionBeforeSave($event->getContext(), $event->getItem(), $event->getIsNew());
+        $this->onExtensionBeforeSave(
+            (string) $this->eventArgument($event, 'context', 0),
+            $this->eventArgument($event, 'subject', 1),
+            (bool) $this->eventArgument($event, 'isNew', 2)
+        );
     }
 
-    public function handleExtensionAfterSave(Model\AfterSaveEvent $event): void
+    public function handleExtensionAfterSave(EventInterface $event): void
     {
-        $this->onExtensionAfterSave($event->getContext(), $event->getItem(), $event->getIsNew());
+        $this->onExtensionAfterSave(
+            (string) $this->eventArgument($event, 'context', 0),
+            $this->eventArgument($event, 'subject', 1),
+            (bool) $this->eventArgument($event, 'isNew', 2)
+        );
     }
 
-    public function handleExtensionBeforeDelete(Model\BeforeDeleteEvent $event): void
+    public function handleExtensionBeforeDelete(EventInterface $event): void
     {
-        $result = $this->onExtensionBeforeDelete($event->getContext(), $event->getItem());
-        $event->addResult($result);
+        $result = $this->onExtensionBeforeDelete(
+            (string) $this->eventArgument($event, 'context', 0),
+            $this->eventArgument($event, 'subject', 1)
+        );
+
+        if ($event instanceof ResultAwareInterface) {
+            $event->addResult($result);
+        } else {
+            // Legacy event: CMSApplication::triggerEvent() returns the "result" argument.
+            $results = $event->getArgument('result') ?: [];
+            $results[] = $result;
+            $event->setArgument('result', $results);
+        }
+    }
+
+    /**
+     * Named argument of a typed event, or positional argument of a legacy event.
+     */
+    private function eventArgument(EventInterface $event, string $name, int $position): mixed
+    {
+        $arguments = $event->getArguments();
+
+        return array_key_exists($name, $arguments) ? $arguments[$name] : ($arguments[$position] ?? null);
     }
 
     public function handleContentPrepareData(Model\PrepareDataEvent $event): void
@@ -698,7 +732,7 @@ class plgSystemGenesis extends CMSPlugin implements SubscriberInterface
         $outlines = $genesis['outlines'];
 
         try {
-            $outlines->delete($table->id, false);
+            $outlines->delete((string) $table->id, false);
         } catch (Exception $e) {
             $this->getApplication()->enqueueMessage($e->getMessage(), 'error');
             return false;

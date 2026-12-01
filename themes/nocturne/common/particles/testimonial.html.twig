@@ -22,7 +22,7 @@
         {% if testimonial.img or testimonial.author or testimonial.company %}
         <div class="g-testimonial-author-container">
           {% if testimonial.img %}
-          <img class="g-testimonial-author-img" src="{{ url(testimonial.img|e) }}" alt="{{ testimonial.author|e }}">
+          <img class="g-testimonial-author-img" src="{{ url(testimonial.img)|e }}" alt="{{ testimonial.author|e }}">
           {% endif %}
           
           {% if testimonial.author or testimonial.company %}

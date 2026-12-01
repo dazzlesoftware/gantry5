@@ -28,7 +28,7 @@
                         {% else %}
                             <div class="hexIn">
                         {% endif %}
-                            <img src="{{ image }}" alt="{{ member.name }}" />
+                            <img src="{{ url(image)|e }}" alt="{{ member.name }}" />
                             <h1>{{ member.name|raw }}</h1>
                             <p>{{ member.role|raw }}</p>
                       {% if member.link %}

@@ -14,6 +14,7 @@ namespace Genesis\Admin\Controller\Html;
 
 use Genesis\Component\Admin\HtmlController;
 use Genesis\Component\Filesystem\Folder;
+use Genesis\Component\Filesystem\PathGuard;
 use Genesis\Framework\Importer;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 use Symfony\Component\Yaml\Yaml;
@@ -38,6 +39,11 @@ class Import extends HtmlController
      */
     public function index(): string
     {
+        // Importing writes outlines and files: same permission as the file manager.
+        if (!$this->authorize('filemanager.manage')) {
+            throw new \RuntimeException('Forbidden', 403);
+        }
+
         return $this->render('@genesis-admin/pages/import/import.html.twig', $this->params);
     }
 
@@ -46,7 +52,14 @@ class Import extends HtmlController
      */
     public function import(): string
     {
-        \check_admin_referer('genesis-layout-manager');
+        if (!$this->authorize('filemanager.manage')) {
+            throw new \RuntimeException('Forbidden', 403);
+        }
+
+        // WordPress nonce; the other platforms' routers check their token for every POST request.
+        if (function_exists('check_admin_referer')) {
+            \check_admin_referer('genesis-layout-manager');
+        }
 
         if (!isset($_FILES['file']) || !is_array($_FILES['file']) || !isset($_FILES['file']['error']) || is_array($_FILES['file']['error'])) {
             throw new \RuntimeException('No file sent', 400);
@@ -73,13 +86,33 @@ class Import extends HtmlController
 
         $filename = $upload['tmp_name'];
 
-        if (!is_uploaded_file($filename)) {
+        if (!$this->isUploadedFile($filename)) {
             throw new \RuntimeException('No file sent', 400);
         }
 
         $zip = new \ZipArchive;
-        if ($zip->open($filename) !== true || !($export = Yaml::parse($zip->getFromName('export.yaml'))) || !isset($export['genesis'])) {
+        if ($zip->open($filename) !== true) {
             throw new \RuntimeException('Uploaded file is not Genesis export file', 400);
+        }
+
+        $manifest = $zip->getFromName('export.yaml');
+        try {
+            $export = is_string($manifest) ? Yaml::parse($manifest) : null;
+        } catch (\Exception $e) {
+            $export = null;
+        }
+        if (!is_array($export) || !isset($export['genesis'])) {
+            $zip->close();
+            throw new \RuntimeException('Uploaded file is not Genesis export file', 400);
+        }
+
+        // Reject entries that would be extracted outside the import folder (absolute paths,
+        // drive letters, '..' segments, NUL bytes) before anything is written.
+        try {
+            PathGuard::assertSafeArchive($zip);
+        } catch (\RuntimeException $e) {
+            $zip->close();
+            throw $e;
         }
 
         /** @var UniformResourceLocator $locator */
@@ -101,5 +134,14 @@ class Import extends HtmlController
         $this->params['success'] = true;
 
         return $this->render('@genesis-admin/pages/import/import.html.twig', $this->params);
+    }
+
+    /**
+     * @param string $filename
+     * @return bool
+     */
+    protected function isUploadedFile(string $filename): bool
+    {
+        return is_uploaded_file($filename);
     }
 }

@@ -91,7 +91,12 @@ final class PhpSyntaxTest extends TestCase
     {
         $files = [];
         foreach (['src', 'platforms', 'engines', 'themes', 'bin', 'tests'] as $folder) {
-            $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root . '/' . $folder, \FilesystemIterator::SKIP_DOTS));
+            // Pruned while walking: temporary test sites (tests/.sites, compiled templates of running
+            // tests) appear and disappear while other test runs are going.
+            $iterator = new \RecursiveIteratorIterator(new \RecursiveCallbackFilterIterator(
+                new \RecursiveDirectoryIterator($root . '/' . $folder, \FilesystemIterator::SKIP_DOTS),
+                static fn (\SplFileInfo $file): bool => !$file->isDir() || !in_array($file->getFilename(), ['.sites', 'node_modules', '.git'], true)
+            ));
             foreach ($iterator as $file) {
                 $path = str_replace('\\', '/', $file->getPathname());
                 // Third-party code, build output and git-ignored build copies are not ours to lint.

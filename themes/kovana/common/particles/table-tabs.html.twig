@@ -8,7 +8,7 @@
 
                 <div class="g-table-tabs-container">
                     {% for league in particle.leagues %}
-                        <a class="g-table-tabs-league-title tab-link {% if loop.index == '1' %}selected{% endif %}" data-tab="tab-{{ loop.index }}">
+                        <a class="g-table-tabs-league-title tab-link {% if loop.index == '1' %}selected{% endif %}" data-tab="tab-{{ id }}-{{ loop.index }}">
                             <span class="g-table-tabs-league-text">{{ league.title }}</span>
                         </a>
                     {% endfor %}
@@ -16,7 +16,7 @@
             </div>
 
             {% for league in particle.leagues %}
-                <div id="tab-{{ loop.index }}" class="g-table-tabs-wrapper {% if loop.index == '1' %}selected{% endif %}">
+                <div id="tab-{{ id }}-{{ loop.index }}" class="g-table-tabs-wrapper {% if loop.index == '1' %}selected{% endif %}">
                     <div class="g-table-tabs-table-description">
                         <span class="g-table-tabs-team-rank">{{ particle.order }}</span>
                         <span class="g-table-tabs-team-name">{{ particle.team_name }}</span>

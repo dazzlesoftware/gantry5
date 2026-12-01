@@ -157,7 +157,7 @@ form:
                       description: Enter slide title
 
                     .subtitle:
-                      type: type.text
+                      type: input.text
                       label: Subtitle
                       description: Enter slide subtitle
 

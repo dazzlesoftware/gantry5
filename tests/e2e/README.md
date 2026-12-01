@@ -1,0 +1,139 @@
+# Genesis end-to-end tests
+
+Playwright (TypeScript) tests that run against real Joomla, WordPress and Grav sites in Docker, with
+Genesis and the **Argon** theme installed from the **built packages** in `dist/` (so packaging is
+tested too). Argon is used because it is the reference theme with Joomla, WordPress and Grav variants.
+
+## Quick start
+
+```bash
+cd tests/e2e && npm install && npx playwright install chromium firefox webkit   # once
+npm run test:e2e                    # or, from the repository root: bin/e2e
+npm run test:e2e -- --build         # rebuild the packages first (composer build-dev, ~13 min)
+```
+
+`npm run test:e2e` (= `node tests/e2e/scripts/run.mjs`, also `bin/e2e`):
+
+1. checks that `dist/{joomla,wordpress,grav}-pkg_genesis_develop.zip` and the `*-tpl_argon_develop.zip`
+   packages exist (`--build` runs the equivalent of `composer build-dev` first: `bin/composer-install` with `--no-dev`, then
+   `bin/build dev`, called as `php bin/composer-install && php bin/build dev` because Composer on Windows
+   cannot execute the extensionless scripts; `bin/build` refuses vendor folders with development dependencies);
+2. recreates the environments: `docker compose -f docker/testing/compose.yaml down -v`, then `up -d --build --wait`;
+3. provisions them (`docker/testing/provision/*.sh`);
+4. runs Playwright in two phases: **readonly** (everything not tagged `@mutating`, 4 workers) and
+   **mutating** (`@mutating` admin changes, 1 worker, after the read-only phase so screenshots are taken
+   on pristine sites);
+5. copies container and CMS logs to `artifacts/logs/` and prints per-project pass/fail/skip counts;
+6. **stops and deletes the environments** (`docker compose down -v`).
+
+Options: `--keep` (leave the environments running), `--only-env` (start + provision, no tests),
+`--skip-env` (test already running environments), `--update-baselines` (create *missing* screenshots),
+`-- <playwright args>` (passed to both phases). Filters: `E2E_PLATFORMS=grav`, `E2E_BROWSERS=chromium,webkit`,
+`E2E_VIEWPORTS=desktop`, `E2E_WORKERS=2`.
+
+Stop leftover environments at any time:
+
+```bash
+docker compose -f docker/testing/compose.yaml down -v
+```
+
+## Environments (docker/testing/compose.yaml)
+
+| Site | URL (127.0.0.1 only) | Stack | Admin |
+| --- | --- | --- | --- |
+| Joomla | http://127.0.0.1:18081 | `joomla:5-php8.3-apache` (5.4.x) + `mariadb:11.4` | `/administrator/` |
+| WordPress | http://127.0.0.1:18082 | `wordpress:6-php8.3-apache` (6.9.x) + `mariadb:11.4`, WP-CLI `wordpress:cli-php8.3` | `/wp-admin/` |
+| Grav | http://127.0.0.1:18083 | `php:8.3-apache` + Grav **1.7.53.12** with Admin (`docker/testing/grav/Dockerfile`) | `/admin` |
+
+Workstation rules honoured by the setup: every port is published on `127.0.0.1` only, no service has a
+restart policy, volumes are disposable (`down -v`), nothing is installed as a service or scheduled task,
+and no existing local site or database is touched.
+
+Grav is pinned to 1.7 because Genesis targets Grav 1.7 (`platforms/grav/genesis/blueprints.yaml`).
+
+### Test credentials (TEST ONLY, fixed values)
+
+| | Value |
+| --- | --- |
+| CMS admin user (all three sites) | `e2eadmin` / `Genesis-E2E-Test-2026` (`e2eadmin@example.test`) |
+| MariaDB (Joomla, WordPress) | user `e2e` / `e2e-test-only`, root `e2e-root-test-only` |
+
+They exist only inside the throw-away containers. Never reuse them anywhere else.
+
+### Deterministic content (docker/testing/provision)
+
+- **Joomla** (`joomla.sh`): the image's entrypoint installs Joomla (`installation/joomla.php install`);
+  the script installs `joomla-pkg_genesis` and `joomla-tpl_argon` with `cli/joomla.php extension:install`,
+  makes the Argon style the default site template, creates 3 featured articles (Web Services API, dates
+  fixed to 2026-01-01) and 3 *Main Menu* items assigned to the Argon style (`joomla-menu.php`), and hides
+  article hit counters (they change on every visit and would break the screenshots).
+- **WordPress** (`wordpress.sh`, WP-CLI): installs WordPress, removes sample content, installs the
+  Genesis plugin and the `wp_argon` theme, creates Home/About/Blog pages + 3 posts (fixed dates), a static
+  front page and a *Main Menu*.
+- **Grav** (`grav.sh`): copies Grav, unzips the Genesis plugin and the Argon theme, writes
+  `system.yaml`/`site.yaml`, creates 4 pages and the admin user with `bin/plugin login new-user`.
+  Admin notifications/news feeds are disabled so the browser makes no external requests.
+
+## Projects: platform x browser x viewport
+
+`<platform>-<browser>-<viewport>`, e.g. `joomla-chromium-desktop`, `grav-webkit-mobile` (27 projects).
+
+- Browsers: Chromium, Firefox, WebKit (Playwright builds).
+- Viewports: desktop 1440x900, tablet 768x1024, mobile 390x844 (touch; `isMobile` on Chromium/WebKit,
+  Firefox does not support `isMobile` and runs the same size with touch).
+- `specs/frontend.spec.ts` runs in all projects; `specs/admin*.spec.ts` run at the desktop viewport only.
+
+## What is tested
+
+| Spec | Checks |
+| --- | --- |
+| `frontend.spec.ts` (home + a content page) | HTTP 200 and fixture text; Genesis Core CSS + theme CSS loaded; Bootstrap CSS active (`--bs-blue`, `.d-none`); Bootstrap 5.3 JS available (`window.bootstrap.Offcanvas.VERSION`); no horizontal overflow; exactly one navigation mode per viewport (desktop menu, or offcanvas toggle that opens a Bootstrap offcanvas containing the menu); axe-core scan; `toHaveScreenshot` full page |
+| `admin.spec.ts` | login, wrong password rejected; Genesis admin: default theme + outline navigation, themes list, layout manager, styles, page settings, particle defaults, outlines, menu editor, about; axe-core scan of the Genesis admin |
+| `admin-mutations.spec.ts` (`@mutating`) | outline create / duplicate / delete (persisted after reload); layout manager drag & drop of a particle, save, order persisted after reload; assignments toggle + save + reload; particle setting (copyright owner) edit + save, persisted after reload and shown on the frontend; styles colour change + save, persisted and applied on the frontend (computed style). Everything changed is restored / deleted. |
+
+Every test also fails on (`support/diagnostics.ts`): console errors, uncaught page errors, failed
+requests (except requests cancelled by a navigation) and HTTP responses >= 400. Every Genesis admin AJAX
+answer seen during a test must be JSON and must not have `success: false`. `KNOWN_ISSUES` in that file is
+the (empty) list of tolerated problems; an entry needs a platform, an exact pattern and a reason.
+
+## Accessibility baseline
+
+`support/a11y-baseline.ts` lists the axe-core (WCAG 2.0/2.1 A + AA) violations that are known and
+tolerated, per platform, area (frontend/admin), rule and node (selector). Anything not listed fails.
+Every entry states where the problem comes from; remove entries as the problems are fixed. The full axe
+result of every scan is attached to the test (`axe-frontend.json` / `axe-admin.json`) in the HTML report.
+
+## Visual baselines
+
+Screenshots live in `specs/__screenshots__/<project>/<page>.png` and are compared with
+`maxDiffPixelRatio: 0.01`, animations disabled, autoplaying Swiper carousels masked.
+
+- A normal run **fails** when a baseline is missing (nothing is accepted silently).
+- `npm run test:e2e -- --update-baselines` writes only the *missing* baselines
+  (`--update-snapshots=missing`); existing baselines are never overwritten by the runner.
+- The committed baselines are **initial baselines** created on 2026-12-01 from the working tree at that
+  time (Windows 11, Playwright 1.65.1). Review them before trusting them; regenerate deliberately
+  (delete the files, run with `--update-baselines`, review the images) when the design changes on purpose.
+- Rendering differs between operating systems; baselines are only comparable on the OS they were made on.
+
+## Known Genesis issues found by the suite (not fixed, tolerated or worked around)
+
+- Accessibility: the logo particle renders `title="" aria-label=""` when the logo text is empty (link
+  without a name), Argon's default social links are icon-only without a name, Argon contenttabs uses an
+  invalid tablist structure, several Genesis admin ARIA / contrast issues. All listed in the a11y baseline.
+- Outlines: the card inserted right after "Create outline" has no Duplicate button until the page is
+  reloaded (`genesis.outlines` is a container *factory*, so the template sees a collection loaded before
+  the new outline existed). The test reloads the list before duplicating.
+- Particle settings in the layout manager: editing a field does not switch its override toggle on; the
+  value is silently not saved unless the toggle is enabled (the test enables it as a user must).
+- Joomla Web Services: `POST /api/index.php/v1/menus/site/items` answers 500 for article menu items in
+  this setup (also with the Genesis plugin disabled), so provisioning uses the Menu table instead.
+
+## Artifacts (git-ignored: `tests/e2e/artifacts/`)
+
+`html-report-readonly/`, `html-report-mutating/` (open with `npx playwright show-report <dir>`),
+`results-*.json`, `junit-*.xml`, `test-results-*/` (traces, screenshots and diffs of failures),
+`logs/` (provisioning output, `compose.log`, Joomla `administrator/logs`, Grav `logs/`).
+
+`node scripts/summarize.mjs artifacts/results-readonly.json artifacts/results-mutating.json --failures`
+prints the per-project counts and the failures again.

@@ -41,6 +41,7 @@ use Symfony\Component\EventDispatcher\EventDispatcher;
 /**
  * Class Genesis
  * @package Genesis\Framework\Base
+ * @phpstan-consistent-constructor Subclasses keep the constructor: instances are created with new static().
  */
 abstract class Genesis extends Container
 {
@@ -75,6 +76,9 @@ abstract class Genesis extends Container
      */
     public static function restart(): static
     {
+        // Layouts and atoms are cached per outline name; a restarted container may be another site or theme.
+        \Genesis\Component\Layout\Layout::reset();
+        \Genesis\Framework\Atoms::reset();
         self::$instance = static::init();
 
         return self::$instance;

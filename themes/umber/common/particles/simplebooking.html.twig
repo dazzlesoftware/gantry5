@@ -76,7 +76,7 @@
             </div>
 
             <div class="g-simplebooking-item-container g-simplebooking-form">
-                <form id="g-simplebooking-submit-{{ id }}" data-simplebooking-token="{{ particle.token }}" action="#" method="post">
+                <form id="g-simplebooking-submit-{{ loop.index }}-{{ id }}" data-simplebooking-token="{{ particle.token }}" action="#" method="post">
                     <div class="g-simplebooking-hidden">
                         <div class="g-simplebooking-buttonback">
                             <label for="g-simplebooking-back-{{ loop.index }}">&nbsp;</label>

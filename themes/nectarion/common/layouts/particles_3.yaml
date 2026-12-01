@@ -53,7 +53,6 @@ layout:
       - - promoimage-3211
       - - stripsslider-3212
       - - teamcarousel-3213
-      - - totop-3214
   offcanvas:
   - - mobile-menu-8876
 structure:
@@ -740,7 +739,7 @@ content:
         name: New item
       enabled: '1'
     block:
-      id: feature-headlines
+      id: feature-headlines-2
       variations: box1
       class: particle-test particle-test-headlines
     title: Headlines — Sidebar
@@ -1237,7 +1236,7 @@ content:
         buttontarget: _self
         name: Item 6
     block:
-      id: bottom-slider
+      id: bottom-slider-2
       variations: nopaddingall
       class: particle-test particle-test-stripsslider
   teamcarousel-3113:
@@ -1394,17 +1393,6 @@ content:
       class: particle-test particle-test-teamcarousel
   totop-3114:
     title: Totop — Mainbar
-    attributes:
-      enabled: true
-      css.class: totop
-      icon: fa fa-star
-      iconposition: before
-      content: <i class="fa fa-fw fa-2x fa-arrow-circle-o-up"></i>
-      title: Nectarion Test Item 1
-    block:
-      class: particle-test particle-test-totop
-  totop-3214:
-    title: Totop — Sidebar
     attributes:
       enabled: true
       css.class: totop
@@ -1698,7 +1686,7 @@ content:
         name: New item
       enabled: '1'
     block:
-      id: feature-headlines
+      id: feature-headlines-3
       variations: box1
       class: particle-test particle-test-headlines
     title: Headlines — Feature

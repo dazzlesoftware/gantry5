@@ -1,0 +1,20 @@
+{
+  "name": "genesis-e2e",
+  "private": true,
+  "description": "Genesis end-to-end tests (Playwright) against Docker test environments",
+  "type": "module",
+  "scripts": {
+    "test:e2e": "node scripts/run.mjs",
+    "env:up": "node scripts/run.mjs --only-env",
+    "env:down": "docker compose -f ../../docker/testing/compose.yaml down -v",
+    "test": "playwright test",
+    "report": "playwright show-report artifacts/html-report",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

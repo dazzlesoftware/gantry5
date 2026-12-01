@@ -163,7 +163,8 @@ dom.ready(function() {
                         targetEvents: false,
                         delay: 1
                     });
-                    popover.on('hidden.popover', function(instance) {
+                    // Popover events are emitted on the wrapped target element, not the instance.
+                    popover.element.on('hidden.popover', function(instance) {
                         if (instance.$target) { instance.$target.remove(); }
                     });
                 });
@@ -171,7 +172,8 @@ dom.ready(function() {
                 icons.forEach(function(icon) {
                     let iconName = icon.getAttribute('data-g-icon');
 
-                    if (!value.includes(iconName)) { return; }
+                    // Icon names are class lists ("fas fa-home"): every class must be in the stored value.
+                    if (!iconName || !iconName.split(' ').filter(Boolean).every(function(name) { return value.includes(name); })) { return; }
 
                     icon.classList.add('active');
                     value.forEach(function(name) {

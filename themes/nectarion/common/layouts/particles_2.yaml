@@ -601,7 +601,7 @@ content:
         buttonclass: button-3
         name: New item
     block:
-      id: slideshow-slider
+      id: slideshow-slider-2
       class: flush
       variations: center
   featuresslider-2205:
@@ -647,7 +647,7 @@ content:
         buttonclass: button-3
         name: New item
     block:
-      id: slideshow-slider
+      id: slideshow-slider-3
       class: flush
       variations: center
   heading-2106:
@@ -1534,7 +1534,7 @@ content:
         buttonclass: button-3
         name: New item
     block:
-      id: slideshow-slider
+      id: slideshow-slider-4
       class: flush
       variations: center
   heading-2403:

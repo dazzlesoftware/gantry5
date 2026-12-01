@@ -253,7 +253,7 @@ content:
       title: 'Inside Verbatim'
       items:
         -
-          title: 'Genesis<span class="hidden-tablet"> Framework'
+          title: 'Genesis<span class="hidden-tablet"> Framework</span>'
           type: link
           link: 'https://dazzlecms.org/'
           target: _blank
@@ -281,7 +281,7 @@ content:
           class: ''
           name: 'Module Positions'
         -
-          title: '<span class="hidden-tablet">Custom </span>Typography</a>'
+          title: '<span class="hidden-tablet">Custom </span>Typography'
           type: link
           link: features/typography
           target: _self
@@ -528,7 +528,7 @@ content:
       title: 'Inside Verbatim'
       items:
         -
-          title: 'Genesis<span class="hidden-tablet"> Framework'
+          title: 'Genesis<span class="hidden-tablet"> Framework</span>'
           type: link
           link: 'https://dazzlecms.org/'
           target: _blank
@@ -556,7 +556,7 @@ content:
           class: ''
           name: 'Module Positions'
         -
-          title: '<span class="hidden-tablet">Custom </span>Typography</a>'
+          title: '<span class="hidden-tablet">Custom </span>Typography'
           type: link
           link: features/typography
           target: _self

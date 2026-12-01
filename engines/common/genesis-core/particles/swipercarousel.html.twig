@@ -2,7 +2,7 @@
 
 {% block particle %}
     {# Manual items or content from the selected content source. #}
-    {% set content_items = genesis.content.items(particle.content, particle.items, {title: 'title', name: 'category.title', image: 'image.src', desc: 'text', link: 'url', linktext: 'readmore'}) %}
+    {% set content_items = genesis.content.items(particle.content, particle.items, {title: 'title', titletext: 'title_text', name: 'category.title', image: 'image.src', desc: 'text', link: 'url', linktext: 'readmore'}) %}
     {% styles %}
         <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
     {% endstyles %}
@@ -52,7 +52,7 @@
                                 <div class="g-swipercarousel-item-img">
                                     <img
                                         src="{{ url(item.image)|e }}"
-                                        alt="{{ item.title|striptags|e }}"
+                                        alt="{{ item.titletext|default(item.title)|striptags|e }}"
                                         loading="{{ loop.first ? 'eager' : 'lazy' }}"
                                         {% if loop.first %}fetchpriority="high"{% endif %}
                                     />

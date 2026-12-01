@@ -1,0 +1,45 @@
+name: End-to-end Tests
+
+# Playwright against Joomla, WordPress and Grav in Docker (docker/testing/compose.yaml; ports bound to
+# 127.0.0.1 of the runner, no restart policy). Long-running: manual and weekly, not on every push.
+# Visual baselines (tests/e2e/specs/__screenshots__) were made on Windows: font rendering differs on
+# Linux, so the first run here needs Linux baselines made with `bin/e2e --update-baselines`, reviewed
+# and committed (see tests/e2e/README.md, baselines policy).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.3
+          extensions: zip, gd
+          tools: composer:v2
+          coverage: none
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.0
+      - name: Build Genesis packages (no development dependencies)
+        run: composer build-dev
+      - name: Install Playwright
+        working-directory: tests/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Run end-to-end tests
+        run: bin/e2e
+      - name: Upload artifacts (reports, traces, logs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-artifacts
+          path: tests/e2e/artifacts
+          retention-days: 14

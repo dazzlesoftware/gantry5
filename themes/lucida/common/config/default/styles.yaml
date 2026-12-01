@@ -26,19 +26,19 @@ preset1:
       family-default: 'ptserif, Helvetica, Tahoma, Geneva, Arial, sans-serif'
     top:
       background: '#000000'
-      text-color: '#FFFFFF;'
+      text-color: '#FFFFFF'
     navigation:
       background: '#000000'
-      text-color: '#FFFFFF;'
+      text-color: '#FFFFFF'
     slideshow:
       background: '#000000'
-      text-color: '#FFFFFF;'
+      text-color: '#FFFFFF'
     header:
       background: '#FFFFFF'
       text-color: '#000000'
     above:
       background: '#000000'
-      text-color: '#FFFFFF;'
+      text-color: '#FFFFFF'
     feature:
       background: '#FFFFFF'
       background-image: 'genesis-media://backgrounds/feature/bg-01.jpg'
@@ -60,7 +60,7 @@ preset1:
       text-color: '#000000'
     bottom:
       background: '#000000'
-      text-color: '#FFFFFF;'
+      text-color: '#FFFFFF'
     footer:
       background: '#000000'
       text-color: '#666666'

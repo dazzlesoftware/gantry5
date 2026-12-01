@@ -182,7 +182,7 @@ form:
                     bottom: Bottom
 
                 .main_title:
-                  type: type.text
+                  type: input.text
                   label: Main Title
                   description: Enter Slide Main Title
 
@@ -214,7 +214,7 @@ form:
                   placeholder: Pick an image
 
                 .author_text:
-                  type: type.text
+                  type: input.text
                   label: Author Text
                   default: Enter author text.
                   description: Enter author name.

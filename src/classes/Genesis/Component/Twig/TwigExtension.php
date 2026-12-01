@@ -274,9 +274,10 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
      * @param  string  $str
      * @return string
      */
-    public function fieldNameFilter(string $str): string
+    public function fieldNameFilter(?string $str): string
     {
-        $path = explode('.', $str);
+        // Empty optional values arrive as null from templates.
+        $path = explode('.', (string) $str);
 
         return array_shift($path) . ($path ? '[' . implode('][', $path) . ']' : '');
     }
@@ -287,8 +288,9 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
      * @param string $str
      * @return string
      */
-    public function transKeyFilter(string $str): string
+    public function transKeyFilter(?string $str): string
     {
+        $str = (string) $str;
         $params = \func_get_args();
         array_shift($params);
 
@@ -305,18 +307,18 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
      * @param  string  $str
      * @return string
      */
-    public function transFilter(string $str, mixed ...$arguments): string
+    public function transFilter(?string $str, mixed ...$arguments): string
     {
-        /** @var TranslatorInterface|null $translator */
-        static $translator;
-
-        $params = [$str, ...$arguments];
-
-        if (!$translator) {
-            $translator = self::genesis()['translator'];
+        if ($str === null || $str === '') {
+            return '';
         }
 
-        return $translator->translate(...$params);
+        // Not cached in a static variable: it would keep the translator (and its language)
+        // of the container from before Genesis::restart().
+        /** @var TranslatorInterface $translator */
+        $translator = self::genesis()['translator'];
+
+        return $translator->translate($str, ...$arguments);
     }
 
     /**
@@ -359,6 +361,11 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         $width = $height = null;
         $sizes = ['width' => $width, 'height' => $height];
         $attr = '';
+
+        // Optional images (empty fields) arrive as null: no size.
+        if (!\is_string($src) || $src === '') {
+            return $attrib ? $attr : $sizes;
+        }
 
         if ($remote || @is_file($src)) {
             try {
@@ -482,6 +489,8 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
      */
     public function is_selectedFunc(string|int|float|bool|null $a, string|array|null $b): bool
     {
+        // Booleans compare as 1 and 0, on both sides.
+        $a = \is_bool($a) ? (int) $a : $a;
         $b = (array) $b;
         array_walk(
             $b,
@@ -617,8 +626,13 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
      *                              Use value <= 0 to disable the feature.
      * @return string               Returns modified HTML.
      */
-    public function htmlFilter(string $str, bool $domain = false, ?int $timestamp_age = null): string
+    public function htmlFilter(?string $str, bool $domain = false, ?int $timestamp_age = null): string
     {
+        // Empty optional fields (e.g. the HTML of a Custom HTML particle) arrive as null.
+        if ($str === null || $str === '') {
+            return '';
+        }
+
         $genesis = Genesis::instance();
 
         /** @var Document $document */
@@ -684,7 +698,9 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         $internal = libxml_use_internal_errors(true);
 
         $doc = new \DOMDocument();
-        $doc->loadHTML($html);
+        // Without a declared encoding libxml reads the HTML as ISO-8859-1 and every non-ASCII
+        // character of an inline script or style becomes mojibake. The declaration adds no element.
+        $doc->loadHTML('<?xml encoding="utf-8" ?>' . $html);
         foreach (libxml_get_errors() as $error) {
             $this->dealXmlError($error, $html);
         }
@@ -716,37 +732,40 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
     }
 
     /**
-     * @param string $value
+     * Whether dark text is readable on the given colour (YIQ brightness), for the admin colour picker.
+     * Values that are not a hex or rgb()/rgba() colour (empty, a CSS variable, invalid input
+     * saved in the configuration) count as dark: the picker shows light text.
+     *
+     * @param string|null $value
      * @return bool
      */
-    public function colorContrastFunc(string $value): bool
+    public function colorContrastFunc(?string $value): bool
     {
-        $value = str_replace(' ', '', $value);
-        $rgb = new \stdClass;
+        $value = str_replace(' ', '', (string) $value);
         $opacity = 1;
 
         if (0 !== strpos($value, 'rgb')) {
             $value = str_replace('#', '', $value);
             if (\strlen($value) === 3) {
-                $h0 = str_repeat(substr($value, 0, 1), 2);
-                $h1 = str_repeat(substr($value, 1, 1), 2);
-                $h2 = str_repeat(substr($value, 2, 1), 2);
-                $value = $h0 . $h1 . $h2;
+                $value = $value[0] . $value[0] . $value[1] . $value[1] . $value[2] . $value[2];
+            }
+            if (\strlen($value) < 6 || !ctype_xdigit(substr($value, 0, 6))) {
+                return false;
             }
 
-            $rgb->r = hexdec(substr($value, 0, 2));
-            $rgb->g = hexdec(substr($value, 2, 2));
-            $rgb->b = hexdec(substr($value, 4, 2));
+            $r = hexdec(substr($value, 0, 2));
+            $g = hexdec(substr($value, 2, 2));
+            $b = hexdec(substr($value, 4, 2));
         } else {
-            preg_match("/(\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*(1\\.|0?\\.?[0-9]?+))?/uim", $value, $matches);
-            $rgb->r = $matches[1];
-            $rgb->g = $matches[2];
-            $rgb->b = $matches[3];
+            if (!preg_match("/(\d+),\s*(\d+),\s*(\d+)(?:,\s*(1\.|0?\.?[0-9]?+))?/uim", $value, $matches)) {
+                return false;
+            }
+            [$r, $g, $b] = [(int) $matches[1], (int) $matches[2], (int) $matches[3]];
             $opacity = isset($matches[4]) ? $matches[4] : 1;
-            $opacity = substr($opacity, 0, 1) === '.' ? '0' . $opacity : $opacity;
+            $opacity = substr((string) $opacity, 0, 1) === '.' ? '0' . $opacity : $opacity;
         }
 
-        $yiq = ((($rgb->r * 299) + ($rgb->g * 587) + ($rgb->b * 114)) / 1000) >= 128;
+        $yiq = ((($r * 299) + ($g * 587) + ($b * 114)) / 1000) >= 128;
 
         return $yiq || (!$opacity || (float) $opacity < 0.35);
     }
@@ -823,7 +842,8 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         }
         $period = $periods[$j];
 
-        $difference = round($difference);
+        // An integer: round() returns a float, which is never identical to 1 (always plural).
+        $difference = (int) round($difference);
 
         if ($difference !== 1) {
             $period .= '_PLURAL';

@@ -25,7 +25,7 @@
 		<div id="g-pricingtable-{{ id }}" class="g-pricingtable-container {{ particle.columns|default('g-pricingtable-3-col')|e }}">
 
 			{% for table in particle.tables %}
-				<div class="g-pricingtable-col-item {{ table.color }}{% if table.highlight == 'enabled' %}g-pricingtable-col-item-highlight{% endif %}" id="g-pricingtable-col-item-{{ loop.index }}">
+				<div class="g-pricingtable-col-item {{ table.color }}{% if table.highlight == 'enabled' %}g-pricingtable-col-item-highlight{% endif %}" id="g-pricingtable-col-item-{{ id }}-{{ loop.index }}">
 					<ul class="g-pricingtable {{ table.class|e }}">
 						{% if table.ribbon %}
 							<li class="g-pricingtable-ribbon">{{ table.ribbon|e }}</li>
@@ -51,7 +51,7 @@
 						{% endif %}
 
 						{% if table.price %}
-							<li class="g-pricingtable-price" data-pricingtable-yearly="{{ table.price_yearly|raw }}" data-pricingtable-monthly="{{ table.price|raw }}"><span class="g-pricingtable-price-span">{{ table.price|raw }}</span>
+							<li class="g-pricingtable-price" data-pricingtable-yearly="{{ table.price_yearly|e }}" data-pricingtable-monthly="{{ table.price|e }}"><span class="g-pricingtable-price-span">{{ table.price|raw }}</span>
 								{% if table.period %}
 									<span class="g-pricingtable-period">{{ table.period|raw }}</span>
 								{% endif %}

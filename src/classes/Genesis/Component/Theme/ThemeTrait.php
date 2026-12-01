@@ -38,6 +38,9 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
  */
 trait ThemeTrait
 {
+    /** @var Config|null Style presets of the theme (genesis/presets.yaml). */
+    protected ?Config $stylePresets = null;
+
     use GenesisTrait;
 
     /** @var Layout */
@@ -99,6 +102,8 @@ trait ThemeTrait
 
         $warnings = [];
         foreach ($outlines as $outline => $title) {
+            // Outline ids are array keys: Joomla's numeric ids (template styles) are ints there.
+            $outline = (string) $outline;
             $config = ConfigServiceProvider::load($genesis, $outline);
 
             $compiler->reset()->setConfiguration($outline)->setVariables($config->flatten('styles', '-'));
@@ -302,21 +307,25 @@ trait ThemeTrait
      */
     public function presets(): Config
     {
-        static $presets;
-
-        if (!$presets) {
+        // Per theme object (not a static variable: it outlived Genesis::restart() and other themes).
+        if (!isset($this->stylePresets)) {
             $genesis = static::genesis();
 
             /** @var UniformResourceLocator $locator */
             $locator = $genesis['locator'];
 
+            // Themes without style presets have no genesis/presets.yaml.
             $filename = $locator->findResource('genesis-theme://genesis/presets.yaml');
-            $file = CompiledYamlFile::instance($filename);
-            $presets = new Config((array)$file->content());
-            $file->free();
+            $content = [];
+            if ($filename) {
+                $file = CompiledYamlFile::instance($filename);
+                $content = (array) $file->content();
+                $file->free();
+            }
+            $this->stylePresets = new Config($content);
         }
 
-        return $presets;
+        return $this->stylePresets;
     }
 
     /**

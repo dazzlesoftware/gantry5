@@ -12,20 +12,21 @@ chdir('platforms');
 
 echo "# Running composer update for Grav\n";
 composer_update('grav/genesis', true);
-composer_update('grav/genesis/compat', false);
 
 echo "# Running composer update for Joomla\n";
 composer_update('joomla/lib_genesis', true);
 composer_update('joomla/plg_system_genesis_debugbar', false);
-composer_update('joomla/lib_genesis/compat', false);
 
 echo "# Running composer update for WP\n";
 composer_update('wordpress/genesis', true);
 composer_update('wordpress/genesis_debugbar', false);
-composer_update('wordpress/genesis/compat', false);
 
 function composer_update($folder, $link)
 {
+    if (!is_file($folder . '/composer.json')) {
+        echo "# Skipping {$folder}: no composer.json\n";
+        return;
+    }
     chdir($folder);
     if ($link && !file_exists('src')) {
         $projectRoot = realpath(__DIR__ . '/..');

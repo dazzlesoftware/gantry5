@@ -14,7 +14,8 @@
                 {% if not item.disabled %}
                     <div class="col col-12 col-md-{{ columns|e }} {{ item.class|e }}">
                         <div class="card">
-                            <div class="card-block">
+                            {# card-body: Bootstrap 5 (card-block is Bootstrap 4, kept for theme styles). #}
+                            <div class="card-body card-block">
                                 {% if item.icon %}
                                     <i class="{{ item.icon|e }}" aria-hidden="true"></i>
                                 {% endif %}

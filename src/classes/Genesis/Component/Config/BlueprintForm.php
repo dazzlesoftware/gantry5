@@ -20,6 +20,7 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
  * The Config class contains configuration information.
  *
  * @author Dazzle Software https://dazzlesoftware.org
+ * @phpstan-consistent-constructor Subclasses keep the constructor: instances are created with new static().
  */
 class BlueprintForm extends BaseBlueprintForm
 {
@@ -186,7 +187,8 @@ class BlueprintForm extends BaseBlueprintForm
             $params = [];
         }
 
-        list($o, $f) = explode('::', $function, 2);
+        // "Class::method" or a function name.
+        [$o, $f] = array_pad(explode('::', (string) $function, 2), 2, null);
         if (!$f) {
             if (function_exists($o)) {
                 $data = call_user_func_array($o, $params);

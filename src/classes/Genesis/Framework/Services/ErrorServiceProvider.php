@@ -41,10 +41,34 @@ class ErrorServiceProvider implements ServiceProviderInterface
     }
 
     /**
+     * Detailed error pages (Whoops) are only allowed for logged-in administrators: never for
+     * anonymous visitors, even when the site is in development mode or debugging is on.
+     *
+     * @param Container $container
+     * @return bool
+     */
+    public static function allowed(Container $container): bool
+    {
+        try {
+            /** @var Platform $platform */
+            $platform = $container['platform'];
+
+            return $platform->canViewErrorDetails();
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    /**
      * @param Container $container
      */
     public function register(Container $container): void
     {
+        // Defense in depth: never register the detailed handler for anyone but administrators.
+        if (!static::allowed($container)) {
+            return;
+        }
+
         /** @var UniformResourceLocator $locator */
         $locator = $container['locator'];
 
@@ -57,11 +81,14 @@ class ErrorServiceProvider implements ServiceProviderInterface
 
         $error_page = new PrettyPageHandler();
         $error_page->setPageTitle('Crikey! There was an error...');
-        $error_page->setEditor('sublime');
+        // No editor links: they expose absolute file paths as URLs.
+        $error_page->setEditor(static fn () => false);
         foreach ($locator->findResources('genesis-assets://css/whoops.css') as $path) {
             $error_page->addResourcePath(dirname($path));
         }
         $error_page->addCustomCss('whoops.css');
+
+        static::hideSensitiveData($error_page);
 
         $errors->pushHandler($error_page);
 
@@ -80,6 +107,7 @@ class ErrorServiceProvider implements ServiceProviderInterface
 
         if ($ajaxRequest || $jsonRequest) {
             $json_handler = new JsonResponseHandler();
+            $json_handler->addTraceToOutput(false);
             //$json_handler->setJsonApi(true);
 
             $errors->pushHandler($json_handler);
@@ -91,6 +119,49 @@ class ErrorServiceProvider implements ServiceProviderInterface
 
         if (\GENESIS_DEBUGGER) {
             Debugger::setErrorHandler();
+        }
+    }
+
+    /**
+     * Hides request and environment data on the error page: every superglobal value except a
+     * short list of harmless request details, all cookies, session, POST and uploaded file data,
+     * and the whole environment (database credentials, keys, salts, tokens).
+     *
+     * @param PrettyPageHandler $page
+     */
+    public static function hideSensitiveData(PrettyPageHandler $page): void
+    {
+        $safeServerKeys = [
+            'REQUEST_METHOD', 'REQUEST_URI', 'QUERY_STRING', 'HTTP_HOST', 'HTTP_USER_AGENT', 'HTTP_ACCEPT',
+            'REQUEST_TIME', 'REQUEST_TIME_FLOAT', 'SERVER_PROTOCOL',
+        ];
+
+        // Some hosts (phpBB) replace the superglobals with guarded objects: only real arrays are read.
+        // phpcs:disable WordPress.Security.NonceVerification -- only array keys are read, to hide them.
+        $globals = [
+            '_SERVER' => isset($_SERVER) && is_array($_SERVER) ? $_SERVER : [],
+            '_ENV' => isset($_ENV) && is_array($_ENV) ? $_ENV : [],
+            '_COOKIE' => isset($_COOKIE) && is_array($_COOKIE) ? $_COOKIE : [],
+            '_SESSION' => isset($_SESSION) && is_array($_SESSION) ? $_SESSION : [],
+            '_POST' => isset($_POST) && is_array($_POST) ? $_POST : [],
+            '_FILES' => isset($_FILES) && is_array($_FILES) ? $_FILES : [],
+        ];
+        // phpcs:enable WordPress.Security.NonceVerification
+
+        foreach ($globals as $global => $values) {
+            foreach (array_keys($values) as $key) {
+                if ($global !== '_SERVER' || !in_array($key, $safeServerKeys, true)) {
+                    $page->hideSuperglobalKey($global, $key);
+                }
+            }
+        }
+
+        // Environment variables also show up in $_SERVER on most hosts.
+        foreach (array_keys((array) getenv()) as $key) {
+            $page->hideSuperglobalKey('_ENV', $key);
+            if (!in_array($key, $safeServerKeys, true)) {
+                $page->hideSuperglobalKey('_SERVER', $key);
+            }
         }
     }
 }

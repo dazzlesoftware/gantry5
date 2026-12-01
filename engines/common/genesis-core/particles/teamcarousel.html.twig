@@ -2,7 +2,7 @@
 
 {% block particle %}
     {# Manual members or content from the selected content source. #}
-    {% set content_items = genesis.content.items(particle.content, particle.members, {name: 'title', designation: 'category.title', image: 'image.src', imagealt: 'image.alt', link: 'url'}) %}
+    {% set content_items = genesis.content.items(particle.content, particle.members, {name: 'title', nametext: 'title_text', designation: 'category.title', image: 'image.src', imagealt: 'image.alt', link: 'url'}) %}
     {% do genesis.load('bootstrap.5') %}
     <div class="g-teamcarousel {{ particle.class|e }}" style="--gtc-border-width:{{ particle.borderwidth|default(1)|e('html_attr') }}px;--gtc-border-color:{{ particle.bordercolor|default('#dddddd')|e('html_attr') }};--gtc-border-radius:{{ particle.borderradius|default(0)|e('html_attr') }}px;">
         {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
@@ -13,7 +13,7 @@
                 {% for member in content_items %}{% if not member.disable %}
                     <div class="g-teamcarousel-item">
                         <div class="g-teamcarousel-card">
-                            <div class="g-teamcarousel-image">{% if member.link %}<a href="{{ member.link|e }}" target="{{ member.target|default('_self')|e }}"{% if member.target == '_blank' %} rel="noopener noreferrer"{% endif %}>{% endif %}{% if member.image %}<img src="{{ url(member.image)|e }}" alt="{{ member.imagealt|default(member.name)|e }}" loading="lazy">{% endif %}{% if member.link %}</a>{% endif %}</div>
+                            <div class="g-teamcarousel-image">{% if member.link %}<a href="{{ member.link|e }}" target="{{ member.target|default('_self')|e }}"{% if member.target == '_blank' %} rel="noopener noreferrer"{% endif %}>{% endif %}{% if member.image %}<img src="{{ url(member.image)|e }}" alt="{{ member.imagealt|default(member.nametext|default(member.name|striptags))|e }}" loading="lazy">{% endif %}{% if member.link %}</a>{% endif %}</div>
                             <div class="g-teamcarousel-content"><div class="g-teamcarousel-overlay"></div><div class="g-teamcarousel-content-inner">
                                 {% if member.name %}<h3 class="g-teamcarousel-name">{% if member.link %}<a href="{{ member.link|e }}" target="{{ member.target|default('_self')|e }}"{% if member.target == '_blank' %} rel="noopener noreferrer"{% endif %}>{% endif %}{{ member.name|raw }}{% if member.link %}</a>{% endif %}</h3>{% endif %}
                                 {% if member.designation %}<div class="g-teamcarousel-designation">{{ member.designation|raw }}</div>{% endif %}

@@ -12,7 +12,7 @@
                     {% for item in particle.items %}
                         <li class="g-contenttabs-tab-wrapper">
                             <span class="g-contenttabs-tab-wrapper-head">
-                                <a class="g-contenttabs-tab" href="#g-contenttabs-item-{{ loop.index }}">
+                                <a class="g-contenttabs-tab" href="#g-contenttabs-item-{{ id }}-{{ loop.index }}">
                                     <span class="g-contenttabs-tab-title">{{ item.title|html|raw }}</span>
                                 </a>
                             </span>
@@ -26,7 +26,7 @@
                     {% for item in particle.items %}
                         <li class="g-contenttabs-tab-wrapper">
                             <div class="g-contenttabs-tab-wrapper-body">
-                                <div id="g-contenttabs-item-{{ loop.index }}" class="g-contenttabs-content">
+                                <div id="g-contenttabs-item-{{ id }}-{{ loop.index }}" class="g-contenttabs-content">
                                     {% if item.content %}
                                         <div class="tabs-content">
                                             {{ item.content|html|raw }}
@@ -52,7 +52,7 @@
 {% block javascript_footer %}
 <script>
 (() => {
-    const tabs = document.getElementById('{{ id }}');
+    const tabs = document.getElementById('g-contenttabs-{{ id }}');
     if (!tabs || tabs.dataset.tabsReady) return;
     tabs.dataset.tabsReady = 'true';
     const links = [...tabs.querySelectorAll('.g-contenttabs-tab')];

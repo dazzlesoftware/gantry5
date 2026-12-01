@@ -64,10 +64,13 @@ class Positions extends Collection
                 }
 
                 $name = $info->getBasename('.yaml');
-            $position = (array)CompiledYamlFile::instance($info->getPathname())->content();
+            $file = CompiledYamlFile::instance($info->getPathname());
+            $position = (array)$file->content();
+            // Not kept in memory: positions saved later in the request are read again.
+            $file->free();
 
                 // Only use filesystem position if it it is properly set up.
-            if (!empty($position)) {
+            if ($position !== []) {
                     $positions[$name] = new Position($name, $position);
                 }
             }
@@ -156,6 +159,8 @@ class Positions extends Collection
 
         $position = new Position($name, ['title' => $title]);
         $position->save();
+        // The name is taken now (the next create or duplicate needs another one).
+        $this->items[$name] = $position;
 
         return $name;
     }
@@ -177,6 +182,7 @@ class Positions extends Collection
 
         $position = $this->items[$id];
         $new = $position->duplicate($new);
+        $this->items[$new->name] = $new;
 
         return $new->name;
     }
@@ -196,14 +202,19 @@ class Positions extends Collection
 
         $newId = strtolower(preg_replace('|[^a-z\d_-]|ui', '_', $new));
 
+        if (!$newId) {
+            throw new \RuntimeException('Position needs a name', 400);
+        }
         if (isset($this->items[$newId])) {
             throw new \RuntimeException(sprintf("Renaming Position failed: '%s' already exists.", $newId), 400);
         }
 
-        $position = $this->items[$id];
-        $position->rename($newId);
+        // Position::rename() returns the renamed position (a copy saved under the new name).
+        $renamed = $this->items[$id]->rename($newId);
+        unset($this->items[$id]);
+        $this->items[$renamed->name] = $renamed;
 
-        return $position->name;
+        return $renamed->name;
     }
 
     /**

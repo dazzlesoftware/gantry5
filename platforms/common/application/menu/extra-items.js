@@ -196,7 +196,8 @@ let StepTwo = function(data, content, button) {
                             let element = asElement(menumanager.element),
                                 id = randomID(5),
                                 baseParent = element.closest('[data-mm-base]'),
-                                columnParent = element.closest('[data-mm-id]'),
+                                // the item has a data-mm-id itself: the column is the closest one above it
+                                columnParent = element.parentElement && element.parentElement.closest('[data-mm-id]'),
                                 base = baseParent && baseParent.getAttribute('data-mm-base'),
                                 col = ((columnParent && columnParent.getAttribute('data-mm-id') || '').match(/\d+$/) || [0])[0],
                                 index = directChildren(element.parentElement, '[data-mm-id]').indexOf(element);

@@ -93,7 +93,7 @@ form:
               ajax: true
               fields:
                 .content:
-                    type: input.textarea
+                    type: textarea.textarea
                     label: Testimonial Content
                     description: Add Testimony Content
                 .author:

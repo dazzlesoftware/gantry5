@@ -12,20 +12,21 @@ chdir('platforms');
 
 echo "# Running composer install for Grav\n";
 composer_install('grav/genesis', true);
-composer_install('grav/genesis/compat', false);
 
 echo "# Running composer install for Joomla\n";
 composer_install('joomla/lib_genesis', true);
 composer_install('joomla/plg_system_genesis_debugbar', false);
-composer_install('joomla/lib_genesis/compat', false);
 
 echo "# Running composer install for WP\n";
 composer_install('wordpress/genesis', true);
 composer_install('wordpress/genesis_debugbar', false);
-composer_install('wordpress/genesis/compat', false);
 
 function composer_install($folder, $link)
 {
+    if (!is_file($folder . '/composer.json')) {
+        echo "# Skipping {$folder}: no composer.json\n";
+        return;
+    }
     chdir($folder);
     if ($link && !file_exists('src')) {
         $projectRoot = realpath(__DIR__ . '/..');

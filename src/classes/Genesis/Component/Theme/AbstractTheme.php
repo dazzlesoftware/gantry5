@@ -193,8 +193,9 @@ abstract class AbstractTheme
         $genesis = static::genesis();
         $genesis['streams']->register();
 
-        // Only add error service if development or debug mode has been enabled or user is admin.
-        if (!$genesis['global']->get('production', 0) || $genesis->debug() || $genesis->admin()) {
+        // Only add the detailed error service for logged-in administrators (in debug mode or in
+        // the admin). Never for visitors: development mode (production off) is not enough.
+        if (ErrorServiceProvider::allowed($genesis) && ($genesis->debug() || $genesis->admin())) {
             $genesis->register(new ErrorServiceProvider);
         }
 

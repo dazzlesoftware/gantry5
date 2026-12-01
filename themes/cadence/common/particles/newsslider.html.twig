@@ -14,7 +14,7 @@
         <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
     {% endstyles %}
 
-    <div id="{{ id }}" class="g-newsslider {{ particle.class|e }}" data-newsslider-id="{{ id }}" data-newsslider-rtl="{% if genesis.page.direction == 'rtl' %}true{% else %}false{% endif %}"  {{ attr_extra }}>
+    <div id="{{ id }}" class="g-newsslider {{ particle.class|e }}" data-newsslider-id="{{ id }}" data-newsslider-rtl="{% if genesis.page.direction == 'rtl' %}true{% else %}false{% endif %}"  {{ attr_extra|raw }}>
         <div class="g-newsslider-slides g-swipercarousel swiper" data-newsslider-slides-id="{{ id }}" data-newsslider-autoplay="{{ particle.autoplay }}" data-newsslider-loop="{{ particle.loop }}" data-newsslider-autoplay_interval="{{ particle.autoplay_interval }}"
         data-g-swiper
         data-g-swiper-role="main"

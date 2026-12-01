@@ -32,7 +32,6 @@ layout:
       - - horizontalmenu-4106
       - - imagecontent-4107
       - - infolist-4108
-      - - mobile-menu-4109
       - - pieprogress-4110
       - - simplecounter-4111
       - - swiper-4112
@@ -48,7 +47,6 @@ layout:
       - - horizontalmenu-4206
       - - imagecontent-4207
       - - infolist-4208
-      - - mobile-menu-4209
       - - pieprogress-4210
       - - simplecounter-4211
       - - swiper-4212
@@ -1046,18 +1044,6 @@ content:
         title: Community forum for theme discussion
     block:
       class: particle-test particle-test-infolist
-  mobile-menu-4109:
-    title: Mobile Menu — Mainbar
-    attributes:
-      enabled: true
-    block:
-      class: particle-test particle-test-mobile-menu
-  mobile-menu-4209:
-    title: Mobile Menu — Sidebar
-    attributes:
-      enabled: true
-    block:
-      class: particle-test particle-test-mobile-menu
   pieprogress-4110:
     title: Pieprogress — Mainbar
     attributes:

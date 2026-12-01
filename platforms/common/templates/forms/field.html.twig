@@ -16,6 +16,8 @@
 {% set current_value = (current_value ?? value) -%}
 {% set has_value = current_value is not null -%}
 {% set value = has_value ? current_value : default_value -%}
+{# Required: `required: true` on the field (blueprint convention) or `validate.required` (validation rules). #}
+{% set field = field|merge({'required': field.required ?? field.validate.required ?? false}) -%}
 
 {% block field %}
 {% if not field.isset or value is not null %}
@@ -32,13 +34,13 @@
                 {% block label %}
                     {% if field.description %}
                         {% set description = field.description|trans_key('GENESIS_FORM_FIELD', scope, name, 'DESC') %}
-                        <span data-tip="{{ description|raw }}" data-tip-place="top-right" aria-label="{{ description }}" data-title="{{ description }}">
+                        <span data-tip="{{ description|e('html_attr') }}" data-tip-place="top-right" aria-label="{{ description }}" data-title="{{ description }}">
                             {{ field.label|trans_key('GENESIS_FORM_FIELD', scope, name, 'LABEL') }}
                         </span>
                     {% else %}
                         {{ field.label|trans_key('GENESIS_FORM_FIELD', scope, name, 'LABEL') }}
                     {% endif %}
-                    {{ field.validate.required in ['on', 'true', 1] ? '<span class="required">*</span>' }}
+                    {{ field.required in ['on', 'true', 1] ? '<span class="required">*</span>' }}
                 {% endblock %}
             </span>
             <div class="settings-param-field">

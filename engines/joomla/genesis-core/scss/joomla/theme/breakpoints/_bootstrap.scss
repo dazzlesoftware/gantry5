@@ -116,18 +116,9 @@
 }
 
 @include media-breakpoint-only(md) {
-	.row {
-		margin-left: -20px;
-	}
-	.row:before,
-	.row:after {
-		display: table;
-		line-height: 0;
-		content: "";
-	}
-	.row:after {
-		clear: both;
-	}
+	// The Bootstrap 2 ".row" rules (margin-left: -20px + clearfix pseudo elements) were removed here:
+	// ".row" is the Bootstrap 5 flex row of the Genesis layout, they shifted the page 20px out of the
+	// viewport between 768px and 959px and added the pseudo elements as flex items.
 	[class*="span"] {
 		float: left;
 		min-height: 1px;

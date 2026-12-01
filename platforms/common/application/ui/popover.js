@@ -162,8 +162,11 @@ class Popover {
         if (!this.options.cache || !this._poped) {
             this.setTitle(this.getTitle());
 
-            if (!this.options.closeable) {
-                target.find('.close').off('click').remove();
+            // the close link and an empty title are removed on the first show;
+            // an uncached popover runs this again on every show
+            let close = target.find('.close');
+            if (!this.options.closeable && close) {
+                close.off('click').remove();
             }
 
             if (!this.isAsync()) {
@@ -255,7 +258,7 @@ class Popover {
         }
 
         if (!this.options.padding) {
-            targetContent.css('height', targetContent.position().height);
+            targetContent.style('height', targetContent.position().height);
             this.$target.addClass('genesis-popover-no-padding');
         }
 
@@ -270,7 +273,7 @@ class Popover {
             let iframe = target.find('iframe');
             iframe.style({
                 width: target.position().width,
-                height: iframe.parent().position.height
+                height: iframe.parent().position().height
             });
         }
 
@@ -314,6 +317,7 @@ class Popover {
 
     setTitle(title) {
         let element = this.getTitleElement();
+        if (!element) { return; }
         if (title) {
             element.html(title);
         }
@@ -329,7 +333,7 @@ class Popover {
     getContent() {
         if (this.options.url) {
             if (this.options.type === 'iframe') {
-                this.content = dom('<iframe frameborder="0"></iframe>').attribute('src', this.options.url);
+                this.content = dom('<iframe frameborder="0"></iframe>').attribute('src', this.options.url)[0].outerHTML;
             }
         } else if (!this.content) {
             let content = '';

@@ -188,7 +188,7 @@ class Modal {
                     return;
                 }
 
-                elements.content.html(response.body.html || response.body);
+                elements.content.html(response.body.html || response.body.message || response.body);
 
                 if (!response.body.success) {
                     if (!response.body.html && !response.body.message) { elements.content.style({ width: '90%' }); }

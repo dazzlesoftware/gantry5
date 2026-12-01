@@ -72,7 +72,7 @@
                             {% endif %}
                         {% endset %}
 
-                        <div class="g-springboard-icon {% if item.tooltip %}tooltip tooltip--{{ item.tooltipstyle }}{% endif %}" data-type="{{ item.tooltipstyle }}" {% if item.link %}data-springboard-link="{{ item.link|e }}" data-springboard-target="{{ item.target|default('_blank') }}"{% endif %} style="background-image: url({{ item.image }});">
+                        <div class="g-springboard-icon {% if item.tooltip %}tooltip tooltip--{{ item.tooltipstyle }}{% endif %}" data-type="{{ item.tooltipstyle }}" {% if item.link %}data-springboard-link="{{ item.link|e }}" data-springboard-target="{{ item.target|default('_blank') }}"{% endif %} style="background-image: url({{ url(item.image)|e }});">
                             {% if item.tooltip %}
                                 <div class="tooltip__trigger" role="tooltip">
                                     <span class="tooltip__trigger-text"></span>

@@ -163,7 +163,10 @@ class Module implements \ArrayAccess
         /** @var UniformResourceLocator $locator */
         $locator = Genesis::instance()['locator'];
 
-        return CompiledYamlFile::instance($locator->findResource("genesis-positions://{$position}/{$name}.yaml", true, $save));
+        $uri = "genesis-positions://{$position}/{$name}.yaml";
+
+        // A module that has not been saved yet reads as empty: use the file it would be saved to.
+        return CompiledYamlFile::instance($locator->findResource($uri, true, $save) ?: $locator->findResource($uri, true, true));
     }
 
     /**

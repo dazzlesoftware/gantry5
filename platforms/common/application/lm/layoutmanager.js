@@ -49,10 +49,13 @@ let singles = {
         if (grids) { grids.addClass('no-hover'); }
     },
     cleanup: function(builder, dropLast, start) {
-        let emptyGrids = start ? start.search('> .row:empty') : dom('[data-lm-blocktype="section"] > .row:empty, [data-lm-blocktype="container"] > .row:empty, [data-lm-blocktype="offcanvas"] > .row:empty');
+        // Grids always render a title and a structure menu button, so they
+        // are never CSS :empty; a grid is empty when it holds no blocks.
+        let emptyGrids = start ? start.search('> .row') : dom('[data-lm-blocktype="section"] > .row, [data-lm-blocktype="container"] > .row, [data-lm-blocktype="offcanvas"] > .row');
 
         if (emptyGrids) {
             emptyGrids.forEach(function(grid) {
+                if (grid.querySelector(':scope > [data-lm-id]')) { return; }
                 grid = dom(grid);
                 // empty grids should go away unless they are last and/or dropLast is true
                 if (grid.nextSibling('[data-lm-id]') || dropLast) {
@@ -269,18 +272,19 @@ let LayoutManagerDefinition = {
 
         // Check for adjacents and avoid inserting any placeholder since it would be the same position
         let exclude   = ':not(.placeholder):not([data-lm-id="' + this.original.data('lm-id') + '"])',
+            // dom() returns a new wrapper per call, so compare the nearest
+            // sibling nodes rather than wrapper objects.
+            before = this.original.previousSibling(exclude),
+            after = this.original.nextSibling(exclude),
             adjacents = {
-                before: this.original.previousSiblings(exclude),
-                after: this.original.nextSiblings(exclude)
+                before: before ? before[0] : null,
+                after: after ? after[0] : null
             };
 
-        if (adjacents.before) { adjacents.before = dom(adjacents.before[0]); }
-        if (adjacents.after) { adjacents.after = dom(adjacents.after[0]); }
-
-        if (dataType === 'block' && ((adjacents.before === target && location.x === 'after') || (adjacents.after === target && location.x === 'before'))) {
+        if (dataType === 'block' && ((adjacents.before === target[0] && location.x === 'after') || (adjacents.after === target[0] && location.x === 'before'))) {
             return;
         }
-        if (dataType === 'grid' && ((adjacents.before === target && location.y === 'below') || (adjacents.after === target && location.y === 'above'))) {
+        if (dataType === 'grid' && ((adjacents.before === target[0] && location.y === 'below') || (adjacents.after === target[0] && location.y === 'above'))) {
             return;
         }
 
@@ -461,8 +465,9 @@ let LayoutManagerDefinition = {
             return;
         }
 
+        let siblings = null;
         if (this.block.getType() === 'grid') {
-            let siblings = this.block.block.siblings(':not(.original-placeholder):not(.section-header):not(.g-inherit):not(:empty)');
+            siblings = this.block.block.siblings(':not(.original-placeholder):not(.section-header):not(.g-inherit):not(:empty)');
             if (siblings) {
                 siblings.search('[data-lm-id]').style({ 'pointer-events': 'inherit' });
             }

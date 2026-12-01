@@ -1,6 +1,7 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
-{% set linkTitle = particle.title ? particle.title|e : particle.text|e %}
+{# Escaped where printed: escaping here too showed "&amp;" as text. #}
+{% set linkTitle = particle.title ? particle.title : particle.text %}
 
 {% block particle %}
 <div class="{{ particle.css.class|e }} g-particle">

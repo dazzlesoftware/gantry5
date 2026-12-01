@@ -35,7 +35,10 @@ const consumers = new Map(consumerFiles.map(file => [file, readFileSync(resolve(
 const generatedFiles = new Set([
     'assets/common/js/main.js',
     'assets/common/js/swiper.js',
-    'platforms/common/js/main.js'
+    'platforms/common/js/main.js',
+    // Development mirror of platforms/common for a local phpBB checkout (kept identical by
+    // tests/php83/PhpbbAdminMirrorTest; packages copy platforms/common directly).
+    'platforms/phpbb/genesis/admin/common/js/main.js'
 ]);
 const buildEntryPoints = new Set([
     'assets/common/application/main.js',
@@ -155,7 +158,8 @@ const entries = javascriptFiles.sort().map(file => {
                 : 'Genesis',
         generatedFrom: file === 'assets/common/js/main.js' ? 'assets/common/application/main.js'
             : file === 'assets/common/js/swiper.js' ? 'assets/common/application/swiper.js'
-                : file === 'platforms/common/js/main.js' ? 'platforms/common/application/main.js'
+                : file === 'platforms/common/js/main.js' || file === 'platforms/phpbb/genesis/admin/common/js/main.js'
+                    ? 'platforms/common/application/main.js'
                     : null,
         entryPoint: buildEntryPoints.has(file),
         activeReferenceCount: consumersForFile.length,

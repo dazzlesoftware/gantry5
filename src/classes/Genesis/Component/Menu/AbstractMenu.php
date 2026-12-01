@@ -428,7 +428,8 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
         $list = [];
         foreach ($this->items as $key => $item) {
             if ($key !== '') {
-                $list[$item->path] = $item->toArray($withdefaults);
+                // Items not attached to the tree yet (particles added in the menu editor) have no path.
+                $list[(string) ($item->path ?? $key)] = $item->toArray($withdefaults);
             }
         }
 

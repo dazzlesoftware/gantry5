@@ -14,5 +14,5 @@
     {% if field.class is defined %} class="{{ field.class }}" {% endif %}
     {% if field.id is defined %} id="{{ field.id }}" {% endif %}
     {% if field.style is defined %} style="{{ field.style }}" {% endif %}
-    aria-label="{{ field.label|default((scope ~ name)|replace({'.': ' '})|title)|trim }}"
+    aria-label="{{ (field.label ? field.label|trans_key('GENESIS_FORM_FIELD', scope, name, 'LABEL') : (scope ~ name)|replace({'.': ' '})|title)|trim }}"
 {% endblock %}

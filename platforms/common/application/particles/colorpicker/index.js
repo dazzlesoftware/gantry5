@@ -1,6 +1,10 @@
 import __module0 from '../../utils/dom-collection.js';
 import __module1 from '../../utils/dom.js';
 import __module2 from '../../utils/create-element.js';
+// Install the dom-collection methods this module uses: .style() and .sibling()
+// (utils/dom-effects.js) and .position() (ui/popover.js).
+import '../../utils/dom-effects.js';
+import '../../ui/popover.js';
 
 "use strict";
 
@@ -253,7 +257,8 @@ class ColorPicker {
 
         MOUSEDOWN.forEach(function(mousedown) {
             tabs.delegate(mousedown, '> div', function(event, element) {
-                if (element == this.tabs.transparent) {
+                // Delegated handlers get a new wrapper: compare the wrapped nodes.
+                if (element[0] === this.tabs.transparent[0]) {
                     this.opacity = 0;
                     let sliderHeight = this.opacitySlider.position().height;
                     this.opacityPicker.style({ 'top': clamp(sliderHeight - (sliderHeight * this.opacity), 0, sliderHeight) });

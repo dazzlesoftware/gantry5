@@ -2,18 +2,23 @@
 
 {% block particle %}
     {% set url = url(particle.url)|default(genesis.siteUrl()) %}
-    {% if (url == genesis.siteUrl()) %}{% set rel='rel="home"' %}{% endif %}
-    {% set class=(particle.class ? 'class="'~ particle.class ~'"') %}
     {% set image = url(particle.image) %}
-    {% set height = particle.height ? 'style="max-height: ' ~ particle.height ~ '"' %}
+    {% set target = particle.target|default('_self') %}
+    {% set rel = ((url == genesis.siteUrl() ? 'home ' : '') ~ (target == '_blank' ? 'noopener noreferrer' : ''))|trim %}
+    {# Attributes are escaped where printed: building them as strings printed |raw let a CSS class or height break out of the attribute. #}
 
     {% if particle.link == true %}
-        <a href="{{ url }}" target="{{ particle.target|default('_self') }}" title="{{ particle.text }}" aria-label="{{ particle.text }}" {{ rel|default('')|raw }} {{ class|default('')|raw }}>
-    {% else %}<div {{ class|default('')|raw }}>{% endif %}
+        {# The link always has an accessible name, from the logo itself where possible: the text, the
+           image's alt, an SVG's own aria-label or title, or the tagline. Otherwise "Home" / "Logo". #}
+        {% set fallback = url == genesis.siteUrl() ? 'Home' : 'Logo' %}
+        {% set svg_named = particle.svg is not empty and ('aria-label=' in particle.svg or '<title' in particle.svg) %}
+        {% set label = particle.text ?: ((particle.svg is not empty and not svg_named and not particle.tagline) ? fallback : '') %}
+        <a href="{{ url }}" target="{{ target }}"{% if particle.text %} title="{{ particle.text }}"{% endif %}{% if label %} aria-label="{{ label }}"{% endif %}{% if rel %} rel="{{ rel }}"{% endif %}{% if particle.class %} class="{{ particle.class }}"{% endif %}>
+    {% else %}<div{% if particle.class %} class="{{ particle.class }}"{% endif %}>{% endif %}
         {% if particle.svg is not empty %}
             {{ particle.svg|raw }}
         {% elseif image %}
-            <img src="{{ url(particle.image) }}" {{ height|default('')|raw }} alt="{{ particle.text }}" />
+            <img src="{{ image }}"{% if particle.height %} style="max-height: {{ particle.height }}"{% endif %} alt="{{ particle.text ?: (particle.link == true ? fallback : '') }}" />
         {% else %}
             {{ particle.text|default('Logo') }}
         {% endif %}
@@ -21,7 +26,7 @@
     {% if particle.link == true %}</a>{% else %}</div>{% endif %}
     {% if particle.readmore_label %}
         <div class="g-logo-readmore-container">
-            <a target="{{ particle.readmore_target|default('_self')|e }}" href="{{ particle.readmore_link|e }}" class="g-logo-readmore {{ particle.readmore_class|e }}">
+            <a target="{{ particle.readmore_target|default('_self')|e }}" href="{{ particle.readmore_link|e }}" class="g-logo-readmore {{ particle.readmore_class|e }}"{% if particle.readmore_target == '_blank' %} rel="noopener noreferrer"{% endif %}>
                 {{ particle.readmore_label|raw }}
             </a>
         </div>

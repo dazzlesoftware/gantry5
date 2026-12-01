@@ -198,7 +198,7 @@ class Fonts {
                 elements = inViewport(viewport, '> li:not(.g-font-hide)', 550 * 7),
                 list     = [];
 
-            if (!elements) { return; }
+            if (!elements || !elements.length) { return; }
 
             dom(elements).forEach(function(element) {
                 element = dom(element);
@@ -316,11 +316,12 @@ class Fonts {
         let baseVariant = element.data('variant'),
             isLocal     = !baseVariant;
 
-        if (!this.selected || this.selected.element != element) {
+        // dom() returns a new wrapper per call: compare the wrapped nodes.
+        if (!this.selected || this.selected.element[0] !== element[0]) {
             if (variant && this.selected) {
                 let charsetSelected = this.selected.element.find('.font-charsets-selected');
                 if (charsetSelected) {
-                    let subsetsLength = element.data('subsets').split(',').length;
+                    let subsetsLength = this.selected.element.data('subsets').split(',').length;
                     charsetSelected.html('(<i class="fa fa-fw fa-check-square-o" aria-hidden="true"></i>  <span class="font-charsets-details">1 of ' + subsetsLength + '</span> selected)');
                 }
             }
@@ -466,7 +467,7 @@ class Fonts {
 
     attachCharsets(container) {
         container.delegate('mouseover', '.font-charsets-selected', function(event, element) {
-            if (!element.PopoverDefined) {
+            if (!element[0].PopoverDefined) {
                 let popover = element.getPopover({
                     placement: 'auto',
                     width: '200',
@@ -506,7 +507,7 @@ class Fonts {
 
     attachLocalVariants(container) {
         container.delegate('mouseover', '.g-font-variants-list', function(event, element) {
-            if (!element.PopoverDefined) {
+            if (!element[0].PopoverDefined) {
                 let popover = element.getPopover({
                     placement: 'auto',
                     width: '200',
@@ -640,6 +641,8 @@ class Fonts {
         input = input || dom('.g-particles-header input.font-search');
         let list  = dom('.g-fonts-list'),
             value = input.value(),
+            // The typed text is matched literally, not as a regular expression.
+            escaped = String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
             name, subsets, category, data;
 
         list.search('> [data-font]').forEach(function(font) {
@@ -665,7 +668,7 @@ class Fonts {
             }
 
             // Filter by Name
-            if (!name.match(new RegExp("^" + value + '|\\s' + value, 'gi'))) {
+            if (!name.match(new RegExp("^" + escaped + '|\\s' + escaped, 'gi'))) {
                 font.addClass('g-font-hide');
             } else {
                 font.removeClass('g-font-hide');

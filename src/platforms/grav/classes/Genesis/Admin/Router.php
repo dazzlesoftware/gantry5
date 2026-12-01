@@ -33,15 +33,15 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 class Router extends BaseRouter
 {
     /**
-     * @return void
+     * @return $this
      */
-    public function boot(): void
+    public function boot(): static
     {
         /** @var bool */
         static $booted = false;
 
         if ($booted) {
-            return;
+            return $this;
         }
 
         $booted = true;
@@ -107,6 +107,8 @@ class Router extends BaseRouter
                 'picker/layouts' => "/layouts?nonce={$nonce}",
             ];
         }
+
+        return $this;
     }
 
     /**

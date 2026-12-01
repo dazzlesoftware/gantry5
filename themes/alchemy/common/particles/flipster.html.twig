@@ -23,7 +23,7 @@
                                         </div>
                                     {% endif %}
                                 {% else %}
-                                    <img src="{{ url(card.image)|e }}" alt="{{ card.title|e|default(card.image) }}" />
+                                    <img src="{{ url(card.image)|e }}" alt="{{ card.title|default(card.image)|e }}" />
                                 {% endif %}
                             </div>
                         </div>

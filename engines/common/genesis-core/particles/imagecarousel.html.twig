@@ -2,7 +2,7 @@
 
 {% block particle %}
     {# Manual items or content from the selected content source. #}
-    {% set content_items = genesis.content.items(particle.content, particle.items, {title: 'title', subtitle: 'category.title', description: 'text', image: 'image.src', alt: 'image.alt', link: 'url'}) %}
+    {% set content_items = genesis.content.items(particle.content, particle.items, {title: 'title', titletext: 'title_text', subtitle: 'category.title', description: 'text', image: 'image.src', alt: 'image.alt', link: 'url'}) %}
     {# Existing outlines may predate the globally enabled Frameworks atom. #}
     {% do genesis.load('bootstrap.5') %}
     {% set carouselId = 'g-imagecarousel-' ~ id %}
@@ -32,7 +32,7 @@
                     <article class="carousel-item{% if loop.first %} active{% endif %} {{ item.class|e }}">
                         <div class="g-imagecarousel-slide">
                             {% if item.link %}<a href="{{ item.link|e }}" target="{{ item.target|default('_self')|e }}"{% if item.target|default('_self') == '_blank' %} rel="noopener noreferrer"{% endif %}>{% endif %}
-                            {% if item.image %}<img class="g-imagecarousel-image d-block w-100" src="{{ url(item.image)|e }}" alt="{{ item.alt|default(item.title)|striptags|e }}"{% if not loop.first %} loading="lazy"{% endif %}>{% endif %}
+                            {% if item.image %}<img class="g-imagecarousel-image d-block w-100" src="{{ url(item.image)|e }}" alt="{{ item.alt|default(item.titletext|default(item.title))|striptags|e }}"{% if not loop.first %} loading="lazy"{% endif %}>{% endif %}
                             {% if particle.overlay|default('enable') == 'enable' and layout in ['overlay', 'split'] %}<span class="g-imagecarousel-overlay" aria-hidden="true"></span>{% endif %}
                             {% if item.link %}</a>{% endif %}
                             {% if layout != 'image' and (item.title or item.subtitle or item.description) %}

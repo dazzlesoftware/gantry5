@@ -349,7 +349,7 @@ class Menu extends HtmlController
         }
         $data->set('type', 'particle');
         $data->set('particle', $name);
-        $data->set('title', $this->request->post['title'] ?: $blueprints->post['name']);
+        $data->set('title', $this->request->post['title'] ?: $blueprints->get('name'));
         $data->set('options.particle', $this->request->post->getArray("particles.{$name}"));
         $data->def('options.particle.enabled', 1);
         $data->set('enabled', $data->get('options.particle.enabled'));

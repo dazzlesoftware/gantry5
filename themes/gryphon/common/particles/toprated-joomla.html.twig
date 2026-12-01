@@ -43,7 +43,7 @@
             <span class="g-toprated-group active" data-toprated-group="all">{{ particle.filtering_all|e }}</span>
 
             {% for category in categories %}
-                <span class="g-toprated-group" data-toprated-group="{{ category.title|e|lower|replace({' ':'_'}) }}">{{ category.title|e }}</span>
+                <span class="g-toprated-group" data-toprated-group="{{ category.title|lower|replace({' ':'_'})|e }}">{{ category.title|e }}</span>
             {% endfor %}
         </div>
     {% endif %}
@@ -65,7 +65,7 @@
             {% endif %}
         {% endif %}
 
-        <div data-toprated-group="{{ cat.title|e|lower|replace({' ':'_'}) }}">
+        <div data-toprated-group="{{ cat.title|lower|replace({' ':'_'})|e }}">
             <div class="slide-content-wrapper">
                 {% if display.image.enabled and article_image %}
                     <div class="g-toprated-image">

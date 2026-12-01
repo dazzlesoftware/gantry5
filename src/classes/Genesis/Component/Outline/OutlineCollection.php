@@ -558,6 +558,10 @@ class OutlineCollection extends Collection
 
         $folder = strtolower(preg_replace('|[^a-z\d_-]|ui', '_', $title));
 
+        // An empty title or one without letters or digits ("", "!!!") gives no usable folder name.
+        if (trim($folder, '_-') === '') {
+            throw new \RuntimeException('Outline needs a name', 400);
+        }
         if ($folder === 'default' || $folder[0] === '_') {
             throw new \RuntimeException(sprintf('Outline cannot use reserved name "%s".', $folder), 400);
         }
@@ -565,7 +569,7 @@ class OutlineCollection extends Collection
         if ($folder !== $id) {
             $newPath = $locator->findResource("{$this->path}/{$folder}", true, true);
             if (is_dir($newPath)) {
-                throw new \RuntimeException(sprintf('Outline "%s" already exists.', $id), 400);
+                throw new \RuntimeException(sprintf('Outline "%s" already exists.', $folder), 400);
             }
 
             try {
@@ -583,7 +587,9 @@ class OutlineCollection extends Collection
             }
         }
 
-        $this->items[$id] = $title;
+        // The outline is listed under its new name.
+        unset($this->items[$id]);
+        $this->items[$folder] = $title;
 
         return $folder;
     }

@@ -16,6 +16,9 @@ define('GENESIS_ROOT', dirname(__DIR__, 2));
 define('GENESIS_TESTS', __DIR__);
 define('GENESIS_DEBUGGER', false);
 define('GENESIS_PLATFORM', 'test');
+// Defined by the loader on real platforms.
+define('GENESIS_VERSION', trim((string) file_get_contents(GENESIS_ROOT . '/VERSION')) ?: 'dev');
+define('GENESIS_VERSION_DATE', date('Y-m-d'));
 
 // Shared classes start with a direct-access guard that exits unless a CMS
 // constant exists. Defining one is safe: shared code may not branch on CMS
@@ -57,6 +60,9 @@ spl_autoload_register(static function (string $class): void {
 
 // Test support: the test platform (Genesis\Framework\Platform) and test classes.
 require GENESIS_TESTS . '/Support/Platform.php';
+require GENESIS_TESTS . '/Support/Document.php';
+require GENESIS_TESTS . '/Support/Menu.php';
+require GENESIS_TESTS . '/Support/Page.php';
 spl_autoload_register(static function (string $class): void {
     $prefix = 'Genesis\\Tests\\Integration\\';
     if (str_starts_with($class, $prefix)) {

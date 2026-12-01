@@ -115,7 +115,9 @@ class Page extends HtmlController
         $event->data       = $data;
         $this->container->fireEvent('admin.page.save', $event);
 
-        return $id ? $this->display($id) : $this->index();
+        // The page settings have no page per blueprint (display() is undefined: saving one
+        // blueprint failed with "Invalid Action" after saving it).
+        return $this->index();
     }
 
     /**
@@ -199,8 +201,8 @@ class Page extends HtmlController
             $this->undefined();
         }
 
-        // Load particle blueprints.
-        $validator = $this->container['particles']->get($particle);
+        // Load the page blueprint (not the particle with the same name: only "assets" worked).
+        $validator = $this->container['page']->getBlueprintForm($particle);
 
         // Create configuration from the defaults.
         $data = new Config(
@@ -314,6 +316,11 @@ class Page extends HtmlController
      */
     protected function saveItem(string $id, mixed $data): void
     {
+        // Blueprint names come from the posted keys: "../name" saved or deleted files outside the folder.
+        if (!preg_match('/^[\w-]+$/', $id)) {
+            throw new \RuntimeException('Invalid page settings name', 400);
+        }
+
         /** @var UniformResourceLocator $locator */
         $locator = $this->container['locator'];
 

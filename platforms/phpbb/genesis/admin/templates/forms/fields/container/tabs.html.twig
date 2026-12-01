@@ -20,14 +20,15 @@
             {% endfor %}
 
             <div class="g-tabs" role="tablist">
-                <ul>
+                <ul role="presentation">
                     {% for tab in tabs %}
-                        <li {{ not loop.index0 ? 'class="active"' : '' }}>
+                        <li role="presentation" {{ not loop.index0 ? 'class="active"' : '' }}>
                             <a href="#"
                                id="{{ fieldId ~ loop.index0 ~ '-tab'|lower }}"
                                aria-controls="{{ fieldId ~ loop.index0 ~ '-pane'|lower }}"
                                aria-expanded="{{ not loop.index0 ? 'true' : 'false' }}"
-                               role="presentation"><span>{{ tab }}</span></a>
+                               aria-selected="{{ not loop.index0 ? 'true' : 'false' }}"
+                               role="tab"><span>{{ tab }}</span></a>
                         </li>
                     {% endfor %}
                 </ul>

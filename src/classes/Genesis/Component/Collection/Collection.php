@@ -32,7 +32,8 @@ class Collection implements CollectionInterface
      */
     public static function __set_state(array $variables): static
     {
-        $instance = new static();
+        // Without the constructor: subclasses (outlines, positions) need constructor arguments.
+        $instance = (new \ReflectionClass(static::class))->newInstanceWithoutConstructor();
         $instance->items = $variables['items'];
         return $instance;
     }

@@ -90,12 +90,12 @@ form:
                   placeholder: Pick an image
                 
                 .small_title:
-                  type: type.text
+                  type: input.text
                   label: Small Title
                   description: Enter Slide Small Title
                 
                 .button_text:
-                  type: type.text
+                  type: input.text
                   label: Button Text
                   default: 'Explore Now'
                 

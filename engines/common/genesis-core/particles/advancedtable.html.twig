@@ -20,7 +20,8 @@
                 <thead><tr>{% for heading in headings %}<th scope="col"><button type="button" data-sort-column="{{ loop.index0 }}">{{ heading|trim|e }} <span aria-hidden="true">↕</span></button></th>{% endfor %}</tr></thead>
                 <tbody>
                     {% for row in particle.rows|default([]) %}
-                        {% if row.enabled|default(true) %}
+                        {# |default(true) also replaced false: disabled rows were shown. #}
+                        {% if row.enabled ?? true %}
                             <tr>{% for cell in row.cells|default('')|split('|') %}<td>{{ cell|trim|raw }}</td>{% endfor %}</tr>
                         {% endif %}
                     {% endfor %}

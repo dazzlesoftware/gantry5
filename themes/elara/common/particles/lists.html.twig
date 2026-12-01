@@ -33,7 +33,7 @@
         data-effect="{{ (particle.animateIn or particle.animateOut) ? 'fade' : 'slide' }}"
         data-centered="{{ particle.center|default('disabled')|e }}">
 
-                {% for row in particle.items|batch(particle.displayitems) %}
+                {% for row in (particle.items ?? [])|batch(particle.displayitems) %}
                     <div>
                         <div class="item">
                         {% for item in row  %}

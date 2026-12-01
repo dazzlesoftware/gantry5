@@ -399,7 +399,10 @@ class Position extends Collection
      */
     protected function file(bool $save = false): CompiledYamlFile
     {
-        return CompiledYamlFile::instance($this->locator()->findResource($this->path() . '.yaml', true, $save));
+        $uri = $this->path() . '.yaml';
+
+        // A position that has not been saved yet reads as empty: use the file it would be saved to.
+        return CompiledYamlFile::instance($this->locator()->findResource($uri, true, $save) ?: $this->locator()->findResource($uri, true, true));
     }
 
     /**

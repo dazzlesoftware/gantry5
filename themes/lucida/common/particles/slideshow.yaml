@@ -180,19 +180,19 @@ form:
                     bottom: Bottom
 
                 .bg_horizontal_mobile:
-                  type: type.text
+                  type: input.text
                   label: BG Image Horizontal Position Mobile
                   description: Background Image horizontal on mobile.
                   placeholder: '50%'
 
                 .bg_vertical_mobile:
-                  type: type.text
+                  type: input.text
                   label: BG Image Vertical Position Mobile
                   description: Background Image vertical on mobile.
                   placeholder: '50%'
 
                 .main_title:
-                  type: type.text
+                  type: input.text
                   label: Main Title
                   description: Enter Slide Main Title
 
@@ -224,7 +224,7 @@ form:
                   placeholder: Pick an image
 
                 .author_text:
-                  type: type.text
+                  type: input.text
                   label: Author Text
                   default: Enter author text.
                   description: Enter author name.

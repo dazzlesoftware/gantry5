@@ -92,12 +92,14 @@ class Styles extends HtmlController
 
         if($outline === 'default') {
             $this->params['overrideable'] = false;
-            $this->params['data'] = $this->container['config']->get($prefix);
+            $data = $this->container['config']->get($prefix);
         } else {
             $this->params['overrideable'] = true;
             $this->params['defaults'] = $this->container['defaults']->get($prefix);
-            $this->params['data'] = ConfigServiceProvider::load($this->container, $outline, false, false)->get($prefix);
+            $data = ConfigServiceProvider::load($this->container, $outline, false, false)->get($prefix);
         }
+        // reset() shows the defaults: its empty data was overwritten with the saved values.
+        $this->params += ['data' => $data];
 
         $this->params += [
             'block' => $blueprints,
@@ -236,6 +238,11 @@ class Styles extends HtmlController
         $file->save($data);
         $file->free();
 
+        if ($outline === 'default') {
+            // The page shown after an HTML save reads the configuration loaded before the save.
+            $config->set('styles', array_replace_recursive((array) $config->get('styles'), $data));
+        }
+
         // Fire save event.
         $event = new StylesEvent();
         $event->genesis = $this->container;
@@ -298,14 +305,17 @@ class Styles extends HtmlController
     {
         /** @var UniformResourceLocator $locator */
         $locator = $this->container['locator'];
-        $outlines = (array) $this->container['outlines'];
+        // toArray(): an (array) cast of the collection gave its object properties, not the outlines,
+        // so the CSS of the other outlines was never invalidated.
+        $outlines = $this->container['outlines']->toArray();
         $files = (array) $theme->details()->get('configuration.css.files');
         $compiler = $theme->compiler();
 
         unset($outlines['default']);
 
         foreach (array_keys($outlines) as $outline) {
-            $compiler->reset()->setConfiguration($outline);
+            // Outline ids are array keys: Joomla's numeric ids are ints there.
+            $compiler->reset()->setConfiguration((string) $outline);
 
             foreach ($files as $file) {
                 $path = $locator->findResource($compiler->getCssUrl($file));

@@ -2,7 +2,7 @@
 <!--
   Integration tests: the real Genesis classes with the real libraries.
   Needs `composer build-dev` first. Run on every supported PHP version with
-  bin/test (or tests/scripts/run-tests.sh).
+  bin/test.
 -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd"
@@ -17,10 +17,20 @@
   <testsuites>
     <testsuite name="Genesis integration">
       <directory>tests/integration</directory>
+      <!-- Old location of the temporary sites (now tests/.sites, outside the scanned folders). -->
+      <exclude>tests/integration/.sites</exclude>
     </testsuite>
   </testsuites>
+  <!-- Coverage of the shared code (Xdebug or PCOV): see tests/README.md, "Coverage". -->
+  <coverage cacheDirectory="tests/.sites/.coverage-cache">
+    <include>
+      <directory suffix=".php">src/classes</directory>
+    </include>
+  </coverage>
   <php>
     <ini name="error_reporting" value="-1"/>
+    <!-- Hundreds of full theme renders (one container and Twig environment each). -->
+    <ini name="memory_limit" value="1G"/>
     <ini name="display_errors" value="On"/>
   </php>
 </phpunit>

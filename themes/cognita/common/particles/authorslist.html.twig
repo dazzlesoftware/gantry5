@@ -14,7 +14,7 @@
                 <div class="g-authorslist-author g-authorslist-author-{{ loop.index }}">
                     {% if item.image %}
                         <div class="g-authorslist-author-image">
-                            <img src="{{ item.image|e }}" alt="{{ item.name }}" />
+                            <img src="{{ url(item.image)|e }}" alt="{{ item.name }}" />
                         </div>
                     {% endif %}
 

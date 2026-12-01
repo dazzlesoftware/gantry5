@@ -12,7 +12,7 @@
                     {% for item in particle.items %}
                         <li class="g-featuretabs-tab-wrapper {{ item.class }}">
                             <span class="g-featuretabs-tab-wrapper-head">
-                                <a class="g-featuretabs-tab" href="#g-featuretabs-item-{{ loop.index }}">
+                                <a class="g-featuretabs-tab" href="#g-featuretabs-item-{{ id }}-{{ loop.index }}">
                                     <span class="g-featuretabs-tab-title">{{ item.title|html|raw }}</span>
                                 </a>
                             </span>
@@ -26,7 +26,7 @@
                     {% for item in particle.items %}
                         <li class="g-featuretabs-tab-wrapper {{ item.class }}">
                             <div class="g-featuretabs-tab-wrapper-body">
-                                <div id="g-featuretabs-item-{{ loop.index }}">
+                                <div id="g-featuretabs-item-{{ id }}-{{ loop.index }}">
 
                                     <div class="g-featuretabs-img-container">
                                         <img src="{{ url(item.image)|e }}" class="g-featuretabs-image" {% if item.alt %}alt="{{ item.alt }}"{% endif %} />

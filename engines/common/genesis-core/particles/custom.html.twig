@@ -3,6 +3,8 @@
 {% block particle %}
 {% if particle.title %}<h2 class="title">{{ particle.title|html|raw }}{% if particle.titletag %}<span class="rt-title-tag">{{ particle.titletag|html|raw }}</span>{% endif %}</h2>{% endif %}
 
-    {% set html = particle.twig ? genesis.theme.compile(particle.html) : particle.html %}
+    {# Empty HTML is '' (not null): compile() and filter() take strings, and the Twig / filter options may be on without HTML. #}
+    {% set html = particle.html|default('') %}
+    {% set html = particle.twig and html ? genesis.theme.compile(html) : html %}
     {{ (particle.filter ? genesis.platform.filter(html) : html)|html|raw }}
 {% endblock %}

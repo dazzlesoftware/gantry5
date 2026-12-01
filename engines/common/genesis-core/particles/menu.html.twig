@@ -62,7 +62,8 @@
         {% set bsLinkClass = isTopLevel ? ' nav-link' : ' dropdown-item' %}
         {% set toggleOnContainer = parent and not item.url %}
         {% set bsToggleClass = toggleOnContainer ? ' dropdown-toggle collapsed' %}
-        {% set submenuId = 'g-menu-item-' ~ item.id ~ '-submenu' %}
+        {# Prefixed with the particle id: two menus on one page showing the same items had duplicate ids. #}
+        {% set submenuId = 'g-menu-item-' ~ (context.id ? context.id ~ '-') ~ item.id ~ '-submenu' %}
         {% set bsToggleAttr = toggleOnContainer ? ' data-bs-toggle="dropdown" aria-controls="' ~ submenuId ~ '" aria-expanded="false" type="button"' %}
 
         {% if item.target == '_blank' %}
@@ -176,7 +177,7 @@
         {% if ((item.groups|length == 1 and not dropdown_type == 'fullwidth') or dropdown_type == 'standard') or (item.width|default('auto') != 'auto' and dropdown_type == 'fullwidth')%}
             {% set dropdown_dir = 'g-dropdown-' ~ item.dropdown_dir|default('right') %}
         {% endif %}
-        <ul id="g-menu-item-{{ item.id }}-submenu" class="dropdown-menu g-dropdown {{ animation }} {{ dropdown_dir }}"{{ self.getCustomWidth(item, menu, 'submenu', dropdown_type, start_level) }}>
+        <ul id="g-menu-item-{{ context.id ? context.id ~ '-' }}{{ item.id }}-submenu" class="dropdown-menu g-dropdown {{ animation }} {{ dropdown_dir }}"{{ self.getCustomWidth(item, menu, 'submenu', dropdown_type, start_level) }}>
             <li class="g-dropdown-column">
                 {{ self.displayContainers(item, menu, context, dropdown_type, start_level) }}
             </li>

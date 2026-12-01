@@ -62,7 +62,7 @@
                             {% endif %}
 
                             {% if item.linklabel %}
-                                    <a href="{{ item.link|e }}" class="{{ item.buttonclass|e|default('readon') }}" target="{{ item.target|default('_blank') }}">{{ item.linklabel|default('Read More') }}</a>
+                                    <a href="{{ item.link|e }}" class="{{ item.buttonclass|default('readon')|e }}" target="{{ item.target|default('_blank') }}">{{ item.linklabel|default('Read More') }}</a>
                             {% endif %}
                         </div>
                     </div>

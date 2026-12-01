@@ -43,7 +43,7 @@
 									<div class="hexIn">
 									{% endif %}
 									{% if member.nameonly == 'nameonlyno' %}
-									<img src="{{ member.image }}" alt="{{ member.name }}"/>
+									<img src="{{ url(member.image)|e }}" alt="{{ member.name }}"/>
 									{% endif %}
 									<h1><span>{{ member.name|raw }}</span></h1>
 									{% if member.nameonly == 'nameonlyno' %}

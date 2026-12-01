@@ -4,7 +4,7 @@
     <div class="g-simplemenu-particle {% if particle.cols > 0 %}with-columns{% endif %}">
         <h6>{{ particle.title }}</h6>
         {% if particle.cols > 0 %}
-            {% for row in particle.items|batch(particle.cols) %}
+            {% for row in (particle.items ?? [])|batch(particle.cols) %}
                 <ul class="g-simplemenu {{ particle.class|e }} g-simplemenu-{{ particle.cols }}cols">
 
                     {% for item in row %}

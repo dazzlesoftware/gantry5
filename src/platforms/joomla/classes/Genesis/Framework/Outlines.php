@@ -190,10 +190,10 @@ class Outlines extends OutlineCollection
         $style = end($styles);
 
         if ($title) {
-            // Change the title.
+            // Change the title (rename() adds the "<theme> - " prefix itself).
+            $this->rename((string) $style->id, $title);
             $installer = new ThemeInstaller($theme);
             $title = $installer->getStyleName("%s - {$title}");
-            $this->rename($style->id, $title);
         } else {
             $title = $style->style;
         }

@@ -9,9 +9,11 @@
             <div id="g-contenttabs-{{ id }}" class="g-contenttabs-container">
                 <ul class="g-contenttabs-tab-wrapper-container">
                     {% for item in particle.items %}
+{# Panel id: the tab name, or a per-particle id when it is empty (an empty id broke the tab). #}
+{% set tabid = item.tabname|default('')|replace({' ': ''}) ?: 'g-contenttabs-item-' ~ id ~ '-' ~ loop.index %}
                         <li class="g-contenttabs-tab-wrapper">
                             <span class="g-contenttabs-tab-wrapper-head">
-                                <a class="g-contenttabs-tab" href="#{{ item.tabname|e|replace({' ': ''}) }}">
+                                <a class="g-contenttabs-tab" href="#{{ tabid|e }}">
                                     <span class="g-contenttabs-tab-title">{{ item.title|raw }}</span>
                                     <span class="g-contenttabs-tab-subtitle">{{ item.subtitle|raw }}</span>
                                 </a>
@@ -23,9 +25,11 @@
 
                 <ul class="g-contenttabs-content-wrapper-container">
                     {% for item in particle.items %}
+{# Panel id: the tab name, or a per-particle id when it is empty (an empty id broke the tab). #}
+{% set tabid = item.tabname|default('')|replace({' ': ''}) ?: 'g-contenttabs-item-' ~ id ~ '-' ~ loop.index %}
                         <li class="g-contenttabs-tab-wrapper">
                             <div class="g-contenttabs-tab-wrapper-body">
-                                <div id="{{ item.tabname|e|replace({' ': ''}) }}" class="g-contenttabs-content">
+                                <div id="{{ tabid|e }}" class="g-contenttabs-content">
                                     {% if item.desc %}
                                         {{ item.desc|raw }}
                                     {% endif %}
@@ -33,7 +37,7 @@
                                         <div class="g-contenttabs-tag">
                                             <div class="g-contenttabs-content-tag">
                                                 <span class="g-contenttabs-content-tag-text">{{ tag.tag|raw }}</span>
-                                                <span class="g-contenttabs-content-subtag-dot g-contenttabs-content-subtag-dot-{{ tag.subtagdotaccent|default('accent1') }}" {% if tag.subtagdotcustom %}style="background-color: {{ tag.subtagdotcustom|raw }}"{% endif %}></span>
+                                                <span class="g-contenttabs-content-subtag-dot g-contenttabs-content-subtag-dot-{{ tag.subtagdotaccent|default('accent1') }}" {% if tag.subtagdotcustom %}style="background-color: {{ tag.subtagdotcustom|e }}"{% endif %}></span>
                                                 <span class="g-contenttabs-content-subtag-text">{{ tag.subtagtext|raw }}</span>
                                             </div>
                                             <div class="g-contenttabs-content-text">
@@ -56,7 +60,7 @@
 {% block javascript_footer %}
 <script>
 (() => {
-    const tabs = document.getElementById('{{ id }}');
+    const tabs = document.getElementById('g-contenttabs-{{ id }}');
     if (!tabs || tabs.dataset.tabsReady) return;
     tabs.dataset.tabsReady = 'true';
     const links = [...tabs.querySelectorAll('.g-contenttabs-tab')];

@@ -1,7 +1,7 @@
 {% if particle.ua.code %}
 
     {% scripts %}
-      <script async src="https://www.googletagmanager.com/gtag/js?id={{ particle.ua.code }}"></script>
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{ particle.ua.code|url_encode }}"></script>
     {% endscripts %}
 
     {% set script %}
@@ -9,7 +9,7 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', '{{ particle.ua.code }}');
+      gtag('config', '{{ particle.ua.code|e('js') }}');
 
       {% if particle.ua.anonym %}
         gtag('set', { 'anonymize_ip': true });

@@ -150,7 +150,7 @@ form:
                   placeholder: Pick an image
 
                 .main_title:
-                  type: type.text
+                  type: input.text
                   label: Main Title
                   description: Enter Slide Main Title
 

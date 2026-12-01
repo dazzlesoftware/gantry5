@@ -147,7 +147,7 @@ class DragDrop extends EventEmitter {
         ) { columns = false; }
 
         // Resizing and only if it's not a non-visible (atoms) section
-        if ((offset < 6 && this.element.parent().find(':last-child') !== this.element) || (columns && offset > 3 && offset < 10)) {
+        if ((offset < 6 && (this.element.parent().find(':last-child') || [])[0] !== this.element[0]) || (columns && offset > 3 && offset < 10)) {
             if (this.element.parent('[data-lm-blocktype="atoms"]')) { return false; }
 
             this.emit('dragdrop:resize', event, this.element, (this.element.parent('[data-mm-id]') || this.element).siblings(':not(.placeholder)'), this.origin.offset.x);

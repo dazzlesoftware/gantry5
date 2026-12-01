@@ -159,18 +159,20 @@ dom.implement({
         });
     },
 
+    // dom() returns a new wrapper on every call: the slide state lives on the node.
     slideDown: function(animation, callback) {
         let element       = this,
+            node          = this[0],
             size          = this.getRealSize(),
             callbackStart = function() {
-                element.gSlideCollapsed = false;
+                node.gSlideCollapsed = false;
             },
             callbackEnd   = function() {
-                element.attribute('style', element.gSlideStyle);
+                element.attribute('style', node.gSlideStyle);
             };
 
         callback = typeof animation === 'function' ? animation : (callback || function() {});
-        if (this.gSlideCollapsed === false) { return callback(); }
+        if (node.gSlideCollapsed === false) { return callback(); }
         callback = sequence(callbackStart, callback, callbackEnd);
 
         animation = typeof animation === 'string' ? animation : {
@@ -183,20 +185,21 @@ dom.implement({
     },
 
     slideUp: function(animation, callback) {
-        if (typeof this.gSlideCollapsed === 'undefined') {
-            this.gSlideStyle = this.attribute('style');
+        let node = this[0];
+        if (typeof node.gSlideCollapsed === 'undefined') {
+            node.gSlideStyle = this.attribute('style');
         }
 
         let element       = this,
             callbackStart = function() {
-                element.gSlideCollapsed = true;
+                node.gSlideCollapsed = true;
             },
             callbackEnd = function() {
                 element.style('visibility', 'hidden').attribute('aria-hidden', true);
             };
 
         callback = typeof animation === 'function' ? animation : (callback || function() {});
-        if (this.gSlideCollapsed === true) { return callback(); }
+        if (node.gSlideCollapsed === true) { return callback(); }
         callback = sequence(callbackStart, callback, callbackEnd);
 
         animation = typeof animation === 'string' ? animation : {
@@ -208,7 +211,7 @@ dom.implement({
 
     slideToggle: function(animation, callback) {
         let size = this.getRealSize();
-        return this[size.height && !this.gSlideCollapsed ? 'slideUp' : 'slideDown'](animation, callback);
+        return this[size.height && !this[0].gSlideCollapsed ? 'slideUp' : 'slideDown'](animation, callback);
     },
 
     getRealSize: function() {

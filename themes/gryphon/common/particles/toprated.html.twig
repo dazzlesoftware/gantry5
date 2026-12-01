@@ -11,7 +11,7 @@
                         <span class="g-toprated-group active" data-toprated-group="all">{{ particle.filtering_all|e }}</span>
 
                         {% for group in particle.groups %}
-                            <span class="g-toprated-group" data-toprated-group="{{ group.title|e|lower|replace({' ':'_'}) }}">{{ group.title|e }}</span>
+                            <span class="g-toprated-group" data-toprated-group="{{ group.title|lower|replace({' ':'_'})|e }}">{{ group.title|e }}</span>
                         {% endfor %}
                     </div>
                 {% endif %}
@@ -24,7 +24,7 @@
             <div class="g-toprated-slider">
                 {% for group in particle.groups %}
                     {% for item in group.items %}
-                        <div class="{{ item.class|e }}" data-toprated-group="{{ group.title|e|lower|replace({' ':'_'}) }}">
+                        <div class="{{ item.class|e }}" data-toprated-group="{{ group.title|lower|replace({' ':'_'})|e }}">
                             <div class="slide-content-wrapper">
                                 {% if item.image %}
                                     <div class="g-toprated-image">

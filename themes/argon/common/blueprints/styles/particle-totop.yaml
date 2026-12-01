@@ -10,7 +10,7 @@ form:
       description: A Font Awesome icon to be displayed for the link.
 
     iconposition:
-      type: input.select
+      type: select.select
       label: Icon Position
       description: Choose whether the icon appears before or after the label text.
       default: before

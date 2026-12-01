@@ -694,7 +694,22 @@ class Theme extends AbstractTheme
 
         $genesis = Genesis::instance();
 
-        $this->setLayout($outline, true);
+        // Anonymous request (wp_ajax_nopriv_particle): only accept outlines of the current theme and
+        // answer anything else with a plain 404, never with an error page.
+        try {
+            $outlines = $genesis['outlines'];
+            if ($outline !== 'default' && !isset($outlines[$outline])) {
+                $this->ajax_not_found($format);
+            }
+
+            $this->setLayout($outline, true);
+        } catch (\Throwable $e) {
+            $this->ajax_not_found($format);
+        }
+
+        if ($identifier === null) {
+            $this->ajax_not_found($format);
+        }
 
         if ($identifier === 'main-particle') {
             // Does not exist in WP.
@@ -712,8 +727,12 @@ class Theme extends AbstractTheme
             $this->ajax_particle_output('widget.' . $type, $identifier, $props, $html, $format);
         } else {
             // Render particle.
-            $layout = $this->loadLayout();
-            $particle = $layout->find($identifier);
+            try {
+                $layout = $this->loadLayout();
+                $particle = $layout->find($identifier);
+            } catch (\Throwable $e) {
+                $this->ajax_not_found($format);
+            }
             if (!isset($particle->type) || $particle->type !== 'particle') {
                 $this->ajax_not_found($format);
             }
@@ -740,7 +759,9 @@ class Theme extends AbstractTheme
      */
     protected function ajax_particle_output(string $type, string $identifier, array|object $props, string $html, string $format): void
     {
-        ob_clean();
+        if (ob_get_level() > 0) {
+            ob_clean();
+        }
 
         if ($format === 'raw') {
             // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Particle HTML is rendered server-side content.
@@ -762,21 +783,28 @@ class Theme extends AbstractTheme
     /**
      * @param string $format
      */
-    protected function ajax_not_found(string $format): void
+    protected function ajax_not_found(string $format): never
     {
-        ob_clean();
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+
+        \status_header(404);
+        \nocache_headers();
 
         if ($format === 'raw') {
+            header('Content-Type: text/plain; charset=utf-8');
             echo 'Not Found';
         } else {
-            header('Content-Type: "application/json; charset=utf-8"');
-            echo json_encode([
+            header('Content-Type: application/json; charset=utf-8');
+            echo \wp_json_encode([
                 'code' => 404,
                 'message' => 'Not Found'
             ]);
         }
 
-        \wp_die();
+        \wp_die('', '', ['response' => 404]);
+        exit;
     }
 
     /**

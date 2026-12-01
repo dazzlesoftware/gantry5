@@ -38,7 +38,8 @@ use Grav\Framework\Acl\PermissionsReader;
 use Grav\Plugin\Admin\Admin;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 use DazzleSoftware\Toolbox\Session\Message;
-use Symfony\Contracts\EventDispatcher\Event;
+// Grav 1.7 dispatches its own toolbox events (RocketTheme\Toolbox\Event\Event, an ArrayAccess event) to plugins.
+use RocketTheme\Toolbox\Event\Event;
 
 /**
  * Class GenesisPlugin
@@ -116,6 +117,35 @@ class GenesisPlugin extends Plugin
     public function initialize(): void
     {
         $this->grav['genesis_plugin'] = $this;
+
+        $this->registerThemeClassAlias();
+    }
+
+    /**
+     * Genesis themes are installed as user/themes/<slug> but declare their Grav theme class as
+     * Grav\Theme\Genesis_<Slug> (see bin/generate-grav-themes.php), while Grav only instantiates
+     * Grav\Theme\<Camelized slug> or Grav\Theme\<Ucfirst slug> (Themes::load()). Without an alias Grav
+     * falls back to its generic Theme class, the Genesis theme is never initialized and every page fails
+     * with "default.html.twig template not found". Alias the Genesis class to the name Grav looks up.
+     */
+    protected function registerThemeClassAlias(): void
+    {
+        $slug = (string) $this->config->get('system.pages.theme');
+        if ($slug === '' || !is_file("themes://{$slug}/genesis/theme.yaml")) {
+            return;
+        }
+
+        $genesisClass = 'Grav\\Theme\\Genesis_' . str_replace(' ', '_', ucwords(str_replace(['-', '_'], ' ', $slug)));
+        $gravClasses = [
+            'Grav\\Theme\\' . \Grav\Common\Inflector::camelize($slug),
+            'Grav\\Theme\\' . ucfirst($slug),
+        ];
+
+        spl_autoload_register(static function (string $class) use ($genesisClass, $gravClasses): void {
+            if (in_array($class, $gravClasses, true) && strcasecmp($class, $genesisClass) !== 0 && class_exists($genesisClass, false)) {
+                class_alias($genesisClass, $class);
+            }
+        });
     }
 
     /**

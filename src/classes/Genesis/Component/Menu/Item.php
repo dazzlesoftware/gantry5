@@ -498,7 +498,8 @@ class Item implements \ArrayAccess, \Iterator, \Serializable, \Countable, \JsonS
     {
         $current = key($this->children);
 
-        return $this->menu()[$current];
+        // No current child: null array offsets are deprecated in PHP 8.5.
+        return $current !== null ? $this->menu()[$current] : null;
     }
 
     /**
@@ -534,7 +535,8 @@ class Item implements \ArrayAccess, \Iterator, \Serializable, \Countable, \JsonS
     {
         reset($this->children);
         $current = key($this->children);
-        if (!$this->menu()[$current]) {
+        // Items without children have no current key (null offsets are deprecated in PHP 8.5).
+        if ($current !== null && !$this->menu()[$current]) {
             $this->next();
         }
     }

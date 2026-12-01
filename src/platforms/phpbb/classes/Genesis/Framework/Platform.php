@@ -249,6 +249,23 @@ class Platform extends BasePlatform
     }
 
     /**
+     * Detailed error pages: logged-in board administrators only.
+     */
+    public function canViewErrorDetails(): bool
+    {
+        try {
+            /** @var \phpbb\user $user */
+            $user = Runtime::service('user');
+            /** @var \phpbb\auth\auth $auth */
+            $auth = Runtime::service('auth');
+
+            return !empty($user->data['is_registered']) && (bool) $auth->acl_get('a_');
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    /**
      * @param string $action
      * @param int|string|null $id
      * @return bool

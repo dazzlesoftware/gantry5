@@ -90,6 +90,21 @@ class ScssCompiler extends CssCompiler
     }
 
     /**
+     * Releases the target of a failed compilation: the lock kept the file open (and locked for
+     * the rest of the request), and the lock created an empty stylesheet when there was none,
+     * which then looked compiled.
+     */
+    protected function releaseFailedTarget(File $file, string $path): void
+    {
+        $file->unlock();
+        $file->free();
+        clearstatcache(true, $path);
+        if (is_file($path) && filesize($path) === 0) {
+            @unlink($path);
+        }
+    }
+
+    /**
      * @param string $in    Filename without path or extension.
      * @return bool         True if the output file was saved.
      * @throws \RuntimeException
@@ -113,6 +128,10 @@ class ScssCompiler extends CssCompiler
         $out = $this->getCssUrl($in);
         /** @var string $path */
         $path = $locator->findResource($out, true, true);
+        if (!is_string($path) || $path === '') {
+            // The target stream has no folder to write into: say so instead of compiling into nothing.
+            throw new \RuntimeException("ERROR: CSS Compilation on file '{$in}.scss' failed: the target '{$out}' cannot be written (missing folder).", 500);
+        }
         $file = File::instance($path);
 
         // Attempt to lock the file for writing.
@@ -144,8 +163,10 @@ class ScssCompiler extends CssCompiler
             $this->result = $compiler->compileString($scss);
             $css = $this->result->getCss();
         } catch (SassException $e) {
+            $this->releaseFailedTarget($file, $path);
             throw new \RuntimeException("ERROR: CSS Compilation on file '{$in}.scss' failed on error: {$e->getMessage()}", 500, $e);
         } catch (\Exception $e) {
+            $this->releaseFailedTarget($file, $path);
             throw new \RuntimeException("ERROR: CSS Compilation on file '{$in}.scss' failed on fatal error: {$e->getMessage()}", 500, $e);
         }
         if (strpos($css, $scss) === 0) {
@@ -338,7 +359,15 @@ WARN;
 
         $list = [];
         foreach($variables as $key => $value) {
-            $list[$key] = ValueConverter::parseValue((string) $value);
+            // A trailing semicolon ("#ffffff;") is a common typing mistake in style settings.
+            $value = rtrim(trim((string) $value), "; 	");
+            try {
+                $list[$key] = ValueConverter::parseValue($value);
+            } catch (\Throwable $e) {
+                // One invalid style setting must not break the whole stylesheet: the SCSS
+                // default of the variable is used, and the administration shows the warning.
+                $this->warnings['variables'][] = sprintf('Invalid value "%s" of style setting "%s" ignored: %s', $value, $key, $e->getMessage());
+            }
         }
 
         return $list;

@@ -16,7 +16,8 @@ const fallbackValidate = (field) => {
 };
 
 export default (input) => {
-    const field = input && input[0] ? input[0] : input;
+    // Unwrap dom() collections and arrays, but not a raw <select>: select[0] is its first <option>.
+    const field = input && !input.nodeType && input[0] ? input[0] : input;
     if (!field || !['INPUT', 'TEXTAREA', 'SELECT'].includes(field.tagName)) return true;
 
     if (typeof field.checkValidity === 'function') {

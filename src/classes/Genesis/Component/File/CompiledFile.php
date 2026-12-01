@@ -93,11 +93,18 @@ trait CompiledFile
                     }
                 }
 
+                // File times have a resolution of one second: a file saved again within the second
+                // its cache was built has the same time. The cache also records the size, and for
+                // files modified in the last seconds a checksum of the contents.
+                $size = @filesize($this->filename);
+
                 // Load real file if cache isn't up to date (or is invalid).
                 if (!isset($cache['@class'])
                     || $cache['@class'] !== $class
                     || $cache['modified'] !== $modified
                     || $cache['filename'] !== $this->filename
+                    || (isset($cache['size']) && $cache['size'] !== $size)
+                    || (isset($cache['checksum']) && $cache['checksum'] !== md5((string) $this->raw()))
                 ) {
                     // Attempt to lock the file for writing.
                     try {
@@ -112,8 +119,12 @@ trait CompiledFile
                         '@class' => $class,
                         'filename' => $this->filename,
                         'modified' => $modified,
+                        'size' => $size,
                         'data' => $data
                     ];
+                    if (time() - $modified < 2) {
+                        $cache['checksum'] = md5((string) $this->raw());
+                    }
 
                     // If compiled file wasn't already locked by another process, save it.
                     if ($file->locked() !== false) {

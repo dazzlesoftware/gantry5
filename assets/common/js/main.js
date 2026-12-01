@@ -5222,9 +5222,7 @@
       }
       const breakpoint = this.mobileContainer.getAttribute("data-g-menu-breakpoint") || ((_b = document.querySelector("#g-offcanvas")) == null ? void 0 : _b.getAttribute("data-g-menu-breakpoint"));
       if (!breakpoint) return;
-      this.mediaQuery = window.matchMedia(
-        "only all and (max-width: ".concat(this._calculateBreakpoint(breakpoint), ")")
-      );
+      this.mediaQuery = window.matchMedia("only all and (max-width: ".concat(breakpoint, ")"));
       this.mediaQueryListener = (event) => this._mount(event.matches);
       if (this.mediaQuery.addEventListener) {
         this.mediaQuery.addEventListener("change", this.mediaQueryListener);
@@ -5322,14 +5320,6 @@
       return Array.from(item.children).find(
         (child) => child.getAttribute && child.getAttribute("data-bs-toggle") === component
       ) || null;
-    }
-    _calculateBreakpoint(value) {
-      const digitMatch = String(value).match(/^\d+(?:\.\d+)?/);
-      const unitMatch = String(value).match(/[a-z]+$/i);
-      if (!digitMatch || !unitMatch) return value;
-      const unit = unitMatch[0];
-      const tolerance = /r?em/.test(unit) ? -0.062 : -1;
-      return "".concat(parseFloat(digitMatch[0]) + tolerance).concat(unit);
     }
   };
   var menu_default = Menu;

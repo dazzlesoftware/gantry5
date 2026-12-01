@@ -27,7 +27,7 @@ form:
 
       fields:
         .title:
-          type: input.textarea
+          type: textarea.textarea
           label: Title
           description: Customize the title text.
           placeholder: Enter title

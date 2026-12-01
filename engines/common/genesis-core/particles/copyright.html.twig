@@ -1,7 +1,8 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
-{% set start_date = particle.date.start|trim in ['now', ''] ? 'now'|date('Y') : particle.date.start|e %}
-{% set end_date = particle.date.end|trim in ['now', ''] ? 'now'|date('Y') : particle.date.end|e %}
+{# Escaped where printed: escaping here too showed "&amp;" as text. #}
+{% set start_date = particle.date.start|trim in ['now', ''] ? 'now'|date('Y') : particle.date.start %}
+{% set end_date = particle.date.end|trim in ['now', ''] ? 'now'|date('Y') : particle.date.end %}
 
 {% block particle %}
 <div class="g-copyright {{ particle.css.class|e }}">
@@ -9,7 +10,7 @@
     {% if (start_date != end_date) %}{{ start_date|e }} - {% endif %}
     {{ end_date|e }}
     {% if particle.owner %}
-        {% if particle.link %}<a target="{{ particle.target|default('_blank')|e }}" href="{{ particle.link|e }}" title="{{ particle.owner|e }}">{% endif %}
+        {% if particle.link %}<a target="{{ particle.target|default('_blank')|e }}" href="{{ particle.link|e }}" title="{{ particle.owner|e }}"{% if particle.target|default('_blank') == '_blank' %} rel="noopener noreferrer"{% endif %}>{% endif %}
         {{ particle.owner|raw }}
         {% if particle.link %}</a>{% endif %}
     {% endif %}

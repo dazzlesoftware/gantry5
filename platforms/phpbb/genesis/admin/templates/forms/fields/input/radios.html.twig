@@ -10,7 +10,7 @@
                    value="{{ key }}"
                    name="{{ (scope ~ childName)|fieldName }}"
                    {% if value == key %}checked="checked"{% endif %}
-                    {% if field.validate.required %}required="required"{% endif %}
+                    {% if field.required in ['on', 'true', 1] %}required="required"{% endif %}
             >
             <label for="{{ childName ~ '-' ~ key|lower }}">{{ text }}</label>
         </span>

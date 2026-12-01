@@ -3,6 +3,8 @@
   {% do genesis.load('bootstrap.5') %}
   {% set media_target = particle.popupvideo ?: (particle.lightbox|default('disable') == 'enable' ? url(particle.image) : '') %}
   {% set media_type = particle.popupvideo ? 'video' : 'image' %}
+  {# Only heading elements: the value is printed as a tag name, where escaping does not stop extra attributes. #}
+  {% set heading = particle.heading in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] ? particle.heading : 'h2' %}
   <article class="g-image-layouts g-layout-{{ particle.preset|default('card')|e }} g-image-{{ particle.imageposition|default('left')|e }} g-shadow-{{ particle.shadow|default('disable')|e }} {{ particle.class|e }}" style="--gil-image-cols:{{ particle.imagecolumns|default(6)|e('html_attr') }};--gil-image-height:{{ particle.imageheight|default(420)|e('html_attr') }}px;--gil-image-fit:{{ particle.imagefit|default('cover')|e('html_attr') }};--gil-image-radius:{{ particle.imageradius|default(0)|e('html_attr') }}px;--gil-padding:{{ particle.contentpadding|default('2rem')|e('html_attr') }};--gil-color:{{ particle.contentcolor|default('#222')|e('html_attr') }};--gil-bg:{{ particle.contentbackground|default('#fff')|e('html_attr') }};--gil-border-width:{{ particle.wrapperborder|default(0)|e('html_attr') }}px;--gil-border-color:{{ particle.wrapperbordercolor|default('#ddd')|e('html_attr') }};--gil-radius:{{ particle.wrapperradius|default(0)|e('html_attr') }}px;">
     <div class="g-image-layouts-inner">
       {% if particle.caption and particle.captionposition|default('bottom') == 'top' %}
@@ -32,9 +34,9 @@
       </div>
       <div class="g-image-layouts-content text-{{ particle.alignment|default('left')|e }}">
         {% if particle.title %}
-          <{{ particle.heading|default('h2')|e }}>
+          <{{ heading }}>
             {{ particle.title|raw }}
-          </{{ particle.heading|default('h2')|e }}>
+          </{{ heading }}>
         {% endif %}
         <div>
           {{ particle.content|raw }}

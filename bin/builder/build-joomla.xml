@@ -112,6 +112,8 @@
 
         <copy todir="${tmp_dir}/packages/lib_genesis/vendor" overwrite="true">
             <fileset dir="${path.platforms}/joomla/lib_genesis/vendor">
+                <!-- PHPUnit result cache of a library's own tests. -->
+                <exclude name="**/.phpunit.result.cache"/>
                 <exclude name="bin/"/>
                 <exclude name="**/test/"/>
                 <exclude name="**/tests/"/>

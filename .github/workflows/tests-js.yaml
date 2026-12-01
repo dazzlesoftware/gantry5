@@ -1,0 +1,39 @@
+name: JavaScript Tests
+
+on:
+  push:
+    branches-ignore: [ master, main ]
+  pull_request:
+    branches-ignore: [ master, main ]
+
+jobs:
+  vitest:
+    name: Vitest (admin + frontend)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # jsdom 31 and Vitest 5 need Node 22.22+ (the bundler itself still runs on 20.19).
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            assets/common/package-lock.json
+      - name: Install test dependencies
+        run: npm ci
+      # The frontend scripts import bootstrap and swiper from assets/common/node_modules.
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: assets/common
+      - name: Run Vitest with coverage
+        run: npm run test:js:coverage
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: js-coverage
+          path: coverage/js
+          if-no-files-found: ignore

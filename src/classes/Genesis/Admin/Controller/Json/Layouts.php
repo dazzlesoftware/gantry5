@@ -52,6 +52,7 @@ class Layouts extends JsonController
         $clone = $post['mode'] === 'clone';
         $id = (string) $post['id'];
 
+        $this->checkOutline($outline);
         $this->container['outline'] = $outline;
         $this->container['configuration'] = $outline;
 
@@ -124,6 +125,7 @@ class Layouts extends JsonController
         $outline = (string) $post['outline'];
         $id = (string) $post['id'];
 
+        $this->checkOutline($outline);
         $this->container['outline'] = $outline;
         $this->container['configuration'] = $outline;
 
@@ -200,6 +202,20 @@ class Layouts extends JsonController
      * @param string|null $selected
      * @return array
      */
+    /**
+     * The outline comes from the request: without one the layout failed with "Layout needs to
+     * have a name", and an unknown one was used as a configuration folder.
+     */
+    protected function checkOutline(string $outline): void
+    {
+        if ($outline === '') {
+            throw new \RuntimeException('Outline was not provided', 400);
+        }
+        if (!isset($this->container['outlines'][$outline])) {
+            throw new \RuntimeException('Outline not found', 404);
+        }
+    }
+
     protected function getParticleInstances(?string $outline, string $particle, ?string $selected): array
     {
         $list = $outline ? $this->container['outlines']->getParticleInstances($outline, $particle, false) : [];

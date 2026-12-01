@@ -7,7 +7,8 @@
     {% set striped = item.striped|default('disable') == 'enable' %}
     {% set stripedcustom = item.stripedcustom|default('disable') == 'enable' %}
     {% set stripedcolor = item.stripedcolor|default('rgba(255,255,255,0.35)') %}
-    {% set progress = item.progress|default(0) %}
+    {# Clamped like progressbar.js clamps the width, so aria-valuenow stays within aria-valuemin/max. #}
+    {% set progress = max(0, min(100, item.progress|default(0)|float)) %}
     <div
         class="progress-bar g-progressbar-bar{% if color != 'custom' %} bg-{{ color|e }}{% else %} g-progressbar-custom{% endif %}{% if striped %} progress-bar-striped{% endif %}{% if striped and stripedcustom %} g-progressbar-stripe-custom{% endif %}{% if item.animatedstripes|default('disable') == 'enable' %} progress-bar-animated{% endif %}"
         role="progressbar"
@@ -39,7 +40,8 @@
 
         {% if layout == 'segmented' %}
 
-            <div class="progress g-progressbar-shape-{{ shape|e }}" role="progressbar" aria-label="{{ particle.title|default('Progress')|e('html_attr') }}">
+            {# Each segment is a progressbar: the container is a labelled group, not a progressbar without a value around them. #}
+            <div class="progress g-progressbar-shape-{{ shape|e }}" role="group" aria-label="{{ particle.title|default('Progress')|striptags|e('html_attr') }}">
                 {% for item in particle.progressbar|default([]) %}
                     {{ self.bar(item, showpercentage) }}
                 {% endfor %}
@@ -47,7 +49,7 @@
             {% if showpercentage == 'enable' %}
                 <ul class="g-progressbar-legend">
                     {% for item in particle.progressbar|default([]) %}
-                        <li class="g-progressbar-label">{{ item.title|default('')|raw }} — {{ item.progress|default(0)|e }}%</li>
+                        <li class="g-progressbar-label">{{ item.title|default('')|raw }} — {{ max(0, min(100, item.progress|default(0)|float)) }}%</li>
                     {% endfor %}
                 </ul>
             {% endif %}

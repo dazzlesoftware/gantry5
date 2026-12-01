@@ -1,4 +1,4 @@
-{% set files_mode = get_cookie('genesis_files_mode')|json_decode|default('thumbnails') %}
+{% set files_mode = get_cookie('genesis_files_mode')|default(get_cookie('genesis_files_mode'))|json_decode|default('thumbnails') %}
 
 <div class="g-particles-header filepicker-header settings-block clearfix">
     <div class="float-end files-mode">

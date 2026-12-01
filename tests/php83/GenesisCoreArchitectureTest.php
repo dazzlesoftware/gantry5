@@ -177,9 +177,12 @@ final class GenesisCoreArchitectureTest extends TestCase
         $skip = '#[\\\\/](vendor|node_modules|dist|css-compiled|js)[\\\\/]|\.min\.|GenesisCoreArchitectureTest\.php$#';
 
         foreach ($roots as $root) {
-            $iterator = new \RecursiveIteratorIterator(
-                new \RecursiveDirectoryIterator($this->root . '/' . $root, \FilesystemIterator::SKIP_DOTS)
-            );
+            // Pruned while walking: temporary test sites (tests/.sites) appear and disappear
+            // while other test runs are going, and dependency folders are large.
+            $iterator = new \RecursiveIteratorIterator(new \RecursiveCallbackFilterIterator(
+                new \RecursiveDirectoryIterator($this->root . '/' . $root, \FilesystemIterator::SKIP_DOTS),
+                static fn (\SplFileInfo $file): bool => !$file->isDir() || !in_array($file->getFilename(), ['.sites', 'node_modules', 'vendor', '.git'], true)
+            ));
 
             foreach ($iterator as $file) {
                 $path = str_replace('\\', '/', $file->getPathname());

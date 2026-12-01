@@ -1,3 +1,4 @@
+{# Joomla 5 and later (templateDetails.xml targetplatform). #}
 {% extends "@genesis-core/page_head.html.twig" %}
 
 {% block head_title -%}
@@ -8,8 +9,6 @@
     <jdoc:include type="metas" />
     <jdoc:include type="styles" />
     <jdoc:include type="scripts" />
-    {% elseif genesis.platform.checkVersion(3) %} {# Joomla 3.x #}
-    <jdoc:include type="head" />
     {% endif %}
 {%- endblock %}
 
@@ -19,13 +18,6 @@
         {% if genesis.platform.checkVersion(4) %} {# Joomla 4.x #}
             {# Bootstrap CSS is compiled into the shared Genesis Core stylesheet. #}
             <link rel="stylesheet" href="{{ url('media/system/css/joomla-fontawesome.min.css') }}" type="text/css" />
-        {% elseif genesis.platform.checkVersion(3) %} {# Joomla 3.x #}
-            <link rel="stylesheet" href="{{ url('genesis-assets://css/bootstrap-genesis.css') }}" type="text/css" />
-            <link rel="stylesheet" href="{{ url('genesis-engine://css-compiled/joomla.css') }}" type="text/css" />
-            {% if genesis.page.direction == 'rtl' %}
-            <link rel="stylesheet" href="{{ url('media/jui/css/bootstrap-rtl.css') }}" type="text/css" />
-            {% endif %}
-            <link rel="stylesheet" href="{{ url('media/jui/css/icomoon.css') }}" type="text/css" />
         {% endif %}
     {% endif %}
 
@@ -36,11 +28,6 @@
         {% elseif genesis.platform.checkVersion(4) %}
             {# Joomla 4.x #}
             <link rel="stylesheet" href="{{ url('media/system/css/debug.css') }}" type="text/css"/>
-        {% elseif genesis.platform.checkVersion(3) %}
-            {# Joomla 3.x #}
-            {% if genesis.debug %}
-                <link rel="stylesheet" href="{{ url('media/cms/css/debug.css') }}" type="text/css"/>
-            {% endif %}
         {% endif %}
     {% endif %}
 {%- endblock %}

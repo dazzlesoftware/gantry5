@@ -175,17 +175,17 @@ form:
                     bottom: Bottom
 
                 .top_title:
-                  type: type.text
+                  type: input.text
                   label: Top Title
                   description: Enter Slide Top Title
 
                 .main_title:
-                  type: type.text
+                  type: input.text
                   label: Main Title
                   description: Enter Slide Main Title
 
                 .button_text:
-                  type: type.text
+                  type: input.text
                   label: Button Text
                   default: 'Explore Now'
 

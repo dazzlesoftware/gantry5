@@ -41,6 +41,16 @@ let ltrim = function(value) {
     },
     deepClone = function(value) {
         return cloneValue(value, new WeakMap());
+    },
+    // Append to a menu list while keeping its "+" add slot last.
+    appendToList = function(element, list) {
+        let slot = list.children('.menu-root-dropzone, .submenu-add-slot');
+        if (slot) { element.before(slot[0]); }
+        else { element.bottom(list); }
+        return element;
+    },
+    sameNode = function(a, b) {
+        return Boolean(a && b && a[0] === b[0]);
     };
 
 
@@ -257,8 +267,7 @@ let MenuManagerDefinition = {
             }
 
             this.placeholder.style({ display: 'block' });
-            if (target.matches('[data-mm-root-dropzone]')) { this.placeholder.before(target); }
-            else { this.placeholder.bottom(rootTarget); }
+            appendToList(this.placeholder, rootTarget);
             this.addNewItem = rootTarget;
             this.targetLevel = 1;
             this.dragdrop.matched = false;
@@ -273,7 +282,7 @@ let MenuManagerDefinition = {
                 return;
             }
 
-            this.placeholder.style({ display: 'block' }).bottom(submenu_items);
+            appendToList(this.placeholder.style({ display: 'block' }), submenu_items);
             this.addNewItem = submenu_items;
             this.targetLevel = 2;
             this.dragdrop.matched = false;
@@ -291,7 +300,7 @@ let MenuManagerDefinition = {
                 return;
             }
 
-            this.placeholder.style({ display: 'block' }).bottom(submenu_items);
+            appendToList(this.placeholder.style({ display: 'block' }), submenu_items);
             this.addNewItem = submenu_items;
             this.targetLevel = 2;
             this.dragdrop.matched = false;
@@ -314,7 +323,10 @@ let MenuManagerDefinition = {
             }
 
             // For levels > 2 we only allow sorting within the same column
-            if (dataLevel > 2 && target.parent('ul') != this.block.parent('ul')) {
+            // dom() wrappers are not cached, so compare the underlying lists
+            let targetList = target.parent('ul'),
+                blockList = this.block.parent('ul');
+            if (dataLevel > 2 && (!targetList || !blockList || targetList[0] !== blockList[0])) {
                 this.dragdrop.matched = false;
                 return;
             }
@@ -327,17 +339,14 @@ let MenuManagerDefinition = {
                 after: this.original.nextSiblings(exclude)
             };
 
-        if (adjacents.before) { adjacents.before = dom(adjacents.before[0]); }
-        if (adjacents.after) { adjacents.after = dom(adjacents.after[0]); }
+        // dom() wrappers are not cached, so compare the nearest siblings by node
+        let isBefore = sameNode(adjacents.before && dom(adjacents.before[adjacents.before.length - 1]), target),
+            isAfter = sameNode(adjacents.after, target);
 
-
-        if (targetType === 'main' && ((adjacents.before === target && location.x === 'after') || (adjacents.after === target && location.x === 'before'))) {
+        if ((targetType === 'main' || targetType === 'column') && ((isBefore && location.x === 'after') || (isAfter && location.x === 'before'))) {
             return;
         }
-        if (targetType === 'column' && ((adjacents.before === target && location.x === 'after') || (adjacents.after === target && location.x === 'before'))) {
-            return;
-        }
-        if (targetType === 'columns_items' && ((adjacents.before === target && location.y === 'below') || (adjacents.after === target && location.y === 'above'))) {
+        if (targetType === 'columns_items' && ((isBefore && location.y === 'below') || (isAfter && location.y === 'above'))) {
             return;
         }
 
@@ -504,10 +513,13 @@ let MenuManagerDefinition = {
         this.currentLevel = this.itemLevel;
         if (this.wasActive) { element.addClass('active'); }
 
+        // used again below when a particle changes level
+        let id, base;
         if (this.isParticle) {
-            let id = last(this.itemID.split('/')),
-                targetItem = (target || this.itemTo),
-                base = targetItem[target && !target.hasClass('col') ? 'parent' : 'find']('[data-mm-base]').data('mm-base');
+            let targetItem = (target || this.itemTo),
+                baseElement = targetItem.matches('[data-mm-base]') ? targetItem : targetItem[target && !target.hasClass('col') ? 'parent' : 'find']('[data-mm-base]');
+            id = last(this.itemID.split('/'));
+            base = baseElement.data('mm-base');
 
             this.itemID = base ? base + '/' + id : id;
             this.itemLevel = this.targetLevel;
@@ -522,7 +534,10 @@ let MenuManagerDefinition = {
 
         // Items reorder for root or sublevels with logic to reorder FROM and TO sublevel column if needed
         if (this.itemFrom || this.itemTo) {
-            let sources = this.itemFrom == this.itemTo ? [this.itemFrom] : [this.itemFrom, this.itemTo];
+            // A particle changing level leaves another parent's list: that
+            // list is updated below, the new path only applies to the target.
+            let levelChanged = this.isParticle && this.targetLevel != this.currentLevel,
+                sources = sameNode(this.itemFrom, this.itemTo) ? [this.itemFrom] : [levelChanged ? null : this.itemFrom, this.itemTo];
             sources.forEach(function(source) {
                 if (!source) { return; }
 
@@ -589,11 +604,12 @@ let MenuManagerDefinition = {
 
     stopAnimation: function(/*element*/) {
         let flex = null;
-        if (this.type == 'column') { flex = this.resizer.getSize(this.block); }
+        // dragEnd listeners reset this.type before the animation ends, so check the block itself
+        if (this.block && this.block.hasClass('col')) { flex = this.resizer.getSize(this.block); }
         if (this.root) { this.root.removeClass('moving'); }
         if (this.block) {
             this.block.attribute('style', null);
-            if (flex) { this.block.style('flex', '0 1 ' + flex + ' %'); }
+            if (flex) { this.block.style('flex', '0 1 ' + flex + '%'); }
         }
 
         if (this.original) {

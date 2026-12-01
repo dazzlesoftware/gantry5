@@ -19,12 +19,14 @@
         <div class="g-testimonial-carousel-viewport">
             <div class="g-testimonial-carousel-track">
                 {% for item in content_items %}
-                    {% if item.enabled|default(true) %}
+                    {% if item.enabled ?? true %}
+                        {# Rating 0 is a valid rating (|default would turn it into 5). #}
+                        {% set rating = item.rating is same as(0) or item.rating is same as('0') ? 0 : item.rating|default(5) %}
                         <article class="g-testimonial-carousel-item">
                             {% if particle.showquote|default('enable') == 'enable' %}<i class="fa fa-quote-left g-testimonial-carousel-quote" aria-hidden="true"></i>{% endif %}
                             {% if item.avatar %}<img class="g-testimonial-carousel-avatar" src="{{ url(item.avatar)|e }}" alt="{{ item.name|e }}" loading="lazy">{% endif %}
                             <div class="g-testimonial-carousel-message">{{ item.message|raw }}</div>
-                            {% if particle.showrating|default('enable') == 'enable' %}<div class="g-testimonial-carousel-rating" aria-label="{{ item.rating|default(5)|e }} out of 5 stars">{% for star in 1..5 %}<i class="fa fa-star{% if star > item.rating|default(5) %}-o{% endif %}" aria-hidden="true"></i>{% endfor %}</div>{% endif %}
+                            {% if particle.showrating|default('enable') == 'enable' %}<div class="g-testimonial-carousel-rating" aria-label="{{ rating|e }} out of 5 stars">{% for star in 1..5 %}<i class="fa fa-star{% if star > rating %}-o{% endif %}" aria-hidden="true"></i>{% endfor %}</div>{% endif %}
                             <div class="g-testimonial-carousel-client">{% if item.link %}<a href="{{ item.link|e }}">{% endif %}<strong>{{ item.name|e }}</strong>{% if item.link %}</a>{% endif %}{% if item.designation %}<small>{{ item.designation|e }}</small>{% endif %}</div>
                         </article>
                     {% endif %}

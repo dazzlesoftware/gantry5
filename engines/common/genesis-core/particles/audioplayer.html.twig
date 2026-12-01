@@ -73,12 +73,11 @@
                             : (file.localurl|default('') ? url(file.localurl) : '')
                         %}
                         {% if audio_url %}
-                            {% set track_label %}
-                                {%- if file.artist %}{{ file.artist }}{% endif -%}
-                                {%- if file.artist and file.tracktitle %} - {% endif -%}
-                                {%- if file.tracktitle %}{{ file.tracktitle }}{% endif -%}
-                                {%- if not file.artist and not file.tracktitle %}{{ file.title|default('Audio track') }}{% endif -%}
-                            {% endset %}
+                            {# Escaped once where printed: a captured {% set %} block is escaped already, and |e on it showed "&lt;" as text. #}
+                            {% set track_label = file.artist and file.tracktitle
+                                ? file.artist ~ ' - ' ~ file.tracktitle
+                                : (file.artist ?: (file.tracktitle ?: file.title|default('Audio track')))
+                            %}
                             <li data-audioplayer-track>
                                 <a
                                     href="{{ audio_url|e }}"

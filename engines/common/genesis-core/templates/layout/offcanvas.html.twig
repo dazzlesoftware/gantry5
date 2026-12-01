@@ -6,7 +6,8 @@
 
 {% set offcanvas %}
     {% for child in segment.children %}
-        {% include '@genesis-core/layout/' ~ child.type ~ '.html.twig' with { 'segments': child.children } %}
+        {# Each child is the segment of its template (its own id, classes and children). #}
+        {% include '@genesis-core/layout/' ~ child.type ~ '.html.twig' with { 'segment': child, 'segments': child.children } %}
     {% endfor %}
 {% endset %}
 

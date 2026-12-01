@@ -1,0 +1,25 @@
+# Presets that use a particle their theme does not have (they show "Missing content").
+# Known issue (docs/testing/KNOWN_ISSUES.md). The list may only shrink: ThemePageTest fails for
+# new entries and for entries that are fixed.
+# <theme>/<preset>: <particle type>
+calypso/2_column_-_left: horizontalmenu
+calypso/2_column_-_right: horizontalmenu
+calypso/3_column: horizontalmenu
+calypso/3_column_-_left: horizontalmenu
+calypso/3_column_-_right: horizontalmenu
+celestia/2_column_-_right: horizontalmenu
+celestia/3_column: horizontalmenu
+celestia/3_column_-_left: horizontalmenu
+celestia/3_column_-_right: horizontalmenu
+celestia/_joomla_-_2_column_-_left: horizontalmenu
+lumina/2_column_-_right: horizontalmenu
+lumina/3_column: horizontalmenu
+lumina/3_column_-_left: horizontalmenu
+lumina/3_column_-_right: horizontalmenu
+lumina/_joomla_-_2_column_-_left: horizontalmenu
+aetheria/2_column_-_left: iconmenu
+aetheria/2_column_-_right: iconmenu
+aetheria/3_column: iconmenu
+aetheria/3_column_-_left: iconmenu
+aetheria/3_column_-_right: iconmenu
+neon/3_column_-_right: pagecontent

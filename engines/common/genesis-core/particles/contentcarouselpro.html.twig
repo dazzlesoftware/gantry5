@@ -1,19 +1,21 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 {% block particle %}
     {# Manual slides or content from the selected content source. #}
-    {% set content_items = genesis.content.items(particle.content, particle.slides, {title: 'title', content: 'text', image: 'image.src', buttontext: 'readmore', buttonlink: 'url'}) %}
+    {% set content_items = genesis.content.items(particle.content, particle.slides, {title: 'title', titletext: 'title_text', content: 'text', image: 'image.src', buttontext: 'readmore', buttonlink: 'url'}) %}
   {% do genesis.load('bootstrap.5') %}
   <div class="g-content-carousel g-content-carousel-pro {{ particle.class|e }}" data-genesis-carousel data-autoplay="{{ particle.autoplay|default('enable')|e }}" data-pause-hover="{{ particle.pausehover|default('enable')|e }}" data-loop="{{ particle.loop|default('enable')|e }}" data-randomize="{{ particle.randomize|default('disable')|e }}" data-interval="{{ particle.interval|default(5000)|e }}" data-speed="{{ particle.speed|default(600)|e }}" style="--gcc-height:{{ particle.height|default(520)|e('html_attr') }}px;--gcc-pro-width:{{ particle.contentwidth|default(50)|e('html_attr') }}%;--gcc-arrow-color:{{ particle.arrowcolor|default('#ffffff')|e('html_attr') }};--gcc-arrow-bg:{{ particle.arrowbackground|default('rgba(0,0,0,0.45)')|e('html_attr') }};">
     <div class="g-genesis-carousel-track">
       {% for slide in content_items %}
         {% if not slide.disable %}
+          {# Attribute text: the title without markup (CMS titles are HTML-safe: decoded before escaping). #}
+          {% set slide_label = slide.titletext|default(slide.title|striptags) %}
           <div class="g-genesis-carousel-slide g-pro-{{ slide.layout|default('overlay')|e }}"{% if slide.background %} style="background-image:url('{{ url(slide.background)|e('html_attr') }}')"{% endif %}>
             <div class="g-pro-media">
               {% if slide.video %}
-                <iframe src="about:blank" data-carousel-video="{{ slide.video|e('html_attr') }}" title="{{ slide.title|e }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                <iframe src="about:blank" data-carousel-video="{{ slide.video|e('html_attr') }}" title="{{ slide_label|e }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                 </iframe>
               {% elseif slide.image %}
-                <img src="{{ url(slide.image)|e }}" alt="{{ slide.title|e }}" loading="lazy">
+                <img src="{{ url(slide.image)|e }}" alt="{{ slide_label|e }}" loading="lazy">
               {% endif %}
             </div>
             <div class="g-pro-content" style="--gcc-pro-content-bg:{{ slide.contentbackground|default('rgba(0,0,0,0.55)')|e('html_attr') }};--gcc-pro-content-color:{{ slide.contentcolor|default('#ffffff')|e('html_attr') }};">

@@ -2,14 +2,14 @@
 
 {% block genesis %}
     <div class="row overview-header">
-        <div class="col">
+        <div class="col-12 col-md-6">
             <h2 class="theme-title">
                 {% if genesis.theme.icon %}<i class="fa fa-{{ genesis.theme.icon }}" aria-hidden="true"></i>{% endif %} {{ genesis.theme.title }}
             </h2>
             <span class="theme-version">v{{ genesis.theme.version }}</span>
             <div>{{ 'GENESIS_PLATFORM_BY'|trans }} <a href="{{ genesis.theme.author.link }}" aria-label="Template Author's Website" tabindex="1">{{ genesis.theme.author.name }}</a></div>
         </div>
-        <div class="col">
+        <div class="col-12 col-md-6">
             <span class="float-end">
                 <button class="button button-back-to-conf"><i class="fa fa-fw fa-arrow-left" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_BACK_SETUP'|trans }}</span></button>
                 <a href="{{ genesis.theme.support.link }}" class="button button-primary"><i class="fa fa-support" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_SUPPORT'|trans }}</span></a>
@@ -19,11 +19,11 @@
     </div>
 
     <div class="row overview-details">
-        <div class="col col-4">
+        <div class="col-12 col-md-4">
              <img src="{{ url(info.thumbnail) }}" class="preview-image" alt="">
         </div>
 
-        <div class="col">
+        <div class="col-12 col-md-8">
             <p>Neon is the default theme for the Genesis framework. It features a lightweight design and basic configuration settings to help get acquainted with Genesis's many features and options.</p>
             <ul class="overview-list">
                 <li><i class="fa fa-asterisk" aria-hidden="true"></i>Clean, minimalistic design</li>

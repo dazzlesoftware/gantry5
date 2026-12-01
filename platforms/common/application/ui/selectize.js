@@ -332,7 +332,7 @@ let autoGrow = function(input) {
                 if (selection.length) {
                     value = value.substring(0, selection.start) + value.substring(selection.start + selection.length);
                 } else if (keyCode === KEY_BACKSPACE && selection.start) {
-                    value = value.substring(0, selection.start - 1) + value.substring(selection.start + 1);
+                    value = value.substring(0, selection.start - 1) + value.substring(selection.start);
                 } else if (keyCode === KEY_DELETE && typeof selection.start !== 'undefined') {
                     value = value.substring(0, selection.start) + value.substring(selection.start + 1);
                 }
@@ -451,7 +451,9 @@ let SelectizeDefinition = {
         // detect rtl environment
         let computedStyle = window.getComputedStyle && window.getComputedStyle(input[0], null);
         let dir = computedStyle ? computedStyle.getPropertyValue('direction') : input[0].currentStyle && input[0].currentStyle.direction;
-        dir = dir || input.parents('[dir]:first').attr('dir') || '';
+        // the dom wrapper has no jQuery attr(); parents() is null without a [dir] ancestor
+        let dirParent = dir ? null : input.parents('[dir]:first');
+        dir = dir || (dirParent && dirParent.attribute('dir')) || '';
 
         this.rand = 'selectize-id-' + (Math.random() + 1).toString(36).substring(5);
         this.input = input;
@@ -464,7 +466,8 @@ let SelectizeDefinition = {
         this.tagType = input.tag() == 'select' ? TAG_SELECT : TAG_INPUT;
         this.rtl = /rtl/i.test(dir);
         this.highlightedValue = null;
-        this.isRequired = input.attribute('required');
+        // attribute('required') is "" for the boolean attribute, which is falsy
+        this.isRequired = input.hasAttribute('required');
         forEach(['isOpen', 'isDisabled',  'isInvalid', 'isLocked', 'isFocused', 'isInputHidden', 'isSetup', 'isShiftDown', 'isCmdDown', 'isCtrlDown', 'ignoreFocus', 'ignoreBlur', 'ignoreHover', 'hasOptions'], function(option) {
             this[option] = false;
         }, this);
@@ -921,7 +924,7 @@ let SelectizeDefinition = {
 
                     // Default behaviour is to jump to the next field, we only want this
                     // if the current field doesn't accept any more entries
-                    if (!self.isFull()) {
+                    if (!this.isFull()) {
                         e.preventDefault();
                     }
                 }
@@ -1107,7 +1110,7 @@ let SelectizeDefinition = {
 
     getValue: function(value) {
         // genesis custom
-        if (this.tagType === TAG_SELECT && this.input.attribute('multiple')) {
+        if (this.tagType === TAG_SELECT && this.input.hasAttribute('multiple')) {
             return value || this.items;
         } else {
             return (value || this.items).join(this.options.delimiter);
@@ -1118,8 +1121,8 @@ let SelectizeDefinition = {
         let events = silent ? [] : ['change'];
 
         debounce_events(this, events, function() {
+            // clear() records the value being replaced as previousValue
             this.clear(silent);
-            this.previousValue = this.getValue() || value;
             this.addItems(value, silent);
         });
     },
@@ -1380,15 +1383,19 @@ let SelectizeDefinition = {
                     groups[optgroup] = document.createDocumentFragment();
                     groups_order.push(optgroup);
                 }
-                groups[optgroup].appendChild(option_html);
+                // render() caches one node per option: an option listed in
+                // several optgroups needs its own copy in each of them
+                groups[optgroup].appendChild(j ? option_html.cloneNode(true) : option_html);
             }
         }
 
         // sort optgroups
         if (this.options.lockOptgroupOrder) {
-            groups_order.sort(function(a, b) {
-                let a_order = this.Optgroups[a].$order || 0;
-                let b_order = this.Optgroups[b].$order || 0;
+            // an arrow function: `this` is undefined inside a plain callback in a module,
+            // and options without a group are collected under '' (no Optgroups entry)
+            groups_order.sort((a, b) => {
+                let a_order = (this.Optgroups[a] && this.Optgroups[a].$order) || 0;
+                let b_order = (this.Optgroups[b] && this.Optgroups[b].$order) || 0;
                 return a_order - b_order;
             });
         }
@@ -1417,14 +1424,21 @@ let SelectizeDefinition = {
         // highlight matching terms inline
         if (this.options.highlight && results.query.length && results.tokens.length) {
             for (i = 0, n = results.tokens.length; i < n; i++) {
-                highlight($dropdown_content, results.tokens[i].regex);
+                // utils/search-index.js returns plain string tokens (sifter returned
+                // {regex}); an undefined pattern matches the empty string forever.
+                let token = results.tokens[i];
+                highlight($dropdown_content, token && token.regex
+                    ? token.regex
+                    : new RegExp(String(token).replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'), 'i'));
             }
         }
 
         // add "selected" class to selected options
         if (!this.options.hideSelected) {
             for (i = 0, n = this.items.length; i < n; i++) {
-                this.getOption(this.items[i]).addClass('g-selected').attribute('aria-selected', true);
+                // a selected option can be filtered out by the current search
+                let $selected = this.getOption(this.items[i]);
+                if ($selected) { $selected.addClass('g-selected').attribute('aria-selected', true); }
             }
         }
 
@@ -1724,6 +1738,8 @@ let SelectizeDefinition = {
         let $item, i, idx;
 
         $item = value && value[0] && typeof value.attribute === 'function' ? value : this.getItem(value);
+        // removeOption() also calls this for options that are not selected
+        if (!$item) { return; }
         value = hash_key($item.attribute('data-value'));
         i = this.items.indexOf(value);
 
@@ -1876,7 +1892,7 @@ let SelectizeDefinition = {
                 label = this.Options[this.items[i]][this.options.labelField] || '';
                 options.push('<option value="' + escapeHTML(this.items[i]) + '" selected="selected">' + escapeHTML(label) + '</option>');
             }
-            if (!options.length && !this.input.attribute('multiple')) {
+            if (!options.length && !this.input.hasAttribute('multiple')) {
                 options.push('<option value="" selected="selected"></option>');
             }
             this.input.html(options.join(''));
@@ -1943,6 +1959,10 @@ let SelectizeDefinition = {
 
     clear: function(silent) {
         if (!this.items.length) return;
+
+        // the value before the latest change (setValue or a single-mode
+        // selection), used to revert a cancelled outline switch
+        this.previousValue = this.getValue();
 
         let non_input = this.$control.children(':not(input)');
         if (non_input) non_input.remove();
@@ -2035,12 +2055,11 @@ let SelectizeDefinition = {
     },
 
     advanceSelection: function(direction, e) {
-        let tail, selection, idx, valueLength, cursorAtEdge, $tail;
+        let selection, idx, valueLength, cursorAtEdge, $active, tail;
 
         if (direction === 0) return;
         if (this.rtl) direction *= -1;
 
-        tail = direction > 0 ? 'last-child' : 'first-child';
         selection = getSelection(this.$control_input[0]);
 
         if (this.isFocused && !this.isInputHidden) {
@@ -2053,9 +2072,12 @@ let SelectizeDefinition = {
                 this.advanceCaret(direction, e);
             }
         } else {
-            $tail = this.$control.children('.g-active:' + tail);
-            if ($tail) {
-                idx = indexOf(this.$control.children(':not(input)'), $tail);
+            // the first/last selected item (jQuery's ":first"/":last", not the
+            // CSS ":first-child"/":last-child" of the control), compared by node
+            $active = this.$control.children('.g-active');
+            if ($active) {
+                tail = direction > 0 ? last($active) : $active[0];
+                idx = indexOf(this.$control.children(':not(input)'), tail);
                 this.setActiveItem(null);
                 this.setCaret(direction > 0 ? idx + 1 : idx);
             }
@@ -2140,9 +2162,12 @@ let SelectizeDefinition = {
         this.$wrapper.remove();
         this.$dropdown.remove();
 
+        this.input.html('');
+        // text inputs have no children to restore
+        if (revertSettings.$children) {
+            revertSettings.$children.forEach(function(child) { this.input[0].appendChild(child); }, this);
+        }
         this.input
-            .html('')
-            .appendChild(revertSettings.$children)
             .attribute('tabindex', null)
             .removeClass('selectized')
             .attribute({ tabindex: revertSettings.tabindex })
@@ -2358,7 +2383,7 @@ dom.implement({
                 }
             };
 
-            settings_element.maxItems = input.attribute('multiple') ? null : 1;
+            settings_element.maxItems = input.hasAttribute('multiple') ? null : 1; // attribute() is "" for a bare boolean attribute
 
             children = input.children() || 0;
             for (i = 0, n = children.length; i < n; i++) {

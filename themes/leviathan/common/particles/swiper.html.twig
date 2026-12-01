@@ -34,7 +34,7 @@
 						<div class="swiper-slide-content">
 			            	{% if item.image %}
 			            	<div class="swiper-slide-content-image">
-			            		<img src="{{ url(item.image)|e }}" alt="{{ item.title|raw }}">
+			            		<img src="{{ url(item.image)|e }}" alt="{{ item.title|striptags|e }}">
 			            	</div>
 			            	{% endif %}
 			            	<div class="swiper-slide-content-text">

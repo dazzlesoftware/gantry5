@@ -76,7 +76,8 @@ class Positions extends HtmlController
 
         $id = $positions->create($title, $key);
 
-        $html = $this->render('@genesis-admin/layouts/position.html.twig', ['position' => ['name' => $id, 'title' => $title]]);
+        // The template lists the modules of the position object (a new position has none).
+        $html = $this->render('@genesis-admin/layouts/position.html.twig', ['position' => new Position($id, ['title' => $title])]);
 
         return new JsonResponse(['html' => sprintf("Position '%s' created.", $id), 'id' => "position-{$id}", 'key' => $id, 'position' => $html]);
     }
@@ -270,7 +271,7 @@ class Positions extends HtmlController
         $data->set('position', $position);
         $data->set('id', $id = $this->request->post['id']);
         $data->set('type', 'particle');
-        $data->set('title', $this->request->post['title'] ?: $blueprints->post['name']);
+        $data->set('title', $this->request->post['title'] ?: $blueprints->get('name'));
         $data->set('chrome', $this->request->post->getArray('chrome'));
         $data->set('options.type', $name);
         $data->set('options.attributes', $this->request->post->getArray("particles.{$name}"));
@@ -293,7 +294,8 @@ class Positions extends HtmlController
         // Fill parameters to be passed to the template file.
         $this->params['position'] = $position;
         $this->params['item'] = (object) $data->toArray();
-        $this->params['module'] = new Module($id, $position, $data->toArray());
+        // A new module has no id yet.
+        $this->params['module'] = new Module((string) $id, $position, $data->toArray());
 
         $html = $this->render('@genesis-admin/pages/positions/item.html.twig', $this->params);
 

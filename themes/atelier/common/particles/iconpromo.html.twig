@@ -1,7 +1,7 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
 {% block particle %}
-	<div id="{{ particle.id }}" class="g-iconpromo">
+	<div{% if particle.id %} id="{{ particle.id }}"{% endif %} class="g-iconpromo">
 		{% if particle.icon %}
 			<div class="g-iconpromo-icon">
 				<i class="{{ particle.icon }}"></i>

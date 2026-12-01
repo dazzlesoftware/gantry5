@@ -19,21 +19,17 @@ use Genesis\Framework\Genesis;
  */
 trait GenesisTrait
 {
-    /** @var Genesis */
-    private static ?Genesis $genesis = null;
-
     /**
      * Get global Genesis instance.
+     *
+     * Not cached here: Genesis::restart() replaces the instance (the theme installer and the
+     * Joomla system plugin restart Genesis to switch themes), and a cached copy kept serving
+     * the previous theme's container. Genesis::instance() is a static property read.
      *
      * @return Genesis
      */
     public static function Genesis(): Genesis
     {
-        // We cannot set variable directly for the trait as it doesn't work in HHVM.
-        if (!self::$genesis) {
-            self::$genesis = Genesis::instance();
-        }
-
-        return self::$genesis;
+        return Genesis::instance();
     }
 }

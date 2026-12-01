@@ -10,13 +10,13 @@
 		{% if particle.headtext %}
 			<div class="g-newsletter-headtext">{{ particle.headtext|raw }}</div>
 		{% endif %}
-		<form id="g-newsletter-form-{{ id }}" class="g-newsletter-form" action="//feedburner.google.com/fb/a/mailverify" method="post" target="popupwindow" onsubmit="window.open('//feedburner.google.com/fb/a/mailverify?uri={{ particle.uri|e }}', 'popupwindow', 'scrollbars=yes,width=550,height=520');return true">
+		<form id="g-newsletter-form-{{ id }}" class="g-newsletter-form" action="//feedburner.google.com/fb/a/mailverify" method="post" target="popupwindow" onsubmit="window.open('//feedburner.google.com/fb/a/mailverify?uri={{ particle.uri|e('url') }}', 'popupwindow', 'scrollbars=yes,width=550,height=520');return true">
 			{% if particle.sidetext %}
 				<div class="g-newsletter-sidetext">{{ particle.sidetext|raw }}</div>
 			{% endif %}
 			<div class="g-newsletter-form-wrapper">
 				<div class="g-newsletter-inputbox">
-					<input type="text" placeholder="{{ particle.inputboxtext|raw }}" name="email">
+					<input type="text" placeholder="{{ particle.inputboxtext|e }}" name="email">
 					<input type="hidden" value="{{ particle.uri|e }}" name="uri">
 					<input type="hidden" name="loc" value="en_US">
 				</div>

@@ -1,0 +1,418 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Genesis\Tests\Integration\Component\Twig;
+
+use Genesis\Component\Twig\TwigExtension;
+use Genesis\Framework\Document;
+use Genesis\Tests\Integration\Support\IntegrationTestCase;
+use Genesis\Tests\Integration\Support\RendersAdmin;
+use Genesis\Tests\Integration\Support\TestTheme;
+
+/**
+ * Every filter and function of the Genesis Twig extension, rendered through the theme's Twig
+ * environment (auto-escaping on, as in particles): representative values, escaping, and the
+ * empty or null values optional particle fields give.
+ */
+final class TwigExtensionTest extends IntegrationTestCase
+{
+    use RendersAdmin;
+
+    private TestTheme $theme;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->theme = $this->bootTheme();
+        // Translations are read from genesis-admin://translations (as on the platforms).
+        $this->genesis['locator']->addPath('genesis-admin', '', ['platforms/common']);
+        new Document();
+    }
+
+    private function render(string $template, array $context = []): string
+    {
+        return $this->theme->compile($template, $context);
+    }
+
+    private function extension(): TwigExtension
+    {
+        return new TwigExtension();
+    }
+
+    public function testEveryRegisteredFilterAndFunctionIsCallable(): void
+    {
+        $extension = $this->extension();
+        $filters = [];
+        foreach ($extension->getFilters() as $filter) {
+            $filters[] = $filter->getName();
+            self::assertIsCallable($filter->getCallable(), "Filter {$filter->getName()}");
+        }
+        $functions = [];
+        foreach ($extension->getFunctions() as $function) {
+            $functions[] = $function->getName();
+            self::assertIsCallable($function->getCallable(), "Function {$function->getName()}");
+        }
+
+        // Each one is tested below: a new filter or function needs a test here.
+        self::assertEqualsCanonicalizing([
+            'html', 'url', 'trans_key', 'substr', 'trans', 'repeat', 'values', 'base64', 'imagesize', 'truncate_text',
+            'attribute_array', 'fieldName', 'json_decode', 'truncate_html', 'markdown', 'nicetime', 'string', 'int',
+            'bool', 'float', 'array',
+        ], $filters);
+        self::assertEqualsCanonicalizing([
+            'nested', 'parse_assets', 'colorContrast', 'get_cookie', 'preg_match', 'imagesize', 'is_selected', 'url',
+            'instagram_feed', 'array', 'json_decode', 'preg_split',
+        ], $functions, 'taxonomy_categories is only registered on Grav.');
+
+        self::assertCount(8, $extension->getTokenParsers());
+        $globals = $extension->getGlobals();
+        self::assertSame($this->genesis, $globals['genesis']);
+        self::assertSame($this->genesis, $globals['Genesis']);
+    }
+
+    public function testFieldNameFilter(): void
+    {
+        self::assertSame('particles[logo][image]', $this->render('{{ "particles.logo.image"|fieldName }}'));
+        self::assertSame('title', $this->render('{{ "title"|fieldName }}'));
+        self::assertSame('', $this->render('{{ null|fieldName }}'));
+        self::assertSame('', $this->render('{{ ""|fieldName }}'));
+        // The result is escaped like any other output.
+        self::assertSame('a[&lt;b&gt;]', $this->render('{{ "a.<b>"|fieldName }}'));
+    }
+
+    public function testTransFilters(): void
+    {
+        self::assertSame('No date provided', $this->render('{{ "GENESIS_ENGINE_NICETIME_NO_DATE_PROVIDED"|trans }}'));
+        self::assertSame('Plain text', $this->render('{{ "Plain text"|trans }}'), 'Text that is not a key is kept.');
+        self::assertSame('GENESIS_UNKNOWN_KEY_XYZ', $this->render('{{ "GENESIS_UNKNOWN_KEY_XYZ"|trans }}'));
+        self::assertSame('', $this->render('{{ null|trans }}'));
+        self::assertSame('', $this->render('{{ ""|trans }}'));
+        self::assertSame('3 &lt;items&gt;', $this->render('{{ "%d %s"|trans(3, "<items>") }}'), 'Arguments are inserted, the result escaped.');
+
+        // trans_key: the key built from the arguments, or the text when there is no translation.
+        self::assertSame('minute', $this->render('{{ "fallback"|trans_key("genesis engine", "nicetime minute") }}'));
+        self::assertSame('fallback &amp; more', $this->render('{{ "fallback & more"|trans_key("genesis", "no such key") }}'));
+        self::assertSame('', $this->render('{{ null|trans_key("genesis", "no such key") }}'));
+    }
+
+    public function testCastingFilters(): void
+    {
+        self::assertSame('12', $this->render('{{ 12|string }}'));
+        self::assertSame('', $this->render('{{ null|string }}'));
+        self::assertSame('&lt;b&gt;', $this->render('{{ "<b>"|string }}'), 'string is escaped.');
+        self::assertSame('42', $this->render('{{ "42abc"|int }}'));
+        self::assertSame('0', $this->render('{{ null|int }}'));
+        self::assertSame('0', $this->render('{{ "<b>"|int }}'), 'int is safe: it can only print a number.');
+        self::assertSame('1.5', $this->render('{{ "1.5"|float }}'));
+        self::assertSame('0', $this->render('{{ null|float }}'));
+        self::assertSame('yes|no|no', $this->render('{{ "1"|bool ? "yes" : "no" }}|{{ "0"|bool ? "yes" : "no" }}|{{ null|bool ? "yes" : "no" }}'));
+        self::assertSame('1:a', $this->render('{% set a = "a"|array %}{{ a|length }}:{{ a[0] }}'));
+        self::assertSame('0', $this->render('{{ null|array|length }}'));
+        self::assertSame('1', $this->render('{{ array("x")|length }}'), 'array() is also a function.');
+
+        $extension = $this->extension();
+        self::assertSame(3, $extension->intFilter('3.9'));
+        self::assertSame(0.0, $extension->floatFilter('abc'));
+        self::assertFalse($extension->boolFilter([]));
+        self::assertSame(['k' => 'v'], $extension->arrayFilter((object) ['k' => 'v']));
+    }
+
+    public function testStringFilters(): void
+    {
+        self::assertSame('ab', $this->render('{{ "abc"|substr(0, 2) }}'));
+        self::assertSame('&lt;b', $this->render('{{ "<b>"|substr(0, 2) }}'));
+        self::assertSame('YWJj', $this->render('{{ "abc"|base64 }}'));
+        self::assertSame('', $this->render('{{ ""|base64 }}'));
+        self::assertSame('-=-=-=', $this->render('{{ "-="|repeat(3) }}'));
+        self::assertSame('', $this->render('{{ "x"|repeat(0) }}'));
+        self::assertSame('', $this->render('{{ "x"|repeat(-2) }}'), 'A negative count repeats nothing.');
+        self::assertSame('&lt;i&gt;&lt;i&gt;', $this->render('{{ "<i>"|repeat(2) }}'));
+        self::assertSame('a,b', $this->render('{{ {x: "a", y: "b"}|values|join(",") }}'));
+        self::assertSame([], $this->extension()->valuesFilter([]));
+    }
+
+    public function testTruncateFilters(): void
+    {
+        $text = str_repeat('word ', 40);
+        $short = $this->render('{{ text|truncate_text(12) }}', ['text' => $text]);
+        self::assertSame('word word wo…', $short);
+        self::assertSame('Short', $this->render('{{ "Short"|truncate_text }}'));
+        self::assertSame('Bold', $this->render('{{ "<b>Bold</b>"|truncate_text }}'), 'Plain text: tags are removed.');
+        self::assertSame('&amp; more', $this->render('{{ "&amp; more"|truncate_text }}'), 'Entities are decoded, then the output escaped once.');
+        self::assertSame('', $this->render('{{ ""|truncate_text }}'));
+        self::assertSame('', $this->render('{{ ""|truncate_html }}'));
+
+        // truncate_html keeps short HTML as it is, and shortens long HTML to text.
+        self::assertSame('<b>Bold</b>', $this->render('{{ "<b>Bold</b>"|truncate_html|raw }}'));
+        self::assertSame('&lt;b&gt;Bold&lt;/b&gt;', $this->render('{{ "<b>Bold</b>"|truncate_html }}'), 'Not safe: escaped unless marked raw.');
+        self::assertSame('word…', $this->render('{{ "<p>words and more</p>"|truncate_html(4)|raw }}'));
+        self::assertSame('<p>x</p>', $this->extension()->truncateHtml('<p>x</p>', 0), 'No limit.');
+    }
+
+    public function testJsonDecode(): void
+    {
+        self::assertSame('b', $this->render('{{ (\'{"a":"b"}\'|json_decode).a }}'));
+        self::assertSame('b', $this->render('{{ json_decode(\'{"a":"b"}\', true)["a"] }}'));
+        // Encoded entities (values from HTML attributes) are decoded first.
+        self::assertSame('2', $this->render('{{ ("{&quot;n&quot;:2}"|json_decode).n }}'));
+        self::assertSame('null', $this->render('{{ null|json_decode is null ? "null" : "value" }}'));
+        self::assertNull($this->extension()->jsonDecodeFilter('{invalid'));
+        self::assertNull($this->extension()->jsonDecodeFilter('[[1]]', true, 1), 'Depth is passed on.');
+    }
+
+    public function testMarkdown(): void
+    {
+        try {
+            class_exists(\Genesis\Framework\Markdown\ParsedownExtra::class);
+        } catch (\Exception $e) {
+            // A deprecation raised inside the library (erusev/parsedown on PHP 8.4+): fixed by updating it.
+            if (str_contains(str_replace('\\', '/', $e->getFile()), '/vendor/')) {
+                self::markTestIncomplete('Parsedown: library deprecation on PHP ' . PHP_VERSION . ': ' . $e->getMessage());
+            }
+            throw $e;
+        }
+
+        self::assertSame('<p><strong>bold</strong> text</p>', $this->render('{{ "**bold** text"|markdown }}'), 'markdown is safe HTML.');
+        self::assertSame('<em>line</em>', $this->render('{{ "*line*"|markdown(false) }}'), 'Inline markdown has no paragraph.');
+        self::assertSame('', $this->render('{{ ""|markdown }}'));
+        $extra = $this->render('{{ text|markdown(true, {extra: true}) }}', ['text' => "Term\n: Definition"]);
+        self::assertStringContainsString('<dl>', $extra, 'Markdown Extra: definition lists.');
+        self::assertStringNotContainsString('<dl>', $this->render('{{ text|markdown }}', ['text' => "Term\n: Definition"]));
+    }
+
+    public function testNicetime(): void
+    {
+        $now = time();
+        self::assertSame('No date provided', $this->render('{{ ""|nicetime }}'));
+        self::assertSame('No date provided', $this->render('{{ 0|nicetime }}'));
+        self::assertSame('Bad date', $this->render('{{ "not a date"|nicetime }}'));
+        self::assertSame('5 minutes ago', $this->render('{{ t|nicetime }}', ['t' => $now - 300]));
+        self::assertSame('2 hrs ago', $this->render('{{ t|nicetime(false) }}', ['t' => $now - 7200]));
+        self::assertSame('3 days from now', $this->render('{{ t|nicetime }}', ['t' => $now + 3 * 86400 + 30]));
+        self::assertSame('2 weeks ago', $this->render('{{ t|nicetime }}', ['t' => (string) ($now - 14 * 86400)]), 'Timestamps as strings.');
+        self::assertSame('2 years ago', $this->render('{{ t|nicetime }}', ['t' => date('Y-m-d H:i:s', $now - 2 * 365 * 86400)]), 'Date strings.');
+
+        // Regression: round() returns a float, which never was identical to 1: "1 minutes ago".
+        self::assertSame('1 minute ago', $this->render('{{ t|nicetime }}', ['t' => $now - 60]));
+        self::assertSame('1 hr ago', $this->render('{{ t|nicetime(false) }}', ['t' => $now - 3600]));
+        self::assertSame('1 day from now', $this->render('{{ t|nicetime }}', ['t' => $now + 86400 + 30]));
+    }
+
+    public function testAttributeArray(): void
+    {
+        self::assertSame(' class="a&#x20;b" data-x="&quot;&gt;&lt;script&gt;"', $this->render('{{ attrs|attribute_array }}', ['attrs' => ['class' => 'a b', 'data-x' => '"><script>']]));
+        // Lists of attributes (the attributes field) are flattened.
+        self::assertSame(' id="x" title="T"', $this->render('{{ attrs|attribute_array }}', ['attrs' => [['id' => 'x'], ['title' => 'T']]]));
+        // A string is already a list of attributes.
+        self::assertSame('data-a="1"', $this->render('{{ \'data-a="1"\'|attribute_array }}'));
+        self::assertSame('', $this->render('{{ null|attribute_array }}'));
+        self::assertSame('', $this->render('{{ attrs|attribute_array }}', ['attrs' => []]));
+        self::assertSame('', $this->extension()->attributeArrayFilter(['' => 'no name', 0 => 'numeric']), 'Attributes need a name.');
+    }
+
+    public function testIsSelected(): void
+    {
+        self::assertSame('yes', $this->render('{{ is_selected("a", ["a", "b"]) ? "yes" : "no" }}'));
+        self::assertSame('no', $this->render('{{ is_selected("c", ["a", "b"]) ? "yes" : "no" }}'));
+        self::assertSame('yes', $this->render('{{ is_selected(1, "1") ? "yes" : "no" }}'), 'Values are compared as strings.');
+        self::assertSame('yes', $this->render('{{ is_selected("1", [true]) ? "yes" : "no" }}'), 'Booleans are 1 and 0.');
+        // Regression: false was compared as "" with the list's booleans as "0".
+        self::assertSame('yes', $this->render('{{ is_selected(false, [false]) ? "yes" : "no" }}'));
+        self::assertSame('yes', $this->render('{{ is_selected(false, ["0"]) ? "yes" : "no" }}'));
+        self::assertSame('no', $this->render('{{ is_selected("0", null) ? "yes" : "no" }}'));
+        self::assertSame('yes', $this->render('{{ is_selected(null, [""]) ? "yes" : "no" }}'));
+        self::assertFalse($this->extension()->is_selectedFunc('01', ['1']), 'Strict comparison: "01" is not "1".');
+    }
+
+    public function testNested(): void
+    {
+        $data = ['a' => ['b' => ['c' => 'deep']], 'o' => (object) ['p' => 'prop']];
+        self::assertSame('deep', $this->render('{{ nested(data, "a.b.c") }}', ['data' => $data]));
+        self::assertSame('prop', $this->render('{{ nested(data, "o.p") }}', ['data' => $data]));
+        self::assertSame('deep', $this->render('{{ nested(data, "a/b/c", null, "/") }}', ['data' => $data]));
+        self::assertSame('def', $this->render('{{ nested(data, "a.x", "def") }}', ['data' => $data]));
+        self::assertSame('def', $this->render('{{ nested(null, "a", "def") }}'));
+        self::assertSame('&lt;b&gt;', $this->render('{{ nested(data, "h") }}', ['data' => ['h' => '<b>']]));
+        // Objects with their own nested access (configuration).
+        $config = new \Genesis\Component\Config\Config(['x' => ['y' => 'from config']]);
+        self::assertSame('from config', $this->render('{{ nested(config, "x.y") }}', ['config' => $config]));
+    }
+
+    public function testColorContrast(): void
+    {
+        $extension = $this->extension();
+        // true: a light colour (dark text on it) or a mostly transparent one.
+        self::assertTrue($extension->colorContrastFunc('#ffffff'));
+        self::assertTrue($extension->colorContrastFunc('#ff0'));
+        self::assertFalse($extension->colorContrastFunc('#000'));
+        self::assertFalse($extension->colorContrastFunc('#1a237e'));
+        self::assertTrue($extension->colorContrastFunc('rgb(255, 255, 255)'));
+        self::assertFalse($extension->colorContrastFunc('rgb(0, 0, 0)'));
+        self::assertFalse($extension->colorContrastFunc('rgba(0, 0, 0, 1)'));
+        self::assertFalse($extension->colorContrastFunc('rgba(0,0,0,0.5)'));
+        self::assertTrue($extension->colorContrastFunc('rgba(0, 0, 0, .2)'), 'Mostly transparent.');
+        self::assertTrue($extension->colorContrastFunc('rgba(0, 0, 0, 0)'));
+        // Invalid or empty values: false.
+        self::assertFalse($extension->colorContrastFunc(null));
+        self::assertFalse($extension->colorContrastFunc(''));
+        self::assertFalse($extension->colorContrastFunc('#zzz'));
+        self::assertFalse($extension->colorContrastFunc('rgb(a, b, c)'));
+        self::assertSame('light', $this->render('{{ colorContrast("#fafafa") ? "light" : "dark" }}'));
+    }
+
+    public function testPregFunctions(): void
+    {
+        self::assertSame('2026-12|2026|12', $this->render('{% set m = preg_match("/(\\\\d+)-(\\\\d+)/", "2026-12") %}{{ m|join("|") }}'));
+        self::assertSame('none', $this->render('{{ preg_match("/x/", "abc") is same as(false) ? "none" : "match" }}'));
+        self::assertSame('a|b|c', $this->render('{{ preg_split("/[,;]/", "a,b;c")|join("|") }}'));
+        self::assertSame('a|b;c', $this->render('{{ preg_split("/[,;]/", "a,b;c", 2)|join("|") }}'));
+        $matches = [];
+        self::assertSame(['ab', 'b'], $this->extension()->pregMatch('/a(b)/', 'xab', $matches));
+        self::assertSame(['ab', 'b'], $matches, 'Matches are also returned by reference.');
+    }
+
+    public function testGetCookie(): void
+    {
+        $backup = $_COOKIE;
+        try {
+            $_COOKIE = ['g-theme' => '<dark>'];
+            unset($this->genesis['request']);
+            $this->genesis['request'] = static fn () => new \Genesis\Framework\Request();
+
+            self::assertSame('&lt;dark&gt;', $this->render('{{ get_cookie("g-theme") }}'));
+            self::assertSame('', $this->render('{{ get_cookie("missing") }}'));
+        } finally {
+            $_COOKIE = $backup;
+        }
+    }
+
+    public function testUrlFilterAndFunction(): void
+    {
+        $this->siteFile('media/logo.png', 'png');
+
+        self::assertSame('/' . $this->relative('media/logo.png'), $this->render('{{ url("genesis-media://logo.png", false, 0) }}'));
+        self::assertSame('/' . $this->relative('media/logo.png'), $this->render('{{ "genesis-media://logo.png"|url(false, 0) }}'));
+        self::assertSame('http://genesis.test/' . $this->relative('media/logo.png'), $this->render('{{ url("genesis-media://logo.png", true, 0) }}'), 'With the domain.');
+        self::assertSame('https://example.com/a?b=1&amp;c=2', $this->render('{{ url("https://example.com/a?b=1&c=2") }}'), 'External URLs are kept, the output escaped.');
+        self::assertSame('', $this->render('{{ url("genesis-media://missing.png") }}'), 'Missing stream files: no URL.');
+        self::assertSame('', $this->render('{{ url(null) }}'));
+        self::assertSame('', $this->render('{{ url("") }}'));
+        self::assertSame('', $this->render('{{ url("   ") }}'), 'Input is trimmed.');
+        self::assertSame('#top', $this->render('{{ url("#top") }}'));
+    }
+
+    public function testHtmlFilter(): void
+    {
+        $this->siteFile('media/logo.png', 'png');
+        $media = '/' . $this->relative('media/logo.png');
+
+        self::assertSame("<img src=\"{$media}\" alt=\"\">", $this->render('{{ html|html(false, 0)|raw }}', ['html' => '<img src="genesis-media://logo.png" alt="">']));
+        self::assertSame("<div style=\"background: url({$media})\"></div>", $this->render('{{ html|html(false, 0)|raw }}', ['html' => '<div style="background: url(\'genesis-media://logo.png\')"></div>']));
+        self::assertSame('', $this->render('{{ null|html }}'));
+        self::assertSame('', $this->render('{{ ""|html }}'));
+        // Not marked safe: escaped unless the template prints it raw.
+        self::assertStringStartsWith('&lt;img', $this->render('{{ html|html }}', ['html' => '<img src="genesis-media://logo.png">']));
+    }
+
+    public function testImageSize(): void
+    {
+        $png = (string) base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        $file = $this->siteFile('media/pixel.png', $png);
+
+        self::assertSame('width="1" height="1"', $this->render('{{ file|imagesize }}', ['file' => $file]));
+        self::assertSame('width="1" height="1"', $this->render('{{ imagesize(file) }}', ['file' => $file]));
+        self::assertSame('1x1', $this->render('{% set s = imagesize(file, false) %}{{ s.width }}x{{ s.height }}', ['file' => $file]));
+        self::assertSame('', $this->render('{{ imagesize("missing.png") }}'));
+        self::assertSame(['width' => null, 'height' => null], $this->extension()->imageSize('missing.png', false));
+        // Regression: an empty optional image (null) threw a TypeError in is_file().
+        self::assertSame('', $this->render('{{ imagesize(null) }}'));
+        self::assertSame('', $this->render('{{ null|imagesize }}'));
+        self::assertSame(['width' => null, 'height' => null], $this->extension()->imageSize(null, false));
+    }
+
+    public function testParseAssetsMovesTagsIntoTheDocument(): void
+    {
+        $html = '<link rel="stylesheet" href="https://example.com/a.css">'
+            . '<style>.a{color:red}</style>'
+            . '<script src="https://example.com/a.js" defer></script>'
+            . '<script>var a = "ü";</script>'
+            . '<meta name="x" content="y">';
+
+        $raw = $this->render('{{ parse_assets(html, "head", 5)|raw }}', ['html' => $html]);
+
+        // Tags the document handles are moved there; others are printed where they were.
+        self::assertSame('<meta name="x" content="y">', $raw);
+        self::assertSame(['<link rel="stylesheet" href="https://example.com/a.css" type="text/css" />', '<style>.a{color:red}</style>'], Document::getStyles());
+        self::assertSame(['<script type="text/javascript" defer="defer" src="https://example.com/a.js"></script>', '<script type="text/javascript">var a = "ü";</script>'], Document::getScripts(), 'Inline scripts keep their UTF-8 characters.');
+
+        $raw = $this->render('{{ parse_assets(html, "footer")|raw }}', ['html' => '<script src="https://example.com/b.js"></script><p>kept</p><link rel="icon" href="x.ico">']);
+        self::assertSame("<p>kept</p>\n<link rel=\"icon\" href=\"x.ico\">", $raw, 'Only stylesheets are moved, not other links.');
+        self::assertSame(['<script type="text/javascript" src="https://example.com/b.js"></script>'], Document::getScripts('footer'));
+        self::assertSame('', $this->extension()->parseAssetsFunc(''));
+    }
+
+    public function testParseAssetsReportsBrokenHtmlInDebugMode(): void
+    {
+        // Debug mode (the test default): DOM errors are reported.
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('DOM');
+        $this->extension()->parseAssetsFunc('<script>a</script></div></span><unknowntag>');
+    }
+
+    public function testInstagramFeedValidatesItsSettingsWithoutCallingInstagram(): void
+    {
+        $extension = $this->extension();
+
+        $result = $extension->instagramFeed([]);
+        self::assertFalse($result['success']);
+        self::assertSame('Enter a valid Instagram username.', $result['error']);
+        self::assertSame([], $result['media']);
+
+        $result = $extension->instagramFeed(['username' => 'bad name<script>']);
+        self::assertSame('Enter a valid Instagram username.', $result['error']);
+
+        $result = $extension->instagramFeed(['username' => '@genesis.theme', 'account_id' => 'abc', 'access_token' => 'x']);
+        self::assertSame('genesis.theme', $result['username'], 'The leading @ is removed.');
+        self::assertSame('Instagram feed credentials have not been configured.', $result['error']);
+
+        $result = $extension->instagramFeed(['username' => 'genesis', 'account_id' => '123', 'access_token' => '  ']);
+        self::assertSame('Instagram feed credentials have not been configured.', $result['error']);
+
+        self::assertSame('Enter a valid Instagram username.', $this->render('{{ instagram_feed({username: ""}).error }}'));
+    }
+
+    public function testInstagramFeedUsesItsCache(): void
+    {
+        // A cached feed (written after a successful request) is used without calling Instagram.
+        $settings = ['username' => 'genesis', 'account_id' => '17841400000000000', 'access_token' => 'token-' . bin2hex(random_bytes(4)), 'api_version' => 'invalid', 'limit' => 500];
+        $key = hash('sha256', implode('|', ['genesis', $settings['account_id'], $settings['access_token'], 'v23.0', 100]));
+        $folder = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'genesis-instagram';
+        @mkdir($folder, 0700, true);
+        $file = $folder . DIRECTORY_SEPARATOR . $key . '.json';
+        $cached = ['success' => true, 'username' => 'genesis', 'profile_picture_url' => '', 'media' => [['id' => '1']], 'error' => ''];
+        file_put_contents($file, json_encode($cached));
+
+        try {
+            self::assertSame($cached, $this->extension()->instagramFeed($settings), 'Invalid API versions fall back to v23.0, limits to 100.');
+        } finally {
+            @unlink($file);
+        }
+    }
+
+    public function testTaxonomyCategories(): void
+    {
+        // Registered on Grav only; the method itself is platform independent.
+        $extension = $this->extension();
+        self::assertSame([['@taxonomy.category' => 'news'], ['@taxonomy.category' => 'blog']], $extension->taxonomyCategories('news blog'));
+        self::assertSame([['@taxonomy.category' => 'a']], $extension->taxonomyCategories(['a']));
+    }
+
+    private function relative(string $path): string
+    {
+        $root = str_replace('\\', '/', GENESIS_ROOT);
+
+        return ltrim(substr(str_replace('\\', '/', $this->site), strlen($root)), '/') . '/' . $path;
+    }
+}

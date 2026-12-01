@@ -1,7 +1,7 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
 {% block particle %}
-    <div id="{{ particle.id }}" class="g-promo" style="background-image: url({{ url(particle.image)|e }});">
+    <div{% if particle.id %} id="{{ particle.id }}"{% endif %} class="g-promo" style="background-image: url({{ url(particle.image)|e }});">
         {% if particle.text %}{{ particle.text|raw }}{% endif %}
     </div>
 {% endblock %}

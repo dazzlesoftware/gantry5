@@ -24,6 +24,7 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 /**
  * Class Atoms
  * @package Genesis\Framework
+ * @phpstan-consistent-constructor Subclasses keep the constructor: instances are created with new static().
  */
 class Atoms implements \ArrayAccess, \Iterator, ExportInterface
 {
@@ -40,6 +41,14 @@ class Atoms implements \ArrayAccess, \Iterator, ExportInterface
 
     /** @var static[] */
     protected static array $instances = [];
+
+    /**
+     * Forget the loaded atoms (Genesis::restart(): another site or theme).
+     */
+    public static function reset(): void
+    {
+        static::$instances = [];
+    }
 
     /**
      * @param string $outline

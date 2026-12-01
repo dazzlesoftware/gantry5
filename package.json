@@ -7,6 +7,7 @@
   },
   "main": "gulpfile.js",
   "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
     "ansi-colors": "^4.1.3",
     "esbuild": "^0.25.12",
     "fancy-log": "^2.0.0",
@@ -17,13 +18,20 @@
     "gulp-sass": "^6.0.1",
     "gulp-sourcemaps": "^2.6.5",
     "gulp-terser": "^2.1.0",
+    "jsdom": "^31.0.1",
     "merge-stream": "^2.0.0",
     "sass": "1.101.0",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2",
     "yargs": "^17.7.2"
   },
   "scripts": {
     "audit-js": "node bin/audit-javascript.mjs --check",
     "update-js-inventory": "node bin/audit-javascript.mjs",
+    "test:e2e": "node tests/e2e/scripts/run.mjs",
+    "test:js": "vitest run",
+    "test:js:coverage": "vitest run --coverage",
+    "test:js:watch": "vitest",
     "list-paths": "echo './' && echo 'assets/common' && echo 'platforms/common' && echo 'engines/common/genesis-core'",
     "build-assets": "rm -rf node_modules && rm -rf assets/common/node_modules && rm -rf platforms/common/node_modules && rm -rf engines/common/genesis-core/node_modules && yarn install && cd assets/common && yarn install && cd ../../ && cd platforms/common && yarn install && cd ../../ && cd engines/common/genesis-core && yarn install && cd ../../../",
     "ncu": "ncu && cd assets/common && ncu && cd ../../ && cd platforms/common && ncu && cd ../../ && cd engines/common/genesis-core && ncu && cd ../../../",

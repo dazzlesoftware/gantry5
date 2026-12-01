@@ -7,7 +7,9 @@ class ReorderableList {
     constructor(list, options = {}) {
         this.list = list;
         this.options = Object.assign({
-            item: ':scope > *',
+            // Items are always direct children of the list (see getItem); ':scope'
+            // cannot express that because matches()/closest() scope to the item itself.
+            item: '*',
             handle: null,
             filter: null,
             sortingClass: '',
@@ -40,8 +42,9 @@ class ReorderableList {
     }
 
     getItem(target) {
-        const item = target.closest(this.options.item);
-        if (!item || item.parentElement !== this.list) return null;
+        let item = target;
+        while (item && item.parentElement !== this.list) item = item.parentElement;
+        if (!item || !item.matches(this.options.item)) return null;
         if (this.options.filter && item.matches(this.options.filter)) return null;
         return item;
     }

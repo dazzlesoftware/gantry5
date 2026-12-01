@@ -98,7 +98,8 @@ class Toaster {
     }
 
     mergeOptions(options) {
-        return merge(this.options, options || {});
+        // Per-notification options must not leak into the shared defaults.
+        return merge({}, this.options, options || {});
     }
 
     base(message, title, options) {

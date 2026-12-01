@@ -11,13 +11,15 @@
     cache_lifetime: particle.cachelifetime|default(3600)
   }) : {success: false, media: [], error: ''} %}
   {% set use_manual = source == 'manual' or (not feed.success and particle.manualfallback|default('disable') == 'enable') %}
+  {# Only heading elements: the value is printed as a tag name, where escaping does not stop extra attributes. #}
+  {% set heading = particle.heading in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] ? particle.heading : 'h3' %}
   {% set profile_name = feed.username|default(particle.profile)|default('') %}
   {% set profile_link = particle.profilelink ?: (profile_name ? 'https://www.instagram.com/' ~ profile_name ~ '/' : '') %}
   <section class="g-instagram-gallery g-instagram-{{ particle.layout|default('grid')|e }} g-instagram-ratio-{{ particle.ratio|default('square')|e }} {{ particle.class|e }}" style="--gigallery-cols:{{ particle.columns|default(4)|e('html_attr') }};--gigallery-tablet:{{ particle.tabletcolumns|default(3)|e('html_attr') }};--gigallery-mobile:{{ particle.mobilecolumns|default(2)|e('html_attr') }};--gigallery-gap:{{ particle.gap|default(10)|e('html_attr') }}px;--gigallery-overlay:{{ particle.overlay|default('rgba(0,0,0,.55)')|e('html_attr') }};">
     {% if particle.title %}
-      <{{ particle.heading|default('h3')|e }} class="g-title text-{{ particle.titlealignment|default('center')|e }}">
+      <{{ heading }} class="g-title text-{{ particle.titlealignment|default('center')|e }}">
         {{ particle.title|raw }}
-      </{{ particle.heading|default('h3')|e }}>
+      </{{ heading }}>
     {% endif %}
     {% if profile_name %}
       <div class="g-instagram-profile text-{{ particle.titlealignment|default('center')|e }}">
@@ -70,7 +72,8 @@
         {% endfor %}
       {% elseif use_manual %}
         {% for item in particle.items|default([]) %}
-        {% if item.enabled|default(true) and item.image %}
+        {# ?? and not |default: default() also replaces false, so disabled items were shown. #}
+        {% if (item.enabled ?? true) and item.image %}
           {% set media = item.mediaurl ?: url(item.image) %}
           {% set lbtype = item.mediatype|default('image') == 'video' ? 'video' : 'image' %}
           <figure class="g-instagram-item">

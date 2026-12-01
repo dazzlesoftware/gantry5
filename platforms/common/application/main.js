@@ -254,8 +254,10 @@ ready(function() {
 
     // Save Tooltip
     body.delegate('mouseover', '.button-save', function(event, element) {
-        if (!element.lastSaved) { return true; }
-        let feedback = translate('GENESIS_PLATFORM_LAST_SAVED') + ': ' + prettyDate.format(element.lastSaved);
+        // dom() returns a new wrapper per call, so the save time lives on the node.
+        let lastSaved = element[0].gLastSaved;
+        if (!lastSaved) { return true; }
+        let feedback = translate('GENESIS_PLATFORM_LAST_SAVED') + ': ' + prettyDate.format(lastSaved);
         element
             .data('tip', feedback)
             .data('title', feedback);
@@ -352,7 +354,11 @@ ready(function() {
             return;
         }
 
-        if (page == 'other') { dom('.settings-param-title, .card.settings-block > h4').hideIndicator(); }
+        if (page == 'other') {
+            // dom() returns null when nothing matches (a form without settings titles).
+            let titles = dom('.settings-param-title, .card.settings-block > h4');
+            if (titles) { titles.hideIndicator(); }
+        }
         body[0].dispatchEvent(new CustomEvent('updateOriginalFields'));
 
         request('post', saveURL, data, function(error, response) {
@@ -381,7 +387,7 @@ ready(function() {
             saves.disabled(false);
             saves.hideIndicator();
             saves.forEach(function(save) {
-                dom(save).lastSaved = new Date();
+                save.gLastSaved = new Date();
             });
 
             if (page == 'layout') { lm.layoutmanager.updatePendingChanges(); }
@@ -405,7 +411,10 @@ ready(function() {
         element = dom(element);
         if (element.hasClass('disabled')) { return false; }
 
-        let $title = element.siblings('[data-title-editable]') || element.previousSiblings().find('[data-title-editable]') || element.nextSiblings().find('[data-title-editable]'), title;
+        // previousSiblings()/nextSiblings() return null when there are none.
+        let previous = element.previousSiblings(),
+            next = element.nextSiblings(),
+            $title = element.siblings('[data-title-editable]') || (previous && previous.find('[data-title-editable]')) || (next && next.find('[data-title-editable]')), title;
         if (!$title) { return true; }
 
         title = $title[0];
@@ -420,12 +429,14 @@ ready(function() {
         selection.removeAllRanges();
         selection.addRange(range);
 
-        $title.storedTitle = trim($title.text());
-        $title.titleEditCanceled = false;
-        $title.emit('title-edit-start', $title.storedTitle);
+        // The keydown/blur handlers receive a fresh dom() wrapper, so the edit
+        // state must be kept on the node itself.
+        title.gStoredTitle = trim($title.text());
+        title.gTitleEditCanceled = false;
+        $title.emit('title-edit-start', title.gStoredTitle);
         $title[0].dispatchEvent(new CustomEvent('genesis:title-edit-start', {
             bubbles: true,
-            detail: { title: $title.storedTitle }
+            detail: { title: title.gStoredTitle }
         }));
     });
 
@@ -437,9 +448,9 @@ ready(function() {
                 event.stopPropagation();
 
                 if (event.keyCode == 27) {
-                    if (typeof element.storedTitle !== 'undefined') {
-                        element.text(element.storedTitle);
-                        element.titleEditCanceled = true;
+                    if (typeof element[0].gStoredTitle !== 'undefined') {
+                        element.text(element[0].gStoredTitle);
+                        element[0].gTitleEditCanceled = true;
                     }
                 }
 
@@ -466,8 +477,8 @@ ready(function() {
         element.data('title-editable', trim(element.text()));
         window.getSelection().removeAllRanges();
         let title = element.data('title-editable'),
-            original = element.storedTitle,
-            canceled = element.titleEditCanceled;
+            original = element[0].gStoredTitle,
+            canceled = element[0].gTitleEditCanceled;
         element.emit('title-edit-end', title, original, canceled);
         element[0].dispatchEvent(new CustomEvent('genesis:title-edit-end', {
             bubbles: true,

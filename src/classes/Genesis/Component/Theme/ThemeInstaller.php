@@ -152,7 +152,7 @@ abstract class ThemeInstaller
             $loader->setPaths([$this->getPath() . '/install/templates']);
 
             $params = [
-                'cache' => null,
+                'cache' => false, // Twig 3: no cache is false (null throws).
                 'debug' => false,
                 'autoescape' => 'html'
             ];
@@ -265,8 +265,8 @@ abstract class ThemeInstaller
         $streams = $genesis['streams'];
         $streams->register();
 
-        // Only add error service if debug mode has been enabled.
-        if ($genesis->debug()) {
+        // Only add error service in debug mode, and only for logged-in administrators.
+        if (ErrorServiceProvider::allowed($genesis) && $genesis->debug()) {
             $genesis->register(new ErrorServiceProvider());
         }
 

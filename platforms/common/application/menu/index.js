@@ -127,7 +127,7 @@ dom.ready(function() {
     dom.delegate(body, 'keydown', '.percentage input', function(event) {
         if ([46, 8, 9, 27, 13, 110, 190].includes(event.keyCode) ||
                 // Allow: [Ctrl|Cmd]+A | [Ctrl|Cmd]+R
-            (event.keyCode == 65 && (event.ctrlKey === true || event.ctrlKey === true)) ||
+            (event.keyCode == 65 && (event.ctrlKey === true || event.metaKey === true)) ||
             (event.keyCode == 82 && (event.ctrlKey === true || event.metaKey === true)) ||
                 // Allow: home, end, left, right, down, up
             (event.keyCode >= 35 && event.keyCode <= 40)) {

@@ -2,8 +2,10 @@
 
 {% block particle %}
     {% do genesis.load('bootstrap.5') %}
-    {% set heading = particle.heading|default('h3') %}
-    {% set content = particle.filter ? genesis.platform.filter(particle.text) : particle.text %}
+    {# Element name: only h1-h6 (an unknown value would inject attributes into the tag). #}
+    {% set heading = particle.heading in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] ? particle.heading : 'h3' %}
+    {# Platform::filter() takes a string: an empty text (null) failed with a TypeError. #}
+    {% set content = particle.filter ? genesis.platform.filter(particle.text|default('')) : particle.text %}
     <section
         id="g-textblock-{{ id }}"
         class="g-textblock {{ particle.dropcap|default('disable') == 'enable' ? 'g-textblock-dropcap' : '' }} {{ particle.class|e }}"

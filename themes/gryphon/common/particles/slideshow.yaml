@@ -172,12 +172,12 @@ form:
                     bottom: Bottom
 
                 .top_title:
-                  type: type.text
+                  type: input.text
                   label: Top Title
                   description: Enter Slide Top Title
 
                 .main_title:
-                  type: type.text
+                  type: input.text
                   label: Main Title
                   description: Enter Slide Main Title
 
@@ -204,7 +204,7 @@ form:
                   placeholder: Pick an image
 
                 .author_text:
-                  type: type.text
+                  type: input.text
                   label: Author Text
                   default: Enter author text.
                   description: Enter author name.

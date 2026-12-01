@@ -1,7 +1,9 @@
 "use strict";
 
+// Without an item selector every direct child of a list is an item. (A ':scope > *'
+// default never matched: in closest()/matches() :scope is the element itself.)
 const directItems = (list, selector, excluded) => Array.from(list.children)
-    .filter(item => item !== excluded && item.matches(selector));
+    .filter(item => item !== excluded && (!selector || item.matches(selector)));
 
 const previewStyleProperties = [
     'display',
@@ -52,7 +54,7 @@ class DraggableGroup {
         this.root = root;
         this.options = Object.assign({
             lists: 'ul',
-            items: ':scope > *',
+            items: null,
             handle: null,
             filter: null,
             cloneFrom: null,
@@ -101,7 +103,9 @@ class DraggableGroup {
         const handle = this.options.handle ? target.closest(this.options.handle) : target;
         if (!handle || !this.root.contains(handle)) return null;
 
-        const item = handle.closest(this.options.items);
+        let item = handle;
+        if (this.options.items) item = handle.closest(this.options.items);
+        else while (item && !this.lists.includes(item.parentElement)) item = item.parentElement;
         const list = item && this.getList(item);
         if (!item || !list || item.parentElement !== list) return null;
         if (this.options.filter && item.matches(this.options.filter)) return null;

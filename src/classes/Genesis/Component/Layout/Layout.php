@@ -27,6 +27,7 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 
 /**
  * Layout
+ * @phpstan-consistent-constructor Subclasses keep the constructor: instances are created with new static().
  */
 class Layout implements \ArrayAccess, \Iterator, ExportInterface
 {
@@ -124,6 +125,15 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
         $layout['preset']['timestamp'] = (int) filemtime($filename);
 
         return $layout;
+    }
+
+    /**
+     * Forget the loaded layouts and indexes (Genesis::restart(): another site or theme).
+     */
+    public static function reset(): void
+    {
+        static::$instances = [];
+        static::$indexes = [];
     }
 
     /**
@@ -628,7 +638,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
     {
         foreach ($items as $key => $item) {
             if (!empty($item->children)) {
-                $this->children = $this->clearChildren($item->children);
+                $item->children = $this->clearChildren($item->children);
             }
 
             if (empty($item->children) && in_array($item->type, ['grid', 'block', 'particle', 'position', 'spacer', 'system'], true)) {

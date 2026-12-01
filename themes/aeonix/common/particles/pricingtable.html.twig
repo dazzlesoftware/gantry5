@@ -13,7 +13,7 @@
         <div id="g-pricingtable-{{ id }}" class="{{ particle.columns|default('g-pricingtable-3-col')|e }} center">
 
             {% for table in particle.tables %}
-                <div class="g-pricingtable-col-item" id="g-pricingtable-col-item-{{ loop.index }}">
+                <div class="g-pricingtable-col-item" id="g-pricingtable-col-item-{{ id }}-{{ loop.index }}">
                     <ul class="g-pricingtable {{ table.class|e }}">
 
                         {% if table.plan %}

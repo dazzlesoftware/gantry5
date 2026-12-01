@@ -102,6 +102,8 @@
 
         <copy todir="${tmp_dir}/wordpress/packages/plugin/genesis/vendor" overwrite="true">
             <fileset dir="${path.platforms}/wordpress/genesis/vendor">
+                <!-- PHPUnit result cache of a library's own tests. -->
+                <exclude name="**/.phpunit.result.cache"/>
                 <exclude name="bin/"/>
                 <exclude name="**/test/"/>
                 <exclude name="**/tests/"/>

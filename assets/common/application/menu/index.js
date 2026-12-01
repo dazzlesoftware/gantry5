@@ -36,9 +36,10 @@ class Menu {
         const breakpoint = this.mobileContainer.getAttribute("data-g-menu-breakpoint")
             || document.querySelector("#g-offcanvas")?.getAttribute("data-g-menu-breakpoint");
         if (!breakpoint) return;
-        this.mediaQuery = window.matchMedia(
-            `only all and (max-width: ${this._calculateBreakpoint(breakpoint)})`
-        );
+        // Same query as the CSS that shows the offcanvas toggle and hides the desktop menu
+        // (`max-width: $breakpoints-mobile-menu-breakpoint`, inclusive): a lower JS breakpoint left
+        // both menus visible, and the offcanvas empty, at exactly the breakpoint width (768px).
+        this.mediaQuery = window.matchMedia(`only all and (max-width: ${breakpoint})`);
         this.mediaQueryListener = event => this._mount(event.matches);
 
         if (this.mediaQuery.addEventListener) {
@@ -156,15 +157,6 @@ class Menu {
         return Array.from(item.children).find(child =>
             child.getAttribute && child.getAttribute("data-bs-toggle") === component
         ) || null;
-    }
-
-    _calculateBreakpoint(value) {
-        const digitMatch = String(value).match(/^\d+(?:\.\d+)?/);
-        const unitMatch = String(value).match(/[a-z]+$/i);
-        if (!digitMatch || !unitMatch) return value;
-        const unit = unitMatch[0];
-        const tolerance = /r?em/.test(unit) ? -0.062 : -1;
-        return `${parseFloat(digitMatch[0]) + tolerance}${unit}`;
     }
 }
 

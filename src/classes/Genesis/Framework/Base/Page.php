@@ -64,7 +64,8 @@ abstract class Page
      */
     public function htmlAttributes(): string
     {
-        return $this->getAttributes($this->config->get('page.html'));
+        // Outlines without page settings have none.
+        return $this->getAttributes((array) $this->config->get('page.html', []));
     }
 
     /**
@@ -73,7 +74,7 @@ abstract class Page
      */
     public function bodyAttributes(array $attributes = []): string
     {
-        return $this->getAttributes($this->config->get('page.body.attribs'), $attributes);
+        return $this->getAttributes((array) $this->config->get('page.body.attribs', []), $attributes);
     }
 
     /**
@@ -90,12 +91,12 @@ abstract class Page
             if (!$value) { continue; }
             if (!is_array($value) || !count(array_filter($value, 'is_array'))) {
                 $value = array_filter(array_unique((array) $value));
-                $list[] = $param . '="' . implode(' ', $value) . '"';
+                $list[] = $param . '="' . htmlspecialchars(implode(' ', $value), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '"';
             } else {
                 $values = new \RecursiveIteratorIterator(new \RecursiveArrayIterator($value));
                 foreach ($values as $iparam => $ivalue) {
                     $ivalue = array_filter(array_unique((array) $ivalue));
-                    $list[] = $iparam . '="' . implode(' ', $ivalue) . '"';
+                    $list[] = $iparam . '="' . htmlspecialchars(implode(' ', $ivalue), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '"';
                 }
             }
 

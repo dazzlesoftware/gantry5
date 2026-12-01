@@ -5,7 +5,7 @@
 (() => {
     'use strict';
 
-    const navigation = document.querySelector('{{ particle.section|default("#g-navigation") }}');
+    const navigation = document.querySelector('{{ particle.section|default("#g-navigation")|e("js") }}');
     if (!navigation || navigation.dataset.singlePageNavReady || typeof bootstrap === 'undefined' || !bootstrap.ScrollSpy) return;
     navigation.dataset.singlePageNavReady = 'true';
 
@@ -13,7 +13,7 @@
 
     const excluded = '{{ particle.class|e("js") }}';
     const currentClass = '{{ particle.currentClass|default("current")|e("js") }}';
-    const duration = {{ particle.speed|default(400) }};
+    const duration = {{ particle.speed|default(400)|int }};
     const updateHash = {{ particle.updateHash == "enabled" ? 'true' : 'false' }};
     const offset = {% if particle.offset == "enabled" %}document.getElementById('g-navigation')?.offsetHeight || 0{% else %}0{% endif %};
 

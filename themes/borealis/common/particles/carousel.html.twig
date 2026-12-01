@@ -78,7 +78,7 @@
                 {% for article in articles %}
                     <div class="g-carousel-slide">
                     <div class="g-carousel-item">
-                        <a class="g-carousel-link" href="{{ url(article.route|e) }}"></a>
+                        <a class="g-carousel-link" href="{{ url(article.route)|e }}"></a>
 
                         {% if display.title.enabled and article.title %}
                             <span class="g-carousel-title">{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}</span>

@@ -43,7 +43,8 @@ let ready          = __module0.ready,
 
 let reportInvalidFields = function(invalid) {
     let fields = invalid.map(function(input) {
-        let element = input && input[0] ? input[0] : input,
+        // Submit reports raw elements; a raw <select>[0] is its first <option>.
+        let element = input && !input.nodeType && input[0] ? input[0] : input,
             container = element ? element.closest('.settings-param, .card-overrideable') : null,
             label = container ? container.querySelector('.settings-param-title, label') : null;
 
@@ -57,7 +58,7 @@ let reportInvalidFields = function(invalid) {
             : (element && (element.getAttribute('aria-label') || element.name || element.id)) || 'Unknown field';
     }).filter(function(value, index, values) { return values.indexOf(value) === index; });
 
-    let first = invalid[0] && (invalid[0][0] || invalid[0]);
+    let first = invalid[0] && (invalid[0].nodeType ? invalid[0] : (invalid[0][0] || invalid[0]));
     if (first) {
         first.scrollIntoView({ behavior: 'smooth', block: 'center' });
         first.focus({ preventScroll: true });
@@ -225,10 +226,12 @@ ready(function() {
 
         // ARIA
         if (panes.search('> [aria-expanded]')) { panes.search('> [aria-expanded]').attribute('aria-expanded', 'false'); }
-        if (parent.search('> [aria-expanded]')) { parent.search('> [aria-expanded]').attribute('aria-expanded', 'false'); }
+        // The tab links sit in .g-tabs > ul > li, so reset every link rather than
+        // direct children of .g-tabs (which only matched the <ul>).
+        links.attribute('aria-expanded', 'false').attribute('aria-selected', 'false');
 
         panes.find('> .g-pane:nth-child(' + index + ')').attribute('aria-expanded', 'true');
-        if (parent.find('> ul >li:nth-child(' + index + ') [aria-expanded]')) { parent.find('> ul > li:nth-child(' + index + ') > [aria-expanded]').attribute('aria-expanded', 'true'); }
+        element.attribute('aria-expanded', 'true').attribute('aria-selected', 'true');
     });
 
     // Picker
@@ -278,7 +281,8 @@ ready(function() {
         if (event && event.preventDefault) { event.preventDefault(); }
 
         SWITCHER_HIT = element;
-        if (!element.PopoverDefined) {
+        // dom() returns a new wrapper on every call: keep the flag on the node.
+        if (!element[0].PopoverDefined) {
             element.getPopover({
                 type: 'async',
                 width: '500',
@@ -371,8 +375,9 @@ ready(function() {
                             if (this.attribute('disabled')) { return false; }
 
                             flags.set('lm:switcher:' + window.btoa(uri), true);
-                            dom([confirm, cancel]).attribute('disabled');
-                            body.emit('mousedown', { target: element });
+                            dom([confirm, cancel]).attribute('disabled', true);
+                            // The delegated handler matches on a DOM node, not a dom() wrapper.
+                            body.emit('mousedown', { target: element[0] });
 
                             modal.close();
                         });
@@ -381,7 +386,7 @@ ready(function() {
                             e.preventDefault();
                             if (this.attribute('disabled')) { return false; }
 
-                            dom([confirm, cancel]).attribute('disabled');
+                            dom([confirm, cancel]).attribute('disabled', true);
                             flags.set('lm:switcher:' + window.btoa(uri), false);
 
                             modal.close();
@@ -397,7 +402,8 @@ ready(function() {
                 return false;
             }
 
-            let preset = response.body.preset || { name: 'default' },
+            // The preset is a JSON string (stored on data-lm-preset and parsed below).
+            let preset = response.body.preset || JSON.stringify({ name: 'default' }),
                 preset_name = response.body.title || 'Default',
                 structure = response.body.data,
                 notice = dom('#lm-no-layout'),
@@ -450,7 +456,9 @@ ready(function() {
             data.id = builder.get(element.data('lm-id')).getId() || null;
             data.type = builder.get(element.data('lm-id')).getType() || element.data('lm-blocktype') || false;
             data.subtype = builder.get(element.data('lm-id')).getSubType() || element.data('lm-blocksubtype') || false;
-            data.title = (element.find('h4') || element.find('.title')).text() || data.type || 'Untitled';
+            // Divs render neither an <h4> nor a .title.
+            let heading = element.find('h4') || element.find('.title');
+            data.title = (heading ? heading.text() : '') || data.type || 'Untitled';
             data.options = builder.get(element.data('lm-id')).getAttributes() || {};
             data.inherit = builder.get(element.data('lm-id')).getInheritance() || {};
             data.block = parent && parentType !== 'wrapper' ? builder.get(parent.data('lm-id')).getAttributes() || {} : {};

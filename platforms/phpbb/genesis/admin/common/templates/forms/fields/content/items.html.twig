@@ -1,0 +1,19 @@
+{% extends 'forms/fields/input/selectize.html.twig' %}
+
+{# Searchable, asynchronous item picker. Options are loaded from the
+   content/search endpoint for the source selected in field.source. #}
+{% block global_attributes %}
+    {% set source_field = (scope ~ field.source|default('content.source'))|fieldName %}
+    {% set field = field|merge({selectize: {
+        create: false,
+        delimiter: ',',
+        maxItems: field.max|default(null),
+        placeholder: field.placeholder|default('Type to search...'),
+        remote: {view: 'content/search', source: source_field, minLength: 2}
+    }}) %}
+    data-selectize="{{ field.selectize|json_encode|e('html_attr') }}"
+    {% if field.class is defined %} class="{{ field.class }}" {% endif %}
+    {% if field.id is defined %} id="{{ field.id }}" {% endif %}
+    {% if field.style is defined %} style="{{ field.style }}" {% endif %}
+    aria-label="{{ (field.label ? field.label|trans_key('GENESIS_FORM_FIELD', scope, name, 'LABEL') : (scope ~ name)|replace({'.': ' '})|title)|trim }}"
+{% endblock %}

@@ -166,7 +166,7 @@
                                 {% set article_image = article.images.image_fulltext %}
                             {% endif %}
 
-                            <img src="{{ url(article_image|e) }}" alt="{{ article.title|e }}">
+                            <img src="{{ url(article_image)|e }}" alt="{{ article.title|e }}">
                         {% endif %}
 
                         {% if display.title.enabled and article.title %}

@@ -29,7 +29,7 @@
             <div class="g-swipercarousel-panel-container" id="g-swipercarousel-panel-{{ id }}">
 
                 {% for item in particle.items %}
-                    <div class="g-swipercarousel-panel {% if loop.first %}selected{% endif %}" id="g-swipercarousel-panel-{{ loop.index }}">
+                    <div class="g-swipercarousel-panel {% if loop.first %}selected{% endif %}" id="g-swipercarousel-panel-{{ id }}-{{ loop.index }}">
                         <a href="#{{ id }}-{{ loop.index }}">
                             {% if item.title %}<span class="g-swipercarousel-panel-title">{{ item.title|raw }}</span>{% endif %}
                             {% if item.subtitle %}<span class="g-swipercarousel-panel-subtitle">{{ item.subtitle|raw }}</span>{% endif %}

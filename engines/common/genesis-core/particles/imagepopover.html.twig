@@ -7,7 +7,8 @@
         <div class="g-image-popover-stage{% if particle.ripple|default('enable') == 'enable' %} g-popover-ripple{% endif %}">
             {% if particle.image %}<img src="{{ url(particle.image)|e }}" alt="{{ particle.alt|default(particle.title)|e }}" loading="lazy">{% endif %}
             {% for item in particle.items|default([]) %}
-                {% if item.enabled|default(true) %}
+                {# ?? and not |default: default() also replaces false, so disabled markers were shown. #}
+                {% if item.enabled ?? true %}
                     <div class="g-popover-marker-wrap g-popover-{{ item.position|default('top')|e }}" style="left:{{ item.left|default(50)|e('html_attr') }}%;top:{{ item.top|default(50)|e('html_attr') }}%;">
                         <button class="g-popover-marker" type="button" aria-expanded="false" aria-label="Open {{ item.title|e }} popover"><i class="{{ item.icon|default('fa fa-plus')|e }}" aria-hidden="true"></i></button>
                         <article class="g-popover-card" hidden>

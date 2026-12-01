@@ -1,0 +1,121 @@
+# Testing programme – progress log
+
+Persistent state of the test coverage programme (`GenesisFramework.txt`, continued by
+`GenesisTests.txt`). Reload this file and `CHECKLIST.md` after a context break and continue
+from **Next task**.
+
+Related: `CHECKLIST.md` (stage checklist), `KNOWN_ISSUES.md`, `FEATURE_INVENTORY.md`,
+`FEATURE_COVERAGE_MATRIX.md`, `GANTRY5_COMPARISON.md`, `HISTORICAL_REGRESSIONS.md`.
+
+## Work streams
+
+| Stream | State | Where |
+| --- | --- | --- |
+| Admin field tests | done (see below) | `tests/integration/Fields` |
+| Particle output tests (engine + theme) | done: 69 engine particles (498 cases), 931 theme particles (output, markup, ids) | `tests/integration/Particles/Output` |
+| Vitest (admin + frontend JS) | done: 1391 tests, 99.1 % lines / 94.1 % branches, 64 defects fixed | `tests/js`, `vitest.config.mjs`, CI `tests-js.yaml` |
+| Docker CMS environments + Playwright | done: 369/369 (3 CMS x 3 browsers x 3 viewports), 54 visual baselines, 10 defects (9 fixed) | `docker/testing`, `tests/e2e`, `bin/e2e` |
+| Admin controller integration tests (coverage gap) | done: ~230 tests, most admin classes 0 % → 90 %+ lines, ~30 defects fixed | `tests/integration/Admin`, `tests/integration/Component` |
+| Upstream security fixes not ported since the fork | done: 5 upstream commits ported, 106 security tests | `tests/integration/Security`, `tests/php83/SecurityHardeningSourceTest.php` |
+| Full pages of every theme preset (SCSS compiled) | done; all-theme run in progress | `tests/integration/Layouts` |
+| Outlines, assignments, menus, compiled files | done | `tests/integration/Component/{Outline,Assignments,Menu,File}` |
+| Static analysis | PHPStan level 1 clean (CI); level 2: 63 findings, mostly PHPDoc | `phpstan.neon.dist` |
+| Asset references | done | `tests/php83/AssetReferencesTest.php` |
+| Feature inventory, coverage matrix, Gantry 5 comparison, historical regressions | done (first pass) | `docs/testing/*.md` |
+
+## Admin field tests (done)
+
+`tests/integration/Fields` (integration suite):
+
+- `FieldCatalogue` – every field type (68 templates) and its expected behaviour; 5 templates
+  are listed as not being field types, with the reason (upstream stubs that never compiled,
+  the input group base template, legacy `checkboxes.checkboxes`).
+- `FieldDiscoveryTest` – fails for a field template without tests, for blueprints using a
+  non-field template, and for shared or platform field templates (Joomla, WordPress, Grav,
+  phpBB) that do not compile; platform templates may not call other platforms' code.
+- `AdminFieldTest` – per field type (data provider over the catalogue): saved value round trip
+  through what the admin save script posts (`Support/FormSubmission`, mirrors `main.js`), default
+  values, escaping of markup in values and labels with the value kept intact, label and tooltip,
+  translation of labels (also in `aria-label`), required fields (`required: true` and
+  `validate.required`), `show_when`, outline override toggles (inherited values are not saved),
+  accessible names and unique ids, rendering without value or default.
+- `ValidationTest` – every `type_*`, `filter_*` and `validate_*` rule of
+  `Genesis\Component\Config\Validation` (reflection guard), `BlueprintSchema` validate/filter,
+  time-zone independence.
+- `FieldPersistenceTest` – real Copyright particle: settings form → edit → post →
+  `Settings::saveItem()` → YAML → reload in the form → frontend output; outline override saves
+  only overridden fields and inherits the rest; empty save removes the file.
+
+Results (PHP 8.3, `--filter "Fields"`): 725 tests pass, 12 skipped (field types without a blueprint
+default of their own; the skip message says so).
+
+### Defects found and fixed by the field tests
+
+- `Validation::filter()` never used the type-specific filters (`filter_Input.number` method name):
+  numbers stayed strings, arrays became "Array".
+- `Validation`: `step` checks inverted (values on the step were invalid) for numbers, text length
+  and array counts; dates/times compared with `gmdate()` (every time invalid outside UTC);
+  `#rgb` colours rejected (`{3}?` is a lazy quantifier, not optional); `validate.json` rejected
+  `0`, `[]`, `false`; `ctype_*()` called with ints (deprecated, checked character codes);
+  `validate.pattern` and the week type failing with non-strings.
+- Colour picker: an invalid saved colour crashed the settings page; the class printed "1".
+- Required fields: the `*` marker read `validate.required`, the `required` attribute
+  `field.required`; blueprints use `required: true`, so the marker never showed and toggles,
+  radios, checkboxes and keys ignored `required: true`.
+- Tooltip (`data-tip`) printed descriptions raw inside an attribute: a `"` broke the attribute.
+- Unknown field types with child fields included a template that does not exist.
+- Video picker icon class (`far far file-video`).
+- `checkboxes.checkboxes` produced `name[f[]]` names and duplicate ids.
+- Key and key/value inputs had no accessible name; settings tabs used `role="presentation"` on
+  the tab links (now `tablist` > `tab` with `aria-selected`).
+- Content item/term pickers: `aria-label` used the untranslated label.
+- `TwigExtension::transFilter()` cached the translator in a static variable across
+  `Genesis::restart()`.
+- phpBB administration: `admin/templates` (loaded before the shared templates) held stale copies
+  of the shared field templates, file picker, atoms page and base partial; synced, and
+  `PhpbbAdminMirrorTest` now checks these copies and missing mirror files.
+- Integration test sites moved from `tests/integration/.sites` to `tests/.sites`: concurrent runs
+  crashed PHPUnit's test discovery while a site was being deleted.
+
+## Defects found by the layout, outline, menu and static analysis tests
+
+- Layouts and atoms were cached across `Genesis::restart()` (every outline after the first in a
+  process used the first outline's layout); style presets likewise (`ThemeTrait::presets()`,
+  which also failed for themes without `genesis/presets.yaml`).
+- Offcanvas rows printed the offcanvas' own id and classes (duplicate `g-offcanvas` id).
+- Pages failed without page settings; page attribute values were unescaped.
+- The CSS compiler compiled into nothing when the target folder could not be created.
+- Compiled YAML cache served stale data for files saved twice within a second (renamed outlines).
+- Outline rename: empty title crash, wrong name in the error, collection kept the old id.
+- 28 themes loaded `genesis-assets://css/animate.css` (404; the file is in the theme), two error
+  outlines a nonexistent `demo.css`; dead Joomla 3 branches referenced a removed stylesheet.
+- Shared `Framework\Assignments` called WordPress `apply_filters()`; `CssCompiler` called an
+  undeclared `tryImport()`; `Collection::__set_state()` failed for subclasses with constructor
+  arguments; menus listed items without a path under a null key (PHP 8.5).
+
+## Coverage (PHP 8.4, Xdebug, integration suite without the per-theme group)
+
+- `src/classes`: 16.8 % of statements (4071/24237). The generated icon tables
+  (`Admin/Controller/Json/Icons/*`, 15 580 statements of data) are 64 % of all statements;
+  without them 47.0 % (4071/8657). Main gaps: admin controllers (agent in progress), theme
+  installer, positions, menu model. Well covered: `Validation` 94.9 %, `PathGuard` 93.1 %,
+  `Layout` 80.4 % (lines).
+- JavaScript (Vitest): 99.1 % lines, 94.1 % branches.
+
+## Final baseline (2026-12-01)
+
+| Run | Result |
+| --- | --- |
+| `php bin/test` (php83, php84, php85, integration, themes x PHP 8.3/8.4/8.5) | 15/15 PASS; themes 3696 tests in 49 themes per version; integration 1828-1833 tests (tests were added during the run) |
+| `npm run test:js:coverage` | 1393 tests pass; 99.1 % lines, 94.1 % branches |
+| `vendor/bin/phpstan analyse` (level 1) | no errors |
+| `composer build-dev` + `PackageContentsTest` | packages built (8 min 44 s), 12/12 |
+| `bin/e2e` (fresh Docker environments from the rebuilt packages) | 369/369 (Joomla, WordPress, Grav x Chromium, Firefox, WebKit x desktop, tablet, mobile) |
+
+Reconciliation run after the last fixes (php83 + integration): 127 and 1833 tests on each of PHP 8.3, 8.4 and 8.5, all PASS (2 skipped: maintainer notes / CMS-only checks; 14 skipped with stated reasons; 2 incomplete on 8.4/8.5: Parsedown library deprecation).
+
+## Next task
+
+Nothing outstanding in the programme scope; follow-ups are in `KNOWN_ISSUES.md` (PHPStan level 2,
+JS/CSS-context escaping in theme templates, missing particles in 21 presets, single-instance ids,
+Linux visual baselines, platform composer.lock files, Import page).

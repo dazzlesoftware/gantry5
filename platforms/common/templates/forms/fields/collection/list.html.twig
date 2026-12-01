@@ -53,11 +53,11 @@
                     {% block label %}
                         {% if field.description %}
                             {% set description = field.description|trans_key('GENESIS_FORM_FIELD', scope, name, 'DESC') %}
-                            <span aria-label="{{ description }}" data-tip="{{ description|raw }}" data-tip-place="top-right">{{ field.label|trans_key('GENESIS_FORM_FIELD', scope, name, 'LABEL') }}</span>
+                            <span aria-label="{{ description }}" data-tip="{{ description|e('html_attr') }}" data-tip-place="top-right">{{ field.label|trans_key('GENESIS_FORM_FIELD', scope, name, 'LABEL') }}</span>
                         {% else %}
                             {{ field.label|trans_key('GENESIS_FORM_FIELD', scope, name, 'LABEL') }}
                         {% endif %}
-                        {{ field.validate.required in ['on', 'true', 1] ? '<span class="required">*</span>' }}
+                        {{ field.required in ['on', 'true', 1] ? '<span class="required">*</span>' }}
                     {% endblock %}
                 </span>
                 <div class="settings-param-field" data-field-name="{{ name }}">

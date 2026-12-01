@@ -37,7 +37,8 @@ class Menu extends AbstractMenu
 
         /** @var PageInterface $page */
         $page = $grav['page'];
-        $route = trim($page->rawRoute(), '/');
+        // rawRoute() is null for pages without a route (e.g. Grav admin pages).
+        $route = trim((string) $page->rawRoute(), '/');
 
         /** @var GravConfig $config */
         $config = $grav['config'];

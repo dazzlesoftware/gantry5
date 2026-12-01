@@ -225,12 +225,12 @@ form:
                   description: Select desired video or enter external URL.
 
                 .title:
-                  type: type.text
+                  type: input.text
                   label: Title
                   description: Enter Slide Title
 
                 .text:
-                  type: type.text
+                  type: input.text
                   label: Text
                   description: Enter Slide Text
 
@@ -240,7 +240,7 @@ form:
                   description: Enter Thumb Class
 
                 .thumb_title:
-                  type: type.text
+                  type: input.text
                   label: Thumb Title
                   description: Enter Thumb Title
 
@@ -256,7 +256,7 @@ form:
                   description: Enter Button Class
 
                 .button_text:
-                  type: type.text
+                  type: input.text
                   label: Button Text
                   default: 'Explore Now'
 

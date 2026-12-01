@@ -23,7 +23,9 @@ class Assignments extends AbstractAssignments
      */
     public function types(): array
     {
-        return apply_filters('genesis_assignments_types', []);
+        // Platforms have their own assignments (src/platforms/<platform>/classes/Genesis/Framework);
+        // this fallback has no assignment types and must not call platform functions.
+        return [];
     }
 
     /**
@@ -33,6 +35,6 @@ class Assignments extends AbstractAssignments
      */
     public function page(): array
     {
-        return apply_filters('genesis_assignments_page', []);
+        return [];
     }
 }

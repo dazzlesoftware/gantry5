@@ -34,7 +34,7 @@ form:
     scalehover: {type: select.select, label: Scale Logo on Hover, default: disable, options: {enable: Enable, disable: Disable}}
     scale: {type: input.number, label: Hover Scale, min: 0.1, max: 5, step: 0.1, default: 1.05}
     transition: {type: input.number, label: Hover Transition Speed, min: 0, default: 300}
-    itembackground: {type: input.colorpicker, label: Override Item Background, default: 'transparent'}
+    itembackground: {type: input.colorpicker, label: Override Item Background, default: 'rgba(0, 0, 0, 0)'}
     itemborder: {type: select.select, label: Override Item Border, default: hide, options: {hide: Hide, show: Show}}
     itemborderwidth: {type: input.number, label: Override Item Border Width, min: 0, default: 1}
     itembordercolor: {type: input.colorpicker, label: Override Item Border Color, default: '#dddddd'}

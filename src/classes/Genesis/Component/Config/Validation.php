@@ -114,7 +114,7 @@ class Validation
 
         // Validate type with fallback type text.
         $type = (string) isset($field['validate']['type']) ? $field['validate']['type'] : $field['type'];
-        $method = 'filter_' . ucfirst(str_replace('-', '_', $type));
+        $method = 'filter_' . strtr($type, '-.', '__');
 
         if (!method_exists(__CLASS__, $method)) {
             $method = 'filter_Input_Text';
@@ -147,8 +147,9 @@ class Validation
             return false;
         }
 
+        // The length must be a whole number of steps above the minimum.
         $min = isset($params['min']) ? $params['min'] : 0;
-        if (isset($params['step']) && (strlen($value) - $min) % $params['step'] === 0) {
+        if (isset($params['step']) && !self::isStep(\strlen($value) - $min, $params['step'])) {
             return false;
         }
 
@@ -374,9 +375,10 @@ class Validation
             return false;
         }
 
+        // The value must be a whole number of steps above the minimum.
         $min = isset($params['min']) ? $params['min'] : 0;
 
-        return !(isset($params['step']) && fmod($value - $min, $params['step']) === 0.0);
+        return !isset($params['step']) || self::isStep($value - $min, $params['step']);
     }
 
     /**
@@ -439,7 +441,8 @@ class Validation
      */
     public static function type_Input_Color(mixed $value, array $params, array $field): bool
     {
-        return preg_match('/^#[0-9a-fA-F]{3}[0-9a-fA-F]{3}?$/u', (string) $value) === 1;
+        // #rgb or #rrggbb.
+        return preg_match('/^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/u', (string) $value) === 1;
     }
 
     /**
@@ -493,7 +496,8 @@ class Validation
 
         $dateFromFormat = \DateTime::createFromFormat($params['format'], $value);
 
-        return $dateFromFormat && $value === gmdate($params['format'], $dateFromFormat->getTimestamp());
+        // Formatted back in the same time zone (not gmdate(): times would shift by the server's offset).
+        return $dateFromFormat && $value === $dateFromFormat->format($params['format']);
     }
 
     /**
@@ -570,11 +574,29 @@ class Validation
      */
     public static function type_Input_Week(mixed $value, array $params, array $field): bool
     {
-        if (!isset($params['format']) && !preg_match('/^\d{4}-W\d{2}$/u', $value)) {
+        if (!isset($params['format']) && (!\is_string($value) || !preg_match('/^\d{4}-W\d{2}$/u', $value))) {
             return false;
         }
 
         return self::type_Input_Datetime($value, $params, $field);
+    }
+
+    /**
+     * Whether a difference from the minimum is a whole number of steps.
+     *
+     * @param int|float|string $difference
+     * @param int|float|string $step
+     * @return bool
+     */
+    protected static function isStep(mixed $difference, mixed $step): bool
+    {
+        $step = (float) $step;
+        if ($step <= 0.0) {
+            return true;
+        }
+        $steps = (float) $difference / $step;
+
+        return abs($steps - round($steps)) < 1e-9;
     }
 
     /**
@@ -601,7 +623,7 @@ class Validation
             }
 
             $min = isset($params['min']) ? $params['min'] : 0;
-            if (isset($params['step']) && (\count($value) - $min) % $params['step'] === 0) {
+            if (isset($params['step']) && !self::isStep(\count($value) - $min, $params['step'])) {
                 return false;
             }
         }
@@ -725,7 +747,7 @@ class Validation
      */
     public static function validate_Pattern(mixed $value, mixed $params): bool
     {
-        return (bool) preg_match("`^{$params}$`u", $value);
+        return is_scalar($value) && (bool) preg_match("`^{$params}$`u", (string) $value);
     }
 
 
@@ -738,7 +760,8 @@ class Validation
      */
     public static function validate_Alpha(mixed $value, mixed $params): bool
     {
-        return ctype_alpha($value);
+        // ctype_*() with an int is deprecated (and checks a character code): compare the text.
+        return is_scalar($value) && ctype_alpha((string) $value);
     }
 
     /**
@@ -748,7 +771,7 @@ class Validation
      */
     public static function validate_Alnum(mixed $value, mixed $params): bool
     {
-        return ctype_alnum($value);
+        return is_scalar($value) && ctype_alnum((string) $value);
     }
 
     /**
@@ -788,7 +811,7 @@ class Validation
      */
     public static function validate_Digit(mixed $value, mixed $params): bool
     {
-        return ctype_digit($value);
+        return is_scalar($value) && ctype_digit((string) $value);
     }
 
     /**
@@ -818,7 +841,7 @@ class Validation
      */
     public static function validate_Hex(mixed $value, mixed $params): bool
     {
-        return ctype_xdigit($value);
+        return is_scalar($value) && ctype_xdigit((string) $value);
     }
 
     /**
@@ -861,6 +884,7 @@ class Validation
      */
     public static function validate_Json(mixed $value, mixed $params): bool
     {
-        return (bool) (@json_decode($value));
+        // Any valid JSON, including falsy documents such as "0", "[]" or "false".
+        return \is_string($value) && json_validate($value);
     }
 }

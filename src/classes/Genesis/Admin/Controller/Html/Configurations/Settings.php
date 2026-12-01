@@ -97,6 +97,9 @@ class Settings extends HtmlController
         /** @var Particles $particles */
         $particles = $this->container['particles'];
 
+        // Unknown particles: 404 (an empty blueprint showed an empty settings page).
+        $particles->get($id);
+
         $blueprints = $particles->getBlueprintForm($id);
         $prefix = 'particles.' . $id;
 
@@ -105,7 +108,8 @@ class Settings extends HtmlController
             $data = $this->container['config'];
         } else {
             $this->params['overrideable'] = true;
-            $this->params['defaults'] = $this->container['defaults']->get($prefix);
+            // The form reads the inherited values at "particle.<field>", like the outline's own values.
+            $this->params['defaults'] = ['particle' => $this->container['defaults']->get($prefix)];
             $data = ConfigServiceProvider::load($this->container, $outline, false, false);
         }
 
@@ -273,6 +277,11 @@ class Settings extends HtmlController
      */
     protected function saveItem(string $id, mixed $data, string $save_dir): void
     {
+        // Particle names come from the posted keys: "../name" saved or deleted files outside the folder.
+        if (!preg_match('/^[\w-]+$/', $id)) {
+            throw new \RuntimeException('Invalid particle name', 400);
+        }
+
         $filename = "{$save_dir}/{$id}.yaml";
 
         $file = YamlFile::instance($filename);

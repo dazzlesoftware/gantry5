@@ -19,7 +19,7 @@
             {% endif %}
 
             <div class="g-swipercarousel-accordionslider-header">
-                <div id="g-swipercarousel-accordionslider-controls"></div>
+                <div id="g-swipercarousel-accordionslider-controls-{{ id }}"></div>
                 {% if particle.accordionTitle %}<div class="g-swipercarousel-accordionslider-title">{{ particle.accordionTitle|raw }}</div>{% endif %}
                 {% if particle.accordionSubtitle %}<div class="g-swipercarousel-accordionslider-subtitle">{{ particle.accordionSubtitle|raw }}</div>{% endif %}
             </div>
@@ -83,7 +83,7 @@
                 {% else %}
 
                     {# Particle Content #}
-                    {% for row in particle.items|batch(particle.displayitems) %}
+                    {% for row in (particle.items ?? [])|batch(particle.displayitems) %}
                         <div class="item">
                             {% for item in row  %}
                                 <div class="g-swipercarousel-item">

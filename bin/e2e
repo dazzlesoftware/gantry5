@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Genesis end-to-end tests: Docker test environments (127.0.0.1 only) + Playwright.
+# See tests/e2e/README.md. Stop leftover environments with:
+#   docker compose -f docker/testing/compose.yaml down -v
+set -euo pipefail
+cd "$(dirname -- "${BASH_SOURCE[0]}")/../tests/e2e"
+[[ -d node_modules/@playwright/test ]] || npm install
+exec node scripts/run.mjs "$@"

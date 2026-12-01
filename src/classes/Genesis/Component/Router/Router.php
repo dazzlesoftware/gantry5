@@ -103,8 +103,8 @@ abstract class Router implements RouterInterface
         }
 
         if (!class_exists($class)) {
-            if ($format === 'json') {
-                // Special case: All HTML requests can be returned also as JSON.
+            if ($format === 'json' && empty($this->container['admin.restricted'])) {
+                // Special case: All HTML requests can be returned also as JSON (not for restricted admin access).
                 $response = $this->execute($resource, $method, $path, $params, 'html');
                 return $response instanceof JsonResponse ? $response : new JsonResponse($response);
             }
@@ -167,7 +167,10 @@ abstract class Router implements RouterInterface
             /** @var Streams $streams */
             $streams = $this->container['streams'];
             $streams->register();
-            $this->container->register(new ErrorServiceProvider);
+            // Detailed error pages only for logged-in administrators (debug mode or the admin).
+            if (ErrorServiceProvider::allowed($this->container) && ($this->container->debug() || $this->container->admin())) {
+                $this->container->register(new ErrorServiceProvider);
+            }
         }
 
         $this->container['admin.theme'] = static function () {

@@ -1,0 +1,245 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Genesis\Tests\Integration\Admin\Controller;
+
+use Genesis\Admin\Events\StylesEvent;
+use Genesis\Tests\Integration\Fields\Support\FormSubmission;
+use Genesis\Tests\Integration\Support\DrivesAdmin;
+use Genesis\Tests\Integration\Support\IntegrationTestCase;
+use Genesis\Tests\Integration\Support\RendersAdmin;
+use Symfony\Component\Yaml\Yaml;
+
+/**
+ * The styles (Admin\Controller\Html\Configurations\Styles) driven through the admin router
+ * ("configurations/<outline>/styles/..."): the styles page, one style block, saving the styles
+ * of an outline and compiling the theme's stylesheets with them (SCSS compiler, CSS in the
+ * temporary site's media folder), compiler warnings and errors.
+ *
+ * The test theme has one style block (accent) and one SCSS file using its variables.
+ */
+final class StylesControllerTest extends IntegrationTestCase
+{
+    use RendersAdmin;
+    use DrivesAdmin;
+
+    private string $config;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->config = $this->site . '/theme/config';
+
+        $this->siteFile('themes/test/genesis/theme.yaml', Yaml::dump(['details' => ['name' => 'Test', 'title' => 'Test Theme', 'version' => '1.0.0'], 'configuration' => ['css' => [
+            'compiler' => '\Genesis\Component\Stylesheet\ScssCompiler', 'target' => 'genesis-media://css-compiled', 'paths' => ['genesis-theme://scss'], 'files' => ['test'],
+        ]]], 10));
+        $this->siteFile('theme/blueprints/styles/accent.yaml', Yaml::dump(['name' => 'Accent Colors', 'description' => 'Accent colors', 'type' => 'core', 'form' => ['fields' => [
+            'color-1' => ['type' => 'input.colorpicker', 'label' => 'Accent Color 1', 'default' => '#f52d2d'],
+            'color-2' => ['type' => 'input.colorpicker', 'label' => 'Accent Color 2', 'default' => '#ff7e7e'],
+        ]]], 10));
+        $this->siteFile('theme/scss/test.scss', ".accent-1 { color: \$accent-color-1; }\n.accent-2 { color: \$accent-color-2; }\n");
+        $this->siteFile('theme/config/blog/index.yaml', "name: blog\n");
+        $this->nextRequest();
+    }
+
+    public function testTheStylesPageShowsTheStyleBlocks(): void
+    {
+        $this->siteFile('theme/config/default/styles.yaml', Yaml::dump(['accent' => ['color-1' => '#123456']]));
+        $this->nextRequest();
+
+        $html = $this->adminRequest('GET', 'configurations/default/styles')->getContent();
+        $pairs = (new FormSubmission($html))->pairs();
+
+        self::assertSame('#123456', $pairs['styles[accent][color-1]'] ?? null, 'The saved value.');
+        self::assertSame('#ff7e7e', $pairs['styles[accent][color-2]'] ?? null, 'The default value.');
+        self::assertStringContainsString('Accent Colors', $html);
+    }
+
+    public function testAnOutlineShowsInheritedValues(): void
+    {
+        $this->siteFile('theme/config/default/styles.yaml', Yaml::dump(['accent' => ['color-1' => '#123456']]));
+        $this->nextRequest();
+
+        $html = $this->adminRequest('GET', 'configurations/blog/styles')->getContent();
+
+        self::assertArrayNotHasKey('styles[accent][color-1]', (new FormSubmission($html))->pairs(), 'Inherited values are not posted.');
+        self::assertStringContainsString('#123456', $html, 'The inherited value is shown.');
+    }
+
+    public function testOneStyleBlock(): void
+    {
+        $html = $this->adminRequest('GET', 'configurations/default/styles/blocks/accent')->getContent();
+
+        self::assertStringContainsString('Accent Color 1', $html);
+        self::assertStringContainsString('#f52d2d', $html);
+
+        $this->nextRequest();
+        $html = $this->adminRequest('GET', 'configurations/blog/styles/blocks/accent')->getContent();
+        self::assertStringContainsString('Accent Color 1', $html);
+    }
+
+    public function testSaveWritesTheStylesAndCompilesTheCss(): void
+    {
+        $events = [];
+        $this->genesis['events']->addListener('admin.styles.save', static function (StylesEvent $event) use (&$events) {
+            $events[] = $event->data;
+        });
+
+        $json = $this->adminJson('POST', 'configurations/default/styles', ['styles' => ['accent' => ['color-1' => '#abcdef', 'color-2' => '#fedcba']]]);
+
+        self::assertTrue($json['success']);
+        self::assertSame('CSS Compiled', $json['title']);
+        self::assertSame('The CSS was successfully compiled', $json['html']);
+        self::assertSame([['accent' => ['color-1' => '#abcdef', 'color-2' => '#fedcba']]], $events);
+        self::assertSame(['accent' => ['color-1' => '#abcdef', 'color-2' => '#fedcba']], Yaml::parseFile("{$this->config}/default/styles.yaml"));
+
+        $css = $this->compiledCss('test');
+        self::assertMatchesRegularExpression('/\.accent-1\s*\{\s*color:\s*#abcdef/', $css);
+        self::assertMatchesRegularExpression('/\.accent-2\s*\{\s*color:\s*#fedcba/', $css);
+    }
+
+    /**
+     * Saving the base outline compiles its CSS now and removes the CSS of the other outlines
+     * (they inherit the changed values and are compiled again when used). Regression: the
+     * outlines were read with an (array) cast of the collection and nothing was removed.
+     */
+    public function testSavingTheBaseOutlineInvalidatesTheCssOfTheOtherOutlines(): void
+    {
+        $this->adminJson('POST', 'configurations/blog/styles', ['styles' => ['accent' => ['color-1' => '#111111']]]);
+        $blogCss = $this->site . '/media/css-compiled/test_blog.css';
+        self::assertFileExists($blogCss);
+        self::assertMatchesRegularExpression('/color:\s*#111111?/', (string) file_get_contents($blogCss));
+        self::assertSame(['accent' => ['color-1' => '#111111']], Yaml::parseFile("{$this->config}/blog/styles.yaml"));
+
+        $this->nextRequest();
+        $this->adminJson('POST', 'configurations/default/styles', ['styles' => ['accent' => ['color-2' => '#222222']]]);
+
+        self::assertFileDoesNotExist($blogCss, 'The CSS of the other outline is compiled again on demand.');
+        self::assertMatchesRegularExpression('/color:\s*#222222?/', $this->compiledCss('test'));
+    }
+
+    /**
+     * Regression (found by the end-to-end tests on Joomla): outline ids are array keys, so
+     * Joomla's numeric ids (template style ids) are ints, and invalidating their CSS passed an
+     * int to CssCompiler::setConfiguration(): saving the base outline's styles failed with 500.
+     */
+    public function testSavingTheBaseOutlineInvalidatesNumericOutlines(): void
+    {
+        $this->siteFile('theme/config/46/index.yaml', "name: '46'\n");
+        $this->nextRequest();
+        $this->adminJson('POST', 'configurations/46/styles', ['styles' => ['accent' => ['color-1' => '#111111']]]);
+        $css = $this->site . '/media/css-compiled/test_46.css';
+        self::assertFileExists($css);
+
+        $this->nextRequest();
+        $this->adminJson('POST', 'configurations/default/styles', ['styles' => ['accent' => ['color-2' => '#222222']]]);
+
+        self::assertFileDoesNotExist($css, 'The CSS of the numeric outline is compiled again on demand.');
+    }
+
+    public function testSavingOneBlockKeepsTheOthers(): void
+    {
+        $this->siteFile('theme/config/default/styles.yaml', Yaml::dump(['accent' => ['color-1' => '#123456'], 'other' => ['x' => 'y']]));
+        $this->nextRequest();
+
+        $json = $this->adminJson('POST', 'configurations/default/styles/blocks/accent', ['color-1' => '#654321']);
+
+        self::assertTrue($json['success']);
+        $saved = Yaml::parseFile("{$this->config}/default/styles.yaml");
+        self::assertSame('#654321', $saved['accent']['color-1']);
+        self::assertSame(['x' => 'y'], $saved['other'], 'Other blocks are kept.');
+    }
+
+    /**
+     * Regression: the page shown after an HTML save had the values from before the save.
+     */
+    public function testAnHtmlSaveShowsTheStylesPage(): void
+    {
+        $response = $this->adminRequest('POST', 'configurations/default/styles', ['styles' => ['accent' => ['color-1' => '#0a0b0c']]]);
+        self::assertStringContainsString('#0a0b0c', $response->getContent());
+
+        $this->nextRequest();
+        $response = $this->adminRequest('POST', 'configurations/default/styles/blocks/accent', ['color-1' => '#0d0e0f']);
+        self::assertStringContainsString('#0d0e0f', $response->getContent());
+    }
+
+    public function testCompile(): void
+    {
+        $json = $this->adminJson('POST', 'configurations/default/styles/compile');
+
+        self::assertSame('CSS Compiled', $json['title']);
+        self::assertMatchesRegularExpression('/color:\s*#f52d2d/', $this->compiledCss('test'), 'The default values.');
+
+        $this->nextRequest();
+        $this->assertAdminError(405, 'POST', 'configurations/default/styles/compile', [], 'html');
+    }
+
+    public function testCompilerWarningsAreReported(): void
+    {
+        $this->siteFile('theme/scss/test.scss', "@warn \"Deprecated variable\";\n.accent-1 { color: \$accent-color-1; }\n");
+        $this->nextRequest();
+
+        $json = $this->adminJson('POST', 'configurations/default/styles/compile');
+
+        self::assertTrue($json['success']);
+        self::assertTrue($json['warning']);
+        self::assertSame('CSS Compiled With Warnings', $json['title']);
+        self::assertStringContainsString('Deprecated variable', $json['html']);
+    }
+
+    public function testScssErrorsFailTheSave(): void
+    {
+        $this->siteFile('theme/scss/test.scss', ".broken { color: \$undefined-variable; }\n");
+        $this->nextRequest();
+
+        try {
+            $this->adminJson('POST', 'configurations/default/styles', ['styles' => ['accent' => ['color-1' => '#abcdef']]]);
+            self::fail('An SCSS error fails the request.');
+        } catch (\Exception $e) {
+            self::assertStringContainsString('undefined-variable', $e->getMessage());
+        }
+        self::assertSame(['accent' => ['color-1' => '#abcdef']], Yaml::parseFile("{$this->config}/default/styles.yaml"), 'The styles are saved first.');
+
+        // Regression: the failed compilation left an empty, locked stylesheet (it looked compiled).
+        self::assertFileDoesNotExist($this->site . '/media/css-compiled/test.css');
+        $this->siteFile('theme/scss/test.scss', ".accent-1 { color: \$accent-color-1; }\n");
+        $this->nextRequest();
+        $this->adminJson('POST', 'configurations/default/styles/compile');
+        self::assertMatchesRegularExpression('/color:\s*#abcdef/', $this->compiledCss('test'));
+    }
+
+    /**
+     * Regression: reset showed the saved values (display() replaced its empty data).
+     */
+    public function testResetShowsTheDefaults(): void
+    {
+        $this->siteFile('theme/config/default/styles.yaml', Yaml::dump(['accent' => ['color-1' => '#123456']]));
+        $this->nextRequest();
+
+        // DELETE "blocks/<id>" (the outline pages have no DELETE route in the router, the admin does not use it).
+        $controller = new \Genesis\Admin\Controller\Html\Configurations\Styles($this->genesis);
+        unset($this->genesis['request']);
+        $this->genesis['request'] = new \Genesis\Tests\Integration\Support\AdminRequest('DELETE');
+        $this->genesis['configuration'] = 'default';
+        $html = $controller->execute('DELETE', ['blocks', 'accent'], ['outline' => 'default', 'ajax' => false, 'location' => 'configurations/styles'])->getContent();
+
+        self::assertStringNotContainsString('#123456', $html);
+        self::assertStringContainsString('#f52d2d', $html);
+    }
+
+    public function testListAndRootActionsAreForbidden(): void
+    {
+        $this->assertAdminError(403, 'POST', 'configurations/default/styles/blocks');
+        $this->nextRequest();
+        $this->assertAdminError(404, 'GET', 'configurations/default/styles/blocks');
+    }
+
+    private function compiledCss(string $file): string
+    {
+        $path = $this->site . "/media/css-compiled/{$file}.css";
+        self::assertFileExists($path);
+
+        return (string) file_get_contents($path);
+    }
+}

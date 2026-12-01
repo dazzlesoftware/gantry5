@@ -26,7 +26,8 @@ class Genesis extends Base\Genesis
      */
     public function debug(): bool
     {
-        return JDEBUG;
+        // Joomla defines JDEBUG verbatim from configuration.php, which can hold '0' / '1' strings.
+        return (bool) JDEBUG;
     }
 
     /**

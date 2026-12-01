@@ -6,11 +6,11 @@
     <style>
         {% for table in particle.tables %}
             {% if table.customcolor %}
-            #g-pricingtable-col-item-{{ loop.index  }} .g-pricingtable-plan a, #g-pricingtable-col-item-{{ loop.index  }} .g-pricingtable .g-pricingtable-price, #g-pricingtable-col-item-{{ loop.index  }} .g-pricingtable .g-pricingtable-item .fa {
+            #g-pricingtable-col-item-{{ id }}-{{ loop.index }} .g-pricingtable-plan a, #g-pricingtable-col-item-{{ id }}-{{ loop.index }} .g-pricingtable .g-pricingtable-price, #g-pricingtable-col-item-{{ id }}-{{ loop.index }} .g-pricingtable .g-pricingtable-item .fa {
                 color: {{ table.customcolor }};
             }
 
-            #g-pricingtable-col-item-{{ loop.index  }} .button {
+            #g-pricingtable-col-item-{{ id }}-{{ loop.index }} .button {
                 background-color: {{ table.customcolor }};
             }
             {% endif %}
@@ -29,7 +29,7 @@
         <div id="g-pricingtable-{{ id }}" class="g-pricingtable-container {{ particle.columns|default('g-pricingtable-3-col')|e }}">
 
             {% for table in particle.tables %}
-                <div class="g-pricingtable-col-item {% if table.accent %}g-pricingtable-{{ table.accent }}{% endif %}" id="g-pricingtable-col-item-{{ loop.index }}">
+                <div class="g-pricingtable-col-item {% if table.accent %}g-pricingtable-{{ table.accent }}{% endif %}" id="g-pricingtable-col-item-{{ id }}-{{ loop.index }}">
                     <ul class="g-pricingtable {{ table.class|e }}">
                         {% if table.ribbon %}<li class="g-pricingtable-ribbon">{{ table.ribbon|e }}</li> {% endif %}
                         {% if table.icon %}<li class="g-pricingtable-icon"><i class="{{ table.icon|e }}"></i></li>{% endif %}

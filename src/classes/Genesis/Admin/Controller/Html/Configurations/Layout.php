@@ -72,7 +72,8 @@ class Layout extends HtmlController
             throw new \RuntimeException('Not Implemented', 404);
         }
 
-        $layout = $this->getLayout("presets/{$id}");
+        // A layout from the preset (not an outline): presets are not outlines, Layout::instance("presets/<id>") failed.
+        $layout = new LayoutObject($id, LayoutObject::preset($id));
 
         $this->params['page_id'] = $id;
         $this->params['layout'] = $layout->prepareColumns()->toArray();
@@ -330,8 +331,13 @@ class Layout extends HtmlController
         }
 
         $outline = (string) $this->params['outline'];
-        $layout = $this->getLayout($id);
-        if (!$layout->toArray()) {
+        try {
+            $layout = $this->getLayout($id);
+        } catch (\RuntimeException $e) {
+            // An unknown outline has no layout or preset: loading it threw instead of using the fallback below.
+            $layout = null;
+        }
+        if (!$layout || !$layout->toArray()) {
             // Layout hasn't been defined, return default layout instead.
             $layout = $this->getLayout('default');
         }

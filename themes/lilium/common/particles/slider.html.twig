@@ -22,7 +22,7 @@
         data-space-between="40">
                 {# Owl generated clones for this centered demo. Repeat the source set so
                    modern Swiper has enough slides to preserve the same looping edges. #}
-                {% set slider_items = particle.items|merge(particle.items) %}
+                {% set slider_items = (particle.items ?? [])|merge(particle.items ?? []) %}
                 {% for item in slider_items %}
                     <div>
                         <div class="g-slider-carousel-image-container">

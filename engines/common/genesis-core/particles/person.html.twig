@@ -11,7 +11,7 @@
             {% if particle.socialposition|default('bottom') == 'top' %}
                 <div class="g-person-socials">
                     {% for social in particle.socials|default([]) %}
-                        {% if social.enabled|default(true) and social.url %}<a href="{{ social.url|e }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.label|e }}"{% if social.color %} style="color:{{ social.color|e('html_attr') }}"{% endif %}><i class="{{ social.icon|default('fa fa-link')|e }}" aria-hidden="true"></i></a>{% endif %}
+                        {% if (social.enabled ?? true) and social.url %}<a href="{{ social.url|e }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.label|e }}"{% if social.color %} style="color:{{ social.color|e('html_attr') }}"{% endif %}><i class="{{ social.icon|default('fa fa-link')|e }}" aria-hidden="true"></i></a>{% endif %}
                     {% endfor %}
                 </div>
             {% endif %}
@@ -19,7 +19,7 @@
             {% if particle.socialposition|default('bottom') == 'bottom' %}
                 <div class="g-person-socials">
                     {% for social in particle.socials|default([]) %}
-                        {% if social.enabled|default(true) and social.url %}<a href="{{ social.url|e }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.label|e }}"{% if social.color %} style="color:{{ social.color|e('html_attr') }}"{% endif %}><i class="{{ social.icon|default('fa fa-link')|e }}" aria-hidden="true"></i></a>{% endif %}
+                        {% if (social.enabled ?? true) and social.url %}<a href="{{ social.url|e }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.label|e }}"{% if social.color %} style="color:{{ social.color|e('html_attr') }}"{% endif %}><i class="{{ social.icon|default('fa fa-link')|e }}" aria-hidden="true"></i></a>{% endif %}
                     {% endfor %}
                 </div>
             {% endif %}

@@ -108,10 +108,10 @@
 {% endmacro %}
 
 {% macro displaySubmenu(items, menu, genesis) %}
-    {% for item in items if item.id != 'root' %}
+    {% for item in items|filter(i => i.id != 'root') %}
         {% if item.children %}
             {% set some_children_visible = false %}
-            {% for item in item.children if item.visible %}
+            {% for item in item.children|filter(i => i.visible) %}
                 {% set some_children_visible = true %}
             {% endfor %}
 
