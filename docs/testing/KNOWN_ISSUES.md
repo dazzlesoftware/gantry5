@@ -73,14 +73,14 @@ fonts picker dropping "local-fonts" on category change; a Div serialised with `s
 `ui/togglers.js` not reverting `aria-checked` after a refused request; the colour picker using
 `.style()`/`.position()` without importing them.
 
-## Layout presets using particles their theme does not have
+## Layout presets using particles their theme does not have (fixed)
 
-20 presets show "Missing content": the column presets of Calypso, Celestia and Lumina use a
-`horizontalmenu` particle and those of Aetheria an `iconmenu` particle, copied from themes that
-have them (Argon, Krypton, ...; Elara, Leviathan). Fixing needs a design decision per theme:
-copy the particle with its styles, or use the theme's own menu particle.
-**Guard:** `tests/integration/Layouts/ThemePageTest.php` with
-`tests/integration/Layouts/fixtures/presets-with-missing-particles.txt` (may only shrink).
+The column presets of Calypso, Celestia and Lumina used a `horizontalmenu` particle and those of
+Aetheria an `iconmenu` particle that the themes did not have ("Missing content"); Neon's
+"3 Column - Right" had `pagecontent` instead of `system-content`. The particles were added with
+their styles and demo defaults (horizontalmenu from Carmine, iconmenu from Elara).
+**Guard:** `tests/integration/Layouts/ThemePageTest.php` with the now empty
+`tests/integration/Layouts/fixtures/presets-with-missing-particles.txt`.
 
 ## Admin JavaScript: latent issues seen by the coverage pass
 
@@ -123,8 +123,8 @@ dependencies is a separate decision (`composer update` per platform, then test).
 490 uses of theme particle fields inside `<script>` or `<style>` are HTML-escaped instead of
 escaped for JavaScript/CSS (`|e('js')`, `|e('css')` or number casts). No breakout was found
 (`tests/integration/Particles/ThemeParticleOutputTest.php`), but the context is wrong; fixing it is
-template by template. Link fields accept `javascript:` URLs (escaped in the attribute, same trust
-as raw HTML fields: administrators), and CSS values may add declarations inside `style`.
+template by template. Link fields accept `javascript:` URLs by policy (decided 2026-12-01:
+escaped in the attribute, same trust as raw HTML fields: administrators), and CSS values may add declarations inside `style`.
 
 ## Other particle findings not fixed
 

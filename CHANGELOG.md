@@ -53,6 +53,8 @@
       - Tests: admin field types (`tests/integration/Fields`), full pages of every theme preset with compiled stylesheets (`tests/integration/Layouts`), outline management, assignments, menus, security hardening, particle output, and JavaScript unit tests with Vitest (`npm run test:js`).
       - Fixed the offcanvas rows taking the offcanvas' own id and classes (duplicate `g-offcanvas` id on every page of layouts with an offcanvas id).
       - Fixed 28 themes loading `animate.css` from the shared assets, where it does not exist (404 on every page; the themes ship it themselves), and two error outlines loading a nonexistent `demo.css`; removed the Joomla 3 branches of the Joomla page head.
+      - Fixed 21 layout presets showing "Missing content": added the Horizontal Menu particle to Calypso, Celestia and Lumina and the Icon Menu particle to Aetheria (with their styles and defaults), and Neon's "3 Column - Right" preset now uses the page content.
+      - Changed the GitHub links (admin changelog, issues, README, release downloads) to the `dazzlesoftware/gantry5` repository.
       - Fixed themes without style presets (`genesis/presets.yaml`) failing in the style preset lookup, and style presets being kept across `Genesis::restart()`.
       - Fixed the shared assignments fallback calling WordPress functions; fixed restoring cached collections of outlines and positions.
       - Fixed layout presets whose rows added up to 13 columns, so the last column wrapped to its own line: the Joomla copyright rows of 9 themes (Aeonix, Carmine, Mosaic, Mythara, Nectarion, Omicron, Quark, Valora, Verbatim), Citrine (full width, right sidebar, two sidebars right, rows and columns), Virelia and Vortex (rows and columns) and the Vortex header.

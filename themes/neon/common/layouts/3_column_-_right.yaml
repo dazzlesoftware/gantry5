@@ -14,7 +14,7 @@ layout:
       - main 7:
           - position-breadcrumbs
           - system-messages
-          - pagecontent
+          - system-content
       - aside 2:
          - position-aside
       - sidebar 2:

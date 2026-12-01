@@ -117,5 +117,5 @@ Reconciliation run after the last fixes (php83 + integration): 127 and 1833 test
 ## Next task
 
 Nothing outstanding in the programme scope; follow-ups are in `KNOWN_ISSUES.md` (PHPStan level 2,
-JS/CSS-context escaping in theme templates, missing particles in 21 presets, single-instance ids,
+JS/CSS-context escaping in theme templates, single-instance ids,
 Linux visual baselines, platform composer.lock files, Import page).
