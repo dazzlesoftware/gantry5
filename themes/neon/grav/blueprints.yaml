@@ -7,9 +7,9 @@ author:
   email: support@dazzlesoftware.org
   url: https://dazzlesoftware.org
 homepage: https://dazzlecms.org
-readme: https://github.com/dazzlesoftware/genesis/blob/master/README.md
+readme: https://github.com/dazzlesoftware/gantry5/blob/develop/README.md
 keywords: genesis, genesis, theme
-bugs: https://github.com/dazzlesoftware/genesis/issues
+bugs: https://github.com/dazzlesoftware/gantry5/issues
 license: MIT
 
 dependencies:

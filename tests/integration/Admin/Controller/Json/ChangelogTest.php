@@ -67,12 +67,12 @@ MD;
     public function testShowsTheWholeSectionOfTheVersion(): void
     {
         $this->requireParsedown();
-        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/genesis/1.1.0/CHANGELOG.md'] = self::CHANGELOG;
+        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.1.0/CHANGELOG.md'] = self::CHANGELOG;
         $this->bootTheme();
 
         $json = $this->adminJson('POST', 'changelog', ['version' => '1.1.0']);
         self::assertTrue($json['success']);
-        self::assertSame(['https://raw.githubusercontent.com/dazzlesoftware/genesis/1.1.0/CHANGELOG.md'], FakeHttpsStream::$requested);
+        self::assertSame(['https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.1.0/CHANGELOG.md'], FakeHttpsStream::$requested);
 
         $changelog = $this->changelog($json['html']);
         self::assertStringContainsString('<h1>1.1.0</h1>', $changelog);
@@ -86,22 +86,22 @@ MD;
         self::assertStringNotContainsString('First release', $changelog);
 
         // Issues, contributors and platforms are linked.
-        self::assertStringContainsString('<a target="_blank" rel="noopener" href="https://github.com/dazzlesoftware/genesis/issues/12">#12</a>', $changelog);
+        self::assertStringContainsString('<a target="_blank" rel="noopener" href="https://github.com/dazzlesoftware/gantry5/issues/12">#12</a>', $changelog);
         self::assertStringContainsString('<a target="_blank" rel="noopener" href="https://github.com/alice">@alice</a>', $changelog);
         self::assertStringContainsString('<a href="#common"><i class="fa fa-share-alt" aria-hidden="true"></i> Common</a>', $changelog);
         self::assertStringContainsString('<a href="#joomla"><i class="fa fa-joomla" aria-hidden="true"></i> Joomla</a>', $changelog);
 
         // Links to the file on GitHub.
         $xpath = $this->xpath($json['html']);
-        self::assertSame('https://raw.githubusercontent.com/dazzlesoftware/genesis/1.1.0/CHANGELOG.md', $xpath->evaluate('string(//a[i[contains(@class, "fa-github")]]/@href)'));
-        self::assertSame('https://github.com/dazzlesoftware/genesis/blob/develop/CHANGELOG.md', $xpath->evaluate('string(//a[i[contains(@class, "fa-globe")]]/@href)'));
+        self::assertSame('https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.1.0/CHANGELOG.md', $xpath->evaluate('string(//a[i[contains(@class, "fa-github")]]/@href)'));
+        self::assertSame('https://github.com/dazzlesoftware/gantry5/blob/develop/CHANGELOG.md', $xpath->evaluate('string(//a[i[contains(@class, "fa-globe")]]/@href)'));
     }
 
     public function testTheLastVersionOfADevelopmentBuild(): void
     {
         $this->requireParsedown();
-        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/genesis/develop/CHANGELOG.md'] = self::CHANGELOG;
-        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/genesis/feature-x/CHANGELOG.md'] = str_replace('1.1.0', '1.2.0', self::CHANGELOG);
+        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/develop/CHANGELOG.md'] = self::CHANGELOG;
+        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/feature-x/CHANGELOG.md'] = str_replace('1.1.0', '1.2.0', self::CHANGELOG);
         $this->bootTheme();
 
         // Source checkout: the develop branch, its first section.
@@ -119,7 +119,7 @@ MD;
     {
         $this->requireParsedown();
         // "1.0.0" must not match "1x0x0": the version is not a regular expression.
-        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/genesis/1.0.0/CHANGELOG.md'] = "# 1x0x0\n\n- Wrong\n\n" . self::CHANGELOG;
+        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.0.0/CHANGELOG.md'] = "# 1x0x0\n\n- Wrong\n\n" . self::CHANGELOG;
         $this->bootTheme();
 
         $changelog = $this->changelog($this->adminJson('POST', 'changelog', ['version' => '1.0.0'])['html']);
@@ -129,7 +129,7 @@ MD;
 
     public function testUnknownVersion(): void
     {
-        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/genesis/9.9.9/CHANGELOG.md'] = self::CHANGELOG;
+        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/9.9.9/CHANGELOG.md'] = self::CHANGELOG;
         $this->bootTheme();
 
         $changelog = $this->changelog($this->adminJson('POST', 'changelog', ['version' => '9.9.9'])['html']);
@@ -139,11 +139,11 @@ MD;
     public function testDownloadErrorsAndMissingVersion(): void
     {
         $this->bootTheme();
-        $this->assertAdminError(0, 'POST', 'changelog', ['version' => '1.1.0'], 'json', "Error while trying to download 'https://raw.githubusercontent.com/dazzlesoftware/genesis/1.1.0/CHANGELOG.md'");
+        $this->assertAdminError(0, 'POST', 'changelog', ['version' => '1.1.0'], 'json', "Error while trying to download 'https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.1.0/CHANGELOG.md'");
 
         $this->nextRequest();
         $this->assertAdminError(400, 'POST', 'changelog', [], 'json', 'Version');
-        self::assertSame(['https://raw.githubusercontent.com/dazzlesoftware/genesis/1.1.0/CHANGELOG.md'], FakeHttpsStream::$requested, 'Nothing is downloaded without a version.');
+        self::assertSame(['https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.1.0/CHANGELOG.md'], FakeHttpsStream::$requested, 'Nothing is downloaded without a version.');
 
         $this->nextRequest();
         $this->assertAdminError(404, 'GET', 'changelog', ['version' => '1.1.0'], 'json');

@@ -22,11 +22,11 @@ use Genesis\Component\Response\JsonResponse;
 class Changelog extends JsonController
 {
     /** @var string */
-    protected string $url = 'https://raw.githubusercontent.com/dazzlesoftware/genesis';
+    protected string $url = 'https://raw.githubusercontent.com/dazzlesoftware/gantry5';
     /** @var string */
-    protected string $fullurl = 'https://github.com/dazzlesoftware/genesis/blob/develop';
+    protected string $fullurl = 'https://github.com/dazzlesoftware/gantry5/blob/develop';
     /** @var string */
-    protected string $issues = 'https://github.com/dazzlesoftware/genesis/issues';
+    protected string $issues = 'https://github.com/dazzlesoftware/gantry5/issues';
     /** @var string */
     protected string $contrib = 'https://github.com';
     /** @var string */

@@ -39,14 +39,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dazzlesoftware/genesis.git"
+    "url": "https://github.com/dazzlesoftware/gantry5.git"
   },
   "author": "Djamil Legato",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/dazzlesoftware/genesis/issues"
+    "url": "https://github.com/dazzlesoftware/gantry5/issues"
   },
-  "homepage": "https://github.com/dazzlesoftware/genesis",
+  "homepage": "https://github.com/dazzlesoftware/gantry5",
   "overrides": {
     "brace-expansion@^1": "^1.1.22",
     "decode-uri-component": "^0.5.1",
