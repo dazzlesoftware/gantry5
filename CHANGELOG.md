@@ -55,6 +55,25 @@
       - Fixed 28 themes loading `animate.css` from the shared assets, where it does not exist (404 on every page; the themes ship it themselves), and two error outlines loading a nonexistent `demo.css`; removed the Joomla 3 branches of the Joomla page head.
       - Fixed 21 layout presets showing "Missing content": added the Horizontal Menu particle to Calypso, Celestia and Lumina and the Icon Menu particle to Aetheria (with their styles and defaults), and Neon's "3 Column - Right" preset now uses the page content.
       - Changed the GitHub links (admin changelog, issues, README, release downloads) to the `dazzlesoftware/gantry5` repository.
+      - Added server-side validation of administration saves: particle defaults, page settings, styles, WordPress content settings, and the layout, menu, position, particle and atom settings dialogs. An invalid value is rejected with HTTP 400 and a message naming the field, and nothing is saved. Required fields, patterns, number ranges and steps, lengths and options are enforced as the browser does, from the same blueprints; fields an outline does not override are inherited, and unknown keys are kept.
+      - Fixed `Validation` patterns matching only part of the value (`a|b` accepted `ab`); text fields no longer reject U+2028; added rules for multiple selectize fields, collection lists and key/value collections.
+      - Fixed the Clients particle's Hover Scale step (0.1 made its default 1.05 invalid; now 0.01), and position keys rejecting underscores (`global_messages` in the Joomla "Genesis 4 center" presets of 23 themes).
+      - Fixed the WordPress content settings save event using dynamic properties (deprecated in PHP 8.2).
+      - Fixed new, duplicated and renamed outline cards missing their Duplicate button until the page was reloaded.
+      - Fixed assignment labels: clicking the label of an unassigned item did nothing (its input is disabled until assigned); items that cannot be assigned are left alone.
+      - Fixed the offcanvas toggle staying visible when the offcanvas only holds an empty mobile-menu container inside a row.
+      - Fixed the administration cookie domain including the port (`example.com:8080`).
+      - Fixed the font picker hiding local fonts after a category change.
+      - Fixed Divs being saved with `subtype: false` instead of `div`.
+      - Fixed admin AJAX requests without a URL requesting the page "undefined", and AJAX navigation writing "[object Object]" for a successful response without markup.
+      - Fixed the outline selector sending an empty rename for an edit-end event without details.
+      - Fixed duplicating a collection item that has no saved data failing (`JSON.parse(undefined)`).
+      - Fixed clearing a layout resetting the inheritance of sections that do not inherit (`hasInheritance` was not called).
+      - Fixed `Genesis::restart()` keeping the admin theme list and the document of the previous container, and atoms being read and saved through the theme's own configuration (`genesis-theme://config`) instead of the configuration stream.
+      - Security: theme and engine particle values printed into `<script>`, `<style>`, `style="..."` and inline script/style blocks are now escaped for JavaScript or CSS instead of only HTML (about 2,200 outputs in 405 templates): a value can no longer leave its JS string or value, or its CSS declaration or rule. A particle CSS field whose value is not a plain CSS value (for example `red;background:url(x)`) now renders empty.
+      - Added Twig filters `css_value` (passes colours, lengths, keywords, gradients, `calc()`/`var()`, drops anything else), `css_url` (safe URLs for CSS `url()`) and `js_value` (bare JS literals: numbers and booleans as they are, anything else a quoted, hex-escaped string).
+      - Tests: `TemplateCodeContextEscapingTest` fails for new unescaped template output in JS or CSS contexts; `ThemeParticleOutputTest` renders every theme particle with JavaScript and CSS payloads.
+      - Tests: every admin save point is tested with valid and invalid values, and every theme's settings forms and layout preset particles are validated; integration tests no longer depend on file dates (asset URL timestamps failed 38 tests on a fresh clone).
       - Fixed themes without style presets (`genesis/presets.yaml`) failing in the style preset lookup, and style presets being kept across `Genesis::restart()`.
       - Fixed the shared assignments fallback calling WordPress functions; fixed restoring cached collections of outlines and positions.
       - Fixed layout presets whose rows added up to 13 columns, so the last column wrapped to its own line: the Joomla copyright rows of 9 themes (Aeonix, Carmine, Mosaic, Mythara, Nectarion, Omicron, Quark, Valora, Verbatim), Citrine (full width, right sidebar, two sidebars right, rows and columns), Virelia and Vortex (rows and columns) and the Vortex header.

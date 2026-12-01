@@ -32,20 +32,33 @@ YAML. (Reading them no longer fails on pages without an outline.)
 
 ## Test environments
 
-- **Docker Desktop is not running** on the development workstation, so the isolated
-  Joomla, WordPress and Grav containers (spec §22) cannot be started yet.
-- Platform layers (`src/platforms/<platform>`) need their CMS to run. Until the
-  containers exist they are compiled and checked in source (`tests/php83`, `php84`,
-  `php85`) and exercised manually on the local WAMP sites.
+- Joomla, WordPress and Grav run in Docker for the end-to-end tests (`docker/testing`,
+  `bin/e2e`, ports bound to 127.0.0.1). phpBB has no test environment: its platform layer is
+  compiled and checked in source (`tests/php83`, `php84`, `php85`) and exercised manually on the
+  local WAMP site.
+- The end-to-end tests cover Grav 1.7 only; Grav 2 (with the `admin2` plugin) is untested, and the
+  Genesis Grav plugin declares the Grav 1.7 `admin` plugin as a dependency.
 
-## Settings are validated in the browser only
+## Server-side validation of settings
 
-The administration saves particle, style and page settings without server-side validation
-(`// TODO: validate` in the `Layout`, `Settings` and `Page` controllers). Required fields,
-patterns and number ranges are enforced by the browser (HTML attributes, checked by the save
-script). `Genesis\Component\Config\Validation` and `BlueprintSchema::validate()` work and are
-tested (`tests/integration/Fields/ValidationTest.php`) but are not called on save.
+Settings are validated on the server when saved (`Genesis\Admin\Validator`, using
+`BlueprintSchema::validate()`): particle defaults, page settings, styles, WordPress content
+settings, and the layout, menu, position, particle and atom dialogs. The HTML constraints of the
+blueprint fields (`required`, `pattern`, `min`, `max`, `step`, `minlength`, `maxlength`) and the
+options of selects are enforced as in the browser; an invalid value gets HTTP 400 and nothing is
+saved. Limits:
 
+- Only posted values are checked; inherited values and fields an outline does not override are not.
+  Keys that are not in the blueprint are accepted.
+- Collection items are validated in their own item form, not again when the whole form posts them
+  back as JSON; items of collections nested inside containers (Article Tabs' tab items) are not
+  checked. Some stored preset items have values their fields reject (Swiper `ordering: asc`,
+  `orderby: default`; Nuclide `buttontarget: _parent`; Pelagia `featured: 'no'`).
+- Saving a whole layout or menu structure (`Layout::save`, `Menu::save`) does not re-validate the
+  stored items; their settings are validated when each item's dialog is applied.
+- Nectarion's `particles_2` preset has test filler text in the logo's maximum height:
+  `tests/integration/Particles/fixtures/presets-with-invalid-settings.txt` (may only shrink).
+- Text lengths are counted in bytes (`strlen`); no blueprint uses `minlength`/`maxlength` yet.
 ## Legacy field type `checkboxes.checkboxes`
 
 Several checkboxes share one name (`name[]`); the admin save script keeps one value per name
@@ -63,15 +76,12 @@ constructor and Joomla has no `Importer`. Upstream's WordPress outline export/im
 `HtmlDocument` still offers MooTools from cdnjs (framework atom), and `Changelog.php` reads the
 changelog from raw.githubusercontent.com.
 
-## Admin JavaScript found by the JavaScript tests, not fixed yet
+## Admin JavaScript
 
-Low impact, documented in the Vitest report: wrapper comparisons in `ui/drag.drop.js`,
-`main.js` popovers and `menu/menumanager.js` (`dom()` returns a new wrapper per call);
-`utils/draggable-group.js` default selector `':scope > *'`; assignment labels of disabled
-items; offcanvas togglers with an empty mobile menu; cookie domain including the port; the
-fonts picker dropping "local-fonts" on category change; a Div serialised with `subtype: false`;
-`ui/togglers.js` not reverting `aria-checked` after a refused request; the colour picker using
-`.style()`/`.position()` without importing them.
+The issues found by the JavaScript tests and the coverage pass are fixed (CHANGELOG). Not changed:
+`main.js` and `particles/instancepicker/index.js` build the save URL from
+`getAttribute('action') + suffix`, which gives "null..." for a form without an action (no current
+form lacks one).
 
 ## Layout presets using particles their theme does not have (fixed)
 
@@ -81,14 +91,6 @@ Aetheria an `iconmenu` particle that the themes did not have ("Missing content")
 their styles and demo defaults (horizontalmenu from Carmine, iconmenu from Elara).
 **Guard:** `tests/integration/Layouts/ThemePageTest.php` with the now empty
 `tests/integration/Layouts/fixtures/presets-with-missing-particles.txt`.
-
-## Admin JavaScript: latent issues seen by the coverage pass
-
-`utils/request.js` fetches "undefined" for a form without `action`; `ajaxify-links` writes
-"[object Object]" for a success response without `html`; `dropdown-edit` would send an empty
-rename for an edit-end event without detail; duplicating a collection item without data throws
-(`JSON.parse(undefined)`); `layoutmanager.clear()` tests `obj.hasInheritance` without calling it.
-Not reachable from the current UI flows; recorded for follow-up.
 
 ## Particles limited to one instance per page
 
@@ -100,15 +102,15 @@ reason for each): `#lists` (6 themes), Carmine `#feature-block`, Mosaic `#testim
 
 ## Found by the end-to-end tests, not fixed yet
 
-- A newly created outline card has no Duplicate button until the page is reloaded (`outlines` is a
-  container factory).
 - Joomla's REST endpoint `POST /api/index.php/v1/menus/site/items` returns 500 even with the Genesis
   plugin disabled (Joomla issue; provisioning uses the Menu table).
 - Accessibility baseline (`tests/e2e/support/a11y-baseline.ts`): Argon's icon-only social links have
   no accessible name, the content tabs markup and Swiper bullets have ARIA issues, some theme colours
-  fail contrast, and the administration has ARIA, contrast and label/name issues. The logo entries
-  are fixed (logo link name) and can be removed after the next end-to-end run.
-- An intermittent WordPress/Firefox timeout on the particle defaults page (one run of three).
+  fail contrast, and the administration has ARIA, contrast and label/name issues.
+- The particle defaults page (Settings) takes 1.8 to 2.2 minutes in Firefox, against 2 s in
+  Chromium and 5 to 7 s in WebKit, on every platform: the server responds quickly and Firefox's main
+  thread stays busy in the admin scripts. The e2e test (2-minute timeout) fails on WordPress and
+  sometimes on Joomla (2026-12-01; under investigation).
 
 ## Platform composer.lock files are not current
 
@@ -120,26 +122,23 @@ dependencies is a separate decision (`composer update` per platform, then test).
 
 ## Escaping by context in theme templates
 
-490 uses of theme particle fields inside `<script>` or `<style>` are HTML-escaped instead of
-escaped for JavaScript/CSS (`|e('js')`, `|e('css')` or number casts). No breakout was found
-(`tests/integration/Particles/ThemeParticleOutputTest.php`), but the context is wrong; fixing it is
-template by template. Link fields accept `javascript:` URLs by policy (decided 2026-12-01:
-escaped in the attribute, same trust as raw HTML fields: administrators), and CSS values may add declarations inside `style`.
+Theme and engine particle templates escape values for the context they are printed in:
+`|e('js')` inside JS strings, `|js_value` for bare JS values (plus `|e('html_attr')` inside `on*`
+attributes), `|css_value` for CSS values and `|css_url` inside `url()`.
+`tests/integration/Particles/TemplateCodeContextEscapingTest.php` enforces this for all theme
+templates and `engines/*/genesis-core/particles`. Remaining exceptions
+(`tests/integration/Particles/fixtures/unescaped-code-context-output.txt`, may only shrink) are code
+fields printed raw by design: the Google Map styles JSON (a non-executed `application/json` block,
+`</` escaped) and the Krypton Chartist labels and series (JS array literals).
+
+Not covered: non-particle templates (Grav modular showcase, admin form templates) and `data-*`
+attributes read by scripts, which are HTML-attribute escaped. `css_value` drops values it does not
+recognise, including quoted font names (none are printed into CSS today). Link fields accept
+`javascript:` URLs by policy (decided 2026-12-01: escaped in the attribute, same trust as raw HTML
+fields: administrators).
 
 ## Other particle findings not fixed
 
 Swiper Carousel puts the description inside an `<h2>` (theme styles target it); the Content
 Carousel Pro `fullwidth` option is unused; theme `search` particles branch on
 `genesis.platform.name`.
-
-## Code that writes configuration through the theme stream
-
-`Framework\Atoms::save()` and the atom paths of outline rename/delete write through
-`genesis-theme://config`, not `genesis-config://`. On a CMS the theme's custom folder comes first,
-so this works; it is inconsistent with the rest of the configuration code. Static state that
-survives `Genesis::restart()`: `Admin\ThemeList::$items` and the `HtmlDocument` document object.
-
-## Installation outlines of WordPress themes
-
-`themes/*/wordpress/install/outlines.yaml` use the key `Default`, while the installer adds
-`default` itself.
