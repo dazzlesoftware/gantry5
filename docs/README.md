@@ -13,3 +13,7 @@ The package ZIP files are created in the repository's `dist` directory. Do not r
 
 - [Genesis Core architecture](architecture/genesis-core.md): the Bootstrap 5 based rendering engine that replaced Nucleus, breakpoints, the Genesis layout layer and migration notes.
 - [Platform isolation and dynamic particle content](architecture/content-providers.md): how shared code stays CMS independent, the content provider system (Joomla articles, Genesis Academy/Blog/Codex, WordPress post types), particle content sources, writing content particles and registering third-party providers.
+
+## Testing
+
+- [Running and writing tests](../tests/README.md): `php bin/test` runs the static and integration suites on PHP 8.3, 8.4 and 8.5.

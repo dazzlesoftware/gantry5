@@ -7,7 +7,7 @@ These Bash scripts are the Linux and macOS equivalents of the tools in
 bin/tools/unix/composer-install-all.sh
 bin/tools/unix/assets-install.sh
 bin/tools/unix/assets-build.sh all
-bin/tools/unix/php83-tests.sh
+bin/tools/unix/php-tests.sh
 bin/tools/unix/scss-validate-all.sh
 bin/tools/unix/package-build.sh dev
 bin/tools/unix/phpbb-deploy-builds.sh /var/www/phpbb develop

@@ -221,8 +221,7 @@ class Response
             throw new \RuntimeException("cURL error ({$errno}):\n {$error_message}");
         }
 
-        curl_close($ch);
-
+        // No curl_close(): the handle is an object since PHP 8.0 and is freed with $ch (curl_close() is deprecated in 8.5).
         return (string) $response;
     }
 }

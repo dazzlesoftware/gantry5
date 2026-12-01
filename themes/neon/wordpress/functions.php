@@ -65,7 +65,7 @@ if ($customInclude = locate_template('custom/functions.php')) {
 
 foreach ($helpers as $file) {
     if (!$filepath = locate_template($file)) {
-        trigger_error(sprintf(__('Error locating %s for inclusion', $translationDomain), $file), E_USER_ERROR);
+        throw new RuntimeException(sprintf(__('Error locating %s for inclusion', $translationDomain), $file));
     }
 
     require $filepath;

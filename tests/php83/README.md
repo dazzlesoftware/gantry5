@@ -1,4 +1,7 @@
-# PHP 8.3 and 8.4 Compatibility Test Suite for Genesis
+# Genesis tests: PHP 8.3 (baseline)
+
+> Tests are organised per PHP version (`tests/php83`, `tests/php84`, `tests/php85`) plus `tests/integration`.
+> How to run them on PHP 8.3, 8.4 and 8.5: see [tests/README.md](../README.md) (`php bin/test`).
 
 This test suite validates Genesis on the minimum supported PHP 8.3 runtime and the fully supported PHP 8.4 runtime. It includes tests for critical components affected by PHP language changes and deprecations.
 
@@ -27,8 +30,8 @@ Tests individual components:
 Run the tests using PHPUnit:
 
 ```bash
-# From the Genesis root directory
-vendor/bin/phpunit
+# From the Genesis root directory: both suites on PHP 8.3, 8.4 and 8.5
+php bin/test
 ```
 
 ## Adding New Tests

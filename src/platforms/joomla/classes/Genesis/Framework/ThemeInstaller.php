@@ -65,8 +65,8 @@ class ThemeInstaller extends AbstractInstaller
     {
         // We need access to a protected variable $install->extension.
         $reflectionClass = new \ReflectionClass($install);
+        // Reflection can read protected properties without setAccessible() since PHP 8.1 (deprecated in 8.5).
         $property = $reflectionClass->getProperty('extension');
-        $property->setAccessible(true);
         $this->extension = $property->getValue($install);
         $this->name = $this->extension->name;
 

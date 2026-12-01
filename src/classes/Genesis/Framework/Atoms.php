@@ -45,8 +45,10 @@ class Atoms implements \ArrayAccess, \Iterator, ExportInterface
      * @param string $outline
      * @return static
      */
-    public static function instance(string $outline): static
+    public static function instance(string|int $outline): static
     {
+        // Outline ids are often array keys, and numeric ids (Joomla styles) are integers there.
+        $outline = (string) $outline;
         if (!isset(static::$instances[$outline])) {
             $file = CompiledYamlFile::instance("genesis-theme://config/{$outline}/page/head.yaml");
             $head = (array)$file->content();

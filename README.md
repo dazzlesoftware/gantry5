@@ -119,7 +119,7 @@ Run the following from the repository root:
 bin/tools/unix/composer-install-all.sh
 bin/tools/unix/assets-install.sh
 bin/tools/unix/assets-build.sh all
-bin/tools/unix/php83-tests.sh
+bin/tools/unix/php-tests.sh
 bin/tools/unix/scss-validate-all.sh
 bin/tools/unix/package-build.sh dev
 ```
@@ -132,13 +132,13 @@ Run the following from the repository root in Command Prompt or PowerShell:
 bin\tools\windows\composer-install-all.bat
 bin\tools\windows\assets-install.bat
 bin\tools\windows\assets-build.bat all
-bin\tools\windows\php83-tests.bat
+bin\tools\windows\php-tests.bat
 bin\tools\windows\scss-validate-all.bat
 bin\tools\windows\package-build.bat dev
 ```
 
 These commands install every Composer and Node dependency set, compile the
-shared assets, run the PHP test suite, validate all Joomla/WordPress/Grav theme
+shared assets, run the tests on PHP 8.3, 8.4 and 8.5 (see `tests/README.md`), validate all Joomla/WordPress/Grav theme
 SCSS entry points, and write development packages to `dist/`.
 
 ### Build options

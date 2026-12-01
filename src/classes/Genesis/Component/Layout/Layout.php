@@ -130,8 +130,10 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
      * @param  string $name
      * @return Layout
      */
-    public static function instance(string $name): static
+    public static function instance(string|int $name): static
     {
+        // Outline ids are often array keys, and numeric ids (Joomla styles) are integers there.
+        $name = (string) $name;
         if (!isset(static::$instances[$name])) {
             static::$instances[$name] = static::load($name);
         }
@@ -143,8 +145,10 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
      * @param  string $name
      * @return Layout
      */
-    public static function index(string $name): array
+    public static function index(string|int $name): array
     {
+        // Outline ids are often array keys, and numeric ids (Joomla styles) are integers there.
+        $name = (string) $name;
         if (!isset(static::$indexes[$name])) {
             static::$indexes[$name] = static::loadIndex($name, true);
         }
@@ -1065,8 +1069,10 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
      * @param  string|null $preset
      * @return static
      */
-    public static function load(string $name, ?string $preset = null): static
+    public static function load(string|int $name, ?string $preset = null): static
     {
+        // Outline ids are often array keys, and numeric ids (Joomla styles) are integers there.
+        $name = (string) $name;
         if (!$name) {
             throw new \BadMethodCallException('Layout needs to have a name');
         }
@@ -1129,8 +1135,10 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
      * @param  bool   $autoSave
      * @return array
      */
-    public static function loadIndex(string $name, bool $autoSave = false): array
+    public static function loadIndex(string|int $name, bool $autoSave = false): array
     {
+        // Outline ids are often array keys, and numeric ids (Joomla styles) are integers there.
+        $name = (string) $name;
         $genesis = Genesis::instance();
 
         /** @var UniformResourceLocator $locator */

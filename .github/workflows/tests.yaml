@@ -10,8 +10,10 @@ jobs:
   unit-tests:
     runs-on: ${{ matrix.os }}
     strategy:
+      # Report every PHP version, even when one fails.
+      fail-fast: false
       matrix:
-        php: [ 8.3, 8.4 ]
+        php: [ 8.3, 8.4, 8.5 ]
         os: [ubuntu-latest]
     timeout-minutes: 10
     steps:
@@ -46,8 +48,10 @@ jobs:
           restore-keys: ${{ runner.os }}-composer-
       - name: Build Genesis packages
         run: composer build-dev
-      - name: Run PHP compatibility tests
-        run: ./tests/php83/scripts/run-tests.sh
+      # Static suite (source checks and compiling every PHP file of every platform)
+      # and integration suite (real classes and libraries on the test platform).
+      - name: Run PHP tests
+        run: php bin/test --current
 
 #  slack:
 #      name: Slack

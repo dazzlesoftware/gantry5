@@ -2,6 +2,10 @@
 
 namespace Genesis\Tests\PHP83;
 
+use Genesis\Tests\MaintainerNotes;
+
+require_once dirname(__DIR__) . '/MaintainerNotes.php';
+
 use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -95,7 +99,10 @@ final class ThemeJavaScriptConsolidationTest extends TestCase
             self::assertStringNotContainsString('var ', $source, $name);
         }
 
-        self::assertFileExists($this->root . '/local-notes/THEME-JAVASCRIPT-ASSET-REGISTER.md');
+        // The register is a maintainer note (not in the repository); checked when the notes are available.
+        if (MaintainerNotes::dir() !== null) {
+            self::assertFileExists(MaintainerNotes::file('THEME-JAVASCRIPT-ASSET-REGISTER.md'));
+        }
     }
 
     /** @return array<int, \SplFileInfo> */

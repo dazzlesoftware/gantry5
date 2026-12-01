@@ -562,8 +562,8 @@ Automated:
   content block and hide manual items for CMS sources, icon lists load on
   every platform.
 
-Run them with `bin/tools/windows/php83-tests.bat` or
-`php tests/php83/phpunit.phar`. Build packages with
+Run them with `php bin/test` (PHP 8.3, 8.4 and 8.5; see
+`tests/README.md`). Build packages with
 `bin/tools/windows/package-build.bat dev` and deploy with the
 `*-deploy-builds.bat` scripts.
 

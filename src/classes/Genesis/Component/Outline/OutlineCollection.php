@@ -241,7 +241,7 @@ class OutlineCollection extends Collection
     {
         $list = [];
         foreach ($this->items as $name => $title) {
-            $list += $this->getParticleInstances($name, $particle, $includeInherited);
+            $list += $this->getParticleInstances((string) $name, $particle, $includeInherited);
         }
 
         return $list;

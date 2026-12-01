@@ -11,8 +11,15 @@
     </exclude>
   </coverage>
   <testsuites>
-    <testsuite name="PHP 8.3–8.4 Compatibility Tests">
+    <!-- One folder per PHP version; every folder runs on every version (bin/test). -->
+    <testsuite name="php83">
       <directory>tests/php83</directory>
+    </testsuite>
+    <testsuite name="php84">
+      <directory>tests/php84</directory>
+    </testsuite>
+    <testsuite name="php85">
+      <directory>tests/php85</directory>
     </testsuite>
   </testsuites>
   <php>

@@ -17,6 +17,12 @@
       - Fixed Joomla outline switching and layout saving failing with a `StyleHelper::getStyle()` / `update()` type error: outline ids are strings.
       - Fixed saving assignments on Joomla failing with "No subject given for the onContentCleanCache event", and with a type error when no default assignment was posted.
       - Fixed the site failing with a `CompiledConfig::loadFile()` type error once an outline with a numeric id (all Joomla outlines) has saved assignments.
+      - Fixed Joomla outlines failing with "`Layout::index()` / `Layout::instance()`: Argument #1 ($name) must be of type string, int given": outline ids are array keys, where PHP makes numeric ids (all Joomla outlines) integers. The layout and atom entry points accept both; outlines inheriting from numeric outlines load again.
+      - Fixed loading a layout preset with "keep particles" failing with "Cannot use object of type stdClass as array" (responsive columns posted by the layout manager), and warnings for posted sections without inheritance or children.
+      - Fixed the error page handler failing with its own type error (`SystemFacade::setHttpResponseCode()`) and hiding the original error.
+      - Restored `accordion.js` for the accordion overrides of 13 themes (Apex, Axiom, Bastion, Castora, Celestia, Citrine, Cognita, Lumina, Morphos, Relic, Umber, Virelia, Vortex), which loaded a removed script.
+      - Added `php bin/test`: runs the tests on PHP 8.3, 8.4 and 8.5 (CI too). Tests are organised per PHP version: `tests/php83` (baseline; now also compiles every PHP file of every platform), `tests/php84` and `tests/php85` (what each version deprecates, checked in the source of every platform), plus `tests/integration`, which runs the real classes with their libraries on a test platform and loads every shared class. Checks of the git-ignored `local-notes/` registers are skipped when the folder is missing. `php83-tests` scripts are now `php-tests`. See `tests/README.md`.
+      - Fixed PHP 8.4/8.5 deprecations: `trigger_error()` with `E_USER_ERROR` in the WordPress `functions.php` of 48 themes, `curl_close()` in remote requests and `setAccessible()` in the Joomla theme installer.
       - Fixed `dependencies: {platform: <name>}` in particle blueprints when given as a string.
       - Fixed phpBB packages looking for engines in development-only paths.
       - Fixed the WordPress, Grav and phpBB deploy scripts failing in Expand-Archive when started from PowerShell 7.

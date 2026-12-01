@@ -1,0 +1,146 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Runs the Genesis test suites on every supported PHP version.
+ *
+ *   php bin/test                      all suites on PHP 8.3, 8.4 and 8.5
+ *   php bin/test --php=8.4            one PHP version (repeatable: --php=8.3 --php=8.5)
+ *   php bin/test --current            only the PHP running this script (CI)
+ *   php bin/test --suite=php85        one suite (repeatable): php83, php84, php85, integration
+ *   php bin/test --filter=Layout      passed on to PHPUnit
+ *
+ * Suites (one folder per PHP version; every suite runs on every PHP version):
+ *   php83        tests/php83: the baseline (PHP 8.3 is the minimum). Source,
+ *                packaging, platform isolation, Joomla/WordPress API checks,
+ *                and compiling every PHP file of every platform.
+ *   php84        tests/php84: what PHP 8.4 deprecates or removes.
+ *   php85        tests/php85: what PHP 8.5 deprecates or removes.
+ *   integration  tests/integration: the real classes and libraries on the
+ *                test platform. Needs the libraries from `composer build-dev`.
+ *
+ * PHP binaries: GENESIS_TEST_PHP_<MAJOR><MINOR> (e.g. GENESIS_TEST_PHP_84=/usr/bin/php8.4),
+ * then php8.4 / php84 on PATH, then the WampServer folders (C:/wamp64/bin/php).
+ *
+ * @package   Genesis
+ * @author    Dazzle Software https://dazzlesoftware.org
+ * @copyright Copyright (C) 2026 Dazzle Software, LLC
+ * @license   GNU/GPLv3 and later
+ */
+
+const SUPPORTED_VERSIONS = ['8.3', '8.4', '8.5'];
+// Suite => [PHPUnit configuration, test suite name in it (null: all)].
+const SUITES = [
+    'php83' => ['phpunit.xml.dist', 'php83'],
+    'php84' => ['phpunit.xml.dist', 'php84'],
+    'php85' => ['phpunit.xml.dist', 'php85'],
+    'integration' => ['phpunit.integration.xml.dist', null],
+];
+
+$root = dirname(__DIR__);
+chdir($root);
+
+$versions = [];
+$suites = [];
+$current = false;
+$phpunitArgs = [];
+foreach (array_slice($argv, 1) as $arg) {
+    if (str_starts_with($arg, '--php=')) {
+        $versions[] = substr($arg, 6);
+    } elseif (str_starts_with($arg, '--suite=')) {
+        $suites[] = substr($arg, 8);
+    } elseif ($arg === '--current') {
+        $current = true;
+    } elseif ($arg === '--help' || $arg === '-h') {
+        echo preg_replace('/^ \* ?/m', '', explode('*/', explode('/**', file_get_contents(__FILE__), 2)[1])[0]);
+        exit(0);
+    } else {
+        $phpunitArgs[] = $arg;
+    }
+}
+
+$suites = $suites ?: array_keys(SUITES);
+foreach ($suites as $suite) {
+    if (!isset(SUITES[$suite])) {
+        fwrite(STDERR, "Unknown suite '{$suite}'. Use: " . implode(', ', array_keys(SUITES)) . "\n");
+        exit(2);
+    }
+}
+
+$binaries = [];
+if ($current) {
+    $binaries[PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION] = PHP_BINARY;
+} else {
+    foreach ($versions ?: SUPPORTED_VERSIONS as $version) {
+        $binary = find_php($version);
+        if ($binary === null) {
+            fwrite(STDERR, "PHP {$version} not found: set GENESIS_TEST_PHP_" . str_replace('.', '', $version) . " to its php binary.\n");
+            $binaries[$version] = null;
+            continue;
+        }
+        $binaries[$version] = $binary;
+    }
+}
+
+$phpunit = $root . '/tests/phpunit.phar';
+$results = [];
+foreach ($binaries as $version => $binary) {
+    foreach ($suites as $suite) {
+        if ($binary === null) {
+            $results[] = [$version, $suite, 'PHP not found', 1];
+            continue;
+        }
+
+        echo "\n=== PHP {$version} - {$suite} ===\n";
+        [$configuration, $testsuite] = SUITES[$suite];
+        $command = array_merge([$binary, $phpunit, '--configuration', $configuration], $testsuite ? ['--testsuite', $testsuite] : [], $phpunitArgs);
+        $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes);
+        $summary = '';
+        while (($line = fgets($pipes[1])) !== false) {
+            echo $line;
+            if (preg_match('/^(OK \(.*\)|OK, but .*|Tests: .*|No tests executed!)$/', trim($line))) {
+                $summary = trim($line);
+            }
+        }
+        fclose($pipes[1]);
+        $exitCode = proc_close($process);
+        $results[] = [$version, $suite, $summary ?: "exit code {$exitCode}", $exitCode];
+    }
+}
+
+echo "\n=== Summary ===\n";
+$failed = false;
+foreach ($results as [$version, $suite, $summary, $exitCode]) {
+    printf("%-5s PHP %-4s %-12s %s\n", $exitCode === 0 ? 'PASS' : 'FAIL', $version, $suite, $summary);
+    $failed = $failed || $exitCode !== 0;
+}
+
+exit($failed ? 1 : 0);
+
+function find_php(string $version): ?string
+{
+    $env = getenv('GENESIS_TEST_PHP_' . str_replace('.', '', $version));
+    if ($env && is_file($env)) {
+        return $env;
+    }
+
+    if (PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION === $version) {
+        return PHP_BINARY;
+    }
+
+    foreach (['php' . $version, 'php' . str_replace('.', '', $version)] as $name) {
+        foreach (explode(PATH_SEPARATOR, (string) getenv('PATH')) as $dir) {
+            foreach (['', '.exe'] as $suffix) {
+                $candidate = rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . $name . $suffix;
+                if (is_file($candidate)) {
+                    return $candidate;
+                }
+            }
+        }
+    }
+
+    // WampServer: C:/wamp64/bin/php/php8.4.x/php.exe (newest patch release).
+    $wamp = glob('C:/wamp64/bin/php/php' . $version . '.*/php.exe') ?: [];
+    usort($wamp, 'version_compare');
+
+    return $wamp ? end($wamp) : null;
+}

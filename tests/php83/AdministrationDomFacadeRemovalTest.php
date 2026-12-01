@@ -2,6 +2,10 @@
 
 namespace Genesis\Tests\PHP83;
 
+use Genesis\Tests\MaintainerNotes;
+
+require_once dirname(__DIR__) . '/MaintainerNotes.php';
+
 use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -76,7 +80,7 @@ final class AdministrationDomFacadeRemovalTest extends TestCase
 
     public function testMigrationRegisterExists(): void
     {
-        self::assertFileExists($this->root . '/local-notes/ADMINISTRATION-DOM-MIGRATION.md');
+        self::assertFileExists(MaintainerNotes::file('ADMINISTRATION-DOM-MIGRATION.md'));
     }
 
     public function testSelectizeUsesTheNativeControlAsItsInitializationGuard(): void

@@ -1,0 +1,970 @@
+# Genesis Framework – Comprehensive Automated Test Coverage
+
+## Objective
+
+Perform a complete audit of the Genesis template framework and implement comprehensive automated test coverage across the entire codebase.
+
+Genesis was originally forked from Gantry 5 but has since undergone substantial architectural changes, modernization, refactoring, and migration from the legacy Nucleus responsive grid system to Bootstrap.
+
+The framework supports:
+
+- Joomla
+- WordPress
+- Grav
+
+We need to ensure that every supported feature works correctly, every platform integration is isolated correctly, and future development does not introduce regressions.
+
+Do not simply test the current implementation. Understand the intended functionality, identify broken or incomplete features, and ensure the tests validate correct behaviour rather than existing bugs.
+
+## 1. Repository and Historical Analysis
+
+Before implementing tests:
+
+- Review the entire repository structure.
+- Review the complete Git history and significant architectural changes.
+- Identify functionality inherited from Gantry 5.
+- Identify functionality that has been rewritten, replaced, removed or introduced by Genesis.
+- Review the original Gantry 5 implementation as a functional reference where appropriate.
+- Review existing development notes in `G:\GitHub\gantry5_Notes`, if available.
+- Identify legacy dependencies and remaining Nucleus functionality.
+- Identify platform-specific and shared functionality.
+- Review existing tests, build systems and development dependencies.
+- Identify undocumented features and potential regressions.
+
+Create a comprehensive feature inventory and testing matrix before proceeding with implementation.
+
+Do not assume that the original Gantry 5 implementation is still authoritative where Genesis has intentionally replaced its functionality.
+
+## 2. Testing Infrastructure
+
+Establish a modern, maintainable automated testing infrastructure covering:
+
+- PHP unit tests.
+- JavaScript and TypeScript unit tests, where applicable.
+- Integration tests.
+- Functional tests.
+- End-to-end browser tests.
+- REST and AJAX API tests.
+- Visual regression tests.
+- Accessibility tests.
+- Security tests.
+- Performance tests.
+- Installation and upgrade tests.
+- Cross-browser compatibility tests.
+- Responsive layout tests.
+- Platform compatibility tests.
+
+Evaluate appropriate tools, including:
+
+- PHPUnit
+- Pest
+- Vitest or Jest
+- Playwright
+- PHPStan
+- ESLint
+- Stylelint
+- axe-core
+- Docker
+
+Select tools based on the existing architecture and dependencies. Avoid introducing overlapping testing frameworks unnecessarily.
+
+Provide a unified command for running the complete test suite, alongside commands for individual platforms, components and testing categories.
+
+## 3. Core Framework Testing
+
+Create comprehensive coverage for all shared framework functionality, including:
+
+- Framework initialization and bootstrapping.
+- Dependency injection and service containers.
+- Service providers.
+- Platform detection.
+- Configuration loading and merging.
+- Configuration inheritance.
+- Default configuration values.
+- YAML parsing, validation and serialization.
+- JSON processing.
+- File and directory resolution.
+- Resource locators and streams.
+- Environment detection.
+- Filesystem abstraction.
+- Template discovery and registration.
+- Theme initialization.
+- Theme inheritance.
+- Event dispatching and listeners.
+- Hooks and extension points.
+- Routing and request processing.
+- Session management.
+- Asset management.
+- Cache management and invalidation.
+- Error handling and logging.
+- Localization and translation.
+- Namespaces and autoloading.
+- Extension and plugin discovery.
+- CLI commands.
+- Debug and development modes.
+
+Identify additional functionality directly from the source code and ensure it is included.
+
+## 4. Template and Rendering System
+
+Test the complete template rendering pipeline, including:
+
+- Twig initialization and configuration.
+- Template compilation.
+- Template inheritance.
+- Template overrides.
+- Template includes and imports.
+- Twig functions, filters and extensions.
+- Context variables.
+- Global template variables.
+- Conditional rendering.
+- Page rendering.
+- Partial rendering.
+- Template discovery and fallback behaviour.
+- Custom HTML attributes.
+- Body classes.
+- HTML document structure.
+- Metadata generation.
+- Asset injection.
+- Script and stylesheet ordering.
+- Escaping and sanitization.
+- Missing or invalid templates.
+- Template caching.
+- Rendering error recovery.
+
+Test both frontend and administrative rendering.
+
+## 5. Layout Manager
+
+Provide exhaustive coverage of the layout manager and its underlying data model.
+
+Test:
+
+- Creating, editing and deleting layouts.
+- Adding, removing and rearranging sections.
+- Rows, columns and containers.
+- Nested layouts.
+- Drag-and-drop functionality.
+- Particle placement.
+- Position placement.
+- Layout inheritance.
+- Layout duplication.
+- Layout presets.
+- Layout overrides.
+- Layout defaults.
+- Saving and loading layouts.
+- Resetting layouts.
+- Responsive visibility.
+- Custom CSS classes.
+- Custom HTML attributes.
+- Section variations.
+- Column widths.
+- Empty layouts.
+- Invalid layouts.
+- Layout serialization and deserialization.
+- Configuration persistence.
+- Layout migration from legacy Gantry configurations.
+- Undo and redo functionality, if supported.
+
+Validate both the underlying PHP and JavaScript implementations and the actual administrative browser experience.
+
+## 6. Bootstrap Integration
+
+Genesis uses Bootstrap rather than the original Gantry Nucleus responsive grid system.
+
+Create comprehensive tests covering the installed Bootstrap version and all framework integrations, including:
+
+- Containers and fluid containers.
+- Responsive containers.
+- Rows and columns.
+- Responsive breakpoints.
+- Automatic column sizing.
+- Column offsets.
+- Column ordering.
+- Gutters and spacing.
+- Nested grids.
+- Flexbox utilities.
+- Display utilities.
+- Responsive visibility utilities.
+- Typography.
+- Buttons.
+- Forms and validation.
+- Navigation.
+- Navbars.
+- Dropdowns.
+- Modals.
+- Offcanvas components.
+- Accordions.
+- Collapse components.
+- Tabs.
+- Tooltips.
+- Popovers.
+- Carousels.
+- Alerts.
+- Cards.
+- Tables.
+- Pagination.
+- Badges.
+- Progress indicators.
+- Bootstrap JavaScript initialization.
+- Bootstrap theme customization.
+- Sass variable overrides.
+- CSS custom properties.
+- Colour modes and dark mode, where supported.
+- Responsive behaviour across viewport sizes.
+
+Verify that Bootstrap is loaded correctly without duplicated assets, conflicting versions or unnecessary dependencies.
+
+Identify obsolete Nucleus classes, styles, JavaScript and configuration.
+
+Ensure that intentionally removed legacy functionality is not accidentally reintroduced.
+
+Test any supported migration or compatibility layer independently.
+
+## 7. Particle System
+
+Discover every particle available in the repository and create dedicated tests for each one.
+
+Do not restrict coverage to a predefined list.
+
+Test the complete particle lifecycle:
+
+- Discovery and registration.
+- Blueprint loading.
+- Configuration validation.
+- Default values.
+- Administrative settings.
+- Data binding.
+- Content retrieval.
+- Frontend rendering.
+- Conditional visibility.
+- Responsive behaviour.
+- Custom styling.
+- Asset dependencies.
+- Overrides.
+- Inheritance.
+- Caching.
+- Localization.
+- Error handling.
+- Missing content.
+- Invalid configuration.
+- Empty data sets.
+- Security and output escaping.
+
+Include all applicable particles, such as:
+
+- Menu
+- Logo
+- Branding
+- Copyright
+- Custom HTML
+- Social links
+- Search
+- Content
+- Breadcrumbs
+- Date
+- Spacer
+- Position
+- Module or widget instances
+- To Top
+- Mobile Menu
+- System Messages
+- Analytics
+- Newsletter
+- Contact
+- Navigation
+- Sliders
+- Carousels
+- Galleries
+- Custom content particles
+
+Automatically discover particles and verify that every supported particle has corresponding test coverage.
+
+New particles should cause CI validation to fail if their required tests are missing.
+
+## 8. Administrative Interface
+
+Test every administrative page, component and supported workflow.
+
+Include:
+
+- Dashboard.
+- Layout Manager.
+- Styles Manager.
+- Particle Defaults.
+- Page Settings.
+- Menu Editor.
+- Assignments.
+- Outline management.
+- Configuration forms.
+- Administrative navigation.
+- Modal dialogs.
+- Notifications.
+- Loading indicators.
+- Error messages.
+- Save and reset operations.
+- Unsaved change detection.
+- Drag-and-drop interactions.
+- Form validation.
+- AJAX requests.
+- Permissions.
+- CSRF protection.
+- Configuration persistence.
+- Responsive administrative interfaces.
+- Keyboard navigation.
+- Accessibility.
+
+Test all supported blueprint and administrative field types.
+
+Automatically discover field types from the source code and create tests for their rendering, validation, serialization and persistence.
+
+Ensure administrative changes produce the expected frontend results.
+
+## 9. Outline and Assignment System
+
+Test all outline functionality, including:
+
+- Creating outlines.
+- Editing outlines.
+- Renaming outlines.
+- Duplicating outlines.
+- Deleting outlines.
+- Default outlines.
+- Base outlines.
+- Outline inheritance.
+- Outline overrides.
+- Outline configuration merging.
+- Layout inheritance.
+- Style inheritance.
+- Particle inheritance.
+- Page setting inheritance.
+- Outline assignment.
+- Assignment precedence.
+- Conflicting assignments.
+- Unassigned pages.
+- Fallback behaviour.
+- Invalid or missing outlines.
+
+Verify that the correct outline is selected for every supported CMS routing and assignment scenario.
+
+## 10. Styles, Sass and Asset Compilation
+
+Create tests covering:
+
+- Style configuration.
+- Style presets.
+- Colour palettes.
+- Typography.
+- Custom fonts.
+- Font loading.
+- Sass compilation.
+- Bootstrap Sass integration.
+- Custom Sass.
+- Variable overrides.
+- CSS custom properties.
+- Asset discovery.
+- Asset compilation.
+- Asset minification.
+- Asset caching.
+- Cache invalidation.
+- JavaScript dependencies.
+- CSS dependencies.
+- Asset loading order.
+- Development and production builds.
+- Custom stylesheet overrides.
+- Invalid Sass handling.
+- Missing dependencies.
+- Duplicate assets.
+- Right-to-left language support.
+
+Ensure compiled output matches the selected configuration and that configuration changes invalidate relevant caches correctly.
+
+## 11. Menu and Navigation System
+
+Test every supported menu feature:
+
+- Menu discovery.
+- Menu assignment.
+- Menu selection.
+- Menu item rendering.
+- Nested menu items.
+- Dropdown menus.
+- Mega menus.
+- Mobile navigation.
+- Offcanvas navigation.
+- Active menu states.
+- Menu item aliases.
+- External links.
+- Menu separators.
+- Menu icons.
+- Menu item images.
+- Menu item permissions.
+- Menu item visibility.
+- Menu item overrides.
+- Custom menu attributes.
+- Responsive navigation.
+- Keyboard navigation.
+- Menu inheritance.
+- Multilingual menus.
+- Menu editor functionality.
+
+Verify that menus use the correct native CMS APIs and that platform-specific functionality does not leak into other platforms.
+
+## 12. Joomla Integration
+
+Create a dedicated Joomla test suite covering:
+
+- Framework installation and uninstallation.
+- Template installation and updates.
+- Joomla plugin integration.
+- Joomla application initialization.
+- Joomla articles.
+- Article categories.
+- Featured articles.
+- Tags.
+- Authors.
+- Custom fields.
+- Joomla menus.
+- Menu assignments.
+- Joomla modules.
+- Module positions.
+- Component rendering.
+- Component overrides.
+- Article routing.
+- SEF URLs.
+- Breadcrumbs.
+- Search.
+- Pagination.
+- User authentication.
+- User permissions and ACL.
+- Multilingual content.
+- Joomla caching.
+- Joomla events.
+- Joomla media management.
+- Joomla administrative integration.
+
+Where Genesis-specific Joomla integrations exist, also test:
+
+- Genesis Blog
+- Genesis Codex
+- Genesis Academy
+- Associated Genesis plugins
+
+Related repositories may be available under:
+
+`G:\GitHub\Genesis\Joomla\plugins`
+
+`G:\GitHub\Genesis\Joomla\blog`
+
+`G:\GitHub\Genesis\Joomla\codex`
+
+`G:\GitHub\Genesis\Joomla\academy`
+
+Test content retrieval, filtering, sorting, pagination, routing, rendering, configuration and error handling for these integrations.
+
+Joomla-specific functionality must remain isolated within the Joomla platform implementation.
+
+## 13. WordPress Integration
+
+Create a dedicated WordPress test suite covering:
+
+- Framework plugin installation.
+- Theme installation and activation.
+- Theme updates.
+- WordPress initialization.
+- WordPress hooks and filters.
+- WordPress posts.
+- WordPress pages.
+- Custom post types.
+- Categories.
+- Tags.
+- Custom taxonomies.
+- Custom fields.
+- Post metadata.
+- Authors.
+- Featured images.
+- Media attachments.
+- WordPress menus.
+- Widgets.
+- Widget positions.
+- Sidebars.
+- Template hierarchy.
+- Gutenberg content rendering.
+- Shortcodes.
+- Archive pages.
+- Search results.
+- Pagination.
+- Permalinks.
+- User authentication.
+- User roles and capabilities.
+- REST API integration.
+- Administrative integration.
+- Multisite compatibility, where supported.
+- Child themes.
+- WordPress caching.
+
+Verify that content particles can retrieve and render native WordPress posts, pages and other supported content types.
+
+Ensure no Joomla or Grav dependencies are required by the WordPress implementation.
+
+## 14. Grav Integration
+
+Create a dedicated Grav test suite covering:
+
+- Plugin installation.
+- Theme installation.
+- Theme activation.
+- Grav initialization.
+- Page discovery.
+- Markdown content.
+- Page frontmatter.
+- Modular pages.
+- Collections.
+- Taxonomies.
+- Page routing.
+- Navigation.
+- Content particles.
+- Page templates.
+- Twig integration.
+- Grav plugins.
+- Grav Admin integration.
+- User permissions.
+- Media handling.
+- Multilingual content.
+- Configuration inheritance.
+- YAML configuration.
+- Filesystem-based persistence.
+- Cache invalidation.
+- Search and pagination where supported.
+
+Ensure Grav does not require Joomla or WordPress dependencies.
+
+## 15. Cross-Platform Isolation
+
+Validate the framework's platform abstraction architecture.
+
+Ensure that:
+
+- Shared framework code is CMS-independent.
+- Joomla code exists only within Joomla-specific implementations.
+- WordPress code exists only within WordPress-specific implementations.
+- Grav code exists only within Grav-specific implementations.
+- Platform services expose consistent shared contracts.
+- Platform-specific dependencies are not loaded on other platforms.
+- Platform-specific assets are not included in unrelated distributions.
+- Unsupported platform functionality is not exposed in administrative interfaces.
+- Native CMS APIs are used appropriately.
+- Shared particles use the correct platform content providers.
+
+Add architectural tests that detect forbidden cross-platform dependencies.
+
+Test each platform in an isolated environment where the other CMS platforms are not installed.
+
+## 16. Installation, Upgrade and Migration
+
+Test all supported installation and migration workflows:
+
+- Clean installation.
+- Framework activation.
+- Theme activation.
+- Framework updates.
+- Theme updates.
+- Dependency updates.
+- Configuration migration.
+- Database migration, where applicable.
+- Legacy Gantry configuration migration, where supported.
+- Legacy layout migration.
+- Bootstrap migration.
+- Upgrades between supported Genesis releases.
+- Reinstallation.
+- Uninstallation.
+- Failed installation recovery.
+- Interrupted upgrade recovery.
+- Missing dependencies.
+- Unsupported PHP versions.
+- Unsupported CMS versions.
+- Invalid configuration files.
+- Filesystem permission failures.
+
+Ensure existing user configuration and customizations are preserved during supported upgrades.
+
+Test actual installation packages rather than exclusively testing development source trees.
+
+## 17. Security Testing
+
+Perform a comprehensive framework security assessment and establish regression tests covering:
+
+- Cross-site scripting.
+- CSRF.
+- SQL injection.
+- Path traversal.
+- Local and remote file inclusion.
+- Server-side template injection.
+- Unsafe deserialization.
+- Arbitrary file uploads.
+- Unauthorized administrative actions.
+- Privilege escalation.
+- Authentication bypass.
+- Improper access controls.
+- Malicious YAML and JSON input.
+- Invalid configuration values.
+- Unsafe redirects.
+- Sensitive information exposure.
+- Dependency vulnerabilities.
+- Unsafe HTML rendering.
+- REST and AJAX authorization.
+- Session security.
+- Cache isolation.
+- File permission handling.
+
+Test appropriate authorization boundaries using anonymous users, authenticated users, editors and administrators.
+
+Security tests must run against isolated local test environments.
+
+Do not execute destructive security tests against production installations.
+
+## 18. Visual Regression Testing
+
+Implement Playwright-based visual regression testing, or an equivalent suitable solution.
+
+Capture representative frontend and administrative screenshots across:
+
+- Mobile.
+- Tablet.
+- Desktop.
+- Widescreen.
+- Light mode.
+- Dark mode, where supported.
+- Left-to-right languages.
+- Right-to-left languages.
+
+Cover:
+
+- All available particles.
+- Layout Manager.
+- Styles Manager.
+- Menu Editor.
+- Administrative configuration pages.
+- Bootstrap components.
+- Navigation.
+- Representative page layouts.
+- Content rendering.
+- Template presets.
+- Responsive menus.
+- Error pages.
+- Empty states.
+
+Use deterministic fixtures, consistent fonts and controlled browser environments.
+
+Do not automatically approve visual baseline changes when tests fail.
+
+## 19. Accessibility Testing
+
+Implement automated accessibility tests targeting WCAG 2.2 AA requirements where applicable.
+
+Test:
+
+- Keyboard navigation.
+- Focus management.
+- Focus visibility.
+- Accessible form labels.
+- ARIA attributes.
+- Semantic HTML.
+- Colour contrast.
+- Screen reader compatibility indicators.
+- Modal accessibility.
+- Dropdown accessibility.
+- Navigation accessibility.
+- Heading hierarchy.
+- Alternative image text.
+- Responsive accessibility.
+- Reduced motion preferences.
+- Administrative interface accessibility.
+
+Document accessibility requirements that cannot be reliably verified through automation and provide manual verification procedures.
+
+## 20. Performance Testing
+
+Create repeatable benchmarks covering:
+
+- Framework initialization time.
+- Template rendering time.
+- Twig compilation time.
+- Cold and warm cache performance.
+- Configuration loading.
+- Large layouts.
+- Large menus.
+- Large content collections.
+- Particle rendering.
+- Sass compilation.
+- Asset bundle sizes.
+- PHP memory consumption.
+- Database query counts where applicable.
+- Administrative interface responsiveness.
+- Frontend page loading.
+- JavaScript execution.
+- Core Web Vitals in controlled environments.
+
+Establish performance baselines and reasonable regression thresholds.
+
+Avoid arbitrary thresholds that produce unreliable failures across different environments.
+
+Investigate unnecessary database queries, repeated configuration parsing, redundant rendering and duplicate asset loading.
+
+## 21. Compatibility Matrix
+
+Determine the actual supported versions of each dependency and platform.
+
+Establish an automated compatibility matrix covering:
+
+- Supported PHP versions.
+- Supported Joomla versions.
+- Supported WordPress versions.
+- Supported Grav versions.
+- Supported Bootstrap versions.
+- Supported Twig versions.
+- Relevant Node.js versions.
+- MySQL and MariaDB where applicable.
+- Chromium.
+- Firefox.
+- WebKit.
+- Windows and Linux where relevant.
+
+Do not claim compatibility with versions that have not been tested.
+
+Ensure platform-specific failures are clearly identified in test reports.
+
+## 22. Docker Test Environments
+
+Create reproducible Docker-based development and testing environments for Joomla, WordPress and Grav.
+
+Provide:
+
+- Independent CMS containers.
+- Database containers where required.
+- Automated CMS installation.
+- Framework installation.
+- Test theme installation.
+- Deterministic content fixtures.
+- Test user accounts.
+- Test menu configurations.
+- Test outline configurations.
+- Test particle configurations.
+- Automated environment reset.
+- Browser automation integration.
+- Health checks.
+- Test result collection.
+
+Developers must be able to run tests without manually installing or configuring each CMS.
+
+Never use production databases or credentials.
+
+## 23. Continuous Integration
+
+Integrate the complete testing infrastructure into the repository's existing CI system or GitHub Actions where appropriate.
+
+Implement:
+
+- Pull request validation.
+- Commit validation.
+- Scheduled comprehensive test runs.
+- Platform compatibility matrices.
+- PHP unit testing.
+- JavaScript unit testing.
+- Integration testing.
+- Browser testing.
+- Static analysis.
+- Security scanning.
+- Dependency auditing.
+- Visual regression testing.
+- Performance regression testing.
+- Coverage reporting.
+- Build artifact validation.
+- Installation package testing.
+
+Publish useful failure artifacts, including:
+
+- Screenshots.
+- Browser traces.
+- Test logs.
+- Coverage reports.
+- Performance reports.
+- Failed request details.
+- Relevant application logs.
+
+Prevent merging changes that fail required tests or introduce unacceptable coverage regressions.
+
+Keep fast pull request validation separate from expensive scheduled testing where appropriate.
+
+## 24. Coverage Requirements
+
+Target the highest practical level of meaningful test coverage.
+
+Initial targets:
+
+| Category | Target |
+|---|---:|
+| Feature inventory coverage | 100% |
+| Supported particle coverage | 100% |
+| Supported administrative field coverage | 100% |
+| Supported platform coverage | 100% |
+| Critical framework functionality | 100% |
+| Security-sensitive workflows | 100% |
+| Public API contract coverage | 100% |
+| PHP line coverage | 95%+ |
+| PHP branch coverage | 90%+ |
+| JavaScript line coverage | 95%+ |
+| JavaScript branch coverage | 90%+ |
+| Critical end-to-end workflows | 100% |
+
+Measure actual coverage and document any legitimate exclusions.
+
+Do not artificially increase coverage through meaningless assertions, excessive mocking, testing implementation details exclusively or excluding difficult code.
+
+Use mutation testing where practical to verify that tests detect actual behavioural defects.
+
+Every supported feature must be traceable to corresponding automated tests or an explicitly documented manual verification procedure.
+
+## 25. Regression Prevention
+
+Establish a permanent regression testing policy.
+
+Every bug fix must include a test that:
+
+1. Reproduces the original issue.
+2. Fails before the fix.
+3. Passes after the fix.
+4. Protects against future regressions.
+
+Where practical, review historical Git commits for previously fixed bugs and create regression tests for important historical issues.
+
+Add automated checks for:
+
+- Newly introduced particles without tests.
+- Newly introduced administrative fields without tests.
+- Uncovered public APIs.
+- Forbidden cross-platform dependencies.
+- Legacy Nucleus dependencies.
+- Deprecated APIs.
+- Unintended breaking changes.
+- Duplicate dependencies.
+- Missing localization strings.
+- Invalid blueprints.
+- Invalid configuration files.
+
+## 26. Documentation and Reporting
+
+Create a dedicated testing documentation directory containing:
+
+- `README.md`
+- `TESTING.md`
+- `TEST_ARCHITECTURE.md`
+- `FEATURE_INVENTORY.md`
+- `FEATURE_COVERAGE_MATRIX.md`
+- `PLATFORM_COMPATIBILITY.md`
+- `REGRESSION_TESTING.md`
+- `SECURITY_TESTING.md`
+- `PERFORMANCE_TESTING.md`
+- `ACCESSIBILITY_TESTING.md`
+- `VISUAL_REGRESSION_TESTING.md`
+- `CI_CD.md`
+- `KNOWN_ISSUES.md`
+- `MANUAL_TESTING.md`
+- `TEST_RESULTS.md`
+
+Document:
+
+- Every discovered framework feature.
+- Its implementation location.
+- Its supported platforms.
+- Its corresponding automated tests.
+- Its coverage status.
+- Its known limitations.
+- How to execute its tests.
+- How to reproduce failures.
+- How to add tests for future functionality.
+
+Generate machine-readable test and coverage reports wherever practical.
+
+## 27. Execution Instructions
+
+This is an implementation task, not simply an investigation or planning exercise.
+
+Proceed through the following stages:
+
+1. Audit the complete repository and Git history.
+2. Build the comprehensive feature inventory.
+3. Establish the testing architecture.
+4. Create isolated CMS testing environments.
+5. Implement shared framework tests.
+6. Implement platform-specific tests.
+7. Implement particle and administrative field tests.
+8. Implement integration and end-to-end tests.
+9. Implement security, accessibility and performance tests.
+10. Implement visual regression tests.
+11. Configure CI/CD integration.
+12. Execute the complete test suite.
+13. Investigate and resolve legitimate failures.
+14. Measure actual coverage.
+15. Identify remaining coverage gaps.
+16. Implement additional tests.
+17. Repeat until the completion criteria are satisfied or a genuine external blocker prevents progress.
+18. Complete all testing documentation.
+
+Do not stop after producing a plan or implementing a handful of example tests.
+
+Do not leave placeholder tests, empty test files, unnecessary skipped tests or incomplete implementations.
+
+Do not delete existing functionality simply because it fails testing.
+
+Do not modify expected results merely to make failing tests pass.
+
+Make narrowly scoped fixes to confirmed defects where necessary. Document larger architectural issues separately rather than introducing unrelated refactoring.
+
+Preserve existing user changes and do not perform destructive Git operations.
+
+Use parallel agents where available to investigate independent subsystems and implement separate test suites.
+
+Continue autonomously without requesting approval between routine stages. Maintain a persistent task checklist within the repository so work can resume if the context window is exhausted.
+
+## 28. Definition of Done
+
+The task is considered complete when:
+
+- Every discovered framework feature has been documented.
+- Every supported CMS has an independent automated testing environment.
+- Shared framework functionality has comprehensive test coverage.
+- Every supported particle has dedicated tests.
+- Every supported administrative field has dedicated tests.
+- Bootstrap integration is thoroughly validated.
+- Layout, outline, menu and style systems are thoroughly validated.
+- Platform isolation is enforced automatically.
+- Installation, upgrade and migration workflows are tested.
+- Security, accessibility and performance tests are implemented.
+- Visual regression testing is operational.
+- CI automatically executes the appropriate test suites.
+- Actual coverage reports are generated.
+- All required tests pass.
+- Remaining limitations and manual verification requirements are documented.
+- New functionality can be added without compromising existing framework behaviour.
+
+At completion, provide a detailed final report containing:
+
+- Total number of discovered features.
+- Total number of implemented tests.
+- Passed, failed and skipped tests.
+- Actual PHP and JavaScript line and branch coverage.
+- Coverage by framework subsystem.
+- Coverage by CMS platform.
+- Verified platform compatibility.
+- Bugs discovered and fixed.
+- Security issues discovered.
+- Performance baselines.
+- Remaining coverage gaps.
+- Remaining external blockers.
+- Files created and modified.
+- Commands for running every test suite.
+
+Do not claim completion or passing coverage targets without executing the tests and verifying the results.
+
+The ultimate goal is to make Genesis a production-ready, extensively tested, modern Bootstrap-based template framework that can evolve independently of Gantry 5 without introducing regressions across Joomla, WordPress or Grav.

@@ -2,6 +2,10 @@
 
 namespace Genesis\Tests\PHP83;
 
+use Genesis\Tests\MaintainerNotes;
+
+require_once dirname(__DIR__) . '/MaintainerNotes.php';
+
 use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -72,7 +76,7 @@ final class AdministrationEsModulesBuildTest extends TestCase
 
     public function testPhaseSixBuildRegisterExists(): void
     {
-        self::assertFileExists($this->root . '/local-notes/ADMINISTRATION-ES-MODULE-BUILD.md');
+        self::assertFileExists(MaintainerNotes::file('ADMINISTRATION-ES-MODULE-BUILD.md'));
     }
 
     /** @return array<int, string> */
