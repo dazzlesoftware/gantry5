@@ -46,7 +46,7 @@
                         {% endif %}
                     {% endif %}
 
-                    <li data-thumb="{{ url(article_image) }}" class="g-verticalslider-item" style="background-image: url({{ url(article_image)|e }});">
+                    <li data-thumb="{{ url(article_image) }}" class="g-verticalslider-item" style="background-image: url({{ url(article_image)|css_url|e }});">
                         <div class="g-verticalslider-content">
                             {% if display.title.enabled and article.title %}<h1>{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}</h1>{% endif %}
                             {% if display.text.type %}
@@ -70,7 +70,7 @@
 
                 {# Particle Content #}
                 {% for item in particle.items %}
-                    <li data-thumb="{{ url(item.image) }}" class="g-verticalslider-item" style="background-image: url({{ url(item.image)|e }});">
+                    <li data-thumb="{{ url(item.image) }}" class="g-verticalslider-item" style="background-image: url({{ url(item.image)|css_url|e }});">
                         <div class="g-verticalslider-content">
                             {% if item.small_title %}<span>{{ item.small_title|raw }}</span>{% endif %}
 

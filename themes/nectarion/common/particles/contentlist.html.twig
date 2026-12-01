@@ -7,7 +7,7 @@
 	<div class="g-contentlist {{ particle.class|e }}">
 
 	    <div class="row">
-	        <div class="col col-12 col-md-4 g-contentlist-img" style="background-image: url({{ url(particle.image)|e }})">
+	        <div class="col col-12 col-md-4 g-contentlist-img" style="background-image: url({{ url(particle.image)|css_url|e }})">
 	            {% if particle.imagetag %}<div class="g-contentlist-img-tag">{{ particle.imagetag|e }}</div>{% endif %}
 	        </div>
 	        <div class="col col-12 col-md-8 g-contentlist-text">

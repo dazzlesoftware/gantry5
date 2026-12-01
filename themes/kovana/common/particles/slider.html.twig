@@ -32,7 +32,7 @@
             {% if not particle.source or particle.source == 'particle' %}
                 {% for item in particle.items %}
                     {% set height = particle.height|default('600')|number_format %}
-                        <div class="g-slider-carousel-image-container" style="background-image: url({{ url(item.image)|e }}); min-height:{{ height }}px;">
+                        <div class="g-slider-carousel-image-container" style="background-image: url({{ url(item.image)|css_url|e }}); min-height:{{ height|css_value }}px;">
 
                         {% if item.link %}
                             <a href="{{ url(item.link)|e }}" {% if item.linktarget is not same as('modal') %}target="{{ item.linktarget|default('_blank') }}"{% else %}data-rel="lightcase"{% endif %}>

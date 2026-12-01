@@ -3,20 +3,20 @@
 {% block stylesheets %}
 <style>
 body.scrollheader {
-    padding-top: {{ particle.height|default('70') }}px;
+    padding-top: {{ particle.height|default('70')|css_value }}px;
 }
 
 {% if particle.mobile == "enabled" %}
-@media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('48rem') }}) {
+@media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('48rem')|css_value }}) {
     body.scrollheader {
-        padding-top: {{ particle.mobileheight|default('80') }}px;
+        padding-top: {{ particle.mobileheight|default('80')|css_value }}px;
     }
 }
 {% endif %}
 
 {% if particle.pinnedbg == 'custom' %}
-{{ particle.section|default('#g-navigation') }} {
-    background-color: {{ particle.custombg }} !important;
+{{ particle.section|default('#g-navigation')|css_value }} {
+    background-color: {{ particle.custombg|css_value }} !important;
 }
 {% endif %}
 </style>
@@ -26,10 +26,10 @@ body.scrollheader {
     {% do genesis.document.addScript(url('genesis-assets://js/headroom.min.js')) %}
     <script>
         // User Section
-        var myElement = document.querySelector("{{ particle.section|default('#g-navigation') }}");
+        var myElement = document.querySelector("{{ particle.section|default('#g-navigation')|e('js') }}");
         var headroom  = new Headroom(myElement, {
-            "offset": {{ particle.offset|default(0) }},
-            "tolerance": {{ particle.tolerance|default(0) }},
+            "offset": {{ particle.offset|default(0)|js_value }},
+            "tolerance": {{ particle.tolerance|default(0)|js_value }},
             // Custom CSS Classes
             classes : {
                 // when element is initialised
@@ -53,7 +53,7 @@ body.scrollheader {
             {% if particle.autohide == 'enabled' %}
                 document.body.classList.add("scrollheader");
                 const offcanvasToggle = document.querySelector('.g-offcanvas-toggle');
-                    const offcanvasTarget = document.querySelector('{{ particle.section|default('#g-navigation') }}');
+                    const offcanvasTarget = document.querySelector('{{ particle.section|default('#g-navigation')|e('js') }}');
                     if (offcanvasToggle && offcanvasTarget) offcanvasTarget.prepend(offcanvasToggle);
             {% else %}
                 document.body.classList.add("scrollheader","toggle-fixed");

@@ -7,11 +7,11 @@
         {% for table in particle.tables %}
             {% if table.customcolor %}
             #g-pricingtable-col-item-{{ id }}-{{ loop.index }} .g-pricingtable-plan a, #g-pricingtable-col-item-{{ id }}-{{ loop.index }} .g-pricingtable .g-pricingtable-price, #g-pricingtable-col-item-{{ id }}-{{ loop.index }} .g-pricingtable .g-pricingtable-item .fa {
-                color: {{ table.customcolor }};
+                color: {{ table.customcolor|css_value }};
             }
 
             #g-pricingtable-col-item-{{ id }}-{{ loop.index }} .button {
-                background-color: {{ table.customcolor }};
+                background-color: {{ table.customcolor|css_value }};
             }
             {% endif %}
         {% endfor %}

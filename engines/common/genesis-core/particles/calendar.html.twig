@@ -8,23 +8,19 @@
 
         {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
 
-        {% set calendarVars %}
-            {%- if particle.titlefontsize %}--g-calendar-title-size:{{ particle.titlefontsize|e('html_attr') }}px;{% endif -%}
-            {%- if particle.numbersfontsize %}--g-calendar-number-size:{{ particle.numbersfontsize|e('html_attr') }}px;{% endif -%}
-            {%- if particle.iconsize %}--g-calendar-icon-size:{{ particle.iconsize|e('html_attr') }}px;{% endif -%}
-            {%- if particle.iconcolor %}--g-calendar-icon-color:{{ particle.iconcolor|e('html_attr') }};{% endif -%}
-            {%- if particle.closeiconsize %}--g-calendar-close-icon-size:{{ particle.closeiconsize|e('html_attr') }}px;{% endif -%}
-            {%- if particle.closeiconcolor %}--g-calendar-close-icon-color:{{ particle.closeiconcolor|e('html_attr') }};{% endif -%}
-            {%- if particle.closebuttoncolor %}--g-calendar-close-button-color:{{ particle.closebuttoncolor|e('html_attr') }};{% endif -%}
-            {%- if particle.closebuttonhovercolor %}--g-calendar-close-button-hover-color:{{ particle.closebuttonhovercolor|e('html_attr') }};{% endif -%}
-            {%- if particle.eventtitlefontsize %}--g-calendar-event-title-size:{{ particle.eventtitlefontsize|e('html_attr') }}px;{% endif -%}
-            {%- if particle.eventdescfontsize %}--g-calendar-event-desc-size:{{ particle.eventdescfontsize|e('html_attr') }}px;{% endif -%}
-        {% endset %}
-
         <div
             id="g-{{ id }}"
             class="g-calendar"
-            {% if calendarVars|trim %}style="{{ calendarVars|trim }}"{% endif %}
+            {% if particle.titlefontsize or particle.numbersfontsize or particle.iconsize or particle.iconcolor or particle.closeiconsize or particle.closeiconcolor or particle.closebuttoncolor or particle.closebuttonhovercolor or particle.eventtitlefontsize or particle.eventdescfontsize %}style="{%- if particle.titlefontsize %}--g-calendar-title-size:{{ particle.titlefontsize|css_value|e('html_attr') }}px;{% endif -%}
+            {%- if particle.numbersfontsize %}--g-calendar-number-size:{{ particle.numbersfontsize|css_value|e('html_attr') }}px;{% endif -%}
+            {%- if particle.iconsize %}--g-calendar-icon-size:{{ particle.iconsize|css_value|e('html_attr') }}px;{% endif -%}
+            {%- if particle.iconcolor %}--g-calendar-icon-color:{{ particle.iconcolor|css_value|e('html_attr') }};{% endif -%}
+            {%- if particle.closeiconsize %}--g-calendar-close-icon-size:{{ particle.closeiconsize|css_value|e('html_attr') }}px;{% endif -%}
+            {%- if particle.closeiconcolor %}--g-calendar-close-icon-color:{{ particle.closeiconcolor|css_value|e('html_attr') }};{% endif -%}
+            {%- if particle.closebuttoncolor %}--g-calendar-close-button-color:{{ particle.closebuttoncolor|css_value|e('html_attr') }};{% endif -%}
+            {%- if particle.closebuttonhovercolor %}--g-calendar-close-button-hover-color:{{ particle.closebuttonhovercolor|css_value|e('html_attr') }};{% endif -%}
+            {%- if particle.eventtitlefontsize %}--g-calendar-event-title-size:{{ particle.eventtitlefontsize|css_value|e('html_attr') }}px;{% endif -%}
+            {%- if particle.eventdescfontsize %}--g-calendar-event-desc-size:{{ particle.eventdescfontsize|css_value|e('html_attr') }}px;{% endif -%}"{% endif %}
         >
 </div>
     </div>

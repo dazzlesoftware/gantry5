@@ -45,7 +45,7 @@
     {% endif %}
 
     <div>
-        <div class="g-slideshow-carousel-image-container" style="background-image: url({{ url(article_image)|e }}); min-height:{{ particle.height|default('55vh') }};">
+        <div class="g-slideshow-carousel-image-container" style="background-image: url({{ url(article_image)|css_url|e }}); min-height:{{ particle.height|default('55vh')|css_value }};">
             {% if display.link.enabled %}
                 <a href="{{ url(article.route)|e }}" target="{{ display.link.target|default('_self') }}"></a>
             {% endif %}

@@ -40,7 +40,7 @@
                 var input = document.forms["search"]["searchfield"];
                 var location = input.getAttribute('data-search-input');
                 var separator = input.getAttribute('data-search-separator');
-                if (input.value.length >= {{ min_chars }}) {
+                if (input.value.length >= {{ min_chars|js_value }}) {
                     event.preventDefault();
                     window.location.href = location + separator + input.value;
                 } else {

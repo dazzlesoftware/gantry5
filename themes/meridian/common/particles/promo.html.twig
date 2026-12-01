@@ -11,7 +11,7 @@
 		</svg>
 	</div>
 	{% endif %}
-	<div{% if particle.id %} id="{{ particle.id }}"{% endif %} class="g-promo" style="background-image: url({{ url(particle.image)|e }});">
+	<div{% if particle.id %} id="{{ particle.id }}"{% endif %} class="g-promo" style="background-image: url({{ url(particle.image)|css_url|e }});">
 		{% if particle.headline %}
 			<span class="g-promo-headline">{{ particle.headline|raw }}</span>
 		{% endif %}

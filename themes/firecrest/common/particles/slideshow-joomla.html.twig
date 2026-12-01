@@ -43,7 +43,7 @@
             {% set article_image = article.images.image_fulltext %}
         {% endif %}
     {% endif %}
-    <div class="swiper-slide" style="background-image: url({{ url(article_image)|e }}); background-position: center center;">
+    <div class="swiper-slide" style="background-image: url({{ url(article_image)|css_url|e }}); background-position: center center;">
 
     <div class="g-slideshow-overlay"></div>
 

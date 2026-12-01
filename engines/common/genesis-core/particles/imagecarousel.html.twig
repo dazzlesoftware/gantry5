@@ -13,7 +13,7 @@
     {% for item in content_items %}
         {% if not item.disable %}{% set enabledItems = enabledItems|merge([item]) %}{% endif %}
     {% endfor %}
-    <section class="g-imagecarousel g-imagecarousel-{{ layout|e }} {{ particle.class|e }}"{% if height %} style="--g-imagecarousel-height: {{ height|e }}px; --g-imagecarousel-fit: {{ particle.fit|default('cover')|e }};"{% endif %}>
+    <section class="g-imagecarousel g-imagecarousel-{{ layout|e }} {{ particle.class|e }}"{% if height %} style="--g-imagecarousel-height: {{ height|css_value|e }}px; --g-imagecarousel-fit: {{ particle.fit|default('cover')|css_value|e }};"{% endif %}>
         {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
         <div id="{{ carouselId }}" class="carousel slide{% if particle.fade|default('disable') == 'enable' %} carousel-fade{% endif %}"
              data-bs-ride="{{ autoplay ? 'carousel' : 'false' }}"

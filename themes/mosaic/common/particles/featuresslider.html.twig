@@ -46,7 +46,7 @@
                 {% for item in particle.items %}
                 <div class="g-swipercarousel-item-{{ loop.index }} {{ item.class|e }}">
                         {% if particle.imagebackground == 'enabled' %}
-                            <div class="g-swipercarousel-item-image" style="background-image: url({{ url(item.image) }}); ">
+                            <div class="g-swipercarousel-item-image" style="background-image: url({{ url(item.image)|css_url }}); ">
                             </div>
                             {% else %}
                             <div class="g-swipercarousel-image-container">

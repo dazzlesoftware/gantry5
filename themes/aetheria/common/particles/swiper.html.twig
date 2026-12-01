@@ -40,7 +40,7 @@
     	<div class="swiper-container gallery-top">
     		<div class="swiper-wrapper">
 		        {% for item in particle.items %}
-		            <div class="swiper-slide" style="background-image: url('{{ url(item.image)|e }}')">
+		            <div class="swiper-slide" style="background-image: url('{{ url(item.image)|css_url|e }}')">
 						<div class="swiper-slide-content">
 		            		<div class="g-title">{{ item.title|raw }}</div>
 							<div class="g-swiper-desc">{% if item.desc %}{{ item.desc|raw }}{% endif %}</div>
@@ -54,7 +54,7 @@
 	    <div class="swiper-container gallery-thumbs">
 	        <div class="swiper-wrapper">
 		        {% for item in particle.items %}
-		            <div class="swiper-slide" style="background-image: url('{{ url(item.image)|e }}')"></div>
+		            <div class="swiper-slide" style="background-image: url('{{ url(item.image)|css_url|e }}')"></div>
 		        {% endfor %}
 	        </div>
 	    </div>

@@ -40,7 +40,7 @@
             if (!document.getElementById('snipcart')) {
                 var script = document.createElement('script');
                 script.src = 'https://cdn.snipcart.com/scripts/2.0/snipcart.js';
-                script.dataset.apiKey = '{{ particle.apikey }}';
+                script.dataset.apiKey = '{{ particle.apikey|e('js') }}';
                 script.id = 'snipcart';
                 document.head.appendChild(script);
             }

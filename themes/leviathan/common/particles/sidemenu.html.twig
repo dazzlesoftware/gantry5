@@ -9,7 +9,7 @@
         {%- if mode == 'item' -%}
             style="position: relative;"
         {%- elseif mode == 'submenu' -%}
-            style="width:{{ item.width|e }};" data-g-item-width="{{ item.width|e }}"
+            style="width:{{ item.width|css_value|e }};" data-g-item-width="{{ item.width|e }}"
         {%- endif %}
     {%- endif %}
 {%- endmacro %}

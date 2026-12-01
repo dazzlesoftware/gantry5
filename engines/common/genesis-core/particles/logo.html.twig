@@ -18,7 +18,7 @@
         {% if particle.svg is not empty %}
             {{ particle.svg|raw }}
         {% elseif image %}
-            <img src="{{ image }}"{% if particle.height %} style="max-height: {{ particle.height }}"{% endif %} alt="{{ particle.text ?: (particle.link == true ? fallback : '') }}" />
+            <img src="{{ image }}"{% if particle.height %} style="max-height: {{ particle.height|css_value }}"{% endif %} alt="{{ particle.text ?: (particle.link == true ? fallback : '') }}" />
         {% else %}
             {{ particle.text|default('Logo') }}
         {% endif %}

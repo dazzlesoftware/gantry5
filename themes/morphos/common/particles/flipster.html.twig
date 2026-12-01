@@ -8,7 +8,7 @@
         <div class="g-flipster-cards">
             {% for card in particle.items %}
             <div class="g-flipster-card g-flipster-card-accent-{{ card.accent }}">
-                <div class="g-flipster-card-container {% if card.image %}g-flipster-card-image{% endif %}" {% if card.width %}style="width: {{ card.width }};"{% endif %}>
+                <div class="g-flipster-card-container {% if card.image %}g-flipster-card-image{% endif %}" {% if card.width %}style="width: {{ card.width|css_value }};"{% endif %}>
                     {% if not card.image %}
                     <div class="g-flipster-title">
                         {{ card.title }}

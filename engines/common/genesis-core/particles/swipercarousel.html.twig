@@ -18,7 +18,7 @@
         {% styles with { priority: -10 } %}
             <style>
                 #g-swipercarousel-{{ id }} .g-swipercarousel-item-img::after {
-                    background: linear-gradient(rgba(0, 0, 0, 0), {{ particle.footerShadowColor|default('#ffffff') }});
+                    background: linear-gradient(rgba(0, 0, 0, 0), {{ particle.footerShadowColor|default('#ffffff')|css_value }});
                 }
             </style>
         {% endstyles %}

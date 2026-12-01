@@ -1,7 +1,7 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 {% block particle %}
   {% do genesis.load('bootstrap.5') %}
-  <div class="g-price-list g-price-list-{{ particle.imageposition|default('left')|e }} {{ particle.class|e }}" style="--gpl-image-width:{{ particle.imagewidth|default(100)|e('html_attr') }}px;--gpl-radius:{{ particle.imageradius|default(4)|e('html_attr') }}px;--gpl-tag-bg:{{ particle.tagbackground|default('#e91e63')|e('html_attr') }};--gpl-title:{{ particle.titlecolor|default('#222222')|e('html_attr') }};--gpl-price:{{ particle.pricecolor|default('#3366ff')|e('html_attr') }};--gpl-text:{{ particle.textcolor|default('#666666')|e('html_attr') }};--gpl-line:{{ particle.linecolor|default('#cccccc')|e('html_attr') }};--gpl-line-style:{{ particle.linestyle|default('dotted')|e('html_attr') }};">
+  <div class="g-price-list g-price-list-{{ particle.imageposition|default('left')|e }} {{ particle.class|e }}" style="--gpl-image-width:{{ particle.imagewidth|default(100)|css_value|e('html_attr') }}px;--gpl-radius:{{ particle.imageradius|default(4)|css_value|e('html_attr') }}px;--gpl-tag-bg:{{ particle.tagbackground|default('#e91e63')|css_value|e('html_attr') }};--gpl-title:{{ particle.titlecolor|default('#222222')|css_value|e('html_attr') }};--gpl-price:{{ particle.pricecolor|default('#3366ff')|css_value|e('html_attr') }};--gpl-text:{{ particle.textcolor|default('#666666')|css_value|e('html_attr') }};--gpl-line:{{ particle.linecolor|default('#cccccc')|css_value|e('html_attr') }};--gpl-line-style:{{ particle.linestyle|default('dotted')|css_value|e('html_attr') }};">
     <div class="g-price-list-media">
       {% if particle.image %}
         <img src="{{ url(particle.image)|e }}" alt="{{ particle.title|e }}" loading="lazy">

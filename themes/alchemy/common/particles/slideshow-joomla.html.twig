@@ -55,7 +55,7 @@
     <div class="swiper-slide">
         <div class="slide">
             <div class="slide-content">
-                <div class="content-background" style="background-image: url({{ url(article_image)|e }});"></div>
+                <div class="content-background" style="background-image: url({{ url(article_image)|css_url|e }});"></div>
 
                 <div class="content-left">
                     {% if display.title.enabled and article.title %}

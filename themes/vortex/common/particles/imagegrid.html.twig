@@ -10,7 +10,7 @@
     <div class="g-imagegrid-wrapper {{ particle.cols|e }} {{ particle.layout }}">
 
         {% for imagegridsets in particle.imagegridsets %}
-        <div class="g-imagegrid-set" {% if particle.layout == 'g-imagegrid-customcols' and imagegridsets.colwidth is not empty %}style="width: {{ imagegridsets.colwidth|e }};"{% endif %}>
+        <div class="g-imagegrid-set" {% if particle.layout == 'g-imagegrid-customcols' and imagegridsets.colwidth is not empty %}style="width: {{ imagegridsets.colwidth|css_value|e }};"{% endif %}>
 
             {% for imagegriditem in imagegridsets.imagegriditems %}
             <div class="g-imagegrid-item">

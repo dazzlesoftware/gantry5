@@ -6,12 +6,12 @@
 {% if particle.layout == "g-horizontal-slides" or particle.layout == "g-vertical-slides" %}
 <style media="screen">
     #{{ id }} .swiper-container {
-        height: {{ particle.elementHeight|e }};
+        height: {{ particle.elementHeight|css_value|e }};
     }
 
-    @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container') }}) {
+    @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|css_value }}) {
         #{{ id }} .swiper-container {
-            height: {{ particle.elementHeightMobile|e }};
+            height: {{ particle.elementHeightMobile|css_value|e }};
         }
     }
 </style>
@@ -59,33 +59,33 @@
 
 <script>
 {% if particle.layout == "g-horizontal-slides" %}
-new Swiper('.g-horizontal-slides-{{ particle.elementID|e }}', {
-    pagination: '.g-horizontal-slides-pagination-{{ particle.elementID|e }}',
+new Swiper('.g-horizontal-slides-{{ particle.elementID|e('js') }}', {
+    pagination: '.g-horizontal-slides-pagination-{{ particle.elementID|e('js') }}',
     paginationClickable: true,
     loop: true
 });
 {% endif %}
 {% if particle.layout == "g-vertical-slides" %}
-new Swiper('.g-vertical-slides-{{ particle.elementID|e }}', {
-    pagination: '.g-vertical-slides-pagination-{{ particle.elementID|e }}',
+new Swiper('.g-vertical-slides-{{ particle.elementID|e('js') }}', {
+    pagination: '.g-vertical-slides-pagination-{{ particle.elementID|e('js') }}',
     paginationClickable: true,
     direction: 'vertical',
     loop: true
 });
 {% endif %}
 {% if particle.layout == "g-carousel" %}
-new Swiper('.g-carousel-{{ particle.elementID|e }}', {
-    pagination: '.g-carousel-pagination-{{ particle.elementID|e }}',
+new Swiper('.g-carousel-{{ particle.elementID|e('js') }}', {
+    pagination: '.g-carousel-pagination-{{ particle.elementID|e('js') }}',
     paginationClickable: true,
-    slidesPerView: {{ particle.slidesPerView|default(2) }},
+    slidesPerView: {{ particle.slidesPerView|default(2)|js_value }},
     breakpoints: {
         768: {
-            slidesPerView: {{ particle.slidesPerViewMobile|default(1) }},
+            slidesPerView: {{ particle.slidesPerViewMobile|default(1)|js_value }},
         },
     },
     spaceBetween: 30,
-    nextButton: '.g-carousel-button-next-{{ particle.elementID|e }}',
-    prevButton: '.g-carousel-button-prev-{{ particle.elementID|e }}',
+    nextButton: '.g-carousel-button-next-{{ particle.elementID|e('js') }}',
+    prevButton: '.g-carousel-button-prev-{{ particle.elementID|e('js') }}',
     loop: true
 });
  {% endif %}

@@ -21,7 +21,7 @@
         data-centered="{{ particle.center|default('disabled')|e }}">
             {% if not particle.source or particle.source == 'particle' %}
                 {% for item in particle.items %}
-                    <div class="g-slideshow-carousel-image-container" style="background-image: url({{ url(item.image)|e }}); min-height:{{ particle.height|default('650px') }};">
+                    <div class="g-slideshow-carousel-image-container" style="background-image: url({{ url(item.image)|css_url|e }}); min-height:{{ particle.height|default('650px')|css_value }};">
 
                         <div class="g-slideshow-carousel-content-wrapper">
                             {% if item.small_title %}

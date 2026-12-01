@@ -4,26 +4,26 @@
     <div class="g-slideshow-wrapper">
         <style scoped>
             #{{ id }} .g-slideshow-slider {
-                height: {{ particle.height|default('80vh') }};
+                height: {{ particle.height|default('80vh')|css_value }};
             }
 
             {% if not particle.source or particle.source == 'particle' %}
                 {% for item in particle.items %}
                     #{{ id }} .g-slideshow-slider .swiper-slide[data-swiper-slide-index="{{ loop.index0 }}"] {
-                        background-position: {{ item.bg_horizontal|default('center') }} {{ item.bg_vertical|default('center') }};
+                        background-position: {{ item.bg_horizontal|default('center')|css_value }} {{ item.bg_vertical|default('center')|css_value }};
                     }
                 {% endfor %}
             {% endif %}
 
-            @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem') }}) {
+            @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem')|css_value }}) {
                 #{{ id }} .g-slideshow-slider {
-                    height: {{ particle.heightMobile|default('665px') }} !important;
+                    height: {{ particle.heightMobile|default('665px')|css_value }} !important;
                 }
 
                 {% if not particle.source or particle.source == 'particle' %}
                     {% for item in particle.items %}
                         #{{ id }} .g-slideshow-slider .swiper-slide[data-swiper-slide-index="{{ loop.index0 }}"] {
-                            background-position: {{ item.bg_horizontal_mobile|default('center') }} {{ item.bg_vertical_mobile|default('center') }};
+                            background-position: {{ item.bg_horizontal_mobile|default('center')|css_value }} {{ item.bg_vertical_mobile|default('center')|css_value }};
                         }
                     {% endfor %}
                 {% endif %}
@@ -34,7 +34,7 @@
             <div class="g-slideshow-slider swiper-wrapper">
                 {% if not particle.source or particle.source == 'particle' %}
                     {% for item in particle.items %}
-                        <div class="swiper-slide {{ item.class|e }}" style="background-image: url({{ url(item.image)|e }});">
+                        <div class="swiper-slide {{ item.class|e }}" style="background-image: url({{ url(item.image)|css_url|e }});">
                             <div class="slide">
                                 <div class="slide-content">
                                     {% if item.main_title %}

@@ -3,11 +3,11 @@
 {% block particle %}
     <div class="g-verticalslideshow-wrapper">
         <div id="{{ id }}" class="g-verticalslideshow swiper-container {{ particle.class|e }}" data-verticalslideshow-id="{{ id }}" data-verticalslideshow-effect="{{ particle.effect }}" data-verticalslideshow-autoplay="{% if particle.autoplay == "enabled" %}true{% else %}false{% endif %}" data-verticalslideshow-loop="{% if particle.loop == "enabled" %}true{% else %}false{% endif %}" data-verticalslideshow-timeout="{{ particle.autoplayTimeout }}" data-verticalslideshow-speed="{{ particle.speed }}" data-verticalslideshow-touchmove="{% if particle.touchmove == "enabled" %}true{% else %}false{% endif %}" {% if genesis.page.direction == 'rtl' %} dir="rtl" {% endif %}>
-            <div class="g-verticalslideshow-slider swiper-wrapper" style="height: {{ particle.height|default('750px') }};">
+            <div class="g-verticalslideshow-slider swiper-wrapper" style="height: {{ particle.height|default('750px')|css_value }};">
                 {% if not particle.source or particle.source == 'particle' %}
 
                     {% for item in particle.items %}
-                        <div class="swiper-slide {{ item.class|e }}" style="background-image: url({{ url(item.image)|e }}); background-position: center center;">
+                        <div class="swiper-slide {{ item.class|e }}" style="background-image: url({{ url(item.image)|css_url|e }}); background-position: center center;">
                             <div class="slide">
                                 <div class="slide-content">
                                     {% if item.title %}

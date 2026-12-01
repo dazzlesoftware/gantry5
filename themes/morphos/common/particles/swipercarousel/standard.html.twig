@@ -29,7 +29,7 @@
         {% for item in particle.items %}
         <div class="item">
             {% if item.image %}
-            <div class="image" style="background-image: url('{{ url(item.image)|e }}');">
+            <div class="image" style="background-image: url('{{ url(item.image)|css_url|e }}');">
                 <img src="{{ url(item.image)|e }}" alt="{{ item.title|e }}" />
             </div>
             {% endif %}

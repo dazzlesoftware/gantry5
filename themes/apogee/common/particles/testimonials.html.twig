@@ -37,7 +37,7 @@
                 <div class="g-testimonials-pagination">
                     <div class="swiper-wrapper">
                         {% for testimony in particle.testimony %}
-                            <div class="swiper-slide g-testimonials-image-nav" style="background-image:url('{{url(testimony.photo)}}')">
+                            <div class="swiper-slide g-testimonials-image-nav" style="background-image:url('{{url(testimony.photo)|css_url}}')">
                                 <span>
                                     {{testimony.author}}</span>
                             </div>

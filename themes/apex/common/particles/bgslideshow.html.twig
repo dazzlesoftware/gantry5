@@ -4,7 +4,7 @@
 {% block stylesheets %}
 <style>
     .g-bgslideshow-slides {
-        padding-top: {{ particle.paddingtop|default('10vh') }};
+        padding-top: {{ particle.paddingtop|default('10vh')|css_value }};
     }
 </style>
 {% endblock %}

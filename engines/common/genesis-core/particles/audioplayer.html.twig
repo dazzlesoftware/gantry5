@@ -62,7 +62,7 @@
             <div
                 class="g-audioplayer-playlist"
                 {% if particle.scrollbar == 'scrollbar' %}
-                    style="overflow-y: auto; max-height: {{ particle.overflow|default(350)|e('html_attr') }}px;"
+                    style="overflow-y: auto; max-height: {{ particle.overflow|default(350)|css_value|e('html_attr') }}px;"
                 {% endif %}
             >
                 <ol>

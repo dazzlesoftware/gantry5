@@ -6,7 +6,7 @@
   {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
   <div class="g-popupgrid" data-popupgrid-id="{{ id }}">
     {% for item in particle.items %}
-      <div class="g-popupgrid-item  {{ item.animations|default('g-zoom')|e }}" data-size="{{ item.datasize|default('460x920')|e }}" style="width: {{ item.width|default('393px') }};">
+      <div class="g-popupgrid-item  {{ item.animations|default('g-zoom')|e }}" data-size="{{ item.datasize|default('460x920')|e }}" style="width: {{ item.width|default('393px')|css_value }};">
         <div data-src="{{ url(item.img) }}" class="g-popupgrid-item-img-wrap">
           <img class="g-popupgrid-item-img-wrap-img" src="{{ url(item.img) }}" alt="{{ item.title|e }}" />
           {% if item.previewicon %}<div class="g-popupgrid-description-preview-icon {{ item.overlay|e }}"><span class="{{ item.previewicon|e }}"></span></div>{% endif %}

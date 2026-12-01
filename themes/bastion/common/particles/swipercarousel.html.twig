@@ -9,7 +9,7 @@
             {% if item.videothumb %}
                 <style>
                     #g-swipercarousel-{{ id }} #video-item-{{ id }}-{{ loop.index }} .swiper-video-tn {
-                        background: url('{{ url(item.videothumb)|e }}') !important;
+                        background: url('{{ url(item.videothumb)|css_url|e }}') !important;
                         background-size: cover !important;
                     }
                     #g-swipercarousel-{{ id }} #video-item-{{ id }}-{{ loop.index }} .swiper-video-tn img {

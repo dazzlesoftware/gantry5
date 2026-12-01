@@ -37,7 +37,7 @@
 
 {% for article in articles %}
     <div>
-        <div class="g-slideshow-carousel-image-container" style="background-image: url({{ url(article.images.image_fulltext)|e }});">
+        <div class="g-slideshow-carousel-image-container" style="background-image: url({{ url(article.images.image_fulltext)|css_url|e }});">
             {% if particle.thumbs == 'enabled' and article.images.image_intro %}
                 <div class="g-slideshow-carousel-image-small">
                     <img src="{{ url(article.images.image_intro)|e }}" alt="{{ article.title|e }}" />

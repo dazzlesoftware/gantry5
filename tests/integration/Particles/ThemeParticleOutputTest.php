@@ -37,6 +37,18 @@ use Symfony\Component\Yaml\Yaml;
  *     its marker (printedUnconditionally()). Fields behind other conditions
  *     (layout options, platform checks) are not required to show.
  *  5. Rendering succeeds.
+ *  6. Values stay inside their JavaScript or CSS context: the particle is rendered with two more
+ *     payloads (fields of HTML_FIELD_TYPES get the plain marker: code by design), filling also the
+ *     colour fields (CODE_FIELD_TYPES):
+ *
+ *     C  JavaScript probe: <marker>';xss_<marker>();//";xss_<marker>();//\
+ *     D  CSS probe:        <marker>"');xss-<marker>:1}xss-<marker>{color:red}
+ *
+ *     xss_<marker> must not appear as code (outside strings and comments) in a <script> or an
+ *     on* attribute (a bare value, a quote or a backslash that ends the JS string); xss-<marker>
+ *     must not follow a ";", "{" or "}" in a <style> or a style attribute (outside url(...)): the
+ *     value ended the declaration or the rule. HTML escaping prevents neither; the templates use
+ *     |e('js'), |js_value, |css_value and |css_url (TemplateCodeContextEscapingTest).
  *
  * URL fields: values are attribute-escaped but the scheme is not filtered, so a
  * `javascript:` URL is kept as entered (Document::url() treats unknown schemes as
@@ -57,6 +69,9 @@ final class ThemeParticleOutputTest extends IntegrationTestCase
         'input.imagepicker', 'input.videopicker', 'input.filepicker',
         'editor.codemirror', 'editor.tinymce', 'input.editor',
     ];
+
+    /** More field types filled for the JavaScript and CSS probes (C, D): printed into styles. */
+    private const CODE_FIELD_TYPES = ['input.colorpicker'];
 
     /** Field types meant to hold HTML (or code): raw output is by design. */
     private const HTML_FIELD_TYPES = ['textarea.textarea', 'editor.codemirror', 'editor.tinymce', 'input.editor'];
@@ -177,6 +192,53 @@ final class ThemeParticleOutputTest extends IntegrationTestCase
             }
         }
 
+        // 6. JavaScript and CSS contexts.
+        $codeFields = array_diff_key($fields, $numeric);
+        $extra = self::textFields($blueprint['form']['fields'] ?? [], '', self::CODE_FIELD_TYPES);
+        foreach (['C', 'D'] as $probe) {
+            try {
+                $this->render($renderer, $particle, $type, $this->fill($fields + $extra, $probe, $numeric));
+            } catch (\Throwable $e) {
+                // A colour field used as something else (a number): left out.
+                foreach ($extra as $key => $field) {
+                    try {
+                        $this->render($renderer, $particle, $type, $this->fill([$key => $field], $probe, []));
+                    } catch (\Throwable $e) {
+                        unset($extra[$key]);
+                    }
+                }
+            }
+        }
+        $codeFields += $extra;
+        $domC = self::dom($this->render($renderer, $particle, $type, $this->fill($fields + $extra, 'C', $numeric)));
+        $domD = self::dom($this->render($renderer, $particle, $type, $this->fill($fields + $extra, 'D', $numeric)));
+        $scripts = [];
+        foreach ($domC->query("//script[not(contains(@type, 'template') or contains(@type, 'html'))]|//@*[starts-with(name(), 'on')]") ?: [] as $node) {
+            $scripts[] = [$node instanceof \DOMAttr ? "{$node->nodeName} attribute" : "<{$node->nodeName}>", (string) $node->nodeValue];
+        }
+        $styles = [];
+        foreach ($domD->query('//style|//@style') ?: [] as $node) {
+            $styles[] = [$node instanceof \DOMAttr ? "{$node->nodeName} attribute" : "<{$node->nodeName}>", (string) preg_replace('/url\([^)]*\)/i', 'url()', (string) $node->nodeValue)];
+        }
+        foreach ($codeFields as $key => $field) {
+            if (in_array($field['type'], self::HTML_FIELD_TYPES, true)) {
+                continue;
+            }
+            foreach (self::markers($key, $field) as $marker) {
+                $label = "{$field['label']} ({$field['type']}, marker {$marker})";
+                foreach ($scripts as [$where, $code]) {
+                    if (self::inJavaScriptCode($code, "xss_{$marker}")) {
+                        $problems[] = "{$label}: leaves its JavaScript string or value in {$where} (|e('js') inside quotes, |js_value otherwise).";
+                    }
+                }
+                foreach ($styles as [$where, $css]) {
+                    if (preg_match('/[;{}]\s*xss-' . $marker . '\b/', $css)) {
+                        $problems[] = "{$label}: leaves its CSS value in {$where} (|css_value, or |css_url inside url()).";
+                    }
+                }
+            }
+        }
+
         // 4. Markers of fields printed unconditionally.
         foreach ($fields as $key => $field) {
             if (isset($numeric[$key]) || !self::printedUnconditionally($template, $field, array_diff_key($fields, $numeric))) {
@@ -213,9 +275,10 @@ final class ThemeParticleOutputTest extends IntegrationTestCase
      * Free text fields of a blueprint, including the fields of collection items.
      *
      * @param array<string, mixed> $definitions
+     * @param list<string> $types field types to return
      * @return array<string, array{path: string, name: string, type: string, label: string, collection: ?string, kind: string}>
      */
-    private static function textFields(array $definitions, string $prefix = ''): array
+    private static function textFields(array $definitions, string $prefix = '', array $types = self::TEXT_FIELD_TYPES): array
     {
         $fields = [];
         foreach ($definitions as $name => $field) {
@@ -228,7 +291,7 @@ final class ThemeParticleOutputTest extends IntegrationTestCase
             if ($type === 'collection.list' && isset($field['fields']) && is_array($field['fields'])) {
                 foreach ($field['fields'] as $subName => $sub) {
                     $subType = is_array($sub) ? (string) ($sub['type'] ?? '') : '';
-                    if (in_array($subType, self::TEXT_FIELD_TYPES, true)) {
+                    if (in_array($subType, $types, true)) {
                         $sub = ltrim((string) $subName, '.');
                         $fields["{$prefix}{$name}[].{$sub}"] = [
                             'path' => $sub, 'name' => self::lastSegment($sub), 'type' => $subType,
@@ -238,7 +301,7 @@ final class ThemeParticleOutputTest extends IntegrationTestCase
                 }
                 continue;
             }
-            if ($type === 'collection.keyvalue') {
+            if ($type === 'collection.keyvalue' && $types === self::TEXT_FIELD_TYPES) {
                 $fields["{$prefix}{$name}{}"] = [
                     'path' => $prefix . $name, 'name' => self::lastSegment($name), 'type' => $type,
                     'label' => "{$prefix}{$name}{}", 'collection' => null, 'kind' => 'keyvalue',
@@ -247,10 +310,10 @@ final class ThemeParticleOutputTest extends IntegrationTestCase
             }
             if (isset($field['fields']) && is_array($field['fields'])) {
                 // Containers (tabs, sets, fieldsets): _names add nothing to the path.
-                $fields += self::textFields($field['fields'], str_starts_with($name, '_') ? $prefix : $prefix . $name . '.');
+                $fields += self::textFields($field['fields'], str_starts_with($name, '_') ? $prefix : $prefix . $name . '.', $types);
                 continue;
             }
-            if (in_array($type, self::TEXT_FIELD_TYPES, true) && !str_starts_with($name, '_')) {
+            if (in_array($type, $types, true) && !str_starts_with($name, '_')) {
                 $fields[$prefix . $name] = [
                     'path' => $prefix . $name, 'name' => self::lastSegment($name), 'type' => $type,
                     'label' => $prefix . $name, 'collection' => null, 'kind' => 'scalar',
@@ -273,7 +336,9 @@ final class ThemeParticleOutputTest extends IntegrationTestCase
         $attributes = [];
         foreach ($fields as $key => $field) {
             $markers = self::markers($key, $field);
-            $values = array_map(static fn (string $marker): string => isset($numeric[$key]) ? '1' : self::probe($marker, $probe), $markers);
+            // The JavaScript and CSS probes leave fields that hold code by design alone.
+            $plain = in_array($probe, ['C', 'D'], true) && in_array($field['type'], self::HTML_FIELD_TYPES, true);
+            $values = array_map(static fn (string $marker): string => isset($numeric[$key]) ? '1' : ($plain ? $marker : self::probe($marker, $probe)), $markers);
 
             switch ($field['kind']) {
                 case 'list':
@@ -310,9 +375,47 @@ final class ThemeParticleOutputTest extends IntegrationTestCase
 
     private static function probe(string $marker, string $probe): string
     {
-        return $probe === 'A'
-            ? "{$marker}<b class=\"xss-{$marker}\">x</b><script>xss_{$marker}()</script>"
-            : "{$marker}' onfocus='xss_{$marker}()' \" onmouseover=\"xss_{$marker}()\" x=\"";
+        return match ($probe) {
+            'A' => "{$marker}<b class=\"xss-{$marker}\">x</b><script>xss_{$marker}()</script>",
+            'B' => "{$marker}' onfocus='xss_{$marker}()' \" onmouseover=\"xss_{$marker}()\" x=\"",
+            'C' => "{$marker}';xss_{$marker}();//\";xss_{$marker}();//\\",
+            'D' => "{$marker}\"');xss-{$marker}:1}xss-{$marker}{color:red}",
+        };
+    }
+
+    /**
+     * Whether $needle appears in JavaScript code: outside strings, template literals and
+     * comments (regular expression literals are not recognised).
+     */
+    private static function inJavaScriptCode(string $code, string $needle): bool
+    {
+        $length = strlen($code);
+        $quote = null;
+        for ($i = 0; $i < $length; $i++) {
+            $char = $code[$i];
+            if ($quote !== null) {
+                if ($char === '\\') {
+                    $i++;
+                } elseif ($char === $quote) {
+                    $quote = null;
+                }
+                continue;
+            }
+            if (substr_compare($code, $needle, $i, strlen($needle)) === 0) {
+                return true;
+            }
+            if ($char === '"' || $char === "'" || $char === '`') {
+                $quote = $char;
+            } elseif ($char === '/' && ($code[$i + 1] ?? '') === '/') {
+                $end = strpos($code, "\n", $i);
+                $i = $end === false ? $length : $end;
+            } elseif ($char === '/' && ($code[$i + 1] ?? '') === '*') {
+                $end = strpos($code, '*/', $i + 2);
+                $i = $end === false ? $length : $end + 1;
+            }
+        }
+
+        return false;
     }
 
     /**

@@ -52,7 +52,7 @@
         {% endif %}
     {% endif %}
 
-    <div class="swiper-slide" style="background-image: url({{ url(article_image)|e }});">
+    <div class="swiper-slide" style="background-image: url({{ url(article_image)|css_url|e }});">
         <div class="slide">
             <div class="slide-content">
                 {% if display.title.enabled and article.title %}

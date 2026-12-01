@@ -5,7 +5,7 @@
 
         {% if not particle.source or particle.source == 'particle' %}
 
-            <div class="g-latestnews-grid {{ particle.cols }}" style="margin-top:{{particle.margin_top}};">
+            <div class="g-latestnews-grid {{ particle.cols }}" style="margin-top:{{particle.margin_top|css_value}};">
                 <div class="g-latestnews-grid-sizer"></div>
                 {% for item in particle.cases %}
                     {% set case_index = loop.index %}

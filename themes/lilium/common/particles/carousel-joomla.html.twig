@@ -44,7 +44,7 @@
         {% endif %}
     {% endif %}
 
-    <div class="g-carousel-image-wrapper" style="background-image: url({{ url(article_image) }});">
+    <div class="g-carousel-image-wrapper" style="background-image: url({{ url(article_image)|css_url }});">
         {% if display.title.enabled and article.title %}
             <a href="{{ url(article.route)|e }}">
                 <span class="g-carousel-title">{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}</span>

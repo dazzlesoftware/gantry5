@@ -36,7 +36,7 @@
 
                 {% for item in particle.items %}
                     <div>
-                        <div class="item" {% if item.image %}style="background-image: url({{ url(item.image)|e }});"{% endif %}>
+                        <div class="item" {% if item.image %}style="background-image: url({{ url(item.image)|css_url|e }});"{% endif %}>
                             <div class="g-swipercarousel-content">
                             {% if item.title %}
                                 <h4 class="g-swipercarousel-item-title">

@@ -9,7 +9,7 @@
         data-sortable="{{ particle.sortable|default('enable')|e }}"
         data-pagination="{{ particle.pagination|default('enable')|e }}"
         data-per-page="{{ particle.perpage|default(10)|e }}"
-        style="--g-table-head-bg:{{ particle.headerbackground|default('#222222')|e('html_attr') }};--g-table-head-color:{{ particle.headercolor|default('#ffffff')|e('html_attr') }};"
+        style="--g-table-head-bg:{{ particle.headerbackground|default('#222222')|css_value|e('html_attr') }};--g-table-head-color:{{ particle.headercolor|default('#ffffff')|css_value|e('html_attr') }};"
     >
         {% if particle.title %}<h3 class="g-title">{{ particle.title|raw }}</h3>{% endif %}
         {% if particle.searchable|default('enable') == 'enable' %}

@@ -10,7 +10,7 @@
   {% set contentorder = particle.imageposition|default('left') == 'right' ? 'order-lg-1' : 'order-lg-2' %}
   {# Bootstrap has no btn-outline-link: the link style ignores the outline appearance. #}
   {% set btnclass = 'btn-' ~ (particle.buttonoutline|default('solid') == 'outline' and particle.buttonstyle != 'link' ? 'outline-' : '') ~ particle.buttonstyle|default('primary') %}
-  <div class="g-image-content {{ particle.class|e }}" style="--gic-bg:{{ particle.background|default('transparent')|e('html_attr') }};--gic-padding:{{ particle.padding|default('2rem')|e('html_attr') }};--gic-height:{{ particle.imageheight|default(360)|e('html_attr') }}px;--gic-fit:{{ particle.imagefit|default('cover')|e('html_attr') }};--gic-radius:{{ particle.radius|default(0)|e('html_attr') }}px;--gic-title-color:{{ particle.titlecolor|default('inherit')|e('html_attr') }};--gic-text-color:{{ particle.textcolor|default('inherit')|e('html_attr') }};">
+  <div class="g-image-content {{ particle.class|e }}" style="--gic-bg:{{ particle.background|default('transparent')|css_value|e('html_attr') }};--gic-padding:{{ particle.padding|default('2rem')|css_value|e('html_attr') }};--gic-height:{{ particle.imageheight|default(360)|css_value|e('html_attr') }}px;--gic-fit:{{ particle.imagefit|default('cover')|css_value|e('html_attr') }};--gic-radius:{{ particle.radius|default(0)|css_value|e('html_attr') }}px;--gic-title-color:{{ particle.titlecolor|default('inherit')|css_value|e('html_attr') }};--gic-text-color:{{ particle.textcolor|default('inherit')|css_value|e('html_attr') }};">
     <div class="row g-0 align-items-stretch">
       {% if particle.image %}
         <div class="col-12 col-lg-{{ imagecols|e }} {{ imageorder }} g-image-content-media">

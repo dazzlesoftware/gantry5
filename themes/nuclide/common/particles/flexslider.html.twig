@@ -14,10 +14,10 @@
 			<div class="g-flexslider-slideshow-slides">
 				{% for item in particle.items %}
 				<div class="g-flexslider-item-container g-flexslider-slideshow-item-container">
-					<div class="g-flexslider-slideshow-item" {% if item.image %}style="background-image: url('{{ url(item.image)|e }}');"{% endif %}>
+					<div class="g-flexslider-slideshow-item" {% if item.image %}style="background-image: url('{{ url(item.image)|css_url|e }}');"{% endif %}>
 						<div class="g-flexslider-slideshow-item-content-container">
 							<div class="g-flexslider-slideshow-item-overlay"
-								{% if item.overlayImage %}style="background: url('{{ url(item.overlayImage)|e }}') no-repeat;"{% endif %}
+								{% if item.overlayImage %}style="background: url('{{ url(item.overlayImage)|css_url|e }}') no-repeat;"{% endif %}
 								{% if item.overlayParallax %} data-enllax-ratio="{{ item.overlayParallaxRatio|e }}" data-enllax-type="background"{% endif %}
 							>
 								<div class="g-flexslider-slideshow-item-content">
@@ -39,9 +39,9 @@
 			<div class="g-flexslider-testimonial-slides">
 				{% for item in particle.items %}
 				<div class="g-flexslider-item-container g-flexslider-testimonial-item-container">
-					<div class="g-flexslider-testimonial-item" {% if item.image %}style="background-image: url('{{ url(item.image)|e }}');"{% endif %}>
+					<div class="g-flexslider-testimonial-item" {% if item.image %}style="background-image: url('{{ url(item.image)|css_url|e }}');"{% endif %}>
 						<div class="g-flexslider-testimonial-item-overlay"
-							{% if item.overlayImage %}style="background: url('{{ url(item.overlayImage)|e }}') no-repeat;"{% endif %}
+							{% if item.overlayImage %}style="background: url('{{ url(item.overlayImage)|css_url|e }}') no-repeat;"{% endif %}
 							{% if item.overlayParallax %} data-enllax-ratio="{{ item.overlayParallaxRatio|e }}" data-enllax-type="background"{% endif %}
 						>
 							<div class="g-flexslider-testimonial-item-content">
@@ -117,11 +117,11 @@
               animation: "slide",
               prevText: "",
               nextText: "",
-              rtl: {{ particle.rtl|default('false') }},
-              pauseOnHover: {{ particle.pauseOnHover|raw }},
+              rtl: {{ particle.rtl|default('false')|js_value }},
+              pauseOnHover: {{ particle.pauseOnHover|js_value }},
               {% if particle.autoplay %}
                   slideshow: true,
-                  slideshowSpeed: {{ particle.autoplaySpeed|default("5000") }}
+                  slideshowSpeed: {{ particle.autoplaySpeed|default("5000")|js_value }}
               {% else %}
                   slideshow: false
               {% endif %}
@@ -136,11 +136,11 @@
               animation: "slide",
               prevText: "",
               nextText: "",
-              rtl: {{ particle.rtl|default('false') }},
-              pauseOnHover: {{ particle.pauseOnHover|raw }},
+              rtl: {{ particle.rtl|default('false')|js_value }},
+              pauseOnHover: {{ particle.pauseOnHover|js_value }},
               {% if particle.autoplay %}
                   slideshow: true,
-                  slideshowSpeed: {{ particle.autoplaySpeed|default("5000") }}
+                  slideshowSpeed: {{ particle.autoplaySpeed|default("5000")|js_value }}
               {% else %}
                   slideshow: false
               {% endif %}
@@ -156,11 +156,11 @@
               controlNav: false,
               prevText: "",
               nextText: "",
-              rtl: {{ particle.rtl|default('false') }},
+              rtl: {{ particle.rtl|default('false')|js_value }},
               animationLoop: true,
-              itemWidth: {{ particle.showcaseThumbWidth|default("150") }},
+              itemWidth: {{ particle.showcaseThumbWidth|default("150")|js_value }},
               asNavFor: '#g-flexslider-showcase-{{ id }}',
-              pauseOnHover: {{ particle.pauseOnHover|raw }}
+              pauseOnHover: {{ particle.pauseOnHover|js_value }}
           });
           window.GenesisCarousel.create(document.querySelector('#g-flexslider-showcase-{{ id }}'), {
               selector: ".g-flexslider-showcase-slides > .g-flexslider-showcase-item-container",
@@ -168,12 +168,12 @@
               directionNav: false,
               controlNav: false,
               animationLoop: true,
-              rtl: {{ particle.rtl|default('false') }},
+              rtl: {{ particle.rtl|default('false')|js_value }},
               sync: "#g-flexslider-carousel-{{ id }}",
-              pauseOnHover: {{ particle.pauseOnHover|raw }},
+              pauseOnHover: {{ particle.pauseOnHover|js_value }},
               {% if particle.autoplay %}
                   slideshow: true,
-                  slideshowSpeed: {{ particle.autoplaySpeed|default("5000") }}
+                  slideshowSpeed: {{ particle.autoplaySpeed|default("5000")|js_value }}
               {% else %}
                   slideshow: false
               {% endif %}

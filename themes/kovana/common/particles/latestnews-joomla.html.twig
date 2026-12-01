@@ -36,7 +36,7 @@
 {% set articles = article_finder.find() %}
 
 
-<div class="g-latestnews-grid {{ particle.cols }}" style="margin-top:{{ particle.margin_top }};">
+<div class="g-latestnews-grid {{ particle.cols }}" style="margin-top:{{ particle.margin_top|css_value }};">
     <div class="g-latestnews-grid-sizer"></div>
     {% for article in articles %}
         {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}

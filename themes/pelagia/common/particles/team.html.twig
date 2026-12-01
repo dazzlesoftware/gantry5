@@ -42,7 +42,7 @@
                         <div class="g-team-grid-item-wrapper">
                             {% if item.image %}
                                <div class="g-team-grid-item-image">
-                                   <div class="g-team-grid-item-blob" style="background-image: url({{ url(item.image)|e }}); height: {{ item.image_height|default('240px') }};"></div>
+                                   <div class="g-team-grid-item-blob" style="background-image: url({{ url(item.image)|css_url|e }}); height: {{ item.image_height|default('240px')|css_value }};"></div>
                                 </div>
                             {% endif %}
 

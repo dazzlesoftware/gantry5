@@ -35,7 +35,7 @@
 {% set total = article_finder.count() %}
 {% set articles = article_finder.find() %}
 
-<div class="g-slideshow-slider swiper-wrapper" style="height: {{ particle.height|default('600px') }};">
+<div class="g-slideshow-slider swiper-wrapper" style="height: {{ particle.height|default('600px')|css_value }};">
     {% for article in articles %}
         {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
             {% if article.images.image_intro and display.image.enabled == 'intro' %}
@@ -51,7 +51,7 @@
                 {% set article_author_image = article.images.image_fulltext %}
             {% endif %}
         {% endif %}
-        <div class="swiper-slide {% if particle.overlay == 'enabled' %}overlay{% endif %}" style="background-image: url({{ url(article_image)|e }}); background-position: center center;">
+        <div class="swiper-slide {% if particle.overlay == 'enabled' %}overlay{% endif %}" style="background-image: url({{ url(article_image)|css_url|e }}); background-position: center center;">
             <div class="slide">
                 <div class="slide-content">
                     {% if display.category.enabled  %}

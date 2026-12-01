@@ -3,7 +3,7 @@
   {# Element name: only h1-h6 (an unknown value would inject attributes into the tag). #}
   {% set heading_tag = particle.heading in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] ? particle.heading : 'h3' %}
   {% do genesis.load('bootstrap.5') %}
-  <div class="g-alert {{ particle.class|e }}" style="--galert-size:{{ particle.fontsize|default(16)|e('html_attr') }}px;--galert-padding:{{ particle.padding|default('16px')|e('html_attr') }};--galert-radius:{{ particle.radius|default(4)|e('html_attr') }}px;">
+  <div class="g-alert {{ particle.class|e }}" style="--galert-size:{{ particle.fontsize|default(16)|css_value|e('html_attr') }}px;--galert-padding:{{ particle.padding|default('16px')|css_value|e('html_attr') }};--galert-radius:{{ particle.radius|default(4)|css_value|e('html_attr') }}px;">
     {% if particle.title %}
       <{{ heading_tag }} class="g-title">
         {{ particle.title|raw }}

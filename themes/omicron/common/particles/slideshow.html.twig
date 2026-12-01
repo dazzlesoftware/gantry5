@@ -3,7 +3,7 @@
 {% block stylesheets %}
 <style>
     .active .bg-image-container .g-swipercarousel-content {
-        animation-name: {{ particle.contentanimation|default('fadeIn') }};
+        animation-name: {{ particle.contentanimation|default('fadeIn')|css_value }};
     }
 </style>
 {% endblock %}
@@ -34,7 +34,7 @@
                     {% for item in particle.items %}
                     <div class="g-swipercarousel-item-{{ loop.index }} {{ item.class|e }}">
 
-                        <div class="bg-image-container" style="background-image: url({{ url(item.bgimage) }});">
+                        <div class="bg-image-container" style="background-image: url({{ url(item.bgimage)|css_url }});">
 
                             <div class="container">
 
@@ -46,7 +46,7 @@
                                     {% endif %}
 
                                     {% if item.title or item.desc or item.link %}
-                                        <div class="g-swipercarousel-text {{ item.position }}" style="text-align: {{ item.textalign|default('left') }}">
+                                        <div class="g-swipercarousel-text {{ item.position }}" style="text-align: {{ item.textalign|default('left')|css_value }}">
 
                                                 {% if item.title %}{% if item.linktitle =="enabled" %}<h2 class="g-swipercarousel-item-title"><a target="{{ item.buttontarget|default('_self')|e }}" href="{{ item.link|e }}">{{ item.title|html|raw }}</a></h2>{% else %}<h2 class="g-swipercarousel-item-title">{{ item.title|html|raw }}</h2>{% endif %}{% endif %}
 

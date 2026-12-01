@@ -40,7 +40,7 @@
     	<div class="swiper-container g-swiper-slideshow-container">
     		<div class="swiper-wrapper">
 		        {% for item in particle.items %}
-		            <div class="swiper-slide" style="background-image: url('{{ url(item.image)|e }}')">
+		            <div class="swiper-slide" style="background-image: url('{{ url(item.image)|css_url|e }}')">
 		            	<div class="g-slideshow-title">{{ item.title|raw }}</div>
 						<div class="g-swiper-slideshow-desc">{% if item.desc %}{{ item.desc|raw }}{% endif %}</div>
 						<div class="g-swiper-slideshow-button">{% if item.link %}<a href="{{ item.link|e }}" class="button button-2">{{ item.linktext|raw }}</a>{% endif %}</div>

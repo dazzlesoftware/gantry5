@@ -3,10 +3,10 @@
 {% block stylesheets %}
     <style>
         #mc_embed_signup div.mce_inline_error {
-            background-color: {{ particle.error }} !important;
+            background-color: {{ particle.error|css_value }} !important;
         }
         #mc_embed_signup input.mce_inline_error {
-            border-color: {{ particle.error }} !important;
+            border-color: {{ particle.error|css_value }} !important;
         }
     </style>
 {% endblock %}

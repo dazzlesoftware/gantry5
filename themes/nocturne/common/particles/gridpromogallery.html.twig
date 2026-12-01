@@ -13,7 +13,7 @@
           <div class="g-gridpromogallery-item">
             <div class="g-gridpromogallery-item-wrapper {{ gridpromogalleryitem.textstyle|e }}">
                {% if gridpromogalleryitem.link %}<a class="g-gridpromogallery-link" href="{{ gridpromogalleryitem.link|e }}">{% endif %}
-                <span class="g-gridpromogallery-item-img"{% if gridpromogalleryitem.img %} style="background-image: url({{ url(gridpromogalleryitem.img)|e }});"{% endif %}>
+                <span class="g-gridpromogallery-item-img"{% if gridpromogalleryitem.img %} style="background-image: url({{ url(gridpromogalleryitem.img)|css_url|e }});"{% endif %}>
                   <span class="g-gridpromogallery-item-text">
                     {% if gridpromogalleryitem.tag %}<span class="g-gridpromogallery-item-tag">{{ gridpromogalleryitem.tag|e }}</span>{% endif %}
                     {% if gridpromogalleryitem.headtext %}<span class="g-gridpromogallery-item-title">{{ gridpromogalleryitem.headtext|e }}</span>{% endif %}

@@ -73,7 +73,7 @@
                     {% set article_image = article.images.image_fulltext %}
                 {% endif %}
             {% endif %}
-            <div class="swiper-slide g-testimonials-image-nav" style="background-image:url('{{url(article_image)}}')">
+            <div class="swiper-slide g-testimonials-image-nav" style="background-image:url('{{url(article_image)|css_url}}')">
                 {% if display.author.enabled %}
                     <span>
                         {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}

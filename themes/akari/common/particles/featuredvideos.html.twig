@@ -33,7 +33,7 @@
                     {% set height = particle.height|default('300')|number_format %}
                     {% set titleheight = particle.titleheight|default('140')|number_format %}
                     <div style="min-height:{{ height + titleheight }}px;">
-                        <div class="g-featuredvideos-carousel-image-container" style="background-image: url({{ url(item.image)|e }}); min-height:{{ height }}px;">
+                        <div class="g-featuredvideos-carousel-image-container" style="background-image: url({{ url(item.image)|css_url|e }}); min-height:{{ height|css_value }}px;">
                             <a href="{{ url(item.link)|e }}" {% if item.linktarget is not same as('modal') %}target="{{ item.linktarget|default('_blank') }}"{% else %}data-rel="lightcase"{% endif %}></a>
                             <i class="fa fa-youtube-play video-icon" aria-hidden="true"></i>
 

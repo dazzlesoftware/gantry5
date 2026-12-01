@@ -59,7 +59,7 @@ final class TwigExtensionTest extends IntegrationTestCase
         self::assertEqualsCanonicalizing([
             'html', 'url', 'trans_key', 'substr', 'trans', 'repeat', 'values', 'base64', 'imagesize', 'truncate_text',
             'attribute_array', 'fieldName', 'json_decode', 'truncate_html', 'markdown', 'nicetime', 'string', 'int',
-            'bool', 'float', 'array',
+            'bool', 'float', 'array', 'css_value', 'css_url', 'js_value',
         ], $filters);
         self::assertEqualsCanonicalizing([
             'nested', 'parse_assets', 'colorContrast', 'get_cookie', 'preg_match', 'imagesize', 'is_selected', 'url',
@@ -117,6 +117,87 @@ final class TwigExtensionTest extends IntegrationTestCase
         self::assertSame(0.0, $extension->floatFilter('abc'));
         self::assertFalse($extension->boolFilter([]));
         self::assertSame(['k' => 'v'], $extension->arrayFilter((object) ['k' => 'v']));
+    }
+
+    public function testCssValueFilter(): void
+    {
+        $extension = $this->extension();
+
+        // Normal values are kept as they are.
+        foreach ([
+            '#fff', '#3366FF', 'red', 'transparent', 'inherit', '12px', '1.5rem', '-2em', '50%', '70vh', '0', '400',
+            'rgba(0, 0, 0, .35)', 'rgb(255 255 255 / 50%)', 'hsl(210, 50%, 40%)', 'calc(100% - 2rem)', 'var(--g-accent)',
+            'linear-gradient(to right, #fff 0%, rgba(0,0,0,.5) 100%)', '8px 22px', 'bold', 'Open Sans, sans-serif',
+            'center center', 'cover', 'red !important', '1/1', '2 * 3', 'Noto Sans JP',
+        ] as $value) {
+            self::assertSame($value, $extension->cssValueFilter($value), $value);
+        }
+        self::assertSame('12', $extension->cssValueFilter(12));
+        self::assertSame('1.5', $extension->cssValueFilter(1.5));
+        self::assertSame('', $extension->cssValueFilter(null));
+        self::assertSame('', $extension->cssValueFilter(['red']));
+
+        // Values that end the declaration or the rule, load resources or run code are dropped.
+        foreach ([
+            'red;background:url(x)', 'red}body{display:none', '}body{', 'red;', '</style><script>alert(1)</script>',
+            '"red"', "'red'", 'red\\', 'url(https://example.com/x.png)', 'URL (x)', 'expression(alert(1))',
+            'image-set(x 1x)', '-webkit-image-set(x 1x)', 'red /* comment', 'a */ b', '@import x', 'a:b',
+            'javascript:alert(1)', 'a&b', 'a=b', "red\nblue", 'attr(title)',
+        ] as $value) {
+            self::assertSame('', $extension->cssValueFilter($value), $value);
+        }
+
+        // In templates: style attributes and <style> elements (auto-escaping on).
+        self::assertSame('<p style="color: #fff">', $this->render('<p style="color: {{ c|css_value }}">', ['c' => '#fff']));
+        self::assertSame('<p style="color: ">', $this->render('<p style="color: {{ c|css_value }}">', ['c' => 'red;background:url(x)']));
+        self::assertSame('<style>.a{color:rgba(0,0,0,.5)}</style>', $this->render('<style>.a{color:{{ c|default("#000")|css_value }}}</style>', ['c' => 'rgba(0,0,0,.5)']));
+        self::assertSame('<style>.a{color:}</style>', $this->render('<style>.a{color:{{ c|css_value }}}</style>', ['c' => '}body{x:y']));
+    }
+
+    public function testCssUrlFilter(): void
+    {
+        $extension = $this->extension();
+        foreach (['/images/a.jpg', 'https://example.com/a.png?w=10&h=20#x', 'data:image/png;base64,iVBORw0K=', '', 'é.jpg'] as $url) {
+            self::assertSame($url, $extension->cssUrlFilter($url), 'Normal URLs are kept.');
+        }
+        self::assertSame('/a%20b%28c%29.jpg', $extension->cssUrlFilter('/a b(c).jpg'));
+        self::assertSame('x%22%27%29;color:red%7Db%7B', $extension->cssUrlFilter('x"\');color:red}b{'));
+        self::assertSame('x%5C%3C/style%3E%0A', $extension->cssUrlFilter("x\\</style>\n"));
+        self::assertSame('', $extension->cssUrlFilter(null));
+        self::assertSame('', $extension->cssUrlFilter(['x']));
+
+        // Inside url(), quoted or not: the value cannot end the URL.
+        self::assertSame("<p style=\"background:url('a%27%29;x:y.jpg')\">", $this->render("<p style=\"background:url('{{ u|css_url }}')\">", ['u' => "a');x:y.jpg"]));
+        self::assertSame('<p style="background:url(/a.jpg?x=1&amp;y=2)">', $this->render('<p style="background:url({{ u|css_url }})">', ['u' => '/a.jpg?x=1&y=2']), 'Escaped for HTML after.');
+    }
+
+    public function testJsValueFilter(): void
+    {
+        $extension = $this->extension();
+        self::assertSame('5000', $extension->jsValueFilter('5000'));
+        self::assertSame('5000', $extension->jsValueFilter(5000));
+        self::assertSame('0.5', $extension->jsValueFilter('0.5'));
+        self::assertSame('-1.5', $extension->jsValueFilter(-1.5));
+        self::assertSame('1e3', $extension->jsValueFilter(' 1e3 '));
+        self::assertSame('true', $extension->jsValueFilter(true));
+        self::assertSame('false', $extension->jsValueFilter(false));
+        self::assertSame('true', $extension->jsValueFilter('true'));
+        self::assertSame('false', $extension->jsValueFilter('false'));
+        self::assertSame('null', $extension->jsValueFilter(null));
+        self::assertSame('null', $extension->jsValueFilter(INF));
+        self::assertSame('"slide"', $extension->jsValueFilter('slide'));
+        self::assertSame('""', $extension->jsValueFilter(''));
+        // Anything else is a string literal that cannot end itself, the script or an attribute.
+        self::assertSame('"1;alert(1)"', $extension->jsValueFilter('1;alert(1)'));
+        self::assertSame('"\u0027;x()//\u0022\\\\"', $extension->jsValueFilter('\';x()//"\\'));
+        self::assertSame('"\u003C/script\u003E\u003Cb\u003E \u0026amp;"', $extension->jsValueFilter('</script><b> &amp;'));
+        self::assertSame('"é\u2028"', $extension->jsValueFilter("é\u{2028}"));
+        self::assertSame('{"a":[1,"\u003C"]}', $extension->jsValueFilter(['a' => [1, '<']]));
+
+        // Safe for HTML: not escaped again, in <script> and in on* attributes.
+        self::assertSame('<script>var a = {"x":1}, b = "a\u0027b";</script>', $this->render('<script>var a = {{ a|js_value }}, b = {{ b|js_value }};</script>', ['a' => ['x' => 1], 'b' => "a'b"]));
+        // In attributes, the string delimiters need HTML escaping (TemplateCodeContextEscapingTest requires it).
+        self::assertSame('<a onclick="go(&quot;x&#x5C;u0022&quot;)">', $this->render('<a onclick="go({{ b|js_value|e(\'html_attr\') }})">', ['b' => 'x"']));
     }
 
     public function testStringFilters(): void

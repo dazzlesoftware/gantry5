@@ -17,7 +17,7 @@
                 {% for item in particle.cases %}
                     {% set case_index = loop.index %}
 
-                    <div class="g-photocollage-grid-item {{ item.width|default('') }} {{ item.height|default('') }}" data-groups='["{{ case_index }}"]' style="padding: {{ particle.spacing|default('0.8%') }};">
+                    <div class="g-photocollage-grid-item {{ item.width|default('') }} {{ item.height|default('') }}" data-groups='["{{ case_index }}"]' style="padding: {{ particle.spacing|default('0.8%')|css_value }};">
                         {% if item.image %}
                             <div class="image-wrapper">
                                 <a href="{{ url(item.image)|e }}" data-rel="lightcase:myCollection" title="{{ item.title }}"></a>

@@ -23,9 +23,9 @@
 		</div>
 
 
-        <div id="g-newsslider-scrollbar-{{ id }}" class="g-newsslider-scrollbar" style="height: {{ particle.height|default('500px') }} !important;">
+        <div id="g-newsslider-scrollbar-{{ id }}" class="g-newsslider-scrollbar" style="height: {{ particle.height|default('500px')|css_value }} !important;">
             <div class="scrollbar"><div class="track"><div class="thumb"><div class="end"></div></div></div></div>
-            <div class="viewport" style="height: {{ particle.height|default('500px') }};">
+            <div class="viewport" style="height: {{ particle.height|default('500px')|css_value }};">
                  <div class="overview">
 					<ul class="g-newsslider-headlines news-headlines">
 					    {% for item in particle.items %}

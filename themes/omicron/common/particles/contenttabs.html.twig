@@ -21,7 +21,7 @@
 
                 </ul>
 
-                <ul class="g-contenttabs-content-wrapper-container" style="min-height: {{ particle.minheight|default('600px') }}">
+                <ul class="g-contenttabs-content-wrapper-container" style="min-height: {{ particle.minheight|default('600px')|css_value }}">
 
                     {% for item in particle.items %}
                         <li class="g-contenttabs-tab-wrapper">

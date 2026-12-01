@@ -4,9 +4,9 @@
 <link rel="stylesheet" type="text/css" href="genesis-theme://css/swiper.min.css"/>
 
 <style>
-    @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem') }}) {
+    @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem')|css_value }}) {
         #{{ id }} .g-slideshow-slider {
-            height: {{ particle.heightMobile|default('500px') }} !important;
+            height: {{ particle.heightMobile|default('500px')|css_value }} !important;
         }
     }
 </style>
@@ -15,10 +15,10 @@
 {% block particle %}
 	<div class="g-slideshow-mask">
 		<div id="{{ id }}" class="g-slideshow swiper-container {{ particle.class|e }}" data-slideshow-id="{{ id }}" data-slideshow-effect="{{ particle.effect }}" data-slideshow-autoplay="{% if particle.autoplay == "enabled" %}true{% else %}false{% endif %}" data-slideshow-loop="{% if particle.loop == "enabled" %}true{% else %}false{% endif %}" data-slideshow-timeout="{{ particle.autoplayTimeout }}" data-slideshow-speed="{{ particle.speed }}" data-slideshow-touchmove="{% if particle.touchmove == "enabled" %}true{% else %}false{% endif %}"  data-slideshow-mobile-breakpoint="{{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem') }}" {% if genesis.page.direction == 'rtl' %} dir="rtl" {% endif %}>
-			<div class="g-slideshow-slider swiper-wrapper" style="height: {{ particle.height|default('60vh') }};">
+			<div class="g-slideshow-slider swiper-wrapper" style="height: {{ particle.height|default('60vh')|css_value }};">
 				{% if not particle.source or particle.source == 'particle' %}
 					{% for item in particle.items %}
-						<div class="swiper-slide {{ item.class|e }}" style="background-image: url({{ url(item.image)|e }}); background-position: {{ item.bg_horizontal|default('center') }} {{ item.bg_vertical|default('center') }}">
+						<div class="swiper-slide {{ item.class|e }}" style="background-image: url({{ url(item.image)|css_url|e }}); background-position: {{ item.bg_horizontal|default('center')|css_value }} {{ item.bg_vertical|default('center')|css_value }}">
 
 						<div class="g-slideshow-overlay"></div>
 

@@ -9,7 +9,7 @@
         id="{{ tabs_id|e }}"
         class="g-dynamic-tabs g-tabs-{{ particle.navposition|default('top')|e }} g-tabs-transition-{{ particle.transition|default('fade')|e }} {{ particle.class|e }}"
         data-dynamic-tabs
-        style="--g-tabs-nav-width:{{ particle.navwidth|default(25)|e('html_attr') }}%;--g-tabs-gap:{{ particle.gap|default(8)|e('html_attr') }}px;--g-tabs-color:{{ particle.navcolor|default('#333333')|e('html_attr') }};--g-tabs-active-color:{{ particle.activecolor|default('#ffffff')|e('html_attr') }};--g-tabs-active-bg:{{ particle.activebackground|default('#3366ff')|e('html_attr') }};--g-tabs-content-bg:{{ particle.contentbackground|default('transparent')|e('html_attr') }};--g-tabs-content-padding:{{ particle.contentpadding|default('1.5rem')|e('html_attr') }};"
+        style="--g-tabs-nav-width:{{ particle.navwidth|default(25)|css_value|e('html_attr') }}%;--g-tabs-gap:{{ particle.gap|default(8)|css_value|e('html_attr') }}px;--g-tabs-color:{{ particle.navcolor|default('#333333')|css_value|e('html_attr') }};--g-tabs-active-color:{{ particle.activecolor|default('#ffffff')|css_value|e('html_attr') }};--g-tabs-active-bg:{{ particle.activebackground|default('#3366ff')|css_value|e('html_attr') }};--g-tabs-content-bg:{{ particle.contentbackground|default('transparent')|css_value|e('html_attr') }};--g-tabs-content-padding:{{ particle.contentpadding|default('1.5rem')|css_value|e('html_attr') }};"
     >
         {% if particle.title %}<h3 class="g-title">{{ particle.title|raw }}</h3>{% endif %}
         <div class="g-dynamic-tabs-layout">

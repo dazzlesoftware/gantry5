@@ -7,7 +7,7 @@
   <div class="g-aetheriablock {{ particle.class|e }}">
     
     <div class="row">
-      <div class="col g-aetheriablock-item g-aetheriablock-item-1 col-{{ particle.left|default(4)|e }}" style="background-image: url('{{ url(particle.image1)|e }}');">
+      <div class="col g-aetheriablock-item g-aetheriablock-item-1 col-{{ particle.left|default(4)|e }}" style="background-image: url('{{ url(particle.image1)|css_url|e }}');">
         <div class="genesis-content">
           <div class="g-aetheriablock-content">
             <div class="g-tag"><a href="{{ particle.link1|e }}">{{ particle.title1|e }}</a></div>
@@ -30,7 +30,7 @@
       
       <div class="col g-aetheriablock-item col-{{ particle.right|default(8)|e }}">
         <div class="row">
-          <div class="col g-aetheriablock-item g-aetheriablock-item-2" style="background-image: url('{{ url(particle.image2)|e }}');">
+          <div class="col g-aetheriablock-item g-aetheriablock-item-2" style="background-image: url('{{ url(particle.image2)|css_url|e }}');">
             <div class="genesis-content">
               <div class="g-aetheriablock-content">
                 <h2 class="g-larger"><a href="{{ particle.link2|e }}">{{ particle.title2|e }}</a></h2>
@@ -60,7 +60,7 @@
               </div>    
             </div>
           </div>
-          <div class="col g-aetheriablock-item g-aetheriablock-item-4" style="background-image: url('{{ url(particle.image4)|e }}');">
+          <div class="col g-aetheriablock-item g-aetheriablock-item-4" style="background-image: url('{{ url(particle.image4)|css_url|e }}');">
             <div class="genesis-content">
               <div class="g-aetheriablock-content">
                 {% if particle.listgriditems4 %}

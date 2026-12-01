@@ -1,0 +1,7 @@
+# Twig output inside <script>, <style>, style="..." or on*="..." that is not escaped for JavaScript
+# or CSS, on purpose (TemplateCodeContextEscapingTest). The list may only shrink: the test fails for
+# new findings and for entries that are no longer found.
+# <path> | <context> | {{ <expression> }} | <reason>
+engines/common/genesis-core/particles/gmap.html.twig | script | {{ particle.styles|replace({'</': '<\\/'})|raw }} | Map styles JSON (textarea code field) in a <script type="application/json"> data block: not executed, read with JSON.parse(); "</" is escaped so it cannot close the element.
+themes/krypton/common/particles/chartist.html.twig | script | {{ particle.labelsData|raw }} | Chart labels as a JavaScript array literal (textarea code field, e.g. 'Mon', 'Tue'): code by design, like custom JS fields.
+themes/krypton/common/particles/chartist.html.twig | script | {{ particle.seriesData|raw }} | Chart series as JavaScript array literals (textarea code field, e.g. [1, 2], [3, 4]): code by design, like custom JS fields.

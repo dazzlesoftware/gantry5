@@ -15,7 +15,7 @@
   {% set heading = particle.heading in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] ? particle.heading : 'h3' %}
   {% set profile_name = feed.username|default(particle.profile)|default('') %}
   {% set profile_link = particle.profilelink ?: (profile_name ? 'https://www.instagram.com/' ~ profile_name ~ '/' : '') %}
-  <section class="g-instagram-gallery g-instagram-{{ particle.layout|default('grid')|e }} g-instagram-ratio-{{ particle.ratio|default('square')|e }} {{ particle.class|e }}" style="--gigallery-cols:{{ particle.columns|default(4)|e('html_attr') }};--gigallery-tablet:{{ particle.tabletcolumns|default(3)|e('html_attr') }};--gigallery-mobile:{{ particle.mobilecolumns|default(2)|e('html_attr') }};--gigallery-gap:{{ particle.gap|default(10)|e('html_attr') }}px;--gigallery-overlay:{{ particle.overlay|default('rgba(0,0,0,.55)')|e('html_attr') }};">
+  <section class="g-instagram-gallery g-instagram-{{ particle.layout|default('grid')|e }} g-instagram-ratio-{{ particle.ratio|default('square')|e }} {{ particle.class|e }}" style="--gigallery-cols:{{ particle.columns|default(4)|css_value|e('html_attr') }};--gigallery-tablet:{{ particle.tabletcolumns|default(3)|css_value|e('html_attr') }};--gigallery-mobile:{{ particle.mobilecolumns|default(2)|css_value|e('html_attr') }};--gigallery-gap:{{ particle.gap|default(10)|css_value|e('html_attr') }}px;--gigallery-overlay:{{ particle.overlay|default('rgba(0,0,0,.55)')|css_value|e('html_attr') }};">
     {% if particle.title %}
       <{{ heading }} class="g-title text-{{ particle.titlealignment|default('center')|e }}">
         {{ particle.title|raw }}

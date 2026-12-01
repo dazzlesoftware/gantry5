@@ -45,7 +45,7 @@
     {% endif %}
 
     {% set height = particle.height|default('600')|number_format %}
-        <div class="g-slider-carousel-image-container" style="background-image: url({{ url(article_image)|e }}); min-height:{{ height }}px;">
+        <div class="g-slider-carousel-image-container" style="background-image: url({{ url(article_image)|css_url|e }}); min-height:{{ height|css_value }}px;">
 
             {% if display.link.enabled %}
                 <a href="{{ url(article.route)|e }}" {% if display.link.target is not same as('modal') %}target="{{ display.link.target|default('_blank') }}"{% else %}data-rel="lightcase"{% endif %}>

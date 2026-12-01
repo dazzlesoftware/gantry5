@@ -92,6 +92,11 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
             new TwigFilter('bool', [$this, 'boolFilter']),
             new TwigFilter('float', [$this, 'floatFilter'], ['is_safe' => ['all']]),
             new TwigFilter('array', [$this, 'arrayFilter']),
+
+            // Values printed into <script>, <style>, style="..." and on*="..." (see the methods).
+            new TwigFilter('css_value', [$this, 'cssValueFilter']),
+            new TwigFilter('css_url', [$this, 'cssUrlFilter']),
+            new TwigFilter('js_value', [$this, 'jsValueFilter'], ['is_safe' => ['html', 'js']]),
         ]);
         //}
 
@@ -433,6 +438,94 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
     public function floatFilter(mixed $input): float
     {
         return (float) $input;
+    }
+
+    /**
+     * A CSS value (a colour, a length, a number, a keyword, a gradient, calc() or var()) for
+     * <style> or a style attribute: returned as it is when it only has the characters such values
+     * need, an empty string otherwise.
+     *
+     * HTML escaping does not stop a value from ending the declaration or the rule
+     * ("red;background:url(...)", "}body{...}"), and |e('css') breaks normal values (#fff).
+     * Rejected: ; { } < > " ' \ : @ & = and other punctuation, comments, url(), expression().
+     * Use css_url for URLs.
+     *
+     * @param mixed $input
+     * @return string
+     */
+    public function cssValueFilter(mixed $input): string
+    {
+        if (!is_scalar($input) && !$input instanceof \Stringable) {
+            return '';
+        }
+
+        $value = (string) $input;
+        if (!preg_match('/^[\p{L}\p{N} \t#%.,+\-\/*()!_]*$/u', $value)
+            || preg_match('#/\*|\*/|\b(?:url|expression|image|image-set|element|src|attr)\s*\(#i', $value)
+        ) {
+            return '';
+        }
+
+        return $value;
+    }
+
+    /**
+     * A URL for CSS url(), quoted or not: characters that end the URL, the string or the
+     * element (quotes, parentheses, backslash, whitespace, control characters, < > { }) are
+     * percent-encoded. Normal URLs are returned unchanged.
+     *
+     * @param mixed $input
+     * @return string
+     */
+    public function cssUrlFilter(mixed $input): string
+    {
+        if (!is_scalar($input) && !$input instanceof \Stringable) {
+            return '';
+        }
+
+        return (string) preg_replace_callback(
+            '/[\x00-\x20"\'()\\\\<>{}\x7f]/',
+            static fn (array $match): string => sprintf('%%%02X', ord($match[0])),
+            (string) $input
+        );
+    }
+
+    /**
+     * A value printed into JavaScript as a literal (not inside quotes): booleans, numbers and
+     * numeric strings as they are, "true", "false" and "null" as they are, anything else as a
+     * quoted JSON string (arrays as JSON). The output has no < > & ' characters and no " other
+     * than the delimiters of strings: it is not escaped again inside <script>; inside an
+     * on*="..." attribute, escape it for the attribute (|js_value|e('html_attr')).
+     *
+     * @param mixed $input
+     * @return string
+     */
+    public function jsValueFilter(mixed $input): string
+    {
+        if ($input === null) {
+            return 'null';
+        }
+        if (is_bool($input)) {
+            return $input ? 'true' : 'false';
+        }
+        if (is_int($input) || (is_float($input) && is_finite($input))) {
+            return (string) $input;
+        }
+        if (is_string($input) || $input instanceof \Stringable) {
+            $input = (string) $input;
+            $trimmed = trim($input);
+            if (is_numeric($trimmed) || in_array($trimmed, ['true', 'false', 'null'], true)) {
+                return $trimmed;
+            }
+        }
+        if (!is_string($input) && !is_array($input) && !$input instanceof \JsonSerializable) {
+            return 'null';
+        }
+
+        $flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+            | JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR;
+
+        return (string) json_encode($input, $flags);
     }
 
     /**

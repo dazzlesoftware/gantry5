@@ -20,7 +20,7 @@ data-swiper-mobile-breakpoint="{{ genesis.config.get('styles.breakpoints.large-m
 
 		<div class="g-comments-carousel swiper-wrapper">
 			{% for item in particle.items %}
-				<div class="swiper-slide" style="background-image: url('{{ url(item.image) }}');">
+				<div class="swiper-slide" style="background-image: url('{{ url(item.image)|css_url }}');">
 					<div class="slide">
 						<div class="g-comments-carousel-content-wrapper">
 						<p>{{ item.content }}</p>

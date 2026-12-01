@@ -45,7 +45,7 @@
     {% endif %}
 
     <div>
-        <div class="g-slideshow-carousel-image-container" style="background-image: url({{ url(article_image)|e }}); min-height:{{ particle.height|default('65vh') }};">
+        <div class="g-slideshow-carousel-image-container" style="background-image: url({{ url(article_image)|css_url|e }}); min-height:{{ particle.height|default('65vh')|css_value }};">
             <div class="g-slideshow-carousel-content-wrapper">
             {% for item in categories %}
                     <h5 class="g-slideshow-carousel-small-title ">{{ item.title }}</h5>

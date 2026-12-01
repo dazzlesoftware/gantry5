@@ -17,7 +17,7 @@
         aria-valuemax="100"
         aria-label="{{ item.title|default('')|e('html_attr') }}"
         data-progressbar-target="{{ progress|e('html_attr') }}"
-        style="width:0;--gpb-bar-color:{{ customcolor|e('html_attr') }};--gpb-bar-text:{{ textcolor|e('html_attr') }};{% if stripedcustom %}--gpb-stripe-color:{{ stripedcolor|e('html_attr') }};{% endif %}"
+        style="width:0;--gpb-bar-color:{{ customcolor|css_value|e('html_attr') }};--gpb-bar-text:{{ textcolor|css_value|e('html_attr') }};{% if stripedcustom %}--gpb-stripe-color:{{ stripedcolor|css_value|e('html_attr') }};{% endif %}"
     >{% if showpercentage == 'enable' %}{{ progress|e }}%{% endif %}</div>
 {% endmacro %}
 
@@ -34,7 +34,7 @@
         data-animate="{{ particle.animate|default('enable')|e('html_attr') }}"
         data-duration="{{ particle.duration|default(1000)|e('html_attr') }}"
         data-progressbar-label-font="{{ particle.labelfont|default('')|e('html_attr') }}"
-        style="--gpb-height:{{ particle.height|default(24)|e('html_attr') }}px;--gpb-track:{{ particle.trackcolor|default('#e9ecef')|e('html_attr') }};--gpb-label-color:{{ particle.labelcolor|default('#222222')|e('html_attr') }};--gpb-label-size:{{ particle.labelfontsize|default(14)|e('html_attr') }}px;"
+        style="--gpb-height:{{ particle.height|default(24)|css_value|e('html_attr') }}px;--gpb-track:{{ particle.trackcolor|default('#e9ecef')|css_value|e('html_attr') }};--gpb-label-color:{{ particle.labelcolor|default('#222222')|css_value|e('html_attr') }};--gpb-label-size:{{ particle.labelfontsize|default(14)|css_value|e('html_attr') }}px;"
     >
         {% if particle.title %}<h3 class="g-title">{{ particle.title|raw }}</h3>{% endif %}
 

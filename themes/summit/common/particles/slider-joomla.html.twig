@@ -79,7 +79,7 @@
             {% endif %}
 
         </div>
-        <div class="g-slider-slides-image" style="background-image: url({{ url(article_image)|e }});"></div>
+        <div class="g-slider-slides-image" style="background-image: url({{ url(article_image)|css_url|e }});"></div>
     </div>
 {% endfor %}
 </div>
@@ -109,7 +109,7 @@
             {% endif %}
 
             <div>
-                <div class="g-slider-carousel-image-container" style="background-image: url({{ url(article_image)|e }});"></div>
+                <div class="g-slider-carousel-image-container" style="background-image: url({{ url(article_image)|css_url|e }});"></div>
                 {% if display.title.enabled and article.title %}
                     <div class="g-slider-carousel-title">
                         {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}

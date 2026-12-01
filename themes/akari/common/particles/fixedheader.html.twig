@@ -3,20 +3,20 @@
 {% block stylesheets %}
 <style>
 .headroom-bg-section + section, .headroom-bg-section + header {
-    padding-top: {{ particle.padding|default('150') }}px !important;
+    padding-top: {{ particle.padding|default('150')|css_value }}px !important;
 }
 
 {% if particle.mobile == "enabled" %}
-@media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('48rem') }}) {
+@media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('48rem')|css_value }}) {
     .headroom-bg-section + section, .headroom-bg-section + header {
-        padding-top: {{ particle.mobilepadding|default('150') }}px !important;
+        padding-top: {{ particle.mobilepadding|default('150')|css_value }}px !important;
     }
 }
 {% endif %}
 
 {% if particle.pinnedbg == 'custom' %}
-{{ particle.section|default('#g-navigation') }} {
-    background-color: {{ particle.custombg }} !important;
+{{ particle.section|default('#g-navigation')|css_value }} {
+    background-color: {{ particle.custombg|css_value }} !important;
 }
 {% endif %}
 </style>
@@ -26,10 +26,10 @@
     {% do genesis.document.addScript(url('genesis-assets://js/headroom.min.js')) %}
     <script>
         // User Section
-        var myElement = document.querySelector("{{ particle.section|default('#g-navigation') }}");
+        var myElement = document.querySelector("{{ particle.section|default('#g-navigation')|e('js') }}");
         var headroom  = new Headroom(myElement, {
-            "offset": {{ particle.offset|default(0) }},
-            "tolerance": {{ particle.tolerance|default(0) }},
+            "offset": {{ particle.offset|default(0)|js_value }},
+            "tolerance": {{ particle.tolerance|default(0)|js_value }},
             // Custom CSS Classes
             classes : {
                 // when element is initialised
@@ -52,7 +52,7 @@
         {% if particle.mobile == "enabled" %}
             {% if particle.autohide == 'enabled' %}
             const offcanvasToggle = document.querySelector('.g-offcanvas-toggle');
-                const offcanvasTarget = document.querySelector('{{ particle.section|default("#g-navigation") }}');
+                const offcanvasTarget = document.querySelector('{{ particle.section|default("#g-navigation")|e('js') }}');
                 if (offcanvasToggle && offcanvasTarget) offcanvasTarget.prepend(offcanvasToggle);
             {% else %}
                 document.body.classList.add("toggle-fixed");

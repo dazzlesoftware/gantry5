@@ -34,7 +34,7 @@
                 {% for item in particle.items %}
                     <div class="item g-swipercarousel-features-index-{{ loop.index }}">
                         {% if item.image %}
-                            <div class="g-swipercarousel-item-image" style="background-image: url({{ url(item.image) }})">
+                            <div class="g-swipercarousel-item-image" style="background-image: url({{ url(item.image)|css_url }})">
                             </div>
                         {% endif %}
 

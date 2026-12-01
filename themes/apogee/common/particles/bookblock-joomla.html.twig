@@ -45,7 +45,7 @@
     {% endif %}
 
     <div class="bb-item">
-        <div class="bb-custom-firstpage" style="height: {{ particle.height|e }}px;">
+        <div class="bb-custom-firstpage" style="height: {{ particle.height|css_value|e }}px;">
             {% if display.categories.enabled and categories %}
                 <span class="bb-item-category">
                     {% for category in categories %}
@@ -87,7 +87,7 @@
             {% endif %}
         </div>
 
-        <div class="bb-custom-side" style="height: {{ particle.height|e }}px;">
+        <div class="bb-custom-side" style="height: {{ particle.height|css_value|e }}px;">
             <div class="bb-sideimage">
                 {% if display.image.enabled %}
                     <img src="{{ url(article_image)|e }}" alt="{{ article.title }}"/>

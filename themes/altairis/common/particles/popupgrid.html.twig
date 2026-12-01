@@ -7,7 +7,7 @@
 
   <div class="g-popupgrid" popupgrid-id="{{ id }}">
     {% for item in particle.items %}
-      <div class="g-popupgrid-item  {{ item.animations|default('g-zoom')|e }}" data-size="{{ item.datasize|e }}" style="width: {{ item.width|default('393px') }};">
+      <div class="g-popupgrid-item  {{ item.animations|default('g-zoom')|e }}" data-size="{{ item.datasize|e }}" style="width: {{ item.width|default('393px')|css_value }};">
         <div data-src="{{ url(item.img) }}" class="g-popupgrid-item-img-wrap">
           <img class="g-popupgrid-item-img-wrap-img" src="{{ url(item.img) }}" alt="{{ item.title|e }}" />
           {% if item.previewicon %}<div class="g-popupgrid-description-preview-icon {{ item.overlay|e }}"><span class="{{ item.previewicon|e }}"></span></div>{% endif %}

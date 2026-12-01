@@ -43,7 +43,7 @@
             {% for item in items %}
                 <div>
                     {% if particle.jintroimage == 'enabled' and item.images.image_intro %}
-                        <div class="image" style="background-image: url('{{ url(item.images.image_intro)|e }}');">
+                        <div class="image" style="background-image: url('{{ url(item.images.image_intro)|css_url|e }}');">
                             <img src="{{ url(item.images.image_intro)|e }}" alt="{{ item.title|e }}" />
                         </div>
                     {% endif %}

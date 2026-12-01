@@ -4,12 +4,12 @@
     <div class="g-slideshow-wrapper">
         <style scoped>
             #{{ id }} .g-slideshow-slider {
-                height: {{ particle.height|default('85vh') }};
+                height: {{ particle.height|default('85vh')|css_value }};
             }
 
-            @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem') }}) {
+            @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem')|css_value }}) {
                 #{{ id }} .g-slideshow-slider {
-                    height: {{ particle.heightMobile|default('500px') }} !important;
+                    height: {{ particle.heightMobile|default('500px')|css_value }} !important;
                 }
             }
         </style>
@@ -21,7 +21,7 @@
                         <div class="swiper-slide {{ item.class|e }}">
                             <div class="slide">
                                 <div class="slide-content">
-                                    <div class="content-background" style="background-image: url({{ url(item.image)|e }});"></div>
+                                    <div class="content-background" style="background-image: url({{ url(item.image)|css_url|e }});"></div>
 
                                     <div class="content-left">
                                         {% if item.main_title %}

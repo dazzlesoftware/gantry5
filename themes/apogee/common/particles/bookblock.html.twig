@@ -1,7 +1,7 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
 {% block particle %}
-    <div class="{{ particle.class|e }} bb-main-wrapper" {% if particle.height %} style="height: {{ particle.height|e }}px;" {% endif %}>
+    <div class="{{ particle.class|e }} bb-main-wrapper" {% if particle.height %} style="height: {{ particle.height|css_value|e }}px;" {% endif %}>
         <div id="{{ id }}" data-bookblock-id="{{ id }}" data-bookblock-direction="{{ genesis.page.direction }}" data-bookblock-loop="{% if particle.loop == "enabled" %}true{% else %}false{% endif %}" class="bb-bookblock">
             {% if not particle.source or particle.source == 'particle' %}
                 {% for item in particle.items %}
@@ -10,7 +10,7 @@
                             <h2 class="g-title">{{ item.subject|raw }}</h2>
                         {% endif %}
 
-                        <div class="bb-custom-firstpage" style="height: {{ particle.height|e }}px;">
+                        <div class="bb-custom-firstpage" style="height: {{ particle.height|css_value|e }}px;">
                             {% if item.category %}
                                 <span class="bb-item-category">{{ item.category }}</span>
                             {% endif %}
@@ -43,7 +43,7 @@
                             </nav>
                         </div>
 
-                        <div class="bb-custom-side" style="height: {{ particle.height|e }}px;">
+                        <div class="bb-custom-side" style="height: {{ particle.height|css_value|e }}px;">
                             <div class="bb-sideimage">
                                 {% if item.image %}
                                     <img src="{{ url(item.image)|e }}" alt="{{ item.title|e }}"/>

@@ -5,29 +5,29 @@
 
 <style>
     #{{ id }} .slide, #{{ id }}-thumbs .swiper-slide:before {
-        background-color: {{ particle.overlaycolor|default('transparent') }} !important;
+        background-color: {{ particle.overlaycolor|default('transparent')|css_value }} !important;
     }
 
     #{{ id }}-thumbs {
-        height: {{ particle.thumbsHeight|default('15vh') }};
+        height: {{ particle.thumbsHeight|default('15vh')|css_value }};
     }
 
-    @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem') }}) {
+    @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem')|css_value }}) {
         #{{ id }} .g-swiper-slider {
-            height: {{ particle.heightMobile|default('500px') }} !important;
+            height: {{ particle.heightMobile|default('500px')|css_value }} !important;
         }
         
         #{{ id }}-thumbs {
-            height: {{ particle.thumbsMobileHeight|default('150px') }};
+            height: {{ particle.thumbsMobileHeight|default('150px')|css_value }};
         }
     }
 
     {% if not particle.source or particle.source == 'particle' %}
         {% for item in particle.items %}
             {% if item.imageMobile %}
-            @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem') }}) {
+            @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem')|css_value }}) {
                 #{{ id }} .swiper-slide[data-swiper-slide-index="{{ loop.index0 }}"] .swiper-bg {
-                    background-image: url({{ url(item.imageMobile)|e }}) !important;
+                    background-image: url({{ url(item.imageMobile)|css_url|e }}) !important;
                 }
             }
             {% endif %}
@@ -63,9 +63,9 @@ data-swiper-mobile-breakpoint="{{ genesis.config.get('styles.breakpoints.large-m
     {% if not particle.source or particle.source == 'particle' %}
         <div id="{{ id }}" class="g-swiper swiper-container {{ particle.class|e }}" data-swiper-id="{{ id }}" {{ swiper_settings }} {{ swiper_slides }} {{ swiper_thumbs }} {{ swiper_breakpoints }} {% if genesis.page.direction == 'rtl' %}dir="rtl"{% endif %}>
 
-            <div class="g-swiper-slider swiper-wrapper" style="height: {{ particle.height|default('70vh') }};">
+            <div class="g-swiper-slider swiper-wrapper" style="height: {{ particle.height|default('70vh')|css_value }};">
                 {% for item in particle.items %}
-                    <div class="swiper-slide {{ item.class|e }}"{% if item.bgcolor %} style="background-color: {{ item.bgcolor|default('transparent') }};"{% endif %}>
+                    <div class="swiper-slide {{ item.class|e }}"{% if item.bgcolor %} style="background-color: {{ item.bgcolor|default('transparent')|css_value }};"{% endif %}>
                         {% if particle.slides_linkable == "enabled" %}
                             {% if item.video %}
                                 <a href="{{ item.button_link }}" target="{{ item.linktarget|default('_self') }}">
@@ -88,7 +88,7 @@ data-swiper-mobile-breakpoint="{{ genesis.config.get('styles.breakpoints.large-m
                                     <img src="{{ url(item.image)|e }}" />
                                 {% endif %}
                             {% else %}    
-                                <div class="swiper-bg{% if item.kb %} {{ item.kb }}{% endif %}" style="background-image: url({{ url(item.image)|e }});{% if item.kb %}animation-duration: {{ item.duration|default('7000') }}ms;{% endif %}"></div>
+                                <div class="swiper-bg{% if item.kb %} {{ item.kb }}{% endif %}" style="background-image: url({{ url(item.image)|css_url|e }});{% if item.kb %}animation-duration: {{ item.duration|default('7000')|css_value }}ms;{% endif %}"></div>
                             {% endif %}
                         {% endif %}
                         <div class="slide">
@@ -147,7 +147,7 @@ data-swiper-mobile-breakpoint="{{ genesis.config.get('styles.breakpoints.large-m
         <div id="{{ id }}-thumbs" class="g-swiper-thumbs swiper-container gallery-thumbs">
             <div class="swiper-wrapper">
                 {% for item in particle.items %}
-                    <div class="swiper-slide {{ item.thumbClass }}" style="{% if item.imageThumb %}background-image: url({{ url(item.imageThumb)|e }});{% elseif item.image %}background-image: url({{ url(item.image)|e }});{% endif %} background-color: {{ item.bgcolor|default('transparent') }};">
+                    <div class="swiper-slide {{ item.thumbClass }}" style="{% if item.imageThumb %}background-image: url({{ url(item.imageThumb)|css_url|e }});{% elseif item.image %}background-image: url({{ url(item.image)|css_url|e }});{% endif %} background-color: {{ item.bgcolor|default('transparent')|css_value }};">
                         {% if item.thumb_title %}
                             <div class="g-swiper-thumbs-title">
                                 <span>{{ item.thumb_title|raw }}</span>

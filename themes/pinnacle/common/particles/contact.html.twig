@@ -7,12 +7,12 @@
 	<div class="g-contact {{ particle.class|e }}">
 		{% set contactmap %}
 			{% for map in particle.maps %}
-			<div class="g-contact-map" style="background: url('{{ url(map.img)|e }}') no-repeat; min-height: {{ map.height|e }}">
+			<div class="g-contact-map" style="background: url('{{ url(map.img)|css_url|e }}') no-repeat; min-height: {{ map.height|css_value|e }}">
 				{% if map.overlay == 'enabled' %}
 				<div class="g-contact-map-overlay"></div>
 				{% endif %}
 				{% if map.marker == 'enabled' %}
-				<div class="g-contact-map-marker" style="top: {{ map.top|e }};left: {{ map.left|e }}">
+				<div class="g-contact-map-marker" style="top: {{ map.top|css_value|e }};left: {{ map.left|css_value|e }}">
 					<i class="{{ map.icon|e }}"></i>
 				</div>
 				{% endif %}

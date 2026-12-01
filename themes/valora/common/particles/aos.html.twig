@@ -11,11 +11,11 @@
 {% set init %}
 	NativeScrollAnimations.init({
 
-	duration: {{ particle.duration }},
-	once: {{ particle.once }},
-	delay: {{ particle.delay }},
-	easing: '{{ particle.easing }}',
-	offset: {{ particle.offset }}
+	duration: {{ particle.duration|js_value }},
+	once: {{ particle.once|js_value }},
+	delay: {{ particle.delay|js_value }},
+	easing: '{{ particle.easing|e('js') }}',
+	offset: {{ particle.offset|js_value }}
 
 	});
 {% endset %}

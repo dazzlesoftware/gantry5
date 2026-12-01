@@ -1,7 +1,7 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 {% block particle %}
   {% do genesis.load('bootstrap.5') %}
-  <div class="g-osm {{ particle.class|e }}" data-osm data-lat="{{ particle.latitude|default('51.505')|e('html_attr') }}" data-lng="{{ particle.longitude|default('-0.09')|e('html_attr') }}" data-zoom="{{ particle.zoom|default(13)|e }}" data-style="{{ particle.style|default('standard')|e }}" data-scroll="{{ particle.mousescroll|default('disable')|e }}" data-dragging="{{ particle.dragging|default('enable')|e }}" style="--gosm-height:{{ particle.height|default(400)|e('html_attr') }}px;--gosm-tablet-height:{{ particle.tabletheight|default(350)|e('html_attr') }}px;--gosm-mobile-height:{{ particle.mobileheight|default(300)|e('html_attr') }}px;--gosm-marker:{{ particle.markercolor|default('#e91e63')|e('html_attr') }};">
+  <div class="g-osm {{ particle.class|e }}" data-osm data-lat="{{ particle.latitude|default('51.505')|e('html_attr') }}" data-lng="{{ particle.longitude|default('-0.09')|e('html_attr') }}" data-zoom="{{ particle.zoom|default(13)|e }}" data-style="{{ particle.style|default('standard')|e }}" data-scroll="{{ particle.mousescroll|default('disable')|e }}" data-dragging="{{ particle.dragging|default('enable')|e }}" style="--gosm-height:{{ particle.height|default(400)|css_value|e('html_attr') }}px;--gosm-tablet-height:{{ particle.tabletheight|default(350)|css_value|e('html_attr') }}px;--gosm-mobile-height:{{ particle.mobileheight|default(300)|css_value|e('html_attr') }}px;--gosm-marker:{{ particle.markercolor|default('#e91e63')|css_value|e('html_attr') }};">
     <div class="g-osm-tiles">
     </div>
     <div class="g-osm-markers">

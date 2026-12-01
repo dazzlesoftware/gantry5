@@ -9,7 +9,7 @@
 {% macro getCustomWidth(item, menu, mode, dropdown_type, start_level) -%}
     {%- if (item.width|default('auto') != 'auto') and not (dropdown_type == 'fullwidth' and item.level > start_level) -%}
         {%- if mode == 'item' %} style="position: relative;"
-        {%- elseif mode == 'submenu' %} style="width:{{ item.width }};" data-g-item-width="{{ item.width }}"
+        {%- elseif mode == 'submenu' %} style="width:{{ item.width|css_value }};" data-g-item-width="{{ item.width }}"
         {%- endif %}
     {%- endif %}
 {%- endmacro %}

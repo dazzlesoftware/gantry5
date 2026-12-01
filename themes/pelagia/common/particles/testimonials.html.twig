@@ -31,7 +31,7 @@
                 {% endif %}
             </div>
 
-            <div class="swiper-wrapper testimonial-wrapper" style="height: {{ particle.height|default('700px') }};">
+            <div class="swiper-wrapper testimonial-wrapper" style="height: {{ particle.height|default('700px')|css_value }};">
 
                 {% if not particle.source or particle.source == 'particle' %}
                         {% for testimonial in particle.testimonial %}

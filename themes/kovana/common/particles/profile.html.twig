@@ -3,7 +3,7 @@
 {% block particle %}
     <div class="g-profile">
         <div class="g-profile-photo-wrapper">
-            <img src="{{ url(particle.image) }}" alt="{{ particle.title|e }}" style="max-height: {{ particle.max_height }};" />
+            <img src="{{ url(particle.image) }}" alt="{{ particle.title|e }}" style="max-height: {{ particle.max_height|css_value }};" />
         </div>
 
         <div class="g-profile-content-wrapper">

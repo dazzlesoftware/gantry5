@@ -37,7 +37,7 @@
                                         <div class="g-contenttabs-tag">
                                             <div class="g-contenttabs-content-tag">
                                                 <span class="g-contenttabs-content-tag-text">{{ tag.tag|raw }}</span>
-                                                <span class="g-contenttabs-content-subtag-dot g-contenttabs-content-subtag-dot-{{ tag.subtagdotaccent|default('accent1') }}" {% if tag.subtagdotcustom %}style="background-color: {{ tag.subtagdotcustom|e }}"{% endif %}></span>
+                                                <span class="g-contenttabs-content-subtag-dot g-contenttabs-content-subtag-dot-{{ tag.subtagdotaccent|default('accent1') }}" {% if tag.subtagdotcustom %}style="background-color: {{ tag.subtagdotcustom|css_value|e }}"{% endif %}></span>
                                                 <span class="g-contenttabs-content-subtag-text">{{ tag.subtagtext|raw }}</span>
                                             </div>
                                             <div class="g-contenttabs-content-text">

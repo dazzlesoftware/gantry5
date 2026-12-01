@@ -55,7 +55,7 @@
         {% endif %}
     {% endif %}
         {% set case_index = loop.index %}
-        <div class="g-photocollage-grid-item {{ article_image_alt }}" data-groups='["{{ case_index }}"]' style="padding: {{ particle.spacing|default('0.8%') }};">
+        <div class="g-photocollage-grid-item {{ article_image_alt }}" data-groups='["{{ case_index }}"]' style="padding: {{ particle.spacing|default('0.8%')|css_value }};">
             {% if article_image %}
                 <div class="image-wrapper">
                     <a href="{{ url(article_image)|e }}" data-rel="lightcase:myCollection" title="{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}"></a>

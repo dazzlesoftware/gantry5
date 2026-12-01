@@ -4,16 +4,16 @@
 
 {% set breakpoints %}
 #g-carousel-{{ id }} .g-carousel-image-wrapper {
-    min-height: {{ particle.height }};
+    min-height: {{ particle.height|css_value }};
 }
-@media only all and (max-width: {{ genesis.config.get('styles.breakpoints.desktop-container')|default('76rem') }}) and (min-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem') }}) {
+@media only all and (max-width: {{ genesis.config.get('styles.breakpoints.desktop-container')|default('76rem')|css_value }}) and (min-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem')|css_value }}) {
     #g-carousel-{{ id }} .g-carousel-image-wrapper {
-        min-height: {{ particle.tablet_height }};
+        min-height: {{ particle.tablet_height|css_value }};
     }
 }
-@media only all and (max-width: {{ genesis.config.get('styles.breakpoints.large-desktop-container')|default('88') }}) and (min-width: {{ genesis.config.get('styles.breakpoints.tablet-desktop')|default('76rem') }}) {
+@media only all and (max-width: {{ genesis.config.get('styles.breakpoints.large-desktop-container')|default('88')|css_value }}) and (min-width: {{ genesis.config.get('styles.breakpoints.tablet-desktop')|default('76rem')|css_value }}) {
     #g-carousel-{{ id }} .g-carousel-image-wrapper {
-        min-height: {{ particle.desktop_height }};
+        min-height: {{ particle.desktop_height|css_value }};
     }
 }
 {% endset %}
@@ -48,7 +48,7 @@
         data-centered="{{ particle.center|default('disabled')|e }}">
             {% if not particle.source or particle.source == 'particle' %}
                 {% for item in particle.items %}
-                    <div class="g-carousel-image-wrapper" style="background-image: url({{ url(item.image) }});">
+                    <div class="g-carousel-image-wrapper" style="background-image: url({{ url(item.image)|css_url }});">
                         {% if item.title %}
                            {% if item.link %}
                                 <a href="{{ item.link }}">

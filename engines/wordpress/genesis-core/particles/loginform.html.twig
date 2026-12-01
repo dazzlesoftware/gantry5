@@ -16,7 +16,7 @@
         <div
             class="g-loginform-title"
             data-loginform-title-font="{{ particle.titlefont|default('')|e('html_attr') }}"
-            style="--glogin-title-color:{{ particle.titlecolor|default('#222222')|e('html_attr') }};--glogin-title-size:{{ particle.titlefontsize|default(24)|e('html_attr') }}px;"
+            style="--glogin-title-color:{{ particle.titlecolor|default('#222222')|css_value|e('html_attr') }};--glogin-title-size:{{ particle.titlefontsize|default(24)|css_value|e('html_attr') }}px;"
         >{{ particle.title|raw }}</div>
     {% endif %}
 
@@ -25,7 +25,7 @@
         data-loginform-label-font="{{ particle.labelfont|default('')|e('html_attr') }}"
         data-loginform-link-font="{{ particle.linkfont|default('')|e('html_attr') }}"
         data-button-font="{{ particle.buttonfont|default('')|e('html_attr') }}"
-        style="--glogin-label-color:{{ particle.labelcolor|default('#222222')|e('html_attr') }};--glogin-label-size:{{ particle.labelfontsize|default(14)|e('html_attr') }}px;--glogin-link-color:{{ particle.linkcolor|default('#3366ff')|e('html_attr') }};--glogin-link-hover-color:{{ particle.linkhovercolor|default('#0037dd')|e('html_attr') }};--glogin-link-size:{{ particle.linkfontsize|default(14)|e('html_attr') }}px;--gbtn-size:{{ particle.buttonfontsize|default(16)|e('html_attr') }}px;--gbtn-weight:{{ particle.buttonweight|default('400')|e('html_attr') }};--gbtn-padding:{{ particle.buttonpadding|default('8px 22px')|e('html_attr') }};--gbtn-gap:8px;--gbtn-color:{{ particle.buttoncolor|default('#ffffff')|e('html_attr') }};--gbtn-bg:{{ particle.buttonbackground|default('#3366ff')|e('html_attr') }};--gbtn-border:{{ particle.buttonbordercolor|default('#3366ff')|e('html_attr') }};--gbtn-hover-color:{{ particle.buttonhovercolor|default('#ffffff')|e('html_attr') }};--gbtn-hover-bg:{{ particle.buttonhoverbackground|default('#0037dd')|e('html_attr') }};--gbtn-hover-border:{{ particle.buttonhoverbordercolor|default('#0037dd')|e('html_attr') }};"
+        style="--glogin-label-color:{{ particle.labelcolor|default('#222222')|css_value|e('html_attr') }};--glogin-label-size:{{ particle.labelfontsize|default(14)|css_value|e('html_attr') }}px;--glogin-link-color:{{ particle.linkcolor|default('#3366ff')|css_value|e('html_attr') }};--glogin-link-hover-color:{{ particle.linkhovercolor|default('#0037dd')|css_value|e('html_attr') }};--glogin-link-size:{{ particle.linkfontsize|default(14)|css_value|e('html_attr') }}px;--gbtn-size:{{ particle.buttonfontsize|default(16)|css_value|e('html_attr') }}px;--gbtn-weight:{{ particle.buttonweight|default('400')|css_value|e('html_attr') }};--gbtn-padding:{{ particle.buttonpadding|default('8px 22px')|css_value|e('html_attr') }};--gbtn-gap:8px;--gbtn-color:{{ particle.buttoncolor|default('#ffffff')|css_value|e('html_attr') }};--gbtn-bg:{{ particle.buttonbackground|default('#3366ff')|css_value|e('html_attr') }};--gbtn-border:{{ particle.buttonbordercolor|default('#3366ff')|css_value|e('html_attr') }};--gbtn-hover-color:{{ particle.buttonhovercolor|default('#ffffff')|css_value|e('html_attr') }};--gbtn-hover-bg:{{ particle.buttonhoverbackground|default('#0037dd')|css_value|e('html_attr') }};--gbtn-hover-border:{{ particle.buttonhoverbordercolor|default('#0037dd')|css_value|e('html_attr') }};"
     >
 
         {% if not is_user_logged_in %}

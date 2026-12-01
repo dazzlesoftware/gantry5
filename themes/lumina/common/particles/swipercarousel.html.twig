@@ -16,14 +16,14 @@
             <style>
                 {% if particle.layout == 'standard' %}
                     #g-swipercarousel-{{ id }} .g-swipercarousel-item-img::after {
-                        background: linear-gradient(rgba(0, 0, 0, 0), {{ particle.footerShadowColor|default('#ffffff') }});
+                        background: linear-gradient(rgba(0, 0, 0, 0), {{ particle.footerShadowColor|default('#ffffff')|css_value }});
                     }
                 {% endif %}
 
                 {% if particle.layout == 'testimonial' %}
                     {% for item in particle.items|default([]) %}
                         #g-swipercarousel-{{ id }} .swiper-pagination-bullet:nth-child({{ loop.index }}) {
-                            background-image: url('{{ url(item.image)|e }}');
+                            background-image: url('{{ url(item.image)|css_url|e }}');
                             background-size: cover;
                         }
                     {% endfor %}

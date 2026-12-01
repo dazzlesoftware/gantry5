@@ -36,7 +36,7 @@
 {% set articles = article_finder.find() %}
 
 <div id="{{ id }}" class="g-swiper swiper-container {{ particle.class|e }}" data-swiper-id="{{ id }}" {{ swiper_settings }} {{ swiper_slides }} {{ swiper_thumbs }} {{ swiper_breakpoints }} {% if genesis.page.direction == 'rtl' %}dir="rtl"{% endif %}>
-    <div class="g-swiper-slider swiper-wrapper" style="height: {{ particle.height|default('70vh') }};">
+    <div class="g-swiper-slider swiper-wrapper" style="height: {{ particle.height|default('70vh')|css_value }};">
         {% for article in articles %}
             {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
                 {% if article.images.image_intro and display.image.enabled == 'intro' %}
@@ -54,7 +54,7 @@
                     {% if particle.image == "img" %}
                         <img src="{{ url(article_image)|e }}" />
                     {% else %} 
-                        <div class="swiper-bg" style="background-image: url({{ url(article_image)|e }});"></div>
+                        <div class="swiper-bg" style="background-image: url({{ url(article_image)|css_url|e }});"></div>
                     {% endif %}
                 {% endif %}
                 <div class="slide">
@@ -124,7 +124,7 @@
                         {% set article_image = article.images.image_fulltext %}
                     {% endif %}
                 {% endif %}
-                <div class="swiper-slide" style="background-image: url({{ url(article_image)|e }});">
+                <div class="swiper-slide" style="background-image: url({{ url(article_image)|css_url|e }});">
                     {% if display.title.enabled and article.title %}
                         <div class="g-swiper-thumbs-title">
                             <span>{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}</span>

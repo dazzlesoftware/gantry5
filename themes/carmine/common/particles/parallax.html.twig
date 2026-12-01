@@ -10,7 +10,7 @@
           }
         }
         {% for item in particle.items %}
-        setAttributes(document.getElementById("g-{{ item.section|lower|default('page-surround')|replace({'g-': '', '#': ''}) }}"), {"data-enllax-type": "{{ item.type|default('background') }}", "data-enllax-ratio": "{{ item.ratio|default('0.5') }}", "data-enllax-direction": "{{ item.direction|default('vertical') }}"});
+        setAttributes(document.getElementById("g-{{ item.section|lower|default('page-surround')|replace({'g-': '', '#': ''})|e('js') }}"), {"data-enllax-type": "{{ item.type|default('background')|e('js') }}", "data-enllax-ratio": "{{ item.ratio|default('0.5')|e('js') }}", "data-enllax-direction": "{{ item.direction|default('vertical')|e('js') }}"});
         {% endfor %}
     </script>
 {% endblock %}

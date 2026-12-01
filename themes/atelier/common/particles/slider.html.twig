@@ -4,9 +4,9 @@
 {% block stylesheets %}
 <link rel="stylesheet" type="text/css" href="genesis-theme://css/swiper.min.css" />
 <style>
-    @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem') }}) {
+    @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem')|css_value }}) {
         #{{ id }} .g-slider-carousel {
-            height: {{ particle.heightMobile|default('400px') }} !important;
+            height: {{ particle.heightMobile|default('400px')|css_value }} !important;
         }
     }
 </style>
@@ -25,9 +25,9 @@ data-swiper-mobile-breakpoint="{{ genesis.config.get('styles.breakpoints.large-m
 <div id="{{ id }}" data-slider-id="{{ id }}" class="slider-wrapper">
 	<div class="g-slider swiper-container swiper-container-vertical area {{ particle.class|e }}" data-slider-thumbnails="{% if particle.thumbs == 'enabled' %}true{% else %}false{% endif %}" data-slider-effect="{{ particle.effect }}" data-slider-autoplay="{% if particle.autoplay == "enabled" %}true{% else %}false{% endif %}" data-slider-loop="{% if particle.loop == "enabled" %}true{% else %}false{% endif %}" data-slider-timeout="{{ particle.autoplayTimeout }}" data-slider-speed="{{ particle.speed }}" data-slider-touchmove="{% if particle.touchmove == "enabled" %}true{% else %}false{% endif %}" data-slider-centered="{% if particle.centered == "enabled" %}true{% else %}false{% endif %}" {% if genesis.page.direction == 'rtl' %} dir="rtl" {% endif %} {{ swiper_slides }} {{ swiper_breakpoints }}>
 
-		<div class="g-slider-carousel swiper-wrapper" style="height: {{ particle.height|default('850px') }};">
+		<div class="g-slider-carousel swiper-wrapper" style="height: {{ particle.height|default('850px')|css_value }};">
 			{% for item in particle.items %}
-				<div class="swiper-slide" style="background-image: url('{{ url(item.image) }}');">
+				<div class="swiper-slide" style="background-image: url('{{ url(item.image)|css_url }}');">
 					<div class="slide">
 						<div class="g-slider-carousel-content-wrapper">
 							<span>{{ item.headline }}</span>
