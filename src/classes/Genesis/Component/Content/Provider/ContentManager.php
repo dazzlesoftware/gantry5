@@ -1,0 +1,433 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @package   Genesis
+ * @author    Dazzle Software https://dazzlesoftware.org
+ * @copyright Copyright (C) 2026 Dazzle Software, LLC
+ * @license   GNU/GPLv3 and later
+ */
+
+namespace Genesis\Component\Content\Provider;
+
+use Genesis\Component\Event\Event;
+use Genesis\Debugger;
+use Genesis\Framework\Base\Genesis;
+
+/**
+ * The `genesis.content` service.
+ *
+ * Particles call it from Twig:
+ *
+ *   {% set items = genesis.content.items(particle.content, particle.items, {
+ *        title: 'title', link: 'url', image: 'image.src', text: 'text'
+ *   }) %}
+ *
+ * When the particle's content source is "manual" (or the selected provider
+ * is no longer available) the particle's own items are returned unchanged,
+ * so manual content and existing sites keep working.
+ */
+class ContentManager
+{
+    public const MANUAL = 'manual';
+
+    /** Default cache lifetime in seconds. */
+    public const CACHE_LIFETIME = 900;
+
+    protected ?ContentProviderRegistry $registry = null;
+    protected ?ContentCacheInterface $cache = null;
+
+    /** @var callable(ContentProviderRegistry): void */
+    protected $registrar;
+
+    /** @var callable(): ContentCacheInterface|null */
+    protected $cacheFactory;
+
+    /**
+     * @param callable(ContentProviderRegistry): void $registrar Registers the platform providers.
+     * @param callable(): ContentCacheInterface|null $cacheFactory
+     */
+    public function __construct(callable $registrar, ?callable $cacheFactory = null, protected ?Genesis $container = null)
+    {
+        $this->registrar = $registrar;
+        $this->cacheFactory = $cacheFactory;
+    }
+
+    public function registry(): ContentProviderRegistry
+    {
+        if ($this->registry === null) {
+            $this->registry = new ContentProviderRegistry();
+
+            try {
+                ($this->registrar)($this->registry);
+                $this->container?->fireEvent('content.providers', new Event(['registry' => $this->registry]));
+            } catch (\Throwable $e) {
+                $this->report($e);
+            }
+        }
+
+        return $this->registry;
+    }
+
+    public function provider(string $name): ?ContentProviderInterface
+    {
+        return $name === '' || $name === self::MANUAL ? null : $this->registry()->get($name);
+    }
+
+    /**
+     * Content Source options for particle forms.
+     *
+     * @param list<string> $requires Capabilities the particle needs.
+     * @return array<string, string>
+     */
+    public function sources(array $requires = [], bool $manual = true): array
+    {
+        $options = $manual ? [self::MANUAL => 'Manual Content'] : [];
+        foreach ($this->registry()->all($requires) as $name => $provider) {
+            $group = $provider->getGroup();
+            $options[$name] = $group !== '' ? $group . ': ' . $provider->getLabel() : $provider->getLabel();
+        }
+
+        return $options;
+    }
+
+    /**
+     * Capabilities, orderings and taxonomies per provider, for the admin UI.
+     *
+     * @return array<string, array{capabilities: list<string>, orderings: array<string, string>, taxonomies: array<string, string>}>
+     */
+    public function describe(): array
+    {
+        $description = [self::MANUAL => ['capabilities' => [], 'orderings' => [], 'taxonomies' => []]];
+        foreach ($this->registry()->all() as $name => $provider) {
+            $description[$name] = [
+                'capabilities' => array_values($provider->getCapabilities()),
+                'orderings' => $provider->getOrderings(),
+                'taxonomies' => $provider->getTaxonomies(),
+            ];
+        }
+
+        return $description;
+    }
+
+    /**
+     * Default provider for the platform: the first one registered.
+     */
+    public function defaultSource(): string
+    {
+        return (string) (array_key_first($this->registry()->all()) ?? self::MANUAL);
+    }
+
+    /**
+     * Whether particle settings point to an available provider.
+     *
+     * @param array<string, mixed>|null $config
+     */
+    public function isDynamic(mixed $config): bool
+    {
+        $config = $this->toArray($config);
+
+        return $this->provider((string) ($config['source'] ?? '')) !== null;
+    }
+
+    /**
+     * Runs a query through the cache. Never throws: a failing or missing
+     * provider returns an empty result.
+     *
+     * @param array<string, mixed>|ContentQuery $query
+     */
+    public function query(array|ContentQuery $query, int $start = 0): ContentResult
+    {
+        if (is_array($query)) {
+            $query = ContentQuery::fromArray($query);
+        }
+        if ($start > 0) {
+            $query = clone $query;
+            $query->offset += $start;
+        }
+
+        $provider = $this->provider($query->source);
+        if (!$provider) {
+            return ContentResult::empty();
+        }
+
+        $cache = $this->cache();
+        $group = $provider->getCacheGroup();
+
+        try {
+            // Permission- and language-aware key: the provider context holds
+            // the visitor's access levels, so cached results are never shared
+            // across permission sets.
+            $key = 'genesis.content.' . sha1(serialize([$query->toArray(), $provider->getCacheContext()]));
+
+            $cached = $cache->get($group, $key);
+            if (is_array($cached)) {
+                return ContentResult::fromArray($cached);
+            }
+
+            $result = $provider->query($query);
+            if ($query->orderBy !== 'random') {
+                $cache->set($group, $key, $result->toArray(), static::CACHE_LIFETIME);
+            }
+
+            return $result;
+        } catch (\Throwable $e) {
+            $this->report($e);
+
+            return ContentResult::empty();
+        }
+    }
+
+    /**
+     * Particle items: the manual items, or provider content mapped to the
+     * particle's item shape.
+     *
+     * $map keys are the particle item properties; values are paths into the
+     * normalized item (see value()). Mapped values are added to the full
+     * normalized item, which stays available as `item.content_item`.
+     *
+     * @param array<string, mixed>|null $config Particle `content` settings.
+     * @param iterable<mixed>|null $manual Particle manual items.
+     * @param array<string, string> $map
+     * @return list<array<string, mixed>>
+     */
+    public function items(mixed $config, mixed $manual = [], array $map = [], int $start = 0): array
+    {
+        $config = $this->toArray($config);
+
+        if (!$this->isDynamic($config)) {
+            return $this->manual($manual);
+        }
+
+        $items = [];
+        foreach ($this->query($config, $start)->items as $item) {
+            $items[] = $this->map($item, $config, $map);
+        }
+
+        return $items;
+    }
+
+    /**
+     * Total number of matches for particle settings, for pagination.
+     *
+     * @param array<string, mixed>|null $config
+     */
+    public function total(mixed $config, mixed $manual = []): int
+    {
+        $config = $this->toArray($config);
+
+        return $this->isDynamic($config) ? $this->query($config)->total : count($this->manual($manual));
+    }
+
+    /**
+     * @param array<string, mixed> $config
+     * @param array<string, string> $map
+     * @return array<string, mixed>
+     */
+    public function map(ContentItem $item, array $config = [], array $map = []): array
+    {
+        $data = $item->toArray();
+        $data['text'] = $this->text($item, $config);
+        $data['title_text'] = html_entity_decode(strip_tags($item->title), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // Decoded text without markup, for templates that escape it themselves.
+        $data['plaintext'] = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($this->text($item, ['length' => 0] + $config)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        $data['image'] = $this->image($item, $config);
+        $data['date'] = $item->published;
+        $data['readmore'] = trim((string) ($config['readmore'] ?? '')) ?: 'Read More';
+
+        $mapped = [];
+        foreach ($map as $target => $path) {
+            // Non-string values are literals, e.g. {enabled: true}.
+            $mapped[$target] = is_string($path) ? $this->value($data, $path) : $path;
+        }
+
+        // Custom field mapping: [{key: particle property, value: field name}].
+        foreach ($this->fieldMap($config) as $target => $field) {
+            $value = $item->field($field);
+            if ($value !== null && $value !== '') {
+                $mapped[$target] = $value;
+            }
+        }
+
+        return $mapped + ['content_item' => $data];
+    }
+
+    /**
+     * Reads a dot path from a mapped item. Supported roots include every
+     * ContentItem property plus "text", "plaintext", "title_text", "image" and "date" (resolved from the
+     * particle's display settings) and "category" (primary category).
+     *
+     * @param array<string, mixed> $data
+     */
+    public function value(array $data, string $path): mixed
+    {
+        $value = $data;
+        foreach (explode('.', $path) as $segment) {
+            if (is_array($value) && array_key_exists($segment, $value)) {
+                $value = $value[$segment];
+            } else {
+                return null;
+            }
+        }
+
+        return $value;
+    }
+
+    /**
+     * Maps legacy particle settings to the `content` settings.
+     *
+     * @param array<string, mixed> $particle
+     * @param array<string, string> $legacy content key => legacy particle key
+     * @return array<string, mixed>
+     */
+    public function migrate(mixed $particle, array $legacy = [], string $manualKey = 'items', string $legacySourceKey = 'source'): array
+    {
+        $particle = $this->toArray($particle);
+        $content = isset($particle['content']) && is_array($particle['content']) ? $particle['content'] : [];
+        $source = (string) ($content['source'] ?? '');
+        $legacySource = (string) ($particle[$legacySourceKey] ?? '');
+
+        // Before the content provider settings existed, the particle loaded
+        // CMS content unless "manual" was chosen. Keep doing that until the
+        // particle is saved with a source or given manual items.
+        $unset = $source === '' || ($source === self::MANUAL && empty($particle[$manualKey]));
+        if (!$unset || $legacySource === self::MANUAL) {
+            return $content;
+        }
+
+        $content['source'] = $this->defaultSource();
+        foreach ($legacy as $key => $legacyKey) {
+            if (isset($particle[$legacyKey]) && $particle[$legacyKey] !== '') {
+                $content[$key] = $particle[$legacyKey];
+            }
+        }
+
+        if (($content['orderby'] ?? '') === 'date') {
+            $content['orderby'] = 'published';
+        }
+
+        return $content;
+    }
+
+    /**
+     * @param iterable<mixed>|null $manual
+     * @return list<array<string, mixed>>
+     */
+    protected function manual(mixed $manual): array
+    {
+        $items = [];
+        foreach (is_iterable($manual) ? $manual : [] as $item) {
+            $item = $this->toArray($item);
+            if ($item) {
+                $items[] = $item;
+            }
+        }
+
+        return $items;
+    }
+
+    /**
+     * @param array<string, mixed> $config
+     */
+    protected function text(ContentItem $item, array $config): string
+    {
+        $mode = (string) ($config['text'] ?? 'excerpt');
+        if ($mode === 'none' || $mode === '') {
+            return '';
+        }
+
+        $text = $mode === 'content' && $item->content !== '' ? $item->content : ($item->excerpt !== '' ? $item->excerpt : $item->content);
+        $length = (int) ($config['length'] ?? 0);
+
+        if ($length > 0) {
+            $plain = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+            if (mb_strlen($plain) > $length) {
+                $cut = mb_substr($plain, 0, $length);
+                $space = mb_strrpos($cut, ' ');
+                $plain = rtrim($space !== false && $space > $length * 0.6 ? mb_substr($cut, 0, $space) : $cut, " \t.,;:") . '…';
+            }
+
+            return htmlspecialchars($plain, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
+
+        return $text;
+    }
+
+    /**
+     * @param array<string, mixed> $config
+     * @return array{src: string, alt: string}|null
+     */
+    protected function image(ContentItem $item, array $config): ?array
+    {
+        return match ((string) ($config['image'] ?? 'primary')) {
+            'none', '' => null,
+            'secondary' => $item->secondaryImage ?? $item->image,
+            default => $item->image ?? $item->secondaryImage,
+        };
+    }
+
+    /**
+     * @param array<string, mixed> $config
+     * @return array<string, string>
+     */
+    protected function fieldMap(array $config): array
+    {
+        $map = [];
+        foreach ((array) ($config['fields'] ?? []) as $key => $value) {
+            if (is_array($value)) {
+                // collection.keyvalue stores [{key: value}] pairs.
+                foreach ($value as $k => $v) {
+                    $map[(string) $k] = (string) $v;
+                }
+            } elseif (is_string($key)) {
+                $map[$key] = (string) $value;
+            }
+        }
+
+        return array_filter($map, static fn (string $field, string $target): bool => $field !== '' && $target !== '', ARRAY_FILTER_USE_BOTH);
+    }
+
+    /**
+     * Particle data arrives as arrays or config objects.
+     *
+     * @return array<string, mixed>
+     */
+    protected function toArray(mixed $value): array
+    {
+        if (is_array($value)) {
+            return $value;
+        }
+        if (is_object($value) && method_exists($value, 'toArray')) {
+            return (array) $value->toArray();
+        }
+        if ($value instanceof \Traversable) {
+            return iterator_to_array($value);
+        }
+
+        return [];
+    }
+
+    protected function cache(): ContentCacheInterface
+    {
+        if ($this->cache === null) {
+            try {
+                $this->cache = $this->cacheFactory ? ($this->cacheFactory)() : null;
+            } catch (\Throwable $e) {
+                $this->report($e);
+            }
+            $this->cache ??= new NullContentCache();
+        }
+
+        return $this->cache;
+    }
+
+    protected function report(\Throwable $e): void
+    {
+        if (\defined('GENESIS_DEBUGGER') && \GENESIS_DEBUGGER && method_exists(Debugger::class, 'addException')) {
+            Debugger::addException($e);
+        }
+
+        error_log('Genesis content provider: ' . $e->getMessage());
+    }
+}

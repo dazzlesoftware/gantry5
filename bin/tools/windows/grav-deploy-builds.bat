@@ -10,6 +10,10 @@ set "build_suffix=%~2"
 if not defined grav_root set "grav_root=C:\wamp64\www\grav"
 if not defined build_suffix set "build_suffix=develop"
 
+rem Windows PowerShell must not inherit PowerShell 7 module paths (for example when
+rem started from pwsh), or Expand-Archive loads the wrong Archive module and fails.
+set "PSModulePath="
+
 where powershell.exe >nul 2>&1
 if errorlevel 1 (
     echo ERROR: Windows PowerShell was not found.

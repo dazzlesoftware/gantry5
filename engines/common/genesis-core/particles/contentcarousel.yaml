@@ -24,8 +24,14 @@ form:
     contentcolor: {type: input.colorpicker, label: Override Content Color, default: '#ffffff'}
     contentsize: {type: input.number, label: Override Content Size, min: 1, default: 18}
     overlay: {type: input.colorpicker, label: Override Overlay, default: 'rgba(0,0,0,0.45)'}
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     slides:
       type: collection.list
+      show_when: {field: content.source, value: manual}
       array: true
       label: Slides
       value: title

@@ -16,6 +16,14 @@
 {% import _self as testimonial %}
 
 {% block particle %}
+    {# With a CMS content source the testimonial comes from the first matching
+       item; a "rating" custom field can be mapped with Custom Field Mapping. #}
+    {% if genesis.content.isDynamic(particle.content) %}
+        {% set source_item = genesis.content.items(particle.content|merge({limit: 1}), [], {
+            review: 'text', name: 'title_text', designation: 'category.title', avatar: 'image.src', avataralt: 'image.alt', link: 'url'
+        })|first %}
+        {% set particle = particle|merge(source_item ?: {review: '', name: '', designation: '', avatar: '', avataralt: '', link: ''}) %}
+    {% endif %}
     {% do genesis.load('bootstrap.5') %}
     {% set heading = particle.heading|default('h3') %}
     {% set rating = particle.rating|default(5) %}

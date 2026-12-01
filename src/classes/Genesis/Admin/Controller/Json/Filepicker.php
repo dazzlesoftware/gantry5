@@ -507,19 +507,10 @@ class Filepicker extends JsonController
      */
     protected function writeUploadedFile(string $source, string $destination): bool
     {
-        if (defined('ABSPATH')) {
-            if (!function_exists('WP_Filesystem')) {
-                require_once ABSPATH . 'wp-admin/includes/file.php';
-            }
+        // Platforms with their own filesystem layer (WordPress) handle the write.
+        $stored = $this->container['platform']->storeUploadedFile($source, $destination);
 
-            WP_Filesystem();
-            global $wp_filesystem;
-
-            $content = file_get_contents($source);
-            return $content !== false && $wp_filesystem && $wp_filesystem->put_contents($destination, $content, FS_CHMOD_FILE);
-        }
-
-        return $this->moveLocalFile($source, $destination);
+        return $stored ?? $this->moveLocalFile($source, $destination);
     }
 
     /**

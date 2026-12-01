@@ -151,6 +151,11 @@ final class GenesisCoreArchitectureTest extends TestCase
         foreach (['.nomarginall', '.nopaddingall', '.equal-height', '.g-flushed', '.hidden'] as $layoutClass) {
             self::assertStringContainsString($layoutClass, $utilities);
         }
+
+        // The administration still uses .hide (e.g. the "Inheriting from"
+        // overlay of particle forms), so the admin stylesheet defines it.
+        self::assertMatchesRegularExpression('/\[data-genesis-container\] \.hide \{\s*display: none !important;/', $this->read('platforms/common/css-compiled/g-admin.css'));
+        self::assertStringContainsString("' hide'", $this->read('platforms/common/templates/forms/fields/genesis/inherit.html.twig'));
     }
 
     private function read(string $path): string

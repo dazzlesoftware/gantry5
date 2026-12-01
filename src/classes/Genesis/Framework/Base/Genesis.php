@@ -20,6 +20,8 @@ if (!defined('ABSPATH')) {
 use Genesis\Component\Config\Config;
 use Genesis\Component\Event\Event;
 use Genesis\Component\System\Messages;
+use Genesis\Component\Content\Provider\ContentManager;
+use Genesis\Component\Content\Provider\ContentProviderRegistry;
 use Genesis\Debugger;
 use Genesis\Framework\Document;
 use Genesis\Framework\Menu;
@@ -323,6 +325,17 @@ abstract class Genesis extends Container
 
             return $collection->copy();
         });
+
+        // Dynamic particle content. Providers come from the platform adapter.
+        $instance['content'] = static function (Genesis $c) {
+            return new ContentManager(
+                static function (ContentProviderRegistry $registry) use ($c): void {
+                    $c['platform']->registerContentProviders($registry);
+                },
+                static fn () => $c['platform']->getContentCache(),
+                $c
+            );
+        };
 
         $instance['global'] = static function (Genesis $c) {
             $data = $c->loadGlobal() + [

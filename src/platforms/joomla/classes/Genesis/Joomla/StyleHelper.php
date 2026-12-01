@@ -30,13 +30,18 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 class StyleHelper
 {
     /**
-     * @param int|array|null $id
+     * @param int|string|array|null $id Style id; outline ids arrive as strings ("46"). Non-numeric
+     *                                  outlines ("default", "_body_only") have no style: an empty table is returned.
      * @return StyleTable|\TemplatesTableStyle
      */
-    public static function getStyle(int|array|null $id = null): Table
+    public static function getStyle(int|string|array|null $id = null): Table
     {
         $model = static::loadModel();
         $style = $model->getTable('Style');
+
+        if (is_string($id)) {
+            $id = ctype_digit($id) ? (int) $id : null;
+        }
 
         if (null !== $id) {
             if (!is_array($id)) {
@@ -115,13 +120,17 @@ class StyleHelper
     }
 
     /**
-     * @param int|array $id
+     * @param int|string $id Style id (outline ids are numeric strings).
      * @param mixed $preset
      * @throws \Exception
      */
-    public static function update(int|array $id, mixed $preset): void
+    public static function update(int|string $id, mixed $preset): void
     {
+        $id = (string) $id;
         $style = static::getStyle($id);
+        if (!$style->id) {
+            return;
+        }
 
         $installer = new ThemeInstaller($style->template);
         $installer->updateStyle($id, ['configuration' => $id, 'preset' => $preset]);

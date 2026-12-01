@@ -1,57 +1,20 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual articles, or content from the selected provider (Joomla articles,
+   WordPress posts, Genesis Blog, ...). Settings saved before content providers
+   existed are migrated on the fly. #}
+{% set content = genesis.content.migrate(particle, {
+    categories: 'categories', items: 'articles', tags: 'tags', limit: 'limit', orderby: 'orderby', ordering: 'ordering'
+}) %}
 {% set normalized = [] %}
-
-{% if particle.source|default('platform') == 'manual' %}
-    {% for item in particle.items|default([]) %}
-        {% if not item.disable %}
-            {% set normalized = normalized|merge([{
-                title: item.title, link: item.link, image: item.image, imagealt: item.imagealt,
-                intro: item.intro, date: item.date, category: item.category, categorylink: item.categorylink, icon: item.icon
-            }]) %}
-        {% endif %}
-    {% endfor %}
-{% elseif wordpress is defined %}
-    {% set query = {
-        posts_per_page: particle.limit|default(12),
-        orderby: particle.orderby|default('date') == 'random' ? 'rand' : particle.orderby|default('date'),
-        order: particle.ordering|default('DESC'),
-        ignore_sticky_posts: true
-    } %}
-    {% if particle.articles %}{% set query = query|merge({post__in: particle.articles|replace({' ': ''})|split(',')}) %}
-    {% elseif particle.categories %}{% set query = query|merge({cat: particle.categories|replace({' ': ''})}) %}{% endif %}
-    {% for post in wordpress.query_posts(query) %}
-        {% set category = post.categories|first %}
-        {% set normalized = normalized|merge([{
-            title: post.title, link: post.link, image: post.thumbnail.src, imagealt: post.title,
-            intro: post.post_excerpt ? post.post_excerpt : post.content,
-            date: post.post_date, category: category ? category.title : '', categorylink: category ? category.link : ''
-        }]) %}
-    {% endfor %}
-{% elseif joomla is defined %}
-    {% if particle.articles %}
-        {% set finder = joomla.finder('content', {id: [particle.articles|replace({' ': ''})|split(',')]}).published(1).language() %}
-    {% else %}
-        {% if particle.categories %}
-            {% set categoryFinder = joomla.finder('category', {id: [particle.categories|replace({' ': ''})|split(','), 0]}).published(1).language().limit(0).find() %}
-            {% set finder = joomla.finder('content').category(categoryFinder).published(1).language() %}
-        {% else %}
-            {% set finder = joomla.finder('content').published(1).language() %}
-        {% endif %}
-        {% if particle.tags %}{% do finder.tags({id: [particle.tags|replace({' ': ''})]}) %}{% endif %}
+{% for item in genesis.content.items(content, particle.items, {
+    title: 'title', link: 'url', image: 'image.src', imagealt: 'image.alt', intro: 'plaintext',
+    date: 'date', category: 'category.title', categorylink: 'category.url'
+}) %}
+    {% if not item.disable %}
+        {% set normalized = normalized|merge([item]) %}
     {% endif %}
-    {% set joomlaOrder = particle.orderby|default('date') == 'date' ? 'publish_up' : (particle.orderby|default('date') == 'random' ? 'random' : particle.orderby|default('date')) %}
-    {% do finder.order(joomlaOrder, particle.ordering|default('DESC')).limit(particle.limit|default(12)) %}
-    {% for article in finder.find() %}
-        {% set category = article.categories|last %}
-        {% set image = article.images.image_intro ? article.images.image_intro : article.images.image_fulltext %}
-        {% set normalized = normalized|merge([{
-            title: article.title, link: article.route, image: image, imagealt: article.images.image_intro_alt|default(article.title),
-            intro: article.introtext, date: article.publish_up,
-            category: category ? category.title : '', categorylink: category ? category.route : ''
-        }]) %}
-    {% endfor %}
-{% endif %}
+{% endfor %}
 
 {% block particle %}
     {% do genesis.load('bootstrap.5') %}

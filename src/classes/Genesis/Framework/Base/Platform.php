@@ -11,6 +11,9 @@ declare(strict_types=1);
 
 namespace Genesis\Framework\Base;
 
+use Genesis\Component\Content\Provider\ContentCacheInterface;
+use Genesis\Component\Content\Provider\ContentProviderRegistry;
+use Genesis\Component\Content\Provider\NullContentCache;
 use Genesis\Component\Filesystem\Folder;
 use Genesis\Framework\Document;
 use DazzleSoftware\Toolbox\ArrayTraits\Export;
@@ -315,14 +318,47 @@ abstract class Platform
         }
 
         if (isset($dependencies['platform'])) {
-            if (is_string($dependencies['platform']) && $dependencies['platform'] !== $this->name) {
-                return false;
+            $platform = $dependencies['platform'];
+
+            // Accepts "joomla", ["joomla", "wordpress"] or {joomla: {...}}.
+            if (is_string($platform)) {
+                return $platform === $this->name;
             }
-            if (!isset($dependencies['platform'][$this->name])) {
+            if (is_array($platform) && !isset($platform[$this->name]) && !in_array($this->name, $platform, true)) {
                 return false;
             }
         }
 
         return true;
+    }
+
+    /**
+     * Writes an uploaded file through the platform's filesystem layer.
+     *
+     * @return bool|null Result, or null when the platform has no own layer
+     *                   and the caller should move the file itself.
+     */
+    public function storeUploadedFile(string $source, string $destination): ?bool
+    {
+        return null;
+    }
+
+    /**
+     * Registers the platform's native content providers.
+     *
+     * Platform adapters override this to register their providers and to
+     * expose the CMS's own extension API (event / action), so third-party
+     * extensions can add providers without changing Genesis.
+     */
+    public function registerContentProviders(ContentProviderRegistry $registry): void
+    {
+    }
+
+    /**
+     * CMS-native cache for content query results.
+     */
+    public function getContentCache(): ContentCacheInterface
+    {
+        return new NullContentCache();
     }
 }

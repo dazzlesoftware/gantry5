@@ -106,8 +106,14 @@ form:
     bulletcolor: {type: input.colorpicker, label: Override Bullet Color, default: '#cccccc'}
     bulletactivecolor: {type: input.colorpicker, label: Override Active Bullet Color, default: '#3366ff'}
     bulletsize: {type: input.number, label: Override Bullet Size, min: 2, default: 10}
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     members:
       type: collection.list
+      show_when: {field: content.source, value: manual}
       array: true
       label: Team Members
       value: name

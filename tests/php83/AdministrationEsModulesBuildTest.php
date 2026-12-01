@@ -18,7 +18,8 @@ final class AdministrationEsModulesBuildTest extends TestCase
     public function testEveryAdministrationSourceFileIsAnEsModule(): void
     {
         $files = $this->administrationJavaScriptFiles();
-        self::assertCount(87, $files);
+        // 87 + fields/show-when.js and utils/remote-options.js (content sources).
+        self::assertCount(89, $files);
 
         foreach ($files as $file) {
             $source = file_get_contents($file);

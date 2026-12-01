@@ -1,6 +1,8 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
 {% block particle %}
+    {# Manual items or content from the selected content source. #}
+    {% set content_items = genesis.content.items(particle.content, particle.items, {title: 'title', name: 'category.title', image: 'image.src', desc: 'text', link: 'url', linktext: 'readmore'}) %}
     {% styles %}
         <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
     {% endstyles %}
@@ -42,7 +44,7 @@
             data-previous-label="Previous slide"
             data-next-label="Next slide"
         >
-            {% for item in particle.items|default([]) %}
+            {% for item in content_items %}
                 {% if not item.disable %}
                     <div class="g-swipercarousel-item {{ item.class|e }}">
                         <div class="g-swipercarousel-item-wrapper">

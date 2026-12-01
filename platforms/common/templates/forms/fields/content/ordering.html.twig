@@ -1,0 +1,14 @@
+{% extends 'forms/fields/select/select.html.twig' %}
+
+{# Orderings of all providers; the admin script disables the ones the
+   selected provider does not support. #}
+{% set orderings = {} %}
+{% for provider in genesis.content.describe() %}
+    {% set orderings = orderings|merge(provider.orderings) %}
+{% endfor %}
+{% set field = field|merge({options: orderings|default({published: 'Published Date'})}) %}
+
+{% block global_attributes %}
+    data-content-ordering="{{ (scope ~ field.source|default('content.source'))|fieldName }}"
+    {{ parent() }}
+{% endblock %}

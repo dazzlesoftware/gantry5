@@ -112,8 +112,14 @@ form:
         enable: Enable
         disable: Disable
 
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     items:
       type: collection.list
+      show_when: {field: content.source, value: manual}
       array: true
       label: Carousel Items
       value: title

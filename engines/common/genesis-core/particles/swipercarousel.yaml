@@ -148,8 +148,14 @@ form:
       description: Color the gradient fades into.
       default: '#ffffff'
 
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     items:
       type: collection.list
+      show_when: {field: content.source, value: manual}
       array: true
       label: Swiper Items
       description: Create each carousel item to display.

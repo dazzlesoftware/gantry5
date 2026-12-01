@@ -184,6 +184,7 @@ class SystemFacade extends \Whoops\Util\SystemFacade
 
         error_reporting($previousLevel);
 
-        return $result ?: $httpCode;
+        // http_response_code() returns true (no previous code, e.g. CLI) or false (headers sent).
+        return is_int($result) ? $result : $httpCode;
     }
 }

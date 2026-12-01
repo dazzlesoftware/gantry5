@@ -22,8 +22,14 @@ form:
     bullets: {type: select.select, label: Bullets, default: enable, options: {enable: Show, disable: Hide}}
     arrowcolor: {type: input.colorpicker, label: Override Arrow Color, default: '#ffffff'}
     arrowbackground: {type: input.colorpicker, label: Override Arrow Background, default: 'rgba(0,0,0,0.45)'}
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     slides:
       type: collection.list
+      show_when: {field: content.source, value: manual}
       array: true
       label: Pro Slides
       value: title

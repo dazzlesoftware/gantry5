@@ -1,0 +1,156 @@
+# Content Source settings shared by every content-capable particle.
+#
+# Import it into a particle blueprint (usually as its own tab):
+#
+#   _tab_content:
+#     label: Content Source
+#     fields:
+#       _content:
+#         import@:
+#           type: content/source
+#           context: genesis-blueprints://
+#
+# and read the items in the particle template with
+#   genesis.content.items(particle.content, particle.items, {...map...})
+#
+# Fields are shown only for the selected source: the manual item list for
+# "Manual Content", and only the filters the selected provider supports
+# (show_when.capability) otherwise.
+
+form:
+  type: container.set
+  fields:
+    content.source:
+      type: content.source
+      label: Content Source
+      description: Manual content entered in this particle, or content from the CMS. Only sources available on this site are listed.
+      default: manual
+
+    content.items:
+      type: content.items
+      label: Selected Items
+      description: Search and pick individual items. When items are selected, category, tag and author filters are ignored.
+      show_when: {field: content.source, not: manual, capability: items}
+
+    content.categories:
+      type: content.terms
+      taxonomy: category
+      label: Categories
+      description: Only show items from these categories. Leave empty for all.
+      show_when: {field: content.source, not: manual, capability: categories}
+
+    content.subcategories:
+      type: input.checkbox
+      label: Include Subcategories
+      description: Also show items from the subcategories of the selected categories.
+      default: false
+      show_when: {field: content.source, not: manual, capability: subcategories}
+
+    content.exclude_categories:
+      type: content.terms
+      taxonomy: category
+      label: Exclude Categories
+      show_when: {field: content.source, not: manual, capability: categories}
+
+    content.tags:
+      type: content.terms
+      taxonomy: tag
+      label: Tags
+      description: Only show items with at least one of these tags.
+      show_when: {field: content.source, not: manual, capability: tags}
+
+    content.authors:
+      type: content.terms
+      taxonomy: author
+      label: Authors
+      show_when: {field: content.source, not: manual, capability: authors}
+
+    content.featured:
+      type: select.select
+      label: Featured Items
+      description: Featured articles, or sticky posts on WordPress.
+      default: include
+      options:
+        include: Include Featured
+        exclude: Exclude Featured
+        only: Only Featured
+      show_when: {field: content.source, not: manual, capability: featured}
+
+    content.exclude:
+      type: content.items
+      label: Exclude Items
+      show_when: {field: content.source, not: manual, capability: items}
+
+    content.orderby:
+      type: content.ordering
+      label: Order By
+      default: published
+      show_when: {field: content.source, not: manual}
+
+    content.ordering:
+      type: select.select
+      label: Order Direction
+      default: DESC
+      options:
+        DESC: Descending
+        ASC: Ascending
+      show_when: {field: content.source, not: manual}
+
+    content.limit:
+      type: input.number
+      label: Maximum Items
+      default: 6
+      min: 1
+      max: 100
+      show_when: {field: content.source, not: manual}
+
+    content.offset:
+      type: input.number
+      label: Offset
+      description: Number of matching items to skip.
+      default: 0
+      min: 0
+      show_when: {field: content.source, not: manual, capability: pagination}
+
+    content.image:
+      type: select.select
+      label: Image
+      default: primary
+      options:
+        primary: Intro / Featured Image
+        secondary: Full Article Image
+        none: No Image
+      show_when: {field: content.source, not: manual, capability: images}
+
+    content.text:
+      type: select.select
+      label: Text
+      default: excerpt
+      options:
+        excerpt: Introduction / Excerpt
+        content: Full Content
+        none: No Text
+      show_when: {field: content.source, not: manual, capability: excerpt}
+
+    content.length:
+      type: input.number
+      label: Text Length
+      description: Shorten the text to this many characters (plain text). 0 keeps the formatted text.
+      default: 0
+      min: 0
+      show_when: {field: content.source, not: manual, capability: excerpt}
+
+    content.readmore:
+      type: input.text
+      label: Read More Label
+      description: Link or button text for particles that link to each item.
+      placeholder: Read More
+      show_when: {field: content.source, not: manual}
+
+    content.fields:
+      type: collection.keyvalue
+      label: Custom Field Mapping
+      description: Fill particle item properties from custom fields, e.g. key "subtitle", value "my-subtitle-field".
+      key_placeholder: Particle property
+      value_placeholder: Custom field name
+      show_when: {field: content.source, not: manual, capability: fields}

@@ -28,7 +28,8 @@ const phpList = (title, version, generator, entries) => `<?php
 
 declare(strict_types=1);
 
-if (!defined('ABSPATH')) {
+// Loaded by the Genesis icon picker on every platform.
+if (!defined('GENESIS_PLATFORM')) {
     exit;
 }
 
@@ -106,7 +107,8 @@ fs.writeFileSync(path.join(phpDirectory, 'Tabler.php'), `<?php
 
 declare(strict_types=1);
 
-if (!defined('ABSPATH')) {
+// Loaded by the Genesis icon picker on every platform.
+if (!defined('GENESIS_PLATFORM')) {
     exit;
 }
 

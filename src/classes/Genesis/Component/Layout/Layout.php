@@ -726,8 +726,8 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
                     foreach ($sections[$type] as $section) {
                         if ($section->id === $item->id) {
                             $found = true;
-                            $section->inherit = $this->cloneData($item->inherit);
-                            $section->children = $this->cloneData($item->children);
+                            $section->inherit = $this->cloneData($item->inherit ?? new \stdClass());
+                            $section->children = $this->cloneData($item->children ?? []);
                             break;
                         }
                     }
@@ -1024,6 +1024,10 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
             $dynamicColumns = 0;
 
             foreach ($children as $child) {
+                // Layouts posted by the layout manager are decoded JSON: columns is then an object.
+                if (isset($child->attributes->columns) && is_object($child->attributes->columns)) {
+                    $child->attributes->columns = (array) $child->attributes->columns;
+                }
                 if ($child->type !== 'block' || empty($child->attributes->columns[$breakpoint])) {
                     continue;
                 }

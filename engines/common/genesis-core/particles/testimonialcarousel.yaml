@@ -30,8 +30,14 @@ form:
     accent: {type: input.colorpicker, label: Override Accent Color, default: '#3366ff'}
     radius: {type: input.number, label: Override Border Radius, min: 0, default: 4}
     padding: {type: input.text, label: Override Item Padding, default: '2rem'}
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     items:
       type: collection.list
+      show_when: {field: content.source, value: manual}
       array: true
       label: Testimonials
       value: name

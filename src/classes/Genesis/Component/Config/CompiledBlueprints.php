@@ -73,7 +73,7 @@ class CompiledBlueprints extends CompiledBase
 
         // Load files.
         foreach ($list as $name => $files) {
-            $this->loadFile($name, $files);
+            $this->loadFile((string) $name, $files);
         }
 
         $this->finalizeObject();

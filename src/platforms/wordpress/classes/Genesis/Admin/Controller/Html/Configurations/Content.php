@@ -62,7 +62,7 @@ class Content extends HtmlController
     public function index(): string
     {
         /** @var ContentConfig $content */
-        $content = $this->container['content'];
+        $content = $this->container['admin_content'];
 
         $outline = $this->params['outline'];
 
@@ -92,7 +92,7 @@ class Content extends HtmlController
     {
         $group = (string) $group;
         /** @var ContentConfig $content */
-        $content = $this->container['content'];
+        $content = $this->container['admin_content'];
 
         /** @var Config $config */
         $config = $this->container['config'];
@@ -137,7 +137,7 @@ class Content extends HtmlController
         }
 
         /** @var ContentConfig $content */
-        $content = $this->container['content'];
+        $content = $this->container['admin_content'];
 
         // Load blueprints.
         $blueprints = $content->getBlueprintForm("{$group}/{$id}");
@@ -209,7 +209,7 @@ class Content extends HtmlController
         }
 
         /** @var ContentConfig $content */
-        $content = $this->container['content'];
+        $content = $this->container['admin_content'];
 
         // Load blueprints.
         $validator = $content->get("{$group}/{$id}");
@@ -277,7 +277,7 @@ class Content extends HtmlController
             }
         } else {
             /** @var ContentConfig $content */
-            $content = $this->container['content'];
+            $content = $this->container['admin_content'];
 
             $blueprints = $content->getBlueprintForm("{$group}/{$id}");
             $config = new Config($data, static function() use ($blueprints): BlueprintForm { return $blueprints; });

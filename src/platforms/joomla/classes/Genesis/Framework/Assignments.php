@@ -92,8 +92,8 @@ class Assignments extends AbstractAssignments
         $data += ['assignment' => 0, 'menu' => []];
 
         // Joomla stores language and menu assignments by its own.
-        $this->saveAssignment($data['assignment']);
-        $this->saveMenu($data['menu']);
+        $this->saveAssignment((string) $data['assignment']);
+        $this->saveMenu((array) $data['menu']);
         unset($data['assignment'], $data['menu'], $data['style']);
 
         // Continue saving rest of the assignments.
@@ -191,7 +191,7 @@ class Assignments extends AbstractAssignments
     {
         $style = StyleHelper::getStyle($this->configuration);
 
-        return $style->home;
+        return (string) ($style->home ?? '');
     }
 
     /**

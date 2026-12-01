@@ -155,7 +155,8 @@ abstract class CompiledBase
         $list = array_reverse($this->files);
         foreach ($list as $files) {
             foreach ($files as $name => $item) {
-                $this->loadFile($name, $this->path . $item['file']);
+                // Numeric names (outline ids such as "46") become integer array keys.
+                $this->loadFile((string) $name, $this->path . $item['file']);
             }
         }
 

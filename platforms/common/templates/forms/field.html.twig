@@ -19,7 +19,8 @@
 
 {% block field %}
 {% if not field.isset or value is not null %}
-    <div class="settings-param {{ field.type|replace({'.': '-'}) }}">
+    <div class="settings-param {{ field.type|replace({'.': '-'}) }}"
+        {%- if field.show_when is defined %} data-show-when="{{ field.show_when|merge({field: (scope ~ field.show_when.field)|fieldName})|json_encode|e('html_attr') }}"{% endif %}>
         {% block overridable %}
         {% set field_overridable = field.overridable ?? (field.overrideable ?? true) %}
         {% if overrideable and (field_overridable or has_value) %}

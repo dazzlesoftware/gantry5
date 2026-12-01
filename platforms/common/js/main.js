@@ -955,8 +955,8 @@
   };
   Progresser.prototype.drawAnimated = function(value) {
     this.emit("progress-animation-start", { value });
-    let start = performance.now(), duration = parseFloat(this.options.animation.duration) || 1200, initial = this.lastFrameValue, frame = (function(timestamp) {
-      let progress = Math.min(1, (timestamp - start) / duration), stepValue = initial * (1 - progress) + value * progress;
+    let start2 = performance.now(), duration = parseFloat(this.options.animation.duration) || 1200, initial = this.lastFrameValue, frame = (function(timestamp) {
+      let progress = Math.min(1, (timestamp - start2) / duration), stepValue = initial * (1 - progress) + value * progress;
       this.drawFrame(stepValue);
       this.emit("progress-animation-change", {
         progress,
@@ -1240,6 +1240,100 @@
   });
   var dom_effects_default = dom3;
 
+  // platforms/common/application/utils/get-ajax-suffix.js
+  var get_ajax_suffix_default = () => window.GENESIS_AJAX_SUFFIX || "";
+
+  // platforms/common/application/utils/get-ajax-url.js
+  var getAjaxSuffix = get_ajax_suffix_default;
+  var decodeHtml = (value) => {
+    const textarea = document.createElement("textarea");
+    textarea.innerHTML = value;
+    return textarea.value;
+  };
+  var replaceView = (template, view, search = "%ajax%") => decodeHtml(String(template || "").split(search).join(view));
+  var getAjaxURL = (view, search) => replaceView(window.GENESIS_AJAX_URL, view, search);
+  var getConfAjaxURL = (view, search) => replaceView(window.GENESIS_AJAX_CONF_URL, view, search);
+  var parseAjaxURI = (uri) => {
+    let result = String(uri || "");
+    if (window.GENESIS_PLATFORM === "wordpress") {
+      return result.replace(/themes\.php/ig, "admin-ajax.php");
+    }
+    if (window.GENESIS_PLATFORM === "grav") {
+      const suffix = getAjaxSuffix();
+      const queryIndex = result.indexOf("?");
+      if (suffix && queryIndex !== -1 && result.endsWith(suffix)) {
+        const path = result.slice(0, queryIndex);
+        const params = new URLSearchParams(result.slice(queryIndex + 1));
+        const nonce = params.get("nonce");
+        if (nonce && nonce.endsWith(suffix)) params.set("nonce", nonce.slice(0, -suffix.length));
+        result = "".concat(path).concat(suffix, "?").concat(params.toString());
+      }
+    }
+    return result;
+  };
+  var get_ajax_url_default = { global: getAjaxURL, config: getConfAjaxURL, parse: parseAjaxURI };
+
+  // platforms/common/application/utils/remote-options.js
+  var { global: getAjaxURL2, parse: parseAjaxURI2 } = get_ajax_url_default;
+  var getAjaxSuffix2 = get_ajax_suffix_default;
+  var findSourceValue = (input, remote) => {
+    if (!remote.source) {
+      return "";
+    }
+    const form = input.closest("form") || document;
+    const field = Array.from(form.querySelectorAll("[name]")).find((element) => element.getAttribute("name") === remote.source);
+    return field ? String(field.value || "") : "";
+  };
+  var buildURL = (input, remote, params) => {
+    const url = new URL(parseAjaxURI2(getAjaxURL2(remote.view) + getAjaxSuffix2()), window.location.href);
+    const source = findSourceValue(input, remote);
+    Object.entries(Object.assign({}, remote.params || {}, params)).forEach(([key, value]) => {
+      url.searchParams.set(key, value);
+    });
+    if (source) {
+      url.searchParams.set("source", source);
+    }
+    return url.toString();
+  };
+  var fetchOptions = async (input, remote, params) => {
+    const response = await fetch(buildURL(input, remote, params), {
+      credentials: "same-origin",
+      headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
+    });
+    if (!response.ok) {
+      throw new Error("Remote options request failed with status ".concat(response.status));
+    }
+    const json = await response.json();
+    const body = json && json.data && !json.items ? Array.isArray(json.data) ? json.data[0] : json.data : json;
+    return body && body.items || [];
+  };
+  var remoteLoader = (input, remote) => function(query, callback) {
+    if (!query || query.length < (remote.minLength || 2)) {
+      return callback();
+    }
+    fetchOptions(input, remote, { q: query }).then((items) => callback(items)).catch(() => callback());
+  };
+  var resolveSelected = (input, remote, instance2) => {
+    const ids = String(input.value || "").split(",").map((id2) => id2.trim()).filter(Boolean);
+    if (!ids.length || !instance2) {
+      return;
+    }
+    fetchOptions(input, remote, { ids: ids.join(",") }).then((items) => {
+      items.forEach((item) => {
+        if (instance2.updateOption && instance2.options && instance2.options[item.value]) {
+          instance2.updateOption(item.value, item);
+        } else if (instance2.addOption) {
+          instance2.addOption(item);
+        }
+      });
+      if (instance2.refreshItems) {
+        instance2.refreshItems();
+      }
+    }).catch(() => {
+    });
+  };
+  var remote_options_default = { remoteLoader, resolveSelected };
+
   // platforms/common/application/ui/selectize.js
   var EventEmitter2 = event_emitter_default;
   var ready2 = dom_default.ready;
@@ -1499,7 +1593,7 @@
   var autoGrow = function(input) {
     input = dom4(input);
     let currentWidth = null;
-    let update = function(options, e) {
+    let update2 = function(options, e) {
       let value, keyCode, printable, placeholder, width;
       let shift, character, selection;
       e = e || window.event || {};
@@ -1541,11 +1635,11 @@
         input.emit("resize");
       }
     };
-    input.on("keydown", update);
-    input.on("keyup", update);
-    input.on("update", update);
-    input.on("blur", update);
-    update();
+    input.on("keydown", update2);
+    input.on("keyup", update2);
+    input.on("update", update2);
+    input.on("blur", update2);
+    update2();
   };
   var SelectizeDefinition = {
     options: {
@@ -3127,6 +3221,9 @@
         if (dataOptions) {
           dataOptions = JSON.parse(dataOptions);
         }
+        if (dataOptions && dataOptions.remote) {
+          dataOptions.load = remote_options_default.remoteLoader($input[0], dataOptions.remote);
+        }
         settings = merge({}, settings, dataOptions);
         if (!placeholder && !settings.allowEmptyOption) {
           let chlds = $input.children('option[value=""]');
@@ -3145,6 +3242,9 @@
         }
         instance2 = new Selectize($input, merge({}, defaults6, settings_element, settings_user, dataOptions));
         $input.selectizeInstance = instance2;
+        if (dataOptions && dataOptions.remote) {
+          remote_options_default.resolveSelected($input[0], dataOptions.remote, instance2);
+        }
       });
     }
   });
@@ -3804,46 +3904,13 @@
   };
   var toastr_default = new Toaster();
 
-  // platforms/common/application/utils/get-ajax-suffix.js
-  var get_ajax_suffix_default = () => window.GENESIS_AJAX_SUFFIX || "";
-
-  // platforms/common/application/utils/get-ajax-url.js
-  var getAjaxSuffix = get_ajax_suffix_default;
-  var decodeHtml = (value) => {
-    const textarea = document.createElement("textarea");
-    textarea.innerHTML = value;
-    return textarea.value;
-  };
-  var replaceView = (template, view, search = "%ajax%") => decodeHtml(String(template || "").split(search).join(view));
-  var getAjaxURL = (view, search) => replaceView(window.GENESIS_AJAX_URL, view, search);
-  var getConfAjaxURL = (view, search) => replaceView(window.GENESIS_AJAX_CONF_URL, view, search);
-  var parseAjaxURI = (uri) => {
-    let result = String(uri || "");
-    if (window.GENESIS_PLATFORM === "wordpress") {
-      return result.replace(/themes\.php/ig, "admin-ajax.php");
-    }
-    if (window.GENESIS_PLATFORM === "grav") {
-      const suffix = getAjaxSuffix();
-      const queryIndex = result.indexOf("?");
-      if (suffix && queryIndex !== -1 && result.endsWith(suffix)) {
-        const path = result.slice(0, queryIndex);
-        const params = new URLSearchParams(result.slice(queryIndex + 1));
-        const nonce = params.get("nonce");
-        if (nonce && nonce.endsWith(suffix)) params.set("nonce", nonce.slice(0, -suffix.length));
-        result = "".concat(path).concat(suffix, "?").concat(params.toString());
-      }
-    }
-    return result;
-  };
-  var get_ajax_url_default = { global: getAjaxURL, config: getConfAjaxURL, parse: parseAjaxURI };
-
   // platforms/common/application/ui/togglers.js
   var modal2 = modal_default;
   var toastr = toastr_default;
   var request3 = request_default;
-  var getAjaxSuffix2 = get_ajax_suffix_default;
-  var parseAjaxURI2 = get_ajax_url_default.parse;
-  var getAjaxURL2 = get_ajax_url_default.global;
+  var getAjaxSuffix3 = get_ajax_suffix_default;
+  var parseAjaxURI3 = get_ajax_url_default.parse;
+  var getAjaxURL3 = get_ajax_url_default.global;
   var { ready: ready3, delegate: delegate2 } = dom_default;
   var setIndicator = (element, active) => {
     let icon = element.querySelector(":scope > i");
@@ -3884,7 +3951,7 @@
     delegate2(document.body, "click", ".enabler .toggle", (event) => {
       event.preventDefault();
     });
-    const uri = parseAjaxURI2("".concat(getAjaxURL2("devprod")).concat(getAjaxSuffix2()));
+    const uri = parseAjaxURI3("".concat(getAjaxURL3("devprod")).concat(getAjaxSuffix3()));
     delegate2(document.body, "change", '[data-g-devprod] input[type="hidden"]', (event, input) => {
       const parent = input.closest("[data-g-devprod]");
       const labels = JSON.parse(parent.dataset.gDevprod || "{}");
@@ -4021,9 +4088,9 @@
 
   // platforms/common/application/utils/flags-state.js
   var modal3 = ui_default.modal;
-  var getAjaxURL3 = get_ajax_url_default.global;
-  var parseAjaxURI3 = get_ajax_url_default.parse;
-  var getAjaxSuffix3 = get_ajax_suffix_default;
+  var getAjaxURL4 = get_ajax_url_default.global;
+  var parseAjaxURI4 = get_ajax_url_default.parse;
+  var getAjaxSuffix4 = get_ajax_suffix_default;
   var FlagsState = class {
     constructor() {
       this.flags = /* @__PURE__ */ new Map();
@@ -4062,7 +4129,7 @@
       });
       const afterClose = options.afterclose || (() => {
       });
-      const warningURL = parseAjaxURI3(options.url || "".concat(getAjaxURL3("unsaved")).concat(getAjaxSuffix3()));
+      const warningURL = parseAjaxURI4(options.url || "".concat(getAjaxURL4("unsaved")).concat(getAjaxSuffix4()));
       if (!options.url && !options.message) options.url = true;
       if (options.url) {
         modal3.open({
@@ -4410,7 +4477,7 @@
 
   // platforms/common/application/lm/blocks/atom.js
   var Base2 = base_default;
-  var getAjaxURL4 = get_ajax_url_default.config;
+  var getAjaxURL5 = get_ajax_url_default.config;
   var Atom = class extends Base2 {
     constructor(options) {
       super(options);
@@ -4425,7 +4492,7 @@
       return this;
     }
     layout() {
-      let settingsUri = getAjaxURL4(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), subtype = this.getSubType() ? 'data-lm-blocksubtype="' + this.getSubType() + '"' : "";
+      let settingsUri = getAjaxURL5(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), subtype = this.getSubType() ? 'data-lm-blocksubtype="' + this.getSubType() + '"' : "";
       return '<div class="' + this.getType() + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getSubType() || this.getKey() || this.getType()) + '</span></span><div class="float-end"><i aria-label="Configure Atom Settings" class="fa fa-cog" aria-hidden="true" data-lm-nodrag data-lm-settings="' + settingsUri + '"></i></div></div>';
     }
     hasChanged(state, parent) {
@@ -4498,7 +4565,7 @@
   // platforms/common/application/lm/blocks/section.js
   var Base4 = base_default;
   var Grid2 = grid_default;
-  var getAjaxURL5 = get_ajax_url_default.config;
+  var getAjaxURL6 = get_ajax_url_default.config;
   var getOutlineNameById2 = get_outline_default.getOutlineNameById;
   var translate3 = translate_default;
   var forOwn = function(object, callback) {
@@ -4519,7 +4586,7 @@
       this.on("changed", this.hasChanged);
     }
     layout() {
-      let settingsUri = getAjaxURL5(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), inheritanceLabel = "", klass = "";
+      let settingsUri = getAjaxURL6(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), inheritanceLabel = "", klass = "";
       if (this.hasInheritance()) {
         inheritanceLabel = this.renderInheritanceLabel(getOutlineNameById2(this.inherit.outline));
         klass = " g-inheriting";
@@ -4638,12 +4705,12 @@
 
   // platforms/common/application/lm/blocks/offcanvas.js
   var Section2 = section_default;
-  var getAjaxURL6 = get_ajax_url_default.config;
+  var getAjaxURL7 = get_ajax_url_default.config;
   var getOutlineNameById3 = get_outline_default.getOutlineNameById;
   var translate4 = translate_default;
   var Offcanvas = class extends Section2 {
     layout() {
-      let settingsUri = getAjaxURL6(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), inheritance = "", klass = "";
+      let settingsUri = getAjaxURL7(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), inheritance = "", klass = "";
       if (this.hasInheritance()) {
         let outline = getOutlineNameById3(this.inherit.outline);
         inheritance = '<div class="g-inherit g-section-inherit"><div class="g-inherit-content">' + translate4("GENESIS_PLATFORM_INHERITING_FROM_X", "<strong>" + outline + "</strong>") + "</div></div>";
@@ -4738,7 +4805,7 @@
 
   // platforms/common/application/lm/blocks/container.js
   var Base5 = base_default;
-  var getAjaxURL7 = get_ajax_url_default.config;
+  var getAjaxURL8 = get_ajax_url_default.config;
   var translate5 = translate_default;
   var Container = class extends Base5 {
     constructor(options) {
@@ -4769,7 +4836,7 @@
       }
     }
     addSettings(container) {
-      let settingsUri = getAjaxURL7(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), block = container.block[0], wrapper = document.createElement("div");
+      let settingsUri = getAjaxURL8(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), block = container.block[0], wrapper = document.createElement("div");
       wrapper.className = "container-wrapper clearfix";
       wrapper.innerHTML = '<div class="container-title"><span class="title">' + this.getType() + '</span></div><div class="container-actions"><span data-tip="' + translate5("GENESIS_PLATFORM_JS_LM_SETTINGS", "Container") + '" data-tip-place="top-left"><i aria-label="' + translate5("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Container") + '" class="fa fa-cog" aria-hidden="true" data-lm-settings="' + settingsUri + '"></i></span></div>';
       block.insertBefore(wrapper, block.firstChild);
@@ -4865,7 +4932,7 @@
 
   // platforms/common/application/lm/blocks/particle.js
   var Atom2 = atom_default;
-  var getAjaxURL8 = get_ajax_url_default.config;
+  var getAjaxURL9 = get_ajax_url_default.config;
   var getOutlineNameById4 = get_outline_default.getOutlineNameById;
   var translate6 = translate_default;
   var forOwn2 = function(object, callback) {
@@ -4875,7 +4942,7 @@
   };
   var Particle = class extends Atom2 {
     layout() {
-      let settingsUri = getAjaxURL8(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), subtype = this.getSubType() ? 'data-lm-blocksubtype="' + this.getSubType() + '"' : "", klass = this.getCategoryClass();
+      let settingsUri = getAjaxURL9(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), subtype = this.getSubType() ? 'data-lm-blocksubtype="' + this.getSubType() + '"' : "", klass = this.getCategoryClass();
       if (this.hasInheritance()) {
         klass = " g-inheriting";
         if (this.inherit.include.length) {
@@ -5029,11 +5096,11 @@
 
   // platforms/common/application/lm/blocks/div.js
   var Base7 = base_default;
-  var getAjaxURL9 = get_ajax_url_default.config;
+  var getAjaxURL10 = get_ajax_url_default.config;
   var translate7 = translate_default;
   var Div = class extends Base7 {
     layout() {
-      let settingsUri = getAjaxURL9(this.getPageId() + "/layout/div/" + this.getId());
+      let settingsUri = getAjaxURL10(this.getPageId() + "/layout/div/" + this.getId());
       return '<div class="g-lm-div" data-lm-id="' + this.getId() + '" data-lm-blocktype="div" data-lm-nodrag><div class="g-lm-div-header"><span class="g-lm-div-title"><i class="fa fa-vector-square" aria-hidden="true"></i> ' + translate7("GENESIS_PLATFORM_JS_LM_DIV") + '</span><span class="g-lm-div-actions"><button type="button" data-lm-nodrag data-lm-div-addrow aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_ADD_NESTED_ROW") + '"><i class="fa fa-plus" aria-hidden="true"></i></button><i class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '" aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Div") + '"></i><button type="button" data-lm-nodrag data-lm-structure-menu aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
     }
   };
@@ -6065,8 +6132,8 @@
         grids.addClass("no-hover");
       }
     },
-    cleanup: function(builder2, dropLast, start) {
-      let emptyGrids = start ? start.search("> .row:empty") : dom8('[data-lm-blocktype="section"] > .row:empty, [data-lm-blocktype="container"] > .row:empty, [data-lm-blocktype="offcanvas"] > .row:empty');
+    cleanup: function(builder2, dropLast, start2) {
+      let emptyGrids = start2 ? start2.search("> .row:empty") : dom8('[data-lm-blocktype="section"] > .row:empty, [data-lm-blocktype="container"] > .row:empty, [data-lm-blocktype="offcanvas"] > .row:empty');
       if (emptyGrids) {
         emptyGrids.forEach(function(grid) {
           grid = dom8(grid);
@@ -6106,8 +6173,8 @@
       }
       this.init();
     },
-    singles: function(mode, builder2, dropLast, start) {
-      singles[mode](builder2, dropLast, start);
+    singles: function(mode, builder2, dropLast, start2) {
+      singles[mode](builder2, dropLast, start2);
     },
     clear: function(parent, options) {
       let type, child, filter = !parent ? [] : (parent.search("[data-lm-id]") || []).map(function(element) {
@@ -7235,9 +7302,9 @@
   var request5 = request_default;
   var modal5 = ui_default.modal;
   var Selectize3 = selectize_default;
-  var getAjaxSuffix4 = get_ajax_suffix_default;
-  var parseAjaxURI4 = get_ajax_url_default.parse;
-  var getAjaxURL10 = get_ajax_url_default.global;
+  var getAjaxSuffix5 = get_ajax_suffix_default;
+  var parseAjaxURI5 = get_ajax_url_default.parse;
+  var getAjaxURL11 = get_ajax_url_default.global;
   var getCurrentOutline3 = get_outline_default.getCurrentOutline;
   var IDsMap = {
     attributes: ["g-settings-particle", "g-settings-atom"],
@@ -7316,7 +7383,7 @@
         particle.list = false;
       }
       let URI_mode = data.type === "atom" ? "atoms" : "layouts", URI = particle.list ? URI_mode + "/list" : URI_mode;
-      request5("POST", parseAjaxURI4(getAjaxURL10(URI) + getAjaxSuffix4()), data, function(error, response) {
+      request5("POST", parseAjaxURI5(getAjaxURL11(URI) + getAjaxSuffix5()), data, function(error, response) {
         indicator2.hide(label);
         if (!response.body.success) {
           modal5.open({
@@ -7446,7 +7513,7 @@
           content: "Loading",
           method: "post",
           data: { id: id2.value, outline: outline.value || getCurrentOutline3() },
-          remote: parseAjaxURI4(getAjaxURL10(URI) + getAjaxSuffix4()),
+          remote: parseAjaxURI5(getAjaxURL11(URI) + getAjaxSuffix5()),
           remoteLoaded: function(response) {
             if (!response.body.success) {
               modal5.enableCloseByOverlay();
@@ -7487,9 +7554,9 @@
   var toastr2 = ui_default.toastr;
   var request6 = request_default;
   var indicator3 = indicator_default;
-  var getAjaxSuffix5 = get_ajax_suffix_default;
-  var parseAjaxURI5 = get_ajax_url_default.parse;
-  var getAjaxURL11 = get_ajax_url_default.global;
+  var getAjaxSuffix6 = get_ajax_suffix_default;
+  var parseAjaxURI6 = get_ajax_url_default.parse;
+  var getAjaxURL12 = get_ajax_url_default.global;
   var flags2 = flags_state_default;
   var Builder2 = builder_default;
   var LMHistory = history_default2;
@@ -7699,7 +7766,7 @@
         element.getPopover({
           type: "async",
           width: "500",
-          url: parseAjaxURI5(element.data("lm-switcher") + getAjaxSuffix5()),
+          url: parseAjaxURI6(element.data("lm-switcher") + getAjaxSuffix6()),
           allowElementsClick: ".g-tabs a"
         });
       }
@@ -7744,7 +7811,7 @@
       if (inherit) {
         data2.inherit = 1;
       }
-      let uri = parseAjaxURI5(element.data("switch") + getAjaxSuffix5());
+      let uri = parseAjaxURI6(element.data("switch") + getAjaxSuffix6());
       request6(method, uri, data2, function(error, response) {
         element.hideIndicator();
         if (!response.body.success) {
@@ -7856,7 +7923,7 @@
         method: "post",
         data: data2,
         overlayClickToClose: false,
-        remote: parseAjaxURI5(settingsURL + getAjaxSuffix5()),
+        remote: parseAjaxURI6(settingsURL + getAjaxSuffix6()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
             modal6.enableCloseByOverlay();
@@ -7886,7 +7953,7 @@
               }
               request6(
                 actionForm.getAttribute("method") || "post",
-                parseAjaxURI5((actionForm.getAttribute("action") || "") + getAjaxSuffix5()),
+                parseAjaxURI6((actionForm.getAttribute("action") || "") + getAjaxSuffix6()),
                 post.valid.join("&") || {},
                 function(error, response2) {
                   if (!response2.body.success) {
@@ -8893,15 +8960,15 @@
       this.pendingMenuItem = block;
       this.emit("dragEnd", this.map, "reorder");
     },
-    beginSubmenuAdd: function(type, list) {
-      let source = document.querySelector('.genesis-mm-particles-picker [data-mm-blocktype="' + CSS.escape(type) + '"]'), slot = list && list.querySelector(":scope > .submenu-add-slot"), base2 = list && list.getAttribute("data-mm-base");
-      if (!source || !list || !slot || base2 == null || this.isNewParticle) {
+    beginSubmenuAdd: function(type, list2) {
+      let source = document.querySelector('.genesis-mm-particles-picker [data-mm-blocktype="' + CSS.escape(type) + '"]'), slot = list2 && list2.querySelector(":scope > .submenu-add-slot"), base2 = list2 && list2.getAttribute("data-mm-base");
+      if (!source || !list2 || !slot || base2 == null || this.isNewParticle) {
         return;
       }
-      let block = source.cloneNode(true), temporaryID = ltrim(base2 + "/__" + type, "/"), columnParent = list.closest("[data-mm-id]"), column = Number(((columnParent && columnParent.getAttribute("data-mm-id") || "").match(/\d+$/) || [0])[0]);
+      let block = source.cloneNode(true), temporaryID = ltrim(base2 + "/__" + type, "/"), columnParent = list2.closest("[data-mm-id]"), column = Number(((columnParent && columnParent.getAttribute("data-mm-id") || "").match(/\d+$/) || [0])[0]);
       block.setAttribute("data-mm-id", temporaryID);
-      block.setAttribute("data-mm-level", String((Number(list.getAttribute("data-mm-base-level")) || 1) + 1));
-      list.insertBefore(block, slot);
+      block.setAttribute("data-mm-level", String((Number(list2.getAttribute("data-mm-base-level")) || 1) + 1));
+      list2.insertBefore(block, slot);
       if (!this.ordering[base2]) {
         this.ordering[base2] = [];
       }
@@ -9013,8 +9080,8 @@
         }, this);
         base = this.itemFrom ? this.itemFrom.attribute("data-mm-base") !== null ? this.itemFrom : this.itemFrom.find("[data-mm-base]") : null;
         if (this.isParticle && base && this.targetLevel != this.currentLevel) {
-          let list = (this.itemFrom.data("mm-id").match(/\d+$/) || [0])[0], location = base.data("mm-base") || "", currentLocation = ltrim([location, id].join("/"), ["/"]);
-          this.ordering[location][list].splice(this.ParticleIndex, 1);
+          let list2 = (this.itemFrom.data("mm-id").match(/\d+$/) || [0])[0], location = base.data("mm-base") || "", currentLocation = ltrim([location, id].join("/"), ["/"]);
+          this.ordering[location][list2].splice(this.ParticleIndex, 1);
           this.items[this.itemID] = this.items[currentLocation];
           delete this.items[currentLocation];
         }
@@ -9085,7 +9152,7 @@
   var menumanager_default = MenuManager;
 
   // platforms/common/application/utils/draggable-group.js
-  var directItems = (list, selector, excluded) => Array.from(list.children).filter((item) => item !== excluded && item.matches(selector));
+  var directItems = (list2, selector, excluded) => Array.from(list2.children).filter((item) => item !== excluded && item.matches(selector));
   var previewStyleProperties = [
     "display",
     "boxSizing",
@@ -9166,20 +9233,20 @@
       this.trash = typeof this.options.trash === "string" ? this.root.querySelector(this.options.trash) : this.options.trash;
     }
     getList(element) {
-      const list = element && element.closest(this.options.lists);
-      return list && this.lists.includes(list) ? list : null;
+      const list2 = element && element.closest(this.options.lists);
+      return list2 && this.lists.includes(list2) ? list2 : null;
     }
     getItem(target) {
       const handle = this.options.handle ? target.closest(this.options.handle) : target;
       if (!handle || !this.root.contains(handle)) return null;
       const item = handle.closest(this.options.items);
-      const list = item && this.getList(item);
-      if (!item || !list || item.parentElement !== list) return null;
+      const list2 = item && this.getList(item);
+      if (!item || !list2 || item.parentElement !== list2) return null;
       if (this.options.filter && item.matches(this.options.filter)) return null;
       return item;
     }
-    indexOf(list, item) {
-      return directItems(list, this.options.items).indexOf(item);
+    indexOf(list2, item) {
+      return directItems(list2, this.options.items).indexOf(item);
     }
     markStarted() {
       if (!this.drag || this.drag.started) return;
@@ -9242,8 +9309,8 @@
       const y = event.clientY - this.drag.clientY;
       this.drag.preview.style.transform = "translate3d(".concat(x, "px, ").concat(y, "px, 0)");
     }
-    canReceive(list) {
-      return typeof this.options.canReceive !== "function" || this.options.canReceive(list, this.drag);
+    canReceive(list2) {
+      return typeof this.options.canReceive !== "function" || this.options.canReceive(list2, this.drag);
     }
     canDelete() {
       return !this.drag.cloned && (typeof this.options.canDelete !== "function" || this.options.canDelete(this.drag));
@@ -9253,8 +9320,8 @@
       this.trashOver = over;
       if (typeof this.options.onTrashOver === "function") this.options.onTrashOver(over);
     }
-    moveTo(list, clientX, clientY) {
-      const candidates = directItems(list, this.options.items, this.drag.item);
+    moveTo(list2, clientX, clientY) {
+      const candidates = directItems(list2, this.options.items, this.drag.item);
       const before = candidates.find((item) => {
         const bounds = item.getBoundingClientRect();
         if (this.options.direction === "grid") {
@@ -9262,11 +9329,11 @@
         }
         return clientY < bounds.top + bounds.height / 2;
       });
-      if (before) list.insertBefore(this.drag.item, before);
-      else list.appendChild(this.drag.item);
+      if (before) list2.insertBefore(this.drag.item, before);
+      else list2.appendChild(this.drag.item);
     }
-    scrollAt(clientY, list) {
-      const container = this.options.scrollContainer ? list.closest(this.options.scrollContainer) : null;
+    scrollAt(clientY, list2) {
+      const container = this.options.scrollContainer ? list2.closest(this.options.scrollContainer) : null;
       if (container) {
         const bounds = container.getBoundingClientRect();
         if (clientY < bounds.top + 36) container.scrollTop -= 12;
@@ -9305,10 +9372,10 @@
       const overTrash = Boolean(this.canDelete() && this.trash && over && (over === this.trash || this.trash.contains(over)));
       this.setTrashOver(overTrash);
       if (overTrash) return;
-      const list = this.getList(over);
-      if (!list || !this.canReceive(list)) return;
-      this.moveTo(list, event.clientX, event.clientY);
-      this.scrollAt(event.clientY, list);
+      const list2 = this.getList(over);
+      if (!list2 || !this.canReceive(list2)) return;
+      this.moveTo(list2, event.clientX, event.clientY);
+      this.scrollAt(event.clientY, list2);
     }
     onPointerUp(event) {
       if (!this.drag || event.pointerId !== this.drag.pointerId) return;
@@ -9495,9 +9562,9 @@
   var Selectize4 = selectize_default;
   var request7 = request_default;
   var indicator4 = indicator_default;
-  var parseAjaxURI6 = get_ajax_url_default.parse;
-  var getAjaxURL12 = get_ajax_url_default.global;
-  var getAjaxSuffix6 = get_ajax_suffix_default;
+  var parseAjaxURI7 = get_ajax_url_default.parse;
+  var getAjaxURL13 = get_ajax_url_default.global;
+  var getAjaxSuffix7 = get_ajax_suffix_default;
   var flags4 = flags_state_default;
   var deepEquals3 = deep_equals_default;
   var translate10 = translate_default;
@@ -9569,7 +9636,7 @@
       modal7.open({
         content: translate10("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
-        remote: parseAjaxURI6((config2 ? config2.getAttribute("href") : "") + getAjaxSuffix6()),
+        remote: parseAjaxURI7((config2 ? config2.getAttribute("href") : "") + getAjaxSuffix7()),
         afterClose: function() {
           if (menumanager && menumanager.isNewParticle) {
             menumanager.cancelPendingItem();
@@ -9614,9 +9681,9 @@
       item = JSON.parse(data.item);
       picker = JSON.parse(picker);
       delete data.instancepicker;
-      uri = getAjaxURL12(item.type + "/" + item[item.type]);
+      uri = getAjaxURL13(item.type + "/" + item[item.type]);
     }
-    request7("post", parseAjaxURI6(uri + getAjaxSuffix6()), data, function(error, stepResponse) {
+    request7("post", parseAjaxURI7(uri + getAjaxSuffix7()), data, function(error, stepResponse) {
       let result = stepResponse && stepResponse.body;
       if (!result || !result.success) {
         modal7.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
@@ -9642,7 +9709,7 @@
           event.preventDefault();
           indicator4.show(submit3);
           let post = Submit2(form.elements, content, { submitUnchecked: true }), method = form.getAttribute("method") || "post", action = form.getAttribute("action") || "";
-          request7(method, parseAjaxURI6(action + getAjaxSuffix6()), post.valid.join("&") || {}, function(submitError, submitResponse) {
+          request7(method, parseAjaxURI7(action + getAjaxSuffix7()), post.valid.join("&") || {}, function(submitError, submitResponse) {
             let submitResult = submitResponse && submitResponse.body, field = null;
             if (!submitResult || !submitResult.success) {
               modal7.open({
@@ -9673,9 +9740,9 @@
                 menumanager.emit("dragEnd", menumanager.map);
                 toastr3.success(translate10("GENESIS_PLATFORM_JS_MENU_SETTINGS_APPLIED"), translate10("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
               } else {
-                let position = document.querySelector('[data-genesis-position-name="' + CSS.escape(submitResult.position) + '"]'), list = position && position.querySelector(":scope > ul");
-                if (list) {
-                  list.appendChild(fragmentFromHTML(submitResult.html));
+                let position = document.querySelector('[data-genesis-position-name="' + CSS.escape(submitResult.position) + '"]'), list2 = position && position.querySelector(":scope > ul");
+                if (list2) {
+                  list2.appendChild(fragmentFromHTML(submitResult.html));
                 }
                 Cards.serialize(position);
                 Cards.updatePendingChanges();
@@ -9770,8 +9837,8 @@
   var extraItems = extra_items_default;
   var request8 = request_default;
   var indicator5 = indicator_default;
-  var parseAjaxURI7 = get_ajax_url_default.parse;
-  var getAjaxSuffix7 = get_ajax_suffix_default;
+  var parseAjaxURI8 = get_ajax_url_default.parse;
+  var getAjaxSuffix8 = get_ajax_suffix_default;
   var translate11 = translate_default;
   var menumanager2;
   var addTarget = null;
@@ -9976,7 +10043,7 @@
         method: "post",
         data,
         overlayClickToClose: false,
-        remote: parseAjaxURI7(element.getAttribute("href") + getAjaxSuffix7()),
+        remote: parseAjaxURI8(element.getAttribute("href") + getAjaxSuffix8()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
             modal8.enableCloseByOverlay();
@@ -10042,7 +10109,7 @@
               }
               request8(
                 actionForm.getAttribute("method") || "post",
-                parseAjaxURI7((actionForm.getAttribute("action") || "") + getAjaxSuffix7()),
+                parseAjaxURI8((actionForm.getAttribute("action") || "") + getAjaxSuffix8()),
                 post.valid.join("&"),
                 function(error, response2) {
                   if (!response2.body.success) {
@@ -10101,8 +10168,8 @@
   var dom15 = dom_default;
   var request9 = request_default;
   var modal9 = ui_default.modal;
-  var getAjaxSuffix8 = get_ajax_suffix_default;
-  var parseAjaxURI8 = get_ajax_url_default.parse;
+  var getAjaxSuffix9 = get_ajax_suffix_default;
+  var parseAjaxURI9 = get_ajax_url_default.parse;
   var History3 = history_default;
   var guid = function() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") {
@@ -10152,7 +10219,7 @@
           editButton.classList.add("disabled", "fa-spin-fast", "fa-spinner");
           editButton.classList.remove("fa-pencil");
           let href = editable.getAttribute("data-g-config-href"), value = select.value;
-          request9("post", parseAjaxURI8(href + getAjaxSuffix8()), { title }, function(error, response) {
+          request9("post", parseAjaxURI9(href + getAjaxSuffix9()), { title }, function(error, response) {
             let bodyResponse = response && response.body;
             if (!bodyResponse || !bodyResponse.success) {
               modal9.open({
@@ -10192,9 +10259,9 @@
   var toastr5 = ui_default.toastr;
   var request10 = request_default;
   var indicator6 = indicator_default;
-  var getAjaxSuffix9 = get_ajax_suffix_default;
-  var parseAjaxURI9 = get_ajax_url_default.parse;
-  var getAjaxURL13 = get_ajax_url_default.global;
+  var getAjaxSuffix10 = get_ajax_suffix_default;
+  var parseAjaxURI10 = get_ajax_url_default.parse;
+  var getAjaxURL14 = get_ajax_url_default.global;
   var flags5 = flags_state_default;
   var asElement6 = function(element) {
     return element && element.nodeType ? element : element && element[0];
@@ -10226,7 +10293,7 @@
           if (editButton) {
             editButton.classList.add("disabled");
           }
-          request10(method, parseAjaxURI9(href + getAjaxSuffix9()), { title: String(title).trim() }, function(error, response) {
+          request10(method, parseAjaxURI10(href + getAjaxSuffix10()), { title: String(title).trim() }, function(error, response) {
             let result = response && response.body;
             if (!result || !result.success) {
               modal10.open({
@@ -10265,7 +10332,7 @@
         content: "Loading",
         method: "post",
         overlayClickToClose: false,
-        remote: parseAjaxURI9(trigger.href + getAjaxSuffix9()),
+        remote: parseAjaxURI10(trigger.href + getAjaxSuffix10()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
             modal10.enableCloseByOverlay();
@@ -10296,7 +10363,7 @@
                 delete data[key];
               }
             });
-            let uri = parseAjaxURI9(confirm.getAttribute("data-g-outline-create-confirm") + getAjaxSuffix9());
+            let uri = parseAjaxURI10(confirm.getAttribute("data-g-outline-create-confirm") + getAjaxSuffix10());
             request10("post", uri, data, function(error, resultResponse) {
               indicator6.hide(confirm);
               let result = resultResponse && resultResponse.body;
@@ -10335,7 +10402,7 @@
       let mode = element.getAttribute("data-g-config"), href = element.getAttribute("data-g-config-href"), hrefConfirm = element.getAttribute("data-g-config-href-confirm"), encoded = window.btoa(href), method = (element.getAttribute("data-g-config-method") || "post").toLowerCase();
       if (mode === "delete" && !flags5.get("free:to:delete:" + encoded, false)) {
         flags5.warning({
-          url: parseAjaxURI9(href + getAjaxSuffix9()),
+          url: parseAjaxURI10(href + getAjaxSuffix10()),
           callback: function(response, content) {
             let container = asElement6(content), confirm = container && container.querySelector("[data-g-delete-confirm]"), cancel = container && container.querySelector("[data-g-delete-cancel]");
             if (!confirm) {
@@ -10372,13 +10439,13 @@
       }
       indicator6.hide(element);
       indicator6.show(element);
-      request10(method, parseAjaxURI9((hrefConfirm || href) + getAjaxSuffix9()), {}, function(error, response) {
+      request10(method, parseAjaxURI10((hrefConfirm || href) + getAjaxSuffix10()), {}, function(error, response) {
         let result = response && response.body;
         if (!result || !result.success) {
           modal10.open({ content: result ? result.html || result.message || result : error.message });
         } else {
           let selector = document.querySelector("#configuration-selector"), currentOutline = selector ? selector.value : null, outlineDeleted = result.outline, reload = Array.from(document.querySelectorAll("[href]")).find(function(link) {
-            return link.getAttribute("href") === getAjaxURL13("configurations");
+            return link.getAttribute("href") === getAjaxURL14("configurations");
           });
           if (outlineDeleted && currentOutline === outlineDeleted && selector && selector.selectizeInstance && reload) {
             let ids = Object.keys(selector.selectizeInstance.Options);
@@ -10411,9 +10478,9 @@
   var toastr6 = ui_default.toastr;
   var request11 = request_default;
   var indicator7 = indicator_default;
-  var getAjaxSuffix10 = get_ajax_suffix_default;
-  var parseAjaxURI10 = get_ajax_url_default.parse;
-  var getAjaxURL14 = get_ajax_url_default.global;
+  var getAjaxSuffix11 = get_ajax_suffix_default;
+  var parseAjaxURI11 = get_ajax_url_default.parse;
+  var getAjaxURL15 = get_ajax_url_default.global;
   var Submit4 = submit;
   var flags6 = flags_state_default;
   var translate12 = translate_default;
@@ -10442,7 +10509,7 @@
     });
   };
   dom17.ready(function() {
-    let body = document.body, warningURL = parseAjaxURI10(getAjaxURL14("confirmdeletion") + getAjaxSuffix10());
+    let body = document.body, warningURL = parseAjaxURI11(getAjaxURL15("confirmdeletion") + getAjaxSuffix11());
     Cards2.init();
     let attachEditableValidation = function(container) {
       let editable = container.querySelector("[data-title-editable]");
@@ -10483,7 +10550,7 @@
           if (editButton) {
             editButton.classList.add("disabled");
           }
-          request11(method, parseAjaxURI10(href + getAjaxSuffix10()), data, function(error, response) {
+          request11(method, parseAjaxURI11(href + getAjaxSuffix11()), data, function(error, response) {
             let result = response && response.body;
             if (!result || !result.success) {
               showError(error, response);
@@ -10547,13 +10614,13 @@
       }
       indicator7.hide(element);
       indicator7.show(element);
-      request11(method, parseAjaxURI10(href + getAjaxSuffix10()), {}, function(error, response) {
+      request11(method, parseAjaxURI11(href + getAjaxSuffix11()), {}, function(error, response) {
         let result = response && response.body;
         if (!result || !result.success) {
           showError(error, response);
         } else {
           let reload = Array.from(document.querySelectorAll("[href]")).find(function(link) {
-            return link.getAttribute("href") === getAjaxURL14("positions");
+            return link.getAttribute("href") === getAjaxURL15("positions");
           });
           if (reload) {
             reload.click();
@@ -10574,7 +10641,7 @@
         content: translate12("GENESIS_PLATFORM_JS_LOADING"),
         method: "get",
         overlayClickToClose: false,
-        remote: parseAjaxURI10(element.href + getAjaxSuffix10()),
+        remote: parseAjaxURI11(element.href + getAjaxSuffix11()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
             modal11.enableCloseByOverlay();
@@ -10622,7 +10689,7 @@
         method: "post",
         data: { position: position.name, item: item.getAttribute("data-pm-data") },
         overlayClickToClose: false,
-        remote: parseAjaxURI10(getAjaxURL14("positions/edit/" + item.getAttribute("data-pm-blocktype")) + getAjaxSuffix10()),
+        remote: parseAjaxURI11(getAjaxURL15("positions/edit/" + item.getAttribute("data-pm-blocktype")) + getAjaxSuffix11()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
             modal11.enableCloseByOverlay();
@@ -10648,7 +10715,7 @@
                 toastr6.error(translate12("GENESIS_PLATFORM_JS_REVIEW_FIELDS"), translate12("GENESIS_PLATFORM_JS_INVALID_FIELDS"));
                 return;
               }
-              request11(form.method, parseAjaxURI10(form.action + getAjaxSuffix10()), post.valid.join("&"), function(error, resultResponse) {
+              request11(form.method, parseAjaxURI11(form.action + getAjaxSuffix11()), post.valid.join("&"), function(error, resultResponse) {
                 let result = resultResponse && resultResponse.body;
                 if (!result || !result.success) {
                   showError(error, resultResponse);
@@ -10697,9 +10764,9 @@
 
   // platforms/common/application/changelog/index.js
   var modal12 = ui_default.modal;
-  var parseAjaxURI11 = get_ajax_url_default.parse;
-  var getAjaxURL15 = get_ajax_url_default.global;
-  var getAjaxSuffix11 = get_ajax_suffix_default;
+  var parseAjaxURI12 = get_ajax_url_default.parse;
+  var getAjaxURL16 = get_ajax_url_default.global;
+  var getAjaxSuffix12 = get_ajax_suffix_default;
   var { ready: ready8, delegate: delegate6 } = dom_default;
   var setCollapsed = (section, collapsed) => {
     const icon = section.querySelector(".g-changelog-toggle");
@@ -10722,7 +10789,7 @@
         method: "post",
         className: "genesis-dialog-theme-default genesis-modal-changelog",
         data: { version: link.dataset.changelog },
-        remote: parseAjaxURI11("".concat(getAjaxURL15("changelog")).concat(getAjaxSuffix11())),
+        remote: parseAjaxURI12("".concat(getAjaxURL16("changelog")).concat(getAjaxSuffix12())),
         remoteLoaded(response, content) {
           if (!response.body.success) return;
           const wrapper = content.elements.content[0] || content.elements.content;
@@ -10771,6 +10838,95 @@
       hidden.dispatchEvent(new Event("change", { bubbles: true }));
     });
   });
+
+  // platforms/common/application/fields/show-when.js
+  var list = (value) => value === void 0 || value === null ? [] : [].concat(value).map(String);
+  var findField = (scope, name) => Array.from(scope.querySelectorAll("[name]")).find((element) => element.getAttribute("name") === name);
+  var scopeOf = (element) => element.closest("form") || element.closest("[data-g-particle-settings], .g5-content, .g-content") || document;
+  var providersOf = (source) => {
+    if (!source || !source.hasAttribute("data-content-providers")) {
+      return null;
+    }
+    if (!source.genesisProviders) {
+      try {
+        source.genesisProviders = JSON.parse(source.getAttribute("data-content-providers")) || {};
+      } catch (error) {
+        source.genesisProviders = {};
+      }
+    }
+    return source.genesisProviders;
+  };
+  var isVisible = (rule, source) => {
+    const value = String(source.value || "");
+    if (rule.value !== void 0 && !list(rule.value).includes(value)) {
+      return false;
+    }
+    if (rule.not !== void 0 && list(rule.not).includes(value)) {
+      return false;
+    }
+    if (rule.capability !== void 0) {
+      const providers = providersOf(source);
+      const provider = providers && providers[value];
+      const capabilities = provider && provider.capabilities || [];
+      if (!list(rule.capability).every((capability) => capabilities.includes(capability))) {
+        return false;
+      }
+    }
+    return true;
+  };
+  var updateOrdering = (scope) => {
+    scope.querySelectorAll("select[data-content-ordering]").forEach((select) => {
+      const source = findField(scopeOf(select), select.getAttribute("data-content-ordering"));
+      const providers = providersOf(source);
+      const provider = providers && source ? providers[source.value] : null;
+      if (!provider || !provider.orderings) {
+        return;
+      }
+      const supported = Object.keys(provider.orderings);
+      Array.from(select.options).forEach((option) => {
+        option.disabled = !supported.includes(option.value);
+        option.hidden = option.disabled;
+      });
+      if (select.selectedOptions[0] && select.selectedOptions[0].disabled && supported.length) {
+        select.value = supported[0];
+      }
+    });
+  };
+  var update = (scope = document) => {
+    scope.querySelectorAll("[data-show-when]").forEach((wrapper) => {
+      let rule;
+      try {
+        rule = JSON.parse(wrapper.getAttribute("data-show-when"));
+      } catch (error) {
+        return;
+      }
+      const source = rule && rule.field ? findField(scopeOf(wrapper), rule.field) : null;
+      const visible2 = !source || isVisible(rule, source);
+      wrapper.hidden = !visible2;
+      wrapper.style.display = visible2 ? "" : "none";
+    });
+    updateOrdering(scope);
+  };
+  document.addEventListener("change", (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.hasAttribute("name")) {
+      update(scopeOf(target));
+    }
+  });
+  var observer = new MutationObserver((mutations) => {
+    if (mutations.some((mutation) => Array.from(mutation.addedNodes).some((node) => node instanceof Element && (node.matches("[data-show-when]") || node.querySelector("[data-show-when]"))))) {
+      update();
+    }
+  });
+  var start = () => {
+    update();
+    observer.observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
 
   // platforms/common/application/fields/index.js
   var dom18 = dom_default;
@@ -11036,8 +11192,8 @@
   var request12 = request_default();
   var History4 = history_default;
   var flags8 = flags_state_default;
-  var parseAjaxURI12 = get_ajax_url_default.parse;
-  var getAjaxSuffix12 = get_ajax_suffix_default;
+  var parseAjaxURI13 = get_ajax_url_default.parse;
+  var getAjaxSuffix13 = get_ajax_suffix_default;
   var mm = menu_default;
   var ERROR = false;
   var TMP_SELECTIZE_DISABLE = false;
@@ -11225,7 +11381,7 @@
         return link.getAttribute("href") === url;
       }) || null;
     }
-    URI = parseAjaxURI12(URI + getAjaxSuffix12());
+    URI = parseAjaxURI13(URI + getAjaxSuffix13());
     if (sidebar && Data.element) {
       sidebar.querySelectorAll("li.active").forEach(function(item) {
         item.classList.remove("active");
@@ -12298,9 +12454,9 @@
   var storage4 = /* @__PURE__ */ new WeakMap();
   var ready13 = dom_default.ready;
   var frameListener2 = frameListener;
-  var getAjaxSuffix13 = get_ajax_suffix_default;
-  var parseAjaxURI13 = get_ajax_url_default.parse;
-  var getAjaxURL16 = get_ajax_url_default.global;
+  var getAjaxSuffix14 = get_ajax_suffix_default;
+  var parseAjaxURI14 = get_ajax_url_default.parse;
+  var getAjaxURL17 = get_ajax_url_default.global;
   var modal15 = ui_default.modal;
   var asyncForEach3 = async_foreach_default;
   var translate13 = translate_default;
@@ -12421,7 +12577,7 @@
       modal15.open({
         content: translate13("GENESIS_PLATFORM_JS_LOADING"),
         className: "genesis-dialog-theme-default genesis-modal-fonts",
-        remote: parseAjaxURI13(getAjaxURL16("fontpicker") + getAjaxSuffix13()),
+        remote: parseAjaxURI14(getAjaxURL17("fontpicker") + getAjaxSuffix14()),
         remoteLoaded: (function(response, content) {
           let container = content.elements.content;
           this.attachEvents(container);
@@ -12443,7 +12599,7 @@
           clearTimeout(this.throttle);
           return;
         }
-        let viewport = container.find("ul.g-fonts-list") || container, elements = inViewport(viewport, "> li:not(.g-font-hide)", 550 * 7), list = [];
+        let viewport = container.find("ul.g-fonts-list") || container, elements = inViewport(viewport, "> li:not(.g-font-hide)", 550 * 7), list2 = [];
         if (!elements) {
           return;
         }
@@ -12451,7 +12607,7 @@
           element = dom21(element);
           let dataFont = element.data("font"), variant = element.data("variant");
           if (!this.loadedFonts.includes(dataFont) && variant) {
-            list.push(dataFont + (variant != "regular" ? ":" + variant : ""));
+            list2.push(dataFont + (variant != "regular" ? ":" + variant : ""));
           } else {
             if (variant) {
               element.find('[data-variant="' + variant + '"] .preview').style({
@@ -12461,10 +12617,10 @@
             }
           }
         }, this);
-        if (!list || !list.length) {
+        if (!list2 || !list2.length) {
           return;
         }
-        loadGoogleFonts(list, (function(family, fvd) {
+        loadGoogleFonts(list2, (function(family, fvd) {
           container.find('li[data-font="' + family + '"]:not(.g-variant-hide) > .preview').style(
             this.fvdToStyle(family, fvd)
           );
@@ -12672,8 +12828,8 @@
       this.filters.categories = categories.data("font-categories").split(",");
     }
     attachEvents(container) {
-      let header = container.find(".g-particles-header"), list = container.find(".g-fonts-list"), search = header.find("input.font-search"), preview = header.find("input.font-preview");
-      frameListener2(list, "scroll", this.scroll.bind(this, list));
+      let header = container.find(".g-particles-header"), list2 = container.find(".g-fonts-list"), search = header.find("input.font-search"), preview = header.find("input.font-preview");
+      frameListener2(list2, "scroll", this.scroll.bind(this, list2));
       container.delegate("click", ".g-fonts-list li[data-font]", this.toggle.bind(this));
       if (search) {
         search.on("keyup", this.search.bind(this, search));
@@ -12825,8 +12981,8 @@
     }
     search(input) {
       input = input || dom21(".g-particles-header input.font-search");
-      let list = dom21(".g-fonts-list"), value = input.value(), name, subsets, category, data;
-      list.search("> [data-font]").forEach(function(font) {
+      let list2 = dom21(".g-fonts-list"), value = input.value(), name, subsets, category, data;
+      list2.search("> [data-font]").forEach(function(font) {
         font = dom21(font);
         name = font.data("font");
         subsets = font.data("subsets").split(",");
@@ -12859,12 +13015,12 @@
     updatePreview(input) {
       input = input || dom21(".g-particles-header input.font-preview");
       clearTimeout(input.refreshTimer);
-      let value = input.value(), list = dom21(".g-fonts-list");
+      let value = input.value(), list2 = dom21(".g-fonts-list");
       value = String(value || "").trim() || this.previewSentence[this.filters.script];
       if (input.previousValue == value) {
         return true;
       }
-      list.search("[data-font] .preview").text(value);
+      list2.search("[data-font] .preview").text(value);
       input.previousValue = value;
     }
     fvdToStyle(family, fvd) {
@@ -12976,9 +13132,9 @@
   var dom22 = dom_default;
   var modal16 = ui_default.modal;
   var popovers = popover_default;
-  var getAjaxSuffix14 = get_ajax_suffix_default;
-  var parseAjaxURI14 = get_ajax_url_default.parse;
-  var getAjaxURL17 = get_ajax_url_default.global;
+  var getAjaxSuffix15 = get_ajax_suffix_default;
+  var parseAjaxURI15 = get_ajax_url_default.parse;
+  var getAjaxURL18 = get_ajax_url_default.global;
   var translate14 = translate_default;
   var escapeHTML2 = function(value) {
     return String(value).replace(/[&<>"']/g, function(character) {
@@ -13016,7 +13172,7 @@
       modal16.open({
         content: translate14("GENESIS_PLATFORM_JS_LOADING"),
         className: "genesis-dialog-theme-default genesis-modal-icons",
-        remote: parseAjaxURI14(getAjaxURL17("icons") + getAjaxSuffix14()),
+        remote: parseAjaxURI15(getAjaxURL18("icons") + getAjaxSuffix15()),
         afterClose: function() {
           document.querySelectorAll(".genesis-popover").forEach(function(popover) {
             popover.remove();
@@ -13160,9 +13316,9 @@
   var popovers2 = popover_default;
   var Progresser2 = progresser_default;
   var indicator9 = indicator_default;
-  var getAjaxSuffix15 = get_ajax_suffix_default;
-  var parseAjaxURI15 = get_ajax_url_default.parse;
-  var getAjaxURL18 = get_ajax_url_default.global;
+  var getAjaxSuffix16 = get_ajax_suffix_default;
+  var parseAjaxURI16 = get_ajax_url_default.parse;
+  var getAjaxURL19 = get_ajax_url_default.global;
   var translate15 = translate_default;
   var Cookie3 = cookie_default;
   var clone2 = function(value) {
@@ -13393,8 +13549,8 @@
         this.showError(element, "Select an upload folder first.");
         return;
       }
-      let url = parseAjaxURI15(
-        getAjaxURL18("filepicker/upload/" + window.btoa(encodeURIComponent(path + file.name))) + getAjaxSuffix15()
+      let url = parseAjaxURI16(
+        getAjaxURL19("filepicker/upload/" + window.btoa(encodeURIComponent(path + file.name))) + getAjaxSuffix16()
       ), form = new FormData(), xhr = new XMLHttpRequest();
       form.append("file", file, file.name);
       this.requests.add(xhr);
@@ -13474,7 +13630,7 @@
         data: this.data,
         content: translate15("GENESIS_PLATFORM_JS_LOADING"),
         className: "genesis-dialog-theme-default genesis-modal-filepicker",
-        remote: parseAjaxURI15(getAjaxURL18("filepicker") + getAjaxSuffix15()),
+        remote: parseAjaxURI16(getAjaxURL19("filepicker") + getAjaxSuffix16()),
         remoteLoaded: this.loaded.bind(this),
         afterClose: (function() {
           if (this.uploader) {
@@ -13523,7 +13679,7 @@
         fieldData.value = selected ? selected.getAttribute("data-file-url") : false;
         fieldData.subfolder = true;
         indicator9.show(element, "fa fa-li fa-fw fa-spin-fast fa-spinner");
-        request13(parseAjaxURI15(getAjaxURL18("filepicker") + getAjaxSuffix15()), fieldData).send((function(error, folderResponse) {
+        request13(parseAjaxURI16(getAjaxURL19("filepicker") + getAjaxSuffix16()), fieldData).send((function(error, folderResponse) {
           indicator9.hide(element);
           this.addActiveState(element);
           let result = folderResponse && folderResponse.body;
@@ -13548,9 +13704,9 @@
             if (result.files) {
               files.replaceChildren(parseElement(result.files));
             } else {
-              let list = files.querySelector("ul:not(.g-list-labels)");
-              if (list) {
-                list.replaceChildren();
+              let list2 = files.querySelector("ul:not(.g-list-labels)");
+              if (list2) {
+                list2.replaceChildren();
               }
             }
             this.uploader.setPreviewsContainer(files.querySelector("ul:not(.g-list-labels)"));
@@ -13578,7 +13734,7 @@
         if (!parent || !data || !data.isInCustom) {
           return;
         }
-        let deleteURI = parseAjaxURI15(getAjaxURL18("filepicker/" + window.btoa(encodeURIComponent(data.pathname)) + getAjaxSuffix15()));
+        let deleteURI = parseAjaxURI16(getAjaxURL19("filepicker/" + window.btoa(encodeURIComponent(data.pathname)) + getAjaxSuffix16()));
         request13("delete", deleteURI, function(error, deleteResponse) {
           let result = deleteResponse && deleteResponse.body;
           if (!result || !result.success) {
@@ -13701,10 +13857,10 @@
   var filepicker_default = FilePicker;
 
   // platforms/common/application/utils/reorderable-list.js
-  var directItems2 = (list, selector, excluded) => Array.from(list.children).filter((item) => item !== excluded && item.matches(selector));
+  var directItems2 = (list2, selector, excluded) => Array.from(list2.children).filter((item) => item !== excluded && item.matches(selector));
   var ReorderableList = class {
-    constructor(list, options = {}) {
-      this.list = list;
+    constructor(list2, options = {}) {
+      this.list = list2;
       this.options = Object.assign({
         item: ":scope > *",
         handle: null,
@@ -13853,11 +14009,11 @@
   var indicator10 = indicator_default;
   var request14 = request_default;
   var ReorderableList2 = reorderable_list_default;
-  var parseAjaxURI16 = get_ajax_url_default.parse;
-  var getAjaxSuffix16 = get_ajax_suffix_default;
+  var parseAjaxURI17 = get_ajax_url_default.parse;
+  var getAjaxSuffix17 = get_ajax_suffix_default;
   var translate16 = translate_default;
-  var directItems3 = function(list) {
-    return Array.from(list.children).filter(function(item) {
+  var directItems3 = function(list2) {
+    return Array.from(list2.children).filter(function(item) {
       return item.hasAttribute("data-collection-item");
     });
   };
@@ -13886,11 +14042,11 @@
     };
     let createSortables = function(value) {
       let lists = value ? [value.nodeType ? value : value[0]] : Array.from(document.querySelectorAll(".collection-list ul"));
-      lists.filter(Boolean).forEach(function(list) {
-        if (list.SimpleSort) {
+      lists.filter(Boolean).forEach(function(list2) {
+        if (list2.SimpleSort) {
           return;
         }
-        list.SimpleSort = new ReorderableList2(list, {
+        list2.SimpleSort = new ReorderableList2(list2, {
           item: "[data-collection-item]",
           handle: ".fa-reorder",
           filter: "[data-collection-nosort]",
@@ -13898,7 +14054,7 @@
             if (event.oldIndex === event.newIndex) {
               return;
             }
-            let dataField = fieldFor(list), data = JSON.parse(dataField.value || "[]");
+            let dataField = fieldFor(list2), data = JSON.parse(dataField.value || "[]");
             data.splice(event.newIndex, 0, data.splice(event.oldIndex, 1)[0]);
             dataField.value = JSON.stringify(data);
             dataField.dispatchEvent(new Event("change", { bubbles: true }));
@@ -13908,20 +14064,20 @@
       });
     };
     createSortables();
-    dom24.delegate(body, "mouseover", ".collection-list ul", function(event, list) {
-      createSortables(list);
+    dom24.delegate(body, "mouseover", ".collection-list ul", function(event, list2) {
+      createSortables(list2);
     });
     dom24.delegate(body, "click", "[data-collection-addnew]", function(event, element) {
       event.preventDefault();
-      let param = element.closest(".settings-param"), list = param && param.querySelector("ul"), template = param && param.querySelector("[data-collection-template]"), dataField = param && param.querySelector("[data-collection-data]");
-      if (!list || !template || !dataField) {
+      let param = element.closest(".settings-param"), list2 = param && param.querySelector("ul"), template = param && param.querySelector("[data-collection-template]"), dataField = param && param.querySelector("[data-collection-data]");
+      if (!list2 || !template || !dataField) {
         return;
       }
-      let items = directItems3(list), clone3 = template.cloneNode(true), title = clone3.querySelector("a"), editable = title && title.querySelector("[data-title-editable]"), editAll = list.closest("[data-field-name]") && list.closest("[data-field-name]").querySelector("[data-collection-editall]");
+      let items = directItems3(list2), clone3 = template.cloneNode(true), title = clone3.querySelector("a"), editable = title && title.querySelector("[data-title-editable]"), editAll = list2.closest("[data-field-name]") && list2.closest("[data-field-name]").querySelector("[data-collection-editall]");
       if (items.length) {
         items[items.length - 1].after(clone3);
       } else {
-        list.insertBefore(clone3, list.firstChild);
+        list2.insertBefore(clone3, list2.firstChild);
       }
       if (items.length && editAll) {
         editAll.style.display = "inline-block";
@@ -13942,11 +14098,11 @@
       dataField.dispatchEvent(new Event("change", { bubbles: true }));
     });
     dom24.delegate(body, "blur", "[data-collection-item] [data-title-editable]", function(event, editable) {
-      let item = editable.closest("[data-collection-item]"), list = item && item.parentElement, dataField = fieldFor(editable);
-      if (!item || !list || !dataField) {
+      let item = editable.closest("[data-collection-item]"), list2 = item && item.parentElement, dataField = fieldFor(editable);
+      if (!item || !list2 || !dataField) {
         return;
       }
-      let index = directItems3(list).indexOf(item);
+      let index = directItems3(list2).indexOf(item);
       if (index === -1) {
         return;
       }
@@ -13960,11 +14116,11 @@
     }, true);
     dom24.delegate(body, "click", "[data-collection-remove]", function(event, element) {
       event.preventDefault();
-      let item = element.closest("[data-collection-item]"), list = item && item.parentElement, dataField = fieldFor(element);
-      if (!item || !list || !dataField) {
+      let item = element.closest("[data-collection-item]"), list2 = item && item.parentElement, dataField = fieldFor(element);
+      if (!item || !list2 || !dataField) {
         return;
       }
-      let items = directItems3(list), index = items.indexOf(item), data = JSON.parse(dataField.value || "[]"), editAll = list.closest("[data-field-name]") && list.closest("[data-field-name]").querySelector("[data-collection-editall]");
+      let items = directItems3(list2), index = items.indexOf(item), data = JSON.parse(dataField.value || "[]"), editAll = list2.closest("[data-field-name]") && list2.closest("[data-field-name]").querySelector("[data-collection-editall]");
       data.splice(index, 1);
       dataField.value = JSON.stringify(data);
       item.remove();
@@ -13975,11 +14131,11 @@
     });
     dom24.delegate(body, "click", "[data-collection-duplicate]", function(event, element) {
       event.preventDefault();
-      let item = element.closest("[data-collection-item]"), list = item && item.parentElement, param = element.closest(".settings-param"), dataField = fieldFor(element);
-      if (!item || !list || !param || !dataField) {
+      let item = element.closest("[data-collection-item]"), list2 = item && item.parentElement, param = element.closest(".settings-param"), dataField = fieldFor(element);
+      if (!item || !list2 || !param || !dataField) {
         return;
       }
-      let items = directItems3(list), index = items.indexOf(item), templateLink = param.querySelector("[data-collection-template] a"), clone3 = item.cloneNode(true), data = JSON.parse(dataField.value || "[]"), editAll = list.closest("[data-field-name]") && list.closest("[data-field-name]").querySelector("[data-collection-editall]");
+      let items = directItems3(list2), index = items.indexOf(item), templateLink = param.querySelector("[data-collection-template] a"), clone3 = item.cloneNode(true), data = JSON.parse(dataField.value || "[]"), editAll = list2.closest("[data-field-name]") && list2.closest("[data-field-name]").querySelector("[data-collection-editall]");
       item.after(clone3);
       let cloneLink = clone3.querySelector("a");
       if (cloneLink && templateLink) {
@@ -14005,18 +14161,18 @@
         event.stopPropagation();
         return;
       }
-      let isEditAll = element.hasAttribute("data-collection-editall"), parent = element.closest(".settings-param"), dataField = parent && parent.querySelector("[data-collection-data]"), item = element.closest("[data-collection-item]"), list = parent && parent.querySelector("ul");
-      if (!parent || !dataField || !list) {
+      let isEditAll = element.hasAttribute("data-collection-editall"), parent = element.closest(".settings-param"), dataField = parent && parent.querySelector("[data-collection-data]"), item = element.closest("[data-collection-item]"), list2 = parent && parent.querySelector("ul");
+      if (!parent || !dataField || !list2) {
         return;
       }
-      let items = directItems3(list), data = dataField.value || "[]", itemIndex = item ? items.indexOf(item) : -1, dataPost = { data: isEditAll ? data : JSON.stringify(JSON.parse(data)[itemIndex]) };
+      let items = directItems3(list2), data = dataField.value || "[]", itemIndex = item ? items.indexOf(item) : -1, dataPost = { data: isEditAll ? data : JSON.stringify(JSON.parse(data)[itemIndex]) };
       modal18.open({
         content: translate16("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
         className: "genesis-dialog-theme-default genesis-modal-collection genesis-modal-collection-" + (isEditAll ? "editall" : "single"),
         data: dataPost,
         overlayClickToClose: false,
-        remote: parseAjaxURI16(element.getAttribute("href") + getAjaxSuffix16()),
+        remote: parseAjaxURI17(element.getAttribute("href") + getAjaxSuffix17()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
             modal18.enableCloseByOverlay();
@@ -14045,7 +14201,7 @@
                 toastr7.error(translate16("GENESIS_PLATFORM_JS_REVIEW_FIELDS"), translate16("GENESIS_PLATFORM_JS_INVALID_FIELDS"));
                 return;
               }
-              request14(form.method, parseAjaxURI16(form.action + getAjaxSuffix16()), post.valid.join("&") || {}, function(error, resultResponse) {
+              request14(form.method, parseAjaxURI17(form.action + getAjaxSuffix17()), post.valid.join("&") || {}, function(error, resultResponse) {
                 let result = resultResponse && resultResponse.body;
                 if (!result || !result.success) {
                   modal18.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
@@ -14057,7 +14213,7 @@
                   }
                   dataField.value = JSON.stringify(dataValue);
                   dataField.dispatchEvent(new Event("change", { bubbles: true }));
-                  directItems3(list).forEach(function(collectionItem, index) {
+                  directItems3(list2).forEach(function(collectionItem, index) {
                     let label = collectionItem.querySelector("[data-title-editable]"), text = dataValue[index][collectionItem.getAttribute("data-collection-item")];
                     if (label) {
                       label.setAttribute("data-title-editable", text);
@@ -14095,8 +14251,8 @@
   var emitChange3 = (element) => element.dispatchEvent(new Event("change", { bubbles: true }));
   ready15(() => {
     const body = document.body;
-    const createSortables = (list) => {
-      const lists = list instanceof Element ? [list] : Array.from(document.querySelectorAll(".g-keyvalue-field ul"));
+    const createSortables = (list2) => {
+      const lists = list2 instanceof Element ? [list2] : Array.from(document.querySelectorAll(".g-keyvalue-field ul"));
       lists.forEach((element) => {
         if (element.SimpleSort) return;
         element.SimpleSort = new ReorderableList3(element, {
@@ -14124,14 +14280,14 @@
     delegate11(body, "click", "[data-keyvalue-addnew]", (event, element) => {
       event.preventDefault();
       const param = element.closest(".settings-param");
-      const list = param && param.querySelector("ul");
+      const list2 = param && param.querySelector("ul");
       const template = param && param.querySelector("[data-keyvalue-template]");
-      if (!list || !template) return;
-      const items = Array.from(list.querySelectorAll(":scope > [data-keyvalue-item]"));
+      if (!list2 || !template) return;
+      const items = Array.from(list2.querySelectorAll(":scope > [data-keyvalue-item]"));
       const clone3 = template.cloneNode(true);
       const last3 = items[items.length - 1];
       if (last3) last3.after(clone3);
-      else list.prepend(clone3);
+      else list2.prepend(clone3);
       clone3.removeAttribute("style");
       clone3.setAttribute("data-keyvalue-item", clone3.getAttribute("data-keyvalue-template") || "");
       clone3.removeAttribute("data-keyvalue-template");
@@ -14143,10 +14299,10 @@
       event.preventDefault();
       const item = element.closest("[data-keyvalue-item]");
       const param = element.closest(".settings-param");
-      const list = element.closest("ul");
+      const list2 = element.closest("ul");
       const dataField = param && param.querySelector("[data-keyvalue-data]");
-      if (!item || !list || !dataField) return;
-      const items = Array.from(list.querySelectorAll(":scope > [data-keyvalue-item]"));
+      if (!item || !list2 || !dataField) return;
+      const items = Array.from(list2.querySelectorAll(":scope > [data-keyvalue-item]"));
       const index = collectionIndex(items, item);
       const data = JSON.parse(dataField.value);
       data.splice(index, 1);
@@ -14166,8 +14322,8 @@
       const previousKey = keyElement.getAttribute("data-keyvalue-key");
       const keyValue = String(keyElement.value || "").trim();
       const value = String(valueElement.value || "").trim();
-      const list = element.closest("ul");
-      const items = Array.from(list.querySelectorAll(":scope > [data-keyvalue-item]:not(.g-keyvalue-warning):not(.g-keyvalue-excluded)"));
+      const list2 = element.closest("ul");
+      const items = Array.from(list2.querySelectorAll(":scope > [data-keyvalue-item]:not(.g-keyvalue-warning):not(.g-keyvalue-excluded)"));
       const index = collectionIndex(items, parent);
       const data = JSON.parse(dataField.value);
       const exclude = JSON.parse(dataField.getAttribute("data-keyvalue-exclude") || "null");
@@ -14206,14 +14362,14 @@
     delegate11(body, "blur", '[data-keyvalue-item] input[type="text"]', onBlur, true);
     delegate11(body, "update", "[data-keyvalue-data]", (event, element) => {
       const parent = element.parentElement;
-      const list = parent && parent.querySelector("ul");
+      const list2 = parent && parent.querySelector("ul");
       const template = parent && parent.querySelector("[data-keyvalue-template]");
-      if (!parent || !list || !template) return;
+      if (!parent || !list2 || !template) return;
       parent.querySelectorAll("[data-keyvalue-item]").forEach((item) => item.remove());
       JSON.parse(element.value).forEach((object) => {
         const clone3 = template.cloneNode(true);
         const key = Object.keys(object).shift();
-        list.appendChild(clone3);
+        list2.appendChild(clone3);
         clone3.removeAttribute("style");
         clone3.setAttribute("data-keyvalue-item", clone3.getAttribute("data-keyvalue-template") || "");
         clone3.removeAttribute("data-keyvalue-template");
@@ -14230,9 +14386,9 @@
   var modal19 = ui_default.modal;
   var request15 = request_default;
   var { ready: ready16, delegate: delegate12 } = dom_default;
-  var parseAjaxURI17 = get_ajax_url_default.parse;
-  var getAjaxURL19 = get_ajax_url_default.global;
-  var getAjaxSuffix17 = get_ajax_suffix_default;
+  var parseAjaxURI18 = get_ajax_url_default.parse;
+  var getAjaxURL20 = get_ajax_url_default.global;
+  var getAjaxSuffix18 = get_ajax_suffix_default;
   var translate18 = translate_default;
   var WordpressWidgetsCustomizer2 = wp_widgets_customizer_default;
   var showIndicator2 = (element) => {
@@ -14295,7 +14451,7 @@
         method: !value || data.type === "module" ? "get" : "post",
         data: !value || data.type === "module" ? {} : value,
         overlayClickToClose: false,
-        remote: parseAjaxURI17(getAjaxURL19(uri) + getAjaxSuffix17()),
+        remote: parseAjaxURI18(getAjaxURL20(uri) + getAjaxSuffix18()),
         remoteLoaded: (response, modalInstance) => {
           if (!response.body.success) {
             modal19.enableCloseByOverlay();
@@ -14338,7 +14494,7 @@
             const post = Submit6(fakeForm.elements, content);
             request15(
               fakeForm.getAttribute("method"),
-              parseAjaxURI17(fakeForm.getAttribute("action") + getAjaxSuffix17()),
+              parseAjaxURI18(fakeForm.getAttribute("action") + getAjaxSuffix18()),
               post.valid.join("&") || {},
               (error, saveResponse) => {
                 if (!saveResponse.body.success) {
@@ -14386,19 +14542,19 @@
   var indicator11 = indicator_default;
   var request16 = request_default;
   var DraggableGroup3 = draggable_group_default;
-  var parseAjaxURI18 = get_ajax_url_default.parse;
-  var getAjaxSuffix18 = get_ajax_suffix_default;
+  var parseAjaxURI19 = get_ajax_url_default.parse;
+  var getAjaxSuffix19 = get_ajax_suffix_default;
   var getOutlineNameById5 = get_outline_default.getOutlineNameById;
   var translate19 = translate_default;
   var AtomsField = '[name="page[head][atoms][_json]"]';
   var Atoms2 = {
     lists: { picker: null, items: null },
     serialize: function() {
-      let list = document.querySelector(".atoms-list"), output = [];
-      if (!list) {
+      let list2 = document.querySelector(".atoms-list"), output = [];
+      if (!list2) {
         return "[]";
       }
-      list.querySelectorAll("[data-atom-picked]").forEach(function(item) {
+      list2.querySelectorAll("[data-atom-picked]").forEach(function(item) {
         output.push(JSON.parse(item.getAttribute("data-atom-picked")));
       });
       return JSON.stringify(output).replace(/\//g, "\\/");
@@ -14416,8 +14572,8 @@
         draggingClass: "atom-dragging",
         direction: "grid",
         preview: true,
-        canReceive: function(list) {
-          return list.classList.contains("atoms-list");
+        canReceive: function(list2) {
+          return list2.classList.contains("atoms-list");
         },
         onPreview: function(preview, source) {
           let color = getComputedStyle(source).borderTopColor;
@@ -14461,8 +14617,8 @@
   var attachSettings = function() {
     dom25.delegate(document.body, "click", ".atoms-list [data-atom-picked] .config-cog", function(event, trigger) {
       event.preventDefault();
-      let item = trigger.closest("[data-atom-picked]"), list = item && item.parentElement, dataField = document.querySelector(AtomsField);
-      if (!item || !list || !dataField) {
+      let item = trigger.closest("[data-atom-picked]"), list2 = item && item.parentElement, dataField = document.querySelector(AtomsField);
+      if (!item || !list2 || !dataField) {
         return;
       }
       let itemData = item.getAttribute("data-atom-picked"), dataValue = JSON.parse(dataField.value || "[]");
@@ -14471,7 +14627,7 @@
         method: "post",
         data: { data: itemData },
         overlayClickToClose: false,
-        remote: parseAjaxURI18(trigger.getAttribute("href") + getAjaxSuffix18()),
+        remote: parseAjaxURI19(trigger.getAttribute("href") + getAjaxSuffix19()),
         remoteLoaded: function(response, content) {
           let container = modal20.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]');
           if (modal20.getAll().length > 1) {
@@ -14496,7 +14652,7 @@
                 toastr8.error(translate19("GENESIS_PLATFORM_JS_REVIEW_FIELDS"), translate19("GENESIS_PLATFORM_JS_INVALID_FIELDS"));
                 return;
               }
-              request16(form.method, parseAjaxURI18(form.action + getAjaxSuffix18()), post.valid.join("&") || {}, function(error, resultResponse) {
+              request16(form.method, parseAjaxURI19(form.action + getAjaxSuffix19()), post.valid.join("&") || {}, function(error, resultResponse) {
                 let result = resultResponse && resultResponse.body;
                 if (!result || !result.success) {
                   modal20.open({
@@ -14509,7 +14665,7 @@
                     }
                   });
                 } else {
-                  let items = Array.from(list.querySelectorAll(":scope > [data-atom-picked]")), itemIndex = items.indexOf(item);
+                  let items = Array.from(list2.querySelectorAll(":scope > [data-atom-picked]")), itemIndex = items.indexOf(item);
                   if (itemIndex !== -1) {
                     dataValue[itemIndex] = result.item;
                     dataField.value = JSON.stringify(dataValue).replace(/\//g, "\\/");
@@ -14813,9 +14969,9 @@
   var ui = ui_default;
   var modal21 = ui.modal;
   var toastr9 = ui.toastr;
-  var parseAjaxURI19 = get_ajax_url_default.parse;
-  var getAjaxURL20 = get_ajax_url_default.global;
-  var getAjaxSuffix19 = get_ajax_suffix_default;
+  var parseAjaxURI20 = get_ajax_url_default.parse;
+  var getAjaxURL21 = get_ajax_url_default.global;
+  var getAjaxSuffix20 = get_ajax_suffix_default;
   var flags9 = flags_state_default;
   var validateField2 = field_validation_default;
   var lm = lm_default;
@@ -15028,7 +15184,7 @@
       saves.disabled(true);
       saves.hideIndicator();
       saves.showIndicator();
-      let data = {}, invalid = [], type = element.data("save"), extras = "", page = dom26("[data-lm-root]") ? "layout" : dom26("[data-mm-id]") ? "menu" : dom26("[data-genesis-position]") ? "positions" : "other", saveURL = parseAjaxURI19(trim5(window.location.href, "#") + getAjaxSuffix19());
+      let data = {}, invalid = [], type = element.data("save"), extras = "", page = dom26("[data-lm-root]") ? "layout" : dom26("[data-mm-id]") ? "menu" : dom26("[data-genesis-position]") ? "positions" : "other", saveURL = parseAjaxURI20(trim5(window.location.href, "#") + getAjaxSuffix20());
       switch (page) {
         case "layout":
           let preset = dom26("[data-lm-preset]");
@@ -15050,7 +15206,7 @@
           data.ordering = JSON.stringify(mm2.menumanager.ordering);
           let items = JSON.stringify(mm2.menumanager.items);
           data.items = items;
-          saveURL = parseAjaxURI19(element.parent("form").attribute("action") + getAjaxSuffix19());
+          saveURL = parseAjaxURI20(element.parent("form").attribute("action") + getAjaxSuffix20());
           break;
         case "positions":
           data.positions = pm.serialize();
@@ -15207,7 +15363,7 @@
         extras.getPopover().hide();
       }
       indicator12.showIndicator();
-      request17(method, parseAjaxURI19(href + getAjaxSuffix19()), function(error, response) {
+      request17(method, parseAjaxURI20(href + getAjaxSuffix20()), function(error, response) {
         if (!response.body.success) {
           modal21.open({
             content: response.body.html || response.body.message || response.body,

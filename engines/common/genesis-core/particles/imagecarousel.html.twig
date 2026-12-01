@@ -1,6 +1,8 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
 {% block particle %}
+    {# Manual items or content from the selected content source. #}
+    {% set content_items = genesis.content.items(particle.content, particle.items, {title: 'title', subtitle: 'category.title', description: 'text', image: 'image.src', alt: 'image.alt', link: 'url'}) %}
     {# Existing outlines may predate the globally enabled Frameworks atom. #}
     {% do genesis.load('bootstrap.5') %}
     {% set carouselId = 'g-imagecarousel-' ~ id %}
@@ -8,7 +10,7 @@
     {% set autoplay = particle.autoplay|default('enable') == 'enable' %}
     {% set height = particle.height|default(500) %}
     {% set enabledItems = [] %}
-    {% for item in particle.items|default([]) %}
+    {% for item in content_items %}
         {% if not item.disable %}{% set enabledItems = enabledItems|merge([item]) %}{% endif %}
     {% endfor %}
     <section class="g-imagecarousel g-imagecarousel-{{ layout|e }} {{ particle.class|e }}"{% if height %} style="--g-imagecarousel-height: {{ height|e }}px; --g-imagecarousel-fit: {{ particle.fit|default('cover')|e }};"{% endif %}>

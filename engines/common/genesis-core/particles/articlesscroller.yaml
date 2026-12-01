@@ -1,5 +1,5 @@
 name: Articles Scroller
-description: Display Joomla articles, WordPress posts, or manual articles as a ticker, scroller, or carousel.
+description: Display CMS content or manual articles as a ticker, scroller, or carousel.
 type: particle
 category: content
 icon: fa-newspaper
@@ -20,15 +20,6 @@ form:
       type: input.text
       label: Title
 
-    source:
-      type: select.select
-      label: Article Source
-      description: Platform uses Joomla articles or WordPress posts automatically.
-      default: platform
-      options:
-        platform: Current Platform
-        manual: Manual Articles
-
     layout:
       type: select.select
       label: Override Layout
@@ -37,46 +28,6 @@ form:
         ticker: News Ticker
         scroller: Date Scroller
         carousel: Article Carousel
-
-    categories:
-      type: input.text
-      label: Category IDs
-      description: Comma-separated Joomla or WordPress category IDs. Leave empty for all categories.
-
-    articles:
-      type: input.text
-      label: Article/Post IDs
-      description: Comma-separated IDs. When supplied, category filtering is ignored.
-
-    tags:
-      type: input.text
-      label: Joomla Tag IDs
-      description: Optional comma-separated Joomla tag IDs.
-
-    limit:
-      type: input.number
-      label: Article Limit
-      min: 1
-      max: 50
-      default: 12
-
-    orderby:
-      type: select.select
-      label: Order By
-      default: date
-      options:
-        date: Published Date
-        modified: Modified Date
-        title: Title
-        random: Random
-
-    ordering:
-      type: select.select
-      label: Direction
-      default: DESC
-      options:
-        DESC: Descending
-        ASC: Ascending
 
     showimage:
       type: select.select
@@ -294,8 +245,14 @@ form:
         center: Center
         right: Right
 
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     items:
       type: collection.list
+      show_when: {field: content.source, value: manual}
       array: true
       label: Manual Articles
       value: title

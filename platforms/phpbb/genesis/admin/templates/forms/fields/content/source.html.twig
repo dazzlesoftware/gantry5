@@ -1,0 +1,12 @@
+{% extends 'forms/fields/select/select.html.twig' %}
+
+{# Content Source: "Manual Content" plus every provider available on this site.
+   The provider descriptions drive which settings are shown (see show_when). #}
+{% set content_sources = genesis.content.sources(field.requires|default([])) %}
+{% set field = field|merge({options: content_sources}) %}
+
+{% block global_attributes %}
+    data-content-source
+    data-content-providers="{{ genesis.content.describe()|json_encode|e('html_attr') }}"
+    {{ parent() }}
+{% endblock %}

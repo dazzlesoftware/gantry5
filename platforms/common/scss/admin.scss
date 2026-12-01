@@ -12,6 +12,13 @@
 [data-genesis-container] {
 	@import "genesis-core";
 	@import "genesis-core/responsive";
+
+	// Admin templates and scripts hide elements with .hide (for example the
+	// "Inheriting from" overlay of particle forms and position assignments).
+	// Genesis Core no longer ships this legacy class for the front-end.
+	.hide {
+		display: none !important;
+	}
 }
 
 // Load Template Configuration

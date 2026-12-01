@@ -1,5 +1,28 @@
 # 1.0.0
 
+## Content providers and platform isolation (unreleased)
+
+1. [Common](#common)
+
+   1.
+
+      - Added content providers: content particles now have a Content Source setting, either Manual Content (default, unchanged behaviour) or content from the CMS. Providers: Joomla Articles; Genesis Academy, Blog and Codex posts (Joomla, only when installed); WordPress posts, pages and custom post types.
+      - Added the shared content model (`ContentItem`), `ContentQuery`, `ContentProviderRegistry` and the `genesis.content` Twig service, with CMS-native, permission- and language-aware caching.
+      - Added a public provider API: Joomla event `onGenesisContentProviders`, WordPress action `genesis_content_providers`, Genesis event `content.providers`.
+      - Added searchable, asynchronous item, category, tag and author selectors, and `show_when` conditional fields in particle forms, so only the options supported by the selected source are shown.
+      - Gave Articles Scroller, Accordion, Content Carousel, Content Carousel Pro, Dynamic Tabs, Image Carousel, Swiper Carousel, Timeline, Team Carousel, Testimonial Carousel and Testimonial Card a content source. Particles showing CMS content skip the static particle HTML cache, so edits and access permissions always apply. Articles Scroller's former Current Platform settings are migrated automatically.
+      - Removed platform branches from shared code: Articles Scroller, the admin dark mode toggle, file uploads and theme export now go through platform adapters.
+      - Fixed the icon picker on Joomla, Grav and phpBB (icon lists exited unless WordPress was loaded).
+      - Fixed the Content Source setting being empty in the WordPress administration: the admin router replaced the `content` service with the outline Content settings, now `admin_content`.
+      - Fixed Joomla outline switching and layout saving failing with a `StyleHelper::getStyle()` / `update()` type error: outline ids are strings.
+      - Fixed saving assignments on Joomla failing with "No subject given for the onContentCleanCache event", and with a type error when no default assignment was posted.
+      - Fixed the site failing with a `CompiledConfig::loadFile()` type error once an outline with a numeric id (all Joomla outlines) has saved assignments.
+      - Fixed `dependencies: {platform: <name>}` in particle blueprints when given as a string.
+      - Fixed phpBB packages looking for engines in development-only paths.
+      - Fixed the WordPress, Grav and phpBB deploy scripts failing in Expand-Archive when started from PowerShell 7.
+      - Fixed particle, atom and position forms in the administration always showing "Inheriting from" and greyed-out settings: the admin stylesheet lost the `.hide` class when Genesis Core retired it.
+      - Documented the architecture in `docs/architecture/content-providers.md`.
+
 ## Genesis Core (unreleased)
 
 1. [Common](#common)

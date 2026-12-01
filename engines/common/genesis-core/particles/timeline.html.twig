@@ -1,6 +1,8 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
 {% block particle %}
+    {# Manual items or content from the selected content source. #}
+    {% set content_items = genesis.content.items(particle.content, particle.items|default([]) is not empty ? particle.items : particle.timeline|default([]), {title: 'title', subtitle: 'category.title', date: 'date', image: 'image.src', content: 'text', link: 'url', enabled: true}) %}
     {% do genesis.load('bootstrap.5') %}
     <section class="g-timeline g-timeline-{{ particle.alignment|default('alternate')|e }} {{ particle.class|e }}" style="--gtl-line:{{ particle.linecolor|default('#dddddd')|e('html_attr') }};--gtl-marker:{{ particle.markercolor|default('#3366ff')|e('html_attr') }};--gtl-date:{{ particle.datecolor|default('#3366ff')|e('html_attr') }};--gtl-card-bg:{{ particle.cardbackground|default('#ffffff')|e('html_attr') }};--gtl-card-color:{{ particle.cardcolor|default('#444444')|e('html_attr') }};--gtl-gap:{{ particle.gap|default(32)|e('html_attr') }}px;">
         {% if particle.title %}<h3 class="g-title">{{ particle.title|raw }}</h3>{% endif %}
@@ -8,9 +10,9 @@
             {#- Falls back to the older "timeline" collection (with startyear/endyear
                field names) if "items" is empty, so existing saved content using that
                older schema isn't silently lost. #}
-            {% for item in particle.items|default([]) is not empty ? particle.items : particle.timeline|default([]) %}
+            {% for item in content_items %}
                 {% if item.enabled|default(true) %}
-                    {% set startdate = item.date|default(item.startyear) %}
+                    {% set startdate = item.content_item is defined and item.date ? item.date|date('M j, Y') : item.date|default(item.startyear) %}
                     {% set enddate = item.enddate|default(item.endyear) %}
                     <article class="g-timeline-item">
                         <div class="g-timeline-marker">{% if item.icon %}<i class="{{ item.icon|e }}" aria-hidden="true"></i>{% endif %}</div>

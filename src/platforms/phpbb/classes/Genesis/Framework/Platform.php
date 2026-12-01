@@ -88,7 +88,13 @@ class Platform extends BasePlatform
     {
         $extPath = $this->relativeExtensionPath();
 
-        return ['' => ["{$extPath}/engines/phpbb", "{$extPath}/engines/common"]];
+        // Development checkouts link engines/common and engines/phpbb; the
+        // package merges both into engines/genesis-core (see build-phpbb.xml).
+        if (is_dir(GENESIS_ROOT . "/{$extPath}/engines/common")) {
+            return ['' => ["{$extPath}/engines/phpbb", "{$extPath}/engines/common"]];
+        }
+
+        return ['' => ["{$extPath}/engines"]];
     }
 
     /**

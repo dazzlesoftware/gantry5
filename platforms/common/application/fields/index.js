@@ -3,6 +3,7 @@ import __module1 from '../utils/history.js';
 import __module2 from '../utils/flags-state.js';
 import __module3 from './submit.js';
 import './multicheckbox.js';
+import './show-when.js';
 
 'use strict';
 

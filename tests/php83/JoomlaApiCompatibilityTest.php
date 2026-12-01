@@ -117,4 +117,36 @@ final class JoomlaApiCompatibilityTest extends TestCase
             }
         }
     }
+
+    public function testStyleHelperAcceptsOutlineIdsAsStrings(): void
+    {
+        // Outline ids are strings ("46", "default"); with strict_types an int-only
+        // signature broke switching outlines and saving layouts.
+        $source = (string) file_get_contents(dirname(__DIR__, 2) . '/src/platforms/joomla/classes/Genesis/Joomla/StyleHelper.php');
+
+        self::assertStringContainsString('public static function getStyle(int|string|array|null $id = null): Table', $source);
+        self::assertStringContainsString('public static function update(int|string $id, mixed $preset): void', $source);
+
+        $assignments = (string) file_get_contents(dirname(__DIR__, 2) . '/src/platforms/joomla/classes/Genesis/Framework/Assignments.php');
+        self::assertStringContainsString("\$this->saveAssignment((string) \$data['assignment']);", $assignments);
+    }
+
+    public function testNumericOutlineIdsCompileAsConfigNames(): void
+    {
+        // Outline ids ("46") become integer array keys; loadFile() takes a string name.
+        $base = (string) file_get_contents(dirname(__DIR__, 2) . '/src/classes/Genesis/Component/Config/CompiledBase.php');
+        self::assertStringContainsString("\$this->loadFile((string) \$name, \$this->path . \$item['file']);", $base);
+
+        $blueprints = (string) file_get_contents(dirname(__DIR__, 2) . '/src/classes/Genesis/Component/Config/CompiledBlueprints.php');
+        self::assertStringContainsString('$this->loadFile((string) $name, $files);', $blueprints);
+    }
+
+    public function testCacheCleanEventIsCreatedLikeJoomlaCore(): void
+    {
+        // onContentCleanCache has no subject: AbstractEvent::create() throws "No subject given".
+        $source = (string) file_get_contents(dirname(__DIR__, 2) . '/src/platforms/joomla/classes/Genesis/Joomla/EventDispatcher.php');
+
+        self::assertStringContainsString('new AfterCleanCacheEvent($eventName, $arguments)', $source);
+        self::assertStringNotContainsString("|| \$eventName === 'onContentCleanCache'", $source);
+    }
 }

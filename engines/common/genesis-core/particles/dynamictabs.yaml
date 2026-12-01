@@ -21,8 +21,14 @@ form:
     contentbackground: {type: input.colorpicker, label: Override Content Background, default: 'rgba(0,0,0,0)'}
     contentpadding: {type: input.text, label: Override Content Padding, default: '1.5rem'}
     transition: {type: select.select, label: Content Transition, default: fade, options: {none: None, fade: Fade, slide: Slide}}
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     items:
       type: collection.list
+      show_when: {field: content.source, value: manual}
       array: true
       label: Tabs
       value: title

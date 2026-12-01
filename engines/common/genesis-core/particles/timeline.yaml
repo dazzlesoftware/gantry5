@@ -17,8 +17,14 @@ form:
     cardbackground: {type: input.colorpicker, label: Override Card Background, default: '#ffffff'}
     cardcolor: {type: input.colorpicker, label: Override Card Text Color, default: '#444444'}
     gap: {type: input.number, label: Override Item Gap, min: 0, default: 32}
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     items:
       type: collection.list
+      show_when: {field: content.source, value: manual}
       array: true
       label: Timeline Items
       value: title

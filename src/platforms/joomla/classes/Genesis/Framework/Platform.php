@@ -13,11 +13,17 @@ namespace Genesis\Framework;
 
 use Genesis\Admin\ThemeList;
 use Genesis\Component\Config\Config;
+use Genesis\Component\Content\Provider\ContentCacheInterface;
+use Genesis\Component\Content\Provider\ContentProviderRegistry;
 use Genesis\Component\Filesystem\Folder;
 use Genesis\Framework\Base\Platform as BasePlatform;
 use Genesis\Joomla\Category\CategoryFinder;
 use Genesis\Joomla\Content\Content;
 use Genesis\Joomla\Content\ContentFinder;
+use Genesis\Joomla\Content\Provider\ArticlesProvider;
+use Genesis\Joomla\Content\Provider\GenesisComponentProvider;
+use Genesis\Joomla\Content\Provider\JoomlaContentCache;
+use Genesis\Joomla\EventDispatcher;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Editor\Editor;
@@ -745,5 +751,36 @@ class Platform extends BasePlatform
         }
 
         return true;
+    }
+    /**
+     * Registers Joomla content providers.
+     *
+     * Articles are always available. Genesis Academy, Blog and Codex are
+     * registered too, but only offered when the component is installed and
+     * enabled. Other extensions add providers by handling the
+     * "onGenesisContentProviders" event (system or genesis plugin group):
+     *
+     *   public function onGenesisContentProviders(\Joomla\Event\Event $event): void
+     *   {
+     *       $event->getArgument('registry')->register(new MyProvider());
+     *   }
+     */
+    public function registerContentProviders(ContentProviderRegistry $registry): void
+    {
+        $registry->register(new ArticlesProvider());
+
+        foreach (array_keys(GenesisComponentProvider::FAMILIES) as $family) {
+            $registry->register(new GenesisComponentProvider($family));
+        }
+
+        /** @var CMSApplication $app */
+        $app = Factory::getApplication();
+        PluginHelper::importPlugin('genesis');
+        EventDispatcher::dispatch($app, 'onGenesisContentProviders', ['registry' => $registry]);
+    }
+
+    public function getContentCache(): ContentCacheInterface
+    {
+        return new JoomlaContentCache();
     }
 }

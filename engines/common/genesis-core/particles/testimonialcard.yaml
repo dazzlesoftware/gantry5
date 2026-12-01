@@ -36,23 +36,32 @@ form:
         h5: H5
         h6: H6
 
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     review:
       type: textarea.textarea
+      show_when: {field: content.source, value: manual}
       label: Testimonial
       default: 'Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid.'
 
     name:
       type: input.text
+      show_when: {field: content.source, value: manual}
       label: Name
       default: John Doe
 
     designation:
       type: input.text
+      show_when: {field: content.source, value: manual}
       label: Designation
       default: 'CEO, Company'
 
     link:
       type: input.text
+      show_when: {field: content.source, value: manual}
       label: Author Link
 
     target:
@@ -65,10 +74,12 @@ form:
 
     avatar:
       type: input.imagepicker
+      show_when: {field: content.source, value: manual}
       label: Avatar
 
     avataralt:
       type: input.text
+      show_when: {field: content.source, value: manual}
       label: Avatar Alternative Text
 
     avatarsize:

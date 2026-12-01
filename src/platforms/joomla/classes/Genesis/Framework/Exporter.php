@@ -72,6 +72,7 @@ class Exporter
         ];
 
         $export['joomla']['mysql'] = $this->customSql($export);
+        $export['archive']['joomla/mysql/custom.sql'] = $export['joomla']['mysql'];
 
         return $export;
     }

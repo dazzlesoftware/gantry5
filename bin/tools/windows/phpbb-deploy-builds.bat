@@ -12,6 +12,10 @@ if not defined phpbb_root set "phpbb_root=C:\wamp64\www\phpBB3"
 if not defined build_suffix set "build_suffix=develop"
 if not defined php_executable set "php_executable=C:\wamp64\bin\php\php8.3.28\php.exe"
 
+rem Windows PowerShell must not inherit PowerShell 7 module paths (for example when
+rem started from pwsh), or Expand-Archive loads the wrong Archive module and fails.
+set "PSModulePath="
+
 where powershell.exe >nul 2>&1
 if errorlevel 1 (
     echo ERROR: Windows PowerShell was not found.

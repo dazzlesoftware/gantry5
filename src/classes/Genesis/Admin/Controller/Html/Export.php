@@ -14,7 +14,6 @@ namespace Genesis\Admin\Controller\Html;
 
 use Genesis\Component\Admin\HtmlController;
 use Genesis\Framework\Exporter;
-use Joomla\CMS\Version;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 use Symfony\Component\Yaml\Yaml;
 
@@ -104,8 +103,12 @@ class Export extends HtmlController
 
         }
 
-        if (!empty($exported['joomla']['mysql'])) {
-            $zip->addFromString('joomla/mysql/custom.sql', $exported['joomla']['mysql']);
+        // Platform-specific files supplied by the platform exporter
+        // (e.g. Joomla's joomla/mysql/custom.sql).
+        foreach ((array) ($exported['archive'] ?? []) as $path => $content) {
+            if (is_string($content) && $content !== '') {
+                $zip->addFromString((string) $path, $content);
+            }
         }
 
         $zip->close();

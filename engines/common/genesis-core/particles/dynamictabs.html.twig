@@ -1,6 +1,8 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
 {% block particle %}
+    {# Manual items or content from the selected content source. #}
+    {% set content_items = genesis.content.items(particle.content, particle.items, {title: 'title', subtitle: 'category.title', content: 'text', enabled: true}) %}
     {% do genesis.load('bootstrap.5') %}
     {% set tabs_id = 'g-dynamic-tabs-' ~ id %}
     <section
@@ -13,7 +15,7 @@
         <div class="g-dynamic-tabs-layout">
             <div class="g-dynamic-tabs-nav nav nav-{{ particle.style|default('tabs')|e }} g-tabs-align-{{ particle.alignment|default('left')|e }}" role="tablist">
                 {% set visible_index = 0 %}
-                {% for item in particle.items|default([]) %}
+                {% for item in content_items %}
                     {% if item.enabled|default(true) %}
                         <button class="nav-link{% if visible_index == 0 %} active{% endif %}" type="button" role="tab" aria-selected="{{ visible_index == 0 ? 'true' : 'false' }}" data-tab-index="{{ visible_index }}">
                             {% if item.image %}<img src="{{ url(item.image)|e }}" alt="" loading="lazy">{% elseif item.icon %}<i class="{{ item.icon|e }}" aria-hidden="true"></i>{% endif %}
@@ -25,7 +27,7 @@
             </div>
             <div class="g-dynamic-tabs-panels">
                 {% set visible_index = 0 %}
-                {% for item in particle.items|default([]) %}
+                {% for item in content_items %}
                     {% if item.enabled|default(true) %}
                         <div class="g-dynamic-tab-panel{% if visible_index == 0 %} active{% endif %}" role="tabpanel"{% if visible_index != 0 %} hidden{% endif %}>{{ item.content|raw }}</div>
                         {% set visible_index = visible_index + 1 %}

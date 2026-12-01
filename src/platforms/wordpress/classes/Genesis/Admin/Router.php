@@ -29,7 +29,8 @@ class Router extends BaseRouter
         /** @var Request $request */
         $request = $this->container['request'];
 
-        $this->container['content'] = function ($c) {
+        // Not 'content': that is the shared content provider service (genesis.content).
+        $this->container['admin_content'] = function ($c) {
             return new Content($c);
         };
 

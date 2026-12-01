@@ -3,6 +3,7 @@ import __module1 from '../utils/dom.js';
 import __module2 from '../utils/create-element.js';
 import __module3 from '../utils/search-index.js';
 import __module4 from '../utils/dom-effects.js';
+import remoteOptions from '../utils/remote-options.js';
 
 "use strict";
 // selectize (v0.12.1) (commit: 4dae761)
@@ -2385,6 +2386,9 @@ dom.implement({
 
             // genesis custom
             if (dataOptions) { dataOptions = JSON.parse(dataOptions); }
+            if (dataOptions && dataOptions.remote) {
+                dataOptions.load = remoteOptions.remoteLoader($input[0], dataOptions.remote);
+            }
             settings = merge({}, settings, dataOptions);
             // end genesis custom
 
@@ -2408,6 +2412,9 @@ dom.implement({
 
             instance = new Selectize($input, merge({}, defaults, settings_element, settings_user, dataOptions));
             $input.selectizeInstance = instance;
+            if (dataOptions && dataOptions.remote) {
+                remoteOptions.resolveSelected($input[0], dataOptions.remote, instance);
+            }
         });
     }
 });

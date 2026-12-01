@@ -30,8 +30,14 @@ form:
     borderwidth: {type: input.number, label: Override Border Width, min: 0, default: 1}
     bordercolor: {type: input.colorpicker, label: Override Border Color, default: '#dddddd'}
     radius: {type: input.number, label: Override Border Radius, min: 0, default: 4}
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
     items:
       type: collection.list
+      show_when: {field: content.source, value: manual}
       array: true
       label: Accordion Items
       value: title

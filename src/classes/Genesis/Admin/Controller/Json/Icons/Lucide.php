@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-if (!defined('ABSPATH')) {
+// Loaded by the Genesis icon picker on every platform.
+if (!defined('GENESIS_PLATFORM')) {
     exit;
 }
 

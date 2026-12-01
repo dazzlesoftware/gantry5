@@ -13,9 +13,13 @@ declare(strict_types=1);
 namespace Genesis\Framework;
 
 use Genesis\Component\Config\Config;
+use Genesis\Component\Content\Provider\ContentCacheInterface;
+use Genesis\Component\Content\Provider\ContentProviderRegistry;
 use Genesis\Component\Filesystem\Folder;
 use Genesis\Component\System\Messages;
 use Genesis\Framework\Base\Platform as BasePlatform;
+use Genesis\WordPress\Content\PostTypeProvider;
+use Genesis\WordPress\Content\WordPressContentCache;
 use Genesis\WordPress\PostQuery;
 use Genesis\WordPress\Utilities;
 use Genesis\WordPress\Widgets;
@@ -43,7 +47,7 @@ class Platform extends BasePlatform
     /** @var string */
     protected string $name = 'wordpress';
     /** @var array */
-    protected array $features = ['widgets' => true, 'fontawesome' => false];
+    protected array $features = ['widgets' => true, 'fontawesome' => false, 'admin_color_mode' => true];
     /** @var string */
     protected string $file = 'genesis/genesis.php';
 
@@ -408,5 +412,54 @@ class Platform extends BasePlatform
         }
 
         return parent::authorize($action, $id);
+    }
+    /**
+     * Writes uploaded files with WP_Filesystem.
+     */
+    public function storeUploadedFile(string $source, string $destination): ?bool
+    {
+        if (!function_exists('WP_Filesystem')) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+        }
+
+        WP_Filesystem();
+        global $wp_filesystem;
+
+        $content = file_get_contents($source);
+
+        return $content !== false && $wp_filesystem && $wp_filesystem->put_contents($destination, $content, FS_CHMOD_FILE);
+    }
+
+    /**
+     * Registers a provider for every public post type (posts, pages and
+     * custom post types). Plugins add their own providers with:
+     *
+     *   add_action('genesis_content_providers', function ($registry) {
+     *       $registry->register(new My_Provider());
+     *   });
+     *
+     * The post types can be changed with the "genesis_content_post_types" filter.
+     */
+    public function registerContentProviders(ContentProviderRegistry $registry): void
+    {
+        $types = get_post_types(['public' => true], 'names');
+        unset($types['attachment']);
+
+        // Posts and pages first: the first provider is the platform default.
+        $types = array_unique(array_merge(array_intersect(['post', 'page'], $types), array_values($types)));
+        $types = (array) apply_filters('genesis_content_post_types', $types);
+
+        foreach ($types as $type) {
+            if (is_string($type) && post_type_exists($type)) {
+                $registry->register(new PostTypeProvider($type));
+            }
+        }
+
+        do_action('genesis_content_providers', $registry);
+    }
+
+    public function getContentCache(): ContentCacheInterface
+    {
+        return new WordPressContentCache();
     }
 }

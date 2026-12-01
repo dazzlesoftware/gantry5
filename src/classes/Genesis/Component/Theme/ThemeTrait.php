@@ -773,6 +773,14 @@ trait ThemeTrait
             }
         }
 
+        // Particles showing CMS content must not reuse rendered HTML: it would
+        // ignore content changes and the visitor's access permissions. Their
+        // content provider caches query results per permission context instead.
+        if ($cached && !empty($particle['content']) && is_array($particle['content']) && isset($genesis['content'])
+            && $genesis['content']->isDynamic($particle['content'])) {
+            $cached = false;
+        }
+
         if ($cached) {
             $language = '';
             if (isset($genesis['page']) && isset($genesis['page']->language)) {

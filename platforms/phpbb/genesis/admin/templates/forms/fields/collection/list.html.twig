@@ -42,7 +42,8 @@
         {% set can_reorder = field.reorder ?? true %}
         {% set can_remove = field.deletion ?? true %}
         {% set can_addnew = field.add_new ?? true %}
-        <div class="settings-param {{ field.type|replace({'.': '-'}) }}">
+        <div class="settings-param {{ field.type|replace({'.': '-'}) }}"
+            {%- if field.show_when is defined %} data-show-when="{{ field.show_when|merge({field: (scope ~ field.show_when.field)|fieldName})|json_encode|e('html_attr') }}"{% endif %}>
             {% if overrideable and (field.overridable is not defined or field.overridable == true or has_value) and field.type != 'container.set' %}
                 {% include 'forms/override.html.twig' with {'scope': scope, 'name': name, 'field': field} %}
             {% endif %}
