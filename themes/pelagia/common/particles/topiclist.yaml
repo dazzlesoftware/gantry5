@@ -63,9 +63,9 @@ form:
               overridable: false
               fields:
                 .title:
-                  type: input.date
-                  label: Date
-                  description: Enter date
+                  type: input.text
+                  label: Title
+                  description: Customize the topic title.
                 .featured:
                   type: select.selectize
                   label: Featured ?

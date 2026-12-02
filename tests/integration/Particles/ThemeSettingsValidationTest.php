@@ -159,6 +159,10 @@ final class ThemeSettingsValidationTest extends IntegrationTestCase
                 foreach (self::valuesNotInOptions($blueprint, (array) ($item['attributes'] ?? [])) as $message) {
                     $rejected[] = "{$theme}/{$preset}:{$id}: {$message}";
                 }
+                // Every stored collection item, validated as its own item form is when it is applied.
+                foreach ($this->collectionItemRejections($blueprint, (array) ($item['attributes'] ?? [])) as $message) {
+                    $rejected[] = "{$theme}/{$preset}:{$id}: {$message}";
+                }
 
                 if (!empty($item['block']) && is_array($item['block'])) {
                     $html = $this->renderFields($block->fields(), ['block' => $item['block']], [], [], 'block.');
@@ -168,6 +172,21 @@ final class ThemeSettingsValidationTest extends IntegrationTestCase
                         $rejected[] = "{$theme}/{$preset}:{$id}: block: {$message}";
                     }
                 }
+            }
+        }
+
+        // The particle defaults the theme ships (config/<outline>/particles/<particle>.yaml): stored
+        // select values and collection items, as above.
+        foreach (glob(GENESIS_ROOT . "/themes/{$theme}/common/config/*/particles/*.yaml") ?: [] as $file) {
+            $name = basename($file, '.yaml');
+            if (!in_array($name, $known, true)) {
+                continue;
+            }
+            $label = substr($file, strlen(GENESIS_ROOT . "/themes/{$theme}/common/"), -5);
+            $blueprint = $particles->getBlueprintForm($name);
+            $stored = (array) Yaml::parseFile($file);
+            foreach ([...self::valuesNotInOptions($blueprint, $stored), ...$this->collectionItemRejections($blueprint, $stored)] as $message) {
+                $rejected[] = "{$theme}/{$label}: {$message}";
             }
         }
 
@@ -223,6 +242,52 @@ final class ThemeSettingsValidationTest extends IntegrationTestCase
                 if (!in_array((string) $value, $options, true)) {
                     $label = (string) ($definition['label'] ?? $field);
                     $messages[] = "Value \"{$value}\" is not an option of field \"{$label}\" ({$field})";
+                }
+            }
+        }
+
+        return $messages;
+    }
+
+    /**
+     * Stored items of the collections (collection.list) that their item form does not accept:
+     * each item is validated as Settings::validate() validates the item dialog (the item at
+     * "<collection>.<index>", only the fields of the collection).
+     *
+     * @param array<mixed> $attributes
+     * @return list<string>
+     */
+    private function collectionItemRejections(BlueprintForm $blueprint, array $attributes): array
+    {
+        $messages = [];
+        foreach ((array) $blueprint->schema()->getState()['items'] as $field => $definition) {
+            $field = (string) $field;
+            if (!is_array($definition) || ($definition['type'] ?? null) !== 'collection.list' || str_contains($field, '*')) {
+                continue;
+            }
+            $items = self::valuesAt($attributes, explode('.', $field))[0] ?? null;
+            if (!is_array($items)) {
+                continue;
+            }
+            foreach ($items as $index => $item) {
+                if (!is_array($item)) {
+                    continue;
+                }
+                $data = [];
+                $node = &$data;
+                foreach ([...explode('.', $field), (string) $index] as $key) {
+                    $node[$key] = [];
+                    $node = &$node[$key];
+                }
+                $node = $item;
+                unset($node);
+
+                $scope = (string) strstr($field . '.', '.', true);
+                try {
+                    Validator::validate($blueprint, $data, [], '', $scope);
+                } catch (\RuntimeException $e) {
+                    self::assertSame(400, $e->getCode(), $e->getMessage());
+                    $messages[] = "item {$field}.{$index}: {$e->getMessage()}";
                 }
             }
         }

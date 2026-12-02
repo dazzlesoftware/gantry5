@@ -261,7 +261,6 @@ content:
         image: genesis-media://demo/home/mainbar/img-02.jpg
         imagealt: Responsive particle test content for item 1.
         intro: Responsive particle test content for item 1.
-        date: Responsive particle test content for item 1.
         category: Responsive particle test content for item 1.
         categorylink: '#'
         icon: fa fa-star
@@ -272,7 +271,6 @@ content:
         image: genesis-media://demo/home/mainbar/img-02.jpg
         imagealt: Responsive particle test content for item 2.
         intro: Responsive particle test content for item 2.
-        date: Responsive particle test content for item 2.
         category: Responsive particle test content for item 2.
         categorylink: '#'
         icon: fa fa-star
@@ -283,7 +281,6 @@ content:
         image: genesis-media://demo/home/mainbar/img-02.jpg
         imagealt: Responsive particle test content for item 3.
         intro: Responsive particle test content for item 3.
-        date: Responsive particle test content for item 3.
         category: Responsive particle test content for item 3.
         categorylink: '#'
         icon: fa fa-star
@@ -342,7 +339,6 @@ content:
         image: genesis-media://demo/home/mainbar/img-02.jpg
         imagealt: Responsive particle test content for item 1.
         intro: Responsive particle test content for item 1.
-        date: Responsive particle test content for item 1.
         category: Responsive particle test content for item 1.
         categorylink: '#'
         icon: fa fa-star
@@ -353,7 +349,6 @@ content:
         image: genesis-media://demo/home/mainbar/img-02.jpg
         imagealt: Responsive particle test content for item 2.
         intro: Responsive particle test content for item 2.
-        date: Responsive particle test content for item 2.
         category: Responsive particle test content for item 2.
         categorylink: '#'
         icon: fa fa-star
@@ -364,7 +359,6 @@ content:
         image: genesis-media://demo/home/mainbar/img-02.jpg
         imagealt: Responsive particle test content for item 3.
         intro: Responsive particle test content for item 3.
-        date: Responsive particle test content for item 3.
         category: Responsive particle test content for item 3.
         categorylink: '#'
         icon: fa fa-star
@@ -1368,7 +1362,6 @@ content:
         image: genesis-media://demo/home/mainbar/img-01.jpg
         imagealt: Responsive particle test content for item 1.
         intro: Responsive particle test content for item 1.
-        date: Responsive particle test content for item 1.
         category: Responsive particle test content for item 1.
         categorylink: '#'
         icon: fa fa-star
@@ -1379,7 +1372,6 @@ content:
         image: genesis-media://demo/home/mainbar/img-01.jpg
         imagealt: Responsive particle test content for item 2.
         intro: Responsive particle test content for item 2.
-        date: Responsive particle test content for item 2.
         category: Responsive particle test content for item 2.
         categorylink: '#'
         icon: fa fa-star
@@ -1390,7 +1382,6 @@ content:
         image: genesis-media://demo/home/mainbar/img-01.jpg
         imagealt: Responsive particle test content for item 3.
         intro: Responsive particle test content for item 3.
-        date: Responsive particle test content for item 3.
         category: Responsive particle test content for item 3.
         categorylink: '#'
         icon: fa fa-star
