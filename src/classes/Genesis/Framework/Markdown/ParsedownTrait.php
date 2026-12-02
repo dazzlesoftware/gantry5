@@ -38,6 +38,12 @@ trait ParsedownTrait
         ];
 
         $this->BlockTypes['{'][] = 'TwigTag';
+        // Twig inside a paragraph ("text {{ a > b }} more") is kept as it is: Parsedown 1.8 encodes
+        // ">" and '"' in text, which made such expressions invalid Twig.
+        $this->InlineTypes['{'][] = 'TwigTag';
+        if (!str_contains($this->inlineMarkerList, '{')) {
+            $this->inlineMarkerList .= '{';
+        }
         $this->special_chars = ['>' => 'gt', '<' => 'lt', '"' => 'quot'];
 
         $this->setBreaksEnabled($defaults['auto_line_breaks']);
@@ -81,6 +87,26 @@ trait ParsedownTrait
         if (preg_match('/(?:{{|{%|{#)(.*)(?:}}|%}|#})/', $line['body'], $matches)) {
             // "markup" for Parsedown 1.7, "element" for 1.8 (on its own line, like 1.7 does).
             return ['markup' => $line['body'], 'element' => ['rawHtml' => $line['body'], 'autobreak' => true]];
+        }
+
+        return null;
+    }
+
+    /**
+     * A Twig expression, tag or comment inside a line, output unchanged.
+     *
+     * @param array $excerpt
+     * @return array|null
+     */
+    protected function inlineTwigTag($excerpt)
+    {
+        if (preg_match('/^(\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\})/s', $excerpt['text'], $matches)) {
+            // "markup" for Parsedown 1.7, "element" for 1.8.
+            return [
+                'markup' => $matches[1],
+                'element' => ['rawHtml' => $matches[1]],
+                'extent' => \strlen($matches[1]),
+            ];
         }
 
         return null;

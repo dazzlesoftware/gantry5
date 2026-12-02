@@ -11,12 +11,6 @@ choose "Joomla: Articles" and its categories again before re-saving it. Category
 the Pelagia Category List show the categories of the displayed items. `BlueprintFieldTypesTest`
 fails for any shared blueprint with a platform field type.
 
-## Markdown library deprecation on PHP 8.4+
-
-`erusev/parsedown` 1.7 (used by `Genesis\Framework\Markdown\Parsedown`) declares an
-implicitly nullable parameter, deprecated since PHP 8.4. Reported as *incomplete*
-by `SharedClassesLoadTest` on PHP 8.4 and 8.5. Fix: update or replace the library.
-
 ## Test environments
 
 - Joomla, WordPress and Grav run in Docker for the end-to-end tests (`docker/testing`,
@@ -89,14 +83,11 @@ menus on one page still open together (`body.show-menu`).
   accessible-name/visible-text entries (baselined rule-wide); the modal tab links still combine
   `role="presentation"` and `role="tab"`.
 
-## Platform composer.lock files are not current
+## Visual baselines
 
-`composer validate` reports "The lock file is not up to date with the latest changes in
-composer.json" for every platform package (also in the committed versions). Updating the platform
-dependencies is a separate decision (`composer update` per platform, then test).
-- Visual baselines were made on Windows (Playwright 1.65.1); the scheduled Linux workflow
-  (`.github/workflows/tests-e2e.yaml`) needs reviewed Linux baselines before its visual checks pass.
-
+Baselines are kept per operating system (`tests/e2e/specs/__screenshots__/win32`, `.../linux`);
+`bin/e2e-linux-baselines` makes the Linux ones (CI) on Windows/macOS. New baselines are reviewed
+before they are committed.
 ## Escaping by context in theme templates
 
 Theme and engine particle templates escape values for the context they are printed in:
@@ -127,5 +118,3 @@ theme search particles render `Platform::searchForm()` (`ThemeSearchParticleTest
 - PHP branch coverage is 92.12 % (`tests/coverage-branches`, 2026-12-02); 419 of the uncovered
   branches are PHP 8.4 frameless-call fallbacks (unqualified `in_array`, `implode`, ... in
   namespaced code) that no test can reach.
-- The markdown tests are incomplete on PHP 8.4+ when run alone (Parsedown deprecation, see above);
-  in a full run `SharedClassesLoadTest` loads the library first and they run.

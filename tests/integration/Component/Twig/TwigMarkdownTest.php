@@ -123,16 +123,20 @@ final class TwigMarkdownTest extends IntegrationTestCase
 
     public function testSpecialCharacters(): void
     {
-        // By default only the ampersand is encoded (entities are kept): Twig in the text, such
-        // as {{ a > b }} or {{ "x" }}, keeps working.
+        // Entities are kept and a bare "&" is encoded; Parsedown 1.8 also encodes ">" in text
+        // (same rendering). Twig in the text, such as {{ a > b }} or {{ "x" }}, keeps working:
+        // Twig expressions, tags and comments are output unchanged, also inside a paragraph.
         $parsedown = new Parsedown();
-        self::assertSame('<p>a &amp; b &copy; &#169; 1 > 0 "q"</p>', $parsedown->text('a & b &copy; &#169; 1 > 0 "q"'));
+        self::assertSame('<p>a &amp; b &copy; &#169; 1 &gt; 0 "q"</p>', $parsedown->text('a & b &copy; &#169; 1 > 0 "q"'));
+        // Regression (Parsedown 1.8): Twig inside a paragraph was encoded ("{{ a &gt; b }}").
+        self::assertSame('<p>text {{ a > b }} and {% if a > "b" %}x{% endif %} {# c > d #}</p>', $parsedown->text('text {{ a > b }} and {% if a > "b" %}x{% endif %} {# c > d #}'));
 
         $parsedown = new Parsedown(['special_chars' => ['>' => 'gt', '<' => 'lt', '"' => 'quot']]);
         self::assertSame('<p>a &amp; b 1 &gt; 0 &quot;q&quot;</p>', $parsedown->text('a & b 1 > 0 "q"'));
 
         self::assertSame($parsedown, $parsedown->setSpecialChars(['"' => 'quot']));
-        self::assertSame('<p>1 > 0 &quot;q&quot;</p>', $parsedown->text('1 > 0 "q"'));
+        // '"' is encoded as a special character; ">" by Parsedown 1.8 itself.
+        self::assertSame('<p>1 &gt; 0 &quot;q&quot;</p>', $parsedown->text('1 > 0 "q"'));
     }
 
     public function testTwigTagsAreBlocks(): void
