@@ -47,7 +47,7 @@ adminTest.describe('Genesis admin', () => {
     await gotoNav(page, platform, 'layout');
     await expect(page.locator('.lm-blocks[data-lm-root]')).toBeVisible();
     await expect(page.locator('.lm-blocks [data-lm-blocktype="section"]').first()).toBeVisible();
-    expect(await page.locator('.lm-blocks [data-lm-blocktype="particle"]').count()).toBeGreaterThan(2);
+    await expect.poll(() => page.locator('.lm-blocks [data-lm-blocktype="particle"]').count()).toBeGreaterThan(2);
     await expect(page.locator('.particles-container [data-lm-subtype="custom"]')).toBeAttached();
     await expect(page.locator('[data-save="Layout"]').first()).toBeVisible();
   });
@@ -56,27 +56,27 @@ adminTest.describe('Genesis admin', () => {
     await openGenesis(page, platform);
     await gotoNav(page, platform, 'styles');
     await expect(page.locator('[data-save="Styles"]').first()).toBeVisible();
-    expect(await page.locator('#styles input[name^="styles["], form input[name^="styles["]').count()).toBeGreaterThan(5);
+    await expect.poll(() => page.locator('#styles input[name^="styles["], form input[name^="styles["]').count()).toBeGreaterThan(5);
   });
 
   adminTest('page settings renders', async ({ page, platform }) => {
     await openGenesis(page, platform);
     await gotoNav(page, platform, 'page');
-    expect(await page.locator('input[name^="page["], select[name^="page["], textarea[name^="page["]').count()).toBeGreaterThan(0);
+    await expect.poll(() => page.locator('input[name^="page["], select[name^="page["], textarea[name^="page["]').count()).toBeGreaterThan(0);
   });
 
   adminTest('particle defaults renders', async ({ page, platform }) => {
     await openGenesis(page, platform);
     await gotoNav(page, platform, 'settings');
     await expect(page.locator('#navbar li.active a[data-genesis-nav="settings"]')).toBeVisible();
-    expect(await page.locator('[data-g-collapse], .settings-block, .card.settings-block').count()).toBeGreaterThan(0);
+    await expect.poll(() => page.locator('[data-g-collapse], .settings-block, .card.settings-block').count()).toBeGreaterThan(0);
   });
 
   adminTest('outlines page lists the base outline and theme outlines', async ({ page, platform }) => {
     await openGenesis(page, platform);
     await gotoHeader(page, platform, 'Outlines');
     await expect(page.locator('[data-genesis-outline-create]').first()).toBeVisible();
-    expect(await page.locator('.outline-actions, .card .page').count()).toBeGreaterThan(1);
+    await expect.poll(() => page.locator('.outline-actions, .card .page').count()).toBeGreaterThan(1);
   });
 
   adminTest('menu editor renders the site menu', async ({ page, platform }) => {
