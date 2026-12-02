@@ -1417,14 +1417,14 @@ content:
       class: ''
       title: ''
       displayitems: '1'
-      nav: disabled
+      nav: disable
       prevText: ''
       nextText: ''
-      dots: enabled
-      loop: enabled
-      autoplay: disabled
+      dots: enable
+      loop: enable
+      autoplay: disable
       autoplaySpeed: ''
-      pauseOnHover: enabled
+      pauseOnHover: enable
       transitionSpeed: 500
       effect: slide
       imageOverlay: enable
@@ -1506,14 +1506,14 @@ content:
       class: ''
       title: ''
       displayitems: '1'
-      nav: disabled
+      nav: disable
       prevText: ''
       nextText: ''
-      dots: enabled
-      loop: enabled
-      autoplay: disabled
+      dots: enable
+      loop: enable
+      autoplay: disable
       autoplaySpeed: ''
-      pauseOnHover: enabled
+      pauseOnHover: enable
       transitionSpeed: 500
       effect: slide
       imageOverlay: enable

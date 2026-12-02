@@ -218,7 +218,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: 'View More'
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: 'Design & Code'
         -
@@ -233,7 +233,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: 'View More'
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: 'Simple & Swift'
         -
@@ -248,7 +248,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: 'View More'
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: 'Drag & Drop'
   flexslider-9352:
@@ -269,7 +269,7 @@ content:
           testimonialPosition: 'CEO of Kuceeng, Inc.'
           link: ''
           linktext: ''
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: ''
           name: 'Testimonial 1'
         -
@@ -284,7 +284,7 @@ content:
           testimonialPosition: 'CEO of GoldPear, Inc.'
           link: ''
           linktext: ''
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: ''
           name: 'Testimonial 2'
         -
@@ -299,7 +299,7 @@ content:
           testimonialPosition: 'CEO of Hape, Inc.'
           link: ''
           linktext: ''
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: ''
           name: 'Testimonial 3'
     block:
@@ -329,7 +329,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: Details
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: Parallax
         -
@@ -344,7 +344,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: Details
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: FlexSlider
         -
@@ -359,7 +359,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: Details
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: Offcanvas
         -
@@ -374,7 +374,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: Details
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: 'Styles Panel'
         -
@@ -389,7 +389,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: Details
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: 'Menu Editor'
         -
@@ -404,7 +404,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: Details
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: Particles
         -
@@ -419,7 +419,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: Details
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: 'Utilizes Twig'
         -
@@ -434,7 +434,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: Details
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: 'YAML Config'
         -
@@ -449,7 +449,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: Details
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: 'Preset Styles'
         -
@@ -464,7 +464,7 @@ content:
           testimonialPosition: ''
           link: '#'
           linktext: Details
-          buttontarget: _parent
+          buttontarget: _self
           buttonclass: button-3
           name: Guides
     block:
@@ -500,7 +500,7 @@ content:
           text2: Layouts
           desc: 'Infinite layout possibilities with unlimited rows.'
           linktext: 'Read More'
-          linktarget: _parent
+          linktarget: _self
           link: '#'
           title: Layouts
         -
@@ -509,7 +509,7 @@ content:
           text2: Styles
           desc: 'Highly configurable with individual section style controls.'
           linktext: 'Read More'
-          linktarget: _parent
+          linktarget: _self
           link: '#'
           title: Styles
         -
@@ -518,7 +518,7 @@ content:
           text2: Menu
           desc: 'Advanced  editor for ordering, inline elements and columns.'
           linktext: 'Read More'
-          linktarget: _parent
+          linktarget: _self
           link: '#'
           title: Menu
         -
@@ -527,7 +527,7 @@ content:
           text2: Mobile
           desc: 'Responsive layout for mobiles, tablets and desktops.'
           linktext: 'Read More'
-          linktarget: _parent
+          linktarget: _self
           link: '#'
           title: Mobile
         -
@@ -536,7 +536,7 @@ content:
           text2: Particles
           desc: 'Self contained adaptable blocks with rich features.'
           linktext: 'Read More'
-          linktarget: _parent
+          linktarget: _self
           link: '#'
           title: Particles
         -
@@ -545,7 +545,7 @@ content:
           text2: Documentation
           desc: 'An extensive collection of template and framework guides.'
           linktext: 'Read More'
-          linktarget: _parent
+          linktarget: _self
           link: '#'
           title: Documentation
         -
@@ -554,7 +554,7 @@ content:
           text2: Configuration
           desc: 'YAML is used for configuration to improve access and usability.'
           linktext: 'Read More'
-          linktarget: _parent
+          linktarget: _self
           link: '#'
           title: Configuration
         -
@@ -563,7 +563,7 @@ content:
           text2: 'PHP & Twig'
           desc: 'Twig is a template engine for PHP to improve development.'
           linktext: 'Read More'
-          linktarget: _parent
+          linktarget: _self
           link: '#'
           title: 'PHP & Twig'
     block:

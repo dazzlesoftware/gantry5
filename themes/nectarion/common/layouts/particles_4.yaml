@@ -1168,7 +1168,7 @@ content:
       enabled: true
       class: multislides
       source: particle
-      image: genesis-media://demo/home/mainbar/img-01.jpg
+      image: background
       height: 70vh
       heightMobile: 400px
       nav: enabled
@@ -1274,8 +1274,8 @@ content:
           total: '5'
           start: '0'
         sort:
-          orderby: default
-          ordering: asc
+          orderby: publish_up
+          ordering: ASC
         display:
           image:
             enabled: intro
@@ -1297,7 +1297,7 @@ content:
       enabled: true
       class: multislides
       source: particle
-      image: genesis-media://demo/home/mainbar/img-01.jpg
+      image: background
       height: 70vh
       heightMobile: 400px
       nav: enabled
@@ -1403,8 +1403,8 @@ content:
           total: '5'
           start: '0'
         sort:
-          orderby: default
-          ordering: asc
+          orderby: publish_up
+          ordering: ASC
         display:
           image:
             enabled: intro

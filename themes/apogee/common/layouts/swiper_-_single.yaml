@@ -251,8 +251,8 @@ content:
           total: '5'
           start: '0'
         sort:
-          orderby: default
-          ordering: asc
+          orderby: publish_up
+          ordering: ASC
         display:
           image:
             enabled: intro
@@ -368,8 +368,8 @@ content:
           total: '5'
           start: '0'
         sort:
-          orderby: default
-          ordering: asc
+          orderby: publish_up
+          ordering: ASC
         display:
           image:
             enabled: intro
@@ -482,8 +482,8 @@ content:
           total: '5'
           start: '0'
         sort:
-          orderby: default
-          ordering: asc
+          orderby: publish_up
+          ordering: ASC
         display:
           image:
             enabled: intro
@@ -653,8 +653,8 @@ content:
           total: '5'
           start: '0'
         sort:
-          orderby: default
-          ordering: asc
+          orderby: publish_up
+          ordering: ASC
         display:
           image:
             enabled: intro
@@ -770,8 +770,8 @@ content:
           total: '5'
           start: '0'
         sort:
-          orderby: default
-          ordering: asc
+          orderby: publish_up
+          ordering: ASC
         display:
           image:
             enabled: intro
@@ -937,8 +937,8 @@ content:
           total: '5'
           start: '0'
         sort:
-          orderby: default
-          ordering: asc
+          orderby: publish_up
+          ordering: ASC
         display:
           image:
             enabled: intro

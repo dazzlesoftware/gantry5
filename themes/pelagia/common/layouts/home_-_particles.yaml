@@ -423,22 +423,22 @@ content:
       readmoretarget: _blank
       categories:
         -
-          featured: 'no'
+          featured: disabled
           url: ''
           target: _self
           title: 'Block Content'
         -
-          featured: 'no'
+          featured: disabled
           url: ''
           target: _self
           title: Slideshow
         -
-          featured: 'yes'
+          featured: disabled
           url: ''
           target: _self
           title: Team
         -
-          featured: 'no'
+          featured: disabled
           url: ''
           target: _self
           title: 'Pricing Table'

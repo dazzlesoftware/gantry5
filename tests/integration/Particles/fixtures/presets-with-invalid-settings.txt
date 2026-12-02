@@ -1,10 +1,6 @@
 # Settings of layout preset particles that the administration posts but does not accept
-# (Genesis\Admin\Validator; tests/integration/Particles/ThemeSettingsValidationTest.php).
-# Theme data issues: the browser rejects these values too. Fix the preset (or the blueprint)
-# and remove the line; the list may only shrink.
+# (Genesis\Admin\Validator; tests/integration/Particles/ThemeSettingsValidationTest.php), and
+# stored values of select fields that are not one of the field's options (the form would show
+# and save another option). Theme data issues: the browser rejects these values too. Fix the
+# preset (or the blueprint) and remove the line; the list may only shrink.
 # <theme>/<preset>:<particle id>: <message>
-#
-# Nectarion particles_2: test filler text ("Responsive particle test content for item 1.") in
-# the logo's Override Maximum Height, which has a CSS length pattern.
-nectarion/particles_2:logo-2109: Invalid settings: Invalid input in field: "Override Maximum Height"
-nectarion/particles_2:logo-2209: Invalid settings: Invalid input in field: "Override Maximum Height"

@@ -155,11 +155,11 @@ content:
     title: 'About Us Swiper Carousel'
     attributes:
       class: center-block
-      width: g-swipercarousel-compact
+      width: g-swipercarousel-boxed
       animateOut: fadeOut
       prevText: '&larr;'
       nextText: '&rarr;'
-      dots: '0'
+      dots: disable
       items:
         -
           image: 'genesis-media://pages/about-us/slideshow/img-01.jpg'

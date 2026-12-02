@@ -871,7 +871,7 @@ content:
       url: '#'
       target: _self
       image: genesis-media://demo/home/mainbar/img-02.jpg
-      height: Responsive particle test content for item 1.
+      height: ''
       link: true
       svg: Responsive particle test content for item 1.
       text: Responsive particle test content for item 1.
@@ -890,7 +890,7 @@ content:
       url: '#'
       target: _self
       image: genesis-media://demo/home/mainbar/img-02.jpg
-      height: Responsive particle test content for item 1.
+      height: ''
       link: true
       svg: Responsive particle test content for item 1.
       text: Responsive particle test content for item 1.

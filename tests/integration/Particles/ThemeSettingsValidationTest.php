@@ -154,6 +154,11 @@ final class ThemeSettingsValidationTest extends IntegrationTestCase
                 if ($message !== null) {
                     $rejected[] = "{$theme}/{$preset}:{$id}: {$message}";
                 }
+                // A stored value that is not an option of its select field: the form shows (and
+                // posts) another option, so saving the particle silently changes the value.
+                foreach (self::valuesNotInOptions($blueprint, (array) ($item['attributes'] ?? [])) as $message) {
+                    $rejected[] = "{$theme}/{$preset}:{$id}: {$message}";
+                }
 
                 if (!empty($item['block']) && is_array($item['block'])) {
                     $html = $this->renderFields($block->fields(), ['block' => $item['block']], [], [], 'block.');
@@ -192,6 +197,64 @@ final class ThemeSettingsValidationTest extends IntegrationTestCase
             self::fail("{$what}: " . $e->getMessage());
         }
         $this->addToAssertionCount(1);
+    }
+
+    /**
+     * Stored values of select fields (with a fixed list of options) that are not one of the options.
+     *
+     * @param array<mixed> $attributes
+     * @return list<string>
+     */
+    private static function valuesNotInOptions(BlueprintForm $blueprint, array $attributes): array
+    {
+        $messages = [];
+        foreach ((array) $blueprint->schema()->getState()['items'] as $field => $definition) {
+            $field = (string) $field;
+            if (!is_array($definition) || !str_starts_with((string) ($definition['type'] ?? ''), 'select.')
+                || empty($definition['options']) || !is_array($definition['options']) || !empty($definition['multiple'])) {
+                continue;
+            }
+            $options = array_map('strval', array_keys($definition['options']));
+            // Fields of collection items ("items.*.target") are checked in every stored item.
+            foreach (self::valuesAt($attributes, explode('.', $field)) as $value) {
+                if ($value === null || $value === '' || !is_scalar($value)) {
+                    continue;
+                }
+                if (!in_array((string) $value, $options, true)) {
+                    $label = (string) ($definition['label'] ?? $field);
+                    $messages[] = "Value \"{$value}\" is not an option of field \"{$label}\" ({$field})";
+                }
+            }
+        }
+
+        return $messages;
+    }
+
+    /**
+     * The values at a field path ("*" matches every item of a list).
+     *
+     * @param list<string> $path
+     * @return list<mixed>
+     */
+    private static function valuesAt(mixed $data, array $path): array
+    {
+        if ($path === []) {
+            return [$data];
+        }
+        if (!is_array($data)) {
+            return [];
+        }
+        $key = array_shift($path);
+        if ($key === '*') {
+            $values = [];
+            foreach ($data as $item) {
+                array_push($values, ...self::valuesAt($item, $path));
+            }
+
+            return $values;
+        }
+
+        return array_key_exists($key, $data) ? self::valuesAt($data[$key], $path) : [];
     }
 
     private function assertAccepted(BlueprintForm $blueprint, array $posted, array $fallback, string $what): void

@@ -153,7 +153,7 @@ content:
     title: 'Swiper Carousel'
     attributes:
       class: center-block
-      width: g-swipercarousel-compact
+      width: g-swipercarousel-boxed
       animateOut: fadeOut
       animateIn: fadeIn
       prevText: '&larr;'
