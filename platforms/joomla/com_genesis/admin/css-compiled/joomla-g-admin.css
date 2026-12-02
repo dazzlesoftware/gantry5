@@ -117,11 +117,11 @@ body.com_genesis [data-genesis-container] #main-header .dev-mode-toggle a {
   background: rgb(86.9775784753, 154.9417040359, 212.5224215247);
 }
 body.com_genesis [data-genesis-container] #main-header .button-save {
-  background: rgb(86.9775784753, 154.9417040359, 212.5224215247);
+  background: rgb(34.7085201794, 90.2421524664, 137.2914798206);
   color: #fff;
 }
 body.com_genesis [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, body.com_genesis [data-genesis-container] #main-header .button-save:focus {
-  background: rgb(62.5524663677, 140.3964125561, 206.3475336323);
+  background: rgb(28.533632287, 74.1874439462, 112.866367713);
   color: #fff;
 }
 body.com_genesis [data-genesis-container] #main-header ul li a:focus {

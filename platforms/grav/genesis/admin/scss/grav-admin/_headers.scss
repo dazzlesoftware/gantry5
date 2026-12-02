@@ -19,7 +19,7 @@
 		}
 
 		.button-save {
-			@include button-color(lighten($grav-accent, 15%), $white);
+			@include button-color(darken($grav-accent, 10%), $white); // lighter than the accent, white text was below 4.5:1
 		}
 
 		ul {

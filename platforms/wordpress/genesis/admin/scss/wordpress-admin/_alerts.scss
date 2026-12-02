@@ -1,0 +1,6 @@
+// The text colours of genesis-core/theme/alerts are below 4.5:1 on their backgrounds (WCAG AA):
+// darker ones for the administration.
+.alert, .alert h4 { color: #8a6a32; }
+.alert-success, .alert-success h4 { color: #3c743c; }
+.alert-danger, .alert-danger h4, .alert-error, .alert-error h4 { color: #a74240; }
+.alert-info, .alert-info h4 { color: #2e6c8b; }

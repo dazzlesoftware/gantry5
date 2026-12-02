@@ -42,7 +42,7 @@
 
             &.float-end {
                 margin-top: 5px;
-                color: lighten($dark-gray, 20%);
+                color: $dark-gray; // lighten($dark-gray, 20%) was below 4.5:1
             }
         }
     }

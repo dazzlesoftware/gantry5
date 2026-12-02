@@ -69,6 +69,15 @@ final class AdminColourContrastTest extends TestCase
         self::assertContrast(self::value($css, '.com_genesis #footer', 'color'), $footer, 'Footer text');
         self::assertContrast(self::value($css, '.com_genesis #footer a', 'color'), $footer, 'Footer links');
         self::assertContrast(self::value($css, '.com_genesis #footer .g-version', 'color'), $footer, 'Footer version');
+
+        // Other pages: selected selectize items, the default outline badge and the outline card hints.
+        $item = '.g-selectize-control.g-multi .g-selectize-input > div';
+        self::assertContrast(self::value($css, $item, 'color'), self::value($css, $item, 'background'), 'Selected items');
+        self::assertContrast('#fff', self::value($css, "{$c} #configurations .outline-is-default:after", 'background'), 'Default outline badge');
+        self::assertContrast(self::value($css, "{$c} #configurations h4 > *.float-end", 'color'), '#fff', 'Outline card hint');
+        // The colour picker shows black or white text (colorContrast() chooses), never a grey.
+        self::assertSame('#000', self::value($css, "{$c} .g-colorpicker input", 'color'));
+        self::assertSame('#fff', self::value($css, "{$c} .g-colorpicker.light-text input", 'color'));
     }
 
     public function testThePhpbbCopyIsTheCommonStylesheet(): void
@@ -81,14 +90,61 @@ final class AdminColourContrastTest extends TestCase
         $css = self::css('platforms/joomla/com_genesis/admin/css-compiled/joomla-g-admin.css');
         self::assertContrast('#fff', self::value($css, 'body.com_genesis [data-genesis-container] [data-mode-indicator=production]', 'background-color'), 'Header text');
         self::assertContrast(self::value($css, '[data-genesis-container] .button-primary', 'color'), self::value($css, '[data-genesis-container] .button-primary', 'background'), 'Primary buttons');
+        $save = 'body.com_genesis [data-genesis-container] #main-header .button-save';
+        self::assertContrast(self::value($css, $save, 'color'), self::value($css, $save, 'background'), 'Header Save button');
     }
 
-    public function testWordpressColoursOfTheDefaultScheme(): void
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function wordpressSchemes(): iterable
+    {
+        foreach (['fresh', 'light', 'blue', 'coffee', 'ectoplasm', 'midnight', 'ocean', 'sunrise'] as $scheme) {
+            yield $scheme => [$scheme];
+        }
+    }
+
+    /**
+     * @dataProvider wordpressSchemes
+     */
+    public function testWordpressColoursOfEachAdminColourScheme(string $name): void
     {
         $css = self::css('platforms/wordpress/genesis/admin/css-compiled/wordpress-g-admin.css');
-        $scheme = 'body.genesis.admin-color-fresh [data-genesis-container]';
-        self::assertContrast('#fff', self::value($css, "{$scheme} [data-mode-indicator=production]", 'background-color'), 'Header text');
-        self::assertContrast(self::value($css, "{$scheme} .button-primary", 'color'), self::value($css, "{$scheme} .button-primary", 'background'), 'Primary buttons');
+        $scheme = "body.genesis.admin-color-{$name} [data-genesis-container]";
+        $accent = self::value($css, "{$scheme} [data-mode-indicator=production]", 'background-color');
+        self::assertContrast('#fff', $accent, 'Header text');
+        self::assertContrast($accent, '#fff', 'The accent as text');
+        foreach (["{$scheme} .button-primary", "{$scheme} #main-header .button-save"] as $button) {
+            self::assertContrast(self::value($css, $button, 'color'), self::value($css, $button, 'background'), $button);
+        }
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function alertStylesheets(): iterable
+    {
+        yield 'WordPress' => ['platforms/wordpress/genesis/admin/css-compiled/wordpress-g-admin.css'];
+        yield 'Grav' => ['platforms/grav/genesis/admin/css-compiled/grav-g-admin.css'];
+    }
+
+    /**
+     * The genesis-core alerts these stylesheets include (hints on the settings pages).
+     *
+     * @dataProvider alertStylesheets
+     */
+    public function testAlertTextColours(string $file): void
+    {
+        $css = self::css($file);
+        $alerts = [
+            '.alert, .alert h4' => '.alert',
+            '.alert-success, .alert-success h4' => '.alert-success',
+            '.alert-danger, .alert-danger h4, .alert-error, .alert-error h4' => '.alert-danger',
+            '.alert-info, .alert-info h4' => '.alert-info',
+        ];
+        foreach ($alerts as $text => $background) {
+            self::assertContrast(self::value($css, $text, 'color', true), self::value($css, $background, 'background-color'), $background);
+        }
     }
 
     public function testGravColours(): void
@@ -101,6 +157,10 @@ final class AdminColourContrastTest extends TestCase
         $link = self::value($css, '[data-genesis-container] #footer a', 'color');
         self::assertContrast($link, self::value($css, '[data-genesis-container] #footer', 'background'), 'Footer links');
         self::assertContrast($link, self::value($css, '.ga-theme-17x [data-genesis-container] #footer', 'background'), 'Footer links (Grav 1.7 theme)');
+        $save = '[data-genesis-container] #main-header .button-save';
+        self::assertContrast(self::value($css, $save, 'color'), self::value($css, $save, 'background'), 'Header Save button');
+        $state = '[data-genesis-container] .settings-state';
+        self::assertContrast(self::value($css, $state, 'color'), self::value($css, $state, 'background'), 'Settings state');
     }
 
     private static function css(string $file): string
@@ -112,19 +172,27 @@ final class AdminColourContrastTest extends TestCase
 
     /**
      * The value of a property in the first rule whose selector list contains $selector (a selector,
-     * or several separated by ", " that must all be in the list; with $exact, the list is only those).
+     * or several separated by ", " that must all be in the list). With $exact, the list is only
+     * those, and the last such rule counts (a later rule with the same selectors overrides).
      */
     private static function value(string $css, string $selector, string $property, bool $exact = false): string
     {
         $wanted = array_map('trim', explode(', ', $selector));
         preg_match_all('/([^{}]+)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER);
+        $found = null;
         foreach ($rules as $rule) {
             $selectors = array_map(static fn ($s) => trim((string) preg_replace('/\s+/', ' ', $s)), explode(',', $rule[1]));
             if (array_diff($wanted, $selectors) !== [] || ($exact && count($selectors) !== count($wanted)) || !preg_match('/(?:^|;|\s)' . preg_quote($property, '/') . '\s*:\s*([^;!]+)/', $rule[2], $value)) {
                 continue;
             }
 
-            return strtolower(trim($value[1]));
+            $found = strtolower(trim($value[1]));
+            if (!$exact) {
+                return $found;
+            }
+        }
+        if ($found !== null) {
+            return $found;
         }
         self::fail("No {$property} for {$selector}");
     }

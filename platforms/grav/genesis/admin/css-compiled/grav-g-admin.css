@@ -72,6 +72,22 @@
   margin-top: 5px;
 }
 
+.alert, .alert h4 {
+  color: #8a6a32;
+}
+
+.alert-success, .alert-success h4 {
+  color: #3c743c;
+}
+
+.alert-danger, .alert-danger h4, .alert-error, .alert-error h4 {
+  color: #a74240;
+}
+
+.alert-info, .alert-info h4 {
+  color: #2e6c8b;
+}
+
 body #admin-main .admin-block {
   padding: 0;
 }
@@ -249,27 +265,27 @@ body #admin-main .admin-block {
   padding: 0 1.563rem;
 }
 [data-genesis-container] #main-header .dev-mode-toggle {
-  background: rgb(39, 114, 100.5);
+  background: rgb(31.0289017341, 90.9710982659, 80.3930635838);
 }
 [data-genesis-container] #main-header .dev-mode-toggle a {
-  background: rgb(84, 196.5, 176.25);
+  background: rgb(63.4566473988, 186.0433526012, 164.4104046243);
 }
 [data-genesis-container] #main-header .button-save {
-  background: rgb(84, 196.5, 176.25);
+  background: rgb(31.0289017341, 90.9710982659, 80.3930635838);
   color: #fff;
 }
 [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, [data-genesis-container] #main-header .button-save:focus {
-  background: rgb(63.7, 186.2, 164.15);
+  background: rgb(23.2462427746, 68.1537572254, 60.2289017341);
   color: #fff;
 }
 [data-genesis-container] #main-header ul li a:focus {
-  background: rgb(41.6, 121.6, 107.2);
+  background: rgb(33.6231213873, 98.5768786127, 87.1144508671);
 }
 [data-genesis-container] #main-header ul li:hover a {
-  background: rgb(41.6, 121.6, 107.2);
+  background: rgb(33.6231213873, 98.5768786127, 87.1144508671);
 }
 [data-genesis-container] #main-header ul li.active a {
-  background: rgb(32.5, 95, 83.75);
+  background: rgb(24.5433526012, 71.9566473988, 63.5895953757);
 }
 [data-genesis-container] #navbar {
   padding: 0 0.625rem;
@@ -279,7 +295,7 @@ body #admin-main .admin-block {
   color: #2D75B2;
 }
 [data-genesis-container] .settings-state {
-  background: #349886;
+  background: #2C8172;
   color: #fff;
 }
 [data-genesis-container] .button.button-update {
