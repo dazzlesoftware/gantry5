@@ -29,7 +29,7 @@ class Platform extends BasePlatform
     /** @var string */
     protected string $name = 'phpbb';
     /** @var array */
-    protected array $features = ['fontawesome' => false];
+    protected array $features = ['fontawesome' => false, 'outline_export' => true, 'outline_import' => true];
 
     /**
      * Platform constructor.

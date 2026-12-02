@@ -59,7 +59,7 @@ class Platform extends BasePlatform
     /** @var string */
     protected string $name = 'joomla';
     /** @var array */
-    protected array $features = ['modules' => true, 'fontawesome' => false];
+    protected array $features = ['modules' => true, 'fontawesome' => false, 'outline_export' => true];
     /** @var string */
     protected string $settings_key = 'return';
     /** @var array|null */

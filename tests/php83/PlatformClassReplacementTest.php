@@ -13,7 +13,7 @@ use PHPUnit\Framework\TestCase;
  * Found by the end-to-end tests: Genesis::restart() called ThemeList::reset(), which the Joomla
  * ThemeList did not have (500 on every admin page that restarts Genesis); the WordPress
  * ThemeInstaller had no loadExtension() (admin Install page) and the WordPress Exporter no all()
- * (admin Export page).
+ * (admin Export page; it has the outline export now).
  */
 final class PlatformClassReplacementTest extends TestCase
 {
@@ -29,12 +29,6 @@ final class PlatformClassReplacementTest extends TestCase
         'wordpress/Genesis/Framework/Assignments.php::page' => 'Not called by shared code (each platform lists its own assignment types).',
         'grav/Genesis/Framework/Services/ErrorServiceProvider.php::__construct' => 'The shared constructor has no required arguments; callers use `new ErrorServiceProvider()`.',
         'grav/Genesis/Framework/Services/ErrorServiceProvider.php::hideSensitiveData' => 'Internal helper of the shared error page; Grav uses its own error handling.',
-        'wordpress/Genesis/Framework/Exporter.php::all' => 'WordPress exports widget positions only; the Export page answers 403 without all().',
-        'wordpress/Genesis/Framework/Exporter.php::outlines' => 'WordPress exports widget positions only.',
-        'wordpress/Genesis/Framework/Exporter.php::menus' => 'WordPress exports widget positions only.',
-        'wordpress/Genesis/Framework/Exporter.php::articles' => 'WordPress exports widget positions only.',
-        'wordpress/Genesis/Framework/Exporter.php::categories' => 'WordPress exports widget positions only.',
-        'wordpress/Genesis/Framework/Exporter.php::getOutlineAssignments' => 'WordPress exports widget positions only.',
     ];
 
     private string $root;

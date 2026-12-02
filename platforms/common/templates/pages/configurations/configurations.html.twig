@@ -4,6 +4,14 @@
     <div id="configurations">
         <div class="menu-header">
         <span class="float-end">
+            {% if genesis.authorize('filemanager.manage') %}
+                {% if genesis.platform.has('outline_import') %}
+                <a class="button" href="{{ genesis.route('import') }}" data-genesis-outline-import><i class="fa fa-fw fa-sign-in" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_IMPORT'|trans }}</span></a>
+                {% endif %}
+                {% if genesis.platform.has('outline_export') %}
+                <a class="button" href="{{ genesis.route('export') }}" data-genesis-outline-export download><i class="fa fa-fw fa-sign-out" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_EXPORT'|trans }}</span></a>
+                {% endif %}
+            {% endif %}
             <button class="button button-back-to-conf" tabindex="0"
                     aria-label="{{ 'GENESIS_PLATFORM_BACK_SETUP'|trans }}"><i class="fa fa-fw fa-fw fa-arrow-left" aria-hidden="true"></i>
                 <span>{{ 'GENESIS_PLATFORM_BACK_SETUP'|trans }}</span></button>

@@ -31,6 +31,9 @@ class Platform extends Base\Platform
 
     protected string $name = 'test';
 
+    /** Outline export and import as on Grav and phpBB (the shared Exporter and Importer). */
+    protected array $features = ['outline_export' => true, 'outline_import' => true];
+
     public function __construct(\Pimple\Container $container)
     {
         parent::__construct($container);

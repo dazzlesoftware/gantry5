@@ -251,7 +251,7 @@ abstract class Widgets
 
         // Get all widget instances.
         $list = [];
-        foreach ($wp_registered_widget_controls as $widget) {
+        foreach ((array) $wp_registered_widget_controls as $widget) {
             if (!empty($widget['id_base'])) {
                 $base = $widget['id_base'];
                 if ($base === 'particle_widget') {
@@ -264,7 +264,7 @@ abstract class Widgets
                         continue;
                     }
                 }
-                foreach (\get_option("widget_{$base}") as $id => $instance) {
+                foreach ((array) \get_option("widget_{$base}") as $id => $instance) {
                     if (is_numeric($id)) {
                         $wordpress = $particle = [];
                         if (!$isParticle) {
@@ -293,7 +293,7 @@ abstract class Widgets
         }
 
         $sidebars = [];
-        foreach (\get_option('sidebars_widgets') as $sidebar => $widgets) {
+        foreach ((array) \get_option('sidebars_widgets') as $sidebar => $widgets) {
             if (!is_array($widgets) || $sidebar === 'wp_inactive_widgets' || strpos($sidebar, 'orphaned_widgets_') === 0) {
                 continue;
             }

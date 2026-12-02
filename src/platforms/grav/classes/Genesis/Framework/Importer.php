@@ -13,13 +13,21 @@ namespace Genesis\Framework;
 
 use Genesis\Component\Config\Config;
 use Genesis\Component\Filesystem\Folder;
+use Genesis\Component\Outline\OutlineArchive;
 use Genesis\Component\Url\Url;
 use DazzleSoftware\Toolbox\File\MarkdownFile;
 use DazzleSoftware\Toolbox\File\YamlFile;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 
 /**
- * Class Importer
+ * Grav outline import: imports an archive of Html\Export that Html\Import extracted, like the
+ * shared Importer (Genesis\Component\Outline\OutlineArchive): the outlines of the archive replace
+ * the outlines of the site; menu settings, positions (genesis-positions://) and outline assignments
+ * come from Grav archives only. Media files are copied, then the CSS is compiled again.
+ *
+ * menus() and content() convert the menus and articles of a Joomla archive to Grav pages (a demo
+ * site builder: they replace all pages); the import page does not run them.
+ *
  * @package Genesis\Framework
  */
 class Importer
@@ -45,60 +53,59 @@ class Importer
         $this->folder = $folder;
     }
 
-    public function all(): void
+    /**
+     * @return array{platform: string, outlines: string[], menus: string[], files: int}
+     */
+    public function all(): array
     {
-        $this->fetchArticles();
-        //$this->files();
-        $this->positions();
-        $this->outlines();
-        $this->menus();
-        $this->content();
+        $archive = new OutlineArchive();
+        $result = $archive->import($this->folder, $this->locator, 'grav', function (string $source): void {
+            $this->positions($source);
+        });
+
+        OutlineArchive::updateCss(Genesis::instance()['theme'], $result['outlines']);
+
+        return $result;
     }
 
     /**
-     * Copy files.
+     * Copies the media files of the archive (allowed media types only).
      */
     public function files(): void
     {
-        $files = Folder::all("{$this->folder}/files", ['folders' => false]);
-
-        foreach ($files as $file) {
-            $stream = preg_replace('|^([^/]+)|', '\\1:/', $file);
-
-            $destination = $this->locator->findResource($stream, true, true);
-            if (!is_string($destination) || $destination === '') {
-                throw new \RuntimeException("Unable to resolve import destination '{$stream}'");
-            }
-            copy("{$this->folder}/files/{$file}", $destination);
-        }
+        (new OutlineArchive())->importFiles(
+            "{$this->folder}/files",
+            fn (string $uri): string|false => $this->locator->findResource($uri, true, true)
+        );
     }
 
-    public function positions(): void
+    /**
+     * Replaces the positions (genesis-positions://) with the positions of the archive.
+     */
+    public function positions(?string $source = null): void
     {
         $folder = $this->locator->findResource('genesis-positions://', true, true);
         if (!is_string($folder) || $folder === '') {
             throw new \RuntimeException('Unable to resolve the positions import folder');
         }
 
-        if (is_dir($folder)) {
-            Folder::delete($folder);
-        }
-
-        Folder::copy("{$this->folder}/positions", $folder);
+        $archive = new OutlineArchive();
+        $source ??= "{$this->folder}/positions";
+        $archive->assertSafeTree($source);
+        $archive->importPositions($source, $folder);
     }
 
+    /**
+     * Replaces the outlines with the outlines of the archive (without their assignments).
+     */
     public function outlines(): void
     {
-        $folder = $this->locator->findResource('genesis-theme://config', true, true);
+        $folder = $this->locator->findResource('genesis-config://', true, true);
         if (!is_string($folder) || $folder === '') {
             throw new \RuntimeException('Unable to resolve the outline import folder');
         }
 
-        if (is_dir($folder)) {
-            Folder::delete($folder);
-        }
-
-        Folder::copy("{$this->folder}/outlines", $folder);
+        (new OutlineArchive())->importOutlines("{$this->folder}/outlines", $folder, false);
     }
 
     public function menus(): void

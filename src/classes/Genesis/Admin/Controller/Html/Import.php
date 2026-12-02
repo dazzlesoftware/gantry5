@@ -15,6 +15,7 @@ namespace Genesis\Admin\Controller\Html;
 use Genesis\Component\Admin\HtmlController;
 use Genesis\Component\Filesystem\Folder;
 use Genesis\Component\Filesystem\PathGuard;
+use Genesis\Component\Outline\OutlineArchive;
 use Genesis\Framework\Importer;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 use Symfony\Component\Yaml\Yaml;
@@ -39,6 +40,8 @@ class Import extends HtmlController
      */
     public function index(): string
     {
+        $this->assertImportAvailable();
+
         // Importing writes outlines and files: same permission as the file manager.
         if (!$this->authorize('filemanager.manage')) {
             throw new \RuntimeException('Forbidden', 403);
@@ -52,6 +55,8 @@ class Import extends HtmlController
      */
     public function import(): string
     {
+        $this->assertImportAvailable();
+
         if (!$this->authorize('filemanager.manage')) {
             throw new \RuntimeException('Forbidden', 403);
         }
@@ -101,15 +106,17 @@ class Import extends HtmlController
         } catch (\Exception $e) {
             $export = null;
         }
-        if (!is_array($export) || !isset($export['genesis'])) {
+        if (!OutlineArchive::isManifest($export)) {
             $zip->close();
             throw new \RuntimeException('Uploaded file is not Genesis export file', 400);
         }
 
         // Reject entries that would be extracted outside the import folder (absolute paths,
-        // drive letters, '..' segments, NUL bytes) before anything is written.
+        // drive letters, '..' segments, NUL bytes), symbolic links and archives that are too
+        // large before anything is written.
         try {
             PathGuard::assertSafeArchive($zip);
+            OutlineArchive::assertArchiveLimits($zip);
         } catch (\RuntimeException $e) {
             $zip->close();
             throw $e;
@@ -123,17 +130,35 @@ class Import extends HtmlController
             throw new \RuntimeException('Unable to create the import cache folder', 500);
         }
         if (is_dir($folder)) Folder::delete($folder);
-        $zip->extractTo($folder);
+        $extracted = $zip->extractTo($folder);
         $zip->close();
 
-        $importer = new Importer($folder);
-        $importer->all();
+        try {
+            if (!$extracted) {
+                throw new \RuntimeException('Invalid export file.', 400);
+            }
 
-        if (is_dir($folder)) Folder::delete($folder);
+            $importer = new Importer($folder);
+            $importer->all();
+        } finally {
+            // Also after a failed import: nothing of the archive stays in the cache.
+            if (is_dir($folder)) Folder::delete($folder);
+        }
 
         $this->params['success'] = true;
 
         return $this->render('@genesis-admin/pages/import/import.html.twig', $this->params);
+    }
+
+    /**
+     * The platforms without an outline import (Joomla: its outlines are template styles in the
+     * database) answer 403 with a message; the administration does not link to the page there.
+     */
+    protected function assertImportAvailable(): void
+    {
+        if (!$this->container['platform']->has('outline_import') || !method_exists(Importer::class, 'all')) {
+            throw new \RuntimeException('Outline import is not available on this platform.', 403);
+        }
     }
 
     /**

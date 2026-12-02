@@ -18,35 +18,88 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 use Symfony\Component\Yaml\Yaml;
 
 /**
- * Class Export
+ * Outline export: sends a zip file with the outlines, menu settings, positions and media files of
+ * the site (Genesis\Framework\Exporter of the platform; the archive layout is described in
+ * Genesis\Component\Outline\OutlineArchive). Html\Import imports it.
+ *
  * @package Genesis\Admin\Controller\Html
  */
 class Export extends HtmlController
 {
+    protected array $httpVerbs = [
+        'GET' => [
+            '/' => 'index',
+        ],
+    ];
+
     /**
      * @return void
      */
     public function index(): never
     {
-        // The WordPress Exporter only exports widget positions (no theme export).
-        if (!class_exists('Genesis\Framework\Exporter') || !method_exists('Genesis\Framework\Exporter', 'all')) {
+        $this->authorizeExport();
+
+        $archive = $this->createArchive();
+
+        header('Content-Type: application/zip');
+        header('Content-Disposition: attachment; filename="' . $archive['name'] . '"');
+        header('Expires: 0');
+        header('Cache-Control: must-revalidate');
+        header('Pragma: public');
+        header('Content-Length: ' . filesize($archive['file']));
+
+        @ob_end_clean();
+        flush();
+
+        readfile($archive['file']);
+        unlink($archive['file']);
+        if (is_file($archive['reserved'])) {
+            unlink($archive['reserved']);
+        }
+
+        exit;
+    }
+
+    /**
+     * The export needs the platform feature (the platforms without an outline export answer 403)
+     * and the file manager permission: the archive holds the whole configuration of the site.
+     */
+    protected function authorizeExport(): void
+    {
+        if (!$this->container['platform']->has('outline_export') || !method_exists(Exporter::class, 'all')) {
+            throw new \RuntimeException('Outline export is not available on this platform.', 403);
+        }
+
+        if (!$this->authorize('filemanager.manage')) {
             $this->forbidden();
         }
 
         if (!class_exists('ZipArchive')) {
-            throw new \RuntimeException('Please enable PHP ZIP extension to use this feature.');
+            throw new \RuntimeException('Please enable PHP ZIP extension to use this feature.', 500);
         }
+    }
 
+    /**
+     * Writes the export archive to a temporary file.
+     *
+     * @return array{file: string, name: string, reserved: string} the file, the name to download it as
+     *         and the empty file that reserved the temporary name (removed with the file)
+     */
+    protected function createArchive(): array
+    {
         $exporter = new Exporter;
         $exported = $exporter->all();
 
-        $zipname = $exported['export']['theme']['name'] . '-export.zip';
+        $theme = preg_replace('/[^A-Za-z0-9_.-]+/', '-', (string) ($exported['export']['theme']['name'] ?? '')) ?: 'genesis';
+        $zipname = $theme . '-export.zip';
         // tempnam() creates the (empty) file: the zip file is written next to it.
         $tmpfile = (string) tempnam(sys_get_temp_dir(), 'zip');
         $tmpname = $tmpfile . '.zip';
 
         $zip = new \ZipArchive();
-        $zip->open($tmpname, \ZipArchive::CREATE);
+        if ($zip->open($tmpname, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
+            throw new \RuntimeException('Unable to create the export file.', 500);
+        }
 
         $zip->addFromString("export.yaml", Yaml::dump($exported['export'], 10, 2));
         unset($exported['export']);
@@ -99,7 +152,7 @@ class Export extends HtmlController
             foreach ($files as $path => $uri) {
                 $filename = $locator->findResource($uri);
 
-                if (file_exists($filename)) {
+                if (is_string($filename) && is_file($filename)) {
                     $zip->addFile($filename, "files/{$stream}/{$path}");
                 }
             }
@@ -116,22 +169,6 @@ class Export extends HtmlController
 
         $zip->close();
 
-        header('Content-Type: application/zip');
-        header('Content-Disposition: attachment; filename=' . $zipname);
-        header('Expires: 0');
-        header('Cache-Control: must-revalidate');
-        header('Pragma: public');
-        header('Content-Length: ' . filesize($tmpname));
-
-        @ob_end_clean();
-        flush();
-
-        readfile($tmpname);
-        unlink($tmpname);
-        if (is_file($tmpfile)) {
-            unlink($tmpfile);
-        }
-
-        exit;
+        return ['file' => $tmpname, 'name' => $zipname, 'reserved' => $tmpfile];
     }
 }

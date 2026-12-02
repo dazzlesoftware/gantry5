@@ -44,7 +44,7 @@ class Exporter
 
         $export = [
             'export' => [
-                'Genesis' => [
+                'genesis' => [
                     'version' => GENESIS_VERSION !== '@version@' ? GENESIS_VERSION : 'GIT',
                     'format' => 1
                 ],
