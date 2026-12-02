@@ -23,8 +23,8 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  * handle, e.g. index_body.html, which itself `<!-- INCLUDE -->`s overall_header.html /
  * overall_footer.html). This listener suppresses phpBB's own final render/echo of that handle
  * (via the `display_template` override on `core.page_footer_after`), captures the fully
- * rendered HTML as a string instead, splits it at the `<!-- Genesis:HEAD_END -->` marker (see
- * themes/argon/phpbb/template/overall_header.html) into a <head> fragment and a body fragment,
+ * rendered HTML as a string instead, splits it at the `<!-- GENESIS:HEAD_END -->` marker (see
+ * themes/argon/phpbb/template/overall_header.html and Genesis\phpBB\RenderedPage) into a <head> fragment and a body fragment,
  * and hands both to Genesis's own page.html.twig so Genesis can build the real <html>/<head>/
  * <body> around them with its own positions.
  */
@@ -70,7 +70,7 @@ class listener implements EventSubscriberInterface
      */
     public function onPageHeader(): void
     {
-        $this->getTheme()->renderer();
+        $this->getTheme()?->renderer();
     }
 
     /**
@@ -84,22 +84,20 @@ class listener implements EventSubscriberInterface
             return;
         }
 
+        $theme = $this->getTheme();
+        if ($theme === null) {
+            // The style shown is not a Genesis style (prosilver, ...): phpBB renders it alone.
+            return;
+        }
+
         /** @var \phpbb\template\template $template */
         $template = $this->container->get('template');
         $rendered = $template->assign_display('body', '', true);
 
-        $marker = '<!-- Genesis:HEAD_END -->';
-        $pos = strpos($rendered, $marker);
-        if ($pos === false) {
-            $head = '';
-            $body = $rendered;
-        } else {
-            $head = substr($rendered, 0, $pos);
-            $body = substr($rendered, $pos + \strlen($marker));
-        }
+        ['head' => $head, 'body' => $body] = \Genesis\phpBB\RenderedPage::split($rendered);
 
         try {
-            $rendered_page = $this->getTheme()->render('@genesis-core/index.html.twig', [
+            $rendered_page = $theme->render('@genesis-core/index.html.twig', [
                 'content' => $body,
                 'phpbb_head' => $head,
             ]);
@@ -132,27 +130,23 @@ class listener implements EventSubscriberInterface
     }
 
     /**
-     * @return \Genesis\Framework\Theme
+     * The Genesis theme of the phpBB style shown to the current user, or null when that style is not a
+     * Genesis style (see Genesis\phpBB\ThemeLocator).
+     *
+     * @return \Genesis\Framework\Theme|null
      */
-    protected function getTheme(): \Genesis\Framework\Theme
+    protected function getTheme(): ?\Genesis\Framework\Theme
     {
         $this->boot();
 
         $genesis = \Genesis\Framework\Genesis::instance();
-
-        if (!isset($genesis['theme'])) {
-            $genesis['theme.path'] = GENESIS_PHPBB_EXT_PATH . 'themes/argon';
-            $genesis['theme.name'] = 'argon';
-            $genesis['theme'] = static function ($c): \Genesis\Framework\Theme {
-                return new \Genesis\Framework\Theme($c['theme.path'], $c['theme.name']);
-            };
-
-            /** @var \Genesis\Framework\Theme $theme */
-            $theme = $genesis['theme'];
-            $theme->registerStream();
+        if (isset($genesis['theme'])) {
+            return $genesis['theme'];
         }
 
-        return $genesis['theme'];
+        $theme = \Genesis\phpBB\Runtime::frontendTheme();
+
+        return $theme === null ? null : \Genesis\phpBB\Runtime::registerTheme($genesis, $theme);
     }
 
     /**

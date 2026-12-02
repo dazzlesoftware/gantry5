@@ -20,8 +20,8 @@ use Genesis\phpBB\Runtime;
  * Class Router
  * @package Genesis\Admin
  *
- * phpBB has no per-theme admin picker like Grav/WordPress/Joomla -- there is exactly one
- * installed Genesis theme (argon), so this router always administers that theme. The ACP
+ * phpBB has no per-theme admin picker like Grav/WordPress/Joomla -- this router administers the
+ * Genesis theme of the board's default style (Genesis\phpBB\Runtime::adminTheme()). The ACP
  * module (platforms/phpbb/genesis/acp/genesis_module.php) has a single fixed URL
  * (adm/index.php?i=genesis&mode=main) and encodes the actual Genesis resource/path/format Genesis's
  * admin JS wants to hit via a `genesis_path` query/POST variable instead of pretty path segments.
@@ -41,8 +41,14 @@ class Router extends BaseRouter
 
         $booted = true;
 
-        $this->container['theme.path'] = GENESIS_PHPBB_EXT_PATH . 'themes/argon';
-        $this->container['theme.name'] = 'argon';
+        // The ACP module registered the administered theme (Runtime::adminTheme()) before dispatching.
+        if (!isset($this->container['theme.path'])) {
+            $theme = Runtime::adminTheme();
+            if ($theme === null) {
+                throw new \RuntimeException('No Genesis style is installed: install a Genesis style (phpbb-style_<theme>.zip) first.');
+            }
+            Runtime::registerTheme($this->container, $theme);
+        }
 
         /** @var Request $request */
         $request = $this->container['request'];

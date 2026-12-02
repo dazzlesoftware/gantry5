@@ -42,17 +42,21 @@ class genesis_module
 
         $genesis = \Genesis\Framework\Genesis::instance();
 
-        if (!isset($genesis['theme'])) {
-            $genesis['theme.path'] = GENESIS_PHPBB_EXT_PATH . 'themes/argon';
-            $genesis['theme.name'] = 'argon';
-            $genesis['theme'] = static function ($c): \Genesis\Framework\Theme {
-                return new \Genesis\Framework\Theme($c['theme.path'], $c['theme.name']);
-            };
+        /** @var \phpbb\template\template $template */
+        $template = $phpbb_container->get('template');
+        $this->tpl_name = 'acp_genesis';
+        $this->page_title = 'ACP_GENESIS_TITLE';
 
-            /** @var \Genesis\Framework\Theme $theme */
-            $theme = $genesis['theme'];
-            $theme->registerStream();
+        // The theme of the board's default style (a Genesis style installed from phpbb-style_<theme>.zip).
+        $theme = \Genesis\phpBB\Runtime::adminTheme();
+        if ($theme === null) {
+            $template->assign_var('GENESIS_ADMIN_HTML', '<div class="errorbox"><p>'
+                . 'No Genesis style is installed. Install a Genesis style (phpbb-style_&lt;theme&gt;.zip) in '
+                . 'Customise &raquo; Styles, then make it the default style.</p></div>');
+
+            return;
         }
+        \Genesis\phpBB\Runtime::registerTheme($genesis, $theme);
 
         $router = new \Genesis\Admin\Router($genesis);
 
@@ -104,12 +108,7 @@ class genesis_module
                 . '</pre>';
         }
 
-        /** @var \phpbb\template\template $template */
-        $template = $phpbb_container->get('template');
         $template->assign_var('GENESIS_ADMIN_HTML', $html);
-
-        $this->tpl_name = 'acp_genesis';
-        $this->page_title = 'ACP_GENESIS_TITLE';
     }
 
     /**

@@ -103,6 +103,73 @@ abstract class Runtime
     }
 
     /**
+     * The Genesis theme of the phpBB style shown to the current user (the board's default style, or the user's
+     * own when users may choose), or null when that style is not a Genesis theme (phpBB then renders alone).
+     *
+     * @return array{path: string, name: string}|null
+     */
+    public static function frontendTheme(): ?array
+    {
+        /** @var \phpbb\user $user */
+        $user = static::service('user');
+
+        return ThemeLocator::first(static::rootPath(), static::extensionPath(), [$user->style['style_path'] ?? null]);
+    }
+
+    /**
+     * The Genesis theme administered in the ACP: that of the board's default style, else that of the
+     * administrator's own style, else the first installed Genesis style.
+     *
+     * @return array{path: string, name: string}|null
+     */
+    public static function adminTheme(): ?array
+    {
+        /** @var \phpbb\config\config $config */
+        $config = static::service('config');
+        /** @var \phpbb\db\driver\driver_interface $db */
+        $db = static::service('dbal.conn');
+        /** @var \phpbb\user $user */
+        $user = static::service('user');
+
+        $table = (string) static::container()->getParameter('core.table_prefix') . 'styles';
+        $result = $db->sql_query('SELECT style_id, style_path FROM ' . $table . ' WHERE style_active = 1 ORDER BY style_id');
+        $styles = [];
+        while ($row = $db->sql_fetchrow($result)) {
+            $styles[(int) $row['style_id']] = (string) $row['style_path'];
+        }
+        $db->sql_freeresult($result);
+
+        $names = [$styles[(int) $config['default_style']] ?? null, $user->style['style_path'] ?? null, ...array_values($styles)];
+
+        return ThemeLocator::first(static::rootPath(), static::extensionPath(), array_values(array_unique(array_filter($names))));
+    }
+
+    /**
+     * Registers the theme found by frontendTheme() / adminTheme() as the Genesis theme of this request
+     * (once; later calls return the registered theme).
+     *
+     * @param \Genesis\Framework\Genesis $genesis
+     * @param array{path: string, name: string} $theme
+     * @return \Genesis\Framework\Theme
+     */
+    public static function registerTheme(\Genesis\Framework\Genesis $genesis, array $theme): \Genesis\Framework\Theme
+    {
+        if (!isset($genesis['theme'])) {
+            $genesis['theme.path'] = $theme['path'];
+            $genesis['theme.name'] = $theme['name'];
+            $genesis['theme'] = static function ($c): \Genesis\Framework\Theme {
+                return new \Genesis\Framework\Theme($c['theme.path'], $c['theme.name']);
+            };
+
+            /** @var \Genesis\Framework\Theme $instance */
+            $instance = $genesis['theme'];
+            $instance->registerStream();
+        }
+
+        return $genesis['theme'];
+    }
+
+    /**
      * The absolute, web-facing root URL prefix (e.g. "/phpBB3", or "" if phpBB is installed at
      * the domain root), computed once from the current request's own script path rather than
      * `\phpbb\path_helper::get_web_root_path()` -- that method returns a path relative to

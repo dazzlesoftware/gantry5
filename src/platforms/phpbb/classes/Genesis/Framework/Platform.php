@@ -70,7 +70,9 @@ class Platform extends BasePlatform
      */
     public function getThemesPaths(): array
     {
-        return ['' => [$this->relativeExtensionPath() . '/themes']];
+        // Genesis themes are phpBB styles (styles/<theme>, installed from phpbb-style_<theme>.zip);
+        // development deployments may keep them in the extension (see Genesis\phpBB\ThemeLocator).
+        return ['' => ['styles', $this->relativeExtensionPath() . '/themes']];
     }
 
     /**
