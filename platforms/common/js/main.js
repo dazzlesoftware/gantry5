@@ -12540,11 +12540,22 @@
       /* jshint ignore:end */
     };
   };
+  var luminance = function(rgb) {
+    let channel = (value) => {
+      value /= 255;
+      return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * channel(rgb.r) + 0.7152 * channel(rgb.g) + 0.0722 * channel(rgb.b);
+  };
+  var prefersDarkText = function(rgb) {
+    let l = luminance(rgb);
+    return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05);
+  };
   ready13(function() {
     let x = new ColorPicker(), body = dom20("body");
     x.on("change", function(element, hex, opacity) {
       clearTimeout(this.timer);
-      let rgb = hex2rgb(hex), yiq = (rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1e3 >= 128 ? "dark" : "light", check = yiq == "dark" || (!opacity || opacity < 0.35);
+      let rgb = hex2rgb(hex), check = prefersDarkText(rgb) || (!opacity || opacity < 0.35);
       if (opacity < 1) {
         let str = "rgba(" + rgb.r + ", " + rgb.g + ", " + rgb.b + ", " + opacity + ")";
         element.style({ backgroundColor: str });
@@ -14044,6 +14055,10 @@
       this.list.querySelectorAll(this.options.handle).forEach((handle) => {
         if (!handle.hasAttribute("tabindex")) handle.tabIndex = 0;
         if (!handle.hasAttribute("role")) handle.setAttribute("role", "button");
+        if (handle.getAttribute("aria-hidden") === "true") handle.removeAttribute("aria-hidden");
+        if (this.options.label && !handle.hasAttribute("aria-label") && !handle.textContent.trim()) {
+          handle.setAttribute("aria-label", this.options.label);
+        }
         handle.style.touchAction = "none";
       });
     }
@@ -14209,6 +14224,7 @@
           item: "[data-collection-item]",
           handle: ".fa-reorder",
           filter: "[data-collection-nosort]",
+          label: translate16("GENESIS_PLATFORM_JS_REORDER"),
           onEnd: function(event) {
             if (event.oldIndex === event.newIndex) {
               return;
@@ -14421,6 +14437,7 @@
           item: "[data-keyvalue-item]",
           handle: ".fa-reorder",
           filter: "[data-keyvalue-nosort]",
+          label: translate17("GENESIS_PLATFORM_JS_REORDER"),
           onEnd(event) {
             if (event.oldIndex === event.newIndex) return;
             const param = element.closest(".settings-param");
