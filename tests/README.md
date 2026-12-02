@@ -68,6 +68,11 @@ PHP coverage of the shared code (`src/classes`) needs Xdebug or PCOV (WampServer
 XDEBUG_MODE=coverage php8.4 tests/phpunit.phar -c phpunit.integration.xml.dist     --exclude-group theme-particles --coverage-text --coverage-html coverage/php
 ```
 
+Some tests run in separate processes (constants such as `GENESIS_DEBUG` can be set once per
+process). A php.ini that names an extension that fails to load ("Failed loading ...") breaks them:
+`bin/test` then runs that PHP with a copy of its php.ini without the failing lines (`PHPRC`, in
+`tests/.sites/.php-ini`) and says so. Running PHPUnit directly, fix the php.ini or set `PHPRC`.
+
 Shared by the folders: `tests/phpunit.phar` (PHPUnit 9.6), `tests/SourceCode.php`
 (token-based source scanner for the version checks), `phpunit.xml.dist`
 (php83, php84, php85) and `phpunit.integration.xml.dist` (integration).

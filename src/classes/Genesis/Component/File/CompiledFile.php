@@ -98,47 +98,54 @@ trait CompiledFile
                 // files modified in the last seconds a checksum of the contents.
                 $size = @filesize($this->filename);
 
-                // Load real file if cache isn't up to date (or is invalid).
-                if (!isset($cache['@class'])
-                    || $cache['@class'] !== $class
-                    || $cache['modified'] !== $modified
-                    || $cache['filename'] !== $this->filename
-                    || (isset($cache['size']) && $cache['size'] !== $size)
-                    || (isset($cache['checksum']) && $cache['checksum'] !== md5((string) $this->raw()))
-                ) {
-                    // Attempt to lock the file for writing.
-                    try {
-                        $file->lock(false);
-                    } catch (\Exception $e) {
-                        // Another process has locked the file; we will check this in a bit.
-                    }
+                try {
+                    // Load real file if cache isn't up to date (or is invalid).
+                    if (!isset($cache['@class'])
+                        || $cache['@class'] !== $class
+                        || $cache['modified'] !== $modified
+                        || $cache['filename'] !== $this->filename
+                        || (isset($cache['size']) && $cache['size'] !== $size)
+                        || (isset($cache['checksum']) && $cache['checksum'] !== md5((string) $this->raw()))
+                    ) {
+                        // Attempt to lock the file for writing.
+                        try {
+                            $file->lock(false);
+                        } catch (\Exception $e) {
+                            // Another process has locked the file; we will check this in a bit.
+                        }
 
-                    // Decode RAW file into compiled array.
-                    $data = $this->decode($this->raw());
-                    $cache = [
-                        '@class' => $class,
-                        'filename' => $this->filename,
-                        'modified' => $modified,
-                        'size' => $size,
-                        'data' => $data
-                    ];
-                    if (time() - $modified < 2) {
-                        $cache['checksum'] = md5((string) $this->raw());
-                    }
+                        // Decode RAW file into compiled array.
+                        $data = $this->decode($this->raw());
+                        $cache = [
+                            '@class' => $class,
+                            'filename' => $this->filename,
+                            'modified' => $modified,
+                            'size' => $size,
+                            'data' => $data
+                        ];
+                        if (time() - $modified < 2) {
+                            $cache['checksum'] = md5((string) $this->raw());
+                        }
 
-                    // If compiled file wasn't already locked by another process, save it.
-                    if ($file->locked() !== false) {
-                        $file->save($cache);
-                        $file->unlock();
+                        // If compiled file wasn't already locked by another process, save it.
+                        if ($file->locked() !== false) {
+                            $file->save($cache);
+                            $file->unlock();
 
-                        // Compile cached file into bytecode cache
-                        if (function_exists('opcache_invalidate')) {
-                            // Silence error in case if `opcache.restrict_api` directive is set.
-                            @opcache_invalidate($file->filename(), true);
+                            // Compile cached file into bytecode cache
+                            if (function_exists('opcache_invalidate')) {
+                                // Silence error in case if `opcache.restrict_api` directive is set.
+                                @opcache_invalidate($file->filename(), true);
+                            }
                         }
                     }
+                } finally {
+                    // Close the cache file also when the source could not be decoded or another
+                    // process held the lock (free() only unlocks a file this process locked):
+                    // an open file cannot be removed on Windows.
+                    $file->unlock();
+                    $file->free();
                 }
-                $file->free();
 
                 $this->content = $cache['data'];
             }

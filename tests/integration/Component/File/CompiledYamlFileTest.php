@@ -43,6 +43,33 @@ final class CompiledYamlFileTest extends IntegrationTestCase
         self::assertSame(filesize($file), $compiled['size']);
     }
 
+    /**
+     * Regression (found by the admin tests on Windows): when the YAML could not be decoded, the
+     * cache file stayed open and locked, so its folder could not be removed in the same process.
+     */
+    public function testAFileThatCannotBeDecodedLeavesNoOpenCacheFile(): void
+    {
+        $file = $this->siteFile('theme/config/test/index.yaml', "name: [unclosed\n");
+        touch($file, time() - 60);
+
+        try {
+            $this->read($file);
+            self::fail('Invalid YAML fails.');
+        } catch (\RuntimeException $e) {
+            self::assertStringContainsString('Failed to read index.yaml', $e->getMessage());
+        }
+
+        $cached = glob(CompiledYamlFile::$defaultCachePath . '/*.php') ?: [];
+        self::assertCount(1, $cached, 'The cache file was opened for writing.');
+        $moved = $cached[0] . '.moved';
+        self::assertTrue(@rename($cached[0], $moved), 'The cache file is closed (an open file cannot be renamed on Windows).');
+        // Another process can lock it: the lock was released.
+        $handle = fopen($moved, 'rb+');
+        self::assertTrue(flock($handle, LOCK_EX | LOCK_NB), 'The cache file is not locked.');
+        flock($handle, LOCK_UN);
+        fclose($handle);
+    }
+
     private function read(string $filename): array
     {
         $file = CompiledYamlFile::instance($filename);
