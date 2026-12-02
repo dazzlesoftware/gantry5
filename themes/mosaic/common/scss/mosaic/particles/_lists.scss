@@ -1,4 +1,5 @@
-#lists {
+// One rule per particle instance (class); the id in :is() keeps the specificity of the former id selector.
+:is(.g-lists-particle, #g-lists-particle) {
 	&.g-swipercarousel-lists {
 		position: relative;
 

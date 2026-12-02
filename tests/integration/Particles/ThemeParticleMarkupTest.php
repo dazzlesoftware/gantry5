@@ -41,26 +41,16 @@ final class ThemeParticleMarkupTest extends IntegrationTestCase
 
     /**
      * Fixed ids the theme's own stylesheet or a shared script selects by id: renaming them needs
-     * SCSS / JavaScript changes (and changes the look of existing sites), so these particles can
-     * only be used once per page. Known limitation, not fixed here.
+     * SCSS / JavaScript changes, so such a particle can only be used once per page. Empty: the
+     * former entries (lists, featureblocks, testimonials, stripsslider, featuresslider,
+     * verticalmenu, slidingmenu) now use ids prefixed with the particle id and are styled and
+     * initialised by class or data attribute (MultipleInstanceThemeParticlesTest). May only shrink.
      *
      * theme/particle => ids
+     *
+     * @var array<string, list<string>>
      */
-    private const SINGLE_INSTANCE_IDS = [
-        'aeonix/lists' => ['lists'],            // #lists in scss/aeonix/particles/_lists.scss
-        'carmine/lists' => ['lists'],           // #lists in scss/carmine/particles/_lists.scss, sections/_extension.scss
-        'mosaic/lists' => ['lists'],            // #lists in scss/mosaic/particles/_lists.scss
-        'mythara/lists' => ['lists'],           // #lists in scss/mythara/particles/_lists.scss
-        'omicron/lists' => ['lists'],           // #lists in scss/omicron/particles/_lists.scss
-        'valora/lists' => ['lists'],            // #lists in scss/valora/particles/_lists.scss
-        'carmine/featureblocks' => ['feature-block'], // #feature-block in scss/carmine/sections/_feature.scss
-        'mosaic/testimonials' => ['testimonials'],    // #testimonials in scss/mosaic/sections/_testimonials.scss
-        'mosaic/stripsslider' => ['strips', 'strips-scroll'], // #strips, #strips-scroll in scss/mosaic/sections/_fullstrip.scss, _secondfullwidth.scss
-        'mosaic/featuresslider' => ['slideshow', 'slideshow2'], // #slideshow in scss/mosaic/sections/_slideshow.scss
-        'apogee/verticalmenu' => ['ml-menu'],         // assets/common/js/vertical-menu.js selects .menu[id="ml-menu"]
-        'lilium/verticalmenu' => ['ml-menu'],         // same script
-        'kovana/slidingmenu' => ['open-button', 'close-button'], // js/slidingmenu.init.js getElementById()
-    ];
+    private const SINGLE_INSTANCE_IDS = [];
 
     /** @var array<string, array<string, list<array<string, mixed>>>> theme => particle => preset attributes */
     private static array $presets = [];

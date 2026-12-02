@@ -74,7 +74,8 @@
 	}
 }
 
-#slideshow {
+// One rule per particle instance (class); the id in :is() keeps the specificity of the former id selector.
+:is(.g-featuresslider-slideshow, #g-featuresslider-slideshow) {
 	.g-swipercarousel {
 		.g-swipercarousel-item-image {
 			background-position: center;

@@ -2,7 +2,7 @@
 
 {% block particle %}
 
-<div id="feature-block">
+<div id="{{ id }}-feature-block" class="g-feature-block">
 {% for item in particle.items %}
 	<div class="genesis-width-{{ particle.cols }} fp-feature-block">
 		{% if item.image %}

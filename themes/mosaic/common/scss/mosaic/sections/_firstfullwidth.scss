@@ -3,7 +3,8 @@
     color: $firstfullwidth-text-color;
 }
 
-#slideshow2 {
+// One rule per particle instance (class); the id in :is() keeps the specificity of the former id selector.
+:is(.g-featuresslider-slideshow2, #g-featuresslider-slideshow2) {
 	.g-swipercarousel {
 	    .g-swipercarousel-content {
 		position: absolute;

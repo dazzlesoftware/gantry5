@@ -99,9 +99,9 @@
     }
 
     const initialize = (root = document) => {
-        const elements = root.matches?.('.menu[id="ml-menu"]')
+        const elements = root.matches?.('.menu[data-vertical-menu]')
             ? [root]
-            : Array.from(root.querySelectorAll?.('.menu[id="ml-menu"]') || []);
+            : Array.from(root.querySelectorAll?.('.menu[data-vertical-menu]') || []);
         elements.forEach(element => {
             if (!instances.has(element)) instances.set(element, new VerticalMenu(element));
         });

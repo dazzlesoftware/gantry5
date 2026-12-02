@@ -10,7 +10,8 @@
 	}
 }
 
-#strips {
+// One rule per particle instance (class); the id in :is() keeps the specificity of the former id selector.
+:is(.g-strips, #g-strips) {
 	&.g-swipercarousel-strips-slider {
 		.swiper-slide {
 

@@ -356,7 +356,8 @@
     }
 }
 // Native scrolling replacement for the former thumbnail scrollbar helper.
-#strips-scroll {
+// One rule per particle instance (class); the id in :is() keeps the specificity of the former id selector.
+:is(.g-strips-scroll, #g-strips-scroll) {
     .viewport {
         overflow-x: auto;
         overflow-y: hidden;

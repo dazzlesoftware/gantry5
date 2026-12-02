@@ -133,7 +133,7 @@
     </button>
 
     <!-- Menu -->
-    <nav id="ml-menu" class="menu{% if particle.class %} {{ particle.class }}{% endif %}" data-all-text="{{ particle.alltext|default('ALL')|e }}">
+    <nav id="{{ id }}-ml-menu" data-vertical-menu class="menu{% if particle.class %} {{ particle.class }}{% endif %}" data-all-text="{{ particle.alltext|default('ALL')|e }}">
         <!-- Close button for mobile version -->
         <button class="action action--close" aria-label="Close Menu">
             <span class="icon icon--cross icon-vertical-menu"></span>

@@ -28,7 +28,8 @@
 	.title {
 		color: $white;
 	}
-	#lists {
+	// One rule per particle instance (class); the id in :is() keeps the specificity of the former id selector.
+	:is(.g-lists-particle, #g-lists-particle) {
 		&.g-swipercarousel-lists {
 			.g-swipercarousel {
 				border: 2px solid;

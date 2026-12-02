@@ -8,7 +8,8 @@
 	}
 }
 
-#feature-block {
+// One rule per particle instance (class); the id in :is() keeps the specificity of the former id selector.
+:is(.g-feature-block, #g-feature-block) {
 	.rt-icon-badge {
 		margin-top: 35px;
 	}

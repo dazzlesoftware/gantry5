@@ -1,4 +1,4 @@
-<div class="slidingmenu slidingmenu-{{ particle.animation|default('sideslide') }} menu-wrap col" data-slidingmenu-animation="{{ particle.animation|default('sideslide') }}">
+<div id="{{ id }}-slidingmenu" class="slidingmenu slidingmenu-{{ particle.animation|default('sideslide') }} menu-wrap col" data-slidingmenu-animation="{{ particle.animation|default('sideslide') }}">
     <div class="slidingmenu-overlay"></div>
     <nav class="menu">
         {% try %}
@@ -146,17 +146,17 @@
         {% endif %}
 
     </nav>
-    <button class="close-button" id="close-button">Close Menu</button>
+    <button class="close-button" id="{{ id }}-close-button">Close Menu</button>
 
     {% if particle.animation == 'elastic' %}
         {% if genesis.page.direction == 'rtl' %}
-            <div class="morph-shape" id="morph-shape" data-morph-open="M-1,0h101c0,0,0-1,0,395c0,404,0,405,0,405H-1V0z">
+            <div class="morph-shape" id="{{ id }}-morph-shape" data-morph-open="M-1,0h101c0,0,0-1,0,395c0,404,0,405,0,405H-1V0z">
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 800" preserveAspectRatio="none">
                     <path transform="translate(50.500000, 400.000000) scale(-1, 1) translate(-50.500000, -400.000000)" d="M-1,0h101c0,0-97.833,153.603-97.833,396.167C2.167,627.579,100,800,100,800H-1V0z"/>
                 </svg>
             </div>
         {% else %}
-            <div class="morph-shape" id="morph-shape" data-morph-open="M-1,0h101c0,0,0-1,0,395c0,404,0,405,0,405H-1V0z">
+            <div class="morph-shape" id="{{ id }}-morph-shape" data-morph-open="M-1,0h101c0,0,0-1,0,395c0,404,0,405,0,405H-1V0z">
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 800" preserveAspectRatio="none">
                     <path d="M-1,0h101c0,0-97.833,153.603-97.833,396.167C2.167,627.579,100,800,100,800H-1V0z"/>
                 </svg>
@@ -166,13 +166,13 @@
 
     {% if particle.animation == 'bubble' %}
         {% if genesis.page.direction == 'rtl' %}
-            <div class="morph-shape" id="morph-shape" data-morph-open="M-7.312,0H15c0,0,66,113.339,66,399.5C81,664.006,15,800,15,800H-7.312V0z;M-7.312,0H100c0,0,0,113.839,0,400c0,264.506,0,400,0,400H-7.312V0z">
+            <div class="morph-shape" id="{{ id }}-morph-shape" data-morph-open="M-7.312,0H15c0,0,66,113.339,66,399.5C81,664.006,15,800,15,800H-7.312V0z;M-7.312,0H100c0,0,0,113.839,0,400c0,264.506,0,400,0,400H-7.312V0z">
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 800" preserveAspectRatio="none">
                     <path transform="translate(51.500000, 400.000000) scale(-1, 1) translate(-51.500000, -400.000000) " d="M-7.312,0H0c0,0,0,113.839,0,400c0,264.506,0,400,0,400h-7.312V0z"/>
                 </svg>
             </div>
         {% else %}
-            <div class="morph-shape" id="morph-shape" data-morph-open="M-7.312,0H15c0,0,66,113.339,66,399.5C81,664.006,15,800,15,800H-7.312V0z;M-7.312,0H100c0,0,0,113.839,0,400c0,264.506,0,400,0,400H-7.312V0z">
+            <div class="morph-shape" id="{{ id }}-morph-shape" data-morph-open="M-7.312,0H15c0,0,66,113.339,66,399.5C81,664.006,15,800,15,800H-7.312V0z;M-7.312,0H100c0,0,0,113.839,0,400c0,264.506,0,400,0,400H-7.312V0z">
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 800" preserveAspectRatio="none">
                     <path d="M-7.312,0H0c0,0,0,113.839,0,400c0,264.506,0,400,0,400h-7.312V0z"/>
                 </svg>
@@ -180,7 +180,7 @@
         {% endif %}
     {% endif %}
 </div>
-<button class="slidingmenu-button" id="open-button"></button>
+<button class="slidingmenu-button" id="{{ id }}-open-button" data-slidingmenu-open="{{ id }}-slidingmenu" aria-controls="{{ id }}-slidingmenu" aria-label="Open Menu"></button>
 <div class="content-wrap"></div>
 
 {% block javascript_footer %}

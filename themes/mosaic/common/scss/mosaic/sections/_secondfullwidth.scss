@@ -10,7 +10,8 @@
 
 }
 
-#strips-scroll {
+// One rule per particle instance (class); the id in :is() keeps the specificity of the former id selector.
+:is(.g-strips-scroll, #g-strips-scroll) {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     -khtml-user-select: none;
@@ -240,7 +241,7 @@
 	}
 }
 
-#strips-scroll .scrollbar {
+:is(.g-strips-scroll, #g-strips-scroll) .scrollbar {
 	opacity: 0;
     visibility: hidden;
     transition: opacity 0.5s ease-in-out;
@@ -274,12 +275,12 @@
 }
 
 
-#strips-scroll:hover .scrollbar {
+:is(.g-strips-scroll, #g-strips-scroll):hover .scrollbar {
     opacity: 1;
     visibility: visible;
 }
 
-#strips-scroll .swiper-wrapper {
+:is(.g-strips-scroll, #g-strips-scroll) .swiper-wrapper {
     overflow: hidden;
     margin: 0;
     padding: 0;

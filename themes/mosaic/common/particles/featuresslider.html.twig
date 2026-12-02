@@ -18,7 +18,7 @@
     {% endstyles %}
     {% block layout %}
 
-        <div id="{% if particle.imagebackground == 'enabled' %}slideshow{% else %}slideshow2{% endif %}" class="{{ particle.class|e }} g-swipercarousel-feature-slider">
+        <div id="{{ id }}-slideshow" class="{{ particle.class|e }} {% if particle.imagebackground == 'enabled' %}g-featuresslider-slideshow{% else %}g-featuresslider-slideshow2{% endif %} g-swipercarousel-feature-slider">
             {% if particle.title or particle.description %}
                 <div class="row">
                     <div class="col">

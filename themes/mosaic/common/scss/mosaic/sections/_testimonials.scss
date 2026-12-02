@@ -1,4 +1,5 @@
-#testimonials {
+// One rule per particle instance (class); the id in :is() keeps the specificity of the former id selector.
+:is(.g-testimonials-particle, #g-testimonials-particle) {
 
   .g-swipercarousel-header {
     padding: 0.938rem !important;

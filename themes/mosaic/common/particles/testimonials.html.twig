@@ -6,7 +6,7 @@
     {% endstyles %}
     {% block layout %}
 
-        <div id="testimonials" class="{{ particle.class|e }} g-swipercarousel-testimonials">
+        <div id="{{ id }}-testimonials" class="{{ particle.class|e }} g-testimonials-particle g-swipercarousel-testimonials">
             {% if particle.title or particle.description %}
                 <div class="row">
                     <div class="col">

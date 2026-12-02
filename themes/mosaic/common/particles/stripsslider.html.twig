@@ -6,7 +6,7 @@
     {% endstyles %}
     {% block layout %}
 
-        <div id="{% if particle.scrolltheme == 'enabled' %}strips-scroll{% else %}strips{% endif %}" class="{{ particle.class|e }} g-swipercarousel-strips-slider g-swipercarousel-strips-{{ particle.displayitems }}-items">
+        <div id="{{ id }}-strips" class="{{ particle.class|e }} {% if particle.scrolltheme == 'enabled' %}g-strips-scroll{% else %}g-strips{% endif %} g-swipercarousel-strips-slider g-swipercarousel-strips-{{ particle.displayitems }}-items">
             {% if particle.title or particle.description %}
                 <div class="row">
                     <div class="col">
