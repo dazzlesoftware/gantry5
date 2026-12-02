@@ -138,18 +138,20 @@ class Validation
         }
 
         $value = (string)$value;
+        // Lengths in characters, as minlength and maxlength (not in bytes: "é" is one character).
+        $length = self::textLength($value);
 
-        if (isset($params['min']) && \strlen($value) < $params['min']) {
+        if (isset($params['min']) && $length < $params['min']) {
             return false;
         }
 
-        if (isset($params['max']) && \strlen($value) > $params['max']) {
+        if (isset($params['max']) && $length > $params['max']) {
             return false;
         }
 
         // The length must be a whole number of steps above the minimum.
         $min = isset($params['min']) ? $params['min'] : 0;
-        if (isset($params['step']) && !self::isStep(\strlen($value) - $min, $params['step'])) {
+        if (isset($params['step']) && !self::isStep($length - $min, $params['step'])) {
             return false;
         }
 
@@ -160,6 +162,33 @@ class Validation
         }
 
         return true;
+    }
+
+    /**
+     * The number of characters of a text (UTF-8).
+     *
+     * @param string $value
+     * @return int
+     */
+    protected static function textLength(string $value): int
+    {
+        if (\function_exists('mb_strlen')) {
+            return mb_strlen($value, 'UTF-8');
+        }
+
+        return self::textLengthWithoutMbstring($value);
+    }
+
+    /**
+     * The number of characters of a UTF-8 text, without mbstring: every byte that does not
+     * continue a character (10xxxxxx) starts one.
+     *
+     * @param string $value
+     * @return int
+     */
+    private static function textLengthWithoutMbstring(string $value): int
+    {
+        return \strlen($value) - (int) preg_match_all('/[\x80-\xBF]/', $value);
     }
 
     /**

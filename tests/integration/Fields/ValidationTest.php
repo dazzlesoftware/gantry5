@@ -38,6 +38,12 @@ final class ValidationTest extends TestCase
             // Multiline text (textarea rules) and a step of 0 (no step).
             ["two\nlines", ['validate' => ['multiline' => true]], true],
             ['abc', ['validate' => ['step' => 0]], true],
+            // Lengths in characters, not bytes (minlength and maxlength count characters).
+            ['héllo', ['validate' => ['min' => 5, 'max' => 5]], true],
+            ["日本語", ['validate' => ['max' => 3]], true],
+            ["日本語", ['validate' => ['min' => 4]], false],
+            ["日本語の", ['validate' => ['max' => 3]], false],
+            ["日本", ['validate' => ['step' => 2]], true],
         ],
         'type_Textarea_Textarea' => [["two\nlines", [], true], [[], [], false]],
         'type_Input_Password' => [['secret', [], true], [['x'], [], false]],
@@ -336,6 +342,27 @@ final class ValidationTest extends TestCase
     {
         self::assertSame([], Validation::validate('text', ['type' => 'input.icon', 'name' => 'icon']));
         self::assertNotSame([], Validation::validate(['x'], ['type' => 'input.icon', 'name' => 'icon']));
+    }
+
+    /**
+     * Text lengths are counted in characters, with or without mbstring.
+     */
+    public function testTextLengthsAreCountedInCharacters(): void
+    {
+        $length = new \ReflectionMethod(Validation::class, 'textLength');
+        $fallback = new \ReflectionMethod(Validation::class, 'textLengthWithoutMbstring');
+        foreach (['' => 0, 'abc' => 3, 'héllo' => 5, '日本語' => 3, "a\u{1F600}b" => 3, "\u{10FFFF}" => 1] as $text => $characters) {
+            $text = (string) $text;
+            self::assertSame($characters, $length->invoke(null, $text), $text);
+            self::assertSame($characters, $fallback->invoke(null, $text), "Without mbstring: {$text}");
+        }
+
+        // A field with a maximum length in the blueprint (maxlength), as the browser counts it.
+        $schema = new BlueprintSchema();
+        $schema->embed('', ['form' => ['fields' => ['name' => ['type' => 'input.text', 'label' => 'Name', 'maxlength' => 4]]]]);
+        $schema->validate(['name' => 'Zoë!']);
+        $this->expectException(\Genesis\Component\Config\ValidationException::class);
+        $schema->validate(['name' => 'Zoë!!']);
     }
 
     /**
