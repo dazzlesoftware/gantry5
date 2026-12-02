@@ -454,6 +454,36 @@ class OutlineArchive
      */
     public function importOutlines(string $sourceDir, string $targetConfigDir, bool $includeAssignments = true): array
     {
+        $prepared = $this->readOutlines($sourceDir, $includeAssignments);
+        if (!$prepared) {
+            return [];
+        }
+
+        $this->createFolder($targetConfigDir);
+        foreach ($this->entries($targetConfigDir) as $entry) {
+            $path = $targetConfigDir . '/' . $entry;
+            if ($entry !== 'menu' && (is_dir($path) || is_link($path))) {
+                $this->deleteRecursive($path);
+            }
+        }
+
+        foreach ($prepared as $name => $files) {
+            $this->writeOutline("{$targetConfigDir}/{$name}", $files);
+        }
+
+        return array_map('strval', array_keys($prepared));
+    }
+
+    /**
+     * Reads and parses the outline files of an extracted archive (outlines/<outline>/...yaml)
+     * without writing anything: [outline => [relative path => YAML]], the base outline first.
+     * Outlines without configuration files are left out; invalid or non-map YAML is refused.
+     *
+     * @param bool $includeAssignments false to leave out the assignments.yaml files
+     * @return array<string, array<string, string>>
+     */
+    public function readOutlines(string $sourceDir, bool $includeAssignments = true): array
+    {
         $this->assertSafeTree($sourceDir);
 
         $prepared = [];
@@ -484,30 +514,43 @@ class OutlineArchive
             }
         }
 
-        if (!$prepared) {
+        uksort($prepared, [static::class, 'compareNames']);
+
+        return $prepared;
+    }
+
+    /**
+     * The outline list of an extracted archive (outlines/outlines.yaml: [outline => [title,
+     * preset, ...]]), parsed: an empty list without the file; invalid or non-map YAML is refused.
+     *
+     * @return array<string, array<mixed>>
+     */
+    public function readOutlineList(string $sourceDir): array
+    {
+        $file = $sourceDir . '/outlines.yaml';
+        if (!is_file($file) || is_link($file)) {
             return [];
         }
 
-        $this->createFolder($targetConfigDir);
-        foreach ($this->entries($targetConfigDir) as $entry) {
-            $path = $targetConfigDir . '/' . $entry;
-            if ($entry !== 'menu' && (is_dir($path) || is_link($path))) {
-                $this->deleteRecursive($path);
-            }
+        $list = $this->parseConfiguration((string) file_get_contents($file)) ?? [];
+
+        return array_filter($list, static fn ($item, $name): bool => is_array($item) && is_string($name), ARRAY_FILTER_USE_BOTH);
+    }
+
+    /**
+     * Writes the files of an outline (readOutlines()) to its configuration folder: the files
+     * replace the folder.
+     *
+     * @param array<string, string> $files relative path => YAML
+     */
+    public function writeOutline(string $outlineDir, array $files): void
+    {
+        $this->deleteRecursive($outlineDir);
+        foreach ($files as $relPath => $raw) {
+            $destination = "{$outlineDir}/{$relPath}";
+            $this->createFolder(dirname($destination));
+            file_put_contents($destination, $raw);
         }
-
-        foreach ($prepared as $name => $files) {
-            foreach ($files as $relPath => $raw) {
-                $destination = "{$targetConfigDir}/{$name}/{$relPath}";
-                $this->createFolder(dirname($destination));
-                file_put_contents($destination, $raw);
-            }
-        }
-
-        $names = array_map('strval', array_keys($prepared));
-        usort($names, [static::class, 'compareNames']);
-
-        return $names;
     }
 
     /**
@@ -621,28 +664,14 @@ class OutlineArchive
      */
     public function import(string $folder, UniformResourceLocator $locator, string $platform, ?callable $positions = null): array
     {
-        if ($folder === '' || !is_dir($folder)) {
-            throw new \RuntimeException('Invalid export file.', 400);
-        }
-
-        $this->assertSafeTree($folder);
-        $manifest = $this->readManifest($folder);
+        // Read and check everything before the existing outlines are replaced.
+        $manifest = $this->validate($folder);
         $from = $manifest['platform']['name'] ?? '';
         $samePlatform = is_string($from) && $from === $platform;
 
         $target = $locator->findResource('genesis-config://', true, true);
         if (!is_string($target) || $target === '') {
             throw new \RuntimeException('Unable to locate configuration folder.', 500);
-        }
-
-        // Read and check everything before the existing outlines are replaced.
-        if (!$this->hasOutlines($folder . '/outlines')) {
-            throw new \RuntimeException('The export file has no outlines.', 400);
-        }
-        foreach (['menus' => 1, 'positions' => 2] as $section => $depth) {
-            foreach ($this->collectYamlFiles($folder . '/' . $section, $depth) as $file) {
-                $this->parseConfiguration((string) file_get_contents($file));
-            }
         }
 
         $outlines = $this->importOutlines($folder . '/outlines', $target, $samePlatform);
@@ -662,6 +691,35 @@ class OutlineArchive
         clearstatcache();
 
         return ['platform' => is_string($from) ? $from : '', 'outlines' => $outlines, 'menus' => $menus, 'files' => $files];
+    }
+
+    /**
+     * Checks an extracted archive before anything of it is imported: no symbolic links, a
+     * manifest, at least one outline, and maps of valid YAML in the outline list, the menus and
+     * the positions (the outline files are checked by readOutlines()).
+     *
+     * @return array<string, mixed> the manifest
+     */
+    public function validate(string $folder): array
+    {
+        if ($folder === '' || !is_dir($folder)) {
+            throw new \RuntimeException('Invalid export file.', 400);
+        }
+
+        $this->assertSafeTree($folder);
+        $manifest = $this->readManifest($folder);
+
+        if (!$this->hasOutlines($folder . '/outlines')) {
+            throw new \RuntimeException('The export file has no outlines.', 400);
+        }
+        $this->readOutlineList($folder . '/outlines');
+        foreach (['menus' => 1, 'positions' => 2] as $section => $depth) {
+            foreach ($this->collectYamlFiles($folder . '/' . $section, $depth) as $file) {
+                $this->parseConfiguration((string) file_get_contents($file));
+            }
+        }
+
+        return $manifest;
     }
 
     /**
@@ -804,7 +862,10 @@ class OutlineArchive
         return true;
     }
 
-    protected static function title(string $name): string
+    /**
+     * The title of an outline name: "Default" for the base outline, else the name in words.
+     */
+    public static function title(string $name): string
     {
         return $name === 'default' ? 'Default' : ucwords(trim((string) preg_replace(['|_|', '|/|'], [' ', ' / '], $name)));
     }
