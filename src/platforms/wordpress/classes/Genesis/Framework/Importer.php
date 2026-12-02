@@ -27,13 +27,17 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 class Importer
 {
     protected ?string $folder;
+    /** @var array<string, mixed> options of the Import page (pages: Grav only) */
+    protected array $options;
 
     /**
      * @param string|null $folder the extracted archive
+     * @param array<string, mixed> $options not used on WordPress
      */
-    public function __construct(?string $folder = null)
+    public function __construct(?string $folder = null, array $options = [])
     {
         $this->folder = $folder;
+        $this->options = $options;
     }
 
     /**

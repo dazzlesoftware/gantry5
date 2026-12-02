@@ -16,8 +16,8 @@ use Genesis\Component\Filesystem\Folder;
 use Genesis\Component\Outline\OutlineArchive;
 use Genesis\Component\Url\Url;
 use DazzleSoftware\Toolbox\File\MarkdownFile;
-use DazzleSoftware\Toolbox\File\YamlFile;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * Grav outline import: imports an archive of Html\Export that Html\Import extracted, like the
@@ -25,8 +25,10 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
  * the outlines of the site; menu settings, positions (genesis-positions://) and outline assignments
  * come from Grav archives only. Media files are copied, then the CSS is compiled again.
  *
- * menus() and content() convert the menus and articles of a Joomla archive to Grav pages (a demo
- * site builder: they replace all pages); the import page does not run them.
+ * With the "pages" option (the Import page's "Convert the Joomla menus and articles to pages"),
+ * the menus and articles of a Joomla archive become Grav pages, as in Gantry 5, where Importer::all()
+ * always did it (a demo site builder): all the pages of the site are replaced. menus() and
+ * content() do the conversion.
  *
  * @package Genesis\Framework
  */
@@ -34,6 +36,8 @@ class Importer
 {
     /** @var string */
     protected string $folder;
+    /** @var array<string, mixed> */
+    protected array $options;
     /** @var array */
     protected ?array $articles = null;
     /** @var array */
@@ -42,30 +46,50 @@ class Importer
     protected UniformResourceLocator $locator;
 
     /**
-     * Importer constructor.
-     * @param $folder
+     * @param string $folder the extracted archive
+     * @param array<string, mixed> $options pages: convert the menus and articles of a Joomla
+     *                                      archive to pages (replaces all pages)
      */
-    public function __construct(string $folder)
+    public function __construct(string $folder, array $options = [])
     {
         /** @var UniformResourceLocator $locator */
         $this->locator = Genesis::instance()['locator'];
 
         $this->folder = $folder;
+        $this->options = $options;
     }
 
     /**
-     * @return array{platform: string, outlines: string[], menus: string[], files: int}
+     * @return array{platform: string, outlines: string[], menus: string[], files: int, pages: bool}
+     *         pages: whether the menus and articles became pages
      */
     public function all(): array
     {
         $archive = new OutlineArchive();
+
+        $pages = false;
+        if (!empty($this->options['pages'])) {
+            $manifest = $archive->validate($this->folder);
+            $pages = ($manifest['platform']['name'] ?? null) === 'joomla';
+            if ($pages) {
+                // Read and check the menus and articles before anything is written.
+                $this->assertPageFiles();
+            }
+        }
+
         $result = $archive->import($this->folder, $this->locator, 'grav', function (string $source): void {
             $this->positions($source);
         });
 
+        if ($pages) {
+            $this->fetchArticles();
+            $this->menus();
+            $this->content();
+        }
+
         OutlineArchive::updateCss(Genesis::instance()['theme'], $result['outlines']);
 
-        return $result;
+        return $result + ['pages' => $pages];
     }
 
     /**
@@ -108,31 +132,32 @@ class Importer
         (new OutlineArchive())->importOutlines("{$this->folder}/outlines", $folder, false);
     }
 
+    /**
+     * Replaces all pages (page://) with the menus of a Joomla archive (menus/<menu>.yaml: items):
+     * a page for each menu item. Call fetchArticles() first: the menu items of articles become
+     * the pages of the articles.
+     */
     public function menus(): void
     {
         $from = "{$this->folder}/menus";
-
-        $config = $this->locator->findResource('genesis-theme://config/menus', true, true);
-        if (is_string($config) && is_dir($config)) {
-            Folder::delete($config);
-        }
 
         $pages = $this->locator->findResource('page://', true, true);
         if (is_string($pages) && is_dir($pages)) {
             Folder::delete($pages);
         }
 
-        $files = Folder::all($from, ['folders' => false, 'recursive' => false]);
-
-        foreach ($files as $filename) {
-            $file = YamlFile::instance("{$from}/{$filename}");
-            $menu = (array) $file->content();
-            $this->menu($menu);
+        foreach ($this->yamlFiles($from) as $filename) {
+            $menu = $this->readYaml($filename);
+            if (is_array($menu['items'] ?? null)) {
+                $this->menu($menu);
+            }
         }
-
-        //Folder::copy($from, $config);
     }
 
+    /**
+     * The articles of a Joomla archive that are not menu items become blog items of their category
+     * (page://category/<category>/<NN>.<alias>/blog_item.md).
+     */
     public function content(): void
     {
         foreach ((array) $this->articles as $id => $filename) {
@@ -157,25 +182,51 @@ class Importer
     }
 
     /**
+     * Refuses archives whose menus or articles are not maps of valid YAML.
+     */
+    protected function assertPageFiles(): void
+    {
+        $archive = new OutlineArchive();
+        foreach (['menus', 'content'] as $section) {
+            $archive->assertSafeTree("{$this->folder}/{$section}");
+            foreach ($this->yamlFiles("{$this->folder}/{$section}") as $file) {
+                $this->readYaml($file);
+            }
+        }
+    }
+
+    /**
      * @param array $menu
      */
     protected function menu(array $menu): void
     {
         $config = new Config([]);
+        $items = [];
 
-        foreach ($menu['items'] as $path => &$item) {
-            $alias = trim(substr($path, strrpos($path, '/')), '/');
-            $location = preg_replace('|/|', '/children/', $path);
-            $children = substr($location, 0, strrpos($location, '/'));
+        foreach ($menu['items'] as $path => $item) {
+            if (!is_array($item)) {
+                continue;
+            }
+
+            // Page folders are made of the aliases: letters, digits, '_' and '-' only.
+            $segments = array_map([static::class, 'slug'], explode('/', trim((string) $path, '/')));
+            $path = implode('/', $segments);
+            $alias = (string) end($segments);
+            $location = str_replace('/', '/children/', $path);
+            $pos = strrpos($location, '/');
+            $children = $pos === false ? '' : substr($location, 0, $pos);
 
             $ordering = $config->count($children, '/') + 1;
-            $parent = $config->get(substr($children, 0, strrpos($children, '/')));
+            $pos = strrpos($children, '/');
+            $parent = $pos === false ? null : $config->get(substr($children, 0, $pos), null, '/');
 
+            $item['title'] = is_scalar($item['title'] ?? null) ? (string) $item['title'] : $alias;
+            $item['link'] = is_string($item['link'] ?? null) ? $item['link'] : '';
             $item['ordering'] = $ordering;
             $item['alias'] = $alias;
             $item['path'] = $path;
 
-            switch ($item['type']) {
+            switch ($item['type'] ?? null) {
                 case 'joomla.component':
                     $item['page'] = $this->createComponentPage($item);
                     break;
@@ -183,7 +234,7 @@ class Importer
                     $item['page'] = $this->createAliasPage($item);
                     break;
                 case 'url':
-                    $item['alias'] = preg_replace('|[^a-z0-9-_]+|', '-', strtolower($item['title']));
+                    $item['alias'] = static::slug(strtolower($item['title']));
                     $item['page'] = $this->createUrlPage($item);
                     break;
                 case 'particle':
@@ -198,10 +249,10 @@ class Importer
             $item['folder'] = $folder;
 
             $config->set($location, $item, '/');
+            $items[] = $item;
         }
-        unset($item);
 
-        foreach ($menu['items'] as $path => $menuitem) {
+        foreach ($items as $menuitem) {
             $page = $menuitem['page'];
             $folder = $this->locator->findResource("page://{$menuitem['folder']}", true, true);
             if (!is_string($folder) || $folder === '') {
@@ -223,19 +274,21 @@ class Importer
     protected function fetchArticles(): array
     {
         if (!isset($this->articles)) {
-            $from = "{$this->folder}/content";
-            $this->articles = Folder::all($from, ['folders' => false, 'recursive' => false, 'key' => 'filename', 'value' => 'pathname', 'filters' => ['key' => 'intval']]);
-            if (isset($this->articles[0])) {
-                $file = YamlFile::instance($this->articles[0]);
-                $this->categories = (array) $file->content();
-                $file->free();
-                unset($this->articles[0]);
-            } else {
-                $this->categories = [];
+            $this->articles = [];
+            $this->categories = [];
+            // content/categories.yaml and content/<id>-<alias>.yaml (Joomla Exporter).
+            foreach ($this->yamlFiles("{$this->folder}/content") as $file) {
+                $name = basename($file, '.yaml');
+                if ($name === 'categories') {
+                    $this->categories = $this->readYaml($file);
+                } elseif (preg_match('/^(\d+)(?:-|$)/', $name, $match) && (int) $match[1] > 0) {
+                    $this->articles[(int) $match[1]] = $file;
+                }
             }
+            ksort($this->articles);
         }
 
-        return $this->articles ?? [];
+        return $this->articles;
     }
 
     /**
@@ -266,39 +319,48 @@ class Importer
             return [];
         }
 
-        $file = YamlFile::instance($this->articles[$id]);
-        $content = (array) $file->content();
-        $file->free();
+        $content = $this->readYaml($this->articles[$id]);
+        $field = static fn (string $name): string => is_scalar($content[$name] ?? null) ? (string) $content[$name] : '';
+        $date = static fn (string $name): ?string => !in_array($field($name), ['', '0000-00-00 00:00:00'], true) ? $field($name) : null;
+        $author = is_array($content['author'] ?? null) ? $content['author'] : [];
+        $category = is_array($content['category'] ?? null) ? $content['category'] : [];
 
-        $text = $this->urlFilter($content['introtext'] . ($content['fulltext'] ? "\n\n===\n\n" . $content['fulltext'] : ''));
-        $twig = strpos($text, '{{ url(') !== false && strpos($text, ') }}') !== false;
+        $text = $field('introtext') . ($field('fulltext') !== '' ? "\n\n===\n\n" . $field('fulltext') : '');
+        // Twig runs only for the url() calls of urlFilter(): an article with Twig syntax of its
+        // own keeps its links as they are, without Twig.
+        $twig = false;
+        if (!preg_match('/\{[{%#]/', $text)) {
+            $filtered = $this->urlFilter($text);
+            $twig = $filtered !== $text;
+            $text = $filtered;
+        }
 
         $article = [
             'type' => 'default',
-            'alias' => $content['alias'],
-            'catid' => $content['catid'],
-            'category' => $content['category']['alias'],
-            'modified' => $content['modified'] !== '0000-00-00 00:00:00' ? $content['modified'] : null,
+            'alias' => static::slug($field('alias') ?: (string) $id),
+            'catid' => $content['catid'] ?? null,
+            'category' => static::slug(is_scalar($category['alias'] ?? null) ? (string) $category['alias'] : 'uncategorised'),
+            'modified' => $date('modified'),
             'header' => [
-                'title' => $content['title'],
+                'title' => $field('title'),
                 'author' => [
-                    'username' => $content['author']['username'] ?: null,
-                    'alias' => $content['created_by_alias'] ?: ($content['author']['realname'] ?: null)
+                    'username' => is_scalar($author['username'] ?? null) && $author['username'] !== '' ? (string) $author['username'] : null,
+                    'alias' => $field('created_by_alias') ?: (is_scalar($author['realname'] ?? null) && $author['realname'] !== '' ? (string) $author['realname'] : null)
                 ],
-                'date' => $content['created'] !== '0000-00-00 00:00:00' ? $content['created'] : null,
-                'published' => $content['state'] === 1,
-                'publish_date' => $content['publish_up'] !== '0000-00-00 00:00:00' ? $content['publish_up'] : null,
-                'unpublish_date' => $content['publish_down'] !== '0000-00-00 00:00:00' ? $content['publish_down'] : null,
+                'date' => $date('created'),
+                'published' => ($content['state'] ?? null) === 1,
+                'publish_date' => $date('publish_up'),
+                'unpublish_date' => $date('publish_down'),
                 'taxonomy' => [
-                    'category' => $content['category']['title'] ?: null
+                    'category' => is_scalar($category['title'] ?? null) && $category['title'] !== '' ? (string) $category['title'] : null
                 ],
                 'process' => [
                     'markdown' => false,
                     'twig' => $twig
                 ],
                 'metadata' => [
-                    'keywords' => $content['metakey'] ?: null,
-                    'description' => $content['metadesc'] ?: null
+                    'keywords' => $field('metakey') ?: null,
+                    'description' => $field('metadesc') ?: null
                 ]
             ],
             'content' => $text
@@ -318,91 +380,83 @@ class Importer
         $page = [];
 
         $link = Url::parse($item['link'], true);
-        $vars = $link['vars'];
-        if (isset($vars['option'])) {
-            switch ($vars['option']) {
-                case 'com_content':
-                    switch ($vars['view']) {
-                        case 'article':
-                            $page = $this->readArticle($vars['id']);
-                            unset($this->articles[$vars['id']]);
-                            break;
-                        case 'featured':
-                            $page = [
-                                'type' => 'blog_list',
-                                'header' => [
-                                    'content' => [
-                                        'items' => [],
-                                        'limit' => 5,
-                                        'order' => [
-                                            'by' => 'date',
-                                            'dir' => 'desc'
-                                        ],
-                                        'pagination' => true,
-                                        'url_taxonomy_filters' => true
-                                    ],
-                                    'pagination' => 1
-                                ]
-                            ];
-                            break;
-                        case 'category':
-                            if ($vars['layout'] !== 'blog') {
-                                die($link['query']);
-                            }
-                            $page = [
-                                'type' => 'blog_list',
-                                'header' => [
-                                    'content' => [
-                                        'items' => ['@taxonomy.category' => $this->getCategoryTitle($vars['id'])],
-                                        'limit' => 5,
-                                        'order' => [
-                                            'by' => 'date',
-                                            'dir' => 'desc'
-                                        ],
-                                        'pagination' => true,
-                                        'url_taxonomy_filters' => true
-                                    ],
-                                    'pagination' => 1
-                                ]
-                            ];
-                            break;
-                        default:
-                            die($link['query']);
-                    }
-                    break;
-                case 'com_genesis':
-                    if ($vars['view'] === 'error') {
+        $vars = is_array($link['vars'] ?? null) ? $link['vars'] : [];
+        $view = $vars['view'] ?? null;
+        switch ($vars['option'] ?? null) {
+            case 'com_content':
+                switch ($view) {
+                    case 'article':
+                        $id = (int) ($vars['id'] ?? 0);
+                        $page = $this->readArticle($id);
+                        unset($this->articles[$id]);
+                        break;
+                    case 'featured':
                         $page = [
+                            'type' => 'blog_list',
                             'header' => [
-                                'Genesis' => [
-                                    'outline' => '_error'
+                                'content' => [
+                                    'items' => [],
+                                    'limit' => 5,
+                                    'order' => [
+                                        'by' => 'date',
+                                        'dir' => 'desc'
+                                    ],
+                                    'pagination' => true,
+                                    'url_taxonomy_filters' => true
                                 ],
-                                'http_response_code' => 404
-                            ],
-                            'content' => "Whoops. Looks like this page doesn't exist."
+                                'pagination' => 1
+                            ]
                         ];
-                    }
-                    break;
-                case 'com_contact':
+                        break;
+                    case 'category':
+                        // Category lists (layout "blog"; other layouts the same way).
+                        $page = [
+                            'type' => 'blog_list',
+                            'header' => [
+                                'content' => [
+                                    'items' => ['@taxonomy.category' => $this->getCategoryTitle((int) ($vars['id'] ?? 0))],
+                                    'limit' => 5,
+                                    'order' => [
+                                        'by' => 'date',
+                                        'dir' => 'desc'
+                                    ],
+                                    'pagination' => true,
+                                    'url_taxonomy_filters' => true
+                                ],
+                                'pagination' => 1
+                            ]
+                        ];
+                        break;
+                }
+                break;
+            case 'com_genesis':
+                if ($view === 'error') {
                     $page = [
                         'header' => [
-                            'cache_enable' => false,
-                            'process' => [
-                                'markdown' => true,
-                                'twig' => true
-                            ]
+                            'Genesis' => [
+                                'outline' => '_error'
+                            ],
+                            'http_response_code' => 404
                         ],
-                        'content' => "## Contact Form
+                        'content' => "Whoops. Looks like this page doesn't exist."
+                    ];
+                }
+                break;
+            case 'com_contact':
+                $page = [
+                    'header' => [
+                        'cache_enable' => false,
+                        'process' => [
+                            'markdown' => true,
+                            'twig' => true
+                        ]
+                    ],
+                    'content' => "## Contact Form
 
 {% include \"forms/form.html.twig\" with {form: forms( {route: '/form/contact'} )} %}"
-                    ];
-                    break;
-                case 'com_search':
-                    // TODO:
-                    break;
-                default:
-                    die($link['query']);
-            }
+                ];
+                break;
+            // Other components (com_search, ...): an empty page with the title of the menu item.
         }
 
         $page += [
@@ -522,8 +576,8 @@ class Importer
             return $token;
         }, $html) ?? $html;
 
-        $html = preg_replace_callback('^(\s)url\((.*?)\)^', 'static::urlHandler', $html) ?? $html;
-        $html = preg_replace_callback('^(\s)(src|href)="(.*?)"^', 'static::linkHandler', $html) ?? $html;
+        $html = preg_replace_callback('^(\s)url\((.*?)\)^', [static::class, 'urlHandler'], $html) ?? $html;
+        $html = preg_replace_callback('^(\s)(src|href)="(.*?)"^', [static::class, 'linkHandler'], $html) ?? $html;
         $html = preg_replace(array_keys($tokens), array_values($tokens), $html) ?? $html; // restore tokens
 
         return $html;
@@ -537,6 +591,9 @@ class Importer
     public static function linkHandler(array $matches): string
     {
         $url = trim($matches[3]);
+        if (!static::isTwigSafeUrl($url)) {
+            return $matches[0];
+        }
 
         return "{$matches[1]}{$matches[2]}=\"{{ url('{$url}') }}\"";
     }
@@ -549,7 +606,71 @@ class Importer
     public static function urlHandler(array $matches): string
     {
         $url = trim($matches[2], '"\'');
+        if (!static::isTwigSafeUrl($url)) {
+            return $matches[0];
+        }
 
         return "{$matches[1]}url({{ url('{$url}') }})";
+    }
+
+    /**
+     * URLs that can go into a Twig string ('...'): no quotes, braces, backslashes or spaces.
+     */
+    protected static function isTwigSafeUrl(string $url): bool
+    {
+        return $url !== '' && (bool) preg_match('#^[A-Za-z0-9_./:?&=%~+,;@!$*()\[\]\#-]+$#', $url);
+    }
+
+    /**
+     * A page folder name: letters, digits, '_' and '-' ("item" when nothing is left).
+     */
+    protected static function slug(string $name): string
+    {
+        $slug = trim((string) preg_replace('/[^a-z0-9_-]+/i', '-', $name), '-');
+
+        return $slug !== '' ? $slug : 'item';
+    }
+
+    /**
+     * The YAML files of a folder of the archive (not its subfolders), by name.
+     *
+     * @return string[]
+     */
+    protected function yamlFiles(string $folder): array
+    {
+        if (!is_dir($folder) || is_link($folder)) {
+            return [];
+        }
+
+        $files = [];
+        foreach ((array) scandir($folder) as $entry) {
+            $path = "{$folder}/{$entry}";
+            if (is_string($entry) && preg_match('/^[A-Za-z0-9_-]+\.yaml$/', $entry) && is_file($path) && !is_link($path)) {
+                $files[] = $path;
+            }
+        }
+        sort($files);
+
+        return $files;
+    }
+
+    /**
+     * A YAML file of the archive: a map (or nothing); anything else is refused.
+     *
+     * @return array<mixed>
+     */
+    protected function readYaml(string $file): array
+    {
+        try {
+            $data = Yaml::parse((string) file_get_contents($file));
+        } catch (\Exception $e) {
+            throw new \RuntimeException('Invalid export file.', 400);
+        }
+
+        if ($data !== null && !is_array($data)) {
+            throw new \RuntimeException('Invalid export file.', 400);
+        }
+
+        return $data ?? [];
     }
 }

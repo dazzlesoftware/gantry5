@@ -35,7 +35,7 @@ class Platform extends BasePlatform
     /** @var string */
     protected string $name = 'grav';
     /** @var array */
-    protected array $features = ['fontawesome' => false, 'outline_export' => true, 'outline_import' => true];
+    protected array $features = ['fontawesome' => false, 'outline_export' => true, 'outline_import' => true, 'outline_import_pages' => true];
 
     /**
      * Platform constructor.

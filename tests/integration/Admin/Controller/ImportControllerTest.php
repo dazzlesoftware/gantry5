@@ -58,6 +58,21 @@ final class ImportControllerTest extends IntegrationTestCase
         self::assertStringContainsString('name="file"', $html);
         self::assertStringContainsString('accept=".zip"', $html);
         self::assertStringNotContainsString('alert-success', $html);
+        self::assertStringNotContainsString('name="pages"', $html, 'The page conversion is a Grav option.');
+    }
+
+    public function testPlatformsThatConvertPagesOfferTheOption(): void
+    {
+        unset($this->genesis['platform']);
+        $this->genesis['platform'] = static fn ($c) => new class($c) extends Platform {
+            protected array $features = ['outline_import' => true, 'outline_import_pages' => true];
+        };
+
+        $html = $this->adminRequest('GET', 'import')->getContent();
+
+        self::assertMatchesRegularExpression('#<input type="checkbox" id="genesis-import-pages" name="pages" value="1"[^>]*>#', $html);
+        self::assertStringNotContainsString('id="genesis-import-pages" name="pages" value="1" checked', $html, 'Off unless chosen: it replaces all pages.');
+        self::assertStringContainsString('<label for="genesis-import-pages">Convert the Joomla menus and articles to pages</label>', $html);
     }
 
     /**

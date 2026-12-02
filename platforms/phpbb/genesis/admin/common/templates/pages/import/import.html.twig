@@ -18,6 +18,15 @@
             </h2>
             <div class="inner-params">
                 {% include 'forms/fields/input/file.html.twig' with { field: { name: 'file', type: 'input.file', label: 'Import File', accept: '.zip' }} %}
+                {% if genesis.platform.has('outline_import_pages') %}
+                <div class="settings-param input-checkbox">
+                    <span class="settings-param-title float-start"><label for="genesis-import-pages">{{ 'GENESIS_PLATFORM_IMPORT_PAGES'|trans }}</label></span>
+                    <div class="settings-param-field">
+                        <input type="checkbox" id="genesis-import-pages" name="pages" value="1" aria-describedby="genesis-import-pages-desc" data-genesis-import-pages>
+                        <p id="genesis-import-pages-desc" class="settings-param-desc">{{ 'GENESIS_PLATFORM_IMPORT_PAGES_DESC'|trans }}</p>
+                    </div>
+                </div>
+                {% endif %}
             </div>
             <div class="g-modal-actions">
                 <button class="button button-primary" type="submit">{{ 'GENESIS_PLATFORM_APPLY'|trans }}</button>

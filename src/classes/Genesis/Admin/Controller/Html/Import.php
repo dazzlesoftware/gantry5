@@ -138,7 +138,8 @@ class Import extends HtmlController
                 throw new \RuntimeException('Invalid export file.', 400);
             }
 
-            $importer = new Importer($folder);
+            // Grav: "pages" converts the menus and articles of a Joomla archive to pages.
+            $importer = new Importer($folder, ['pages' => (bool) $this->request->post->get('pages')]);
             $importer->all();
         } finally {
             // Also after a failed import: nothing of the archive stays in the cache.
@@ -151,8 +152,8 @@ class Import extends HtmlController
     }
 
     /**
-     * The platforms without an outline import (Joomla: its outlines are template styles in the
-     * database) answer 403 with a message; the administration does not link to the page there.
+     * The platforms without an outline import (the platform feature outline_import) answer 403
+     * with a message; the administration does not link to the page there.
      */
     protected function assertImportAvailable(): void
     {
