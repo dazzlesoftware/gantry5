@@ -84,6 +84,15 @@ if ($current) {
     }
 }
 
+// Environment per binary: a php.ini whose extensions fail to load ("Failed loading ...": e.g. an
+// Xdebug version the ini names but that is not installed) breaks the tests that run in a separate
+// process (the message ends up in their output). Run those binaries with a copy of their php.ini
+// without the failing lines (PHPRC; the child processes inherit it).
+$environments = [];
+foreach ($binaries as $version => $binary) {
+    $environments[$version] = $binary !== null ? php_environment($binary, $root) : null;
+}
+
 $phpunit = $root . '/tests/phpunit.phar';
 $results = [];
 foreach ($binaries as $version => $binary) {
@@ -100,13 +109,13 @@ foreach ($binaries as $version => $binary) {
 
         if ($suite === 'themes') {
             // One process per theme: compiled templates of all themes do not fit in one process.
-            [$summary, $exitCode] = run_themes($base, $phpunitArgs, $root);
+            [$summary, $exitCode] = run_themes($base, $phpunitArgs, $root, $environments[$version]);
             $results[] = [$version, $suite, $summary, $exitCode];
             continue;
         }
 
         $command = array_merge($base, $phpunitArgs);
-        $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes);
+        $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes, null, $environments[$version]);
         $summary = '';
         while (($line = fgets($pipes[1])) !== false) {
             echo $line;
@@ -134,14 +143,14 @@ exit($failed ? 1 : 0);
  *
  * @return array{string, int}
  */
-function run_themes(array $base, array $phpunitArgs, string $root): array
+function run_themes(array $base, array $phpunitArgs, string $root, ?array $environment): array
 {
     $totals = ['tests' => 0, 'assertions' => 0, 'failed' => []];
     // Themes with particles of their own (child themes have none).
     $themes = array_map(static fn (string $dir): string => basename(dirname($dir, 2)), glob($root . '/themes/*/common/particles', GLOB_ONLYDIR) ?: []);
     foreach ($themes as $theme) {
         $command = array_merge($base, ['--filter', '"' . $theme . '/'], $phpunitArgs);
-        $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes);
+        $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes, null, $environment);
         $output = (string) stream_get_contents($pipes[1]);
         fclose($pipes[1]);
         $exitCode = proc_close($process);
@@ -163,6 +172,49 @@ function run_themes(array $base, array $phpunitArgs, string $root): array
     }
 
     return [$summary, $totals['failed'] ? 1 : 0];
+}
+
+/**
+ * The environment to run a PHP binary with: null (inherit) unless its php.ini names extensions that
+ * fail to load; then PHPRC points to a copy of the ini without them (in tests/.sites, git-ignored).
+ *
+ * @return array<string, string>|null
+ */
+function php_environment(string $binary, string $root): ?array
+{
+    $process = proc_open([$binary, '-r', 'echo "INI:", php_ini_loaded_file();'], [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes);
+    $output = (string) stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    proc_close($process);
+
+    if (!preg_match_all('/Failed loading\s+(\S+)/i', $output, $failed) || !preg_match('/INI:(.+)$/m', $output, $ini) || !is_file(trim($ini[1]))) {
+        return null;
+    }
+
+    $failing = array_map(static fn (string $path): string => strtolower(str_replace('\\', '/', trim($path, "\"' :"))), $failed[1]);
+    $lines = file(trim($ini[1])) ?: [];
+    $kept = array_filter($lines, static function (string $line) use ($failing): bool {
+        if (!preg_match('/^\s*(zend_)?extension\s*=\s*"?([^"\r\n]+)"?/i', $line, $m)) {
+            return true;
+        }
+        $path = strtolower(str_replace('\\', '/', trim($m[2])));
+        foreach ($failing as $failed) {
+            if ($path === $failed || str_ends_with($failed, '/' . basename($path))) {
+                return false;
+            }
+        }
+
+        return true;
+    });
+
+    $dir = $root . '/tests/.sites/.php-ini/' . md5($binary);
+    if (!is_dir($dir)) {
+        mkdir($dir, 0777, true);
+    }
+    file_put_contents($dir . '/php.ini', implode('', $kept));
+    fwrite(STDERR, "Note: {$binary} fails to load " . implode(', ', $failed[1]) . " (php.ini: " . trim($ini[1]) . "); running it without that extension.\n");
+
+    return ['PHPRC' => $dir] + getenv();
 }
 
 function find_php(string $version): ?string
