@@ -95,6 +95,63 @@ final class MenuControllerTest extends IntegrationTestCase
         self::assertNotSame('', trim($this->adminJsonInline('menu/mainmenu/about', ['group' => '0'])));
     }
 
+    public function testTheEditorCanOpenASubmenuItemAndTheInlineMenuRoot(): void
+    {
+        // The editor opened at a second level item: its column group is shown.
+        $html = $this->adminRequest('GET', 'menu/mainmenu/about/team')->getContent();
+        self::assertStringContainsString('id="menu-editor"', $html);
+        self::assertStringContainsString('Team', $html);
+
+        // The inline root of the menu: the top level items.
+        $this->nextRequest();
+        $base = $this->adminJsonInline('menu/mainmenu');
+        self::assertStringContainsString('Home', $base);
+        self::assertStringContainsString('Contact', $base);
+        self::assertStringNotContainsString('id="menu-editor"', $base);
+    }
+
+    public function testChangingTheMenuNeedsTheMenuPermissions(): void
+    {
+        // Menu editors (menu.edit) may save the items but not change the menu settings.
+        $this->setPermissions(['menu.edit']);
+        $json = $this->adminJson('POST', 'menu/mainmenu', ['settings' => '{"title":"Edited"}']);
+        self::assertTrue($json['success']);
+
+        $this->nextRequest();
+        $this->setPermissions(['menu.edit']);
+        $this->assertAdminError(403, 'GET', 'menu/edit/mainmenu', [], 'html', 'Forbidden');
+        $this->nextRequest();
+        $this->setPermissions(['menu.edit']);
+        $this->assertAdminError(403, 'GET', 'menu/edit/mainmenu/about', [], 'html', 'Forbidden');
+
+        // Neither.
+        $this->nextRequest();
+        $this->setPermissions([]);
+        file_exists($this->menuFile()) && unlink($this->menuFile());
+        $this->assertAdminError(403, 'POST', 'menu/mainmenu', ['settings' => '{"title":"Denied"}'], 'json', 'Forbidden');
+        self::assertFileDoesNotExist($this->menuFile());
+    }
+
+    /**
+     * @param list<string> $allowed the menu permissions of the user
+     */
+    private function setPermissions(array $allowed): void
+    {
+        unset($this->genesis['platform']);
+        $this->genesis['platform'] = static fn ($c) => new class($c, $allowed) extends \Genesis\Framework\Platform {
+            /** @param list<string> $allowed */
+            public function __construct(\Pimple\Container $container, private array $allowed)
+            {
+                parent::__construct($container);
+            }
+
+            public function authorize(string $action, string|int|null $id = null): bool
+            {
+                return !str_starts_with($action, 'menu.') || in_array($action, $this->allowed, true);
+            }
+        };
+    }
+
     private function adminJsonInline(string $view, array $get = []): string
     {
         $json = $this->adminJson('GET', $view, [], $get + ['inline' => '1']);

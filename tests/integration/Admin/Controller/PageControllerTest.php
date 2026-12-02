@@ -193,6 +193,72 @@ final class PageControllerTest extends IntegrationTestCase
         self::assertArrayNotHasKey('inherit', $json['item']);
     }
 
+    /**
+     * Old layouts kept the atoms in an "atoms" section of the layout: the page settings show them
+     * and saving the head settings moves them out of the layout.
+     */
+    public function testAtomsOfOldLayoutsAreMovedToThePageSettings(): void
+    {
+        $this->siteFile('theme/config/default/layout.yaml', Yaml::dump([
+            'version' => 3,
+            'preset' => ['name' => 'test'],
+            'layout' => ['/header/' => [], '/atoms/' => [['analytics-4321']]],
+            'structure' => ['atoms' => ['type' => 'atoms']],
+            'content' => ['analytics-4321' => ['title' => 'Old Analytics', 'attributes' => ['ua' => ['code' => 'UA-OLD']]]],
+        ], 10));
+        $this->nextRequest();
+
+        $html = $this->adminRequest('GET', 'configurations/default/page')->getContent();
+        self::assertStringContainsString('UA-OLD', $html, 'The atoms of the layout are shown.');
+
+        $this->nextRequest();
+        $this->adminRequest('POST', 'configurations/default/page', ['page' => ['head' => ['atoms' => [['type' => 'analytics', 'title' => 'Old Analytics', 'attributes' => ['enabled' => '1', 'ua' => ['code' => 'UA-OLD']]]]]]]);
+
+        $layout = Yaml::parseFile("{$this->config}/default/layout.yaml");
+        self::assertArrayNotHasKey('/atoms/', $layout['layout'], 'The atoms were moved out of the layout.');
+        $head = Yaml::parseFile("{$this->config}/default/page/head.yaml");
+        self::assertSame('UA-OLD', $head['atoms'][0]['attributes']['ua']['code']);
+    }
+
+    public function testCollectionModalsOfThePageSettings(): void
+    {
+        $this->siteFile('theme/blueprints/page/sitelinks.yaml', Yaml::dump(['name' => 'Site Links', 'type' => 'global', 'form' => ['fields' => [
+            'links' => ['type' => 'collection.list', 'array' => true, 'label' => 'Links', 'value' => 'name', 'key' => 'name', 'ajax' => true, 'fields' => ['.name' => ['type' => 'input.text']]],
+            'group.items' => ['type' => 'collection.list', 'array' => true, 'label' => 'Grouped', 'value' => 'name', 'ajax' => true, 'fields' => ['.name' => ['type' => 'input.text']]],
+        ]]], 10));
+        $this->siteFile('theme/config/default/page/sitelinks.yaml', Yaml::dump(['links' => [['name' => 'Saved Link']], 'group' => ['items' => [['name' => 'Saved Grouped']]]], 10));
+        $this->nextRequest();
+
+        // An item of a collection with a key.
+        $html = $this->adminRequest('POST', 'configurations/default/page/sitelinks/links/0')->getContent();
+        self::assertStringContainsString('data-title-editable="Saved Link"', $html);
+
+        // A field with a dotted name.
+        $this->nextRequest();
+        $html = $this->adminRequest('POST', 'configurations/default/page/sitelinks/group/items/0')->getContent();
+        self::assertStringContainsString('data-title-editable="Saved Grouped"', $html);
+
+        // The whole collection, with the trailing slash of the URL.
+        $this->nextRequest();
+        unset($this->genesis['request']);
+        $this->genesis['request'] = new \Genesis\Tests\Integration\Support\AdminRequest('POST');
+        $controller = new \Genesis\Admin\Controller\Html\Configurations\Page($this->genesis);
+        $controller->setParams(['outline' => 'default', 'ajax' => false, 'location' => 'configurations/page']);
+        $html = (string) $controller->formfield('sitelinks', 'links', '');
+        self::assertStringContainsString('view=configurations/default/page/sitelinks/links/validate&amp;', $html);
+        self::assertStringContainsString('data-collection-key="data[0][name]"', $html, 'The saved item.');
+    }
+
+    public function testTheAtomModalReadsThePostedFields(): void
+    {
+        // Without the JSON "data" field: the posted fields are the atom.
+        $json = $this->adminJson('POST', 'configurations/default/page/atoms/analytics', ['id' => 'analytics-2', 'title' => 'Posted <Analytics>', 'attributes' => ['ua' => ['code' => 'UA-POSTED']]]);
+
+        self::assertTrue($json['success']);
+        self::assertSame('UA-POSTED', (new FormSubmission($json['html']))->pairs()['particles[analytics][ua][code]'] ?? null);
+        self::assertStringNotContainsString('Posted <Analytics>', $json['html']);
+    }
+
     public function testThePageSettingsCannotBeDeleted(): void
     {
         // The outline pages accept no DELETE requests (Configurations has no DELETE route).

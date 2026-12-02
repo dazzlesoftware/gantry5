@@ -191,22 +191,7 @@ class Styles extends HtmlController
             $this->undefined();
         }
 
-        $warnings = $this->compileSettings();
-
-        if ($warnings) {
-            $title = isset($warnings['__TITLE__']) ? $warnings['__TITLE__'] : 'CSS Compiled With Warnings';
-            unset($warnings['__TITLE__']);
-            $this->params += ['warnings' => $warnings];
-            return new JsonResponse(
-                [
-                    'html'    => $this->render('@genesis-admin/layouts/css-warnings.html.twig', $this->params),
-                    'warning' => true,
-                    'title'   => $title,
-                ]
-            );
-        }
-
-        return new JsonResponse(['html' => 'The CSS was successfully compiled', 'title' => 'CSS Compiled']);
+        return $this->compiledResponse($this->compileSettings());
     }
 
     /**
@@ -265,13 +250,27 @@ class Styles extends HtmlController
             return $id ? $this->display($id) : $this->index();
         }
 
+        return $this->compiledResponse($warnings);
+    }
+
+    /**
+     * The result of compiling the CSS: the compiler warnings by outline, with the title the
+     * compiler gave them (__TITLE__) or the default one.
+     *
+     * @param array $warnings
+     * @return JsonResponse
+     */
+    protected function compiledResponse(array $warnings): JsonResponse
+    {
         if ($warnings) {
+            $title = $warnings['__TITLE__'] ?? 'CSS Compiled With Warnings';
+            unset($warnings['__TITLE__']);
             $this->params += ['warnings' => $warnings];
             return new JsonResponse(
                 [
                     'html'    => $this->render('@genesis-admin/layouts/css-warnings.html.twig', $this->params),
                     'warning' => true,
-                    'title'   => 'CSS Compiled With Warnings',
+                    'title'   => $title,
                 ]
             );
         }

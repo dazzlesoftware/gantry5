@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Genesis\Tests\Integration\Admin\Controller;
 
 use Genesis\Admin\Events\StylesEvent;
+use Genesis\Component\Stylesheet\ScssCompiler;
 use Genesis\Tests\Integration\Fields\Support\FormSubmission;
 use Genesis\Tests\Integration\Support\DrivesAdmin;
 use Genesis\Tests\Integration\Support\IntegrationTestCase;
@@ -228,11 +229,107 @@ final class StylesControllerTest extends IntegrationTestCase
         self::assertStringContainsString('#f52d2d', $html);
     }
 
+    public function testCompilerWarningsOfASave(): void
+    {
+        $this->siteFile('theme/scss/test.scss', "@warn \"Deprecated variable\";\n.accent-1 { color: \$accent-color-1; }\n");
+        $this->nextRequest();
+
+        $json = $this->adminJson('POST', 'configurations/default/styles', ['styles' => ['accent' => ['color-1' => '#abcdef']]]);
+
+        self::assertTrue($json['success']);
+        self::assertTrue($json['warning']);
+        self::assertSame('CSS Compiled With Warnings', $json['title']);
+        self::assertStringContainsString('Outline: default', $json['html']);
+        self::assertStringContainsString('Deprecated variable', $json['html']);
+        self::assertMatchesRegularExpression('/color:\s*#abcdef/', $this->compiledCss('test'), 'Compiled despite the warning.');
+    }
+
+    /**
+     * A theme's compiler can give the title of the warnings (__TITLE__).
+     *
+     * Regression: saving the styles ignored the title and showed it as the warnings of an
+     * outline named "__TITLE__" (only compiling the CSS used it).
+     */
+    public function testTheCompilerCanGiveTheTitleOfTheWarnings(): void
+    {
+        $this->useTitledCompiler();
+
+        $json = $this->adminJson('POST', 'configurations/default/styles/compile');
+        self::assertTrue($json['warning']);
+        self::assertSame('Fonts Not Found', $json['title']);
+        self::assertStringContainsString('The font Roboto was not found', $json['html']);
+        self::assertStringNotContainsString('__TITLE__', $json['html']);
+
+        $this->nextRequest();
+        $json = $this->adminJson('POST', 'configurations/blog/styles', ['styles' => ['accent' => ['color-1' => '#abcdef']]]);
+        self::assertTrue($json['warning']);
+        self::assertSame('Fonts Not Found', $json['title']);
+        self::assertStringContainsString('Outline: blog', $json['html']);
+        self::assertStringNotContainsString('__TITLE__', $json['html']);
+    }
+
+    public function testOneFieldOfAStyleBlock(): void
+    {
+        $this->siteFile('theme/blueprints/styles/links.yaml', Yaml::dump(['name' => 'Links', 'type' => 'block', 'form' => ['fields' => [
+            'items' => ['type' => 'collection.list', 'array' => true, 'label' => 'Items', 'value' => 'name', 'key' => 'name', 'fields' => [
+                '.name' => ['type' => 'input.text', 'label' => 'Link Name'],
+            ]],
+            'group.list' => ['type' => 'collection.list', 'array' => true, 'label' => 'Grouped', 'value' => 'name', 'fields' => [
+                '.name' => ['type' => 'input.text', 'label' => 'Grouped Name'],
+            ]],
+        ]]], 10));
+        $this->siteFile('theme/config/default/styles.yaml', Yaml::dump(['links' => ['items' => [['name' => 'Saved <Link>']]]], 10));
+        $this->nextRequest();
+
+        // One item of the collection: its fields, with the saved values.
+        $html = $this->adminRequest('GET', 'configurations/default/styles/blocks/links/items/0')->getContent();
+        self::assertStringContainsString('Link Name', $html);
+        self::assertStringContainsString('Saved &lt;Link&gt;', $html);
+        self::assertStringContainsString('configurations/default/styles/blocks/links', $html, 'Back to the block.');
+        self::assertStringContainsString('name', $html, 'The key of the collection.');
+
+        // The whole collection, in an outline: the inherited items.
+        $this->nextRequest('blog');
+        $html = $this->adminRequest('GET', 'configurations/blog/styles/blocks/links/items')->getContent();
+        self::assertStringContainsString('data-genesis-collections', $html);
+        self::assertStringContainsString('data-collection-key="[0][name]"', $html);
+        self::assertStringContainsString('view=configurations/blog/styles/blocks/links&amp;', $html, 'Back to the block.');
+
+        // A field with a dotted name: back to its parent.
+        $this->nextRequest();
+        $html = $this->adminRequest('GET', 'configurations/default/styles/blocks/links/group/list')->getContent();
+        self::assertStringContainsString('configurations/default/styles/blocks/links/group', $html);
+
+        $this->nextRequest();
+        $this->assertAdminError(404, 'GET', 'configurations/default/styles/blocks/links/missing');
+    }
+
+    public function testSavingTheBaseOutlineRemovesTheSourceMapsOfTheOtherOutlines(): void
+    {
+        $css = $this->siteFile('media/css-compiled/test_blog.css', '.x{}');
+        $map = $this->siteFile('media/css-compiled/test_blog.css.map', '{}');
+        $other = $this->siteFile('media/css-compiled/test.css.map', '{}');
+
+        $this->adminJson('POST', 'configurations/default/styles', ['styles' => ['accent' => ['color-1' => '#222222']]]);
+
+        self::assertFileDoesNotExist($css);
+        self::assertFileDoesNotExist($map);
+        self::assertFileExists($other, 'The base outline is compiled now.');
+    }
+
     public function testListAndRootActionsAreForbidden(): void
     {
         $this->assertAdminError(403, 'POST', 'configurations/default/styles/blocks');
         $this->nextRequest();
         $this->assertAdminError(404, 'GET', 'configurations/default/styles/blocks');
+    }
+
+    private function useTitledCompiler(): void
+    {
+        $theme = Yaml::parseFile($this->site . '/themes/test/genesis/theme.yaml');
+        $theme['configuration']['css']['compiler'] = TitledWarningsCompiler::class;
+        $this->siteFile('themes/test/genesis/theme.yaml', Yaml::dump($theme, 10));
+        $this->nextRequest();
     }
 
     private function compiledCss(string $file): string
@@ -241,5 +338,16 @@ final class StylesControllerTest extends IntegrationTestCase
         self::assertFileExists($path);
 
         return (string) file_get_contents($path);
+    }
+}
+
+/**
+ * A theme compiler that reports missing fonts with its own title for the warnings.
+ */
+final class TitledWarningsCompiler extends ScssCompiler
+{
+    public function getWarnings(): array
+    {
+        return ['__TITLE__' => 'Fonts Not Found', 'fonts' => ['The font Roboto was not found']] + parent::getWarnings();
     }
 }

@@ -176,6 +176,53 @@ final class SettingsControllerTest extends IntegrationTestCase
         $this->assertAdminError(404, 'POST', 'configurations/default/settings/particles/social/missing');
     }
 
+    public function testCollectionModals(): void
+    {
+        $this->siteFile('theme/particles/linklist.yaml', Yaml::dump(['name' => 'Link List', 'type' => 'particle', 'form' => ['fields' => [
+            'enabled' => ['type' => 'input.checkbox', 'label' => 'Enabled', 'default' => true],
+            'links' => ['type' => 'collection.list', 'array' => true, 'label' => 'Links', 'value' => 'name', 'key' => 'name', 'ajax' => true, 'fields' => [
+                '.name' => ['type' => 'input.text', 'label' => 'Link Name'],
+            ]],
+            'group.items' => ['type' => 'collection.list', 'array' => true, 'label' => 'Grouped Items', 'value' => 'name', 'ajax' => true, 'fields' => [
+                '.name' => ['type' => 'input.text', 'label' => 'Grouped Name'],
+            ]],
+        ]]], 10));
+        $this->siteFile('theme/config/default/particles/linklist.yaml', Yaml::dump(['links' => [['name' => 'Saved Link']], 'group' => ['items' => [['name' => 'Saved Grouped']]]], 10));
+        $this->nextRequest();
+
+        // One item of a collection with a key: its title (the "name" field) is editable.
+        $html = $this->adminRequest('POST', 'configurations/default/settings/particles/linklist/links/0')->getContent();
+        self::assertStringContainsString('data-title-editable="Saved Link"', $html);
+        self::assertStringContainsString('configurations/default/settings/particles/linklist/links/0/validate', $html);
+
+        // A field with a dotted name: back to its parent.
+        $this->nextRequest();
+        $html = $this->adminRequest('POST', 'configurations/default/settings/particles/linklist/group/items/0')->getContent();
+        self::assertStringContainsString('Saved Grouped', $html);
+
+        // The whole collection; the platform routers may pass the trailing slash of the URL.
+        $this->nextRequest();
+        unset($this->genesis['request']);
+        $this->genesis['request'] = new \Genesis\Tests\Integration\Support\AdminRequest('POST');
+        $controller = new \Genesis\Admin\Controller\Html\Configurations\Settings($this->genesis);
+        $controller->setParams(['outline' => 'default', 'ajax' => false, 'location' => 'configurations/settings']);
+        $html = (string) $controller->formfield('linklist', 'links', '');
+        self::assertStringContainsString('view=configurations/default/settings/particles/linklist/links/validate&amp;', $html);
+        self::assertStringContainsString('data-collection-key="data[0][name]"', $html, 'The saved item.');
+    }
+
+    public function testSavingAnEmptyParticleRemovesItsFile(): void
+    {
+        $file = $this->siteFile('theme/config/default/particles/copyright.yaml', Yaml::dump(['owner' => 'Saved Owner']));
+        $this->nextRequest();
+
+        // A particle without values (all inherited) has no file.
+        $this->adminRequest('POST', 'configurations/default/settings', ['particles' => ['copyright' => '', 'logo' => ''], '_end' => '1']);
+
+        self::assertFileDoesNotExist($file);
+        self::assertFileDoesNotExist("{$this->config}/default/particles/logo.yaml");
+    }
+
     public function testListAndRootActionsAreForbidden(): void
     {
         $this->assertAdminError(403, 'POST', 'configurations/default/settings/particles', ['_end' => '1']);

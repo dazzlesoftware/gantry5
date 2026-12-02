@@ -356,6 +356,83 @@ final class LayoutControllerTest extends IntegrationTestCase
         self::assertStringContainsString('inherit[outline]', $html, 'The particle can inherit from the base outline.');
     }
 
+    public function testTheModalOfANewItem(): void
+    {
+        // A particle just dropped into the layout manager is not in the saved layout yet.
+        $html = $this->adminRequest('POST', 'configurations/default/layout/particle/logo-0000', ['subtype' => 'logo', 'title' => 'New Logo'])->getContent();
+
+        $xpath = $this->xpath($html);
+        self::assertGreaterThan(0, $xpath->query("//*[contains(@name, 'particles[logo]')]")->length, 'The logo settings form.');
+        self::assertStringContainsString('New Logo', $html);
+    }
+
+    public function testTheParticleModalShowsThePostedBlockSettings(): void
+    {
+        $id = $this->firstId('logo');
+        $html = $this->adminRequest('POST', "configurations/default/layout/particle/{$id}", [
+            'subtype' => 'logo',
+            'block' => ['class' => 'posted-block-class'],
+        ])->getContent();
+
+        self::assertStringContainsString('posted-block-class', $html);
+    }
+
+    /**
+     * The inheritance tab of the settings modals: what the item can inherit, or why it cannot.
+     */
+    public function testTheInheritanceTabOfTheSettingsModals(): void
+    {
+        $preset = $this->adminJson('POST', 'configurations/default/layout/preset/home');
+        $this->nextRequest('default', 'nectarion');
+        $this->adminRequest('POST', 'configurations/default/layout', ['layout' => $preset['data'], 'preset' => $preset['preset']], 'json');
+
+        // "blog" inherits everything from the base outline.
+        $this->createOutline('Blog');
+        $this->nextRequest('default', 'nectarion');
+        $switched = $this->adminJson('POST', 'configurations/blog/layout/switch/default', ['inherit' => '1']);
+        $this->nextRequest('default', 'nectarion');
+        $this->adminRequest('POST', 'configurations/blog/layout', ['layout' => $switched['data'], 'preset' => $switched['preset']], 'json');
+
+        // The base outline: its section is inherited by "blog".
+        $this->nextRequest('default', 'nectarion');
+        $section = $this->firstId('section');
+        $this->nextRequest('default', 'nectarion');
+        $html = $this->adminRequest('POST', "configurations/default/layout/section/{$section}", ['title' => 'Header'])->getContent();
+        self::assertStringContainsString('This section has been inherited by the following Outlines:', $html);
+        self::assertStringContainsString('<li>Blog</li>', $html);
+
+        // "shop" has the sections of the base outline (another preset): a section without block
+        // can inherit them, without the block option.
+        $this->createOutline('Shop');
+        $this->nextRequest('default', 'nectarion');
+        $html = $this->adminRequest('POST', "configurations/shop/layout/section/{$section}", ['title' => 'Header'])->getContent();
+        self::assertStringContainsString('inherit[outline]', $html);
+        self::assertStringNotContainsString('inherit[include][block]', $html);
+        self::assertStringNotContainsString('value="block"', $html);
+
+        // "soon" has a particle that no other outline has: nothing to inherit.
+        $this->createOutline('Soon', 'coming_soon');
+        $this->nextRequest('default', 'nectarion');
+        $html = $this->adminRequest('POST', 'configurations/soon/layout/particle/simplecounter-7630', ['subtype' => 'simplecounter'])->getContent();
+        self::assertStringContainsString('This item does not exist in any other Outline and cannot be inherited because of that.', $html);
+        self::assertStringNotContainsString('inherit[outline]', $html);
+    }
+
+    public function testValidateWithInheritedChildren(): void
+    {
+        $layout = \Genesis\Component\Layout\Layout::instance('default');
+        $section = $this->ids(json_decode($layout->prepareColumns()->toJson(), true), 'section')[0];
+        $this->nextRequest('default', 'nectarion');
+
+        // Inherit mode: the children of the section the outline inherits are sent with the item.
+        $json = $this->adminJson('POST', 'configurations/default/layout/particles/section/validate', [
+            'block' => ['class' => 'x'],
+            'inherit' => ['outline' => 'default', 'include' => 'attributes,block,children', 'section' => $section, 'mode' => 'inherit'],
+        ]);
+        self::assertSame(['outline' => 'default', 'include' => ['attributes', 'block', 'children'], 'section' => $section], $json['data']['inherit']);
+        self::assertNotEmpty($json['data']['children']);
+    }
+
     public function testAtomsHaveNoLayoutModal(): void
     {
         self::assertSame('', $this->adminRequest('POST', 'configurations/default/layout/atom/analytics-1')->getContent());
@@ -363,10 +440,10 @@ final class LayoutControllerTest extends IntegrationTestCase
 
     // ---------------------------------------------------------------------------------
 
-    private function createOutline(string $title): void
+    private function createOutline(string $title, string $preset = 'home'): void
     {
         $this->nextRequest('default', 'nectarion');
-        $this->adminJson('POST', 'configurations/create/new', ['title' => $title, 'preset' => 'home']);
+        $this->adminJson('POST', 'configurations/create/new', ['title' => $title, 'preset' => $preset]);
     }
 
     private function firstId(string $typeOrSubtype, string $outline = 'default'): string

@@ -261,6 +261,13 @@ final class PositionsControllerTest extends IntegrationTestCase
         self::assertSame('none', $json['item']['assignments'], 'No assignments: the module is shown nowhere.');
         self::assertStringContainsString('Valid &lt;Title&gt;', $json['html']);
 
+        // Assigned to every page: the short form; other assignments are kept.
+        foreach ([[['page' => ['1']], 'all'], [['page' => ['1'], 'language' => [['en' => '1', 'fr' => '0']]], ['page' => [true], 'language' => [['en' => true]]]]] as [$posted, $saved]) {
+            $this->request();
+            $json = $this->adminJson('POST', 'positions/header/edit/particle/copyright', ['id' => 'copyright', 'assignments' => $posted, '_end' => '1']);
+            self::assertSame($saved, $json['item']['assignments']);
+        }
+
         // Too many inputs for max_input_vars: the request is cut and refused.
         $this->request();
         $this->assertAdminError(400, 'POST', 'positions/header/edit/particle/copyright', ['title' => 'x'], 'json', 'max_input_vars');

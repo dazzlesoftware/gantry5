@@ -41,7 +41,9 @@ class Export extends HtmlController
         $exported = $exporter->all();
 
         $zipname = $exported['export']['theme']['name'] . '-export.zip';
-        $tmpname = tempnam(sys_get_temp_dir(), 'zip') . '.zip';
+        // tempnam() creates the (empty) file: the zip file is written next to it.
+        $tmpfile = (string) tempnam(sys_get_temp_dir(), 'zip');
+        $tmpname = $tmpfile . '.zip';
 
         $zip = new \ZipArchive();
         $zip->open($tmpname, \ZipArchive::CREATE);
@@ -126,6 +128,9 @@ class Export extends HtmlController
 
         readfile($tmpname);
         unlink($tmpname);
+        if (is_file($tmpfile)) {
+            unlink($tmpfile);
+        }
 
         exit;
     }

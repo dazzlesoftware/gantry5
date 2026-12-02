@@ -258,6 +258,51 @@ final class ConfigurationsControllerTest extends IntegrationTestCase
         $this->assertAdminError(405, 'DELETE', 'configurations/default', [], 'json');
     }
 
+    /**
+     * @return array<string, array{string, string, array<string, string>}>
+     */
+    public static function outlineActions(): array
+    {
+        return [
+            'create form' => ['outline.create', 'configurations/create', []],
+            'create' => ['outline.create', 'configurations/create/new', ['title' => 'Denied', 'preset' => 'home']],
+            'create from an outline' => ['outline.create', 'configurations/create/new', ['from' => 'outline', 'outline' => 'keep', 'title' => 'Denied']],
+            'duplicate form' => ['outline.create', 'configurations/keep/duplicate', []],
+            'duplicate' => ['outline.create', 'configurations/keep/duplicate/new', ['title' => 'Denied']],
+            'rename' => ['outline.rename', 'configurations/keep/rename', ['title' => 'Denied']],
+            'delete' => ['outline.delete', 'configurations/keep/delete/confirm', []],
+        ];
+    }
+
+    /**
+     * @dataProvider outlineActions
+     * @param array<string, string> $post
+     */
+    public function testOutlineActionsNeedTheirPermission(string $permission, string $view, array $post): void
+    {
+        $this->adminJson('POST', 'configurations/create/new', ['title' => 'Keep', 'preset' => 'home']);
+        $this->nextRequest('default', 'nectarion');
+
+        unset($this->genesis['platform']);
+        $this->genesis['platform'] = static fn ($c) => new class($c, $permission) extends \Genesis\Framework\Platform {
+            public function __construct(\Pimple\Container $container, private string $denied)
+            {
+                parent::__construct($container);
+            }
+
+            public function authorize(string $action, string|int|null $id = null): bool
+            {
+                return $action !== $this->denied;
+            }
+        };
+
+        $this->assertAdminError(403, 'POST', $view, $post, 'json', 'Forbidden');
+
+        $outlines = array_values(array_filter((array) scandir($this->config), static fn ($name) => !in_array($name, ['.', '..'], true)));
+        sort($outlines);
+        self::assertSame(['default', 'keep'], $outlines, 'No outline was created, renamed or deleted.');
+    }
+
     private function xpath(string $html): \DOMXPath
     {
         $document = new \DOMDocument();

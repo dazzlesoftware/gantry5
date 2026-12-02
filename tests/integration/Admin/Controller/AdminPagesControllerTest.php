@@ -66,6 +66,20 @@ final class AdminPagesControllerTest extends IntegrationTestCase
         self::assertSame(['home' => true], $saved['page'][0] ?? null, 'Only enabled assignments are saved.');
     }
 
+    public function testSavingAssignmentsNeedsThePermission(): void
+    {
+        unset($this->genesis['platform']);
+        $this->genesis['platform'] = static fn ($c) => new class($c) extends \Genesis\Framework\Platform {
+            public function authorize(string $action, string|int|null $id = null): bool
+            {
+                return $action !== 'outline.assign';
+            }
+        };
+
+        $this->assertAdminError(403, 'POST', 'configurations/blog/assignments', ['assignments' => ['page' => [['home' => '1']]], '_end' => '1'], 'html', 'Forbidden');
+        self::assertFileDoesNotExist($this->site . '/theme/config/blog/assignments.yaml');
+    }
+
     public function testIncompleteAssignmentsAreRejected(): void
     {
         $e = $this->assertAdminError(400, 'POST', 'configurations/blog/assignments', ['assignments' => ['page' => [['home' => '1']]]]);
