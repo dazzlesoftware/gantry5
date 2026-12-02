@@ -100,6 +100,15 @@ final class MultipleInstanceThemeParticlesTest extends IntegrationTestCase
                     self::assertSame(1, $xpath->query("//*[@id='{$id}-morph-shape']")->length, "{$id}: morph shape id.");
                 }
             }
+
+            // Each menu opens on its own: the open state (show-menu) is set on the menu and its
+            // overlay, not on the page, and the stylesheet only reads it from the menu itself.
+            $script = (string) file_get_contents(GENESIS_ROOT . '/themes/kovana/common/js/slidingmenu.init.js');
+            self::assertStringNotContainsString('document.body.classList', $script, 'slidingmenu.init.js keeps the open state on the page body.');
+            self::assertStringContainsString("container.classList.toggle('show-menu'", $script);
+            $stylesheet = (string) file_get_contents(GENESIS_ROOT . '/themes/kovana/common/scss/kovana/particles/_slidingmenu.scss');
+            self::assertDoesNotMatchRegularExpression('/\.show-menu\s+&/', $stylesheet, '_slidingmenu.scss reads the open state from an ancestor of the menu.');
+            self::assertGreaterThan(10, preg_match_all('/&(\.menu-wrap)?\.show-menu\b/', $stylesheet));
         }
 
         // The stylesheet / script no longer selects the fixed ids.

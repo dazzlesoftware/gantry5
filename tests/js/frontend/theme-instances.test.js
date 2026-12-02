@@ -75,22 +75,53 @@ describe('slidingmenu.init.js (kovana slidingmenu)', () => {
         expect(second.parentElement).toBe(document.body);
         expect(content.querySelectorAll(':scope > .slidingmenu-overlay')).toHaveLength(2);
 
-        document.getElementById('slidingmenu-2-open-button').click();
-        expect(document.body.classList.contains('show-menu')).toBe(true);
-        document.getElementById('slidingmenu-2-close-button').click();
-        expect(document.body.classList.contains('show-menu')).toBe(false);
+        const firstOverlay = content.querySelectorAll(':scope > .slidingmenu-overlay')[1];
+        const secondOverlay = content.querySelectorAll(':scope > .slidingmenu-overlay')[0];
+        const open = (menu) => menu.classList.contains('show-menu');
+        const button = (id) => document.getElementById(id);
 
-        document.getElementById('slidingmenu-1-open-button').click();
-        expect(document.body.classList.contains('show-menu')).toBe(true);
+        // Each button opens and closes its own menu and overlay only; the page itself is not marked.
+        button('slidingmenu-2-open-button').click();
+        expect(open(second)).toBe(true);
+        expect(secondOverlay.classList.contains('show-menu')).toBe(true);
+        expect(open(first)).toBe(false);
+        expect(firstOverlay.classList.contains('show-menu')).toBe(false);
+        expect(document.body.classList.contains('show-menu')).toBe(false);
+        expect(button('slidingmenu-2-open-button').getAttribute('aria-expanded')).toBe('true');
+        expect(button('slidingmenu-1-open-button').getAttribute('aria-expanded')).toBe('false');
+        button('slidingmenu-2-close-button').click();
+        expect(open(second)).toBe(false);
+        expect(secondOverlay.classList.contains('show-menu')).toBe(false);
+        expect(button('slidingmenu-2-open-button').getAttribute('aria-expanded')).toBe('false');
+
+        button('slidingmenu-1-open-button').click();
+        expect(open(first)).toBe(true);
+        expect(open(second)).toBe(false);
         // A click inside a menu keeps it open; a click on the content closes it (once).
         first.querySelector('a').click();
-        expect(document.body.classList.contains('show-menu')).toBe(true);
+        expect(open(first)).toBe(true);
         content.querySelector('.text').click();
-        expect(document.body.classList.contains('show-menu')).toBe(false);
+        expect(open(first)).toBe(false);
+        expect(firstOverlay.classList.contains('show-menu')).toBe(false);
 
-        document.getElementById('slidingmenu-1-open-button').click();
-        content.querySelector('.slidingmenu-overlay').click();
-        expect(document.body.classList.contains('show-menu')).toBe(false);
+        // A menu's overlay closes that menu and leaves another open one alone.
+        button('slidingmenu-1-open-button').click();
+        button('slidingmenu-2-open-button').click();
+        expect(open(first)).toBe(true);
+        expect(open(second)).toBe(true);
+        firstOverlay.click();
+        expect(open(first)).toBe(false);
+        expect(open(second)).toBe(true);
+        // The second menu's close button closes it without touching the first.
+        button('slidingmenu-1-open-button').click();
+        button('slidingmenu-2-close-button').click();
+        expect(open(first)).toBe(true);
+        expect(open(second)).toBe(false);
+        // A content click closes every open menu.
+        button('slidingmenu-2-open-button').click();
+        content.querySelector('.text').click();
+        expect(open(first)).toBe(false);
+        expect(open(second)).toBe(false);
     });
 
     it('does nothing without the page content wrapper or menus', async () => {
@@ -99,6 +130,6 @@ describe('slidingmenu.init.js (kovana slidingmenu)', () => {
         await import('../../../themes/kovana/common/js/slidingmenu.init.js');
         document.dispatchEvent(new Event('DOMContentLoaded'));
         document.querySelector('.text').click();
-        expect(document.body.classList.contains('show-menu')).toBe(false);
+        expect(document.querySelectorAll('.show-menu')).toHaveLength(0);
     });
 });

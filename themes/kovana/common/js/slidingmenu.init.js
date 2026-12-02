@@ -2,37 +2,56 @@ document.addEventListener('DOMContentLoaded', function () {
     let content = document.querySelector('#g-page-surround');
     if (!content) return;
 
-    let containers = [];
+    // Every sliding menu on the page keeps its own state: the open menu and its overlay carry the
+    // show-menu class, so opening one menu leaves the others closed.
+    let menus = [];
 
-    function toggleMenu(event) {
-        if (event) event.stopPropagation();
-        document.body.classList.toggle('show-menu');
+    function setOpen(menu, open) {
+        menu.container.classList.toggle('show-menu', open);
+        if (menu.overlay) menu.overlay.classList.toggle('show-menu', open);
+        menu.openButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function isOpen(menu) {
+        return menu.container.classList.contains('show-menu');
     }
 
     // Every sliding menu particle on the page: its open button names its menu (data-slidingmenu-open).
     document.querySelectorAll('[data-slidingmenu-open]').forEach(function (openButton) {
         let container = document.getElementById(openButton.getAttribute('data-slidingmenu-open'));
-        if (!container || containers.indexOf(container) !== -1) return;
-        containers.push(container);
+        if (!container) return;
+        for (let i = 0; i < menus.length; i++) {
+            if (menus[i].container === container) return;
+        }
 
         let closeButton = container.querySelector('.close-button');
         document.body.prepend(container);
         let overlay = container.querySelector('.slidingmenu-overlay');
         if (overlay) content.prepend(overlay);
 
-        openButton.addEventListener('click', toggleMenu);
-        if (closeButton) closeButton.addEventListener('click', toggleMenu);
-        if (overlay) overlay.addEventListener('click', toggleMenu);
+        let menu = { container: container, overlay: overlay, openButton: openButton };
+        menus.push(menu);
+        openButton.setAttribute('aria-expanded', 'false');
+
+        function toggle(event) {
+            if (event) event.stopPropagation();
+            setOpen(menu, !isOpen(menu));
+        }
+
+        openButton.addEventListener('click', toggle);
+        if (closeButton) closeButton.addEventListener('click', toggle);
+        if (overlay) overlay.addEventListener('click', toggle);
     });
 
-    if (!containers.length) return;
+    if (!menus.length) return;
 
-    // One handler for the page: clicking the content closes the open menu.
+    // One handler for the page: clicking the content outside the menus closes the open menus.
     content.addEventListener('click', function (event) {
-        if (!document.body.classList.contains('show-menu')) return;
-        for (let i = 0; i < containers.length; i++) {
-            if (containers[i].contains(event.target)) return;
+        for (let i = 0; i < menus.length; i++) {
+            if (menus[i].container.contains(event.target)) return;
         }
-        toggleMenu();
+        menus.forEach(function (menu) {
+            if (isOpen(menu)) setOpen(menu, false);
+        });
     });
 });
