@@ -54,7 +54,8 @@ class Functions
         $compiler->registerFunction('get-font-family', [$this, 'libGetFontFamily'], ['family']);
         $compiler->registerFunction('get-local-fonts', [$this, 'libGetLocalFonts'], ['list...']);
         $compiler->registerFunction('get-local-font-weights', [$this, 'libGetLocalFontWeights'], ['font']);
-        $compiler->registerFunction('get-local-font-url', [$this, 'libGetLocalFontUrl'], ['font', 'weight']);
+        // The weight is optional (400), as documented: it was a required argument.
+        $compiler->registerFunction('get-local-font-url', [$this, 'libGetLocalFontUrl'], ['font', 'weight: 400']);
 
         foreach ($this->userFunctions as $name => $userFunction) {
             $compiler->registerFunction($name, $userFunction[0], $userFunction[1]);
@@ -68,6 +69,9 @@ class Functions
      */
     public function registerFunction(string $name, callable $func, ?array $prototype = null): void
     {
+        // scssphp 2 needs an argument declaration (null failed with a TypeError): without one,
+        // the function takes any arguments, given to the callback as one argument list.
+        $prototype ??= ['args...'];
         $this->userFunctions[$name] = [$func, $prototype];
 
         if ($this->compiler) {
@@ -325,9 +329,9 @@ class Functions
         array_walk($list, static function (mixed &$val): void {
             $val = trim($val, "'\" \t\n\r\0\x0B");
         });
-        array_filter($list);
-
-        return $list;
+        // Without the empty names of a trailing or double comma (the result was not used: they
+        // became "" in the font list).
+        return array_values(array_filter($list, static fn (string $val): bool => $val !== ''));
     }
 
     /**

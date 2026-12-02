@@ -143,6 +143,10 @@ class ScssCompiler extends CssCompiler
 
         if ($file->locked() === false) {
             // File was already locked by another process, lets avoid compiling the same file twice.
+            // Close the file (free() alone kept it open when it was not locked).
+            $file->unlock();
+            $file->free();
+
             return false;
         }
 

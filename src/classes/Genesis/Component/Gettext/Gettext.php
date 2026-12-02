@@ -45,6 +45,10 @@ class Gettext
     {
         $this->str = $string;
         $this->len = strlen($string);
+        // Each file is read from its start, and its magic number in the default byte order: a
+        // second file was read from where the previous one ended.
+        $this->pos = 0;
+        $this->endian = 'V';
 
         $magic = $this->readInt() & 0xffffffff;
 
@@ -67,19 +71,36 @@ class Gettext
         // Offset of translation table.
         $translations = $this->readInt();
 
+        // A truncated file is an error (it failed with a TypeError or undefined offsets).
+        $truncated = 'Invalid Gettext file (.mo): the file is truncated';
+        if ($total === false || $originals === false || $translations === false) {
+            throw new \Exception($truncated);
+        }
+
         $this->seek($originals);
         $table_originals = $this->readIntArray($total * 2);
         $this->seek($translations);
         $table_translations = $this->readIntArray($total * 2);
+        if (count($table_originals) !== $total * 2 || count($table_translations) !== $total * 2) {
+            throw new \Exception($truncated);
+        }
 
         $items = [];
         for ($i = 0; $i < $total; $i++) {
             $this->seek($table_originals[$i * 2 + 2]);
             $original = $this->read($table_originals[$i * 2 + 1]);
+            if ($original === false) {
+                throw new \Exception($truncated);
+            }
 
-            if ($original) {
+            // The empty original is the header of the file. ("0" is a translation.)
+            if ($original !== '') {
                 $this->seek($table_translations[$i * 2 + 2]);
-                $items[$original] = $this->read($table_translations[$i * 2 + 1]);
+                $translation = $this->read($table_translations[$i * 2 + 1]);
+                if ($translation === false) {
+                    throw new \Exception($truncated);
+                }
+                $items[$original] = $translation;
             }
         }
 

@@ -490,10 +490,243 @@ final class TwigExtensionTest extends IntegrationTestCase
         self::assertSame([['@taxonomy.category' => 'a']], $extension->taxonomyCategories(['a']));
     }
 
+    public function testInstagramFeedRequest(): void
+    {
+        $settings = ['username' => '@genesis', 'account_id' => '17841400000000000', 'access_token' => 'token ' . bin2hex(random_bytes(4)), 'api_version' => 'v22.0', 'limit' => 2, 'cache_lifetime' => 60];
+        $payload = ['business_discovery' => [
+            'username' => 'genesis.theme',
+            'profile_picture_url' => 'https://example.com/p.jpg',
+            'media' => ['data' => [
+                ['id' => '1', 'caption' => 'Image', 'media_type' => 'image', 'media_url' => 'https://example.com/1.jpg', 'permalink' => 'https://instagram.com/p/1', 'timestamp' => '2026-01-01T00:00:00+0000', 'like_count' => 5, 'comments_count' => -1],
+                ['id' => '2', 'media_type' => 'VIDEO', 'media_url' => 'https://example.com/2.mp4', 'thumbnail_url' => 'https://example.com/2.jpg'],
+                ['id' => '3', 'media_type' => 'VIDEO', 'media_url' => 'https://example.com/3.mp4'],
+                ['id' => '4'],
+            ]],
+        ]];
+
+        [$result, $requests] = $this->withInstagram([json_encode($payload)], fn () => $this->extension()->instagramFeed($settings));
+
+        self::assertCount(1, $requests);
+        self::assertStringStartsWith('https://graph.facebook.com/v22.0/17841400000000000?fields=', $requests[0]);
+        $query = [];
+        parse_str((string) parse_url($requests[0], PHP_URL_QUERY), $query);
+        self::assertSame($settings['access_token'], $query['access_token']);
+        self::assertStringContainsString('business_discovery.username(genesis){username,profile_picture_url,media.limit(2){id,caption,', $query['fields']);
+
+        self::assertTrue($result['success']);
+        self::assertSame('', $result['error']);
+        self::assertSame('genesis.theme', $result['username']);
+        self::assertSame('https://example.com/p.jpg', $result['profile_picture_url']);
+        self::assertSame([
+            ['id' => '1', 'caption' => 'Image', 'media_type' => 'IMAGE', 'image_url' => 'https://example.com/1.jpg', 'media_url' => 'https://example.com/1.jpg', 'permalink' => 'https://instagram.com/p/1', 'timestamp' => '2026-01-01T00:00:00+0000', 'likes' => 5, 'comments' => 0],
+            ['id' => '2', 'caption' => '', 'media_type' => 'VIDEO', 'image_url' => 'https://example.com/2.jpg', 'media_url' => 'https://example.com/2.mp4', 'permalink' => '', 'timestamp' => '', 'likes' => 0, 'comments' => 0],
+        ], $result['media'], 'Videos show their thumbnail; media without an image are left out.');
+
+        // The result is cached: a second call does not reach Instagram.
+        [$cached, $requests] = $this->withInstagram([], fn () => $this->extension()->instagramFeed($settings));
+        self::assertSame([], $requests);
+        self::assertSame($result, $cached);
+        $this->removeInstagramCache($settings + ['api_version' => 'v22.0']);
+    }
+
+    public function testInstagramFeedErrors(): void
+    {
+        $settings = ['username' => 'genesis', 'account_id' => '1', 'access_token' => 'token-' . bin2hex(random_bytes(4))];
+
+        [$result, $requests] = $this->withInstagram([null], fn () => $this->extension()->instagramFeed($settings));
+        self::assertCount(1, $requests, 'Default API version and limit.');
+        self::assertStringStartsWith('https://graph.facebook.com/v23.0/1?', $requests[0]);
+        self::assertStringContainsString('media.limit%2812%29', $requests[0]);
+        self::assertFalse($result['success']);
+        self::assertSame('Instagram could not be reached. The cached feed will be used when available.', $result['error']);
+
+        [$result] = $this->withInstagram([json_encode(['error' => ['message' => 'Invalid <b>token</b>']])], fn () => $this->extension()->instagramFeed($settings));
+        self::assertSame('Instagram rejected the feed request: Invalid token', $result['error']);
+
+        [$result] = $this->withInstagram([json_encode(['error' => ['code' => 190]])], fn () => $this->extension()->instagramFeed($settings));
+        self::assertSame('Instagram returned an invalid feed response.', $result['error']);
+
+        [$result] = $this->withInstagram(['<html>not json</html>'], fn () => $this->extension()->instagramFeed($settings));
+        self::assertSame('Instagram returned an invalid feed response.', $result['error']);
+        self::assertSame([], $result['media']);
+
+        // Errors are not cached: a working request is made next time. (A feed without media.)
+        [$result, $requests] = $this->withInstagram([json_encode(['business_discovery' => []])], fn () => $this->extension()->instagramFeed($settings));
+        self::assertCount(1, $requests);
+        self::assertTrue($result['success']);
+        self::assertSame('genesis', $result['username']);
+        self::assertSame([], $result['media']);
+        $this->removeInstagramCache($settings);
+    }
+
+    public function testNestedUsesTheNestedAccessOfObjects(): void
+    {
+        $object = new class () {
+            public array $calls = [];
+
+            public function getNestedProperty(string $name, mixed $default, string $separator): mixed
+            {
+                $this->calls[] = [$name, $default, $separator];
+
+                return $name === 'a/b' ? 'value' : $default;
+            }
+        };
+
+        self::assertSame('value', $this->render('{{ nested(o, "a/b", "def", "/") }}', ['o' => $object]));
+        self::assertSame('def', $this->render('{{ nested(o, "x", "def") }}', ['o' => $object]));
+        self::assertSame([['a/b', 'def', '/'], ['x', 'def', '.']], $object->calls);
+    }
+
+    public function testParseAssetsKeepsTextAndIgnoresBrokenHtmlOutsideDebugMode(): void
+    {
+        $raw = $this->render('{{ parse_assets(html, "footer")|raw }}', ['html' => 'text <script>var b = 1;</script> more <p>kept</p>']);
+        self::assertSame('<p>kept</p>', $raw, 'Text between the tags is left out.');
+        self::assertSame(['<script type="text/javascript">var b = 1;</script>'], Document::getScripts('footer'));
+
+        // Without debug mode, DOM errors (not fatal ones) are ignored.
+        $this->genesis['global']->set('debug', false);
+        $raw = $this->extension()->parseAssetsFunc('<style>.c{}</style></div></span><unknowntag>x</unknowntag>');
+        self::assertSame('<unknowntag>x</unknowntag>', $raw);
+        self::assertContains('<style>.c{}</style>', Document::getStyles());
+    }
+
+    public function testDomErrorLevels(): void
+    {
+        $extension = new class () extends TwigExtension {
+            public function report(int $level, bool $debug): ?string
+            {
+                $error = new \LibXMLError();
+                $error->level = $level;
+                $error->code = 801;
+                $error->message = 'Problem';
+                \Genesis\Framework\Genesis::instance()['global']->set('debug', $debug);
+
+                try {
+                    $this->dealXmlError($error, '<p>input</p>');
+                } catch (\RuntimeException $e) {
+                    return $e->getCode() . ' ' . $e->getMessage();
+                }
+
+                return null;
+            }
+        };
+
+        // Errors (code 500) with the parsed input.
+        self::assertSame("500 DOM Warning 801: Problem while parsing:\n<p>input</p>\n", $extension->report(LIBXML_ERR_WARNING, true));
+        self::assertSame("500 DOM Error 801: Problem while parsing:\n<p>input</p>\n", $extension->report(LIBXML_ERR_ERROR, true));
+        self::assertSame("500 Fatal DOM Error 801: Problem while parsing:\n<p>input</p>\n", $extension->report(LIBXML_ERR_FATAL, true));
+        self::assertSame("500 Unknown DOM Error 801: Problem while parsing:\n<p>input</p>\n", $extension->report(LIBXML_ERR_NONE, true));
+
+        // Outside debug mode only fatal (and unknown) errors are reported.
+        self::assertNull($extension->report(LIBXML_ERR_WARNING, false));
+        self::assertNull($extension->report(LIBXML_ERR_ERROR, false));
+        self::assertStringStartsWith('500 Fatal DOM Error', (string) $extension->report(LIBXML_ERR_FATAL, false));
+        self::assertStringStartsWith('500 Unknown DOM Error', (string) $extension->report(LIBXML_ERR_NONE, false));
+    }
+
+    public function testNicetimeJustNow(): void
+    {
+        // Retried when the second changed during the call (the filter reads the time itself).
+        for ($try = 0; $try < 5; $try++) {
+            $now = time();
+            $long = $this->render('{{ t|nicetime }}', ['t' => $now]);
+            $short = $this->render('{{ t|nicetime(false) }}', ['t' => $now]);
+            if (time() === $now) {
+                break;
+            }
+        }
+
+        self::assertSame('just now', $long);
+        self::assertSame('just now', $short);
+    }
+
+    /**
+     * Runs the callback with the HTTPS requests answered by the given responses (null: the
+     * request fails), instead of the network.
+     *
+     * @param list<string|null> $responses
+     * @return array{0: mixed, 1: list<string>} the result of the callback and the requested URLs
+     */
+    private function withInstagram(array $responses, callable $callback): array
+    {
+        FakeHttpsStream::$responses = $responses;
+        FakeHttpsStream::$requests = [];
+        \Genesis\Component\Remote\Response::setMethod('fopen');
+        stream_wrapper_unregister('https');
+        stream_wrapper_register('https', FakeHttpsStream::class);
+
+        try {
+            $result = $callback();
+        } finally {
+            stream_wrapper_restore('https');
+            \Genesis\Component\Remote\Response::setMethod('auto');
+        }
+
+        return [$result, FakeHttpsStream::$requests];
+    }
+
+    private function removeInstagramCache(array $settings): void
+    {
+        $key = hash('sha256', implode('|', [
+            ltrim($settings['username'], '@'), $settings['account_id'], $settings['access_token'],
+            $settings['api_version'] ?? 'v23.0', $settings['limit'] ?? 12,
+        ]));
+        $file = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'genesis-instagram' . DIRECTORY_SEPARATOR . $key . '.json';
+        self::assertFileExists($file, 'The feed was cached.');
+        unlink($file);
+    }
+
     private function relative(string $path): string
     {
         $root = str_replace('\\', '/', GENESIS_ROOT);
 
         return ltrim(substr(str_replace('\\', '/', $this->site), strlen($root)), '/') . '/' . $path;
+    }
+}
+
+/**
+ * An HTTPS stream wrapper answering requests with prepared responses (no network).
+ */
+final class FakeHttpsStream
+{
+    /** @var list<string|null> */
+    public static array $responses = [];
+    /** @var list<string> */
+    public static array $requests = [];
+
+    /** @var resource|null */
+    public $context;
+
+    private string $data = '';
+    private int $position = 0;
+
+    public function stream_open(string $path, string $mode, int $options, ?string &$openedPath): bool
+    {
+        self::$requests[] = $path;
+        $response = array_shift(self::$responses);
+        if ($response === null) {
+            return false;
+        }
+        $this->data = $response;
+
+        return true;
+    }
+
+    public function stream_read(int $count): string
+    {
+        $chunk = substr($this->data, $this->position, $count);
+        $this->position += \strlen($chunk);
+
+        return $chunk;
+    }
+
+    public function stream_eof(): bool
+    {
+        return $this->position >= \strlen($this->data);
+    }
+
+    public function stream_stat(): array
+    {
+        return ['size' => \strlen($this->data)];
     }
 }

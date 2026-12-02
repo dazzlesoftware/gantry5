@@ -87,6 +87,15 @@ trait ParsedownTrait
             ];
         }
 
+        // Escaped markup (escape_markup): HTML tags are text, also when the special characters
+        // are not encoded (the default). The tags were output as they were.
+        if ($this->markupEscaped && ($excerpt['text'][0] === '<' || $excerpt['text'][0] === '>')) {
+            return [
+                'markup' => $excerpt['text'][0] === '<' ? '&lt;' : '&gt;',
+                'extent' => 1,
+            ];
+        }
+
         if (isset($this->special_chars[$excerpt['text'][0]])) {
             return [
                 'markup' => '&' . $this->special_chars[$excerpt['text'][0]] . ';',

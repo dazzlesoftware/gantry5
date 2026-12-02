@@ -43,9 +43,12 @@ class TwigNodeMarkdown extends Node implements NodeOutputInterface
             ->write('ob_start();' . PHP_EOL)
             ->subcompile($this->getNode('body'))
             ->write('$content = ob_get_clean();' . PHP_EOL)
-            ->write('preg_match("/^\s*/", $content, $matches);' . PHP_EOL)
+            // The indentation of the first line with text (after any blank lines) is removed from
+            // every line. It was taken with the blank lines before it ("\n    "), which no line
+            // starts with: nothing was removed and the indented text became a code block.
+            ->write('preg_match(\'/^(?:[ \t]*\r?\n)*([ \t]*)/\', $content, $matches);' . PHP_EOL)
             ->write('$lines = explode("\n", $content);' . PHP_EOL)
-            ->write('$content = preg_replace(\'/^\' . $matches[0]. \'/\', "", $lines);' . PHP_EOL)
+            ->write('$content = preg_replace(\'/^\' . $matches[1] . \'/\', "", $lines);' . PHP_EOL)
             ->write('$content = join("\n", $content);' . PHP_EOL)
             ->write('echo $this->env->getExtension(\'Genesis\Component\Twig\TwigExtension\')->markdownFunction($content);' . PHP_EOL);
     }

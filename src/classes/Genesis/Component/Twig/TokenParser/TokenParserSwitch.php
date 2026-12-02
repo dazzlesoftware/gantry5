@@ -66,7 +66,10 @@ class TokenParserSwitch extends AbstractTokenParser
                     $values = [];
 
                     while (true) {
-                        $values[] = $expressionParser->parsePrimaryExpression();
+                        // One value: an expression without "or" (precedence 10), which separates the
+                        // values. parsePrimaryExpression() parses a whole expression since Twig 3.21,
+                        // so "a" or "b" became one boolean value that matched every truthy value.
+                        $values[] = $expressionParser->parseExpression(11);
                         // Multiple allowed values?
                         if ($stream->test(Token::OPERATOR_TYPE, 'or')) {
                             $stream->next();
