@@ -2,20 +2,14 @@
 
 Issues found by the test programme that are not fixed yet, why, and how they are kept from growing.
 
-## Shared theme particles use Joomla-only fields
+## Shared theme particles and content providers
 
-**137 theme particle blueprints** in `themes/<theme>/common/particles` use the
-`joomla.categories` field (Joomla article categories). `common` ships to every
-platform, so on WordPress and Grav these settings show as an unknown field, and
-their templates have Joomla-only content branches.
-
-- **Fix:** move these particles to the content provider system (`content/source`,
-  see `docs/architecture/content-providers.md`), as done for the shared engine
-  particles. This changes dozens of particles in many themes, so it is a separate task.
-- **Guard:** `tests/integration/Blueprints/BlueprintFieldTypesTest.php` fails for any
-  *new* shared blueprint with a platform field type, and when one of the listed
-  blueprints is fixed (remove it from
-  `tests/integration/Blueprints/fixtures/shared-blueprints-with-joomla-fields.txt`).
+Shared theme particles use the content provider system (`content/query`,
+`genesis.content.legacy()` / `articles()`; docs/architecture/content-providers.md). A particle saved
+with the old "Content Source: Joomla" setting keeps showing Joomla articles until it is re-saved:
+choose "Joomla: Articles" and its categories again before re-saving it. Category filter buttons and
+the Pelagia Category List show the categories of the displayed items. `BlueprintFieldTypesTest`
+fails for any shared blueprint with a platform field type.
 
 ## Markdown library deprecation on PHP 8.4+
 
@@ -67,9 +61,12 @@ and posts checkboxes as 0/1, so this field cannot be saved. No blueprint uses it
 
 ## Outline import and export
 
-The Import page cannot work today: the WordPress `Importer` has no `all()` or folder
-constructor and Joomla has no `Importer`. Upstream's WordPress outline export/import feature
-(Gantry 5 `acf718a85`, `OutlineArchive`) was not ported; only its security hardening was.
+Outline export works on every platform; import works on WordPress, Grav and phpBB. Joomla has no
+import (its outlines are template styles in the database): the Import page answers 403 there and
+the Outlines page offers only Export. Imports from another platform bring the outlines without
+their assignments, menu settings or positions. On Grav, the old Joomla-to-Grav page conversion
+(`Importer::menus()`/`content()`) is not run by the Import page. The end-to-end tests do not cover
+import and export yet.
 
 ## Remaining remote resources
 
