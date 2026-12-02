@@ -19,7 +19,7 @@ form:
     version:
       type: select.select
       label: Version
-      description: Specify which version of the Font Awesome icon library should be loaded on the frontend. You can also completely disable Font Awesome or specify the import tags yourself in the textfield below.
+      description: Specify which version of the Font Awesome icon library should be loaded on the frontend and in the administration (icon picker). You can also completely disable Font Awesome or specify the import tags yourself in the textfield below.
       default: fa7css
       options:
         fa5css: Font Awesome 5 Free (Webfont / CSS)

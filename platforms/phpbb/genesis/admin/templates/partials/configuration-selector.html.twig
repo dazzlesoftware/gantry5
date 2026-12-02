@@ -2,7 +2,7 @@
     {% set selected_title = configuration == 'default' ? 'GENESIS_PLATFORM_BASE_OUTLINE'|trans : '' %}
     {% set selected_value = configuration == 'default' ? 'default' : '' %}
     {% set selected_editable = true %}
-    <select id="configuration-selector" class="config-select" data-selectize-ajaxify data-selectize="{{ {allowEmptyOption: true}|json_encode|e('html_attr') }}">
+    <select id="configuration-selector" class="config-select" aria-label="{{ 'GENESIS_PLATFORM_OUTLINES'|trans }}" data-selectize-ajaxify data-selectize="{{ {allowEmptyOption: true}|json_encode|e('html_attr') }}">
         {% include 'partials/outlines-list.html.twig' %}
     </select>
 
@@ -28,7 +28,7 @@
         {{ selected_title }}
     </span>
     <i class="fa fa-pencil fa-pencil-alt font-small"
-       aria-hidden="true"
+       role="button"
        tabindex="0"
        aria-label="{{ 'GENESIS_PLATFORM_EDIT_TITLE'|trans(selected_title) }}"
        data-title-editable="{{ selected_title }}"

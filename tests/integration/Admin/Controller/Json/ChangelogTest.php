@@ -134,12 +134,23 @@ MD;
 
         $changelog = $this->changelog($this->adminJson('POST', 'changelog', ['version' => '9.9.9'])['html']);
         self::assertSame('No changelog for version <strong>9.9.9</strong> was found.', $changelog);
+
+        // The version is shown as text.
+        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/<b>x/CHANGELOG.md'] = self::CHANGELOG;
+        $this->nextRequest();
+        $changelog = $this->changelog($this->adminJson('POST', 'changelog', ['version' => '<b>x'])['html']);
+        self::assertSame('No changelog for version <strong>&lt;b&gt;x</strong> was found.', $changelog);
     }
 
     public function testDownloadErrorsAndMissingVersion(): void
     {
         $this->bootTheme();
-        $this->assertAdminError(0, 'POST', 'changelog', ['version' => '1.1.0'], 'json', "Error while trying to download 'https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.1.0/CHANGELOG.md'");
+        // GitHub cannot be reached: the modal says so and links to the changelog on GitHub.
+        $json = $this->adminJson('POST', 'changelog', ['version' => '1.1.0']);
+        self::assertTrue($json['success']);
+        self::assertStringContainsString('could not be downloaded from GitHub', $this->changelog($json['html']));
+        self::assertSame('https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.1.0/CHANGELOG.md', $this->xpath($json['html'])->evaluate('string(//a[i[contains(@class, "fa-github")]]/@href)'));
+        self::assertSame('https://github.com/dazzlesoftware/gantry5/blob/develop/CHANGELOG.md', $this->xpath($json['html'])->evaluate('string(//a[i[contains(@class, "fa-globe")]]/@href)'));
 
         $this->nextRequest();
         $this->assertAdminError(400, 'POST', 'changelog', [], 'json', 'Version');
@@ -147,6 +158,12 @@ MD;
 
         $this->nextRequest();
         $this->assertAdminError(404, 'GET', 'changelog', ['version' => '1.1.0'], 'json');
+
+        // An empty download is not a changelog either.
+        $this->nextRequest();
+        FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.0.0/CHANGELOG.md'] = '';
+        $json = $this->adminJson('POST', 'changelog', ['version' => '1.0.0']);
+        self::assertStringContainsString('could not be downloaded from GitHub', $this->changelog($json['html']));
     }
 
     /**

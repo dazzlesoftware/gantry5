@@ -22,21 +22,6 @@ export const A11Y_BASELINE: BaselineEntry[] = [
   {
     platform: 'grav',
     area: 'admin',
-    rule: 'aria-allowed-attr',
-    targets: ['.g-footer-actions > .float-end > div[data-g-popover=""][role="presentation"][aria-haspopup="true"]',
-      '.main-block > .float-end > div[data-g-popover=""][role="presentation"][aria-haspopup="true"]'],
-    reason: "Genesis admin: aria-haspopup on a role=presentation popover trigger",
-  },
-  {
-    platform: 'grav',
-    area: 'admin',
-    rule: 'aria-required-parent',
-    targets: [/^#selectize-id-[a-z0-9]+-default$/],
-    reason: "Genesis admin: selectize outline selector items (role=treeitem) without a tree parent",
-  },
-  {
-    platform: 'grav',
-    area: 'admin',
     rule: 'color-contrast',
     targets: [/.*/],
     reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin",
@@ -44,23 +29,9 @@ export const A11Y_BASELINE: BaselineEntry[] = [
   {
     platform: 'grav',
     area: 'admin',
-    rule: 'label',
-    targets: ['input[type="text"]'],
-    reason: "Genesis admin: selectize search input without a label",
-  },
-  {
-    platform: 'grav',
-    area: 'admin',
     rule: 'label-content-name-mismatch',
     targets: [/.*/],
     reason: "Genesis admin icon buttons whose aria-label does not contain the visible text: baselined rule-wide for the admin",
-  },
-  {
-    platform: 'grav',
-    area: 'admin',
-    rule: 'list',
-    targets: ['.genesis-content.clearfix > ul'],
-    reason: "Genesis admin header: <ul> with non-<li> children",
   },
   {
     platform: 'grav',
@@ -74,21 +45,6 @@ export const A11Y_BASELINE: BaselineEntry[] = [
   {
     platform: 'joomla',
     area: 'admin',
-    rule: 'aria-allowed-attr',
-    targets: ['.g-footer-actions > .float-end > .button[data-g-popover=""][aria-haspopup="true"]',
-      '.main-block > .float-end > .button[data-g-popover=""][aria-haspopup="true"]'],
-    reason: "Genesis admin: aria-haspopup on a role=presentation popover trigger",
-  },
-  {
-    platform: 'joomla',
-    area: 'admin',
-    rule: 'aria-required-parent',
-    targets: [/^#selectize-id-[a-z0-9]+-default$/],
-    reason: "Genesis admin: selectize outline selector items (role=treeitem) without a tree parent",
-  },
-  {
-    platform: 'joomla',
-    area: 'admin',
     rule: 'color-contrast',
     targets: [/.*/],
     reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin",
@@ -96,23 +52,9 @@ export const A11Y_BASELINE: BaselineEntry[] = [
   {
     platform: 'joomla',
     area: 'admin',
-    rule: 'label',
-    targets: ['input[type="text"]'],
-    reason: "Genesis admin: selectize search input without a label",
-  },
-  {
-    platform: 'joomla',
-    area: 'admin',
     rule: 'label-content-name-mismatch',
     targets: [/.*/],
     reason: "Genesis admin icon buttons whose aria-label does not contain the visible text: baselined rule-wide for the admin",
-  },
-  {
-    platform: 'joomla',
-    area: 'admin',
-    rule: 'list',
-    targets: ['.genesis-content.clearfix > ul'],
-    reason: "Genesis admin header: <ul> with non-<li> children",
   },
   {
     platform: 'joomla',
@@ -139,21 +81,6 @@ export const A11Y_BASELINE: BaselineEntry[] = [
   {
     platform: 'wordpress',
     area: 'admin',
-    rule: 'aria-allowed-attr',
-    targets: ['.g-footer-actions > .float-end > div[data-g-popover=""][role="presentation"][aria-haspopup="true"]',
-      '.main-block > .float-end > div[data-g-popover=""][role="presentation"][aria-haspopup="true"]'],
-    reason: "Genesis admin: aria-haspopup on a role=presentation popover trigger",
-  },
-  {
-    platform: 'wordpress',
-    area: 'admin',
-    rule: 'aria-required-parent',
-    targets: [/^#selectize-id-[a-z0-9]+-default$/],
-    reason: "Genesis admin: selectize outline selector items (role=treeitem) without a tree parent",
-  },
-  {
-    platform: 'wordpress',
-    area: 'admin',
     rule: 'color-contrast',
     targets: [/.*/],
     reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin",
@@ -161,23 +88,9 @@ export const A11Y_BASELINE: BaselineEntry[] = [
   {
     platform: 'wordpress',
     area: 'admin',
-    rule: 'label',
-    targets: ['input[type="text"]'],
-    reason: "Genesis admin: selectize search input without a label",
-  },
-  {
-    platform: 'wordpress',
-    area: 'admin',
     rule: 'label-content-name-mismatch',
     targets: [/.*/],
     reason: "Genesis admin icon buttons whose aria-label does not contain the visible text: baselined rule-wide for the admin",
-  },
-  {
-    platform: 'wordpress',
-    area: 'admin',
-    rule: 'list',
-    targets: ['.genesis-content.clearfix > ul'],
-    reason: "Genesis admin header: <ul> with non-<li> children",
   },
   {
     platform: 'wordpress',

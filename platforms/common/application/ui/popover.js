@@ -128,7 +128,7 @@ class Popover {
         let tag = element.tag();
 
         setTimeout(function(){
-            if (tag != 'a' && tag != 'input' && tag != 'button') {
+            if (tag != 'a' && tag != 'input' && tag != 'button' && element.attribute('role') !== 'button') {
                 let items = element.find('a, button, input');
                 if (items) items[0].focus();
             } else {

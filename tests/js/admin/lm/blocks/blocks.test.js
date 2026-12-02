@@ -357,6 +357,13 @@ describe('lm/blocks/section family', () => {
         expect(document.querySelector('[data-lm-id="s"]').classList.contains('block-has-changes')).toBe(true);
     });
 
+    it('grid row menu: the accessible name starts with the visible text', () => {
+        const button = new Blocks.grid({}).block[0].querySelector('[data-lm-structure-menu]');
+        const visible = button.textContent.trim();
+        expect(visible).not.toBe('');
+        expect(button.getAttribute('aria-label').startsWith(visible)).toBe(true);
+    });
+
     it('grid renders preset attribute and loses dropzone/nowrap depending on parent', () => {
         const grid = new Blocks.grid({ attributes: { layoutPreset: 'bootstrap' } });
         expect(grid.block[0].getAttribute('data-lm-preset-grid')).toBe('bootstrap');

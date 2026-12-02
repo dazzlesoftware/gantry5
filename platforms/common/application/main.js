@@ -209,6 +209,13 @@ ready(function() {
         });
     });
 
+    // Popover triggers that are not native buttons (role="button"): Enter and Space open them.
+    body.delegate('keydown', '[data-g-popover][role="button"]', function(event, element) {
+        if (event.target !== element[0] || (event.key !== 'Enter' && event.key !== ' ')) { return; }
+        event.preventDefault();
+        element[0].click();
+    });
+
     // Generic Popovers
     body.delegate('click', '[data-g-popover]', function(event, element) {
         if (event && event.preventDefault) { event.preventDefault(); }
@@ -221,9 +228,12 @@ ready(function() {
                     content: zen('ul').html(content.html())[0].outerHTML,
                     allowElementsClick: element.data('g-popover-elementsclick') || '.toggle'
                 });
+            // The open state belongs to the control that opens the popover: the trigger itself,
+            // or its child link/button with aria-haspopup (a list item keeps its listitem role).
+            let expander = element[0].querySelector(':scope > [aria-haspopup]') || element[0];
             element.on('shown.popover', function(popover){
                 let enabler = element.find('.enabler');
-                element.attribute('aria-expanded', true);
+                expander.setAttribute('aria-expanded', 'true');
 
                 if (enabler) {
                     enabler[0].focus();
@@ -231,7 +241,7 @@ ready(function() {
             });
 
             element.on('hide.popover', function(popover){
-                element.attribute('aria-expanded', false);
+                expander.setAttribute('aria-expanded', 'false');
             });
 
             element.getPopover().show();

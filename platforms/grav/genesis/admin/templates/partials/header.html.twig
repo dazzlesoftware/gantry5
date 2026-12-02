@@ -18,8 +18,8 @@
                 <li {{ (location == 'about') ? 'class="active"' }}>
                     <a data-genesis-ajaxify data-genesis-ajaxify-target="[data-genesis-content]" href="{{ genesis.route('about')|e }}"><i class="fa fa-fw fa-question-circle" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_ABOUT'|trans }}</span></a>
                 </li>
-                <li data-g-extras data-g-popover data-g-popover-style="extras" aria-haspopup="true" aria-expanded="false" role="presentation">
-                    <a href="#"><i class="fa fa-fw fa-cog" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_EXTRAS'|trans }} <i class="font-small fa fa-fw fa-chevron-down" aria-hidden="true"></i></a>
+                <li data-g-extras data-g-popover data-g-popover-style="extras">
+                    <a href="#" aria-haspopup="true" aria-expanded="false"><i class="fa fa-fw fa-cog" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_EXTRAS'|trans }} <i class="font-small fa fa-fw fa-chevron-down" aria-hidden="true"></i></a>
                     <ul data-popover-content class="hidden" tabindex="0">
                         {% set prod_mode = 'GENESIS_PLATFORM_PRODUCTION'|trans %}
                         {% set dev_mode = 'GENESIS_PLATFORM_DEVELOPMENT'|trans %}

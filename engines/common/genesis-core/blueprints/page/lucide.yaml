@@ -13,5 +13,5 @@ form:
     enable:
       type: enable.enable
       label: Enable
-      description: Enable or disable Lucide icons in the icon picker and on the frontend.
+      description: Enable or disable Lucide icons on the frontend, in the administration and in its icon picker.
       default: 1

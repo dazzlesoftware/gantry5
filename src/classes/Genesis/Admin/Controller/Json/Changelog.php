@@ -61,10 +61,19 @@ class Changelog extends JsonController
             $lookup  = '';
         }
 
-        $url       = $this->url . '/' . $version . '/' . $this->file;
-        $changelog = RemoteResponse::get($url);
+        $url = $this->url . '/' . $version . '/' . $this->file;
 
-        if ($changelog) {
+        // GitHub may be unreachable (offline site, firewall, timeout, rate limit, no cURL and no
+        // allow_url_fopen): the modal says so and keeps its links to the changelog on GitHub.
+        try {
+            $changelog = RemoteResponse::get($url);
+        } catch (\RuntimeException) {
+            $changelog = '';
+        }
+
+        if ($changelog === '') {
+            $changelog = '<p class="g-changelog-unavailable">The changelog could not be downloaded from GitHub. Use the links below to read it there.</p>';
+        } else {
             // The section of the version: up to the next version heading ("# x.y.z"), with its subsections ("## ...").
             $found = preg_match("/(#\\s" . preg_quote((string) $lookup, '/') . ".+?\\n.*?)(?=\\n+#\\s|$)/uis", $changelog, $changelog);
 
@@ -82,7 +91,7 @@ class Changelog extends JsonController
                     $changelog = preg_replace('/(<a href="\#' . $platform . '">)/uis', '$1<i class="fa fa-' . ($icon ?: $platform) . '" aria-hidden="true"></i> ', $changelog);
                 }
             } else {
-                $changelog = 'No changelog for version <strong>' . $version . '</strong> was found.';
+                $changelog = 'No changelog for version <strong>' . htmlspecialchars($version, ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</strong> was found.';
             }
         }
 

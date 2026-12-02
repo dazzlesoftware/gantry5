@@ -1834,6 +1834,15 @@
       if (this.options.placeholder) {
         $control_input.attribute("placeholder", this.options.placeholder);
       }
+      let label = $input.attribute("aria-label") || $input.attribute("title");
+      if (!label && $input.attribute("id")) {
+        let labelElement = document.querySelector('label[for="' + CSS.escape($input.attribute("id")) + '"]');
+        label = labelElement ? labelElement.textContent.trim() : "";
+      }
+      label = label || this.options.placeholder;
+      if (label) {
+        $control_input.attribute("aria-label", label);
+      }
       if (!this.options.splitOn && this.options.delimiter) {
         let delimiterEscaped = this.options.delimiter.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
         this.options.splitOn = new RegExp("\\s*" + delimiterEscaped + "+\\s*");
@@ -2738,7 +2747,6 @@
         if (inputMode === "multi" && this.isFull()) return;
         $item = dom4(this.render("item", this.Options[value]));
         $item.attribute("id", this.rand + "-" + slugify($item.attribute("data-value")));
-        if (inputMode === "multi") $item.attribute("aria-selected", true);
         wasFull = this.isFull();
         this.items.splice(this.caretPos, 0, value);
         this.insertAtCaret($item);
@@ -3142,7 +3150,10 @@
       }
       if (templateName === "option" || templateName === "item") {
         name = escape_replace(escapeHTML(value || ""));
-        html = html.data("value", name).attribute("id", slugify(this.rand + "-" + name)).attribute("role", "treeitem").attribute("aria-label", trim(data.text)).attribute("aria-selected", "false");
+        html = html.data("value", name).attribute("id", slugify(this.rand + "-" + name));
+      }
+      if (templateName === "option") {
+        html = html.attribute("role", "treeitem").attribute("aria-label", trim(data.text)).attribute("aria-selected", "false");
       }
       if (cache2) {
         this.renderCache[templateName][value] = html[0];
@@ -4614,7 +4625,7 @@
     }
     layout() {
       let isPreset = this.getAttribute("layoutPreset") === "bootstrap", preset = isPreset ? ' data-lm-preset-grid="bootstrap"' : "";
-      return '<div class="row nowrap no-gear" data-lm-id="' + this.getId() + '" ' + this.dropzone() + ' data-lm-blocktype="grid"' + preset + '><span class="grid-row-title" data-lm-nodrag><i class="fa fa-columns" aria-hidden="true"></i><span>' + translate2("GENESIS_PLATFORM_JS_LM_ROW") + '</span></span><button type="button" class="grid-structure-menu" data-lm-nodrag data-lm-structure-menu aria-label="' + translate2("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><span>' + translate2("GENESIS_PLATFORM_JS_LM_ROW") + '</span><i class="fa fa-cog" aria-hidden="true"></i></button></div>';
+      return '<div class="row nowrap no-gear" data-lm-id="' + this.getId() + '" ' + this.dropzone() + ' data-lm-blocktype="grid"' + preset + '><span class="grid-row-title" data-lm-nodrag><i class="fa fa-columns" aria-hidden="true"></i><span>' + translate2("GENESIS_PLATFORM_JS_LM_ROW") + '</span></span><button type="button" class="grid-structure-menu" data-lm-nodrag data-lm-structure-menu aria-label="' + translate2("GENESIS_PLATFORM_JS_LM_ROW") + ": " + translate2("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><span>' + translate2("GENESIS_PLATFORM_JS_LM_ROW") + '</span><i class="fa fa-cog" aria-hidden="true"></i></button></div>';
     }
     onRendered() {
       let parent = this.block.parent();
@@ -6937,7 +6948,7 @@
       element = dom9(element || this.element);
       let tag = element.tag();
       setTimeout(function() {
-        if (tag != "a" && tag != "input" && tag != "button") {
+        if (tag != "a" && tag != "input" && tag != "button" && element.attribute("role") !== "button") {
           let items = element.find("a, button, input");
           if (items) items[0].focus();
         } else {
@@ -10896,13 +10907,47 @@
     });
   });
 
-  // platforms/common/application/fields/multicheckbox.js
+  // platforms/common/application/fields/checkboxes.js
   var { ready: ready9, delegate: delegate7 } = dom_default;
+  var parseValue = (value) => {
+    try {
+      return JSON.parse(value || "[]");
+    } catch (e) {
+      return [];
+    }
+  };
+  ready9(() => {
+    delegate7(document.body, "change", 'input[type="checkbox"][data-checkboxes-field]', (event, checkbox) => {
+      const name = checkbox.dataset.checkboxesField;
+      const hidden = document.querySelector('input[type="hidden"][name="'.concat(CSS.escape("".concat(name, "[_json]")), '"]'));
+      if (!hidden) return;
+      const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-checkboxes-field="'.concat(CSS.escape(name), '"]')));
+      let value;
+      if (checkbox.dataset.checkboxesUse === "keys") {
+        value = {};
+        boxes.forEach((box) => {
+          value[box.value] = box.checked;
+        });
+      } else {
+        const current = parseValue(hidden.value);
+        const options = new Set(boxes.map((box) => box.value));
+        value = (Array.isArray(current) ? current : Object.values(current || {})).map(String).filter((item) => !options.has(item));
+        boxes.forEach((box) => {
+          if (box.checked) value.push(box.value);
+        });
+      }
+      hidden.value = JSON.stringify(value);
+      hidden.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+
+  // platforms/common/application/fields/multicheckbox.js
+  var { ready: ready10, delegate: delegate8 } = dom_default;
   var parseValues = (value) => new Set(String(value || "").split(",").filter(Boolean));
   var serializeValues = (values) => [...values].join(",");
   var escapeSelector = (value) => window.CSS && CSS.escape ? CSS.escape(value) : String(value).replace(/["\\]/g, "\\$&");
-  ready9(() => {
-    delegate7(document.body, "change", '.input-multicheckbox .input-group input[name][type="hidden"]', (event, input) => {
+  ready10(() => {
+    delegate8(document.body, "change", '.input-multicheckbox .input-group input[name][type="hidden"]', (event, input) => {
       const values = parseValues(input.value);
       const name = escapeSelector(input.name);
       document.querySelectorAll('[data-multicheckbox-field="'.concat(name, '"]')).forEach((field) => {
@@ -10911,7 +10956,7 @@
       });
       input.value = serializeValues(values);
     });
-    delegate7(document.body, "change", '.input-multicheckbox .input-group input[data-multicheckbox-field][type="checkbox"]', (event, checkbox) => {
+    delegate8(document.body, "change", '.input-multicheckbox .input-group input[data-multicheckbox-field][type="checkbox"]', (event, checkbox) => {
       const fieldName = checkbox.dataset.multicheckboxField;
       const hidden = document.querySelector('[name="'.concat(escapeSelector(fieldName), '"]'));
       if (!hidden) return;
@@ -11740,7 +11785,7 @@
   var async_foreach_default = asyncForEach;
 
   // platforms/common/application/assignments/index.js
-  var { ready: ready10, delegate: delegate8 } = dom_default;
+  var { ready: ready11, delegate: delegate9 } = dom_default;
   var asyncForEach2 = async_foreach_default;
   var cache = /* @__PURE__ */ new WeakMap();
   var visible = (element) => getComputedStyle(element).display !== "none";
@@ -11867,29 +11912,29 @@
       element.disabled = element.value !== "1";
     }
   };
-  ready10(() => {
+  ready11(() => {
     const body = document.body;
-    delegate8(body, "input", '#assignments .search input[type="text"], .settings-assignments .search input[type="text"]', Assignments.filterSection);
+    delegate9(body, "input", '#assignments .search input[type="text"], .settings-assignments .search input[type="text"]', Assignments.filterSection);
     const toggleSelector = "#assignments .card label, #assignments [data-g-assignments-check], #assignments [data-g-assignments-uncheck], .settings-assignments .card label, .settings-assignments [data-g-assignments-check], .settings-assignments [data-g-assignments-uncheck]";
-    delegate8(body, "click", toggleSelector, Assignments.toggleSection);
-    delegate8(body, "touchend", toggleSelector, Assignments.toggleSection);
-    delegate8(body, "change", "[data-assignments-enabledonly]", Assignments.filterEnabledOnly);
-    delegate8(body, "change", '#assignments input[type="hidden"][name], .settings-assignments input[type="hidden"][name]', Assignments.toggleStateDelegation);
+    delegate9(body, "click", toggleSelector, Assignments.toggleSection);
+    delegate9(body, "touchend", toggleSelector, Assignments.toggleSection);
+    delegate9(body, "change", "[data-assignments-enabledonly]", Assignments.filterEnabledOnly);
+    delegate9(body, "change", '#assignments input[type="hidden"][name], .settings-assignments input[type="hidden"][name]', Assignments.toggleStateDelegation);
   });
   var assignments_default = Assignments;
 
   // platforms/common/application/styles/index.js
   var modal14 = ui_default.modal;
   var fields = fields_default;
-  var { ready: ready11, delegate: delegate9 } = dom_default;
+  var { ready: ready12, delegate: delegate10 } = dom_default;
   var escapeSelector2 = (value) => window.CSS && CSS.escape ? CSS.escape(value) : String(value).replace(/["\\]/g, "\\$&");
   var emitFieldEvent = (input, type) => {
     const event = new Event(type, { bubbles: true });
     event.forceOverride = true;
     input.dispatchEvent(event);
   };
-  ready11(() => {
-    delegate9(document.body, "click", "[data-g-styles]", (event, presetElement) => {
+  ready12(() => {
+    delegate10(document.body, "click", "[data-g-styles]", (event, presetElement) => {
       event.preventDefault();
       if (event.target.closest(".swatch-preview")) return;
       const data = JSON.parse(presetElement.dataset.gStyles || "{}");
@@ -11904,7 +11949,7 @@
       });
       fields.compare.presets();
     });
-    delegate9(document.body, "click", "[data-g-styles] .swatch-preview", (event, swatch) => {
+    delegate10(document.body, "click", "[data-g-styles] .swatch-preview", (event, swatch) => {
       event.preventDefault();
       const preset = swatch.closest("[data-g-styles]");
       const image = preset ? preset.querySelector("img") : null;
@@ -11925,7 +11970,7 @@
 
   // platforms/common/application/particles/colorpicker/index.js
   var dom20 = dom_collection_default;
-  var ready12 = dom_default.ready;
+  var ready13 = dom_default.ready;
   var zen7 = createElement;
   var clamp3 = function(value, min, max) {
     return Math.min(Math.max(value, min), max);
@@ -12474,7 +12519,7 @@
       /* jshint ignore:end */
     };
   };
-  ready12(function() {
+  ready13(function() {
     let x = new ColorPicker(), body = dom20("body");
     x.on("change", function(element, hex, opacity) {
       clearTimeout(this.timer);
@@ -12537,7 +12582,7 @@
   var dom21 = dom_effects_default;
   var zen8 = createElement;
   var storage4 = /* @__PURE__ */ new WeakMap();
-  var ready13 = dom_default.ready;
+  var ready14 = dom_default.ready;
   var frameListener2 = frameListener;
   var getAjaxSuffix14 = get_ajax_suffix_default;
   var parseAjaxURI14 = get_ajax_url_default.parse;
@@ -13188,7 +13233,7 @@
       }
     }
   };
-  ready13(function() {
+  ready14(function() {
     let body = dom21("body");
     body.delegate("click", "[data-genesis-fontpicker]", function(event, element) {
       if (event && event.preventDefault) {
@@ -13205,9 +13250,9 @@
   var fonts_default = Fonts;
 
   // platforms/common/application/particles/menu/index.js
-  var { ready: ready14, delegate: delegate10 } = dom_default;
-  ready14(() => {
-    delegate10(document.body, "click", "[data-genesis-content] .g-main-nav .g-toplevel [data-genesis-ajaxify]", (event, link) => {
+  var { ready: ready15, delegate: delegate11 } = dom_default;
+  ready15(() => {
+    delegate11(document.body, "click", "[data-genesis-content] .g-main-nav .g-toplevel [data-genesis-ajaxify]", (event, link) => {
       event.preventDefault();
       document.querySelectorAll("[data-genesis-content] .g-main-nav .g-toplevel li.active").forEach((item2) => item2.classList.remove("active"));
       const item = link.closest("li");
@@ -14336,7 +14381,7 @@
   var collections_default = {};
 
   // platforms/common/application/particles/keyvalue/index.js
-  var { ready: ready15, delegate: delegate11 } = dom_default;
+  var { ready: ready16, delegate: delegate12 } = dom_default;
   var ReorderableList3 = reorderable_list_default;
   var translate17 = translate_default;
   var collectionIndex = (collection, item) => Array.prototype.indexOf.call(collection, item);
@@ -14345,7 +14390,7 @@
     return "\\u".concat("000".concat(character.charCodeAt(0).toString(16)).slice(-4));
   });
   var emitChange3 = (element) => element.dispatchEvent(new Event("change", { bubbles: true }));
-  ready15(() => {
+  ready16(() => {
     const body = document.body;
     const createSortables = (list2) => {
       const lists = list2 instanceof Element ? [list2] : Array.from(document.querySelectorAll(".g-keyvalue-field ul"));
@@ -14370,10 +14415,10 @@
       });
     };
     createSortables();
-    delegate11(body, "mouseover", ".g-keyvalue-field ul", (event, element) => {
+    delegate12(body, "mouseover", ".g-keyvalue-field ul", (event, element) => {
       if (!element.SimpleSort) createSortables(element);
     });
-    delegate11(body, "click", "[data-keyvalue-addnew]", (event, element) => {
+    delegate12(body, "click", "[data-keyvalue-addnew]", (event, element) => {
       event.preventDefault();
       const param = element.closest(".settings-param");
       const list2 = param && param.querySelector("ul");
@@ -14391,7 +14436,7 @@
       const keyInput = clone3.querySelector("[data-keyvalue-key]");
       if (keyInput) keyInput.focus();
     });
-    delegate11(body, "click", "[data-keyvalue-remove]", (event, element) => {
+    delegate12(body, "click", "[data-keyvalue-remove]", (event, element) => {
       event.preventDefault();
       const item = element.closest("[data-keyvalue-item]");
       const param = element.closest(".settings-param");
@@ -14452,11 +14497,11 @@
       dataField.value = escapeUnicode(JSON.stringify(data));
       emitChange3(dataField);
     };
-    delegate11(body, "keydown", '[data-keyvalue-item] input[type="text"]', (event, element) => {
+    delegate12(body, "keydown", '[data-keyvalue-item] input[type="text"]', (event, element) => {
       if (event.key === "Enter") onBlur(event, element);
     });
-    delegate11(body, "blur", '[data-keyvalue-item] input[type="text"]', onBlur, true);
-    delegate11(body, "update", "[data-keyvalue-data]", (event, element) => {
+    delegate12(body, "blur", '[data-keyvalue-item] input[type="text"]', onBlur, true);
+    delegate12(body, "update", "[data-keyvalue-data]", (event, element) => {
       const parent = element.parentElement;
       const list2 = parent && parent.querySelector("ul");
       const template = parent && parent.querySelector("[data-keyvalue-template]");
@@ -14481,7 +14526,7 @@
   var Submit6 = submit;
   var modal19 = ui_default.modal;
   var request15 = request_default;
-  var { ready: ready16, delegate: delegate12 } = dom_default;
+  var { ready: ready17, delegate: delegate13 } = dom_default;
   var parseAjaxURI18 = get_ajax_url_default.parse;
   var getAjaxURL20 = get_ajax_url_default.global;
   var getAjaxSuffix18 = get_ajax_suffix_default;
@@ -14511,10 +14556,10 @@
     template.innerHTML = html || "";
     return template.content.querySelector("form");
   };
-  ready16(() => {
+  ready17(() => {
     const body = document.body;
     const moduleType = { wordpress: "widget", joomla: "module" };
-    delegate12(body, "input", '[data-g-instancepicker] ~ input[type="hidden"]', (event, field) => {
+    delegate13(body, "input", '[data-g-instancepicker] ~ input[type="hidden"]', (event, field) => {
       if (field.value) return;
       const parent = field.parentElement;
       const title = parent && parent.querySelector(".g-instancepicker-title");
@@ -14524,7 +14569,7 @@
       if (label) label.textContent = label.dataset.gInstancepickerText || "";
       if (reset) reset.style.display = "none";
     });
-    delegate12(body, "click", "[data-g-instancepicker]", (event, picker) => {
+    delegate13(body, "click", "[data-g-instancepicker]", (event, picker) => {
       event.preventDefault();
       const data = JSON.parse(picker.dataset.gInstancepicker || "{}");
       const field = document.getElementsByName(data.field)[0];
@@ -15060,7 +15105,7 @@
   // platforms/common/application/main.js
   var dom26 = dom_collection_default;
   var zen9 = createElement;
-  var ready17 = dom_default.ready;
+  var ready18 = dom_default.ready;
   var request17 = request_default;
   var ui = ui_default;
   var modal21 = ui.modal;
@@ -15169,7 +15214,7 @@
       return translate20("GENESIS_PLATFORM_JS_NO_SAVE_DETECTED");
     }
   };
-  ready17(function() {
+  ready18(function() {
     let body = dom26("body"), sentence = translate20("GENESIS_PLATFORM_JS_SAVE_SUCCESS");
     let adminThemeToggle = document.querySelector("[data-g-admin-theme]");
     let applyAdminTheme = function(mode) {
@@ -15226,6 +15271,13 @@
         parent.remove();
       });
     });
+    body.delegate("keydown", '[data-g-popover][role="button"]', function(event, element) {
+      if (event.target !== element[0] || event.key !== "Enter" && event.key !== " ") {
+        return;
+      }
+      event.preventDefault();
+      element[0].click();
+    });
     body.delegate("click", "[data-g-popover]", function(event, element) {
       if (event && event.preventDefault) {
         event.preventDefault();
@@ -15237,15 +15289,16 @@
           content: zen9("ul").html(content.html())[0].outerHTML,
           allowElementsClick: element.data("g-popover-elementsclick") || ".toggle"
         });
+        let expander = element[0].querySelector(":scope > [aria-haspopup]") || element[0];
         element.on("shown.popover", function(popover2) {
           let enabler = element.find(".enabler");
-          element.attribute("aria-expanded", true);
+          expander.setAttribute("aria-expanded", "true");
           if (enabler) {
             enabler[0].focus();
           }
         });
         element.on("hide.popover", function(popover2) {
-          element.attribute("aria-expanded", false);
+          expander.setAttribute("aria-expanded", "false");
         });
         element.getPopover().show();
       }
@@ -15490,7 +15543,7 @@
     ui: ui_default,
     styles: styles_default,
     dom: dom26,
-    domready: ready17,
+    domready: ready18,
     particles: particles_default,
     zen: zen9,
     atoms: pagesettings_default,

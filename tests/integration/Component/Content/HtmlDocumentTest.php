@@ -156,7 +156,7 @@ final class HtmlDocumentTest extends IntegrationTestCase
         Document::addStyle('https://example.com/particle.css', 5);
         Document::addStyle('https://example.com/page.css');
         Document::addScript('https://example.com/particle.js', 0, 'footer');
-        Document::addFramework('mootools');
+        Document::addFramework('lightcase');
         self::assertSame(['<link rel="stylesheet" href="https://example.com/particle.css" type="text/css" />', '<link rel="stylesheet" href="https://example.com/page.css" type="text/css" />'], Document::getStyles(), 'The particle block only.');
         $block = Document::pop();
         self::assertInstanceOf(HtmlBlock::class, $block);
@@ -176,13 +176,17 @@ final class HtmlDocumentTest extends IntegrationTestCase
 
         // Frameworks of nested blocks are registered too.
         Document::registerAssets();
-        self::assertSame(['<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mootools/1.5.2/mootools-core-compat.min.js"></script>'], Document::getScripts());
+        $footer = Document::getScripts('footer');
+        self::assertCount(2, $footer);
+        // By priority: the framework (11) first.
+        self::assertMatchesRegularExpression('#^<script type="text/javascript" src="/assets/common/js/lightcase\.js(\?[0-9a-f]+)?"></script>$#', $footer[0]);
+        self::assertSame('<script type="text/javascript" src="https://example.com/particle.js"></script>', $footer[1]);
 
         // Cached blocks (particle HTML cache) keep their assets.
         $copy = new HtmlBlock();
         $copy->build($block->toArray());
         self::assertSame($block->toArray()['styles'], $copy->toArray()['styles']);
-        self::assertSame(['mootools' => 1], $copy->toArray()['frameworks']);
+        self::assertSame(['lightcase' => 1], $copy->toArray()['frameworks']);
         self::assertSame(['styles', 'scripts', 'frameworks', 'html'], array_values(array_intersect(['styles', 'scripts', 'frameworks', 'html'], array_keys($copy->getAssets()))));
     }
 
@@ -191,17 +195,17 @@ final class HtmlDocumentTest extends IntegrationTestCase
         self::assertFalse(Document::addFramework('jquery'), 'Unknown framework.');
         self::assertFalse(Document::load('unknown'));
         self::assertTrue(Document::load('bootstrap.5'));
-        self::assertTrue(Document::addFramework('mootools.more'));
+        foreach (['mootools', 'mootools.framework', 'mootools.core', 'mootools.more'] as $removed) {
+            // MooTools was removed (unused, loaded from a CDN): unknown, nothing is loaded.
+            self::assertFalse(Document::addFramework($removed), $removed);
+        }
         self::assertTrue(Document::addFramework('lightcase.init'));
         self::assertTrue(Document::addFramework('lightcase.init'));
 
         Document::registerAssets();
 
-        // Bootstrap 5 is part of Genesis Core: nothing to add.
-        self::assertSame([
-            '<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mootools/1.5.2/mootools-core-compat.min.js"></script>',
-            '<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mootools-more/1.5.2/mootools-more-compat-compressed.js"></script>',
-        ], Document::getScripts());
+        // Bootstrap 5 is part of Genesis Core: nothing to add. No framework loads a remote file.
+        self::assertSame([], Document::getScripts());
         $footer = Document::getScripts('footer');
         self::assertCount(1, $footer);
         self::assertMatchesRegularExpression('#^<script type="text/javascript" src="/assets/common/js/lightcase\.js(\?[0-9a-f]+)?"></script>$#', $footer[0]);

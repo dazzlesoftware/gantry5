@@ -1,21 +1,29 @@
 {% extends 'forms/' ~ layout|default('field') ~ '.html.twig' %}
 
 {% block input %}
-    {# One checkbox per option: name[] (list of checked keys) or, with use: keys, name[key] = 1. #}
+    {# One checkbox per option. The value is a list of the checked keys or, with use: keys,
+       {key: true|false}. The save script posts one value per name, so the checkboxes have no
+       name: fields/checkboxes.js keeps the value as JSON in one hidden input (name[_json]). #}
     {% set fieldName = (scope ~ name)|fieldName %}
     {% set baseId = (scope ~ name)|replace({'.': '-'}) %}
+    {% set useKeys = field.use == 'keys' %}
+    {% set current = value is iterable ? value : (value is null or value is same as('') ? [] : [value]) %}
+    <span class="checkboxes-group" role="group" aria-label="{{ field.label|trans_key('GENESIS_FORM_FIELD', scope, name, 'LABEL') }}">
     {% for key, text in field.options %}
-        {% set checked = (field.use == 'keys' ? value[key] ?? false : key in (value is iterable ? value : [])) %}
+        {% set checked = useKeys ? (current[key] ?? false) : key in current %}
         {% set childId = baseId ~ '-' ~ key %}
         <span class="checkboxes">
             <input type="checkbox"
                    id="{{ childId }}"
-                   value="{{ field.use == 'keys' ? '1' : key }}"
-                   name="{{ fieldName ~ '[' ~ (field.use == 'keys' ? key : '') ~ ']' }}"
+                   value="{{ key }}"
+                   data-checkboxes-field="{{ fieldName }}"
+                   {% if useKeys %}data-checkboxes-use="keys"{% endif %}
                    {% if checked %}checked="checked"{% endif %}
-                   {% if field.required in ['on', 'true', 1] %}required="required"{% endif %}
+                   {% if field.disabled in ['on', 'true', 1] %}disabled="disabled"{% endif %}
                     >
             <label for="{{ childId }}">{{ text }}</label>
         </span>
     {% endfor %}
+    </span>
+    <input type="hidden" name="{{ fieldName }}[_json]" value="{{ current|json_encode }}" />
 {% endblock %}

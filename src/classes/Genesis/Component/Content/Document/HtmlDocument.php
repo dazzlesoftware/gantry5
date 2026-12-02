@@ -39,13 +39,15 @@ class HtmlDocument
     protected static array $scripts = [];
     /** @var array */
     protected static array $styles = [];
-    /** @var array */
+    /**
+     * Frameworks that addFramework() / load() accept. MooTools (mootools, mootools.framework,
+     * mootools.core, mootools.more) was removed: nothing used it and it loaded from a CDN.
+     * Asking for it now returns false and loads nothing, as for any unknown framework.
+     *
+     * @var array
+     */
     protected static array $availableFrameworks = [
         'bootstrap.5' => 'registerBootstrap5',
-        'mootools' => 'registerMootools',
-        'mootools.framework' => 'registerMootools',
-        'mootools.core' => 'registerMootools',
-        'mootools.more' => 'registerMootoolsMore',
         'lightcase' => 'registerLightcase',
         'lightcase.init' => 'registerLightcaseInit',
     ];
@@ -752,18 +754,6 @@ class HtmlDocument
     {
         // Bootstrap CSS is compiled into Genesis Core and its JavaScript is bundled
         // into the shared Genesis frontend asset.
-    }
-
-    protected static function registerMootools(): void
-    {
-        static::addScript(['src' => 'https://cdnjs.cloudflare.com/ajax/libs/mootools/1.5.2/mootools-core-compat.min.js'], 11);
-    }
-
-    protected static function registerMootoolsMore(): void
-    {
-        static::registerMootools();
-
-        static::addScript(['src' => 'https://cdnjs.cloudflare.com/ajax/libs/mootools-more/1.5.2/mootools-more-compat-compressed.js'], 11);
     }
 
     protected static function registerLightcase(): void

@@ -140,6 +140,13 @@ describe('ui/popover', () => {
         popover.restoreFocus(wrapper);
         await flush();
         expect(document.activeElement.id).toBe('inner');
+
+        // a trigger with role="button" is focusable itself (its links are the hidden popover content)
+        wrapper.setAttribute('role', 'button');
+        wrapper.setAttribute('tabindex', '0');
+        popover.restoreFocus(wrapper);
+        await flush();
+        expect(document.activeElement).toBe(wrapper);
     });
 
     it('opens on hover and closes after the delay for mouse triggers', () => {

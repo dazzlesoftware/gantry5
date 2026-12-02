@@ -26,10 +26,6 @@ class Document extends HtmlDocument
     protected static array $availableFrameworks = [
         'bootstrap' => 'registerBootstrap',
         'bootstrap.5' => 'registerBootstrap5',
-        'mootools' => 'registerMootools',
-        'mootools.framework' => 'registerMootools',
-        'mootools.core' => 'registerMootools',
-        'mootools.more' => 'registerMootoolsMore',
         'lightcase' => 'registerLightcase',
         'lightcase.init' => 'registerLightcaseInit',
     ];
@@ -171,20 +167,6 @@ class Document extends HtmlDocument
         // Bootstrap CSS is compiled into Genesis Core and its JavaScript is bundled
         // into the shared Genesis frontend asset. Loading Joomla's Bootstrap modules
         // as well would bind every data-bs-* toggle twice.
-    }
-
-    protected static function registerMootools(): void
-    {
-        parent::registerMootools();
-
-        return;
-    }
-
-    protected static function registerMootoolsMore(): void
-    {
-        parent::registerMootoolsMore();
-
-        return;
     }
 
     /**

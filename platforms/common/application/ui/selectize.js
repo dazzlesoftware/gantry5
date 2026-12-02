@@ -607,6 +607,17 @@ let SelectizeDefinition = {
             $control_input.attribute('placeholder', this.options.placeholder);
         }
 
+        // ARIA: the search input takes the accessible name of the control it replaces.
+        let label = $input.attribute('aria-label') || $input.attribute('title');
+        if (!label && $input.attribute('id')) {
+            let labelElement = document.querySelector('label[for="' + CSS.escape($input.attribute('id')) + '"]');
+            label = labelElement ? labelElement.textContent.trim() : '';
+        }
+        label = label || this.options.placeholder;
+        if (label) {
+            $control_input.attribute('aria-label', label);
+        }
+
         // if splitOn was not passed in, construct it from the delimiter to allow pasting universally
         if (!this.options.splitOn && this.options.delimiter) {
             let delimiterEscaped = this.options.delimiter.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
@@ -1747,7 +1758,6 @@ let SelectizeDefinition = {
 
             // ARIA
             $item.attribute('id', this.rand + '-' + slugify($item.attribute('data-value')));
-            if (inputMode === 'multi') $item.attribute('aria-selected', true);
 
             wasFull = this.isFull();
             this.items.splice(this.caretPos, 0, value);
@@ -2269,7 +2279,12 @@ let SelectizeDefinition = {
         }
         if (templateName === 'option' || templateName === 'item') {
             name = escape_replace(escapeHTML(value || ''));
-            html = html.data('value', name).attribute('id', slugify(this.rand + '-' + name)).attribute('role', 'treeitem').attribute('aria-label', trim(data.text)).attribute('aria-selected', 'false');
+            html = html.data('value', name).attribute('id', slugify(this.rand + '-' + name));
+        }
+        // Options are the items of the dropdown tree. The selected items shown in the control are
+        // not in the tree: they only name the combobox (its aria-labelledby), by their text.
+        if (templateName === 'option') {
+            html = html.attribute('role', 'treeitem').attribute('aria-label', trim(data.text)).attribute('aria-selected', 'false');
         }
 
         // update cache

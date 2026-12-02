@@ -214,6 +214,44 @@ describe('ui/selectize', () => {
             expect(Array.from(groups[1].querySelectorAll('[data-value]')).map((option) => option.getAttribute('data-value'))).toEqual(['apple', 'leek']);
         });
 
+        it('names its search input like the control it replaces', () => {
+            const named = (attributes, before = '') => {
+                document.body.innerHTML = `${before}<form><select name="fruit" ${attributes}><option value="apple" selected>Apple</option></select></form>`;
+                return create(document.querySelector('select')).$control_input.attribute('aria-label');
+            };
+            expect(named('aria-label="Outlines" title="Ignored"')).toBe('Outlines');
+            expect(named('title="Fruit title"')).toBe('Fruit title');
+            expect(named('id="fruit-field"', '<label for="fruit-field"> Fruit label </label>')).toBe('Fruit label');
+            expect(named('id="unlabelled" placeholder="Pick a fruit"')).toBe('Pick a fruit');
+            expect(named('')).toBeNull();
+        });
+
+        it('keeps the tree item role for the options of the dropdown, not for the selected item', async () => {
+            const instance = create(select());
+            const item = instance.$control[0].querySelector('.g-item');
+            expect(item.hasAttribute('role')).toBe(false);
+            expect(item.hasAttribute('aria-selected')).toBe(false);
+            expect(item.hasAttribute('aria-label')).toBe(false);
+            // the combobox is named by the selected item
+            expect(instance.$wrapper.attribute('aria-labelledby')).toBe(item.id);
+
+            instance.focus();
+            await flush();
+            const options = Array.from(instance.$dropdown_content[0].querySelectorAll('[data-selectable]'));
+            expect(options.length).toBeGreaterThan(0);
+            options.forEach((option) => {
+                expect(option.getAttribute('role')).toBe('treeitem');
+                expect(option.closest('[role="tree"]')).toBe(instance.$dropdown_content[0]);
+            });
+
+            const multi = create(select('multiple'));
+            multi.addItem('apple');
+            multi.$control[0].querySelectorAll('.g-item').forEach((selected) => {
+                expect(selected.hasAttribute('role')).toBe(false);
+                expect(selected.hasAttribute('aria-selected')).toBe(false);
+            });
+        });
+
         it('escapes labels in rendered options and items', () => {
             const instance = create(select('', '<option value="x" selected>&lt;img src=x onerror=alert(1)&gt;</option>'));
             const item = instance.$control[0].querySelector('.g-item');

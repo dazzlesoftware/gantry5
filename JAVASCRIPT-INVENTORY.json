@@ -22,27 +22,27 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 322,
+    "totalFiles": 324,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 296,
+      "first_party_source": 298,
       "generated_bundle": 4,
       "platform_owned_integration": 3,
       "third_party_vendored": 14
     },
     "areas": {
-      "administration": 89,
+      "administration": 90,
       "build": 7,
       "frontend_core": 5,
       "platform_integration": 3,
       "recovered_theme": 33,
       "shared_browser_asset": 84,
-      "test": 101
+      "test": 102
     },
-    "activeReferencedFiles": 231,
+    "activeReferencedFiles": 233,
     "unreferencedFiles": 91,
     "commonjsFiles": 10,
-    "esModuleFiles": 197,
+    "esModuleFiles": 199,
     "varFiles": 18,
     "legacyBrowserApiFiles": 5,
     "inlineCodeGenerationFiles": 0,
@@ -4544,6 +4544,49 @@
       }
     },
     {
+      "path": "platforms/common/application/fields/checkboxes.js",
+      "area": "administration",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 10,
+      "consumers": [
+        "platforms/common/application/fields/index.js",
+        "platforms/common/js/main.js",
+        "platforms/common/templates/forms/fields/checkboxes/checkboxes.html.twig",
+        "platforms/phpbb/genesis/admin/common/js/main.js",
+        "platforms/phpbb/genesis/admin/common/templates/forms/fields/checkboxes/checkboxes.html.twig",
+        "platforms/phpbb/genesis/admin/templates/forms/fields/checkboxes/checkboxes.html.twig",
+        "tests/integration/Fields/CheckboxesFieldTest.php",
+        "tests/integration/Fields/FieldCatalogue.php",
+        "tests/js/admin/fields/checkboxes.test.js",
+        "tests/php83/AdministrationEsModulesBuildTest.php"
+      ],
+      "bytes": 1756,
+      "lines": 47,
+      "sha256": "8ca32bf65fd7e5a92982a50aa430b397190a977dd70aeeb0060b873d3581ea32",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [
+          "change"
+        ],
+        "dataAttributes": [
+          "checkboxes-field",
+          "checkboxes-use",
+          "checkboxesField",
+          "checkboxesUse"
+        ],
+        "storageKeys": []
+      }
+    },
+    {
       "path": "platforms/common/application/fields/index.js",
       "area": "administration",
       "classification": "first_party_source",
@@ -4622,9 +4665,9 @@
         "tests/js/frontend/totop/index.test.js",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 9642,
-      "lines": 254,
-      "sha256": "79c5a8f4f7473bcf1e78645253c96dddfb9268a696765c4bba34d0e4fea0015b",
+      "bytes": 9668,
+      "lines": 255,
+      "sha256": "39bdf45f894acefae8fc31ba9625d403ebe921f194577d6c14b8034c981d0b85",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -4992,9 +5035,9 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js"
       ],
-      "bytes": 1951,
-      "lines": 53,
-      "sha256": "33af09b5a3695dd0d77e4ac0dbb04c8dca33594dfd2aecc2c3ed57664bf73b37",
+      "bytes": 2103,
+      "lines": 54,
+      "sha256": "2c9c964256510fad71c7d5b5eb9c249c313ccb4a42449eb7a1aaa415fbaeda79",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5839,9 +5882,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 22239,
-      "lines": 548,
-      "sha256": "66b75d41e96a87f333337bf471abfc7c348ab40ee637ca57b7ce3b328b77fddd",
+      "bytes": 22898,
+      "lines": 558,
+      "sha256": "7ecbe25e4c56ca1fbc38cd00dd4375874e9fee6130de1a8ce0c13453bb5500e3",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -7730,9 +7773,9 @@
         "tests/js/admin/ui/popover.test.js",
         "tests/php83/FinalJavaScriptEs6CleanupTest.php"
       ],
-      "bytes": 22000,
+      "bytes": 22042,
       "lines": 664,
-      "sha256": "2e8c9157ec5e282a63a0f5692dc4efa9cb651dbb0f1c6eb0a39ee2f6ea0d106c",
+      "sha256": "993166943a781c65ab9339eed9c22823578e2e470ddf8a15a037f7a67745850d",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -7807,9 +7850,9 @@
         "tests/js/admin/utils/ajaxify-links.test.js",
         "tests/php83/AdministrationDomFacadeRemovalTest.php"
       ],
-      "bytes": 90536,
-      "lines": 2529,
-      "sha256": "86fa456927b8b0d135d899416a5548fc2ba2ae3aabda6796ea7cb227882a5f31",
+      "bytes": 91282,
+      "lines": 2544,
+      "sha256": "bf0b2b349ba8123775caada76b3eae9a1ed397ba37416ece0fc711e954800c9c",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -8213,12 +8256,13 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 32,
+      "activeReferenceCount": 33,
       "consumers": [
         "platforms/common/application/assignments/index.js",
         "platforms/common/application/changelog/index.js",
         "platforms/common/application/configurations/dropdown-edit.js",
         "platforms/common/application/configurations/index.js",
+        "platforms/common/application/fields/checkboxes.js",
         "platforms/common/application/fields/index.js",
         "platforms/common/application/fields/multicheckbox.js",
         "platforms/common/application/lm/index.js",
@@ -9086,9 +9130,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 636001,
-      "lines": 15503,
-      "sha256": "e5aa969f8dfcecc06f8346852a7d2a5effd392ffc582eb08dc09f9c178bfb01f",
+      "bytes": 638293,
+      "lines": 15556,
+      "sha256": "7368862da7181913f95da153c120227123cd62ccc41a99f7b3d084cd4b01d0c6",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -9124,6 +9168,9 @@
           "atom-remove",
           "category",
           "changelog",
+          "checkboxes-field",
+          "checkboxesField",
+          "checkboxesUse",
           "collection-addnew",
           "collection-data",
           "collection-duplicate",
@@ -9393,9 +9440,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 636001,
-      "lines": 15503,
-      "sha256": "e5aa969f8dfcecc06f8346852a7d2a5effd392ffc582eb08dc09f9c178bfb01f",
+      "bytes": 638293,
+      "lines": 15556,
+      "sha256": "7368862da7181913f95da153c120227123cd62ccc41a99f7b3d084cd4b01d0c6",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -9431,6 +9478,9 @@
           "atom-remove",
           "category",
           "changelog",
+          "checkboxes-field",
+          "checkboxesField",
+          "checkboxesUse",
           "collection-addnew",
           "collection-data",
           "collection-duplicate",
@@ -9827,6 +9877,38 @@
       }
     },
     {
+      "path": "tests/js/admin/fields/checkboxes.test.js",
+      "area": "test",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 1,
+      "consumers": [
+        "tests/integration/Fields/CheckboxesFieldTest.php"
+      ],
+      "bytes": 3050,
+      "lines": 72,
+      "sha256": "b71f29ee3d7b4c4bca15a6541f5844bb1e3fc1c5b7b362ce695e58585ba0f594",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [
+          "change"
+        ],
+        "dataAttributes": [
+          "checkboxes-field",
+          "checkboxes-use"
+        ],
+        "storageKeys": []
+      }
+    },
+    {
       "path": "tests/js/admin/fields/index.test.js",
       "area": "test",
       "classification": "first_party_source",
@@ -9992,9 +10074,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 22015,
-      "lines": 434,
-      "sha256": "97d15661b267cfe60c6536cbee12f6d0d61683f54129dbcc37e460cd2a896946",
+      "bytes": 22372,
+      "lines": 441,
+      "sha256": "36d81ead317ea981d26460054bd52662c1a49f8eef5b8738fad5166c0d194333",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -10021,6 +10103,7 @@
           "lm-preset-grid",
           "lm-root",
           "lm-settings",
+          "lm-structure-menu",
           "lm-subtype",
           "root-not-found",
           "tip",
@@ -10643,9 +10726,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 30131,
-      "lines": 553,
-      "sha256": "b7d8febabe87619a00cf8672517abce81ce9df2d53dbd82edbff68792959457d",
+      "bytes": 32189,
+      "lines": 589,
+      "sha256": "c9dd2d1c2ca19679f739ceb9597d71a3938e2d2cab94b62d03d6dd65c36163bb",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -11598,9 +11681,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 26152,
-      "lines": 504,
-      "sha256": "80ff54fab10bf770c674d1b262becfb0d6dcd654d356049db51d48e7199d207c",
+      "bytes": 26467,
+      "lines": 511,
+      "sha256": "5c6e3b54f1893d8d648aff49e90e067287339859ac3aa64d2ddb46088daab8a2",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -11690,9 +11773,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 3789,
-      "lines": 83,
-      "sha256": "82f55ec6fc283a06919a4d7020fa9b298789081fd9001890690f6e8aced79b12",
+      "bytes": 5933,
+      "lines": 121,
+      "sha256": "44f97249d1d8294f33cd78aabf7aa3e9a023c8497f3d51e83fc1f0fa32e34787",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -11700,7 +11783,9 @@
         "prototype": true,
         "legacyBrowserApi": false,
         "inlineCodeGeneration": false,
-        "globals": [],
+        "globals": [
+          "getComputedStyle"
+        ],
         "customEvents": [
           "update"
         ],
@@ -11715,13 +11800,14 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 1,
+      "activeReferenceCount": 2,
       "consumers": [
+        "tests/integration/Admin/AdminAccessibilityMarkupTest.php",
         "tests/js/admin/ui/selectize-behaviour.test.js"
       ],
-      "bytes": 28712,
-      "lines": 574,
-      "sha256": "3c50ae3d8c54bdec58196887534c1cb682a97586784e9a01e1a85319697a8c63",
+      "bytes": 30891,
+      "lines": 612,
+      "sha256": "d37cef5eacd12e897f963a2df420a223cebd5e3c801a15aa6655cc789241bf70",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -12846,13 +12932,14 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 75,
+      "activeReferenceCount": 76,
       "consumers": [
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
         "tests/js/admin/configurations/dropdown-edit.test.js",
         "tests/js/admin/configurations/index.test.js",
+        "tests/js/admin/fields/checkboxes.test.js",
         "tests/js/admin/fields/index.test.js",
         "tests/js/admin/fields/multicheckbox.test.js",
         "tests/js/admin/fields/show-when.test.js",

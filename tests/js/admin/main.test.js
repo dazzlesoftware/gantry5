@@ -524,6 +524,42 @@ describe('page wiring edge cases', () => {
         expect(trigger.getAttribute('aria-expanded')).toBe('false');
     });
 
+    it('sets the open state on the child that opens the popover, keeping the list item a list item', () => {
+        adminContainer(`<ul><li data-g-extras data-g-popover data-g-popover-style="extras"><a href="#" aria-haspopup="true" aria-expanded="false">Extras</a>
+            <ul data-popover-content class="hidden"><li>One</li></ul></li></ul>`);
+        const item = document.querySelector('[data-g-extras]');
+        const link = item.querySelector('a');
+        click(link);
+        expect(document.querySelector('.genesis-popover')).not.toBeNull();
+        expect(link.getAttribute('aria-expanded')).toBe('true');
+        expect(item.hasAttribute('aria-expanded')).toBe(false);
+        click(link);
+        expect(link.getAttribute('aria-expanded')).toBe('false');
+        expect(item.hasAttribute('aria-expanded')).toBe(false);
+    });
+
+    it('opens popover triggers with role="button" with Enter and Space', () => {
+        adminContainer(`<div class="button" data-g-popover role="button" tabindex="0" aria-haspopup="true" aria-expanded="false"><span>Clear</span>
+            <ul data-popover-content class="hidden"><li><a href="#">Full Layout</a></li></ul></div>`);
+        const trigger = document.querySelector('[data-g-popover]');
+        const keydown = (target, key) => {
+            const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+            target.dispatchEvent(event);
+            return event;
+        };
+
+        expect(keydown(trigger, 'a').defaultPrevented).toBe(false);
+        expect(keydown(trigger.querySelector('span'), 'Enter').defaultPrevented).toBe(false);
+        expect(document.querySelector('.genesis-popover')).toBeNull();
+
+        expect(keydown(trigger, 'Enter').defaultPrevented).toBe(true);
+        expect(document.querySelector('.genesis-popover')).not.toBeNull();
+        expect(trigger.getAttribute('aria-expanded')).toBe('true');
+
+        expect(keydown(trigger, ' ').defaultPrevented).toBe(true);
+        expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    });
+
     it('builds a generic popover from content placed next to the trigger', () => {
         adminContainer(`<div><a href="#" data-g-popover>More</a><ul data-popover-content hidden><li>Sibling item</li></ul></div>`);
         click(document.querySelector('[data-g-popover]'));

@@ -32,10 +32,6 @@ class Document extends HtmlDocument
     /** @var array */
     protected static array $availableFrameworks = [
         'bootstrap.5' => 'registerBootstrap5',
-        'mootools' => 'registerMootools',
-        'mootools.framework' => 'registerMootools',
-        'mootools.core' => 'registerMootools',
-        'mootools.more' => 'registerMootoolsMore',
         'lightcase' => 'registerLightcase',
         'lightcase.init' => 'registerLightcaseInit',
     ];
@@ -217,16 +213,6 @@ class Document extends HtmlDocument
         // into the shared Genesis frontend asset.
     }
 
-    protected static function registerMootools(): void
-    {
-        \wp_enqueue_script('mootools', 'https://cdnjs.cloudflare.com/ajax/libs/mootools/1.5.2/mootools-core-compat.min.js', [], '1.5.2', true);
-    }
-
-    protected static function registerMootoolsMore(): void
-    {
-        \wp_enqueue_script('mootools-more', 'https://cdnjs.cloudflare.com/ajax/libs/mootools-more/1.5.2/mootools-more-compat-compressed.js', ['mootools'], '1.5.2', true);
-    }
-    
     /**
      * Override getHtml method to include WordPress-specific block handling
      * 

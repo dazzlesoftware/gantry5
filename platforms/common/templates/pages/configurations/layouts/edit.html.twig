@@ -50,14 +50,14 @@
                     aria-label="{{ 'GENESIS_PLATFORM_LM_LOAD_PRESET'|trans }}">
                 <i class="fa fa-fw fa-code-branch" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LOAD'|trans }}</span>
             </button>
-            <div class="button" data-g-popover aria-haspopup="true" aria-expanded="false" role="presentation">
+            <div class="button" data-g-popover role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
                 <span><i class="far fa-fw fa-trash-alt" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_CLEAR'|trans }} <i class="font-small fa fa-fw fa-chevron-down" aria-hidden="true"></i></span>
-                <ul data-popover-content class="hidden" tabindex="0">
+                <ul data-popover-content class="hidden">
                     <li data-g-popover-follow>
                         <a tabindex="0"
                            href="#"
                            data-lm-clear="full"
-                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}"
+                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}: {{ 'GENESIS_PLATFORM_LM_CLEAR_FULL'|trans }}"
                         ><i class="fa fa-fw fa-trash" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_LM_CLEAR_FULL'|trans }}
                         </a>
                     </li>
@@ -65,7 +65,7 @@
                         <a tabindex="0"
                            href="#"
                            data-lm-clear="keep-inheritance"
-                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}"
+                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}: {{ 'GENESIS_PLATFORM_LM_CLEAR_KEEP_INHERITANCE'|trans }}"
                         ><i class="far fa-fw fa-trash-alt" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_LM_CLEAR_KEEP_INHERITANCE'|trans }}
                         </a>
                     </li>
@@ -115,14 +115,14 @@
                 <a href="#" class="button" data-lm-switcher="{{ genesis.route(switcher_url) }}">
                     <i class="fa fa-fw fa-code-branch" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LOAD'|trans }}</span>
                 </a>
-                <div data-g-popover class="button" aria-haspopup="true" aria-expanded="false" role="presentation">
+                <div data-g-popover class="button" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
                 <span><i class="far fa-fw fa-trash-alt" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_CLEAR'|trans }} <i class="fa fa-fw fa-chevron-down font-small" aria-hidden="true"></i></span>
-                <ul data-popover-content class="hidden" tabindex="0">
+                <ul data-popover-content class="hidden">
                     <li data-g-popover-follow>
                         <a tabindex="0"
                            href="#"
                            data-lm-clear="full"
-                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}"
+                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}: {{ 'GENESIS_PLATFORM_LM_CLEAR_FULL'|trans }}"
                         ><i class="fa fa-fw fa-trash" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_LM_CLEAR_FULL'|trans }}
                         </a>
                     </li>
@@ -130,7 +130,7 @@
                         <a tabindex="0"
                            href="#"
                            data-lm-clear="keep-inheritance"
-                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}"
+                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}: {{ 'GENESIS_PLATFORM_LM_CLEAR_KEEP_INHERITANCE'|trans }}"
                         ><i class="far fa-fw fa-trash-alt" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_LM_CLEAR_KEEP_INHERITANCE'|trans }}
                         </a>
                     </li>

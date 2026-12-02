@@ -40,7 +40,6 @@ final class FieldCatalogue
         'button.dropdown.dropdown-separated' => 'Unfinished upstream stub ("Start work on append and prepend"): Twig syntax error, never compiled.',
         'button.group.group' => 'Empty upstream stub (0 bytes).',
         'input.group.group' => 'Base template of the input fields (prepend/append wrapper), not a field type.',
-        'checkboxes.checkboxes' => 'Legacy: several checkboxes share one name (name[]), which the admin save script cannot post (it keeps one value per name and posts a checkbox as 0/1). Use input.multicheckbox.',
     ];
 
     /**
@@ -94,6 +93,8 @@ final class FieldCatalogue
             'input.radios' => $choice,
             'toggle.toggle' => ['field' => ['options' => [0 => 'Off', 1 => 'On', 2 => 'Auto']], 'value' => '2', 'default' => '1'] + $choice,
             'input.multicheckbox' => ['value' => 'a,c', 'default' => 'b', 'control' => "//input[@type='hidden']"] + $choice,
+            // A list of the checked keys, kept as JSON in one hidden input (fields/checkboxes.js).
+            'checkboxes.checkboxes' => ['kind' => 'json', 'field' => ['options' => self::OPTIONS], 'value' => ['a', 'c'], 'default' => ['b'], 'payload' => false, 'control' => "//input[@type='hidden']"],
             'genesis.outlines' => ['field' => [], 'value' => 'default', 'default' => 'default'] + $choice,
             'menu.list' => ['field' => ['options' => ['' => 'Use Default']], 'value' => 'mainmenu', 'default' => ''] + $choice,
             'menu.item' => ['field' => ['options' => ['' => 'Active Item', 'about' => 'About', 'contact' => 'Contact']], 'value' => 'about', 'default' => 'contact'] + $choice,
