@@ -376,6 +376,91 @@ class ContentManager
     }
 
     /**
+     * Theme particle settings made before content providers existed, upgraded to the content
+     * settings legacy() maps them to, for the admin forms: the form shows (and saves) the content
+     * source "Joomla: Articles" with the old filters instead of Manual Content, so the particle
+     * keeps its content without being set up again. The legacy source setting and the mapped
+     * legacy settings are removed; values are normalized to the options of the content/query
+     * fields (the same query as legacy() at render). Settings legacy() does not map are returned
+     * unchanged.
+     *
+     * @param array<string, mixed> $particle  the stored settings (e.g. the attributes of a layout item)
+     * @param array<string, string> $legacy   as legacy()
+     * @param array<string, mixed> $defaults  as legacy()
+     * @param array<string, mixed> $inherited the settings $particle overrides (the particle defaults):
+     *                                        a particle that inherits `source: joomla` is upgraded too
+     * @return array<string, mixed>
+     */
+    public function upgrade(mixed $particle, array $legacy = [], array $defaults = [], string $legacySourceKey = 'source', mixed $inherited = []): array
+    {
+        $particle = $this->toArray($particle);
+        $merged = array_replace_recursive($this->toArray($inherited), $particle);
+        $source = (string) ($this->toArray($merged['content'] ?? [])['source'] ?? '');
+        if (($source !== '' && $source !== self::MANUAL) || ($merged[$legacySourceKey] ?? '') !== self::LEGACY_SOURCE) {
+            return $particle;
+        }
+
+        $content = $this->legacy($merged, $legacy, $defaults, $legacySourceKey);
+
+        // The values the content/query fields offer (ContentQuery reads them the same way).
+        foreach (['categories', 'items'] as $key) {
+            if (isset($content[$key]) && is_array($content[$key])) {
+                $content[$key] = implode(',', array_map('strval', $content[$key]));
+            }
+        }
+        if (isset($content['ordering'])) {
+            $ordering = strtoupper((string) $content['ordering']);
+            if ($ordering === 'RANDOM') {
+                $content['orderby'] = 'random';
+            }
+            $content['ordering'] = $ordering === 'ASC' ? 'ASC' : 'DESC';
+        }
+        if (isset($content['featured']) && !in_array($content['featured'], [ContentQuery::FEATURED_EXCLUDE, ContentQuery::FEATURED_ONLY], true)) {
+            $content['featured'] = ContentQuery::FEATURED_INCLUDE;
+        }
+        if (isset($content['limit'])) {
+            $content['limit'] = max(1, min(ContentQuery::MAX_LIMIT, (int) $content['limit']));
+        }
+        if (isset($content['offset'])) {
+            $content['offset'] = max(0, (int) $content['offset']);
+        }
+
+        unset($particle[$legacySourceKey]);
+        foreach ($legacy ?: self::LEGACY_ARTICLE_SETTINGS as $path) {
+            $this->unsetPath($particle, explode('.', $path));
+        }
+        // What legacy() reads at render; stored content settings (blueprint defaults) did not apply.
+        $particle['content'] = $content;
+
+        return $particle;
+    }
+
+    /**
+     * Removes a dot path and the parents it leaves empty.
+     *
+     * @param array<string, mixed> $data
+     * @param list<string> $path
+     */
+    protected function unsetPath(array &$data, array $path): void
+    {
+        $key = array_shift($path);
+        if ($key === null || !array_key_exists($key, $data)) {
+            return;
+        }
+        if ($path === []) {
+            unset($data[$key]);
+
+            return;
+        }
+        if (is_array($data[$key])) {
+            $this->unsetPath($data[$key], $path);
+            if ($data[$key] === []) {
+                unset($data[$key]);
+            }
+        }
+    }
+
+    /**
      * Provider content in the shape of the Joomla article objects that theme
      * particles printed before content providers existed (`article.title`,
      * `article.route`, `article.introtext`, `article.text`,

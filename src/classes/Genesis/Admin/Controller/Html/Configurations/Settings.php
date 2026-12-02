@@ -110,14 +110,21 @@ class Settings extends HtmlController
         } else {
             $this->params['overrideable'] = true;
             // The form reads the inherited values at "particle.<field>", like the outline's own values.
-            $this->params['defaults'] = ['particle' => $this->container['defaults']->get($prefix)];
+            // Settings saved with the former "Content Source: Joomla" select: shown as that content source.
+            $this->params['defaults'] = ['particle' => $particles->upgradeLegacyContent($id, $this->container['defaults']->get($prefix) ?? [])];
             $data = ConfigServiceProvider::load($this->container, $outline, false, false);
         }
 
         $this->params += [
             'scope' => 'particle.',
             'particle' => $blueprints,
-            'data' =>  ['particle' => $data->get($prefix)],
+            // Settings saved with the former "Content Source: Joomla" select: shown as that content source
+            // (an outline that inherits them shows them as inherited values).
+            'data' =>  ['particle' => $particles->upgradeLegacyContent(
+                $id,
+                $data->get($prefix) ?? [],
+                $outline === 'default' || $data->get($prefix . '.source') === null ? [] : $this->container['defaults']->get($prefix)
+            )],
             'id' => $id,
             'parent' => "configurations/{$outline}/settings",
             'route'  => "configurations.{$outline}.settings.{$prefix}",

@@ -4,6 +4,11 @@ type: particle
 category: slider
 icon: fa-quote-left
 
+# Settings saved with the former "Content Source: Joomla" select: the arguments of
+# genesis.content.legacy() in the template, also used by the admin form to show them as
+# the content source "Joomla: Articles" (ContentManager::upgrade()).
+legacy_content: {}
+
 form:
   fields:
     enabled:

@@ -156,6 +156,43 @@ class Particles
     }
 
     /**
+     * Settings of a theme particle saved with the former "Content Source: Joomla" select, as
+     * the content source settings they map to (the blueprint's `legacy_content`: the arguments
+     * of genesis.content.legacy() in the template). The admin forms show them, so the particle
+     * keeps its content when it is saved again. Other settings are returned unchanged.
+     *
+     * @param string $id the particle
+     * @param mixed $settings the stored settings shown in the form
+     * @param mixed $inherited the settings they override (the particle defaults), if any
+     * @return array
+     */
+    public function upgradeLegacyContent(string $id, mixed $settings, mixed $inherited = []): array
+    {
+        $settings = is_object($settings) && method_exists($settings, 'toArray') ? (array) $settings->toArray() : (array) $settings;
+
+        try {
+            $blueprint = $this->get($id);
+        } catch (\RuntimeException $e) {
+            return $settings;
+        }
+        if (!isset($blueprint['legacy_content']) || !is_array($blueprint['legacy_content'])) {
+            return $settings;
+        }
+
+        /** @var \Genesis\Component\Content\Provider\ContentManager $content */
+        $content = $this->container['content'];
+        $legacy = $blueprint['legacy_content'];
+
+        return $content->upgrade(
+            $settings,
+            (array) ($legacy['settings'] ?? []),
+            (array) ($legacy['defaults'] ?? []),
+            'source',
+            is_object($inherited) && method_exists($inherited, 'toArray') ? (array) $inherited->toArray() : (array) $inherited
+        );
+    }
+
+    /**
      * @param string $id
      * @return BlueprintForm
      */

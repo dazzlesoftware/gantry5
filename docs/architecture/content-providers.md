@@ -278,10 +278,20 @@ Article / News Tabs, ... in 49 themes) read their CMS items from
   ascending, no featured articles" of the accordions);
 - anything else (`source: particle`, no source) is Manual Content, unchanged.
 
-As for the Articles Scroller, the mapping is done on the fly until the particle
-is saved with a content source: the admin form shows the new Content Source
-settings (Manual Content by default), so choose "Joomla: Articles" and the
-categories again before saving a particle that showed Joomla articles. Where no
+The mapping is done on the fly until the particle is saved with a content
+source. The admin forms show it: each converted blueprint declares the
+arguments its template passes to `legacy()` as `legacy_content`
+(`settings` = the map, `defaults`), and `Admin\Particles::upgradeLegacyContent()`
+(`ContentManager::upgrade()`) turns saved legacy settings into the content
+settings `legacy()` reads, normalized to the field options, and drops the
+legacy `source` and mapped settings. The layout, menu and position particle
+dialogs, the particle module picker and the particle settings page (an outline
+that inherits the legacy settings shows them as inherited values) therefore
+show "Joomla: Articles" with the old categories, limit and ordering, and
+saving the form stores them as a content source without choosing them again.
+`ThemeContentSourceTest` checks that `legacy_content` matches each template
+and that the upgraded settings render the same. Particles that are never
+opened in a form keep their legacy settings (still mapped at render). Where no
 `joomla.articles` provider exists (WordPress, Grav, phpBB), a legacy particle
 shows its manual items. Legacy Joomla particles are not served from the static
 particle cache (`ThemeTrait`); the 14 blueprints that cached only
@@ -625,13 +635,18 @@ Automated:
   manual fallback, mapping (paths, literals, text length, images, custom
   field mapping), caching per permission context, random not cached,
   failure handling, legacy migration, admin descriptions, legacy theme
-  particle settings (`legacy()`) and the Joomla article shape (`articles()`).
+  particle settings (`legacy()`, `upgrade()`) and the Joomla article shape (`articles()`).
 - `tests/integration/Particles/ThemeContentSourceTest.php`: every converted
   theme particle shows provider content for legacy Joomla settings (mapped
   filters) and for a content source, and runs no query for Manual Content
   (group `theme-particles`, per theme); the Aeonix Swiper in detail (query,
   titles, links, images, unchanged manual output, fallback without Joomla);
-  no shared theme particle calls `joomla.finder('content' | 'category')`.
+  no shared theme particle calls `joomla.finder('content' | 'category')`;
+  `legacy_content` matches each template and the upgraded legacy settings
+  render the same.
+- `tests/integration/Admin/LegacyContentSourceFormTest.php`: the layout and
+  menu particle dialogs and the particle settings page show legacy settings
+  as "Joomla: Articles" with the old filters, and saving them keeps the query.
 - `tests/php83/PlatformIsolationTest.php`: shared particles do not call CMS
   APIs, shared PHP does not branch on platforms, providers live in their
   platform layer, Academy/Blog/Codex only in the Joomla layer, every

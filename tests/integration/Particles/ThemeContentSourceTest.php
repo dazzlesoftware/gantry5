@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Genesis\Tests\Integration\Particles;
 
+use Genesis\Component\Content\Provider\ContentManager;
 use Genesis\Component\Content\Provider\ContentQuery;
 use Genesis\Tests\Integration\Particles\Output\ContentParticleOutputTestCase;
 use Genesis\Tests\Integration\Particles\Output\FakeContentProvider;
 use Genesis\Tests\Integration\Particles\Output\RenderedParticle;
 use Genesis\Tests\Integration\Support\TestTheme;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * Theme particles (themes/<theme>/common/particles) that loaded Joomla articles before
@@ -181,6 +183,69 @@ final class ThemeContentSourceTest extends ContentParticleOutputTestCase
         // The Category List lists the categories of up to 100 items; it had no article limit setting.
         self::assertSame($particle === 'categorylist' ? ContentQuery::MAX_LIMIT : 2, $query->limit);
         self::assertContentShown($out, "{$theme}/{$particle}");
+    }
+
+    /**
+     * The admin forms show legacy settings as the content source they map to
+     * (Admin\Particles::upgradeLegacyContent(): the blueprint's legacy_content, ContentManager::upgrade()),
+     * so saving the form keeps the particle's content: the upgraded settings render the same.
+     *
+     * @dataProvider convertedParticles
+     * @group theme-particles
+     */
+    public function testUpgradedLegacySettingsRenderTheSame(string $theme, string $particle): void
+    {
+        $folder = GENESIS_ROOT . "/themes/{$theme}/common/particles";
+        $blueprint = Yaml::parseFile("{$folder}/{$particle}.yaml");
+        self::assertIsArray($blueprint['legacy_content'] ?? null, "{$theme}/{$particle}.yaml declares legacy_content.");
+
+        // legacy_content: the arguments of the template's genesis.content.legacy(particle, ...) call.
+        self::assertSame(1, preg_match('/genesis\.content\.legacy\(particle(?:,\s*(\{[^}]*\}),\s*(\{[^}]*\}))?\)/', (string) file_get_contents("{$folder}/{$particle}.html.twig"), $call));
+        $settings = (array) ($blueprint['legacy_content']['settings'] ?? []);
+        $defaults = (array) ($blueprint['legacy_content']['defaults'] ?? []);
+        self::assertSame([(array) Yaml::parse($call[1] ?? '{}'), (array) Yaml::parse($call[2] ?? '{}')], [$settings, $defaults], 'legacy_content matches the template.');
+
+        // The upgrade removes the legacy settings: none of them is a field of the blueprint.
+        $fields = self::fieldNames((array) ($blueprint['form'] ?? []));
+        foreach (['source', ...array_values($settings ?: ContentManager::LEGACY_ARTICLE_SETTINGS)] as $legacy) {
+            self::assertNotContains($legacy, $fields, "The legacy setting {$legacy} is not a field any more.");
+        }
+
+        $provider = $this->joomlaProvider();
+        $before = $this->renderTheme($theme, $particle, self::LEGACY);
+        $queries = $provider->queries;
+        self::assertNotEmpty($queries);
+
+        $upgraded = $this->genesis['content']->upgrade(self::LEGACY, $settings, $defaults);
+        self::assertSame('joomla.articles', $upgraded['content']['source'] ?? null);
+        self::assertArrayNotHasKey('source', $upgraded);
+        $provider->queries = [];
+        $after = $this->renderTheme($theme, $particle, $upgraded);
+
+        self::assertEquals($queries, $provider->queries, 'The upgraded settings run the same queries.');
+        self::assertSame($before->html, $after->html, 'The upgraded settings render the same.');
+    }
+
+    /**
+     * Names of the fields of a blueprint form (dot paths; containers and collection item fields left out).
+     *
+     * @param array<string, mixed> $form
+     * @return list<string>
+     */
+    private static function fieldNames(array $form): array
+    {
+        $names = [];
+        foreach ((array) ($form['fields'] ?? []) as $name => $field) {
+            $name = (string) $name;
+            if ($name[0] !== '_' && $name[0] !== '.') {
+                $names[] = $name;
+            }
+            if (is_array($field) && isset($field['fields']) && ($name[0] === '_' || str_starts_with((string) ($field['type'] ?? ''), 'container.'))) {
+                array_push($names, ...self::fieldNames($field));
+            }
+        }
+
+        return $names;
     }
 
     /**

@@ -217,6 +217,8 @@ class Layout extends HtmlController
             $hasBlock = true;
             $prefix = "particles.{$name}";
             $defaults = (array) $this->container['config']->get($prefix);
+            // Settings saved with the former "Content Source: Joomla" select: shown as that content source.
+            $attributes = $this->container['particles']->upgradeLegacyContent($name, $attributes, $defaults);
 
             $blueprints = $this->container['particles']->getBlueprintForm($name);
             $blueprints->set('form/fields/_inherit', ['type' => 'genesis.inherit']);

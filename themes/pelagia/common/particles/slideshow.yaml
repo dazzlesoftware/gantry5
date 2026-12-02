@@ -4,6 +4,12 @@ type: particle
 category: slider
 icon: fa-camera-retro
 
+# Settings saved with the former "Content Source: Joomla" select: the arguments of
+# genesis.content.legacy() in the template, also used by the admin form to show them as
+# the content source "Joomla: Articles" (ContentManager::upgrade()).
+legacy_content:
+  defaults: {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}
+
 form:
   overrideable: false
   fields:

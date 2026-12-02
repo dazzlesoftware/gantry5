@@ -310,7 +310,12 @@ class Menu extends HtmlController
         $this->params += [
             'item'          => $item,
             'block'         => $block,
-            'data'          => ['particles' => [$name => $item->get('options.particle')]],
+            // Settings saved with the former "Content Source: Joomla" select: shown as that content source.
+            'data'          => ['particles' => [$name => $this->container['particles']->upgradeLegacyContent(
+                $name,
+                $item->get('options.particle'),
+                $this->container['config']->get("particles.{$name}")
+            )]],
             'particle'      => $blueprints,
             'parent'        => 'settings',
             'prefix'        => "particles.{$name}.",

@@ -199,6 +199,60 @@ final class ContentProviderTest extends TestCase
         self::assertSame(['source' => 'manual'], $manager->legacy(new \ArrayObject(['source' => 'particle', 'content' => ['source' => 'manual']])));
     }
 
+    public function testLegacyThemeParticleSettingsAreUpgradedForTheAdminForm(): void
+    {
+        $manager = $this->manager(new FakeProvider('joomla.articles'));
+        $particle = [
+            'source' => 'joomla',
+            'title' => 'Latest',
+            'article' => [
+                'filter' => ['categories' => ['3', '5'], 'articles' => '', 'featured' => 'show'],
+                'limit' => ['total' => '0', 'start' => '-1'],
+                'sort' => ['orderby' => 'publish_up', 'ordering' => 'random'],
+                'display' => ['title' => ['enabled' => 'show']],
+            ],
+            'content' => ['source' => 'manual', 'limit' => 6, 'tags' => '9'],
+        ];
+        $defaults = ['limit' => 5, 'offset' => 0, 'orderby' => 'publish_up', 'ordering' => 'ASC'];
+
+        $upgraded = $manager->upgrade($particle, [], $defaults);
+        self::assertSame([
+            'title' => 'Latest',
+            'article' => ['display' => ['title' => ['enabled' => 'show']]],
+            'content' => [
+                'source' => 'joomla.articles', 'categories' => '3,5', 'featured' => 'include', 'limit' => ContentQuery::MAX_LIMIT,
+                'offset' => 0, 'orderby' => 'random', 'ordering' => 'DESC',
+            ],
+        ], $upgraded, 'The form shows the content source the particle renders; the legacy filters are removed, display settings kept.');
+        // The upgraded settings render the same query as the legacy ones.
+        self::assertEquals(ContentQuery::fromArray($manager->legacy($particle, [], $defaults)), ContentQuery::fromArray($manager->legacy($upgraded, [], $defaults)));
+        self::assertEquals(ContentQuery::fromArray($manager->legacy($particle, [], $defaults)), ContentQuery::fromArray($upgraded['content']));
+
+        // Other setting names; settings not saved take the defaults of the old blueprint.
+        self::assertSame(
+            ['jintroimage' => 'enabled', 'content' => ['source' => 'joomla.articles', 'categories' => '7', 'limit' => 3, 'featured' => 'exclude', 'orderby' => 'published', 'ordering' => 'ASC']],
+            $manager->upgrade(
+                ['source' => 'joomla', 'jcategories' => '7', 'jarticles' => '3', 'jintroimage' => 'enabled'],
+                ['categories' => 'jcategories', 'limit' => 'jarticles'],
+                ['limit' => 1, 'featured' => 'exclude', 'orderby' => 'published', 'ordering' => 'ASC']
+            )
+        );
+
+        // Inherited legacy source (a layout item overriding some particle defaults).
+        self::assertSame(
+            ['content' => ['source' => 'joomla.articles', 'limit' => 2]],
+            $manager->upgrade(['jarticles' => '2'], ['limit' => 'jarticles'], [], 'source', ['source' => 'joomla'])
+        );
+
+        // Manual content, new content settings and other particles are unchanged.
+        $manual = ['source' => 'particle', 'items' => [['title' => 'Slide']], 'content' => ['source' => 'manual']];
+        self::assertSame($manual, $manager->upgrade($manual));
+        $saved = ['source' => 'joomla', 'article' => ['filter' => ['categories' => '3']], 'content' => ['source' => 'test.items']];
+        self::assertSame($saved, $manager->upgrade($saved));
+        self::assertSame(['title' => 'x'], $manager->upgrade(new \ArrayObject(['title' => 'x'])));
+        self::assertSame([], $manager->upgrade([]));
+    }
+
     public function testArticlesHaveTheLegacyJoomlaArticleShape(): void
     {
         $provider = new FakeProvider('joomla.articles');

@@ -219,6 +219,8 @@ class Positions extends HtmlController
         $data['options'] = isset($data['options']) ? $data['options'] : [];
         $data['options']['type'] = $name;
         $attributes = isset($data['options']['attributes']) ? $data['options']['attributes'] : [];
+        // Settings saved with the former "Content Source: Joomla" select: shown as that content source.
+        $attributes = $this->container['particles']->upgradeLegacyContent($name, $attributes, $this->container['config']->get("particles.{$name}"));
         $assignments = new Assignments();
 
         $this->params += [
