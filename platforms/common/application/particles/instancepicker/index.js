@@ -86,12 +86,15 @@ ready(() => {
 
         if (data.modal_close) return;
 
+        // The settings form is posted to its action or, like a browser would without one, to the URL it came from.
+        const remoteURL = parseAjaxURI(getAjaxURL(uri) + getAjaxSuffix());
+
         modal.open({
             content: translate('GENESIS_PLATFORM_JS_LOADING'),
             method: !value || data.type === 'module' ? 'get' : 'post',
             data: !value || data.type === 'module' ? {} : value,
             overlayClickToClose: false,
-            remote: parseAjaxURI(getAjaxURL(uri) + getAjaxSuffix()),
+            remote: remoteURL,
             remoteLoaded: (response, modalInstance) => {
                 if (!response.body.success) {
                     modal.enableCloseByOverlay();
@@ -142,7 +145,7 @@ ready(() => {
                     const post = Submit(fakeForm.elements, content);
                     request(
                         fakeForm.getAttribute('method'),
-                        parseAjaxURI(fakeForm.getAttribute('action') + getAjaxSuffix()),
+                        fakeForm.getAttribute('action') ? parseAjaxURI(fakeForm.getAttribute('action') + getAjaxSuffix()) : remoteURL,
                         post.valid.join('&') || {},
                         (error, saveResponse) => {
                             if (!saveResponse.body.success) {

@@ -168,6 +168,24 @@ describe('save button', () => {
         expect(notifications()).toContain('Menu has been saved.');
     });
 
+    it('posts the menu editor state to the current page when the menu form has no action', async () => {
+        adminContainer(`<form><button class="button-save" data-save="Menu">Save</button>
+            <select class="menu-select-wrap"><option value="mainmenu" selected>Main</option></select><div data-mm-id="x"></div></form>`);
+        const { menumanager } = Genesis.mm;
+        Object.assign(menumanager, { settings: {}, ordering: {}, items: {} });
+        const fetch = mockFetch(() => ({ success: true }));
+        window.GENESIS_AJAX_SUFFIX = '&format=json';
+        try {
+            click(document.querySelector('.button-save'));
+            await flush();
+        } finally {
+            window.GENESIS_AJAX_SUFFIX = '';
+        }
+        expect(fetch.calls[0].url).toBe(window.location.href + '&format=json');
+        expect(fetch.calls[0].url).not.toContain('null');
+        expect(notifications()).toContain('Menu has been saved.');
+    });
+
     it('shows when the page was last saved in the save tooltip', async () => {
         settingsForm('<input name="settings[a]" value="1">');
         mockFetch(() => ({ success: true }));

@@ -327,7 +327,10 @@ ready(function() {
 
                 data.items = items;
 
-                saveURL = parseAjaxURI(element.parent('form').attribute('action') + getAjaxSuffix());
+                // A form without action posts to the current page (saveURL above), like a browser would.
+                let menuForm = element.parent('form'),
+                    menuAction = menuForm ? menuForm.attribute('action') : null;
+                if (menuAction) { saveURL = parseAjaxURI(menuAction + getAjaxSuffix()); }
                 break;
 
             case 'positions':

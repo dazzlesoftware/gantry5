@@ -111,6 +111,23 @@ describe('particles/instancepicker', () => {
         expect(document.querySelector('.g-instancepicker-title').textContent).toBe('Logo 2');
     });
 
+    it('posts a settings form without action to the URL it was loaded from', async () => {
+        page('particle', JSON.stringify({ type: 'particle', particle: 'logo' }));
+        const fetchMock = mockFetch((url, options) => (options.method === 'POST' && fetchMock.calls.length > 1
+            ? { success: true, item: { title: 'Logo', particle: 'logo' } }
+            : { success: true, html: '<form method="post"><input name="title" value="Logo"><button type="submit">Apply</button></form>' }));
+
+        click(picker());
+        await flush();
+        click(document.querySelector('.genesis-dialog button[type="submit"]'));
+        await flush();
+
+        expect(fetchMock.calls).toHaveLength(2);
+        expect(fetchMock.calls[1].url).toBe(fetchMock.calls[0].url);
+        expect(fetchMock.calls[1].url).not.toContain('null');
+        expect(fetchMock.calls[1].body).toBe('title=Logo');
+    });
+
     it('shows the save error and leaves the field untouched', async () => {
         page('particle', JSON.stringify({ type: 'particle', particle: 'logo' }));
         mockFetch((url) => (url.includes('/save')
