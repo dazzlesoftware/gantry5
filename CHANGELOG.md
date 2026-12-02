@@ -85,6 +85,7 @@
       - Fixed the Swiper Carousel description being a heading; added Content Carousel Pro full width; theme search particles use the platform's search form (`Platform::searchForm()`).
       - Fixed menu columns getting the wrong items when the saved ordering has no first column, and validation of a single uploaded file failing with a TypeError.
       - Tests: PHP branch coverage of the shared classes measured and raised to 92 % (lines 98.8 %); `tests/coverage-branches` has the collector.
+      - Fixed pages showing unstyled when they were requested while another request was compiling the theme's stylesheet (e.g. the first visits after a cache clear): the request now waits for the other compilation to finish.
       - Fixed the WordPress admin Install page failing (its installer had no `loadExtension()`), and the Export page failing on WordPress (which exports widget positions only; it now answers 403).
       - Fixed new, duplicated and renamed outline cards missing their Duplicate button until the page was reloaded.
       - Fixed assignment labels: clicking the label of an unassigned item did nothing (its input is disabled until assigned); items that cannot be assigned are left alone.

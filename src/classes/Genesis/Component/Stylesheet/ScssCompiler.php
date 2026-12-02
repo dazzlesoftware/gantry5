@@ -46,6 +46,9 @@ class ScssCompiler extends CssCompiler
     /** @var Functions */
     protected Functions $functions;
 
+    /** Seconds to wait for another process that is compiling the same stylesheet. */
+    public static float $lockWaitSeconds = 30.0;
+
     /**
      * Constructor.
      */
@@ -146,6 +149,11 @@ class ScssCompiler extends CssCompiler
             // Close the file (free() alone kept it open when it was not locked).
             $file->unlock();
             $file->free();
+
+            // Wait until the other process has written it (regression: the page of this request
+            // linked a stylesheet that did not exist yet and showed unstyled, e.g. the first
+            // requests after a cache clear).
+            static::waitForUnlock($path);
 
             return false;
         }
@@ -415,6 +423,30 @@ WARN;
      * @param string $url
      * @return string
      */
+    /**
+     * Waits (up to $lockWaitSeconds) until no other process holds the write lock of a stylesheet.
+     */
+    protected static function waitForUnlock(string $path): void
+    {
+        $handle = @fopen($path, 'rb');
+        if ($handle === false) {
+            return;
+        }
+
+        $deadline = microtime(true) + max(0.0, static::$lockWaitSeconds);
+        try {
+            while (!flock($handle, LOCK_SH | LOCK_NB)) {
+                if (microtime(true) >= $deadline) {
+                    return;
+                }
+                usleep(100000);
+            }
+            flock($handle, LOCK_UN);
+        } finally {
+            fclose($handle);
+        }
+    }
+
     protected static function urlToPath(string $url): string
     {
         if (strncmp($url, 'file://', 7) !== 0) {

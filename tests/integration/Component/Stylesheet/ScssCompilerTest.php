@@ -214,15 +214,50 @@ final class ScssCompilerTest extends IntegrationTestCase
         self::assertNotFalse($handle);
         self::assertTrue(flock($handle, LOCK_EX | LOCK_NB));
 
+        // The lock is held for the whole call: wait briefly, then give up without compiling.
+        $wait = ScssCompiler::$lockWaitSeconds;
+        ScssCompiler::$lockWaitSeconds = 0.3;
         try {
+            $start = microtime(true);
             self::assertFalse($this->compiler()->compileFile('test'));
+            self::assertGreaterThanOrEqual(0.25, microtime(true) - $start, 'It waited for the other process.');
         } finally {
+            ScssCompiler::$lockWaitSeconds = $wait;
             flock($handle, LOCK_UN);
             fclose($handle);
         }
         self::assertSame('old', file_get_contents($path));
         // Regression: the target file stayed open (Windows could not delete or replace it).
         self::assertTrue(unlink($path));
+    }
+
+    /**
+     * Regression (found by the end-to-end tests): a request that found the stylesheet locked by
+     * another process (the first requests after a cache clear) returned at once, and its page linked
+     * a stylesheet that was not written yet (an unstyled page). It now waits for the other process.
+     */
+    public function testAStylesheetBeingCompiledByAnotherProcessIsWaitedFor(): void
+    {
+        $this->siteFile('theme/scss/test.scss', ".a { color: red; }
+");
+        $path = $this->siteFile('media/css-compiled/test.css', '');
+        $script = '$h = fopen($argv[1], "cb+"); flock($h, LOCK_EX); echo "locked
+"; fflush(STDOUT);'
+            . ' usleep(800000); ftruncate($h, 0); fwrite($h, ".a{color:red}"); fflush($h); flock($h, LOCK_UN); fclose($h);';
+        $process = proc_open([PHP_BINARY, '-n', '-r', $script, $path], [1 => ['pipe', 'w']], $pipes);
+        self::assertIsResource($process);
+        self::assertSame("locked
+", fgets($pipes[1]), 'The other process holds the lock.');
+
+        try {
+            $start = microtime(true);
+            self::assertFalse($this->compiler()->compileFile('test'), 'Not compiled twice.');
+            self::assertGreaterThanOrEqual(0.5, microtime(true) - $start, 'It waited for the other process.');
+            self::assertSame('.a{color:red}', file_get_contents($path), 'The stylesheet is complete when it returns.');
+        } finally {
+            fclose($pipes[1]);
+            proc_close($process);
+        }
     }
 
     public function testUrlFunction(): void
