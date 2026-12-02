@@ -7699,6 +7699,13 @@
   builder = new Builder2();
   lmhistory = new LMHistory();
   savestate = new SaveState2();
+  var setDisabled = function(element, disabled) {
+    if (!element) {
+      return;
+    }
+    element[disabled ? "addClass" : "removeClass"]("disabled");
+    element.attribute("aria-disabled", disabled ? "true" : "false");
+  };
   ready6(function() {
     let body = dom11("body");
     body.delegate("click", "[data-lm-back]", function(e, element) {
@@ -7720,8 +7727,8 @@
         back: dom11("[data-lm-back]"),
         forward: dom11("[data-lm-forward]")
       };
-      if (index && HM.back && HM.back.hasClass("disabled")) HM.back.removeClass("disabled");
-      if (reset && HM.forward && !HM.forward.hasClass("disabled")) HM.forward.addClass("disabled");
+      if (index) setDisabled(HM.back, false);
+      if (reset) setDisabled(HM.forward, true);
       layoutmanager.updatePendingChanges();
     });
     lmhistory.on("undo", function(session, index) {
@@ -7736,8 +7743,8 @@
         title.text("(" + formatPresetName(preset_name) + ")");
       }
       builder.reset(session.data);
-      HM.forward.removeClass("disabled");
-      if (!index) HM.back.addClass("disabled");
+      setDisabled(HM.forward, false);
+      if (!index) setDisabled(HM.back, true);
       layoutmanager.singles("disable");
       layoutmanager.updatePendingChanges();
     });
@@ -7753,8 +7760,8 @@
         title.text("(" + formatPresetName(preset_name) + ")");
       }
       builder.reset(session.data);
-      HM.back.removeClass("disabled");
-      if (index == this.session.length - 1) HM.forward.addClass("disabled");
+      setDisabled(HM.back, false);
+      if (index == this.session.length - 1) setDisabled(HM.forward, true);
       layoutmanager.singles("disable");
       layoutmanager.updatePendingChanges();
     });
@@ -7791,10 +7798,24 @@
         body.emit("mouseup", event);
         return false;
       }
+      if ([35, 36, 37, 39].indexOf(key) !== -1) {
+        let node = element[0] || element, tabs = Array.prototype.slice.call(node.closest(".g-tabs").querySelectorAll('[role="tab"]')), current = tabs.indexOf(node);
+        if (current === -1) {
+          return;
+        }
+        let next = key == 36 ? 0 : key == 35 ? tabs.length - 1 : (current + (key == 39 ? 1 : -1) + tabs.length) % tabs.length;
+        event.preventDefault();
+        tabs[next].focus();
+        activateTab(tabs[next]);
+        return false;
+      }
     });
     body.delegate("mouseup", ".g-tabs a", function(event, element) {
-      element = dom11(element);
       event.preventDefault();
+      activateTab(element);
+    });
+    const activateTab = function(element) {
+      element = dom11(element);
       let index = 0, parent = element.parent(".g-tabs"), panes = parent.siblings(".g-panes"), links = parent.search("a");
       links.forEach(function(link, i) {
         if (link == element[0]) {
@@ -7811,7 +7832,7 @@
       links.attribute("aria-expanded", "false").attribute("aria-selected", "false");
       panes.find("> .g-pane:nth-child(" + index + ")").attribute("aria-expanded", "true");
       element.attribute("aria-expanded", "true").attribute("aria-selected", "true");
-    });
+    };
     body.delegate("statechangeBefore", "[data-genesis-lm-picker]", function() {
       modal6.close();
     });
@@ -14587,12 +14608,13 @@
         uri = "".concat(value.type, "/").concat(value[data.type]);
       }
       if (data.modal_close) return;
+      const remoteURL = parseAjaxURI18(getAjaxURL20(uri) + getAjaxSuffix18());
       modal19.open({
         content: translate18("GENESIS_PLATFORM_JS_LOADING"),
         method: !value || data.type === "module" ? "get" : "post",
         data: !value || data.type === "module" ? {} : value,
         overlayClickToClose: false,
-        remote: parseAjaxURI18(getAjaxURL20(uri) + getAjaxSuffix18()),
+        remote: remoteURL,
         remoteLoaded: (response, modalInstance) => {
           if (!response.body.success) {
             modal19.enableCloseByOverlay();
@@ -14635,7 +14657,7 @@
             const post = Submit6(fakeForm.elements, content);
             request15(
               fakeForm.getAttribute("method"),
-              parseAjaxURI18(fakeForm.getAttribute("action") + getAjaxSuffix18()),
+              fakeForm.getAttribute("action") ? parseAjaxURI18(fakeForm.getAttribute("action") + getAjaxSuffix18()) : remoteURL,
               post.valid.join("&") || {},
               (error, saveResponse) => {
                 if (!saveResponse.body.success) {
@@ -15356,7 +15378,10 @@
           data.ordering = JSON.stringify(mm2.menumanager.ordering);
           let items = JSON.stringify(mm2.menumanager.items);
           data.items = items;
-          saveURL = parseAjaxURI20(element.parent("form").attribute("action") + getAjaxSuffix20());
+          let menuForm = element.parent("form"), menuAction = menuForm ? menuForm.attribute("action") : null;
+          if (menuAction) {
+            saveURL = parseAjaxURI20(menuAction + getAjaxSuffix20());
+          }
           break;
         case "positions":
           data.positions = pm.serialize();
