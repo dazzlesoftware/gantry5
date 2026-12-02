@@ -130,7 +130,7 @@ final class AdminAccessibilityMarkupTest extends IntegrationTestCase
     public function testNoTemplateHidesAFocusableElement(): void
     {
         $offenders = [];
-        foreach (['platforms/common/templates', 'platforms/grav/genesis/admin/templates', 'platforms/phpbb/genesis/admin/templates'] as $root) {
+        foreach (['platforms/common/templates', 'platforms/grav/genesis/admin/templates', 'platforms/phpbb/genesis/admin/templates', 'platforms/wordpress/genesis/admin/templates'] as $root) {
             $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(GENESIS_ROOT . '/' . $root, \FilesystemIterator::SKIP_DOTS));
             foreach ($iterator as $file) {
                 if (!str_ends_with($file->getFilename(), '.twig')) {
@@ -147,6 +147,56 @@ final class AdminAccessibilityMarkupTest extends IntegrationTestCase
         }
 
         self::assertSame([], $offenders);
+    }
+
+    /**
+     * Settings links named only by an icon carried the name on the aria-hidden icon (no name for
+     * the link: axe link-name on the menu editor and the atoms), and the outline and theme preview
+     * images had no alt (image-alt).
+     */
+    public function testNoTemplateNamesAHiddenIconOrHasAnImageWithoutAlt(): void
+    {
+        $offenders = [];
+        foreach (['platforms/common/templates', 'platforms/grav/genesis/admin/templates', 'platforms/phpbb/genesis/admin/templates', 'platforms/phpbb/genesis/admin/common/templates', 'platforms/wordpress/genesis/admin/templates'] as $root) {
+            $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(GENESIS_ROOT . '/' . $root, \FilesystemIterator::SKIP_DOTS));
+            foreach ($iterator as $file) {
+                if (!str_ends_with($file->getFilename(), '.twig')) {
+                    continue;
+                }
+                $path = substr(str_replace('\\', '/', $file->getPathname()), strlen(GENESIS_ROOT) + 1);
+                preg_match_all('/<[a-z]+\b[^>]*>/i', (string) file_get_contents($file->getPathname()), $tags);
+                foreach ($tags[0] as $tag) {
+                    if (str_contains($tag, 'aria-hidden="true"') && str_contains($tag, 'aria-label=')) {
+                        $offenders[] = "{$path}: named but hidden: {$tag}";
+                    }
+                    if (str_starts_with(strtolower($tag), '<img') && !preg_match('/\salt=/', $tag)) {
+                        $offenders[] = "{$path}: image without alt: {$tag}";
+                    }
+                }
+            }
+        }
+
+        self::assertSame([], $offenders);
+    }
+
+    public function testTheMenuAndAtomSettingsLinksAreNamed(): void
+    {
+        $this->nextRequest('default', 'nectarion');
+        $xpath = $this->xpath($this->adminRequest('GET', 'menu')->getContent());
+        $links = $xpath->query("//a[contains(@class, 'config-cog') or contains(@class, 'global-menu-settings')]");
+        self::assertGreaterThan(3, $links->length);
+        foreach ($links as $link) {
+            \assert($link instanceof \DOMElement);
+            self::assertNotSame('', trim($link->getAttribute('aria-label')), $link->getAttribute('href'));
+        }
+
+        $this->nextRequest('default', 'nectarion');
+        $xpath = $this->xpath($this->adminRequest('GET', 'configurations/default/page')->getContent());
+        $atoms = $xpath->query("//a[contains(@class, 'atom-settings')]");
+        foreach ($atoms as $link) {
+            \assert($link instanceof \DOMElement);
+            self::assertSame('Configure Atom Settings', $link->getAttribute('aria-label'));
+        }
     }
 
     /**

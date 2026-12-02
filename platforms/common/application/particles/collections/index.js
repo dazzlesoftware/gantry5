@@ -53,6 +53,7 @@ dom.ready(function() {
                 item: '[data-collection-item]',
                 handle: '.fa-reorder',
                 filter: '[data-collection-nosort]',
+                label: translate('GENESIS_PLATFORM_JS_REORDER'),
                 onEnd: function(event) {
                     if (event.oldIndex === event.newIndex) { return; }
 

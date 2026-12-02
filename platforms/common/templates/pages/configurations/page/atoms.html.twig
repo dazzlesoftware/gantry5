@@ -13,8 +13,8 @@
             <button type="button" class="atom-remove" data-atom-ignore data-atom-remove aria-label="{{ 'GENESIS_PLATFORM_JS_LM_REMOVE'|trans }}">
                 <i class="fa fa-times" aria-hidden="true"></i>
             </button>
-            <a href="{{ genesis.route('configurations', page_id, 'page', 'atoms', atom)|e }}" class="atom-settings config-cog">
-                <i aria-label="{{ 'GENESIS_PLATFORM_ATOMS_CONFIGURE_SETTINGS'|trans }}" class="fa fa-cog" aria-hidden="true"></i>
+            <a href="{{ genesis.route('configurations', page_id, 'page', 'atoms', atom)|e }}" class="atom-settings config-cog" aria-label="{{ 'GENESIS_PLATFORM_ATOMS_CONFIGURE_SETTINGS'|trans }}">
+                <i class="fa fa-cog" aria-hidden="true"></i>
             </a>
         </li>
         {%- endfor -%}
@@ -35,8 +35,8 @@
                         <button type="button" class="atom-remove" data-atom-ignore data-atom-remove aria-label="{{ 'GENESIS_PLATFORM_JS_LM_REMOVE'|trans }}">
                             <i class="fa fa-times" aria-hidden="true"></i>
                         </button>
-                        <a href="{{ genesis.route('configurations', page_id, 'page', 'atoms', atom.type) }}" class="atom-settings config-cog">
-                            <i aria-label="Configure Atom Settings" class="fa fa-cog" aria-hidden="true"></i>
+                        <a href="{{ genesis.route('configurations', page_id, 'page', 'atoms', atom.type) }}" class="atom-settings config-cog" aria-label="{{ 'GENESIS_PLATFORM_ATOMS_CONFIGURE_SETTINGS'|trans }}">
+                            <i class="fa fa-cog" aria-hidden="true"></i>
                         </a>
                     </li>
                 {%- endfor -%}

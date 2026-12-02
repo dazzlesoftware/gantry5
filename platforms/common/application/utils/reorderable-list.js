@@ -37,6 +37,11 @@ class ReorderableList {
         this.list.querySelectorAll(this.options.handle).forEach(handle => {
             if (!handle.hasAttribute('tabindex')) handle.tabIndex = 0;
             if (!handle.hasAttribute('role')) handle.setAttribute('role', 'button');
+            // A focusable handle is not hidden from assistive technology and has a name.
+            if (handle.getAttribute('aria-hidden') === 'true') handle.removeAttribute('aria-hidden');
+            if (this.options.label && !handle.hasAttribute('aria-label') && !handle.textContent.trim()) {
+                handle.setAttribute('aria-label', this.options.label);
+            }
             handle.style.touchAction = 'none';
         });
     }

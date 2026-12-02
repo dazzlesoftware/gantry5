@@ -30,6 +30,16 @@ let sortable;
 afterEach(() => { if (sortable) sortable.destroy(); sortable = null; });
 
 describe('utils/reorderable-list', () => {
+    it('names the handles and does not hide them from assistive technology (aria-hidden-focus)', () => {
+        const element = list();
+        element.querySelectorAll('.fa-reorder').forEach((handle) => handle.setAttribute('aria-hidden', 'true'));
+        element.querySelector('[data-item="b"] .fa-reorder').setAttribute('aria-label', 'Own name');
+        sortable = new ReorderableList(element, { item: '[data-item]', handle: '.fa-reorder', label: 'Reorder' });
+        const handles = Array.from(element.querySelectorAll('.fa-reorder'));
+        expect(handles.map((handle) => handle.getAttribute('aria-hidden'))).toEqual([null, null, null, null]);
+        expect(handles.map((handle) => handle.getAttribute('aria-label'))).toEqual(['Reorder', 'Own name', 'Reorder', 'Reorder']);
+    });
+
     it('makes handles keyboard focusable buttons', async () => {
         const element = list();
         sortable = new ReorderableList(element, { item: '[data-item]', handle: '.fa-reorder' });
