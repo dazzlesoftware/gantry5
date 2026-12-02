@@ -140,9 +140,30 @@ final class TwigExtensionTest extends IntegrationTestCase
         // Values that end the declaration or the rule, load resources or run code are dropped.
         foreach ([
             'red;background:url(x)', 'red}body{display:none', '}body{', 'red;', '</style><script>alert(1)</script>',
-            '"red"', "'red'", 'red\\', 'url(https://example.com/x.png)', 'URL (x)', 'expression(alert(1))',
+            'red\\', 'url(https://example.com/x.png)', 'URL (x)', 'expression(alert(1))',
             'image-set(x 1x)', '-webkit-image-set(x 1x)', 'red /* comment', 'a */ b', '@import x', 'a:b',
             'javascript:alert(1)', 'a&b', 'a=b', "red\nblue", 'attr(title)',
+        ] as $value) {
+            self::assertSame('', $extension->cssValueFilter($value), $value);
+        }
+
+        // Font lists with quoted names are kept (a quoted string is one name: "red" is a font name too).
+        foreach ([
+            '"Open Sans", sans-serif', "'Open Sans', sans-serif", '"Segoe UI", Roboto, "Helvetica Neue", Arial',
+            '"Font Awesome 6 Free"', "'Noto Sans JP'", '"M PLUS 1p", serif', '"red"', "'red'", '""',
+            '"Sans-Serif_2.0!"', '"Zeitgeist", serif !important', '"Ünïcode Fönt"',
+        ] as $value) {
+            self::assertSame($value, $extension->cssValueFilter($value), $value);
+        }
+
+        // Quotes that do not pair, or quoted text that could end the string, escape a character,
+        // end the declaration or the rule, hold a comment or a function, or end the element.
+        foreach ([
+            '"Open Sans', "Open Sans'", '"Open Sans\'', "'Open Sans\"", '"a" "b', '"', "'",
+            '"a\\"b"', '"a\\', '"\\22 x"', "'a\\27 b'", '"a;b"', '"a";color:red', '"a"}body{x:y', '"a{b}"',
+            '"</style><script>alert(1)</script>"', '"<b>"', '"url(x)"', 'url("x")', 'expression("x")',
+            '"a/*b*/"', '"a" /* b */', '"a:b"', '"a@b"', '"a&b"', '"a=b"', "\"a\nb\"", "\"a\rb\"",
+            "'a'\"b\"'c", '"a(b)"', '"a\'b"', 'attr("title")', '"a" ; "b"',
         ] as $value) {
             self::assertSame('', $extension->cssValueFilter($value), $value);
         }
@@ -152,6 +173,13 @@ final class TwigExtensionTest extends IntegrationTestCase
         self::assertSame('<p style="color: ">', $this->render('<p style="color: {{ c|css_value }}">', ['c' => 'red;background:url(x)']));
         self::assertSame('<style>.a{color:rgba(0,0,0,.5)}</style>', $this->render('<style>.a{color:{{ c|default("#000")|css_value }}}</style>', ['c' => 'rgba(0,0,0,.5)']));
         self::assertSame('<style>.a{color:}</style>', $this->render('<style>.a{color:{{ c|css_value }}}</style>', ['c' => '}body{x:y']));
+        // A quoted name in an attribute: the quotes are escaped for the attribute (the CSS gets them back).
+        self::assertSame(
+            '<p style="font-family: &quot;Open Sans&quot;, sans-serif">',
+            $this->render('<p style="font-family: {{ f|css_value }}">', ['f' => '"Open Sans", sans-serif'])
+        );
+        self::assertSame("<p style='font-family: &#039;Open Sans&#039;'>", $this->render("<p style='font-family: {{ f|css_value }}'>", ['f' => "'Open Sans'"]));
+        self::assertSame('<p style="font-family: ">', $this->render('<p style="font-family: {{ f|css_value }}">', ['f' => '"a" ;x:y']));
     }
 
     public function testCssUrlFilter(): void

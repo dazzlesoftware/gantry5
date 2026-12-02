@@ -441,13 +441,16 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
     }
 
     /**
-     * A CSS value (a colour, a length, a number, a keyword, a gradient, calc() or var()) for
-     * <style> or a style attribute: returned as it is when it only has the characters such values
-     * need, an empty string otherwise.
+     * A CSS value (a colour, a length, a number, a keyword, a gradient, calc(), var() or a
+     * font list with quoted names) for <style> or a style attribute: returned as it is when it
+     * only has the characters such values need, an empty string otherwise.
      *
      * HTML escaping does not stop a value from ending the declaration or the rule
      * ("red;background:url(...)", "}body{...}"), and |e('css') breaks normal values (#fff).
-     * Rejected: ; { } < > " ' \ : @ & = and other punctuation, comments, url(), expression().
+     * Rejected: ; { } < > \ : @ & = and other punctuation, comments, url(), expression().
+     * Quotes only around a name ("Open Sans", 'Segoe UI'): the quoted text has letters, digits,
+     * spaces and - _ . , ! + # % only, so it cannot end the string, escape a character or hold
+     * a function. The value is still escaped for its HTML context (a quote in an attribute).
      * Use css_url for URLs.
      *
      * @param mixed $input
@@ -460,7 +463,10 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         }
 
         $value = (string) $input;
-        if (!preg_match('/^[\p{L}\p{N} \t#%.,+\-\/*()!_]*$/u', $value)
+        // Quoted names are checked as one character each: an unpaired quote is rejected below.
+        $unquoted = preg_replace('/"[\p{L}\p{N} \-_.,!+#%]*"|\'[\p{L}\p{N} \-_.,!+#%]*\'/u', '_', $value);
+        if ($unquoted === null
+            || !preg_match('/^[\p{L}\p{N} \t#%.,+\-\/*()!_]*$/u', $unquoted)
             || preg_match('#/\*|\*/|\b(?:url|expression|image|image-set|element|src|attr)\s*\(#i', $value)
         ) {
             return '';
