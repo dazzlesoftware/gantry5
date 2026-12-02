@@ -24,9 +24,9 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  * overall_footer.html). This listener suppresses phpBB's own final render/echo of that handle
  * (via the `display_template` override on `core.page_footer_after`), captures the fully
  * rendered HTML as a string instead, splits it at the `<!-- GENESIS:HEAD_END -->` marker (see
- * themes/argon/phpbb/template/overall_header.html and Genesis\phpBB\RenderedPage) into a <head> fragment and a body fragment,
- * and hands both to Genesis's own page.html.twig so Genesis can build the real <html>/<head>/
- * <body> around them with its own positions.
+ * themes/argon/phpbb/template/overall_header.html and Genesis\phpBB\RenderedPage) into a <head>
+ * fragment and a body fragment, and hands both to Genesis's own page.html.twig so Genesis can
+ * build the real <html>/<head>/<body> around them with its own positions.
  */
 class listener implements EventSubscriberInterface
 {

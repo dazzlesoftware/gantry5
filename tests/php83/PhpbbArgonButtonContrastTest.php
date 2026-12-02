@@ -36,7 +36,8 @@ final class PhpbbArgonButtonContrastTest extends TestCase
                 self::assertMatchesRegularExpression('/(?<![-\w])color:\s*#fff(fff)?;/i', $body, $selector);
                 self::assertMatchesRegularExpression('/(?<![-\w])background:\s*(#[0-9a-f]{6})/i', $body, $selector);
                 preg_match('/(?<![-\w])background:\s*(#[0-9a-f]{6})/i', $body, $match);
-                self::assertGreaterThanOrEqual(4.5, $this->contrastWithWhite($match[1]), "{$selector}: white on {$match[1]}");
+                $contrast = $this->contrastWithWhite($match[1]);
+                self::assertGreaterThanOrEqual(4.5, $contrast, "{$selector}: white on {$match[1]}");
             }
             self::assertTrue($found, "rule {$selector}");
         }

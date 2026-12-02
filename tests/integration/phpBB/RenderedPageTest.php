@@ -20,9 +20,11 @@ final class RenderedPageTest extends TestCase
     public function testTheMarkerOfTheShippedStylesSplitsTheirPage(): void
     {
         $header = (string) file_get_contents(GENESIS_ROOT . '/themes/argon/phpbb/template/overall_header.html');
-        self::assertStringContainsString(RenderedPage::MARKER, $header, 'marker of themes/argon/phpbb/template/overall_header.html');
+        self::assertStringContainsString(RenderedPage::MARKER, $header, 'marker of Argon overall_header.html');
 
-        $page = RenderedPage::split("<meta charset=\"utf-8\" />\n<title>Board</title>\n" . RenderedPage::MARKER . "\n<div id=\"wrap\">Forum</div>");
+        $rendered = "<meta charset=\"utf-8\" />\n<title>Board</title>\n" . RenderedPage::MARKER
+            . "\n<div id=\"wrap\">Forum</div>";
+        $page = RenderedPage::split($rendered);
 
         self::assertSame("<meta charset=\"utf-8\" />\n<title>Board</title>\n", $page['head']);
         self::assertSame("\n<div id=\"wrap\">Forum</div>", $page['body']);

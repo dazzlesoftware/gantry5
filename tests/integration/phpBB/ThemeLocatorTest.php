@@ -59,7 +59,9 @@ final class ThemeLocatorTest extends TestCase
     {
         $this->genesisTheme($this->root . '/styles/argon');
 
-        self::assertSame($this->root . '/styles/argon', ThemeLocator::find($this->root . '/', $this->ext . '/', 'argon'));
+        $found = ThemeLocator::find($this->root . '/', $this->ext . '/', 'argon');
+
+        self::assertSame($this->root . '/styles/argon', $found);
     }
 
     public function testDevelopmentThemeInTheExtensionIsFound(): void

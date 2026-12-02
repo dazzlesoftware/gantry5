@@ -132,16 +132,23 @@ abstract class Runtime
         $user = static::service('user');
 
         $table = (string) static::container()->getParameter('core.table_prefix') . 'styles';
-        $result = $db->sql_query('SELECT style_id, style_path FROM ' . $table . ' WHERE style_active = 1 ORDER BY style_id');
+        $result = $db->sql_query(
+            'SELECT style_id, style_path FROM ' . $table . ' WHERE style_active = 1 ORDER BY style_id'
+        );
         $styles = [];
         while ($row = $db->sql_fetchrow($result)) {
             $styles[(int) $row['style_id']] = (string) $row['style_path'];
         }
         $db->sql_freeresult($result);
 
-        $names = [$styles[(int) $config['default_style']] ?? null, $user->style['style_path'] ?? null, ...array_values($styles)];
+        $names = [
+            $styles[(int) $config['default_style']] ?? null,
+            $user->style['style_path'] ?? null,
+            ...array_values($styles),
+        ];
+        $names = array_values(array_unique(array_filter($names)));
 
-        return ThemeLocator::first(static::rootPath(), static::extensionPath(), array_values(array_unique(array_filter($names))));
+        return ThemeLocator::first(static::rootPath(), static::extensionPath(), $names);
     }
 
     /**
