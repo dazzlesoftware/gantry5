@@ -241,7 +241,12 @@ class OutlineCollection extends Collection
     {
         $list = [];
         foreach ($this->items as $name => $title) {
-            $list += $this->getParticleInstances((string) $name, $particle, $includeInherited);
+            try {
+                $list += $this->getParticleInstances((string) $name, $particle, $includeInherited);
+            } catch (\Exception $e) {
+                // Layout cannot be read (e.g. its preset is missing): skip it, like getOutlinesWithParticle().
+                continue;
+            }
         }
 
         return $list;

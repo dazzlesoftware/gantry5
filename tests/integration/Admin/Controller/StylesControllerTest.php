@@ -302,6 +302,14 @@ final class StylesControllerTest extends IntegrationTestCase
 
         $this->nextRequest();
         $this->assertAdminError(404, 'GET', 'configurations/default/styles/blocks/links/missing');
+
+        // The route of the field, like the particle settings field (regression: "styles.styles.links...").
+        $this->nextRequest('blog');
+        $controller = new \Genesis\Admin\Controller\Html\Configurations\Styles($this->genesis);
+        $this->genesis['configuration'] = 'blog';
+        $controller->execute('GET', ['blocks', 'links', 'items', '0'], ['outline' => 'blog', 'ajax' => false, 'location' => 'configurations/styles']);
+        $params = (new \ReflectionProperty($controller, 'params'))->getValue($controller);
+        self::assertSame('configurations.blog.styles.blocks.links.items.0', $params['route'] ?? null);
     }
 
     public function testSavingTheBaseOutlineRemovesTheSourceMapsOfTheOtherOutlines(): void

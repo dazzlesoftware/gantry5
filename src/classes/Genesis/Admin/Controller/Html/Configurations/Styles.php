@@ -158,7 +158,9 @@ class Styles extends HtmlController
                 'parent' => $path
                     ? "configurations/{$outline}/styles/blocks/{$id}/" . implode('/', $path)
                     : "configurations/{$outline}/styles/blocks/{$id}",
-                'route' => 'styles.' . $prefix
+                // Like the particle settings field: "configurations.<outline>.styles.blocks.<id>.<field>"
+                // (regression: "styles." was added to a prefix that already starts with it).
+                'route' => "configurations.{$outline}.styles.blocks." . substr($prefix, \strlen('styles.'))
             ] + $this->params;
 
         if (isset($parent['key'])) {

@@ -127,8 +127,5 @@ theme search particles render `Platform::searchForm()` (`ThemeSearchParticleTest
 - PHP branch coverage is 92.12 % (`tests/coverage-branches`, 2026-12-02); 419 of the uncovered
   branches are PHP 8.4 frameless-call fallbacks (unqualified `in_array`, `implode`, ... in
   namespaced code) that no test can reach.
-- Styles `formfield()` builds a doubled route prefix (`styles.styles.…`; cosmetic).
-- `getAllParticleInstances()` / `getParticleInstances()` throw when one outline's preset is missing,
-  while the other `getOutlinesWith*` methods skip it.
 - The markdown tests are incomplete on PHP 8.4+ when run alone (Parsedown deprecation, see above);
   in a full run `SharedClassesLoadTest` loads the library first and they run.

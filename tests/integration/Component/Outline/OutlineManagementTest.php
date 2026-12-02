@@ -262,6 +262,10 @@ final class OutlineManagementTest extends IntegrationTestCase
         $instances = (clone $outlines)->filter([$source, $child])->getAllParticleInstances($type, false);
         self::assertSame(array_keys($particles[$type]), array_keys($instances));
         self::assertInstanceOf(\stdClass::class, reset($instances)->block);
+        // Regression: an outline whose layout cannot be read ('broken') made the whole lookup fail;
+        // it is skipped, like getOutlinesWith*() do.
+        $all = $outlines->getAllParticleInstances($type, false);
+        self::assertSame(array_keys($instances), array_keys(array_intersect_key($all, $instances)));
 
         self::assertArrayHasKey('analytics-2', $outlines->getAtomInstances($child, 'analytics'));
         self::assertSame([], $outlines->getAtomInstances($child, 'analytics', false), 'The atom is inherited.');
