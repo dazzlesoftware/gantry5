@@ -326,9 +326,7 @@ class Platform extends BasePlatform
             return '';
         }
 
-        $grav = Grav::instance();
-
-        return $grav['base_url_relative'] . $grav['admin']->base . '/plugins/genesis';
+        return Grav::instance()['genesis_plugin']->adminSettingsUrl();
     }
 
     /**
@@ -349,7 +347,7 @@ class Platform extends BasePlatform
     }
 
     /**
-     * Detailed error pages: logged-in Grav administrators only.
+     * Detailed error pages: logged-in Grav administrators only (Grav 2 with Admin2: api.super / api.login too).
      */
     public function canViewErrorDetails(): bool
     {
@@ -360,8 +358,13 @@ class Platform extends BasePlatform
             }
             /** @var UserInterface $user */
             $user = $grav['user'];
+            // The Genesis administration of Admin2 has its own session (Genesis\Grav\Admin2\Standalone).
+            if (empty($user->authenticated) && isset($grav['genesis_plugin'])) {
+                $user = $grav['genesis_plugin']->adminUser() ?? $user;
+            }
 
-            return !empty($user->authenticated) && ($user->authorize('admin.super') || $user->authorize('admin.login'));
+            return !empty($user->authenticated)
+                && ($user->authorize('admin.super') || $user->authorize('admin.login') || $user->authorize('api.super') || $user->authorize('api.login'));
         } catch (\Throwable $e) {
             return false;
         }
@@ -392,16 +395,9 @@ class Platform extends BasePlatform
         if (isset($actions[$action])) {
             $action = $actions[$action];
 
-            $grav = Grav::instance();
-            if (isset($grav['admin'])) {
-                /** @var UserInterface $user */
-                $user = $grav['admin']->user;
-            } else {
-                /** @var UserInterface $user */
-                $user = $grav['user'];
-            }
-
-            return $user->authorize($action) ?: false;
+            // The classic Admin's user, the Admin2 Genesis session's user or the site user; with Admin2 the
+            // Admin2 equivalents of the permission are accepted too (Genesis\Grav\Admin2\Access).
+            return Grav::instance()['genesis_plugin']->authorizeAdmin($action);
         }
 
         return true;

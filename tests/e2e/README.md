@@ -1,6 +1,6 @@
 # Genesis end-to-end tests
 
-Playwright (TypeScript) tests that run against real Joomla, WordPress and Grav sites in Docker, with
+Playwright (TypeScript) tests that run against real Joomla, WordPress, Grav 1.7 and Grav 2 sites in Docker, with
 Genesis and the **Argon** theme installed from the **built packages** in `dist/` (so packaging is
 tested too). Argon is used because it is the reference theme with Joomla, WordPress and Grav variants.
 
@@ -15,7 +15,8 @@ npm run test:e2e -- --build         # rebuild the packages first (composer build
 `npm run test:e2e` (= `node tests/e2e/scripts/run.mjs`, also `bin/e2e`):
 
 1. checks that `dist/{joomla,wordpress,grav}-pkg_genesis_develop.zip` and the `*-tpl_argon_develop.zip`
-   packages exist (`--build` runs the equivalent of `composer build-dev` first: `bin/composer-install` with `--no-dev`, then
+   packages exist (only those of the platforms selected by `E2E_PLATFORMS`; Grav 1.7 and Grav 2 use the same
+   `grav-*` packages) (`--build` runs the equivalent of `composer build-dev` first: `bin/composer-install` with `--no-dev`, then
    `bin/build dev`, called as `php bin/composer-install && php bin/build dev` because Composer on Windows
    cannot execute the extensionless scripts; `bin/build` refuses vendor folders with development dependencies);
 2. recreates the environments: `docker compose -f docker/testing/compose.yaml down -v`, then `up -d --build --wait`;
@@ -28,7 +29,7 @@ npm run test:e2e -- --build         # rebuild the packages first (composer build
 
 Options: `--keep` (leave the environments running), `--only-env` (start + provision, no tests),
 `--skip-env` (test already running environments), `--update-baselines` (create *missing* screenshots),
-`-- <playwright args>` (passed to both phases). Filters: `E2E_PLATFORMS=grav`, `E2E_BROWSERS=chromium,webkit`,
+`-- <playwright args>` (passed to both phases). Filters: `E2E_PLATFORMS=grav,grav2`, `E2E_BROWSERS=chromium,webkit`,
 `E2E_VIEWPORTS=desktop`, `E2E_WORKERS=2`.
 
 Stop leftover environments at any time:
@@ -44,18 +45,33 @@ docker compose -f docker/testing/compose.yaml down -v
 | Joomla | http://127.0.0.1:18081 | `joomla:5-php8.3-apache` (5.4.x) + `mariadb:11.4` | `/administrator/` |
 | WordPress | http://127.0.0.1:18082 | `wordpress:6-php8.3-apache` (6.9.x) + `mariadb:11.4`, WP-CLI `wordpress:cli-php8.3` | `/wp-admin/` |
 | Grav | http://127.0.0.1:18083 | `php:8.3-apache` + Grav **1.7.53.12** with Admin (`docker/testing/grav/Dockerfile`) | `/admin` |
+| Grav 2 | http://127.0.0.1:18084 | `php:8.3-apache` + Grav **2.2.35** with Admin2 and the API plugin, no classic Admin (`docker/testing/grav2/Dockerfile`) | `/admin` (Admin2); Genesis: `/admin/genesis` |
 
 Workstation rules honoured by the setup: every port is published on `127.0.0.1` only, no service has a
 restart policy, volumes are disposable (`down -v`), nothing is installed as a service or scheduled task,
 and no existing local site or database is touched.
 
-Grav is pinned to 1.7 because Genesis targets Grav 1.7 (`platforms/grav/genesis/blueprints.yaml`).
+Genesis supports Grav 1.7 and Grav 2 (`platforms/grav/genesis/blueprints.yaml`); both are pinned to a release.
+On Grav 2, Admin2 cannot host the Genesis administration (Admin2 is an application talking to the API), so
+Genesis serves it at `/admin/genesis` and Admin2's Genesis page (`/admin/plugin/genesis`) hands the signed-in
+user over to it. The `grav2` platform signs in on that page, so the tests never open Admin2's dashboard, whose
+security self-test deliberately requests protected files (HTTP 403).
+
+The ports can be moved (`E2E_JOOMLA_PORT`, `E2E_WORDPRESS_PORT`, `E2E_GRAV_PORT`, `E2E_GRAV2_PORT`, always on
+127.0.0.1) and the Compose project renamed (`COMPOSE_PROJECT_NAME`), to run a second set of environments next to
+the default one; point the tests at it with `E2E_<PLATFORM>_URL`:
+
+```bash
+COMPOSE_PROJECT_NAME=genesis-e2e-dev E2E_GRAV_PORT=18093 E2E_GRAV2_PORT=18094 \
+E2E_GRAV_URL=http://127.0.0.1:18093 E2E_GRAV2_URL=http://127.0.0.1:18094 \
+E2E_PLATFORMS=grav,grav2 npm run test:e2e
+```
 
 ### Test credentials (TEST ONLY, fixed values)
 
 | | Value |
 | --- | --- |
-| CMS admin user (all three sites) | `e2eadmin` / `Genesis-E2E-Test-2026` (`e2eadmin@example.test`) |
+| CMS admin user (all sites; on Grav 2 with Admin2 permissions `api.login` + `api.super` only) | `e2eadmin` / `Genesis-E2E-Test-2026` (`e2eadmin@example.test`) |
 | MariaDB (Joomla, WordPress) | user `e2e` / `e2e-test-only`, root `e2e-root-test-only` |
 
 They exist only inside the throw-away containers. Never reuse them anywhere else.
@@ -70,13 +86,16 @@ They exist only inside the throw-away containers. Never reuse them anywhere else
 - **WordPress** (`wordpress.sh`, WP-CLI): installs WordPress, removes sample content, installs the
   Genesis plugin and the `wp_argon` theme, creates Home/About/Blog pages + 3 posts (fixed dates), a static
   front page and a *Main Menu*.
-- **Grav** (`grav.sh`): copies Grav, unzips the Genesis plugin and the Argon theme, writes
+- **Grav 1.7 and Grav 2** (`grav.sh`, for both services): copies Grav, unzips the Genesis plugin and the Argon theme, writes
   `system.yaml`/`site.yaml`, creates 4 pages and the admin user with `bin/plugin login new-user`.
-  Admin notifications/news feeds are disabled so the browser makes no external requests.
+  Grav 1.7: Admin notifications/news feeds are disabled so the browser makes no external requests.
+  Grav 2: Admin2 at `/admin`; the admin user gets Admin2 permissions only (`--admin-type api`), so the
+  Genesis administration is tested with them.
 
 ## Projects: platform x browser x viewport
 
-`<platform>-<browser>-<viewport>`, e.g. `joomla-chromium-desktop`, `grav-webkit-mobile` (27 projects).
+`<platform>-<browser>-<viewport>`, e.g. `joomla-chromium-desktop`, `grav-webkit-mobile`, `grav2-firefox-tablet`
+(36 projects).
 
 - Browsers: Chromium, Firefox, WebKit (Playwright builds).
 - Viewports: desktop 1440x900, tablet 768x1024, mobile 390x844 (touch; `isMobile` on Chromium/WebKit,
@@ -133,7 +152,7 @@ Screenshots live in `specs/__screenshots__/<project>/<page>.png` and are compare
 
 `html-report-readonly/`, `html-report-mutating/` (open with `npx playwright show-report <dir>`),
 `results-*.json`, `junit-*.xml`, `test-results-*/` (traces, screenshots and diffs of failures),
-`logs/` (provisioning output, `compose.log`, Joomla `administrator/logs`, Grav `logs/`).
+`logs/` (provisioning output, `compose.log`, Joomla `administrator/logs`, Grav `logs/` as `grav-logs/` and `grav2-logs/`).
 
 `node scripts/summarize.mjs artifacts/results-readonly.json artifacts/results-mutating.json --failures`
 prints the per-project counts and the failures again.

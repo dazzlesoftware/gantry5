@@ -9,7 +9,8 @@ import type { PlatformName } from './platforms';
  * them, or a RegExp). Each entry must say where the problem comes from. Remove an entry when it is fixed.
  */
 export interface BaselineEntry {
-  platform: PlatformName | '*';
+  /** One platform, several (Grav 1.7 and Grav 2 render the same Genesis frontend and admin), or '*'. */
+  platform: PlatformName | PlatformName[] | '*';
   area: 'frontend' | 'admin';
   rule: string;
   targets: (string | RegExp)[];
@@ -20,14 +21,14 @@ export interface BaselineEntry {
 // one content page and the Genesis admin layout manager). None of these comes from the test environments.
 export const A11Y_BASELINE: BaselineEntry[] = [
   {
-    platform: 'grav',
+    platform: ['grav', 'grav2'],
     area: 'admin',
     rule: 'color-contrast',
     targets: [/.*/],
     reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin",
   },
   {
-    platform: 'grav',
+    platform: ['grav', 'grav2'],
     area: 'admin',
     rule: 'label-content-name-mismatch',
     targets: [/.*/],
@@ -67,7 +68,7 @@ export function applyBaseline(platform: PlatformName, area: 'frontend' | 'admin'
   const baselined: { rule: string; target: string; reason: string }[] = [];
   const remaining: Result[] = [];
   for (const violation of violations) {
-    const entries = A11Y_BASELINE.filter((e) => (e.platform === '*' || e.platform === platform) && e.area === area && e.rule === violation.id);
+    const entries = A11Y_BASELINE.filter((e) => (e.platform === '*' || e.platform === platform || (Array.isArray(e.platform) && e.platform.includes(platform))) && e.area === area && e.rule === violation.id);
     const nodes = violation.nodes.filter((node) => {
       const target = node.target.join(' ');
       const entry = entries.find((e) => e.targets.some((t) => (typeof t === 'string' ? t === target : t.test(target))));

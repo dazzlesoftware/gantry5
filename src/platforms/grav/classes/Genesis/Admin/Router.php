@@ -22,7 +22,6 @@ use Grav\Common\Config\Config as GravConfig;
 use Grav\Common\Grav;
 use Grav\Common\Uri;
 use Grav\Common\Utils;
-use Grav\Plugin\Admin\Admin;
 use Psr\Http\Message\ResponseInterface;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 
@@ -49,13 +48,12 @@ class Router extends BaseRouter
         $grav = Grav::instance();
         $plugin = $grav['genesis_plugin'];
 
-        /** @var Admin $admin */
-        $admin = $grav['admin'];
-
         /** @var Uri $uri */
         $uri = $grav['uri'];
 
-        $parts = array_values(array_filter(explode('/', (string) $admin->route), static function(string $var): bool { return $var !== ''; }));
+        // Route inside the Genesis administration: the classic Admin's route (Grav 1.7), or the part of the
+        // address below {admin2 route}/genesis (Grav 2 with Admin2), set by the plugin.
+        $parts = array_values(array_filter(explode('/', (string) $plugin->adminRoute), static function(string $var): bool { return $var !== ''; }));
         $base = '';
 
         // Set theme.

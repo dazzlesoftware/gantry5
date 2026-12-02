@@ -7,7 +7,7 @@ import { defineConfig, devices, type Project } from '@playwright/test';
  * Environments: docker/testing/compose.yaml (127.0.0.1 only), started by `npm run test:e2e`.
  */
 
-const platforms = ['joomla', 'wordpress', 'grav'] as const;
+const platforms = ['joomla', 'wordpress', 'grav', 'grav2'] as const;
 const browsers = {
   chromium: devices['Desktop Chrome'],
   firefox: devices['Desktop Firefox'],

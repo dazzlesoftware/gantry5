@@ -21,6 +21,9 @@ use Genesis\Framework\Genesis;
 use Genesis\Framework\Platform;
 use Genesis\Framework\Request;
 use Genesis\Framework\Theme;
+use Genesis\Grav\Admin2\Access as Admin2Access;
+use Genesis\Grav\Admin2\HandoffController as Admin2HandoffController;
+use Genesis\Grav\Admin2\Standalone as Admin2Standalone;
 use Genesis\Loader;
 use Grav\Common\Config\Config as GravConfig;
 use Grav\Common\Page\Interfaces\PageInterface;
@@ -54,6 +57,12 @@ class GenesisPlugin extends Plugin
     protected string|int|null $outline = null;
     /** @var string */
     protected string $apiPath = '';
+    /** Route inside the Genesis administration ('configurations/default/layout'), read by Genesis\Admin\Router. */
+    public string $adminRoute = '';
+    /** Genesis administration of Grav 2 with Admin2 (standalone page), when this request is for it. */
+    protected ?Admin2Standalone $admin2 = null;
+    /** Admin2: the rendered Genesis administration, printed by templates/genesis_admin2.html.twig. */
+    protected string $admin2Body = '';
 
     /**
      * @return array
@@ -76,6 +85,16 @@ class GenesisPlugin extends Plugin
             ],
             PermissionsRegisterEvent::class => [
                 ['onRegisterPermissions', 100]
+            ],
+            // Grav 2 API plugin (Admin2): only fired inside API requests.
+            'onApiSidebarItems' => [
+                ['onApiSidebarItems', 0]
+            ],
+            'onApiPluginPageInfo' => [
+                ['onApiPluginPageInfo', 0]
+            ],
+            'onApiRegisterRoutes' => [
+                ['onApiRegisterRoutes', 0]
             ],
         ];
     }
@@ -149,13 +168,19 @@ class GenesisPlugin extends Plugin
     }
 
     /**
-     * Initialize Genesis admin if in Grav admin.
+     * Initialize Genesis admin if in Grav admin (Grav 1.7 classic Admin), or in the Genesis administration
+     * page of Grav 2 with Admin2 (initializeGenesisAdmin2()).
      */
     public function initializeGenesisAdmin(): void
     {
         /** @var Admin|null $admin */
         $admin = isset($this->grav['admin']) ? $this->grav['admin'] : null;
-        if (!($admin && $admin->user->authorize('admin.login'))) {
+        if (!$admin) {
+            $this->initializeGenesisAdmin2();
+            return;
+        }
+        // Grav 2's API plugin registers an admin stand-in for its own requests: not the classic Admin.
+        if (!$admin instanceof Admin || !$admin->user->authorize('admin.login')) {
             return;
         }
 
@@ -186,6 +211,7 @@ class GenesisPlugin extends Plugin
 
         $base = rtrim($this->grav['base_url_relative'], '/');
         $this->base = rtrim("{$base}{$admin->base}/{$admin->location}", '/');
+        $this->adminRoute = (string) $admin->route;
 
         $genesis = Genesis::instance();
         $genesis['base_url'] = $this->base;
@@ -207,6 +233,228 @@ class GenesisPlugin extends Plugin
         if (\GENESIS_DEBUGGER) {
             Debugger::addMessage('Inside Genesis administration');
         }
+    }
+
+    /**
+     * Grav 2 with Admin2: Admin2 cannot host the Genesis administration (it is an application talking to the
+     * API), so Genesis serves it as a standalone page at {admin2 route}/genesis, the address of the classic
+     * Admin's Genesis page on Grav 1.7. Admin2 links to it (onApiSidebarItems, onApiPluginPageInfo) and signs the
+     * user in through a handoff ticket (onApiRegisterRoutes). See Genesis\Grav\Admin2\Standalone.
+     */
+    protected function initializeGenesisAdmin2(): void
+    {
+        if ($this->isCli()) {
+            return;
+        }
+
+        $admin2 = Admin2Standalone::detect($this->grav);
+        $route = $admin2 ? $admin2->currentSubRoute() : null;
+        if (!$admin2 || $route === null) {
+            return;
+        }
+
+        $this->admin2 = $admin2;
+        $this->removeAdmin2Shell();
+
+        /** @var Uri $uri */
+        $uri = $this->grav['uri'];
+        $root = rtrim($this->grav['base_url_relative'], '/');
+
+        if ($route === 'handoff') {
+            $this->admin2Handoff($admin2);
+        }
+        if ($route === 'signout') {
+            if (Utils::verifyNonce((string) $uri->query('nonce'), 'genesis-admin')) {
+                $admin2->signOut();
+            }
+            $this->grav->redirect($admin2->adminRoute(), 303);
+        }
+
+        if (!$admin2->user()) {
+            if ($uri->extension() === 'json') {
+                $this->grav->close(new \Grav\Framework\Psr7\Response(401, ['Content-Type' => 'application/json', 'Cache-Control' => 'no-store'], (string) json_encode(['code' => 401, 'success' => false, 'message' => 'Your Genesis administration session has ended. Please reload the page.'])));
+            }
+            // Admin2 signs the user in (if needed), then hands the user over to this address.
+            $return = (string) $uri->uri(false);
+            $this->grav->redirect($admin2->admin2PageRoute() . '?return=' . rawurlencode($return), 303);
+        }
+
+        $this->adminRoute = $route;
+
+        // Setup Genesis Framework or throw exception.
+        Loader::setup();
+
+        if (!defined('GENESIS_ADMIN_PATH')) {
+            define('GENESIS_ADMIN_PATH', 'plugins://genesis/admin');
+        }
+        if (!defined('GENESISADMIN_PATH')) {
+            define('GENESISADMIN_PATH', GENESIS_ADMIN_PATH);
+        }
+
+        $this->base = $root . $admin2->base();
+
+        $genesis = Genesis::instance();
+        $genesis['base_url'] = $this->base;
+        $genesis['router'] = new Router($genesis);
+        $genesis['router']->boot();
+        $this->grav['genesis'] = $genesis;
+
+        // The site theme is initialized as on any page (there is no admin theme); outline selection and the
+        // other frontend hooks stay off (inGenesisAdmin()).
+        $this->enable([
+            'onGetPageTemplates' => ['onGetPageTemplates', -10],
+            'onPagesInitialized' => ['onAdminPagesInitialized', 900],
+            'onTwigExtensions' => ['onAdminTwigInitialized', 900],
+            'onTwigSiteVariables' => ['onAdminTwigVariables', 900]
+        ]);
+
+        if (\GENESIS_DEBUGGER) {
+            Debugger::addMessage('Inside Genesis administration (Admin2)');
+        }
+    }
+
+    /**
+     * POST {admin2 route}/genesis/handoff: opens the Genesis administration session from Admin2's ticket.
+     */
+    protected function admin2Handoff(Admin2Standalone $admin2): void
+    {
+        $request = $this->grav['request'];
+        $body = $request->getMethod() === 'POST' ? (array) $request->getParsedBody() : [];
+        $ticket = isset($body['ticket']) && is_string($body['ticket']) ? $body['ticket'] : '';
+        $return = isset($body['return']) && is_string($body['return']) ? $body['return'] : null;
+
+        if ($ticket === '' || !$admin2->signIn($ticket)) {
+            $this->grav->redirect($admin2->admin2PageRoute() . '?genesis_error=1', 303);
+        }
+
+        $this->grav->redirect($admin2->returnTo($return), 303);
+    }
+
+    /**
+     * Admin2 serves its application for every address under its route: not for the Genesis administration.
+     */
+    protected function removeAdmin2Shell(): void
+    {
+        $dispatcher = $this->grav['events'];
+        foreach ($dispatcher->getListeners('onPagesInitialized') as $listener) {
+            if (is_array($listener) && $listener[0] instanceof Plugin && $listener[0]->name === 'admin2') {
+                $dispatcher->removeListener('onPagesInitialized', $listener);
+            }
+        }
+    }
+
+    /**
+     * True inside the Genesis administration (classic Admin on Grav 1.7, standalone page with Admin2 on Grav 2).
+     */
+    public function inGenesisAdmin(): bool
+    {
+        return $this->isAdmin() || $this->admin2 !== null;
+    }
+
+    /**
+     * The user of the Genesis administration: the classic Admin's user, the Admin2 handoff session's user or
+     * the site user.
+     */
+    public function adminUser(): ?UserInterface
+    {
+        if (isset($this->grav['admin']) && $this->grav['admin'] instanceof Admin) {
+            return $this->grav['admin']->user;
+        }
+        if ($this->admin2) {
+            return $this->admin2->user();
+        }
+
+        $user = $this->grav['user'] ?? null;
+
+        return $user instanceof UserInterface ? $user : null;
+    }
+
+    /**
+     * Checks a classic Admin permission; in the Admin2 administration its Admin2 equivalents are accepted too.
+     */
+    public function authorizeAdmin(string $permission): bool
+    {
+        $user = $this->adminUser();
+        if (!$user) {
+            return false;
+        }
+        $authorize = static fn (string $action) => $user->authorize($action);
+
+        return $this->admin2 ? Admin2Access::authorize($authorize, $permission) : $authorize($permission) === true;
+    }
+
+    /**
+     * Address of the Genesis plugin settings in the Grav administration.
+     */
+    public function adminSettingsUrl(): string
+    {
+        $root = rtrim($this->grav['base_url_relative'], '/');
+        if ($this->admin2) {
+            return $root . $this->admin2->settingsRoute();
+        }
+
+        return $root . $this->grav['admin']->base . '/plugins/genesis';
+    }
+
+    /**
+     * Admin2 sidebar: Genesis, when the Genesis administration is available (Admin2 without the classic Admin).
+     *
+     * @param Event $event
+     */
+    public function onApiSidebarItems(Event $event): void
+    {
+        $user = $event['user'] ?? null;
+        if (!Admin2Standalone::detect($this->grav) || !$user instanceof UserInterface
+            || !Admin2Access::canUseGenesis(static fn (string $permission) => $user->authorize($permission))) {
+            return;
+        }
+
+        $items = $event['items'] ?? [];
+        $items[] = [
+            'id' => 'genesis',
+            'plugin' => 'genesis',
+            'label' => 'Genesis',
+            'icon' => 'fa-tint',
+            'route' => '/plugin/genesis',
+            'priority' => 5,
+            'badge' => null,
+            'authorize' => Admin2Access::GENESIS,
+        ];
+        $event['items'] = $items;
+    }
+
+    /**
+     * Admin2 page of the plugin (admin-next/pages/genesis.js): opens the Genesis administration.
+     *
+     * @param Event $event
+     */
+    public function onApiPluginPageInfo(Event $event): void
+    {
+        if (($event['plugin'] ?? null) !== 'genesis' || !Admin2Standalone::detect($this->grav)) {
+            return;
+        }
+
+        $event['definition'] = [
+            'id' => 'genesis',
+            'plugin' => 'genesis',
+            'title' => 'Genesis',
+            'icon' => 'fa-tint',
+            'page_type' => 'component',
+        ];
+    }
+
+    /**
+     * API route of the Admin2 handoff (Genesis\Grav\Admin2\HandoffController).
+     *
+     * @param Event $event
+     */
+    public function onApiRegisterRoutes(Event $event): void
+    {
+        if (!Admin2Standalone::detect($this->grav)) {
+            return;
+        }
+
+        $event['routes']->post('/genesis/handoff', [Admin2HandoffController::class, 'handoff']);
     }
 
     /**
@@ -235,7 +483,7 @@ class GenesisPlugin extends Plugin
 
         if (!$genesis->isCompatible($version)) {
             $message = "Theme requires Genesis/Genesis v{$version} (or later) in order to work! Please upgrade Genesis Framework.";
-            if ($this->isAdmin()) {
+            if ($this->inGenesisAdmin()) {
                 /** @var Message $messages */
                 $messages = $this->grav['messages'];
                 $messages->add($message, 'error');
@@ -259,7 +507,7 @@ class GenesisPlugin extends Plugin
         $locator->addPath('genesis-theme', 'images', ["image://{$theme->name}"]);
 
         $this->theme = $theme;
-        if (!$this->isAdmin()) {
+        if (!$this->inGenesisAdmin()) {
             /** @var Platform $platform */
             $platform = $genesis['platform'];
 
@@ -406,9 +654,10 @@ class GenesisPlugin extends Plugin
      */
     public function onAdminPagesInitialized(): void
     {
-        // Create admin page.
+        // Create admin page. Admin2: a whole document of its own (templates/genesis_admin2.html.twig) and no page
+        // access rules (checked before; the Login plugin would test them against the site user).
         $page = new Page;
-        $page->init(new \SplFileInfo(__DIR__ . '/pages/genesis.md'));
+        $page->init(new \SplFileInfo(__DIR__ . ($this->admin2 ? '/pages/genesis_admin2.md' : '/pages/genesis.md')));
         $page->slug('genesis');
 
         $genesis = Genesis::instance();
@@ -417,8 +666,14 @@ class GenesisPlugin extends Plugin
         $router = $genesis['router'];
         $response = $router->dispatch();
 
-        // Store response into the page.
-        $page->content($response->getBody());
+        // Store response into the page. Admin2: the page content of a site page goes through the site's
+        // content plugins (shortcodes, Markdown alerts, ...), which take seconds on the megabytes of the
+        // administration; the template prints the response instead (onAdminTwigVariables()).
+        if ($this->admin2) {
+            $this->admin2Body = (string) $response->getBody();
+        } else {
+            $page->content($response->getBody());
+        }
 
         // Hook page into Grav as current page.
         unset($this->grav['page']);
@@ -449,6 +704,14 @@ class GenesisPlugin extends Plugin
         $twig = $this->grav['twig'];
 
         $twig->twig_vars['genesis_url'] = $this->base;
+        if ($this->admin2) {
+            $root = rtrim($this->grav['base_url_relative'], '/');
+            $twig->twig_vars['genesis_admin2'] = [
+                'content' => $this->admin2Body,
+                'admin_url' => $root . $this->admin2->adminRoute(),
+                'signout_url' => $this->base . '/signout?nonce=' . Utils::getNonce('genesis-admin'),
+            ];
+        }
     }
 
     /**
@@ -682,7 +945,9 @@ class GenesisPlugin extends Plugin
 
     public function onDataTypeExcludeFromDataManagerPluginHook(): void
     {
-        $this->grav['admin']->dataTypesExcludedFromDataManagerPlugin[] = 'genesis';
+        if (isset($this->grav['admin']) && $this->grav['admin'] instanceof Admin) {
+            $this->grav['admin']->dataTypesExcludedFromDataManagerPlugin[] = 'genesis';
+        }
     }
 
     public function onOutputGenerated(): void

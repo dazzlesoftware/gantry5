@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test';
 export const ADMIN_USER = 'e2eadmin';
 export const ADMIN_PASSWORD = 'Genesis-E2E-Test-2026';
 
-export type PlatformName = 'joomla' | 'wordpress' | 'grav';
+export type PlatformName = 'joomla' | 'wordpress' | 'grav' | 'grav2';
 
 export interface FrontendPage {
   /** Stable name, used for screenshots. */
@@ -98,6 +98,34 @@ export const platforms: Record<PlatformName, Platform> = {
       await page.locator('button[name="task"][value="login"]').click();
     },
     loggedInSelector: '#admin-sidebar, #admin-main',
+    genesisPath: '/admin/genesis',
+    isGenesisAjax: (url) => url.pathname.startsWith('/admin/genesis') && url.pathname.endsWith('.json'),
+    frontendPages: [
+      { name: 'home', path: '/', expectText: 'Deterministic home page' },
+      { name: 'page', path: '/genesis-test-page-two', expectText: 'Second page' },
+    ],
+    themeId: 'argon',
+    hasContentNav: false,
+  },
+  /**
+   * Grav 2 with Admin2 (no classic Admin). Admin2 is an application talking to the API; Genesis serves its
+   * administration itself at /admin/genesis (the same address as with the classic Admin on Grav 1.7) and
+   * Admin2's Genesis page (/admin/plugin/genesis) hands the signed-in user over to it.
+   */
+  grav2: {
+    name: 'grav2',
+    baseURL: process.env.E2E_GRAV2_URL ?? 'http://127.0.0.1:18084',
+    loginPath: '/admin/plugin/genesis',
+    async login(page, user = ADMIN_USER, password = ADMIN_PASSWORD) {
+      // Signing in on Admin2's Genesis page (not the dashboard, whose security self-test requests
+      // answer 403 on purpose) leads straight into the Genesis administration through the handoff.
+      await page.goto('/admin/plugin/genesis');
+      await page.locator('#username').fill(user);
+      await page.locator('#password').fill(password);
+      await page.locator('button[type="submit"]').click();
+    },
+    // Signed in to Admin2 and handed over to the Genesis administration (its own session).
+    loggedInSelector: '#genesis-container',
     genesisPath: '/admin/genesis',
     isGenesisAjax: (url) => url.pathname.startsWith('/admin/genesis') && url.pathname.endsWith('.json'),
     frontendPages: [

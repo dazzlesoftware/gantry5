@@ -1,4 +1,4 @@
-# Genesis end-to-end test environments (Joomla 5, WordPress 6, Grav 1.7).
+# Genesis end-to-end test environments (Joomla 5, WordPress 6, Grav 1.7, Grav 2).
 #
 # TEST ONLY. Every port is published on 127.0.0.1 only, no service has a restart policy,
 # and every volume is disposable. Credentials below are fixed test values, never real ones.
@@ -7,6 +7,9 @@
 #   docker compose -f docker/testing/compose.yaml down -v          # stop and delete all test data
 #
 # Built packages are mounted read-only from ../../dist (see tests/e2e/README.md).
+#
+# The published ports can be moved (E2E_JOOMLA_PORT, E2E_WORDPRESS_PORT, E2E_GRAV_PORT, E2E_GRAV2_PORT; always
+# on 127.0.0.1) and the project renamed (COMPOSE_PROJECT_NAME) to run a second, separate set of environments.
 
 name: genesis-e2e
 
@@ -39,7 +42,7 @@ services:
       joomla-db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:18081:80"
+      - "127.0.0.1:${E2E_JOOMLA_PORT:-18081}:80"
     environment:
       JOOMLA_DB_HOST: joomla-db
       JOOMLA_DB_USER: e2e
@@ -80,7 +83,7 @@ services:
       wordpress-db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:18082:80"
+      - "127.0.0.1:${E2E_WORDPRESS_PORT:-18082}:80"
     environment:
       WORDPRESS_DB_HOST: wordpress-db
       WORDPRESS_DB_USER: e2e
@@ -125,9 +128,27 @@ services:
     image: genesis-e2e-grav:1.7.53.12
     restart: "no"
     ports:
-      - "127.0.0.1:18083:80"
+      - "127.0.0.1:${E2E_GRAV_PORT:-18083}:80"
     volumes:
       - grav-html:/var/www/html
+      - ../../dist:/packages:ro
+      - ./provision:/provision:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sS -o /dev/null http://localhost/ || true"]
+      interval: 3s
+      timeout: 10s
+      retries: 20
+
+  # Grav 2 with Admin2 (and the API plugin), no classic Admin. Same Genesis packages as "grav".
+  grav2:
+    build:
+      context: ./grav2
+    image: genesis-e2e-grav2:2.2.35
+    restart: "no"
+    ports:
+      - "127.0.0.1:${E2E_GRAV2_PORT:-18084}:80"
+    volumes:
+      - grav2-html:/var/www/html
       - ../../dist:/packages:ro
       - ./provision:/provision:ro
     healthcheck:
@@ -142,3 +163,4 @@ volumes:
   wordpress-db:
   wordpress-html:
   grav-html:
+  grav2-html:

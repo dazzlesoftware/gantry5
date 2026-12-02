@@ -11,6 +11,13 @@ readme: 'https://github.com/dazzlesoftware/gantry5/blob/develop/README.md'
 keywords: genesis, genesis, theme, framework
 bugs: 'https://github.com/dazzlesoftware/gantry5/issues'
 license: MIT
+# Grav 1.7 and Grav 2. Grav 2's package manager reads the supported generations from here (without it, it
+# infers them from the grav dependency below: 1.7 only).
+compatibility:
+  grav: ['1.7', '2.0']
+# "admin" is the administration panel: on Grav 1.7 the classic Admin plugin, on Grav 2 the package manager
+# replaces it with Admin2 (GPM::remapGenerationDependencies()), where Genesis serves its administration at
+# {admin2 route}/genesis.
 dependencies:
    - { name: grav, version: '>=1.7.48' }
    - { name: admin, version: '>=1.10.48' }

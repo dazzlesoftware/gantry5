@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Provisions the Grav E2E site (runs inside the "grav" container, as root).
-# Copies Grav 1.7 + Admin into the fresh web root, installs the Genesis plugin and the Argon theme from
-# the built packages in /packages, creates the admin test user and deterministic pages. TEST ONLY.
+# Provisions a Grav E2E site (runs inside the "grav" or "grav2" container, as root).
+# Copies Grav (1.7 + Admin, or 2.x + Admin2/API) into the fresh web root, installs the Genesis plugin and the
+# Argon theme from the built packages in /packages, creates the admin test user and deterministic pages.
+# TEST ONLY.
 set -euo pipefail
 
 SUFFIX="${GENESIS_BUILD_SUFFIX:-develop}"
@@ -22,9 +23,14 @@ tpl="/packages/grav-tpl_${THEME}_${SUFFIX}.zip"
 [[ -f $tpl ]] || { echo "Missing $tpl" >&2; exit 1; }
 
 if [[ ! -f $WEB/index.php ]]; then
-  log "copying Grav $(cat /usr/src/grav/system/defines.php | grep -o "GRAV_VERSION', '[^']*" | cut -d"'" -f3) into the web root"
+  # defines.php quotes the version with ' (1.7) or " (2.x).
+  log "copying Grav $(grep -oE "GRAV_VERSION['\"], *['\"][^'\"]*" /usr/src/grav/system/defines.php | grep -oE "[0-9][^'\"]*$") into the web root"
   cp -a /usr/src/grav/. "$WEB/"
 fi
+
+# Grav 2 ships Admin2 (and the API plugin it uses) instead of the classic Admin.
+ADMIN2=0
+[[ -d $WEB/user/plugins/admin2 ]] && ADMIN2=1
 
 log "installing $(basename "$pkg") and $(basename "$tpl")"
 rm -rf "$WEB/user/plugins/genesis" "$WEB/user/themes/${THEME}"
@@ -83,6 +89,13 @@ metadata:
   description: 'Genesis end-to-end test site'
 YAML
 
+if [[ $ADMIN2 == 1 ]]; then
+  # Admin2 at the same route as the classic Admin; the Genesis admin is then /admin/genesis on both.
+  cat > "$WEB/user/config/plugins/admin2.yaml" <<'YAML'
+enabled: true
+route: '/admin'
+YAML
+else
 # The admin must not reach out to getgrav.org from the browser (notifications, news feed, popularity).
 cat > "$WEB/user/config/plugins/admin.yaml" <<'YAML'
 enabled: true
@@ -103,6 +116,7 @@ notifications:
   plugins: false
   themes: false
 YAML
+fi
 
 log "creating deterministic pages"
 rm -rf "$WEB/user/pages"/*
@@ -127,7 +141,10 @@ chown -R www-data:www-data "$WEB"
 
 log "creating the admin test user"
 rm -f "$WEB/user/accounts/e2eadmin.yaml"
-AS_WWW php "$WEB/bin/plugin" login new-user -u e2eadmin -p 'Genesis-E2E-Test-2026' -e e2eadmin@example.test -P b -N 'E2E Admin' -t 'Test Admin' -l en
+admin_type=()
+# Grav 2: Admin2 permissions (api.login, api.super) only, so the Genesis admin is tested with them alone.
+[[ $ADMIN2 == 1 ]] && admin_type=(--admin-type api)
+AS_WWW php "$WEB/bin/plugin" login new-user -u e2eadmin -p 'Genesis-E2E-Test-2026' -e e2eadmin@example.test -P b "${admin_type[@]}" -N 'E2E Admin' -t 'Test Admin' -l en
 
 AS_WWW php "$WEB/bin/grav" clearcache >/dev/null
 echo "theme=${THEME}" > "$MARKER"

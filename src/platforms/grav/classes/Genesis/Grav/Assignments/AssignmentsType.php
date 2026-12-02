@@ -14,6 +14,7 @@ namespace Genesis\Grav\Assignments;
 use Genesis\Component\Assignments\AssignmentsInterface;
 use Grav\Common\Grav;
 use Grav\Common\Page\Interfaces\PageInterface;
+use Grav\Common\Page\Pages;
 use Grav\Plugin\AdminPlugin;
 
 /**
@@ -64,7 +65,8 @@ class AssignmentsType implements AssignmentsInterface
      */
     protected function getItems(): array
     {
-        $pageTypes = AdminPlugin::pagesTypes();
+        // Grav 1.7: the classic Admin's list (honours its hidden page types). Grav 2 has no classic Admin.
+        $pageTypes = is_callable([AdminPlugin::class, 'pagesTypes']) ? AdminPlugin::pagesTypes() : Pages::types();
 
         $items = [];
         foreach ($pageTypes as $name => $title) {

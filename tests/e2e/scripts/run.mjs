@@ -3,7 +3,7 @@
  * Genesis E2E entry point (npm run test:e2e / bin/e2e):
  *   1. (optional, --build) builds the dev packages:   php bin/composer-install && php bin/build dev  (= composer build-dev)
  *   2. recreates the Docker test environments:        docker compose -f docker/testing/compose.yaml down -v; up -d --build --wait
- *   3. provisions Joomla, WordPress and Grav:         docker/testing/provision/*.sh
+ *   3. provisions Joomla, WordPress, Grav 1.7 and 2:  docker/testing/provision/*.sh
  *   4. runs Playwright: phase "readonly" (everything except @mutating, parallel)
  *                       phase "mutating" (@mutating admin changes, one worker)
  *   5. collects container + CMS logs into tests/e2e/artifacts/logs, prints the summary
@@ -13,6 +13,10 @@
  *          --update-baselines (create missing visual baselines: --update-snapshots=missing)
  * Anything after "--" is passed to both Playwright phases (e.g. -- --project=grav-chromium-desktop).
  * Environment filters understood by playwright.config.ts: E2E_PLATFORMS, E2E_BROWSERS, E2E_VIEWPORTS, E2E_WORKERS.
+ * E2E_PLATFORMS also limits the environments that are started and provisioned (and the packages required).
+ * A second, separate set of environments: COMPOSE_PROJECT_NAME plus E2E_<PLATFORM>_PORT (compose.yaml) and
+ * E2E_<PLATFORM>_URL (support/platforms.ts), e.g. COMPOSE_PROJECT_NAME=genesis-e2e-dev E2E_GRAV2_PORT=18094
+ * E2E_GRAV2_URL=http://127.0.0.1:18094.
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -51,10 +55,18 @@ function run(command, args, options = {}) {
 
 const compose = (...args) => ['compose', '-f', composeFile, ...args];
 
+// Environments, in start order. Keep in sync with playwright.config.ts and support/platforms.ts.
+const allPlatforms = ['joomla', 'wordpress', 'grav', 'grav2'];
+const onlyPlatforms = process.env.E2E_PLATFORMS ? process.env.E2E_PLATFORMS.split(',').map((v) => v.trim()).filter(Boolean) : null;
+const selected = allPlatforms.filter((name) => !onlyPlatforms || onlyPlatforms.includes(name));
+// Grav 1.7 and Grav 2 install the same Genesis packages.
+const packageNames = { joomla: 'joomla', wordpress: 'wordpress', grav: 'grav', grav2: 'grav' };
+
 function requirePackages() {
   const suffix = process.env.GENESIS_BUILD_SUFFIX ?? 'develop';
   const theme = process.env.GENESIS_E2E_THEME ?? 'argon';
-  const needed = ['joomla-pkg_genesis', `joomla-tpl_${theme}`, 'wordpress-pkg_genesis', `wordpress-tpl_${theme}`, 'grav-pkg_genesis', `grav-tpl_${theme}`]
+  const needed = [...new Set(selected.map((platform) => packageNames[platform]))]
+    .flatMap((name) => [`${name}-pkg_genesis`, `${name}-tpl_${theme}`])
     .map((name) => path.join(repo, 'dist', `${name}_${suffix}.zip`));
   const missing = needed.filter((file) => !fs.existsSync(file));
   if (missing.length) {
@@ -64,10 +76,17 @@ function requirePackages() {
 
 function startEnvironments() {
   run('docker', compose('down', '-v', '--remove-orphans'), { allowFailure: true });
-  run('docker', compose('up', '-d', '--build', '--wait'));
-  run('docker', compose('exec', '-T', 'joomla', 'bash', '/provision/joomla.sh'), { capture: true, log: 'provision-joomla.log' });
-  run('docker', compose('run', '--rm', '-T', 'wpcli'), { capture: true, log: 'provision-wordpress.log' });
-  run('docker', compose('exec', '-T', 'grav', 'bash', '/provision/grav.sh'), { capture: true, log: 'provision-grav.log' });
+  // The service of each platform has the platform's name; its database starts with it (depends_on).
+  run('docker', compose('up', '-d', '--build', '--wait', ...selected));
+  if (selected.includes('joomla')) {
+    run('docker', compose('exec', '-T', 'joomla', 'bash', '/provision/joomla.sh'), { capture: true, log: 'provision-joomla.log' });
+  }
+  if (selected.includes('wordpress')) {
+    run('docker', compose('run', '--rm', '-T', 'wpcli'), { capture: true, log: 'provision-wordpress.log' });
+  }
+  for (const grav of ['grav', 'grav2'].filter((platform) => selected.includes(platform))) {
+    run('docker', compose('exec', '-T', grav, 'bash', '/provision/grav.sh'), { capture: true, log: `provision-${grav}.log` });
+  }
 }
 
 function collectLogs() {
@@ -75,6 +94,7 @@ function collectLogs() {
   const copies = [
     ['joomla', '/var/www/html/administrator/logs/.', 'joomla-logs'],
     ['grav', '/var/www/html/logs/.', 'grav-logs'],
+    ['grav2', '/var/www/html/logs/.', 'grav2-logs'],
     ['wordpress', '/var/www/html/wp-content/debug.log', 'wordpress-debug.log'],
   ];
   for (const [service, source, target] of copies) {
@@ -106,7 +126,7 @@ try {
     startEnvironments();
   }
   if (flags.has('--only-env')) {
-    console.log('\nEnvironments are up: Joomla http://127.0.0.1:18081  WordPress http://127.0.0.1:18082  Grav http://127.0.0.1:18083');
+    console.log('\nEnvironments are up (default ports): Joomla http://127.0.0.1:18081  WordPress http://127.0.0.1:18082  Grav http://127.0.0.1:18083  Grav 2 http://127.0.0.1:18084');
     console.log(`Stop them with: docker compose -f ${path.relative(process.cwd(), composeFile)} down -v`);
     process.exit(0);
   }
