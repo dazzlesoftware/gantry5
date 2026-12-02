@@ -35,6 +35,9 @@ final class ValidationTest extends TestCase
             // Only CR and LF are line breaks (an HTML text input strips them; U+2028 can be typed).
             ["two\rlines", [], false],
             ["one\u{2028}line", [], true],
+            // Multiline text (textarea rules) and a step of 0 (no step).
+            ["two\nlines", ['validate' => ['multiline' => true]], true],
+            ['abc', ['validate' => ['step' => 0]], true],
         ],
         'type_Textarea_Textarea' => [["two\nlines", [], true], [[], [], false]],
         'type_Input_Password' => [['secret', [], true], [['x'], [], false]],
@@ -86,16 +89,25 @@ final class ValidationTest extends TestCase
         'type_Input_Color' => [['#336699', [], true], ['#fff', [], true], ['#ffff', [], false], ['red', [], false], ['336699', [], false]],
         'type_Input_Email' => [['name@example.com', [], true], ['name@', [], false]],
         'type_Input_Url' => [['https://example.com/a?b=1', [], true], ['not a url', [], false]],
-        'type_Input_Datetime' => [['2026-12-01 10:30', [], true], ['yesterday', [], true], ['not a date', [], false], [12345, [], false]],
+        'type_Input_Datetime' => [
+            ['2026-12-01 10:30', [], true], ['yesterday', [], true], ['not a date', [], false], [12345, [], false], ['@DateTime', [], true],
+            ['01.12.2026', ['validate' => ['format' => 'd.m.Y']], true], ['2026-12-01', ['validate' => ['format' => 'd.m.Y']], false],
+        ],
         'type_Input_DatetimeLocal' => [['2026-12-01T10:30', [], true], ['nope', [], false]],
         'type_Input_Date' => [['2026-12-01', [], true], ['2026-13-01', [], false], ['01/12/2026', [], false]],
         'type_Input_Time' => [['10:30', [], true], ['23:59', [], true], ['25:00', [], false]],
         'type_Input_Month' => [['2026-12', [], true], ['2026-13', [], false]],
-        'type_Input_Week' => [['2026-W48', [], true], ['2026-48', [], false], [['2026-W48'], [], false]],
+        'type_Input_Week' => [['2026-W48', [], true], ['2026-48', [], false], [['2026-W48'], [], false], ['01.12.2026', ['validate' => ['format' => 'd.m.Y']], true]],
         'type_Input_Yaml' => [["a: 1\nb: [1, 2]", [], true], ["a: [1, 2", [], false]],
         'type_Novalidate' => [[['anything'], [], true]],
         'type_Bool' => [[true, [], true], ['1', [], true], ['0', [], true], ['yes', [], false]],
-        'typeArray' => [[['a'], [], true], ['a', [], false], [['a', 'b', 'c'], ['multiple' => true, 'validate' => ['max' => 2]], false]],
+        'typeArray' => [
+            [['a'], [], true], ['a', [], false], [['a', 'b', 'c'], ['multiple' => true, 'validate' => ['max' => 2]], false],
+            // A whole number of steps above the minimum.
+            [['a', 'b', 'c'], ['multiple' => true, 'validate' => ['min' => 1, 'step' => 2]], true],
+            [['a', 'b'], ['multiple' => true, 'validate' => ['min' => 1, 'step' => 2]], false],
+            [['a', 'b'], ['multiple' => true, 'validate' => ['step' => 2]], true],
+        ],
     ];
 
     /**
@@ -132,24 +144,29 @@ final class ValidationTest extends TestCase
         'filter_Input_Range' => [['input.range', '7', [], 7]],
         'filter_Input_DateTime' => [['input.datetime', '2026-12-01 10:30', [], '2026-12-01 10:30:00']],
         'filter_Checkboxes_Checkboxes' => [['checkboxes.checkboxes', ['a', 'b'], ['options' => ['a' => 'A', 'b' => 'B']], ['a', 'b']], ['checkboxes.checkboxes', ['a' => '1'], ['options' => ['a' => 'A'], 'use' => 'keys'], ['a' => true]]],
-        'filter_Input_File' => [['input.file', ['one', 'two'], [], 'one'], ['input.file', ['one', 'two'], ['multiple' => true], ['one', 'two']]],
-        'filter_Input_CommaList' => [['input.commalist', 'a, b ,c', [], ['a', 'b', 'c']]],
+        'filter_Input_File' => [['input.file', ['one', 'two'], [], 'one'], ['input.file', ['one', 'two'], ['multiple' => true], ['one', 'two']], ['input.file', 'one', [], 'one']],
+        'filter_Input_CommaList' => [['input.commalist', 'a, b ,c', [], ['a', 'b', 'c']], ['input.commalist', ['a', 'b'], [], ['a', 'b']]],
         'filter_Input_Yaml' => [['input.yaml', "a: 1\n", [], ['a' => 1]], ['input.yaml', 'a: [1', [], null]],
         'filter_Novalidate' => [['novalidate', ['x' => 1], [], ['x' => 1]]],
         'filter_Bool' => [['bool', '1', [], true], ['bool', '0', [], false]],
         'filter_Int' => [['int', '12abc', [], 12]],
         'filter_Float' => [['float', '1.25', [], 1.25]],
-        'filterArray' => [['checkboxes.checkboxes', ['a,b', 'c'], ['options' => ['a' => 'A', 'b' => 'B', 'c' => 'C'], 'multiple' => true], [['a', 'b'], ['c']]], ['checkboxes.checkboxes', [''], [], null]],
+        'filterArray' => [
+            ['checkboxes.checkboxes', ['a,b', 'c'], ['options' => ['a' => 'A', 'b' => 'B', 'c' => 'C'], 'multiple' => true], [['a', 'b'], ['c']]],
+            ['checkboxes.checkboxes', [''], [], null],
+            ['checkboxes.checkboxes', [['a', ' b'], 'c'], ['multiple' => true], [['a', 'b'], ['c']]],
+        ],
     ];
 
     /**
-     * Objects cannot be constants: '@object' is an object, '@ArrayObject' an ArrayObject.
+     * Objects cannot be constants: '@object' is an object, '@ArrayObject' an ArrayObject, '@DateTime' a date.
      */
     private static function value(mixed $value): mixed
     {
         return match ($value) {
             '@object' => new \stdClass(),
             '@ArrayObject' => new \ArrayObject(),
+            '@DateTime' => new \DateTime('2026-12-01'),
             default => $value,
         };
     }
@@ -279,6 +296,40 @@ final class ValidationTest extends TestCase
         $field = ['type' => 'input.text', 'name' => 'title', 'label' => 'Title', 'validate' => ['required' => true]];
         self::assertNotSame([], Validation::validate('', $field), 'An empty required value is invalid.');
         self::assertSame([], Validation::validate('Home', $field));
+    }
+
+    /**
+     * Fields without a type are text; validate.type replaces the field type; file fields
+     * without an uploaded file are empty (UPLOAD_ERR_NO_FILE, for one or several files).
+     */
+    public function testTypelessFieldsAndEmptyUploads(): void
+    {
+        self::assertSame([], Validation::validate('text', ['name' => 'plain']));
+        self::assertSame(['plain' => ['Invalid input in field: "Plain"']], Validation::validate(['x'], ['name' => 'plain']), 'The name when there is no label.');
+        self::assertSame('5', Validation::filter(5, ['name' => 'plain']));
+        self::assertSame([], Validation::validate('12', ['type' => 'input.text', 'name' => 'n', 'validate' => ['type' => 'input.number']]));
+        self::assertNotSame([], Validation::validate('abc', ['type' => 'input.text', 'name' => 'n', 'validate' => ['type' => 'input.number']]));
+
+        $file = ['type' => 'input.file', 'name' => 'upload'];
+        foreach ([['error' => UPLOAD_ERR_NO_FILE], ['error' => [UPLOAD_ERR_NO_FILE]]] as $value) {
+            self::assertSame([], Validation::validate($value, $file));
+            self::assertNull(Validation::filter($value, $file));
+        }
+        self::assertSame(['error' => UPLOAD_ERR_OK, 'name' => 'a.pdf'], Validation::filter(['error' => UPLOAD_ERR_OK, 'name' => 'a.pdf'], $file + ['multiple' => true]));
+        self::assertSame(UPLOAD_ERR_NO_FILE, Validation::filter(['error' => UPLOAD_ERR_NO_FILE], $file + ['validate' => ['required' => true]]), 'Required: kept (and invalid).');
+    }
+
+    /**
+     * Regression: a single uploaded file (its "error" an integer, not UPLOAD_ERR_NO_FILE) was
+     * passed to in_array() as the list of errors: validate() and filter() threw a TypeError.
+     */
+    public function testUploadedSingleFileIsValidatedAndFiltered(): void
+    {
+        $file = ['type' => 'input.file', 'name' => 'upload'];
+        $upload = ['name' => 'a.pdf', 'error' => UPLOAD_ERR_OK];
+
+        self::assertSame([], Validation::validate($upload, $file));
+        self::assertSame('a.pdf', Validation::filter($upload, $file), 'One file: the first value.');
     }
 
     public function testUnknownTypesAreValidatedAsText(): void

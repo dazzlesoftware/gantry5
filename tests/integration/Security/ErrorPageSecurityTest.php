@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Genesis\Tests\Integration\Security;
 
 use Genesis\Framework\Platform;
+use Genesis\Framework\Request;
 use Genesis\Framework\Services\ErrorServiceProvider;
 use Genesis\Tests\Integration\Support\IntegrationTestCase;
 use Whoops\Handler\JsonResponseHandler;
@@ -101,6 +102,82 @@ final class ErrorPageSecurityTest extends IntegrationTestCase
 
         self::assertTrue(isset($this->genesis['errors']));
         self::assertInstanceOf(Run::class, $this->genesis['errors']);
+    }
+
+    /**
+     * A platform that cannot answer (not booted, failing user lookup) shows no details.
+     */
+    public function testNoDetailsWhenThePlatformFails(): void
+    {
+        unset($this->genesis['platform']);
+        $this->genesis['platform'] = static function (): never {
+            throw new \RuntimeException('Platform not available');
+        };
+
+        self::assertFalse(ErrorServiceProvider::allowed($this->genesis));
+    }
+
+    /**
+     * HTML requests get only the error page; AJAX requests (X-Requested-With) also the JSON
+     * handler.
+     */
+    public function testJsonHandlerOnlyForJsonAndAjaxRequests(): void
+    {
+        $this->administrator(true);
+        $_SERVER['HTTP_ACCEPT'] = 'text/html';
+        unset($_SERVER['HTTP_X_REQUESTED_WITH']);
+
+        $this->genesis->register(new ErrorServiceProvider());
+        $handlers = array_map('get_class', $this->genesis['errors']->getHandlers());
+        self::assertSame([PrettyPageHandler::class], $handlers);
+        $this->genesis['errors']->unregister();
+
+        $_SERVER['HTTP_X_REQUESTED_WITH'] = 'XMLHttpRequest';
+        unset($this->genesis['request'], $this->genesis['errors']);
+        $this->genesis['request'] = new Request();
+
+        $this->genesis->register(new ErrorServiceProvider());
+        $handlers = array_map('get_class', $this->genesis['errors']->getHandlers());
+        self::assertSame([PrettyPageHandler::class, JsonResponseHandler::class], $handlers);
+    }
+
+    /**
+     * Superglobals that hosts replaced with objects (phpBB) are not read; session keys are hidden.
+     */
+    public function testGuardedSuperglobalsAreSkipped(): void
+    {
+        $session = $_SESSION ?? null;
+        $files = $_FILES;
+        $server = $_SERVER;
+
+        try {
+            $_SESSION = ['user_token' => 'secret'];
+            // Request inputs hold references to the superglobals (typed arrays): break them first.
+            unset($_SERVER, $_COOKIE, $_POST, $_ENV, $_FILES);
+            $_SERVER = new \ArrayObject(['DB_PASSWORD' => 'secret']);
+            $_COOKIE = new \ArrayObject(['session' => 'secret']);
+            $_POST = new \ArrayObject(['pwd' => 'secret']);
+            $_ENV = new \ArrayObject(['APP_KEY' => 'secret']);
+            $_FILES = new \ArrayObject(['upload' => []]);
+
+            $page = new PrettyPageHandler();
+            ErrorServiceProvider::hideSensitiveData($page);
+        } finally {
+            $_SERVER = $server;
+            $_FILES = $files;
+            if ($session === null) {
+                unset($_SESSION);
+            } else {
+                $_SESSION = $session;
+            }
+        }
+
+        $hidden = (new \ReflectionProperty(PrettyPageHandler::class, 'blacklist'))->getValue($page);
+        self::assertSame(['user_token'], $hidden['_SESSION']);
+        self::assertSame([], $hidden['_COOKIE']);
+        self::assertSame([], $hidden['_POST']);
+        self::assertSame([], $hidden['_FILES']);
+        self::assertNotContains('DB_PASSWORD', $hidden['_SERVER']);
     }
 
     public function testErrorPageHidesSecretsAndPaths(): void

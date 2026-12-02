@@ -46,7 +46,7 @@ class Validation
 
         // Special case for files, value is never empty and errors with code 4 instead.
         if (empty($validate['required']) && $field['type'] === 'input.file' && isset($value['error'])
-                && ($value['error'] === UPLOAD_ERR_NO_FILE || \in_array(UPLOAD_ERR_NO_FILE, $value['error'], true))) {
+                && ($value['error'] === UPLOAD_ERR_NO_FILE || (\is_array($value['error']) && \in_array(UPLOAD_ERR_NO_FILE, $value['error'], true)))) {
             return $messages;
         }
 
@@ -108,7 +108,7 @@ class Validation
 
         // Special case for files, value is never empty and errors with code 4 instead.
         if (empty($validate['required']) && $field['type'] === 'input.file' && isset($value['error'])
-            && ($value['error'] === UPLOAD_ERR_NO_FILE || \in_array(UPLOAD_ERR_NO_FILE, $value['error'], true))) {
+            && ($value['error'] === UPLOAD_ERR_NO_FILE || (\is_array($value['error']) && \in_array(UPLOAD_ERR_NO_FILE, $value['error'], true)))) {
             return null;
         }
 

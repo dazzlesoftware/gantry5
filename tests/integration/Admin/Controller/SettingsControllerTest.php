@@ -176,6 +176,23 @@ final class SettingsControllerTest extends IntegrationTestCase
         $this->assertAdminError(404, 'POST', 'configurations/default/settings/particles/social/missing');
     }
 
+    /**
+     * The particle defaults page of an outline other than the base outline.
+     */
+    public function testTheSettingsPageOfAnOutline(): void
+    {
+        $this->siteFile('theme/config/default/particles/copyright.yaml', Yaml::dump(['owner' => 'Base Owner']));
+        $this->siteFile('theme/config/blog/index.yaml', "name: blog
+");
+        $this->nextRequest();
+
+        $html = $this->adminRequest('GET', 'configurations/blog/settings')->getContent();
+
+        // The particle defaults of an outline are hidden (advanced usage): the page links to the base outline.
+        self::assertStringContainsString('view=configurations/default/settings&', $html);
+        self::assertArrayNotHasKey('particles[copyright][owner]', (new FormSubmission($html))->pairs());
+    }
+
     public function testCollectionModals(): void
     {
         $this->siteFile('theme/particles/linklist.yaml', Yaml::dump(['name' => 'Link List', 'type' => 'particle', 'form' => ['fields' => [

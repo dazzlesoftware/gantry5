@@ -216,6 +216,38 @@ final class ConfigurationsControllerTest extends IntegrationTestCase
         self::assertDirectoryExists($this->config . '/default');
     }
 
+    /**
+     * Creating, duplicating, renaming and deleting outlines need the outline permissions.
+     */
+    public function testOutlineChangesNeedThePermissions(): void
+    {
+        $this->adminJson('POST', 'configurations/create/new', ['title' => 'Kept', 'preset' => 'home']);
+
+        $requests = [
+            ['configurations/create', []],
+            ['configurations/create/new', ['title' => 'Denied', 'preset' => 'home']],
+            ['configurations/create/new', ['from' => 'outline', 'outline' => 'kept', 'title' => 'Denied']],
+            ['configurations/kept/rename', ['title' => 'Denied']],
+            ['configurations/kept/duplicate', []],
+            ['configurations/kept/duplicate/new', ['title' => 'Denied']],
+            ['configurations/kept/delete/confirm', []],
+        ];
+        foreach ($requests as [$view, $post]) {
+            $this->nextRequest('default', 'nectarion');
+            unset($this->genesis['platform']);
+            $this->genesis['platform'] = static fn ($c) => new class($c) extends \Genesis\Framework\Platform {
+                public function authorize(string $action, string|int|null $id = null): bool
+                {
+                    return !str_starts_with($action, 'outline.');
+                }
+            };
+            $this->assertAdminError(403, 'POST', $view, $post, 'json');
+        }
+
+        self::assertDirectoryExists("{$this->config}/kept");
+        self::assertDirectoryDoesNotExist("{$this->config}/denied");
+    }
+
     public function testChangesNeedAValidSecurityToken(): void
     {
         $this->router = new \Genesis\Tests\Integration\Support\TestAdminRouter($this->genesis);

@@ -478,6 +478,11 @@ class Item implements \ArrayAccess, \Iterator, \Serializable, \Countable, \JsonS
                 $this->groups[0] += $children;
                 $this->items['columns_count'][0] = count($this->groups[0]);
 
+                // Column order: the first group may have been counted after the others (when the
+                // ordering has no first group), and groups() slices the children in this order.
+                ksort($this->groups);
+                ksort($this->items['columns_count']);
+
                 // Children in the order of the groups: groups() slices them by the column counts.
                 $ordered = [];
                 foreach ($this->groups as $group) {

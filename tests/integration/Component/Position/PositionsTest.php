@@ -309,6 +309,32 @@ final class PositionsTest extends IntegrationTestCase
         (new Module('missing', 'header'))->delete();
     }
 
+    /**
+     * A position built from posted data (with its modules; new modules have no id yet),
+     * added to the collection; updating with a module name that is not listed adds it.
+     */
+    public function testPositionFromDataAndAdd(): void
+    {
+        $positions = $this->load();
+        $position = new Position('imported', ['title' => 'Imported', 'modules' => [
+            ['id' => 'a', 'title' => 'A', 'type' => 'custom'],
+            ['id' => '', 'title' => 'New', 'type' => 'custom'],
+        ]]);
+
+        self::assertSame('Imported', $position->title);
+        self::assertCount(2, $position);
+        self::assertSame('a', $position->toArray()['ordering'][0]);
+        self::assertMatchesRegularExpression('/^\d+$/', (string) $position->toArray()['ordering'][1], 'A new module gets a temporary name.');
+        self::assertSame(['A', 'New'], array_map(static fn (Module $m) => $m['title'], iterator_to_array($position)));
+
+        $positions->add($position)->add('not a position');
+        self::assertSame($position, $positions['imported']);
+        self::assertArrayNotHasKey('not a position', $positions->toArray());
+
+        $position->update(['a', 'logo']);
+        self::assertSame(['a', 'logo'], $position->toArray()['ordering'], 'Unlisted modules are removed, new names added.');
+    }
+
     // ---------------------------------------------------------------------------------
 
     private function load(): Positions

@@ -267,6 +267,162 @@ final class PathGuardTest extends TestCase
         self::addToAssertionCount(1);
     }
 
+    /**
+     * Roots: a missing site root is kept as given; non-string, empty, file and duplicate roots
+     * are ignored; a write root that is also a read root is listed once.
+     */
+    public function testRootsAreNormalised(): void
+    {
+        $guard = new PathGuard(
+            $this->dir . '/missing-site',
+            [$this->assets, $this->assets . '/', $this->media, 42, $this->assets . '/style.css'],
+            [$this->media, $this->media, null, '', $this->media . '/logo.png']
+        );
+
+        self::assertSame([realpath($this->media)], $guard->getWriteRoots());
+        self::assertSame([realpath($this->assets), realpath($this->media)], $guard->getReadRoots());
+        self::assertSame($this->dir . '/missing-site', (new \ReflectionProperty(PathGuard::class, 'siteRoot'))->getValue($guard));
+        self::assertSame(realpath($this->site), (new \ReflectionProperty(PathGuard::class, 'siteRoot'))->getValue($this->guard));
+    }
+
+    /**
+     * isUnderRoots(): missing paths are never inside; write checks use the write roots only.
+     */
+    public function testIsUnderRoots(): void
+    {
+        self::assertTrue($this->guard->isUnderRoots($this->media . '/logo.png'));
+        self::assertTrue($this->guard->isUnderRoots($this->media, true));
+        self::assertTrue($this->guard->isUnderRoots($this->assets . '/style.css'));
+        self::assertFalse($this->guard->isUnderRoots($this->assets . '/style.css', true));
+        self::assertFalse($this->guard->isUnderRoots($this->media . '/missing.png'));
+        self::assertFalse($this->guard->isUnderRoots($this->site . '/configuration.php'));
+    }
+
+    /**
+     * resolveNewFile() needs an existing folder: a missing folder or a file is "not found".
+     */
+    public function testNewFilesNeedAnExistingFolder(): void
+    {
+        $this->assertDenied(fn () => $this->guard->resolveNewFile($this->media . '/missing', 'new.png'), 404);
+        $this->assertDenied(fn () => $this->guard->resolveNewFile($this->media . '/logo.png', 'new.png'), 404);
+    }
+
+    /**
+     * canCreateDirectory(): files are not folders, relative paths without any existing parent
+     * and paths with '..' segments are refused.
+     */
+    public function testCanCreateDirectoryEdgeCases(): void
+    {
+        self::assertFalse($this->guard->canCreateDirectory($this->media . '/logo.png'));
+        self::assertFalse($this->guard->canCreateDirectory($this->media . '/logo.png/sub'));
+        self::assertFalse($this->guard->canCreateDirectory('genesis-missing-' . bin2hex(random_bytes(4)) . '/a/b'));
+        self::assertFalse($this->guard->canCreateDirectory(''));
+        self::assertFalse($this->guard->canCreateDirectory($this->media . '/.../x'));
+        self::assertTrue($this->guard->canCreateDirectory($this->media));
+    }
+
+    /**
+     * File names: type, length, separators, dot-only names and control characters.
+     */
+    public function testUnsafeFilenamesAreRefused(): void
+    {
+        foreach ([42, null, '', str_repeat('a', 256) . '.png', 'a/b.png', 'a\\b.png', "a\0b.png", 'a:b.png', '.', '...', "a\nb.png", "a\x7fb.png"] as $name) {
+            $this->assertDenied(static fn () => PathGuard::assertSafeFilename($name), 400);
+        }
+
+        self::assertSame('logo.png', PathGuard::assertSafeFilename('logo.png'));
+        self::assertSame(str_repeat('a', 251) . '.png', PathGuard::assertSafeFilename(str_repeat('a', 251) . '.png'));
+    }
+
+    /**
+     * Forbidden and image file names: double extensions anywhere before the last one, blocked
+     * names with trailing dots or spaces, Windows paths, files without an extension.
+     */
+    public function testForbiddenAndImageFileEdgeCases(): void
+    {
+        foreach (['a.b.phtml.png', 'a.phar.b.c', 'WP-CONFIG.PHP ', 'configuration.php. ', 'dir\\.hidden', ''] as $name) {
+            self::assertTrue(PathGuard::isForbiddenFile($name), var_export($name, true));
+        }
+        foreach (['a.b.c.png', 'archive.tar.gz', 'noextension', 'config.yaml'] as $name) {
+            self::assertFalse(PathGuard::isForbiddenFile($name), $name);
+        }
+
+        self::assertTrue(PathGuard::isImageFile('C:\\site\\images\\Photo.JPEG'));
+        self::assertFalse(PathGuard::isImageFile('images/noextension'));
+        self::assertFalse(PathGuard::isImageFile('images/.hidden.png'));
+        self::assertSame(['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'svg', 'bmp', 'ico'], PathGuard::imageExtensions());
+    }
+
+    /**
+     * The extra allowed extensions restrict the upload types, except fonts and SVG; large SVG
+     * files and wrong MIME types are refused.
+     */
+    public function testUploadRestrictionsAndSizes(): void
+    {
+        $tmp = $this->dir . '/upload.tmp';
+        file_put_contents($tmp, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='));
+
+        PathGuard::assertUploadAllowed('pixel.PNG', $tmp, ['JPG', 'png']);
+        $this->assertDenied(static fn () => PathGuard::assertUploadAllowed('pixel.png', $tmp, ['jpg']), 400);
+        // A PNG is not a PDF.
+        $this->assertDenied(static fn () => PathGuard::assertUploadAllowed('pixel.pdf', $tmp), 400);
+
+        $font = $this->dir . '/font.tmp';
+        // Fixed bytes: random ones are sometimes detected as another type (zlib, DOS executable, ...).
+        file_put_contents($font, str_repeat("\x00\xff\x13\x37", 16));
+        // Fonts bypass the extra list (the MIME type of these bytes is application/octet-stream).
+        PathGuard::assertUploadAllowed('font.woff2', $font, ['jpg']);
+
+        $svg = $this->dir . '/icon.tmp';
+        file_put_contents($svg, '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>');
+        PathGuard::assertUploadAllowed('icon.svg', $svg, ['jpg']);
+
+        // Larger than 2 MB.
+        file_put_contents($svg, '<svg xmlns="http://www.w3.org/2000/svg">' . str_repeat('<rect width="1" height="1"/>', 80000) . '</svg>');
+        self::assertGreaterThan(2 * 1024 * 1024, filesize($svg));
+        $this->assertDenied(static fn () => PathGuard::assertUploadAllowed('icon.svg', $svg), 400);
+
+        // Embedded objects.
+        file_put_contents($svg, '<svg xmlns="http://www.w3.org/2000/svg"><embed src="x"/></svg>');
+        $this->assertDenied(static fn () => PathGuard::assertUploadAllowed('icon.svg', $svg), 400);
+    }
+
+    /**
+     * assertSafeArchive() checks every entry of a ZIP archive.
+     */
+    public function testArchivesAreCheckedEntryByEntry(): void
+    {
+        if (!class_exists(\ZipArchive::class)) {
+            self::markTestSkipped('The zip extension is not available.');
+        }
+
+        $file = $this->dir . '/export.zip';
+        $zip = new \ZipArchive();
+        self::assertTrue($zip->open($file, \ZipArchive::CREATE));
+        $zip->addFromString('export.yaml', 'a: 1');
+        $zip->addFromString('outlines/default/index.yaml', 'b: 2');
+        $zip->close();
+
+        self::assertTrue($zip->open($file));
+        PathGuard::assertSafeArchive($zip);
+        $zip->close();
+
+        // An empty archive has nothing to check.
+        $empty = new \ZipArchive();
+        self::assertTrue($empty->open($this->dir . '/empty.zip', \ZipArchive::CREATE));
+        PathGuard::assertSafeArchive($empty);
+
+        $zip = new \ZipArchive();
+        self::assertTrue($zip->open($this->dir . '/evil.zip', \ZipArchive::CREATE));
+        $zip->addFromString('export.yaml', 'a: 1');
+        $zip->addFromString('../evil.php', '<?php');
+        $zip->close();
+
+        self::assertTrue($zip->open($this->dir . '/evil.zip'));
+        $this->assertDenied(static fn () => PathGuard::assertSafeArchive($zip), 400);
+        $zip->close();
+    }
+
     private function assertDenied(callable $callback, int $code): void
     {
         try {

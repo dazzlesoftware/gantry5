@@ -6,6 +6,7 @@ namespace Genesis\Tests\Integration\Component\Assignments;
 
 use Genesis\Component\Assignments\AbstractAssignments;
 use Genesis\Component\Assignments\AssignmentFilter;
+use Genesis\Component\Assignments\AssignmentsInterface;
 use Genesis\Tests\Integration\Support\IntegrationTestCase;
 use Symfony\Component\Yaml\Yaml;
 
@@ -133,10 +134,111 @@ final class AssignmentsTest extends IntegrationTestCase
         self::assertSame(['language' => true], $filtered);
     }
 
+    /**
+     * A whole group assigned matches all its items; a group set to false matches nothing.
+     */
+    public function testWholeGroupAssignments(): void
+    {
+        $page = self::PAGE;
+        $matches = (new AssignmentFilter())->matches([
+            'group' => ['page' => ['mainmenu' => true]],
+            'off' => ['page' => ['mainmenu' => false]],
+        ], $page);
+
+        self::assertSame(['group' => ['page' => ['mainmenu' => ['company' => 1, 'about' => 2]]]], $matches);
+    }
+
+    /**
+     * The assignments object: matches of the saved outlines, the form types from the
+     * platform's assignment classes, the page rules and the default extra options.
+     */
+    public function testAssignmentTypesAndPageRules(): void
+    {
+        $this->bootTheme();
+        $this->siteFile('theme/config/about/index.yaml', "name: about\n");
+        (new TestAssignments('about'))->set(['page' => ['mainmenu' => ['about' => true], 'footer' => '1']]);
+
+        self::assertSame(
+            ['page' => ['mainmenu' => ['about' => true], 'footer' => true], 'language' => [], 'type' => []],
+            Yaml::parseFile($this->site . '/theme/config/about/assignments.yaml'),
+            'Whole groups are saved as booleans.'
+        );
+        self::assertSame(['about' => ['page' => ['mainmenu' => ['about' => 2]]]], (new TestAssignments())->matches());
+
+        $typed = new TypedAssignments('about');
+        self::assertSame(['page' => ['configuration' => 'about']], $typed->get(), 'The form lists the rules of each type class.');
+        self::assertSame(['page' => ['rules' => ['mainmenu' => ['home' => 1]]]], $typed->getPage());
+        self::assertSame('default', $typed->getAssignment());
+        $typed->setAssignment('anything');
+        self::assertSame([], $typed->assignmentOptions());
+
+        $missing = new MissingTypeAssignments();
+        try {
+            $missing->getTypes();
+            self::fail('A missing assignment type was accepted.');
+        } catch (\RuntimeException $e) {
+            self::assertSame("Assignment type 'nosuchtype' is missing", $e->getMessage());
+        }
+        $this->expectExceptionObject(new \RuntimeException('Assignment type nosuchtype is missing'));
+        $missing->getPage();
+    }
+
+    /**
+     * The shared fallback assignments (platforms have their own) have no types and no page.
+     */
+    public function testFrameworkFallbackHasNoAssignments(): void
+    {
+        $this->bootTheme();
+        $assignments = new \Genesis\Framework\Assignments('default');
+
+        self::assertSame([], $assignments->types());
+        self::assertSame([], $assignments->page());
+        self::assertSame([], $assignments->get());
+        self::assertSame([], $assignments->getPage());
+    }
+
     protected function tearDown(): void
     {
         TestAssignments::$currentPage = self::PAGE;
         parent::tearDown();
+    }
+}
+
+/**
+ * An assignment type class (like the platforms' Assignments<Type> classes).
+ */
+final class TestPageRules implements AssignmentsInterface
+{
+    public function getRules(): array
+    {
+        return ['rules' => ['mainmenu' => ['home' => 1]]];
+    }
+
+    public function listRules(?string $configuration): array
+    {
+        return ['configuration' => $configuration];
+    }
+}
+
+/**
+ * Assignments whose types are given by class name.
+ */
+final class TypedAssignments extends AbstractAssignments
+{
+    public function types(): array
+    {
+        return [TestPageRules::class => 'page'];
+    }
+}
+
+/**
+ * Assignments with a type that has no class (\Genesis\<platform>\Assignments\Assignments<Type>).
+ */
+final class MissingTypeAssignments extends AbstractAssignments
+{
+    public function types(): array
+    {
+        return ['nosuchtype'];
     }
 }
 

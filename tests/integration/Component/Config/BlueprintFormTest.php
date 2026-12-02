@@ -165,6 +165,57 @@ final class BlueprintFormTest extends IntegrationTestCase
         self::assertSame([null, null, null], $form->resolve(['box', 'inner']));
         self::assertSame([null, null, null], $form->resolve(['nope', 'x']));
     }
+
+    /**
+     * Field paths through dotted field names and containers (tabs, nested containers and
+     * fields with child fields but no type).
+     */
+    public function testResolvesFieldPathsThroughContainers(): void
+    {
+        $this->siteFile('theme/blueprints/test/nested.yaml', Yaml::dump([
+            'form' => ['fields' => [
+                'plain' => ['type' => 'input.text'],
+                'settings.list' => ['type' => 'collection.list', 'array' => true, 'fields' => ['.title' => ['type' => 'input.text']]],
+                'outer' => ['type' => 'container.tabs', 'fields' => [
+                    'note' => ['type' => 'separator.note'],
+                    'tab' => ['type' => 'container.tab', 'fields' => [
+                        'deep' => ['type' => 'collection.list', 'array' => true, 'fields' => ['.name' => ['type' => 'input.text']]],
+                    ]],
+                ]],
+                'implicit' => ['fields' => [
+                    'hidden' => ['type' => 'collection.list', 'array' => true, 'fields' => ['.x' => ['type' => 'input.text']]],
+                ]],
+                'labelled' => ['type' => 'input.text', 'config-label@' => 'page.body.attribs.class', 'config-placeholder@' => 'page.does.not.exist'],
+            ]],
+        ], 10));
+        $form = BlueprintForm::instance('test/nested');
+
+        [$field, $parts, $rest] = $form->resolve(['settings', 'list', '3', 'title']);
+        self::assertSame('collection.list', $field['type']);
+        self::assertSame(['settings', 'list'], $parts, 'A dotted field name.');
+        self::assertSame('3/title', $rest);
+
+        [$field, $parts, $rest] = $form->resolve(['deep', '1', 'name'], '.');
+        self::assertSame('collection.list', $field['type']);
+        self::assertSame(['deep'], $parts, 'Found inside nested containers.');
+        self::assertSame('1.name', $rest);
+
+        [$field, $parts] = $form->resolve(['hidden']);
+        self::assertSame('collection.list', $field['type'], 'Fields with child fields and no type are containers.');
+        self::assertSame(['hidden'], $parts);
+
+        self::assertSame([null, null, null], $form->resolve(['settings', 'nope']));
+        self::assertSame([null, null, null], $form->resolve(['plain']));
+        self::assertSame([null, null, null], $form->resolve(['']), 'An empty field name.');
+
+        // config-*@ without a value of its own: set from the configuration, or left out.
+        self::assertSame('from-config', $form->get('form/fields/labelled/label'));
+        self::assertArrayNotHasKey('placeholder', $form->get('form/fields/labelled'));
+
+        // A list of blueprint files (no stream lookup).
+        $files = new BlueprintForm([$this->site . '/theme/blueprints/test/nested.yaml']);
+        self::assertSame(['plain', 'settings.list', 'outer', 'implicit', 'labelled'], array_keys($files->load()->init()->fields()));
+    }
 }
 
 /**

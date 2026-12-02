@@ -38,6 +38,22 @@ final class ParticleTest extends IntegrationTestCase
         self::assertStringNotContainsString('data-lm-subtype="analytics"', $json['html'], 'No atoms.');
     }
 
+    /**
+     * A particle blueprint without name, icon or type is a particle named after its file.
+     */
+    public function testParticlesWithoutDetailsAreOffered(): void
+    {
+        $this->siteFile('theme/blueprints/particles/bare.yaml', "form:\n  fields: {}\n");
+        $this->nextRequest();
+
+        $json = $this->adminJson('GET', 'particle');
+
+        $node = (new FormSubmission($json['html']))->xpath()->query("//*[@data-lm-subtype='bare']")->item(0);
+        self::assertInstanceOf(\DOMElement::class, $node);
+        self::assertSame('particle', $node->getAttribute('data-lm-blocktype'));
+        self::assertStringContainsString('bare', $node->textContent, 'Named after its file.');
+    }
+
     public function testTheModulePicker(): void
     {
         $json = $this->adminJson('GET', 'particle/module');

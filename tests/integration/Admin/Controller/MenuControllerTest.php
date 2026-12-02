@@ -401,6 +401,71 @@ final class MenuControllerTest extends IntegrationTestCase
         $this->assertAdminError(404, 'POST', 'menu/widget', ['item' => '{"widget":"text"}'], 'html', 'Page not found');
     }
 
+    /**
+     * A particle blueprint without name, icon or type is a particle named after its file.
+     */
+    public function testParticlePickerOffersParticlesWithoutDetails(): void
+    {
+        $this->siteFile('theme/blueprints/particles/bare.yaml', "form:\n  fields: {}\n");
+        $this->nextRequest();
+
+        $html = $this->adminRequest('GET', 'menu/select/particle')->getContent();
+
+        $node = self::xpath($html)->query("//*[@data-mm-type='particle'][@data-lm-subtype='bare']")->item(0);
+        self::assertInstanceOf(\DOMElement::class, $node);
+        self::assertSame('particle', $node->getAttribute('data-lm-blocktype'));
+    }
+
+    /**
+     * The page of a second level item shows its column group in the whole editor.
+     */
+    public function testSecondLevelItemPage(): void
+    {
+        $html = $this->adminRequest('GET', 'menu/mainmenu/about/team')->getContent();
+
+        self::assertStringContainsString('id="menu-editor"', $html, 'The whole editor.');
+        self::assertStringContainsString('Team', $html);
+    }
+
+    /**
+     * Editing the menu settings and items needs menu.manage; saving needs menu.manage or menu.edit.
+     */
+    public function testMenuPermissions(): void
+    {
+        $this->allowOnly([]);
+        $this->assertAdminError(403, 'GET', 'menu/edit/mainmenu');
+        $this->assertAdminError(403, 'GET', 'menu/edit/mainmenu/about');
+        $this->assertAdminError(403, 'POST', 'menu/mainmenu', ['settings' => '{"title":"x"}'], 'json');
+        self::assertFileDoesNotExist($this->menuFile());
+
+        // menu.edit is enough to save.
+        $this->nextRequest();
+        $this->allowOnly(['menu.edit']);
+        $json = $this->adminJson('POST', 'menu/mainmenu', ['settings' => '{"title":"Edited"}']);
+        self::assertTrue($json['success']);
+        self::assertSame(['title' => 'Edited'], Yaml::parseFile($this->menuFile())['settings']);
+    }
+
+    /**
+     * @param list<string> $actions the only menu permissions the user has
+     */
+    private function allowOnly(array $actions): void
+    {
+        unset($this->genesis['platform']);
+        $this->genesis['platform'] = static fn ($c) => new class($c, $actions) extends \Genesis\Framework\Platform {
+            /** @param list<string> $actions */
+            public function __construct(\Pimple\Container $container, private array $actions)
+            {
+                parent::__construct($container);
+            }
+
+            public function authorize(string $action, string|int|null $id = null): bool
+            {
+                return !str_starts_with($action, 'menu.') || in_array($action, $this->actions, true);
+            }
+        };
+    }
+
     public function testHtmlPagesAreReturnedAsJsonAndChangesNeedAValidToken(): void
     {
         $json = $this->adminJson('GET', 'menu/select/module');

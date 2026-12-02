@@ -303,6 +303,25 @@ final class LayoutControllerTest extends IntegrationTestCase
         self::assertArrayHasKey('children', $json['data']);
     }
 
+    public function testValidateInheritsTheChildrenOfASection(): void
+    {
+        $section = $this->firstId('section');
+
+        // Inherit mode: the inheritance and the children of the inherited section.
+        $json = $this->adminJson('POST', 'configurations/default/layout/particles/section/validate', [
+            'inherit' => ['outline' => 'default', 'include' => 'attributes,children', 'section' => $section, 'mode' => 'inherit'],
+        ]);
+        self::assertSame(['outline' => 'default', 'include' => ['attributes', 'children'], 'section' => $section], $json['data']['inherit']);
+        self::assertNotEmpty($json['data']['children']);
+
+        // A section that does not exist: no children.
+        $this->nextRequest('default', 'nectarion');
+        $json = $this->adminJson('POST', 'configurations/default/layout/particles/section/validate', [
+            'inherit' => ['outline' => '', 'include' => 'children', 'section' => 'missing-1234', 'mode' => 'clone'],
+        ]);
+        self::assertSame([], $json['data']['children']);
+    }
+
     public function testValidateNeedsAParticleType(): void
     {
         $controller = new \Genesis\Admin\Controller\Html\Configurations\Layout($this->genesis);
@@ -376,6 +395,15 @@ final class LayoutControllerTest extends IntegrationTestCase
         ])->getContent();
 
         self::assertStringContainsString('posted-block-class', $html);
+    }
+
+    public function testSectionSettingsModalWithABlock(): void
+    {
+        $id = $this->firstId('section');
+        $html = $this->adminRequest('POST', "configurations/default/layout/section/{$id}", ['title' => 'Header', 'block' => ['size' => '50']])->getContent();
+
+        $xpath = $this->xpath($html);
+        self::assertGreaterThan(0, $xpath->query("//*[contains(@name, 'block[')]")->length, 'Sections in a block have block settings.');
     }
 
     /**

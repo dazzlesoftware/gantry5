@@ -317,6 +317,18 @@ final class StylesControllerTest extends IntegrationTestCase
         self::assertFileExists($other, 'The base outline is compiled now.');
     }
 
+    /**
+     * Blocks without a blueprint (removed from the theme) are saved without validation.
+     */
+    public function testSaveKeepsUnknownBlocks(): void
+    {
+        $this->adminJson('POST', 'configurations/default/styles', ['styles' => ['accent' => ['color-1' => '#abcdef'], 'removed' => ['x' => 'y'], 'flat' => 'value']]);
+
+        $saved = Yaml::parseFile("{$this->config}/default/styles.yaml");
+        self::assertSame(['x' => 'y'], $saved['removed']);
+        self::assertSame('value', $saved['flat']);
+    }
+
     public function testListAndRootActionsAreForbidden(): void
     {
         $this->assertAdminError(403, 'POST', 'configurations/default/styles/blocks');

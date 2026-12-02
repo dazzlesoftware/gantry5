@@ -202,6 +202,21 @@ final class ThemeInstallerTest extends IntegrationTestCase
         self::assertFileDoesNotExist($this->theme . '/custom/css-compiled');
     }
 
+    public function testOutlineConfigurationThatCannotBeCreatedFails(): void
+    {
+        // A file where the configuration folder should be.
+        $this->siteFile('themes/test/custom/config', 'not a folder');
+
+        try {
+            $this->installer()->createOutline('home');
+            self::fail('The outline cannot be created.');
+        } catch (\RuntimeException $e) {
+            self::assertSame('Creating configuration for outline failed.', $e->getMessage());
+            self::assertSame(500, $e->getCode());
+            self::assertNotNull($e->getPrevious());
+        }
+    }
+
     public function testInitializeNeedsATheme(): void
     {
         $this->expectException(\LogicException::class);

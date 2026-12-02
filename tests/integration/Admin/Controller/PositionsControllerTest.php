@@ -304,6 +304,21 @@ final class PositionsControllerTest extends IntegrationTestCase
         $this->assertAdminError(404, 'GET', 'positions/header');
     }
 
+    /**
+     * A particle blueprint without name, icon or type is a particle named after its file.
+     */
+    public function testParticlePickerOffersParticlesWithoutDetails(): void
+    {
+        $this->siteFile('theme/blueprints/particles/bare.yaml', "form:\n  fields: {}\n");
+        $this->request();
+
+        $html = $this->adminRequest('GET', 'positions/header/add')->getContent();
+
+        $node = self::xpath($html)->query("//*[@data-mm-type='particle'][@data-lm-subtype='bare']")->item(0);
+        self::assertInstanceOf(\DOMElement::class, $node);
+        self::assertStringContainsString('bare', $node->textContent, 'Named after its file.');
+    }
+
     private static function xpath(string $html): \DOMXPath
     {
         $document = new \DOMDocument();
