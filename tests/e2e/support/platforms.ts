@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test';
 export const ADMIN_USER = 'e2eadmin';
 export const ADMIN_PASSWORD = 'Genesis-E2E-Test-2026';
 
-export type PlatformName = 'joomla' | 'wordpress' | 'grav' | 'grav2';
+export type PlatformName = 'joomla' | 'wordpress' | 'grav' | 'grav2' | 'phpbb';
 
 export interface FrontendPage {
   /** Stable name, used for screenshots. */
@@ -27,6 +27,11 @@ export interface Platform {
   loggedInSelector: string;
   /** Genesis admin entry point (opens the default theme). */
   genesisPath: string;
+  /**
+   * The URL to open genesisPath with, when it needs values of the signed-in session (phpBB: the ACP accepts
+   * only URLs carrying the session id).
+   */
+  genesisUrl?(page: Page): Promise<string>;
   /** Recognises the Genesis admin AJAX requests (they must answer JSON). */
   isGenesisAjax(url: URL): boolean;
   frontendPages: FrontendPage[];
@@ -39,9 +44,41 @@ export interface Platform {
    * (Joomla: the default template style, with its own layout).
    */
   frontendOutlineTitle?: string;
+  /**
+   * Parts of the frontend pages that show the current time (masked in the visual comparison; the server's
+   * clock cannot be frozen from the browser).
+   */
+  clockSelectors?: string[];
+  /**
+   * Why the theme's layout on this platform has no Genesis navigation (main menu / offcanvas), when it has none:
+   * the navigation checks of the frontend are then not run (the overflow checks are).
+   */
+  withoutGenesisNavigation?: string;
+  /**
+   * Particles of the Navigation row of the theme's default layout used by the drag & drop test: `source` is
+   * dragged in front of `target` (default: Social in front of Logo).
+   */
+  layoutDrag?: { source: string; target: string };
 }
 
 const fixtureText = 'Deterministic';
+
+/** ACP module identifier of the Genesis module (phpBB: class name with backslashes as dashes). */
+const PHPBB_GENESIS_MODULE = '-dazzlesoftware-genesis-acp-genesis_module';
+
+/** Value of a phpBB session cookie (cookie name phpbb3_e2e, set by docker/testing/provision/phpbb.sh). */
+async function phpbbCookie(page: Page, part: 'u' | 'k' | 'sid'): Promise<string> {
+  const cookies = await page.context().cookies();
+  return cookies.find((c) => c.name === `phpbb3_e2e_${part}`)?.value ?? '';
+}
+
+/**
+ * phpBB rejects a form posted in the same second it was created ("The submitted form was invalid":
+ * check_form_key() needs time() - creation_time > 0), which a person never does but a test does.
+ */
+async function phpbbFormAge(page: Page): Promise<void> {
+  await page.waitForTimeout(1_100);
+}
 
 export const platforms: Record<PlatformName, Platform> = {
   joomla: {
@@ -134,6 +171,54 @@ export const platforms: Record<PlatformName, Platform> = {
     ],
     themeId: 'argon',
     hasContentNav: false,
+  },
+  /**
+   * phpBB 3.3 with the Genesis extension and the Argon style (the board's forced default style). The Genesis
+   * administration is an ACP module (Board Configuration > Genesis). The ACP needs a second sign-in
+   * (re-authentication) after the board sign-in and accepts only URLs that carry the session id.
+   */
+  phpbb: {
+    name: 'phpbb',
+    baseURL: process.env.E2E_PHPBB_URL ?? 'http://127.0.0.1:18085',
+    loginPath: '/ucp.php?mode=login',
+    async login(page, user = ADMIN_USER, password = ADMIN_PASSWORD) {
+      await page.goto('/ucp.php?mode=login');
+      const form = page.locator('form#login');
+      await form.locator('input[name="username"]').fill(user);
+      await form.locator('input[name="password"]').fill(password);
+      await phpbbFormAge(page);
+      await Promise.all([page.waitForEvent('framenavigated'), form.locator('input[name="login"]').click()]);
+      await page.waitForLoadState('load');
+      // Wrong credentials: phpBB shows the login form again with an error (the user cookie stays anonymous).
+      if ((await phpbbCookie(page, 'u')) === '1') return;
+      // ACP re-authentication (its form uses random field names): the password again.
+      await page.goto(`/adm/index.php?sid=${await phpbbCookie(page, 'sid')}`);
+      const acp = page.locator('form#login');
+      await acp.locator('input[type="password"]').fill(password);
+      await phpbbFormAge(page);
+      await acp.locator('input[name="login"]').click();
+      await page.locator('#acp').first().waitFor({ timeout: 60_000 });
+    },
+    // Only the ACP (after the re-authentication) has the module menu and main area.
+    loggedInSelector: '#acp #main',
+    genesisPath: `/adm/index.php?i=${PHPBB_GENESIS_MODULE}&mode=main`,
+    async genesisUrl(page) {
+      return `/adm/index.php?sid=${await phpbbCookie(page, 'sid')}&i=${PHPBB_GENESIS_MODULE}&mode=main`;
+    },
+    // The Genesis admin JS appends &genesis_format=json to every AJAX URL (Genesis\Admin\Router of phpBB).
+    isGenesisAjax: (url) => url.pathname.endsWith('/adm/index.php') && url.searchParams.get('genesis_format') === 'json',
+    frontendPages: [
+      { name: 'home', path: '/', expectText: 'Genesis Test Forum' },
+      { name: 'topic', path: '/viewtopic.php?t=1', expectText: 'Deterministic content' },
+    ],
+    themeId: 'argon',
+    hasContentNav: false,
+    // "It is currently ..." on the board index (CURRENT_TIME of phpBB's index_body.html).
+    clockSelectors: ['#page-body p.time'],
+    // Argon's phpBB layout: Logo and Tagline (custom HTML) in the Navigation row, no Social particle.
+    layoutDrag: { source: 'custom', target: 'logo' },
+    withoutGenesisNavigation:
+      "Argon's phpBB layout (themes/argon/phpbb/layouts/default.yaml) has no Menu particle or offcanvas: the board is navigated with phpBB's own navigation bar, inside the page content (phpBB has no page tree to build a Genesis menu from)",
   },
 };
 

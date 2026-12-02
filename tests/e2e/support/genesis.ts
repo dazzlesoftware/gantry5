@@ -20,7 +20,7 @@ export function waitForGenesisAjax(page: Page, platform: Platform, match: RegExp
 }
 
 export async function openGenesis(page: Page, platform: Platform): Promise<void> {
-  await page.goto(platform.genesisPath);
+  await page.goto(platform.genesisUrl ? await platform.genesisUrl(page) : platform.genesisPath);
   await expect(page.locator('#navbar')).toBeAttached({ timeout: 30_000 });
   await waitForIdle(page);
 }
@@ -50,7 +50,7 @@ export function headerLink(page: Page, label: 'Outlines' | 'Menu' | 'About'): Lo
 
 export async function gotoHeader(page: Page, platform: Platform, label: 'Outlines' | 'Menu' | 'About'): Promise<void> {
   const route = { Outlines: 'configurations', Menu: 'menu', About: 'about' }[label];
-  const ajax = waitForGenesisAjax(page, platform, new RegExp(`(view=|/genesis/)${route}(?![/\\w])`));
+  const ajax = waitForGenesisAjax(page, platform, new RegExp(`(view=|/genesis/|genesis_path=)${route}(?![/\\w])`));
   await headerLink(page, label).click();
   expect((await ajax).status()).toBe(200);
   await waitForIdle(page);

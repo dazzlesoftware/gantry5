@@ -1,4 +1,4 @@
-# Genesis end-to-end test environments (Joomla 5, WordPress 6, Grav 1.7, Grav 2).
+# Genesis end-to-end test environments (Joomla 5, WordPress 6, Grav 1.7, Grav 2, phpBB 3.3).
 #
 # TEST ONLY. Every port is published on 127.0.0.1 only, no service has a restart policy,
 # and every volume is disposable. Credentials below are fixed test values, never real ones.
@@ -8,8 +8,8 @@
 #
 # Built packages are mounted read-only from ../../dist (see tests/e2e/README.md).
 #
-# The published ports can be moved (E2E_JOOMLA_PORT, E2E_WORDPRESS_PORT, E2E_GRAV_PORT, E2E_GRAV2_PORT; always
-# on 127.0.0.1) and the project renamed (COMPOSE_PROJECT_NAME) to run a second, separate set of environments.
+# The published ports can be moved (E2E_JOOMLA_PORT, E2E_WORDPRESS_PORT, E2E_GRAV_PORT, E2E_GRAV2_PORT,
+# E2E_PHPBB_PORT; always on 127.0.0.1) and the project renamed (COMPOSE_PROJECT_NAME) to run a second, separate set of environments.
 
 name: genesis-e2e
 
@@ -157,6 +157,38 @@ services:
       timeout: 10s
       retries: 20
 
+  phpbb-db:
+    image: mariadb:11.4
+    restart: "no"
+    environment:
+      <<: *db-env
+      MARIADB_DATABASE: phpbb
+    volumes:
+      - phpbb-db:/var/lib/mysql
+    healthcheck: *db-health
+
+  # phpBB 3.3 with the Genesis extension and the Argon style. phpBB itself is installed by the provisioning
+  # script (install/phpbbcli.php), so the health check only waits for Apache.
+  phpbb:
+    build:
+      context: ./phpbb
+    image: genesis-e2e-phpbb:3.3.19
+    restart: "no"
+    depends_on:
+      phpbb-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${E2E_PHPBB_PORT:-18085}:80"
+    volumes:
+      - phpbb-html:/var/www/html
+      - ../../dist:/packages:ro
+      - ./provision:/provision:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sS -o /dev/null http://localhost/ || true"]
+      interval: 3s
+      timeout: 10s
+      retries: 20
+
 volumes:
   joomla-db:
   joomla-html:
@@ -164,3 +196,5 @@ volumes:
   wordpress-html:
   grav-html:
   grav2-html:
+  phpbb-db:
+  phpbb-html:

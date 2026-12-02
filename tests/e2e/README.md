@@ -1,8 +1,8 @@
 # Genesis end-to-end tests
 
-Playwright (TypeScript) tests that run against real Joomla, WordPress, Grav 1.7 and Grav 2 sites in Docker, with
-Genesis and the **Argon** theme installed from the **built packages** in `dist/` (so packaging is
-tested too). Argon is used because it is the reference theme with Joomla, WordPress and Grav variants.
+Playwright (TypeScript) tests that run against real Joomla, WordPress, Grav 1.7, Grav 2 and phpBB 3.3 sites in Docker,
+with Genesis and the **Argon** theme installed from the **built packages** in `dist/` (so packaging is
+tested too). Argon is used because it is the reference theme with Joomla, WordPress, Grav and phpBB variants.
 
 ## Quick start
 
@@ -16,7 +16,7 @@ npm run test:e2e -- --build         # rebuild the packages first (composer build
 
 1. checks that `dist/{joomla,wordpress,grav}-pkg_genesis_develop.zip` and the `*-tpl_argon_develop.zip`
    packages exist (only those of the platforms selected by `E2E_PLATFORMS`; Grav 1.7 and Grav 2 use the same
-   `grav-*` packages) (`--build` runs the equivalent of `composer build-dev` first: `bin/composer-install` with `--no-dev`, then
+   `grav-*` packages; phpBB uses `phpbb-ext_dazzlesoftware_genesis_develop.zip` and `phpbb-style_argon_develop.zip`) (`--build` runs the equivalent of `composer build-dev` first: `bin/composer-install` with `--no-dev`, then
    `bin/build dev`, called as `php bin/composer-install && php bin/build dev` because Composer on Windows
    cannot execute the extensionless scripts; `bin/build` refuses vendor folders with development dependencies);
 2. recreates the environments: `docker compose -f docker/testing/compose.yaml down -v`, then `up -d --build --wait`;
@@ -29,7 +29,8 @@ npm run test:e2e -- --build         # rebuild the packages first (composer build
 
 Options: `--keep` (leave the environments running), `--only-env` (start + provision, no tests),
 `--skip-env` (test already running environments), `--update-baselines` (create *missing* screenshots),
-`-- <playwright args>` (passed to both phases). Filters: `E2E_PLATFORMS=grav,grav2`, `E2E_BROWSERS=chromium,webkit`,
+`-- <playwright args>` (passed to both phases). Filters: `E2E_PLATFORMS=grav,grav2` (platforms:
+`joomla`, `wordpress`, `grav`, `grav2`, `phpbb`; also an input of the manual CI run), `E2E_BROWSERS=chromium,webkit`,
 `E2E_VIEWPORTS=desktop`, `E2E_WORKERS=2`.
 
 Stop leftover environments at any time:
@@ -46,6 +47,7 @@ docker compose -f docker/testing/compose.yaml down -v
 | WordPress | http://127.0.0.1:18082 | `wordpress:6-php8.3-apache` (6.9.x) + `mariadb:11.4`, WP-CLI `wordpress:cli-php8.3` | `/wp-admin/` |
 | Grav | http://127.0.0.1:18083 | `php:8.3-apache` + Grav **1.7.53.12** with Admin (`docker/testing/grav/Dockerfile`) | `/admin` |
 | Grav 2 | http://127.0.0.1:18084 | `php:8.3-apache` + Grav **2.2.35** with Admin2 and the API plugin, no classic Admin (`docker/testing/grav2/Dockerfile`) | `/admin` (Admin2); Genesis: `/admin/genesis` |
+| phpBB | http://127.0.0.1:18085 | `php:8.3-apache` + phpBB **3.3.19** (official release zip, SHA-256 checked, `docker/testing/phpbb/Dockerfile`) + `mariadb:11.4` | `/adm/` (ACP, after the board login); Genesis: ACP > Board Configuration > Genesis |
 
 Workstation rules honoured by the setup: every port is published on `127.0.0.1` only, no service has a
 restart policy, volumes are disposable (`down -v`), nothing is installed as a service or scheduled task,
@@ -57,7 +59,12 @@ Genesis serves it at `/admin/genesis` and Admin2's Genesis page (`/admin/plugin/
 user over to it. The `grav2` platform signs in on that page, so the tests never open Admin2's dashboard, whose
 security self-test deliberately requests protected files (HTTP 403).
 
-The ports can be moved (`E2E_JOOMLA_PORT`, `E2E_WORDPRESS_PORT`, `E2E_GRAV_PORT`, `E2E_GRAV2_PORT`, always on
+phpBB's ACP asks for the password again (re-authentication) and accepts only URLs that carry the session id
+(`sid`): the `phpbb` platform signs in on the board, then in the ACP, and builds the Genesis URL from the session
+cookie (`phpbb3_e2e_sid`; the provisioning fixes the cookie name). phpBB also rejects a form posted in the second it
+was created, so the sign-ins wait one second before posting.
+
+The ports can be moved (`E2E_JOOMLA_PORT`, `E2E_WORDPRESS_PORT`, `E2E_GRAV_PORT`, `E2E_GRAV2_PORT`, `E2E_PHPBB_PORT`, always on
 127.0.0.1) and the Compose project renamed (`COMPOSE_PROJECT_NAME`), to run a second set of environments next to
 the default one; point the tests at it with `E2E_<PLATFORM>_URL`:
 
@@ -72,7 +79,7 @@ E2E_PLATFORMS=grav,grav2 npm run test:e2e
 | | Value |
 | --- | --- |
 | CMS admin user (all sites; on Grav 2 with Admin2 permissions `api.login` + `api.super` only) | `e2eadmin` / `Genesis-E2E-Test-2026` (`e2eadmin@example.test`) |
-| MariaDB (Joomla, WordPress) | user `e2e` / `e2e-test-only`, root `e2e-root-test-only` |
+| MariaDB (Joomla, WordPress, phpBB) | user `e2e` / `e2e-test-only`, root `e2e-root-test-only` |
 
 They exist only inside the throw-away containers. Never reuse them anywhere else.
 
@@ -91,11 +98,21 @@ They exist only inside the throw-away containers. Never reuse them anywhere else
   Grav 1.7: Admin notifications/news feeds are disabled so the browser makes no external requests.
   Grav 2: Admin2 at `/admin`; the admin user gets Admin2 permissions only (`--admin-type api`), so the
   Genesis administration is tested with them.
+- **phpBB** (`phpbb.sh`, with `phpbb-sql.php`): copies phpBB, installs it with the CLI installer
+  (`install/phpbbcli.php install`, admin `e2eadmin`) and removes `install/`; unzips the Genesis extension to
+  `ext/dazzlesoftware/genesis` and the Argon style to `styles/argon` (as `docs/phpbb/README.md` describes),
+  enables the extension (`bin/phpbbcli.php extension:enable`), installs the style (phpBB has no CLI command for
+  that: the row `acp_styles` writes) and makes it the forced default style. Test-board settings: cookie name
+  `phpbb3_e2e`, no CAPTCHA after failed logins (the tests fail logins on purpose), no *Who is online* or
+  birthday list (they change with every test). The installer's category, forum, topic and post are renamed
+  (*Genesis Test Forum*, *Genesis Test Topic*, deterministic post text) and every date is 2026-01-01 10:00 UTC.
+  The board index shows the current time (*It is currently ...*): that line is masked in the screenshots
+  (`clockSelectors` in `support/platforms.ts`).
 
 ## Projects: platform x browser x viewport
 
 `<platform>-<browser>-<viewport>`, e.g. `joomla-chromium-desktop`, `grav-webkit-mobile`, `grav2-firefox-tablet`
-(36 projects).
+(45 projects).
 
 - Browsers: Chromium, Firefox, WebKit (Playwright builds).
 - Viewports: desktop 1440x900, tablet 768x1024, mobile 390x844 (touch; `isMobile` on Chromium/WebKit,
@@ -153,7 +170,8 @@ the Genesis plugin disabled), so provisioning uses the Menu table instead.
 
 `html-report-readonly/`, `html-report-mutating/` (open with `npx playwright show-report <dir>`),
 `results-*.json`, `junit-*.xml`, `test-results-*/` (traces, screenshots and diffs of failures),
-`logs/` (provisioning output, `compose.log`, Joomla `administrator/logs`, Grav `logs/` as `grav-logs/` and `grav2-logs/`).
+`logs/` (provisioning output, `compose.log` (also phpBB's PHP errors), Joomla `administrator/logs`, Grav `logs/` as
+`grav-logs/` and `grav2-logs/`).
 
 `node scripts/summarize.mjs artifacts/results-readonly.json artifacts/results-mutating.json --failures`
 prints the per-project counts and the failures again.

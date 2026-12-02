@@ -39,7 +39,8 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
       const dir = path.join(ARTIFACTS, '.auth');
       fs.mkdirSync(dir, { recursive: true });
       const file = path.join(dir, `${workerInfo.project.name}-${workerInfo.workerIndex}.json`);
-      const context = await browser.newContext({ baseURL: platform.baseURL, viewport: { width: 1440, height: 900 } });
+      // Same user agent as the tests: phpBB binds a session to the browser it was created with.
+      const context = await browser.newContext({ baseURL: platform.baseURL, viewport: { width: 1440, height: 900 }, userAgent: workerInfo.project.use.userAgent });
       const page = await context.newPage();
       await platform.login(page);
       await page.locator(platform.loggedInSelector).first().waitFor({ timeout: 60_000 });

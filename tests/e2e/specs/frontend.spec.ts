@@ -73,6 +73,11 @@ for (const pageName of ['home', 'content'] as const) {
       );
       expect(clippedLeft, `layout elements clipped on the left at ${width}px`).toEqual([]);
 
+      if (platform.withoutGenesisNavigation) {
+        testInfo.annotations.push({ type: 'navigation', description: `not checked: ${platform.withoutGenesisNavigation}` });
+        return;
+      }
+
       const nav = page.locator('#g-navigation .g-main-nav').first();
       const toggle = page.locator('.g-offcanvas-toggle').first();
       const navVisible = await nav.isVisible();
@@ -113,8 +118,10 @@ for (const pageName of ['home', 'content'] as const) {
     test('visual regression', async ({ page, platform }) => {
       const target = platform.frontendPages[pageName === 'home' ? 0 : 1];
       await open(page, target.path);
-      // Autoplaying carousels (Swiper) move independently of CSS animations: their area is masked.
-      await expect(page).toHaveScreenshot(`${target.name}.png`, { fullPage: true, mask: [page.locator('.swiper')] });
+      // Autoplaying carousels (Swiper) move independently of CSS animations, and a server-rendered clock
+      // (platform.clockSelectors) changes on every request: their areas are masked.
+      const mask = [page.locator('.swiper'), ...(platform.clockSelectors ?? []).map((selector) => page.locator(selector))];
+      await expect(page).toHaveScreenshot(`${target.name}.png`, { fullPage: true, mask });
     });
   });
 }

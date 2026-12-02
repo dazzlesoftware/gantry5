@@ -101,22 +101,24 @@ test.describe('@mutating Genesis admin changes', () => {
 
   test('layout manager: drag a particle to another position, save, persisted after reload', async ({ page, platform }, testInfo) => {
     // New particles are added through the "+" column picker (a click dialog) in this Genesis version;
-    // drag & drop moves existing particles. Move "Social" in front of "Logo" in the Navigation row.
+    // drag & drop moves existing particles. Move "Social" (phpBB: the Tagline, see platform.layoutDrag) in
+    // front of "Logo" in the Navigation row.
+    const { source, target } = platform.layoutDrag ?? { source: 'social', target: 'logo' };
     const id = await createOutline(page, platform, `E2E Layout ${uniq(testInfo)}`);
     try {
       await openOutlineLayout(page, platform, id);
-      const row = page.locator('.lm-blocks [data-lm-id="navigation"] [data-lm-blocktype="grid"]').filter({ has: page.locator('[data-lm-blocksubtype="logo"]') }).first();
+      const row = page.locator('.lm-blocks [data-lm-id="navigation"] [data-lm-blocktype="grid"]').filter({ has: page.locator(`[data-lm-blocksubtype="${target}"]`) }).first();
       const order = () => row.locator('[data-lm-blocktype="particle"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-lm-blocksubtype')));
       const before = await order();
-      expect(before).toEqual(expect.arrayContaining(['logo', 'social']));
-      expect(before.indexOf('social')).toBeGreaterThan(before.indexOf('logo'));
+      expect(before).toEqual(expect.arrayContaining([target, source]));
+      expect(before.indexOf(source)).toBeGreaterThan(before.indexOf(target));
 
-      const social = row.locator('[data-lm-blocksubtype="social"]').first();
-      const logo = row.locator('[data-lm-blocksubtype="logo"]').first();
-      await mouseDrag(page, social.locator('.title').first(), logo, { x: 4 });
+      const moved = row.locator(`[data-lm-blocksubtype="${source}"]`).first();
+      const anchor = row.locator(`[data-lm-blocksubtype="${target}"]`).first();
+      await mouseDrag(page, moved.locator('.title').first(), anchor, { x: 4 });
       await expect.poll(order, { message: 'particle order after the drop' }).not.toEqual(before);
       const after = await order();
-      expect(after.indexOf('social'), `order after drop: ${after.join(', ')}`).toBeLessThan(after.indexOf('logo'));
+      expect(after.indexOf(source), `order after drop: ${after.join(', ')}`).toBeLessThan(after.indexOf(target));
       expect([...after].sort()).toEqual([...before].sort());
 
       await saveAndWait(page, platform, page.locator('[data-save="Layout"]').first(), `configurations/${id}/layout`);

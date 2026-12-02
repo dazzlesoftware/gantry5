@@ -37,6 +37,60 @@ export const A11Y_BASELINE: BaselineEntry[] = [
     targets: [/.*/],
     reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin until verified on WordPress",
   },
+  {
+    platform: 'phpbb',
+    area: 'admin',
+    rule: 'color-contrast',
+    targets: [/.*/],
+    reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin",
+  },
+  // phpBB 3.3 (recorded 2026-12-02): the navigation bars of phpBB's prosilver templates, which Argon's phpBB
+  // style keeps unchanged (themes/argon/phpbb/template/navbar_header.html and navbar_footer.html are
+  // prosilver 3.3's): <ul role="menubar"> whose <li> are neither menu items nor list items.
+  {
+    platform: 'phpbb',
+    area: 'frontend',
+    rule: 'aria-required-children',
+    targets: ['#nav-main', '#nav-breadcrumbs', '#nav-footer'],
+    reason: "phpBB prosilver markup: navbar_header/navbar_footer <ul role=\"menubar\"> contain <li> items, not menuitems",
+  },
+  {
+    platform: 'phpbb',
+    area: 'frontend',
+    rule: 'aria-required-parent',
+    targets: [
+      'a[title="Login"]',
+      'a[rel="help"]',
+      'a[data-ajax="true"]',
+      'a[href="./ucp.php?mode=register"]',
+      'a[href$="faq"]',
+      'a[href$="delete_cookies"]',
+      /^\.rightside\[data-skip-responsive="true"\]:nth-child\(\d\) > a\[role="menuitem"\]$/,
+      /^\.responsive-search > a(\[[^\]]+\])*$/,
+    ],
+    reason: 'phpBB prosilver markup: <a role="menuitem"> inside <li> of the navbar menubars (navbar_header.html, navbar_footer.html)',
+  },
+  {
+    platform: 'phpbb',
+    area: 'frontend',
+    rule: 'listitem',
+    targets: [
+      '#quick-links',
+      /^li\[data-skip-responsive="true"\]:nth-child\(\d\)$/,
+      /^\.rightside\[data-skip-responsive="true"\]:nth-child\(\d\)$/,
+      /^\.breadcrumbs(\.wrapped)?\[itemscope=""\]$/,
+      /^#nav-footer > \.(rightside:nth-child\(\d\)|breadcrumbs)$/,
+      '.responsive-search',
+    ],
+    reason: 'phpBB prosilver markup: <li> inside the <ul role="menubar"> navbars (navbar_header.html, navbar_footer.html)',
+  },
+  {
+    platform: 'phpbb',
+    area: 'frontend',
+    rule: 'link-name',
+    targets: ['.dropdown-trigger', '.dropdown-trigger.dropdown-toggle[href="#"]'],
+    reason: "phpBB prosilver markup and CSS: the Quick links / responsive menu toggle's only text is hidden at narrow widths (prosilver responsive.css)",
+  },
 ];
 
 export function applyBaseline(platform: PlatformName, area: 'frontend' | 'admin', violations: Result[]) {

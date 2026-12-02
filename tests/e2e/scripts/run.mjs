@@ -3,7 +3,7 @@
  * Genesis E2E entry point (npm run test:e2e / bin/e2e):
  *   1. (optional, --build) builds the dev packages:   php bin/composer-install && php bin/build dev  (= composer build-dev)
  *   2. recreates the Docker test environments:        docker compose -f docker/testing/compose.yaml down -v; up -d --build --wait
- *   3. provisions Joomla, WordPress, Grav 1.7 and 2:  docker/testing/provision/*.sh
+ *   3. provisions Joomla, WordPress, Grav 1.7 and 2, phpBB:  docker/testing/provision/*.sh
  *   4. runs Playwright: phase "readonly" (everything except @mutating, parallel)
  *                       phase "mutating" (@mutating admin changes, one worker)
  *   5. collects container + CMS logs into tests/e2e/artifacts/logs, prints the summary
@@ -56,17 +56,23 @@ function run(command, args, options = {}) {
 const compose = (...args) => ['compose', '-f', composeFile, ...args];
 
 // Environments, in start order. Keep in sync with playwright.config.ts and support/platforms.ts.
-const allPlatforms = ['joomla', 'wordpress', 'grav', 'grav2'];
+const allPlatforms = ['joomla', 'wordpress', 'grav', 'grav2', 'phpbb'];
 const onlyPlatforms = process.env.E2E_PLATFORMS ? process.env.E2E_PLATFORMS.split(',').map((v) => v.trim()).filter(Boolean) : null;
 const selected = allPlatforms.filter((name) => !onlyPlatforms || onlyPlatforms.includes(name));
-// Grav 1.7 and Grav 2 install the same Genesis packages.
-const packageNames = { joomla: 'joomla', wordpress: 'wordpress', grav: 'grav', grav2: 'grav' };
+// Packages installed by each platform (without the build suffix). Grav 1.7 and Grav 2 install the same ones;
+// phpBB installs the Genesis extension and the theme as a phpBB style.
+const packageNames = {
+  joomla: (theme) => ['joomla-pkg_genesis', `joomla-tpl_${theme}`],
+  wordpress: (theme) => ['wordpress-pkg_genesis', `wordpress-tpl_${theme}`],
+  grav: (theme) => ['grav-pkg_genesis', `grav-tpl_${theme}`],
+  grav2: (theme) => ['grav-pkg_genesis', `grav-tpl_${theme}`],
+  phpbb: (theme) => ['phpbb-ext_dazzlesoftware_genesis', `phpbb-style_${theme}`],
+};
 
 function requirePackages() {
   const suffix = process.env.GENESIS_BUILD_SUFFIX ?? 'develop';
   const theme = process.env.GENESIS_E2E_THEME ?? 'argon';
-  const needed = [...new Set(selected.map((platform) => packageNames[platform]))]
-    .flatMap((name) => [`${name}-pkg_genesis`, `${name}-tpl_${theme}`])
+  const needed = [...new Set(selected.flatMap((platform) => packageNames[platform](theme)))]
     .map((name) => path.join(repo, 'dist', `${name}_${suffix}.zip`));
   const missing = needed.filter((file) => !fs.existsSync(file));
   if (missing.length) {
@@ -86,6 +92,9 @@ function startEnvironments() {
   }
   for (const grav of ['grav', 'grav2'].filter((platform) => selected.includes(platform))) {
     run('docker', compose('exec', '-T', grav, 'bash', '/provision/grav.sh'), { capture: true, log: `provision-${grav}.log` });
+  }
+  if (selected.includes('phpbb')) {
+    run('docker', compose('exec', '-T', 'phpbb', 'bash', '/provision/phpbb.sh'), { capture: true, log: 'provision-phpbb.log' });
   }
 }
 
@@ -126,7 +135,7 @@ try {
     startEnvironments();
   }
   if (flags.has('--only-env')) {
-    console.log('\nEnvironments are up (default ports): Joomla http://127.0.0.1:18081  WordPress http://127.0.0.1:18082  Grav http://127.0.0.1:18083  Grav 2 http://127.0.0.1:18084');
+    console.log('\nEnvironments are up (default ports): Joomla http://127.0.0.1:18081  WordPress http://127.0.0.1:18082  Grav http://127.0.0.1:18083  Grav 2 http://127.0.0.1:18084  phpBB http://127.0.0.1:18085');
     console.log(`Stop them with: docker compose -f ${path.relative(process.cwd(), composeFile)} down -v`);
     process.exit(0);
   }
