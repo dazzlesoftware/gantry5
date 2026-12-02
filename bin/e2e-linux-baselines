@@ -4,7 +4,7 @@
 # environments. Start them first with `bin/e2e --only-env` (ports on 127.0.0.1 only).
 #
 # The container joins the environments' Docker network (genesis-e2e_default) and forwards its own
-# 127.0.0.1:18081-18084 to the CMS containers, so the sites' configured URLs work unchanged.
+# 127.0.0.1:18081-18085 to the CMS containers, so the sites' configured URLs work unchanged.
 # Nothing is published on the host; the container is removed when it ends (--rm).
 #
 # Only *missing* baselines are written (--update-snapshots=missing): review the new images before
@@ -22,7 +22,7 @@ MSYS_NO_PATHCONV=1 docker run --rm --network "$network" --ipc=host \
   -e E2E_PLATFORMS -e E2E_BROWSERS -e E2E_VIEWPORTS \
   "$image" bash -euc '
     apt-get update -qq >/dev/null && apt-get install -y -qq socat >/dev/null
-    for pair in 18081:joomla 18082:wordpress 18083:grav 18084:grav2; do
+    for pair in 18081:joomla 18082:wordpress 18083:grav 18084:grav2 18085:phpbb; do
       socat TCP-LISTEN:${pair%%:*},bind=127.0.0.1,fork,reuseaddr TCP:${pair#*:}:80 &
     done
     mkdir -p /work && cd /src && tar --exclude=node_modules --exclude=artifacts -cf - . | (cd /work && tar -xf -)

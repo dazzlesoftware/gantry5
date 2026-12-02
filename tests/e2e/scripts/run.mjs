@@ -3,6 +3,7 @@
  * Genesis E2E entry point (npm run test:e2e / bin/e2e):
  *   1. (optional, --build) builds the dev packages:   php bin/composer-install && php bin/build dev  (= composer build-dev)
  *   2. recreates the Docker test environments:        docker compose -f docker/testing/compose.yaml down -v; up -d --build --wait
+ *      (with E2E_PLATFORMS only the selected environments are removed and recreated)
  *   3. provisions Joomla, WordPress, Grav 1.7 and 2, phpBB:  docker/testing/provision/*.sh
  *   4. runs Playwright: phase "readonly" (everything except @mutating, parallel)
  *                       phase "mutating" (@mutating admin changes, one worker)
@@ -80,8 +81,32 @@ function requirePackages() {
   }
 }
 
+// Services and named volumes of each platform, for removing only the selected environments.
+const platformResources = {
+  joomla: { services: ['joomla', 'joomla-db'], volumes: ['joomla-db', 'joomla-html'] },
+  wordpress: { services: ['wpcli', 'wordpress', 'wordpress-db'], volumes: ['wordpress-db', 'wordpress-html'] },
+  grav: { services: ['grav'], volumes: ['grav-html'] },
+  grav2: { services: ['grav2'], volumes: ['grav2-html'] },
+  phpbb: { services: ['phpbb', 'phpbb-db'], volumes: ['phpbb-db', 'phpbb-html'] },
+};
+
+// Removes the selected environments with their data. With E2E_PLATFORMS, the environments of the other
+// platforms are left running (docker compose down would remove the whole project).
+function removeEnvironments() {
+  if (!onlyPlatforms) {
+    run('docker', compose('down', '-v', '--remove-orphans'), { allowFailure: true });
+    return;
+  }
+  const services = selected.flatMap((platform) => platformResources[platform].services);
+  if (!services.length) return;
+  run('docker', compose('rm', '--stop', '--force', '-v', ...services), { allowFailure: true });
+  const project = process.env.COMPOSE_PROJECT_NAME || 'genesis-e2e';
+  const volumes = selected.flatMap((platform) => platformResources[platform].volumes).map((volume) => `${project}_${volume}`);
+  run('docker', ['volume', 'rm', '--force', ...volumes], { allowFailure: true });
+}
+
 function startEnvironments() {
-  run('docker', compose('down', '-v', '--remove-orphans'), { allowFailure: true });
+  removeEnvironments();
   // The service of each platform has the platform's name; its database starts with it (depends_on).
   run('docker', compose('up', '-d', '--build', '--wait', ...selected));
   if (selected.includes('joomla')) {
@@ -114,7 +139,7 @@ function collectLogs() {
 }
 
 function stopEnvironments() {
-  run('docker', compose('down', '-v', '--remove-orphans'), { allowFailure: true });
+  removeEnvironments();
 }
 
 let exitCode = 0;
