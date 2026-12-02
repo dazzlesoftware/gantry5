@@ -1,39 +1,7 @@
-{# Load Content From Joomla #}
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
 {% set article_settings = particle.article %}
-{% set filter = article_settings.filter %}
-{% set sort = article_settings.sort %}
-{% set limit = article_settings.limit %}
 {% set display = article_settings.display %}
-
-{# Category Finder #}
-{% set category_options = filter.categories ? {
-    id: [
-        filter.categories | split(','),
-        0
-    ]
-} : {} %}
-{% set categories = joomla.finder('category', category_options).published(1).language().limit(0).find() %}
-
-{# Content Finder #}
-{% if filter.articles %}
-    {% set article_options = filter.articles ? {
-        id: [filter.articles | replace(' ', '') | split(',')]
-    } : {} %}
-    {% set article_finder = joomla.finder('content', article_options).published(1).language() %}
-{% else %}
-    {% set article_finder = joomla.finder('content').category(categories).published(1).language() %}
-{% endif %}
-
-{% set featured = filter.featured | default('include') %}
-{% if featured == 'exclude' %}
-    {% do article_finder.featured(false) %}
-{% elseif featured == 'only' %}
-    {% do article_finder.featured(true) %}
-{% endif %}
-
-{% do article_finder.order(sort.orderby, sort.ordering).limit(limit.total).start(limit.start) %}
-{% set total = article_finder.count() %}
-{% set articles = article_finder.find() %}
+{% set articles = genesis.content.articles(particle_content, true) %}
 
 
 <div class="g-latestnews-grid {{ particle.cols }}" style="margin-top:{{ particle.margin_top|css_value }};">

@@ -20,16 +20,6 @@ form:
           label: Settings
           overridable: false
           fields:
-            source:
-              overridable: false
-              type: select.select
-              label: Content Source
-              description: Choose if the content should be loaded from the platform or particle itself.
-              default: particle
-              options:
-                particle: Particle
-                joomla: Joomla
-
             class:
               overridable: false
               type: input.selectize
@@ -222,70 +212,10 @@ form:
           label: Articles
           overridable: false
           fields:
-            article.filter.categories:
-              type: joomla.categories
-              label: Categories
-              description: Select the categories the articles should be taken from.
-              overridable: false
-
-            article.filter.articles:
-              type: input.text
-              label: Articles
-              description: Enter the Joomla articles that should be shown. It should be a list of article IDs separated with a comma (i.e. 1,2,3,4,5).
-              overridable: false
-
-            article.filter.featured:
-              type: select.select
-              label: Featured Articles
-              description: Select how Featured articles should be filtered.
-              default: ''
-              options:
-                include: Include Featured
-                exclude: Exclude Featured
-                only: Only Featured
-              overridable: false
-
-            article.limit.total:
-              type: input.text
-              label: Number of Articles
-              description: Enter the maximum number of articles to display.
-              default: 5
-              pattern: '\d{1,2}'
-              overridable: false
-
-            article.limit.start:
-              type: input.text
-              label: Start From
-              description: Enter offset specifying the first article to return. The default is '0' (the first article).
-              default: 0
-              pattern: '\d{1,2}'
-              overridable: false
-
-            article.sort.orderby:
-              type: select.select
-              label: Order By
-              description: Select how the articles should be ordered by.
-              default: publish_up
-              options:
-                publish_up: Published Date
-                created: Created Date
-                modified: Last Modified Date
-                title: Title
-                ordering: Ordering
-                hits: Hits
-                id: ID
-                alias: Alias
-              overridable: false
-
-            article.sort.ordering:
-              type: select.select
-              label: Ordering Direction
-              description: Select the direction the articles should be ordered by.
-              default: ASC
-              options:
-                ASC: Ascending
-                DESC: Descending
-              overridable: false
+            _content:
+              import@:
+                type: content/query
+                context: genesis-blueprints://
 
         _tab_display:
           label: Articles Display

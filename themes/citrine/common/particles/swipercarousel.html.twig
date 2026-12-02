@@ -1,5 +1,9 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, jcategories) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {categories: 'jcategories', limit: 'jarticles'}, {limit: 1, featured: 'include', orderby: 'published', ordering: 'ASC'}) %}
+
 {% block particle %}
     {% styles %}
         <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
@@ -7,8 +11,8 @@
     {% block layout %}
 
         {# Include Particle Layouts #}
-        {% if particle.source and particle.source != 'particle' %}
-            {% include '@particles/swipercarousel/' ~ particle.layout ~ '-' ~ particle.source ~ '.html.twig' %}
+        {% if genesis.content.isDynamic(particle_content) %}
+            {% include '@particles/swipercarousel/' ~ particle.layout ~ '-joomla.html.twig' %}
         {% else %}
             {% include '@particles/swipercarousel/' ~ particle.layout ~ '.html.twig' %}
         {% endif %}

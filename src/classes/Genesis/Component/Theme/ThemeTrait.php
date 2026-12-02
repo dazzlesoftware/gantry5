@@ -789,6 +789,11 @@ trait ThemeTrait
             && $genesis['content']->isDynamic($particle['content'])) {
             $cached = false;
         }
+        // Theme particles still saved with the legacy Joomla source (ContentManager::legacy()).
+        if ($cached && ($particle['source'] ?? null) === 'joomla' && isset($genesis['content'])
+            && $genesis['content']->isDynamic($genesis['content']->legacy($particle))) {
+            $cached = false;
+        }
 
         if ($cached) {
             $language = '';

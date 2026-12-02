@@ -1,5 +1,9 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
 {% block stylesheets %}
 <link rel="stylesheet" type="text/css" href="genesis-theme://css/swiper.min.css"/>
 {% endblock %}
@@ -34,7 +38,7 @@
 {% endif %}
 
 		<div class="g-slider-carousel swiper-wrapper">
-		{% if not particle.source or particle.source == 'particle' %}
+		{% if not genesis.content.isDynamic(particle_content) %}
 			{% for item in particle.items %}
 				<div class="swiper-slide">
 					<div class="slide">
@@ -56,7 +60,7 @@
 				</div>
 			{% endfor %}
 		{% else %}
-            {% include '@particles/slider-' ~ genesis.platform.name ~ '.html.twig' ignore missing %}
+            {% include '@particles/slider-joomla.html.twig' %}
         {% endif %}
 		</div>
         {% if not particle.pagination or particle.pagination == "enabled" %}

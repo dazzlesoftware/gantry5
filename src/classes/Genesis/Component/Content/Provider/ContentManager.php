@@ -35,6 +35,23 @@ class ContentManager
     /** Default cache lifetime in seconds. */
     public const CACHE_LIFETIME = 900;
 
+    /** Value of the legacy `source` setting of theme particles that loaded Joomla articles. */
+    public const LEGACY_SOURCE = 'joomla';
+
+    /** Provider those particles keep using until they are saved with a content source. */
+    public const LEGACY_PROVIDER = 'joomla.articles';
+
+    /** Legacy Joomla article settings of theme particles: content key => particle setting. */
+    public const LEGACY_ARTICLE_SETTINGS = [
+        'categories' => 'article.filter.categories',
+        'items' => 'article.filter.articles',
+        'featured' => 'article.filter.featured',
+        'limit' => 'article.limit.total',
+        'offset' => 'article.limit.start',
+        'orderby' => 'article.sort.orderby',
+        'ordering' => 'article.sort.ordering',
+    ];
+
     protected ?ContentProviderRegistry $registry = null;
     protected ?ContentCacheInterface $cache = null;
 
@@ -308,6 +325,158 @@ class ContentManager
         }
 
         return $content;
+    }
+
+    /**
+     * Content settings of a theme particle made before content providers existed.
+     *
+     * Those particles had a "Content Source" select (`source: particle | joomla`) and
+     * Joomla article filters (e.g. `article.filter.categories`). New `content`
+     * settings win; otherwise a particle saved with `source: joomla` keeps showing
+     * Joomla articles (provider joomla.articles) with its old filters, mapped to
+     * content keys. Anything else is the particle's manual content. The settings
+     * are mapped on the fly until the particle is saved with a content source.
+     *
+     * @param array<string, string> $legacy content key => dot path of the legacy setting
+     *                                      (default: LEGACY_ARTICLE_SETTINGS)
+     * @param array<string, mixed> $defaults content values for legacy settings that were not
+     *                                       saved (the defaults of the old blueprint)
+     * @return array<string, mixed>
+     */
+    public function legacy(mixed $particle, array $legacy = [], array $defaults = [], string $legacySourceKey = 'source'): array
+    {
+        $particle = $this->toArray($particle);
+        $content = $this->toArray($particle['content'] ?? []);
+        $source = (string) ($content['source'] ?? '');
+
+        if (($source !== '' && $source !== self::MANUAL) || ($particle[$legacySourceKey] ?? '') !== self::LEGACY_SOURCE) {
+            return $content;
+        }
+
+        $settings = ['source' => self::LEGACY_PROVIDER];
+        foreach ($legacy ?: self::LEGACY_ARTICLE_SETTINGS as $key => $path) {
+            $value = $this->value($particle, $path);
+            if ($value !== null && $value !== '' && $value !== []) {
+                $settings[$key] = $value;
+            }
+        }
+        $settings += $defaults;
+
+        // Joomla article finder orderings that providers name differently.
+        if (isset($settings['orderby'])) {
+            $orderby = strtolower((string) $settings['orderby']);
+            $settings['orderby'] = ['publish_up' => 'published', 'date' => 'published', 'alias' => 'title'][$orderby] ?? $orderby;
+        }
+        // The finder treated 0 as "no limit".
+        if (isset($settings['limit']) && (int) $settings['limit'] <= 0) {
+            $settings['limit'] = ContentQuery::MAX_LIMIT;
+        }
+
+        return $settings;
+    }
+
+    /**
+     * Provider content in the shape of the Joomla article objects that theme
+     * particles printed before content providers existed (`article.title`,
+     * `article.route`, `article.introtext`, `article.text`,
+     * `article.images.image_intro`, `article.categories|last`, ...), so their
+     * templates work with any provider. Empty for Manual Content.
+     *
+     * @param array<string, mixed>|null $config Particle `content` settings (see legacy()).
+     * @param bool $fullText Load the full text (`article.text`).
+     * @return list<array<string, mixed>>
+     */
+    public function articles(mixed $config, bool $fullText = false, int $start = 0): array
+    {
+        $config = $this->toArray($config);
+        if (!$this->isDynamic($config)) {
+            return [];
+        }
+        if ($fullText) {
+            $config['with_content'] = true;
+        }
+
+        $articles = [];
+        foreach ($this->query($config, $start)->items as $item) {
+            $articles[] = $this->article($item);
+        }
+
+        return $articles;
+    }
+
+    /**
+     * One content item in the legacy Joomla article shape (see articles()).
+     * Titles are plain text (templates escape them), texts are HTML.
+     *
+     * @return array<string, mixed>
+     */
+    public function article(ContentItem $item): array
+    {
+        $image = function (?array $image) use ($item): array {
+            $alt = (string) ($image['alt'] ?? '');
+
+            // Providers use the title when an image has no alternative text; Joomla's own value was empty.
+            return [(string) ($image['src'] ?? ''), $alt === $item->title ? '' : $alt];
+        };
+        [$intro, $introAlt] = $image($item->image);
+        [$full, $fullAlt] = $image($item->secondaryImage);
+
+        $categories = array_map(static fn (array $category): array => $category + ['id' => '', 'title' => '', 'alias' => '', 'url' => ''] + ['route' => (string) ($category['url'] ?? '')], $item->categories);
+        $author = (string) ($item->author['name'] ?? '');
+
+        return [
+            'id' => $item->id,
+            'title' => $this->decode($item->title),
+            'alias' => $item->alias,
+            'route' => $item->url,
+            'url' => $item->url,
+            'introtext' => $item->excerpt,
+            'text' => $item->content !== '' ? $item->content : $item->excerpt,
+            'images' => [
+                'image_intro' => $intro,
+                'image_intro_alt' => $introAlt,
+                'image_fulltext' => $full,
+                'image_fulltext_alt' => $fullAlt,
+            ],
+            'publish_up' => $item->published,
+            'created' => (string) ($item->meta['created'] ?? '') ?: $item->published,
+            'modified' => $item->modified ?: $item->published,
+            'author' => ['id' => $item->author['id'] ?? '', 'name' => $author, 'url' => (string) ($item->author['url'] ?? '')],
+            // Joomla: only the "Author's Alias" of the article; other providers: the author's name.
+            'created_by_alias' => array_key_exists('created_by_alias', $item->meta) ? (string) $item->meta['created_by_alias'] : $author,
+            'category' => $categories[0] ?? ['id' => '', 'title' => '', 'alias' => '', 'url' => '', 'route' => ''],
+            'categories' => $categories,
+            'featured' => $item->featured,
+            'hits' => (int) ($item->meta['hits'] ?? 0),
+            'tags' => $item->tags,
+            'fields' => $item->fields,
+            'content_item' => $item->toArray(),
+        ];
+    }
+
+    /**
+     * Distinct categories of articles (articles()) in order of appearance, e.g.
+     * for the category filter buttons of a news grid.
+     *
+     * @param iterable<mixed> $articles
+     * @return list<array<string, mixed>>
+     */
+    public function categories(mixed $articles): array
+    {
+        $categories = [];
+        foreach (is_iterable($articles) ? $articles : [] as $article) {
+            $category = $this->toArray($article)['category'] ?? null;
+            if (is_array($category) && ($category['id'] ?? '') !== '' && !isset($categories[(string) $category['id']])) {
+                $categories[(string) $category['id']] = $category;
+            }
+        }
+
+        return array_values($categories);
+    }
+
+    protected function decode(string $html): string
+    {
+        return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 
     /**

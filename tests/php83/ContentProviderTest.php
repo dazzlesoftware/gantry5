@@ -161,6 +161,97 @@ final class ContentProviderTest extends TestCase
         self::assertSame(['source' => 'test.items', 'limit' => 3], $saved, 'Saved content settings are never overridden.');
     }
 
+    public function testLegacyThemeParticleSettingsAreMappedToTheJoomlaProvider(): void
+    {
+        $manager = $this->manager(new FakeProvider('joomla.articles'));
+        $article = [
+            'filter' => ['categories' => '3,5', 'articles' => '', 'featured' => 'only'],
+            'limit' => ['total' => '0', 'start' => '2'],
+            'sort' => ['orderby' => 'publish_up', 'ordering' => 'DESC'],
+        ];
+
+        // Blueprint defaults of the new content block are merged in (content.source: manual): ignored.
+        $content = $manager->legacy(['source' => 'joomla', 'article' => $article, 'content' => ['source' => 'manual', 'limit' => 6]]);
+        self::assertSame([
+            'source' => 'joomla.articles', 'categories' => '3,5', 'featured' => 'only', 'limit' => ContentQuery::MAX_LIMIT,
+            'offset' => '2', 'orderby' => 'published', 'ordering' => 'DESC',
+        ], $content, 'The old Joomla filters become the Joomla provider filters; limit 0 meant "all".');
+        $query = ContentQuery::fromArray($content);
+        self::assertSame([3, 5], $query->categories);
+        self::assertSame([], $query->ids);
+
+        // Settings that were not saved take the old blueprint defaults.
+        self::assertSame(
+            ['source' => 'joomla.articles', 'limit' => 5, 'orderby' => 'published', 'ordering' => 'ASC'],
+            $manager->legacy(['source' => 'joomla'], [], ['limit' => 5, 'orderby' => 'publish_up', 'ordering' => 'ASC'])
+        );
+        // Other setting names; "alias" ordering is not offered by providers.
+        self::assertSame(
+            ['source' => 'joomla.articles', 'categories' => ['7'], 'limit' => '3', 'orderby' => 'title'],
+            $manager->legacy(['source' => 'joomla', 'jcategories' => ['7'], 'joomla' => ['articles' => '3']], ['categories' => 'jcategories', 'limit' => 'joomla.articles'], ['orderby' => 'alias'])
+        );
+
+        // Manual content and new content settings are kept as they are.
+        self::assertSame(['source' => 'manual'], $manager->legacy(['source' => 'particle', 'article' => $article, 'content' => ['source' => 'manual']]));
+        self::assertSame([], $manager->legacy([]));
+        $saved = ['source' => 'test.items', 'limit' => 3];
+        self::assertSame($saved, $manager->legacy(['source' => 'joomla', 'article' => $article, 'content' => $saved]), 'A content source wins over the legacy settings.');
+        self::assertSame(['source' => 'manual'], $manager->legacy(new \ArrayObject(['source' => 'particle', 'content' => ['source' => 'manual']])));
+    }
+
+    public function testArticlesHaveTheLegacyJoomlaArticleShape(): void
+    {
+        $provider = new FakeProvider('joomla.articles');
+        $manager = $this->manager($provider);
+
+        self::assertSame([], $manager->articles(['source' => 'manual']), 'Manual Content has no articles.');
+        self::assertSame([], $manager->articles(['source' => 'missing.provider']));
+        self::assertSame(0, $provider->queries);
+
+        $articles = $manager->articles(['source' => 'joomla.articles', 'limit' => 2]);
+        self::assertCount(2, $articles);
+        $article = $articles[0];
+        self::assertSame(1, $article['id']);
+        self::assertSame('Item 1', $article['title']);
+        self::assertSame('/item/1', $article['route']);
+        self::assertSame('<p>Intro <strong>text</strong> for item 1</p>', $article['introtext']);
+        self::assertSame($article['introtext'], $article['text'], 'Without the full text, the introduction.');
+        self::assertSame(['image_intro' => 'intro-1.jpg', 'image_intro_alt' => '', 'image_fulltext' => 'full-1.jpg', 'image_fulltext_alt' => ''], $article['images'], 'An alt text that only repeats the title was empty in Joomla.');
+        self::assertSame('News', $article['category']['title']);
+        self::assertSame('/news', $article['category']['route']);
+        self::assertSame($article['category'], $article['categories'][0]);
+        self::assertSame('', $article['created_by_alias']);
+        self::assertSame('Tagline 1', $article['fields']['tagline']['value']);
+        self::assertSame('/item/1', $article['content_item']['url']);
+
+        self::assertSame([['id' => 9, 'title' => 'News', 'alias' => 'news', 'url' => '/news', 'route' => '/news']], $manager->categories($articles), 'Distinct categories of the articles.');
+        self::assertSame([], $manager->categories(null));
+    }
+
+    public function testLegacyArticleTitlesAndAuthors(): void
+    {
+        $manager = $this->manager(new FakeProvider('joomla.articles'));
+        $item = ContentItem::fromArray([
+            'id' => 4, 'title' => 'Tom &amp; Jerry', 'content' => '<p>Full</p>', 'excerpt' => '<p>Intro</p>',
+            'image' => ['src' => 'a.jpg', 'alt' => 'A cat'], 'author' => ['id' => 2, 'name' => 'Ann', 'url' => ''],
+            'published' => '2024-01-02T03:04:05+00:00', 'meta' => ['created_by_alias' => '', 'hits' => 7, 'created' => '2024-01-01T00:00:00+00:00'],
+        ]);
+
+        $article = $manager->article($item);
+        self::assertSame('Tom & Jerry', $article['title'], 'Plain text: the templates escape it.');
+        self::assertSame('<p>Full</p>', $article['text']);
+        self::assertSame('A cat', $article['images']['image_intro_alt']);
+        self::assertSame('', $article['created_by_alias'], "Joomla: only the article's author alias.");
+        self::assertSame('Ann', $article['author']['name']);
+        self::assertSame(7, $article['hits']);
+        self::assertSame('2024-01-02T03:04:05+00:00', $article['publish_up']);
+        self::assertSame('2024-01-01T00:00:00+00:00', $article['created']);
+        self::assertSame('2024-01-02T03:04:05+00:00', $article['modified'], 'Not modified: the publication date.');
+
+        unset($item->meta['created_by_alias']);
+        self::assertSame('Ann', $manager->article($item)['created_by_alias'], 'Other providers: the author.');
+    }
+
     public function testAdminDescriptionListsSourcesAndCapabilities(): void
     {
         $manager = $this->manager(new FakeProvider('test.items'));

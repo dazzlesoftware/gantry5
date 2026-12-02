@@ -1,5 +1,9 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
 {% block particle %}
     {% if particle.demo == "enabled" %}
         {% if genesis.theme.preset %}
@@ -10,9 +14,9 @@
     {% else %}
         {% set preset = 'all' %}
     {% endif %}
-    <div class="{{ particle.class|e }} g-casestudies" data-casestudies-id="{{ id }}" data-casestudies-preset="{% if particle.demo == "enabled" %}{{ preset }}{% elseif particle.source == genesis.platform.name %}all{% else %}false{% endif %}">
+    <div class="{{ particle.class|e }} g-casestudies" data-casestudies-id="{{ id }}" data-casestudies-preset="{% if particle.demo == "enabled" %}{{ preset }}{% elseif genesis.content.isDynamic(particle_content) %}all{% else %}false{% endif %}">
 
-        {% if not particle.source or particle.source == 'particle' %}
+        {% if not genesis.content.isDynamic(particle_content) %}
             <div class="g-casestudies-header">
                 {% if particle.title %}
                     <div class="g-casestudies-title">
@@ -95,7 +99,7 @@
             </div>
 
         {% else %}
-            {% include '@particles/casestudies-' ~ genesis.platform.name ~ '.html.twig' ignore missing %}
+            {% include '@particles/casestudies-joomla.html.twig' %}
         {% endif %}
 
     </div>

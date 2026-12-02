@@ -23,14 +23,11 @@ form:
       description: Customize the title text.
       placeholder: Enter title
 
-    source:
-      type: select.select
+    content.source:
+      type: content.source
       label: Content Source
-      description: Choose if the content should be loaded from the Joomla articles or particle itself.
-      default: particle
-      options:
-        particle: Particle
-        joomla: Joomla
+      description: Manual content entered in each tab, or content from the CMS. Each tab has its own filters (Articles tab of the tab). Only sources available on this site are listed.
+      default: manual
 
     tabs:
       type: collection.list
@@ -91,15 +88,15 @@ form:
               overridable: false
               fields:
                 .article.filter.categories:
-                  type: joomla.categories
+                  type: input.text
                   label: Categories
-                  description: Select the categories the articles should be taken from.
+                  description: IDs of the categories the items are taken from, separated with commas (i.e. 3,5). Leave empty for all categories.
                   overridable: false
 
                 .article.filter.articles:
                   type: input.text
                   label: Articles
-                  description: Enter the Joomla articles that should be shown. It should be a list of article IDs separated with a comma (i.e. 1,2,3,4,5).
+                  description: Enter the items that should be shown. It should be a list of IDs separated with a comma (i.e. 1,2,3,4,5).
                   overridable: false
 
                 .article.filter.featured:

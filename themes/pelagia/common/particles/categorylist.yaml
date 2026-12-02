@@ -20,15 +20,6 @@ form:
           label: Settings
           overridable: false
           fields:
-            source:
-              overridable: false
-              type: select.select
-              label: Content Source
-              description: Choose if the content should be loaded from the platform or particle itself.
-              default: particle
-              options:
-                particle: Particle
-                joomla: Joomla
             title:
               overridable: false
               type: input.text
@@ -98,11 +89,10 @@ form:
           label: Categories
           overridable: false
           fields:
-            article.filter.categories:
-              overridable: false
-              type: joomla.categories
-              label: Categories
-              description: Select the categories to list.
+            _content:
+              import@:
+                type: content/query
+                context: genesis-blueprints://
 
             article.display.category.target:
               overridable: false

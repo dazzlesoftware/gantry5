@@ -1,12 +1,16 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
 {% block particle %}
     {% styles %}
         <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
     {% endstyles %}
     <div id="{{ id }}" class="g-slider {{ particle.class|e }}" data-slider-id="{{ id }}" data-slider-autoplay="{% if particle.autoplay == "enabled" %}true{% else %}false{% endif %}" data-slider-nav="{{ particle.nav == 'enabled' ? 'true' : 'false' }}" data-slider-dots="{% if particle.dots == "enabled" %}true{% else %}false{% endif %}" data-slider-items="{{ particle.amount }}" data-slider-itemstablet="{{ particle.tablet_amount }}" data-slider-itemsmobile="{{ particle.mobile_amount }}" data-slider-itemssmallmobile="{{ particle.smallmobile_amount }}" data-slider-rtl="{% if genesis.page.direction == 'rtl' %}true{% else %}false{% endif %}" data-slider-mobile="{{ genesis.config.get('styles.breakpoints.large-mobile-container')|default('30rem') }}" data-slider-tablet="{{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem') }}" data-slider-desktop="{{ genesis.config.get('styles.breakpoints.desktop-container')|default('76rem') }}">
 
-        {% if not particle.source or particle.source == 'particle' %}
+        {% if not genesis.content.isDynamic(particle_content) %}
             <div class="g-slider-carousel g-swipercarousel swiper" data-slider-carousel-id="{{ id }}"
         data-g-swiper
         data-slides-per-view="{{ particle.amount|default(1)|e }}"
@@ -42,7 +46,7 @@
                 {% endfor %}
             </div>
         {% else %}
-            {% include '@particles/slider-' ~ genesis.platform.name ~ '.html.twig' ignore missing %}
+            {% include '@particles/slider-joomla.html.twig' %}
         {% endif %}
     </div>
 {% endblock %}

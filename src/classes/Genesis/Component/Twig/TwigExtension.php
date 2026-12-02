@@ -601,33 +601,33 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
     /**
      * Truncate text by number of characters but can cut off words. Removes html tags.
      *
-     * @param  string $string
-     * @param  int    $limit       Max number of characters.
+     * @param  string|null $string
+     * @param  mixed       $limit  Max number of characters; empty (an unset particle setting) or 0: no limit.
      *
      * @return string
      */
-    public function truncateText(string $string, int $limit = 150): string
+    public function truncateText(?string $string, mixed $limit = 150): string
     {
         /** @var Platform $platform */
         $platform = Genesis::instance()['platform'];
 
-        return $platform->truncate($string, (int) $limit, false);
+        return $platform->truncate((string) $string, is_numeric($limit) ? (int) $limit : 0, false);
     }
 
     /**
      * Truncate text by number of characters but can cut off words.
      *
-     * @param  string $string
-     * @param  int    $limit       Max number of characters.
+     * @param  string|null $string
+     * @param  mixed       $limit  Max number of characters; empty (an unset particle setting) or 0: no limit.
      *
      * @return string
      */
-    public function truncateHtml(string $string, int $limit = 150): string
+    public function truncateHtml(?string $string, mixed $limit = 150): string
     {
         /** @var Platform $platform */
         $platform = Genesis::instance()['platform'];
 
-        return $platform->truncate($string, (int) $limit, true);
+        return $platform->truncate((string) $string, is_numeric($limit) ? (int) $limit : 0, true);
     }
 
     /**

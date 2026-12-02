@@ -1,5 +1,9 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual tabs, or tabs of the selected content source with the filters of each tab. Settings saved before content
+   sources existed (source: joomla) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle) %}
+
 {% set attr_extra = particle.extra|attribute_array %}
 
 {% block particle %}
@@ -30,7 +34,7 @@
 
             {% for tab_index, tab in particle.tabs %}
                 <div id="tab-{{ id }}-{{ tab_index }}">
-                    {% if particle.source == 'joomla' %}
+                    {% if genesis.content.isDynamic(particle_content) %}
                         {{ block('platform_content') }}
                     {% else %}
                         {{ block('particle_content') }}
@@ -50,29 +54,12 @@
     {% set display = article_settings.display %}
     {% set display_first = article_settings.display_first %}
 
-    {# Category Finder #}
-    {% set category_options = filter.categories ? {id: [filter.categories|split(','), 0]} : {} %}
-    {% set categories = joomla.finder('category', category_options).published(1).language().limit(0).find() %}
-
-    {# Content Finder #}
-    {% if filter.articles %}
-        {% set article_options = filter.articles ? {id: [filter.articles|replace(' ', '')|split(',')]} : {} %}
-        {% set article_finder = joomla.finder('content', article_options).published(1).language() %}
-    {% else %}
-        {% set article_finder = joomla.finder('content').category(categories).published(1).language() %}
-    {% endif %}
-
-    {% set featured = filter.featured|default('include') %}
-    {% if featured == 'exclude' %}
-        {% do article_finder.featured(false) %}
-    {% elseif featured == 'only' %}
-        {% do article_finder.featured(true) %}
-    {% endif %}
-
+    {# The tab's own filters (tab.article.filter, .limit, .sort) applied to the particle's content source, items in
+       the Joomla article shape: genesis.content.articles(). #}
+    {% set tab_content = genesis.content.legacy({source: 'joomla', article: tab.article}, {}, {limit: 2, offset: 0, orderby: 'publish_up', ordering: 'ASC'})|merge({source: particle_content.source}) %}
     {% set start = limit.start + max(0, ajax.start|int) %}
-    {% do article_finder.order(sort.orderby, sort.ordering).limit(limit.total).start(start) %}
-    {% set total = article_finder.count() %}
-    {% set articles = article_finder.find() %}
+    {% set articles = genesis.content.articles(tab_content, true, max(0, ajax.start|int)) %}
+    {% set total = genesis.content.total(tab_content) %}
 
     <div class="g-articletabs-columns">
 

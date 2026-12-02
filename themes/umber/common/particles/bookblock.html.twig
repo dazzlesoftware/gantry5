@@ -1,12 +1,14 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, jcategories) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {categories: 'jcategories', limit: 'jarticles'}, {limit: 1, featured: 'exclude', orderby: 'published', ordering: 'ASC'}) %}
+
 {% block particle %}
-    {% if particle.source and particle.source == 'joomla' %}
-        {# Load Content From Joomla #}
-        {% set category_options = particle.jcategories ? {id: [particle.jcategories|split(','), 0]} : {} %}
-        {% set categories_finder = joomla.finder('category', category_options).published(1).language().find() %}
-        {% set article_finder = joomla.finder('content').category(categories_finder).published(1).featured(false).language() %}
-        {% set items = article_finder.order('publish_up', 'ASC').limit(particle.jarticles|default('1')).start(0).find() %}
+    {% if genesis.content.isDynamic(particle_content) %}
+        {# Items of the selected content source in the Joomla article shape: genesis.content.articles(). #}
+        {% set items = genesis.content.articles(particle_content, false) %}
+        {% set categories_finder = genesis.content.categories(items) %}
 
         {# Categories Names #}
         {% set categories_names %}
@@ -25,7 +27,7 @@
 
             {% for item in items %}
             <div class="bb-item">
-                {% if particle.source and particle.source == 'joomla' %}
+                {% if genesis.content.isDynamic(particle_content) %}
                     <div class="bb-custom-firstpage">
                         {% if particle.jcategoriesnames == 'enabled' and categories_names %}
                             <span class="bb-item-category">{{ categories_names }}</span>

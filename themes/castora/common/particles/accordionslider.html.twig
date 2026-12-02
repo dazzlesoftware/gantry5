@@ -1,5 +1,9 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, joomla.categories) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {categories: 'joomla.categories', limit: 'joomla.articles'}, {limit: 6, featured: 'exclude', orderby: 'published', ordering: 'ASC'}) %}
+
 {% block particle %}
     {% styles %}
         <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
@@ -37,13 +41,10 @@
         data-effect="{{ (particle.animateIn or particle.animateOut) ? 'fade' : 'slide' }}"
         data-centered="{{ particle.center|default('disabled')|e }}">
 
-                {% if particle.source == 'joomla' %}
+                {% if genesis.content.isDynamic(particle_content) %}
 
-                    {# Load Content From Joomla #}
-                    {% set category_options = particle.joomla.categories ? {id: [particle.joomla.categories|split(','), 0]} : {} %}
-                    {% set categories_finder = joomla.finder('category', category_options).published(1).language().find() %}
-                    {% set article_finder = joomla.finder('content').category(categories_finder).published(1).featured(false).language() %}
-                    {% set items = article_finder.order('publish_up', 'ASC').limit(particle.joomla.articles|default('1')).start(0).find() %}
+                    {# Items of the selected content source in the Joomla article shape: genesis.content.articles(). #}
+                    {% set items = genesis.content.articles(particle_content, false) %}
 
                     {% for row in items|batch(particle.displayitems) %}
                         <div class="item">

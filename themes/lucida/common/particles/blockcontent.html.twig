@@ -1,4 +1,8 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
 {% do genesis.load('lightcase.init') %}
 {% block particle %}
     <div class="{{ particle.class|e }}">
@@ -38,7 +42,7 @@
             {% endif %}
 
             <div class="row g-blockcontent-subcontent">
-                {% if not particle.source or particle.source == 'particle' %}
+                {% if not genesis.content.isDynamic(particle_content) %}
                     {% if particle.subcontents is not empty %}
                         {% for subcontent in particle.subcontents %}
                             <div class="col g-blockcontent-subcontent-block {{ subcontent.class }} {% if subcontent.accent %}g-blockcontent-subcontent-block-{{ subcontent.accent }}{% endif %}">
@@ -81,7 +85,7 @@
                         {% endfor %}
                     {% endif %}
                 {% else %}
-                    {% include '@particles/blockcontent-' ~ genesis.platform.name ~ '.html.twig' ignore missing %}
+                    {% include '@particles/blockcontent-joomla.html.twig' %}
                  {% endif %}
             </div>
         </div>

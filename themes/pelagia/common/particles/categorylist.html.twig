@@ -1,19 +1,23 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual categories, or the categories of the items of the selected content source. Settings saved before content
+   sources existed (source: joomla, article.filter.categories) keep listing Joomla categories: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {categories: 'article.filter.categories'}, {limit: 100, orderby: 'ordering', ordering: 'ASC'}) %}
+
 {% block particle %}
     <div class="{{ particle.class|e }} g-categorylist">
         {% if particle.title %}
             <h2>{{ particle.title }}</h2>
         {% endif %}
 
-        {% if not particle.source or particle.source == 'particle' %}
+        {% if not genesis.content.isDynamic(particle_content) %}
             {% for cat in particle.categories %}
                 <a href="{{ cat.url }}" target="{{ cat.target|default('_self')|e }}"{% if cat.featured == 'enabled' %} class="featured"{% endif %}>
                     {{ cat.title|e }}
                 </a>
             {% endfor %}
         {% else %}
-            {% include '@particles/categorylist-' ~ genesis.platform.name ~ '.html.twig' ignore missing %}
+            {% include '@particles/categorylist-joomla.html.twig' %}
         {% endif %}
 
         <a href="{{ particle.readmorelink }}" target="{{ particle.readmoretarget|default('_self')|e }}" class="g-categorylist-link">

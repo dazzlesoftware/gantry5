@@ -1,5 +1,9 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 3, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
 {% set attr_extra = particle.extra|attribute_array %}
 
 {% set article_settings = particle.article %}
@@ -9,35 +13,15 @@
 {% set display = article_settings.display %}
 {% set display_first = article_settings.display_first %}
 
-{# Category Finder #}
-{% set category_options = filter.categories ? {id: [filter.categories|split(','), 0]} : {} %}
-{% set categories = joomla.finder('category', category_options).published(1).language().limit(0).find() %}
-
-{# Content Finder #}
-{% if filter.articles %}
-    {% set article_options = filter.articles ? {id: [filter.articles|replace(' ', '')|split(',')]} : {} %}
-    {% set article_finder = joomla.finder('content', article_options).published(1).language() %}
-{% else %}
-    {% set article_finder = joomla.finder('content').category(categories).published(1).language() %}
-{% endif %}
-
-{% set featured = filter.featured|default('include') %}
-{% if featured == 'exclude' %}
-    {% do article_finder.featured(false) %}
-{% elseif featured == 'only' %}
-    {% do article_finder.featured(true) %}
-{% endif %}
-
-{% set start = limit.start + max(0, ajax.start|int) %}
-{% do article_finder.order(sort.orderby, sort.ordering).limit(limit.total).start(start) %}
-{% set total = article_finder.count() %}
-{% set articles = article_finder.find() %}
+{# Items of the selected content source in the Joomla article shape: genesis.content.articles(). #}
+{% set articles = genesis.content.articles(particle_content, true, max(0, ajax.start|int)) %}
+{% set total = genesis.content.total(particle_content) %}
 
 {% block particle %}
     <div class="g-contentshowcase {{ particle.class|e }}">
         <div class="g-contentshowcase-container">
 
-            {% if particle.source == 'joomla' %}
+            {% if genesis.content.isDynamic(particle_content) %}
 
                 {% for article in articles %}
                     {% if loop.first %}

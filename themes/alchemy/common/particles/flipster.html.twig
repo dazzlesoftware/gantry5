@@ -1,12 +1,16 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
 {% block particle %}
     <div class="{{ particle.class|e }}">
         {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
 
         <div id="{{ id }}" data-flipster-id="{{ id }}" data-flipster-start="{{ particle.start }}" data-flipster-fadein="{{ particle.fadein }}" data-flipster-loop="{% if particle.loop == 'enabled' %}true{% else %}false{% endif %}" data-flipster-autoplay="{% if particle.autoplay > 0 %}{{ particle.autoplay }}{% else %}false{% endif %}" data-flipster-pauseonhover="{% if particle.pauseonhover == 'enabled' %}true{% else %}false{% endif %}" data-flipster-style="{{ particle.style }}" data-flipster-spacing="-0.2" data-flipster-click="{% if particle.click == 'enabled' %}true{% else %}false{% endif %}" data-flipster-keyboard="{% if particle.keyboard == 'enabled' %}true{% else %}false{% endif %}" data-flipster-scrollwheel="{% if particle.scrollwheel == 'enabled' %}true{% else %}false{% endif %}"  data-flipster-touch="{% if particle.touch == 'enabled' %}true{% else %}false{% endif %}" class="g-flipster">
             <div class="g-flipster-cards">
-                {% if not particle.source or particle.source == 'particle' %}
+                {% if not genesis.content.isDynamic(particle_content) %}
                     {% for card in particle.items %}
                         <div class="g-flipster-card g-flipster-card-accent-{{ card.accent }}" {% if card.width %}style="width: {{ card.width|css_value }}px;"{% endif %}>
                             <div class="g-flipster-card-container {% if card.image %}g-flipster-card-image{% endif %}">
@@ -29,7 +33,7 @@
                         </div>
                     {% endfor %}
                 {% else %}
-                    {% include '@particles/flipster-' ~ genesis.platform.name ~ '.html.twig' ignore missing %}
+                    {% include '@particles/flipster-joomla.html.twig' %}
                 {% endif %}
             </div>
         </div>

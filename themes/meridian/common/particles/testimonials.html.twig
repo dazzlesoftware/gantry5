@@ -1,5 +1,9 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
 {% block particle %}
 	<div class="{{ particle.class|e }} g-testimonials">
 	{% if not particle.patterns or particle.patterns == 'enabled' %}
@@ -26,7 +30,7 @@
 		<div id="{{ id }}" data-testimonials-id="{{ id }}">
 			<div class="g-testimonials swiper-container area {{ particle.class|e }}" data-testimonials-effect="slide" data-testimonials-autoplay="{% if particle.autoplay == "enabled" %}true{% else %}false{% endif %}" data-testimonials-loop="{% if particle.loop == "enabled" %}true{% else %}false{% endif %}" data-testimonials-timeout="{{ particle.autoplayTimeout }}" data-testimonials-speed="{{ particle.speed }}" data-testimonials-touchmove="{% if particle.touchmove == "enabled" %}true{% else %}false{% endif %}" {% if genesis.page.direction == 'rtl' %} dir="rtl" {% endif %} {{ swiper_slides }} {{ swiper_breakpoints }}>
 				<div class="g-testimonials-wrapper swiper-wrapper">
-					{% if not particle.source or particle.source == 'particle' %}
+					{% if not genesis.content.isDynamic(particle_content) %}
 						{% for testimonial in particle.testimonial %}
 							<div class="swiper-slide">
 								<div class="slide">
@@ -57,7 +61,7 @@
 							</div>
 						{% endfor %}
 					{% else %}
-						{% include '@particles/testimonials-' ~ genesis.platform.name ~ '.html.twig' ignore missing %}
+						{% include '@particles/testimonials-joomla.html.twig' %}
 					{% endif %}
 
 				</div>

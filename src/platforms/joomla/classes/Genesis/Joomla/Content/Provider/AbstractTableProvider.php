@@ -459,7 +459,7 @@ abstract class AbstractTableProvider extends AbstractContentProvider
             ]];
             $item->tags = $tags[$id] ?? [];
             $item->fields = $fields[$id] ?? [];
-            $item->meta = ['hits' => (int) $row->hits, 'language' => $language, 'created' => $this->date($row->created)];
+            $item->meta = ['hits' => (int) $row->hits, 'language' => $language, 'created' => $this->date($row->created), 'created_by_alias' => trim((string) $row->created_by_alias)];
 
             $items[] = $item;
         }

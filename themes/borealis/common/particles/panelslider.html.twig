@@ -1,5 +1,9 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
 {% block particle %}
     {% styles %}
         <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
@@ -19,7 +23,7 @@
         data-speed="{{ particle.scrollspeed|default(particle.transitionSpeed|default(particle.speed|default(500)))|e }}"
         data-effect="{{ (particle.animateIn or particle.animateOut) ? 'fade' : 'slide' }}"
         data-centered="{{ particle.center|default('disabled')|e }}">
-            {% if particle.source == 'joomla' %}
+            {% if genesis.content.isDynamic(particle_content) %}
 
                 {# Load Content From Joomla #}
                 {% set article_settings = particle.article %}
@@ -28,28 +32,8 @@
                 {% set limit = article_settings.limit %}
                 {% set display = article_settings.display %}
 
-                {# Category Finder #}
-                {% set category_options = filter.categories ? {id: [filter.categories|split(','), 0]} : {} %}
-                {% set categories = joomla.finder('category', category_options).published(1).language().limit(0).find() %}
-
-                {# Content Finder #}
-                {% if filter.articles %}
-                    {% set article_options = filter.articles ? {id: [filter.articles|replace(' ', '')|split(',')]} : {} %}
-                    {% set article_finder = joomla.finder('content', article_options).published(1).language() %}
-                {% else %}
-                    {% set article_finder = joomla.finder('content').category(categories).published(1).language() %}
-                {% endif %}
-
-                {% set featured = filter.featured|default('include') %}
-                {% if featured == 'exclude' %}
-                    {% do article_finder.featured(false) %}
-                {% elseif featured == 'only' %}
-                    {% do article_finder.featured(true) %}
-                {% endif %}
-
-                {% do article_finder.order(sort.orderby, sort.ordering).limit(limit.total).start(limit.start) %}
-                {% set total = article_finder.count() %}
-                {% set articles = article_finder.find() %}
+                {# Items of the selected content source in the Joomla article shape: genesis.content.articles(). #}
+                {% set articles = genesis.content.articles(particle_content, true) %}
 
                 {% for article in articles %}
                     <div class="panel">
@@ -155,7 +139,7 @@
         data-speed="{{ particle.scrollspeed|default(particle.transitionSpeed|default(particle.speed|default(500)))|e }}"
         data-effect="{{ (particle.animateIn or particle.animateOut) ? 'fade' : 'slide' }}"
         data-centered="{{ particle.center|default('disabled')|e }}">
-            {% if particle.source == 'joomla' %}
+            {% if genesis.content.isDynamic(particle_content) %}
 
                 {% for article in articles %}
                     <div class="tab">

@@ -225,6 +225,14 @@ final class TwigExtensionTest extends IntegrationTestCase
         self::assertSame('', $this->render('{{ ""|truncate_text }}'));
         self::assertSame('', $this->render('{{ ""|truncate_html }}'));
 
+        // Theme particles pass a limit setting that may be unset: no limit (Gantry's (int) cast), not a TypeError.
+        foreach (['null', '""', '0'] as $limit) {
+            self::assertSame(trim($text), $this->render("{{ text|truncate_text({$limit}) }}", ['text' => $text]), "truncate_text({$limit})");
+            self::assertSame($text, $this->render("{{ text|truncate_html({$limit}) }}", ['text' => $text]), "truncate_html({$limit})");
+        }
+        self::assertSame('word word wo…', $this->render('{{ text|truncate_text("12") }}', ['text' => $text]), 'A numeric string setting.');
+        self::assertSame('', $this->render('{{ missing|truncate_text(5) }}'), 'An unset text.');
+
         // truncate_html keeps short HTML as it is, and shortens long HTML to text.
         self::assertSame('<b>Bold</b>', $this->render('{{ "<b>Bold</b>"|truncate_html|raw }}'));
         self::assertSame('&lt;b&gt;Bold&lt;/b&gt;', $this->render('{{ "<b>Bold</b>"|truncate_html }}'), 'Not safe: escaped unless marked raw.');

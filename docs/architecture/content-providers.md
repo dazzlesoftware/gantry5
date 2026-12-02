@@ -86,9 +86,10 @@ Remaining, intentionally kept: direct-access guards (`ABSPATH || _JEXEC || GRAV_
 and platform detection in the loader; `function_exists('wp_*')` fallbacks in
 URL helpers; the Grav-only `taxonomy_categories` Twig function; admin
 JavaScript that reads `window.GENESIS_PLATFORM` to build AJAX URLs (each CMS
-has a different admin router). Themes (`themes/*`) still contain
-`latestnews-joomla` style particles that call `joomla.finder()`; they are
-theme code and can move to `genesis.content` theme by theme.
+has a different admin router). The shared theme particles that loaded Joomla
+articles (`swiper-joomla.html.twig`, `latestnews-joomla.html.twig`, ...) use
+`genesis.content` now (see [Theme particles](#theme-particles)); the theme
+`popupmodule` and `search` particles still use Joomla module and search APIs.
 
 ## Content provider system
 
@@ -227,6 +228,75 @@ SoundCloud, Instagram), and profile style items (person, clients, pricing
 lists) whose items are structured people or
 company data. Those can still be fed from CMS content later with custom field
 mapping, if needed.
+
+### Theme particles
+
+The theme particles in `themes/<theme>/common/particles` that had a
+"Content Source: Particle / Joomla" select (Swiper, Latest News, Slideshow,
+Block Content, Testimonials, Slider, Showcase, Accordion, Swiper Carousel,
+Article / News Tabs, ... in 49 themes) read their CMS items from
+`genesis.content`:
+
+- The blueprint imports `content/query`
+  (`engines/common/genesis-core/blueprints/content/query.yaml`): the source and
+  filter settings of `content/source` without its display options, because
+  these particles keep their own display settings (`article.display.*`,
+  `joomla.introtext`, `jlink`, ...).
+- The template keeps its manual branch and markup. The former Joomla branch
+  (`<particle>-joomla.html.twig`, file name kept, now included for every
+  platform) gets its items from `genesis.content.articles()`, which returns provider items in the
+  shape of the Joomla article objects it printed (`article.title`,
+  `article.route`, `article.introtext`, `article.text`,
+  `article.images.image_intro`, `article.categories|last`,
+  `article.created_by_alias`, ...), so it works with every provider.
+  `genesis.content.categories(articles)` lists the distinct categories of the
+  items (category filter buttons, category lists).
+
+```twig
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+...
+{% if not genesis.content.isDynamic(particle_content) %}
+    {# manual items #}
+{% else %}
+    {% include '@particles/swiper-joomla.html.twig' %}  {# genesis.content.articles(particle_content, true) #}
+{% endif %}
+```
+
+`genesis.content.legacy(particle, map, defaults)` keeps saved settings working:
+
+- a particle saved with a content source (`content.source` other than
+  manual) uses it;
+- a particle saved with the old `source: joomla` keeps showing Joomla articles
+  (provider `joomla.articles`) with its old filters: `article.filter.categories`
+  is the category filter, `article.filter.articles` the selected items,
+  `article.filter.featured`, `article.limit.total` / `start` and
+  `article.sort.orderby` / `ordering` the other settings (`publish_up` is
+  `published`, `alias` is `title`, a limit of 0 is the maximum). Particles with
+  other setting names pass a map (`{categories: 'jcategories', limit:
+  'jarticles'}`), and every template passes the defaults of its old blueprint
+  for settings that were never saved (for example the fixed "published date,
+  ascending, no featured articles" of the accordions);
+- anything else (`source: particle`, no source) is Manual Content, unchanged.
+
+As for the Articles Scroller, the mapping is done on the fly until the particle
+is saved with a content source: the admin form shows the new Content Source
+settings (Manual Content by default), so choose "Joomla: Articles" and the
+categories again before saving a particle that showed Joomla articles. Where no
+`joomla.articles` provider exists (WordPress, Grav, phpBB), a legacy particle
+shows its manual items. Legacy Joomla particles are not served from the static
+particle cache (`ThemeTrait`); the 14 blueprints that cached only
+`source: particle` (`config_matches`) use `caching: static`, which skips CMS
+content.
+
+Differences from the old Joomla finder: categories are not expanded to
+subcategories unless "Include Subcategories" is set (as before); category
+filter buttons and the Pelagia Category List show the categories of the
+displayed items instead of every selected (or published) category; dates are
+ISO 8601 (converted to the site time zone by the `date` filter); the Cognita
+Article Tabs and News Tabs keep one query per tab, with the category IDs of
+each tab entered as text (the per-tab category picker needs the particle's
+source, which a tab form cannot read), and their "more" buttons still use
+Joomla's `com_ajax`.
 
 The platform `contentarray` particles (Joomla Articles, WordPress Posts) keep
 their existing settings and templates; they already use the platform finders
@@ -554,7 +624,14 @@ Automated:
 - `tests/php83/ContentProviderTest.php`: query normalization, registry,
   manual fallback, mapping (paths, literals, text length, images, custom
   field mapping), caching per permission context, random not cached,
-  failure handling, legacy migration, admin descriptions.
+  failure handling, legacy migration, admin descriptions, legacy theme
+  particle settings (`legacy()`) and the Joomla article shape (`articles()`).
+- `tests/integration/Particles/ThemeContentSourceTest.php`: every converted
+  theme particle shows provider content for legacy Joomla settings (mapped
+  filters) and for a content source, and runs no query for Manual Content
+  (group `theme-particles`, per theme); the Aeonix Swiper in detail (query,
+  titles, links, images, unchanged manual output, fallback without Joomla);
+  no shared theme particle calls `joomla.finder('content' | 'category')`.
 - `tests/php83/PlatformIsolationTest.php`: shared particles do not call CMS
   APIs, shared PHP does not branch on platforms, providers live in their
   platform layer, Academy/Blog/Codex only in the Joomla layer, every

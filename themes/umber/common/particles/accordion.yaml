@@ -18,15 +18,6 @@ form:
       label: CSS Classes
       description: CSS class name for the particle.
 
-    source:
-      type: select.select
-      label: Content Source
-      description: Choose if the content should be loaded from the Joomla articles or particle itself.
-      default: particle
-      options:
-        joomla: Joomla
-        particle: Particle
-
     title:
       type: input.text
       label: Title
@@ -81,19 +72,12 @@ form:
     _joomla:
       type: separator.note
       class: 'settings-param'
-      content: '<h4>Joomla Content Display Settings</h4>'
+      content: '<h4>Content Source Display Settings</h4>'
 
-    jcategories:
-      type: joomla.categories
-      label: Joomla Categories
-      description: Select the categories the articles should be taken from.
-
-    jarticles:
-      type: input.number
-      label: Articles to Fetch
-      description: Number of Joomla articles to fetch from category.
-      min: 1
-      default: 1
+    _content:
+      import@:
+        type: content/query
+        context: genesis-blueprints://
 
     jlink:
       type: select.select

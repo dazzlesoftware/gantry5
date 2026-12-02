@@ -23,8 +23,9 @@ final class FakeContentProvider extends AbstractContentProvider
 
     /**
      * @param list<ContentItem> $items
+     * @param string $name Provider name, e.g. "joomla.articles" to stand in for the Joomla provider.
      */
-    public function __construct(public array $items = [])
+    public function __construct(public array $items = [], private string $name = self::NAME)
     {
         $this->capabilities = [
             ContentCapability::ITEMS, ContentCapability::CATEGORIES, ContentCapability::EXCERPT,
@@ -34,7 +35,7 @@ final class FakeContentProvider extends AbstractContentProvider
 
     public function getName(): string
     {
-        return self::NAME;
+        return $this->name;
     }
 
     public function getLabel(): string
