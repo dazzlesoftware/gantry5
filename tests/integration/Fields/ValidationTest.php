@@ -55,7 +55,10 @@ final class ValidationTest extends TestCase
             [['a'], ['options' => ['a' => 'A', 'b' => 'B'], 'validate' => ['min' => 2]], false],
             [['a' => true], ['options' => ['a' => 'A'], 'use' => 'keys'], true],
         ],
-        'type_Input_Checkbox' => [['1', [], true], ['', [], true], ['yes', [], false], ['yes', ['value' => 'yes'], true]],
+        'type_Input_Checkbox' => [['1', [], true], ['', [], true], ['yes', [], false], ['yes', ['value' => 'yes'], true], [true, [], true], [false, [], true], [['1'], [], false]],
+        // Stored checkboxes are true or false (layouts, presets); posted ones "1".
+        'type_Checkbox' => [[true, [], true], [false, [], true], ['1', [], true], [1, [], true], ['0', [], true], ['yes', [], false], [['1'], [], false]],
+        'type_Enable_Enable' => [[true, [], true], [false, [], true], ['1', [], true], ['0', [], true], [1, [], true], [0, [], true], ['2', [], false], ['on', [], false], [['1'], [], false]],
         'type_Input_Radio' => [['a', ['options' => ['a' => 'A']], true], ['z', ['options' => ['a' => 'A']], false]],
         'type_Toggle_Toggle' => [['1', ['options' => [0 => 'Off', 1 => 'On']], true], ['5', ['options' => [0 => 'Off', 1 => 'On']], false]],
         'type_Input_File' => [[['name' => 'a.pdf'], [], true]],

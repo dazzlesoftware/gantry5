@@ -304,6 +304,10 @@ class Validation
      */
     public static function type_Input_Checkbox(mixed $value, array $params, array $field): bool
     {
+        // One value (a list is not a checkbox; casting it gave "Array" and a warning).
+        if ($value !== null && !is_scalar($value)) {
+            return false;
+        }
         $value = (string) $value;
 
         if (!isset($field['value'])) {
@@ -311,6 +315,33 @@ class Validation
         }
 
         return !($value && $value != $field['value']);
+    }
+
+    /**
+     * A checkbox given as "checkbox" (some particle blueprints): as input.checkbox. The forms
+     * post "1" or nothing; layouts and presets store true or false.
+     *
+     * @param  mixed  $value   Value to be validated.
+     * @param  array  $params  Validation parameters.
+     * @param  array  $field   Blueprint for the field.
+     * @return bool   True if validation succeeded.
+     */
+    public static function type_Checkbox(mixed $value, array $params, array $field): bool
+    {
+        return self::type_Input_Checkbox($value, $params, $field);
+    }
+
+    /**
+     * Custom input: enable (an on/off switch, posted as 1 or 0; stored as true or false)
+     *
+     * @param  mixed  $value   Value to be validated.
+     * @param  array  $params  Validation parameters.
+     * @param  array  $field   Blueprint for the field.
+     * @return bool   True if validation succeeded.
+     */
+    public static function type_Enable_Enable(mixed $value, array $params, array $field): bool
+    {
+        return \is_bool($value) || \in_array($value, [0, 1, '0', '1'], true);
     }
 
     /**
