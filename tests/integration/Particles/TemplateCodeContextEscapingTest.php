@@ -119,9 +119,11 @@ final class TemplateCodeContextEscapingTest extends TestCase
      */
     public static function findings(): array
     {
-        $files = self::templates(GENESIS_ROOT . '/themes');
-        foreach (glob(GENESIS_ROOT . '/engines/*/genesis-core/particles', GLOB_ONLYDIR) ?: [] as $engine) {
-            $files = array_merge($files, self::templates($engine));
+        // Theme and engine templates (particles, page templates such as the Grav modular ones) and
+        // the administration templates of every platform.
+        $files = array_merge(self::templates(GENESIS_ROOT . '/themes'), self::templates(GENESIS_ROOT . '/engines'));
+        foreach (glob(GENESIS_ROOT . '/platforms/*', GLOB_ONLYDIR) ?: [] as $platform) {
+            $files = array_merge($files, self::templates($platform));
         }
         $found = [];
         foreach ($files as $file) {
@@ -166,6 +168,10 @@ final class TemplateCodeContextEscapingTest extends TestCase
         $files = [];
         $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
         foreach ($iterator as $file) {
+            $path = str_replace('\\', '/', $file->getPathname());
+            if (str_contains($path, '/vendor/') || str_contains($path, '/node_modules/')) {
+                continue;
+            }
             if ($file->isFile() && str_ends_with($file->getFilename(), '.twig')) {
                 $files[] = $file->getPathname();
             }

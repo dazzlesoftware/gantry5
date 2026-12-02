@@ -51,7 +51,7 @@
                                             {# required attribute structures #}
                                           style="background: linear-gradient(to right
                                           {% for color in preset.colors -%}
-                                              ,{{- color }} {{ counter -}}%, {{- color }} {{ counter + stop -}}%
+                                              ,{{- color|css_value }} {{ counter|round(3) -}}%, {{- color|css_value }} {{ counter + stop -}}%
                                           {% set counter = counter + stop %}
                             {%- endfor %})">
                     </span>
