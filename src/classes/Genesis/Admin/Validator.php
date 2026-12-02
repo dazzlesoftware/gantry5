@@ -30,10 +30,10 @@ use Genesis\Component\Config\ValidationException;
  * - Keys that are not in the blueprint are accepted and saved as before: the forms post
  *   keys of their own (hidden fields, show_when targets, blueprints that changed since the
  *   settings were saved).
- * - The items of a collection (collection.list) are validated where they are edited: in the
- *   form of one item (with a scope). The form of the whole particle posts the stored items
- *   back as JSON, unchecked by the browser too: there only the list itself is checked, so items
- *   saved before (theme presets, older versions) do not block saving other fields.
+ * - The items of a collection (collection.list) are validated in the form of one item (with a
+ *   scope) and again in the form of the whole particle, which posts the items back as JSON: a
+ *   list posted by other means cannot hold what the item form rejects. Collections inside the
+ *   items (Article Tabs: the items of a tab) are validated too.
  *
  * An invalid value fails the request with HTTP 400 and a message that names the field.
  */
@@ -52,10 +52,7 @@ class Validator
     {
         $schema = $blueprint instanceof BlueprintForm ? $blueprint->schema() : $blueprint;
 
-        $messages = [];
-        if ($scope === '') {
-            [$data, $messages] = static::collectionLists($schema, $data);
-        }
+        $messages = static::collectionLists($schema, $data);
 
         $exception = null;
         try {
@@ -63,16 +60,17 @@ class Validator
         } catch (ValidationException $e) {
             $exception = $e;
             $messages += $e->getMessages();
-            if ($scope !== '' && $messages) {
-                // Fields outside the scope are not in the form (e.g. required fields of the particle).
-                $messages = array_filter(
-                    $messages,
-                    static fn ($name): bool => $name === $scope || str_starts_with((string) $name, $scope . '.'),
-                    ARRAY_FILTER_USE_KEY
-                );
-                if (!$messages) {
-                    return;
-                }
+        }
+
+        if ($scope !== '' && $messages) {
+            // Fields outside the scope are not in the form (e.g. required fields of the particle).
+            $messages = array_filter(
+                $messages,
+                static fn ($name): bool => $name === $scope || str_starts_with((string) $name, $scope . '.'),
+                ARRAY_FILTER_USE_KEY
+            );
+            if (!$messages) {
+                return;
             }
         }
 
@@ -82,12 +80,13 @@ class Validator
     }
 
     /**
-     * The collections (collection.list) of the form: each posted list is checked as a list (the
-     * validation of the child fields does not check the list itself) and its items are removed.
+     * The collections (collection.list) of the form, also the collections inside the items of a
+     * collection ("tabs.*.items"): each posted list must be a list. The validation of the child
+     * fields checks the items, not the list itself (a text where a list is expected is skipped).
      *
      * @param BlueprintSchema $schema
      * @param array $data
-     * @return array{0: array, 1: array} the data without the items, field name => messages
+     * @return array field name => messages
      */
     protected static function collectionLists(BlueprintSchema $schema, array $data): array
     {
@@ -95,20 +94,47 @@ class Validator
         $state = $schema->getState();
         foreach ((array) $state['items'] as $name => $field) {
             $name = (string) $name;
-            if (!is_array($field) || ($field['type'] ?? null) !== 'collection.list' || str_contains($name, '*')) {
+            if (!is_array($field) || ($field['type'] ?? null) !== 'collection.list') {
                 continue;
             }
 
-            $path = explode('.', $name);
-            $value = static::getValue($data, $path);
-            if (is_array($value)) {
-                static::setValue($data, $path, []);
-            } elseif ($value !== null) {
-                $messages += Validation::validate($value, $field);
+            foreach (static::getValues($data, explode('.', $name)) as $value) {
+                if ($value !== null && !is_array($value)) {
+                    $messages += Validation::validate($value, $field);
+                }
             }
         }
 
-        return [$data, $messages];
+        return $messages;
+    }
+
+    /**
+     * The values at a field path ("*" matches every item of a list).
+     *
+     * @param mixed $data
+     * @param string[] $path
+     * @return list<mixed>
+     */
+    protected static function getValues(mixed $data, array $path): array
+    {
+        if ($path === []) {
+            return [$data];
+        }
+        if (!is_array($data)) {
+            return [];
+        }
+
+        $part = array_shift($path);
+        if ($part !== '*') {
+            return array_key_exists($part, $data) ? static::getValues($data[$part], $path) : [];
+        }
+
+        $values = [];
+        foreach ($data as $item) {
+            array_push($values, ...static::getValues($item, $path));
+        }
+
+        return $values;
     }
 
     /**

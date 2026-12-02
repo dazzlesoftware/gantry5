@@ -205,6 +205,53 @@ class BlueprintSchema extends BlueprintSchemaBase
     }
 
     /**
+     * Tabs (container.tabs) only lay out their fields, as the template renders them
+     * (forms/fields/container/tabs.html.twig): neither the tabs nor their panes (the untyped
+     * fields of the tabs) are part of the field names, so a field ".name" of a pane is ".name" of
+     * the parent of the tabs. Inside a collection item (Article Tabs: "tabs.*") the fields of the
+     * panes are fields of the item ("tabs.*.items", "tabs.*.items.*.image"); at the top level they
+     * are fields of the form ("feed", not "_tab_collection.feed").
+     *
+     * @param string $key
+     * @param array $field
+     * @param array $params
+     * @param string $prefix
+     * @param string $parent
+     * @param bool $merge
+     * @param array $formPath
+     * @return void
+     */
+    protected function parseFormField($key, array $field, array $params, $prefix = '', $parent = '', $merge = false, array $formPath = [])
+    {
+        if (($field['type'] ?? null) === 'container.tabs' && isset($field['fields']) && is_array($field['fields'])) {
+            foreach ($field['fields'] as $pane) {
+                if (is_array($pane) && isset($pane['fields']) && is_array($pane['fields'])) {
+                    $this->parseFormFields($pane['fields'], $params, $prefix, $parent, $merge, $formPath);
+                }
+            }
+
+            return;
+        }
+
+        parent::parseFormField($key, $field, $params, $prefix, $parent, $merge, $formPath);
+    }
+
+    /**
+     * A field ".name" with no parent (at the top level of the form) is "name".
+     *
+     * @param string $key
+     * @param string $prefix
+     * @param string $parent
+     * @return string
+     */
+    protected function getFieldKey($key, $prefix, $parent)
+    {
+        $key = parent::getFieldKey($key, $prefix, $parent);
+
+        return is_string($key) && str_starts_with($key, '.') ? substr($key, 1) : $key;
+    }
+
+    /**
      * Field types whose templates render the HTML `pattern`, `minlength` and `maxlength`
      * attributes on a text control (platforms/common/templates/forms/fields).
      */

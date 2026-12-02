@@ -369,6 +369,66 @@ final class ValidationTest extends TestCase
     }
 
     /**
+     * Tabs and their panes only lay out the fields (as forms/fields/container/tabs.html.twig
+     * renders them): the fields of the panes are fields of the parent of the tabs, a collection
+     * item or the form. A set (container.set) keeps its name ("bootstrap5.enabled").
+     */
+    public function testTheFieldsOfTabsBelongToTheParentOfTheTabs(): void
+    {
+        $schema = new BlueprintSchema();
+        $schema->embed('', ['form' => ['fields' => [
+            '_tabs' => ['type' => 'container.tabs', 'fields' => [
+                '_tab_feed' => ['label' => 'Feed', 'fields' => [
+                    '.feed' => ['type' => 'collection.list', 'label' => 'Feed', 'array' => true, 'fields' => [
+                        '.title' => ['type' => 'input.text', 'label' => 'Feed Title', 'pattern' => '[a-z]+'],
+                    ]],
+                ]],
+                '_tab_options' => ['label' => 'Options', 'fields' => [
+                    'limit' => ['type' => 'input.number', 'label' => 'Limit', 'max' => 5],
+                ]],
+            ]],
+            'tabs' => ['type' => 'collection.list', 'label' => 'Tabs', 'array' => true, 'fields' => [
+                '_tabs' => ['type' => 'container.tabs', 'fields' => [
+                    '_tab_items' => ['label' => 'Items', 'fields' => [
+                        '.items' => ['type' => 'collection.list', 'label' => 'Items', 'array' => true, 'fields' => [
+                            '.image' => ['type' => 'input.text', 'label' => 'Image', 'pattern' => '[a-z]+'],
+                        ]],
+                    ]],
+                    '_tab_articles' => ['label' => 'Articles', 'fields' => [
+                        '.article.featured' => ['type' => 'select.select', 'label' => 'Featured', 'options' => ['only' => 'Only']],
+                    ]],
+                ]],
+            ]],
+            'bootstrap5' => ['type' => 'container.set', 'fields' => [
+                '.enabled' => ['type' => 'input.checkbox', 'label' => 'Framework'],
+            ]],
+        ]]]);
+
+        $names = array_keys($schema->getState()['items']);
+        foreach (['feed', 'feed.*.title', 'limit', 'tabs', 'tabs.*.items', 'tabs.*.items.*.image', 'tabs.*.article.featured', 'bootstrap5.enabled'] as $name) {
+            self::assertContains($name, $names);
+        }
+        foreach ($names as $name) {
+            self::assertStringNotContainsString('_tab', (string) $name, 'Tabs and panes are not fields.');
+        }
+
+        $schema->validate(['feed' => [['title' => 'ok']], 'limit' => 5, 'tabs' => [['items' => [['image' => 'ok']], 'article' => ['featured' => 'only']]]]);
+        foreach ([
+            'Feed Title' => ['feed' => [['title' => 'Not Valid']]],
+            'Limit' => ['limit' => 6],
+            'Image' => ['tabs' => [['items' => [['image' => 'ok'], ['image' => 'Not Valid']]]]],
+            'Featured' => ['tabs' => [['article' => ['featured' => 'all']]]],
+        ] as $label => $data) {
+            try {
+                $schema->validate($data);
+                self::fail("{$label} is validated.");
+            } catch (\Genesis\Component\Config\ValidationException $e) {
+                self::assertStringContainsString($label, implode(' ', array_merge(...array_values($e->getMessages()))));
+            }
+        }
+    }
+
+    /**
      * The blueprints give the form constraints as HTML attributes of the field (the browser
      * enforces them): BlueprintSchema turns them into validation rules, as the field templates
      * render them (pattern and lengths on text controls, min/max/step on numbers, required

@@ -160,9 +160,9 @@ final class ServerValidationTest extends IntegrationTestCase
     }
 
     /**
-     * Collection items are validated in their own form (Settings::validate()). The particle
-     * form posts the stored items back as JSON (the browser does not check them either): only
-     * the list is checked there, so items saved before do not block saving the other fields.
+     * Collection items are validated in their own form (Settings::validate()), and again when
+     * the particle form posts them back as JSON (Settings::save()): a list posted by other
+     * means cannot hold an item the item form rejects. Keys not in the blueprint are kept.
      */
     public function testSettingsCollectionItems(): void
     {
@@ -174,7 +174,12 @@ final class ServerValidationTest extends IntegrationTestCase
         $this->assertRejected('POST', 'configurations/default/settings/particles/check/items/0/validate', ['data' => ['name' => 'Not Valid']], 'Item Name');
 
         $this->nextRequest();
-        $items = [['name' => 'ok'], ['name' => 'Saved Before']];
+        $items = [['name' => 'ok'], ['name' => 'Not Valid']];
+        $this->assertRejected('POST', 'configurations/default/settings', ['_end' => '1', 'particles' => ['check' => self::VALID + ['items' => ['_json' => json_encode($items)]]]], 'Item Name', 'particle "Check"');
+        self::assertFileDoesNotExist("{$this->config}/default/particles/check.yaml", 'Nothing is saved.');
+
+        $this->nextRequest();
+        $items = [['name' => 'ok'], ['name' => 'fine', 'legacy' => 'Kept As It Is']];
         $json = $this->adminJson('POST', 'configurations/default/settings', ['_end' => '1', 'particles' => ['check' => self::VALID + ['items' => ['_json' => json_encode($items)]]]]);
         self::assertTrue($json['success']);
         self::assertSame($items, Yaml::parseFile("{$this->config}/default/particles/check.yaml")['items']);
@@ -183,6 +188,72 @@ final class ServerValidationTest extends IntegrationTestCase
         $this->nextRequest();
         $this->assertRejected('POST', 'configurations/default/settings', ['_end' => '1', 'particles' => ['check' => self::VALID + ['items' => 'not a list']]], 'Items');
         self::assertFileDoesNotExist("{$this->config}/default/particles/check.yaml");
+    }
+
+    /**
+     * The fields of the tabs of a collection item (as Article Tabs: a collection of tabs, each
+     * with a collection of items in one tab and settings in another) are fields of the item:
+     * validated in the form of the tab, in the form of the item of the tab, and when the
+     * particle form posts the tabs back.
+     */
+    public function testCollectionsInsideTheTabsOfACollectionItem(): void
+    {
+        $this->siteFile('theme/particles/tabbed.yaml', Yaml::dump(['name' => 'Tabbed', 'type' => 'particle', 'form' => ['fields' => [
+            'enabled' => ['type' => 'input.checkbox', 'label' => 'Enabled', 'default' => true],
+            'tabs' => ['type' => 'collection.list', 'label' => 'Tabs', 'array' => true, 'value' => 'title', 'ajax' => true, 'fields' => [
+                '.title' => ['type' => 'input.text', 'label' => 'Tab Title'],
+                '_tabs' => ['type' => 'container.tabs', 'fields' => [
+                    '_tab_items' => ['label' => 'Items', 'fields' => [
+                        '.items' => ['type' => 'collection.list', 'label' => 'Tab Items', 'array' => true, 'value' => 'name', 'ajax' => true, 'fields' => [
+                            '.name' => ['type' => 'input.text', 'label' => 'Item Name', 'pattern' => '[a-z]+'],
+                        ]],
+                    ]],
+                    '_tab_options' => ['label' => 'Options', 'fields' => [
+                        '.options.mode' => ['type' => 'select.select', 'label' => 'Tab Mode', 'options' => ['a' => 'A', 'b' => 'B']],
+                        '.options.limit' => ['type' => 'input.text', 'label' => 'Tab Limit', 'pattern' => '\d+'],
+                    ]],
+                ]],
+            ]],
+        ]]], 10));
+        $file = "{$this->config}/default/particles/tabbed.yaml";
+        $tab = ['title' => 'One', 'items' => [['name' => 'ok']], 'options' => ['mode' => 'a', 'limit' => '3']];
+
+        // The form of one tab.
+        $this->nextRequest();
+        $json = $this->adminJson('POST', 'configurations/default/settings/particles/tabbed/tabs/0/validate', ['data' => ['items' => ['_json' => json_encode($tab['items'])]] + $tab]);
+        self::assertSame(['items' => $tab['items']] + $tab, $json['data']);
+        foreach ([
+            [['items' => [['name' => 'Not Valid']]], 'Item Name'],
+            [['items' => 'not a list'], 'Tab Items'],
+            [['options' => ['mode' => 'z', 'limit' => '3']], 'Tab Mode'],
+            [['options' => ['mode' => 'a', 'limit' => 'many']], 'Tab Limit'],
+        ] as [$invalid, $label]) {
+            $this->nextRequest();
+            $this->assertRejected('POST', 'configurations/default/settings/particles/tabbed/tabs/0/validate', ['data' => $invalid + $tab], $label, 'particle "Tabbed"');
+        }
+
+        // The form of one item of a tab.
+        $this->nextRequest();
+        $json = $this->adminJson('POST', 'configurations/default/settings/particles/tabbed/tabs/0/items/1/validate', ['data' => ['name' => 'valid']]);
+        self::assertSame(['name' => 'valid'], $json['data']);
+        $this->nextRequest();
+        $this->assertRejected('POST', 'configurations/default/settings/particles/tabbed/tabs/0/items/1/validate', ['data' => ['name' => 'Not Valid']], 'Item Name');
+
+        // The particle form posts the tabs back as JSON.
+        foreach ([
+            [['items' => [['name' => 'ok'], ['name' => 'Not Valid']]], 'Item Name'],
+            [['items' => 'not a list'], 'Tab Items'],
+            [['options' => ['mode' => 'z']], 'Tab Mode'],
+        ] as [$invalid, $label]) {
+            $this->nextRequest();
+            $this->assertRejected('POST', 'configurations/default/settings', ['_end' => '1', 'particles' => ['tabbed' => ['tabs' => ['_json' => json_encode([$tab, $invalid + $tab])]]]], $label, 'particle "Tabbed"');
+            self::assertFileDoesNotExist($file, 'Nothing is saved.');
+        }
+
+        $this->nextRequest();
+        $json = $this->adminJson('POST', 'configurations/default/settings', ['_end' => '1', 'particles' => ['tabbed' => ['tabs' => ['_json' => json_encode([$tab, ['title' => 'Two'] + $tab])]]]]);
+        self::assertTrue($json['success']);
+        self::assertSame([$tab, ['title' => 'Two'] + $tab], Yaml::parseFile($file)['tabs']);
     }
 
     // Page settings (Page::save(), Page::validate(), Page::atomValidate()) --------------------
