@@ -825,7 +825,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
     }
 
     /**
-     * Whether dark text is readable on the given colour (YIQ brightness), for the admin colour picker.
+     * Whether dark text is more readable than white text on the given colour, for the admin colour picker.
      * Values that are not a hex or rgb()/rgba() colour (empty, a CSS variable, invalid input
      * saved in the configuration) count as dark: the picker shows light text.
      *
@@ -858,9 +858,17 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
             $opacity = substr((string) $opacity, 0, 1) === '.' ? '0' . $opacity : $opacity;
         }
 
-        $yiq = ((($r * 299) + ($g * 587) + ($b * 114)) / 1000) >= 128;
+        // WCAG relative luminance: dark (black) text when it contrasts more than white text, so the
+        // better of the two always reaches 4.5:1. Same rule as particles/colorpicker/index.js.
+        $channel = static function (float $value): float {
+            $value /= 255;
 
-        return $yiq || (!$opacity || (float) $opacity < 0.35);
+            return $value <= 0.03928 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
+        };
+        $luminance = 0.2126 * $channel((float) $r) + 0.7152 * $channel((float) $g) + 0.0722 * $channel((float) $b);
+        $dark = ($luminance + 0.05) / 0.05 >= 1.05 / ($luminance + 0.05);
+
+        return $dark || (!$opacity || (float) $opacity < 0.35);
     }
 
     /**

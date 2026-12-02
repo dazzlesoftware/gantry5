@@ -341,6 +341,13 @@ final class TwigExtensionTest extends IntegrationTestCase
         self::assertFalse($extension->colorContrastFunc('rgba(0,0,0,0.5)'));
         self::assertTrue($extension->colorContrastFunc('rgba(0, 0, 0, .2)'), 'Mostly transparent.');
         self::assertTrue($extension->colorContrastFunc('rgba(0, 0, 0, 0)'));
+        // WCAG: black text when it contrasts more than white (white was below 4.5:1 on these).
+        foreach (['#e91e63', '#1877f2', '#ff4500', '#1da851', '#777777', '#888888', '#f52d2d', '#f00'] as $colour) {
+            self::assertTrue($extension->colorContrastFunc($colour), $colour);
+        }
+        foreach (['#cc0000', '#2d75b2', '#666666'] as $colour) {
+            self::assertFalse($extension->colorContrastFunc($colour), $colour);
+        }
         // Invalid or empty values: false.
         self::assertFalse($extension->colorContrastFunc(null));
         self::assertFalse($extension->colorContrastFunc(''));

@@ -60,14 +60,24 @@ describe('particles/colorpicker input', () => {
         expect(wrapper().classList.contains('cp-visible')).toBe(true);
         expect(input().value).toBe('#ff0000');
         expect(input().style.backgroundColor).toBe('rgb(255, 0, 0)');
-        // red is dark enough for light text
-        expect(input().closest('.g-colorpicker').classList.contains('light-text')).toBe(true);
+        // red: black text contrasts more (5.25:1) than white text (4:1)
+        expect(input().closest('.g-colorpicker').classList.contains('light-text')).toBe(false);
         // hue mode: saturation 100 / brightness 100 put the marker top-right, the hue slider at 0
         expect(wrapper().querySelector('.cp-grid > .cp-picker').style.cssText).toBe('top: 0px; left: 150px;');
         expect(wrapper().querySelector('.cp-slider > .cp-picker').style.top).toBe('150px');
         // positioned under the input, relative to the container
         expect(wrapper().style.top).toBe('40px');
         expect(wrapper().style.left).toBe('20px');
+    });
+
+    it('picks black or white text, whichever contrasts more with the colour (WCAG)', () => {
+        // Colours of the theme defaults that had white text below 4.5:1 with the former YIQ rule.
+        const light = (value) => {
+            open(value);
+            return input().closest('.g-colorpicker').classList.contains('light-text');
+        };
+        expect(['#e91e63', '#1877f2', '#ff4500', '#1da851', '#ff5500', '#777777', '#888888', '#f52d2d'].filter(light)).toEqual([]);
+        expect(['#000000', '#1a237e', '#cc0000', '#2d75b2', '#666666'].filter((value) => !light(value))).toEqual([]);
     });
 
     it('keeps rgba values and their opacity', () => {

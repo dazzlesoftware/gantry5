@@ -738,14 +738,28 @@ let hex2rgb = function(hex) {
     };
 };
 
+// WCAG relative luminance of an {r, g, b} colour (0 black .. 1 white)
+let luminance = function(rgb) {
+    let channel = (value) => {
+        value /= 255;
+        return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * channel(rgb.r) + 0.7152 * channel(rgb.g) + 0.0722 * channel(rgb.b);
+};
+
+// Whether black text contrasts more than white text with the colour: the better of the two
+// always reaches 4.5:1 (WCAG AA). Same rule as colorContrast() in the Twig extension.
+let prefersDarkText = function(rgb) {
+    let l = luminance(rgb);
+    return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05);
+};
 
 ready(function() {
     let x = new ColorPicker(), body = dom('body');
     x.on('change', function(element, hex, opacity) {
         clearTimeout(this.timer);
         let rgb = hex2rgb(hex),
-            yiq = (((rgb.r * 299) + (rgb.g * 587) + (rgb.b * 114)) / 1000) >= 128 ? 'dark' : 'light',
-            check = yiq == 'dark' || (!opacity || opacity < 0.35);
+            check = prefersDarkText(rgb) || (!opacity || opacity < 0.35);
 
         if (opacity < 1) {
             let str = 'rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', ' + opacity + ')';

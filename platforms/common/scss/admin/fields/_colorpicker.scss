@@ -7,7 +7,9 @@
         max-width: 100%;
 
         input {
-            color: #333;
+            // Black or white (light-text), whichever contrasts more with the colour (colorContrast()).
+            // !important: platform input colours (WordPress) are more specific.
+            color: $black !important;
             width: 100% !important;
         }
 
@@ -20,7 +22,7 @@
 
         &.light-text {
             input, i {
-                color: $white;
+                color: $white !important;
             }
         }
     }
