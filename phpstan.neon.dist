@@ -1,7 +1,7 @@
 # Static analysis of the shared code (src/classes) on the test platform.
 #   composer install && vendor/bin/phpstan analyse
 parameters:
-    level: 1
+    level: 2
     phpVersion:
         min: 80300
         max: 80599
@@ -17,8 +17,9 @@ parameters:
             # GENESIS_DEBUGGER is true; every call is guarded by that constant.
             message: '#unknown class Genesis.Debugger|Class Genesis.Debugger not found#'
         -
-            # Platform importers (WordPress); the Import page is a known issue (docs/testing/KNOWN_ISSUES.md).
-            message: '#Instantiated class Genesis.Framework.Importer not found#'
+            # Platform importers (WordPress, Grav; not on the test platform); the Import page is a known
+            # issue (docs/testing/KNOWN_ISSUES.md).
+            message: '#Instantiated class Genesis.Framework.Importer not found|on an unknown class Genesis.Framework.Importer#'
             path: src/classes/Genesis/Admin/Controller/Html/Import.php
         -
             # Superglobals are replaced by objects on phpBB (request guard), so isset() is meaningful.

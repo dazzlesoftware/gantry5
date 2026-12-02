@@ -231,7 +231,6 @@ trait ThemeTrait
 
             $details = $this->details();
 
-            /** @var CssCompilerInterface $compiler */
             $this->compiler = new $compilerClass();
             $this->compiler
                 ->setTarget($details->get('configuration.css.target'))
@@ -515,7 +514,7 @@ trait ThemeTrait
     /**
      * Magic setter method
      *
-     * @param mixed $offset Asset name value
+     * @param string $offset Asset name value
      * @param mixed $value  Asset value
      */
     public function __set(string $offset, mixed $value): void
@@ -530,7 +529,7 @@ trait ThemeTrait
     /**
      * Magic getter method
      *
-     * @param  mixed $offset Asset name value
+     * @param  string $offset Asset name value
      * @return mixed         Asset value
      */
     public function __get(string $offset): mixed
@@ -551,7 +550,7 @@ trait ThemeTrait
     /**
      * Magic method to determine if the attribute is set
      *
-     * @param  mixed   $offset Asset name value
+     * @param  string  $offset Asset name value
      * @return boolean         True if the value is set
      */
     public function __isset(string $offset): bool
@@ -566,7 +565,7 @@ trait ThemeTrait
     /**
      * Magic method to unset the attribute
      *
-     * @param mixed $offset The name value to unset
+     * @param string $offset The name value to unset
      */
     public function __unset(string $offset): void
     {

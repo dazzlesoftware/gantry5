@@ -191,7 +191,7 @@ class Response
 
     /**
      * @param string|int|callable|null $content
-     * @return Response
+     * @return static
      * @throws \UnexpectedValueException
      */
     public function setContent(mixed $content): static

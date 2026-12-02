@@ -360,7 +360,7 @@ abstract class CssCompiler implements CssCompilerInterface
     }
 
     /**
-     * @return $this|CssCompilerInterface
+     * @return $this
      */
     abstract public function reset(): static;
 

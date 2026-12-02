@@ -37,7 +37,7 @@ class Filepicker extends JsonController
     protected string $base = '';
     /** @var string */
     protected string $value = '';
-    /** @var bool */
+    /** @var string|false */
     protected string|false $filter = false;
     /** @var PathGuard|null */
     protected ?PathGuard $pathGuard = null;
@@ -244,7 +244,7 @@ class Filepicker extends JsonController
     }
 
     /**
-     * @param object $node
+     * @param \stdClass $node
      * @param object $iteration
      * @param string $folder
      */
@@ -651,7 +651,7 @@ class Filepicker extends JsonController
 
     /**
      * @param string $size_str
-     * @return float|int|string
+     * @return int
      */
     protected function returnBytes(string $size_str): int
     {

@@ -33,11 +33,10 @@ class BlueprintForm extends BaseBlueprintForm
     /**
      * @param string $filename
      * @param string $context
-     * @return BlueprintForm
+     * @return static
      */
     public static function instance(mixed $filename, mixed $context = null): static
     {
-        /** @var BlueprintForm $instance */
         $instance = new static($filename);
         if ($context) {
             $instance->setContext($context);

@@ -57,7 +57,7 @@ Other suites:
 - **Packages:** `tests/php83/PackageContentsTest` checks the packages in `dist/` (build them with
   `composer build-dev`): checksums, shared administration and engine complete, no development files.
 - **Static analysis:** `composer install && vendor/bin/phpstan analyse` (`phpstan.neon.dist`,
-  level 1 over `src/classes`).
+  level 2 over `src/classes`).
 
 ## Coverage
 

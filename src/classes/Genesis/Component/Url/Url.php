@@ -23,7 +23,7 @@ class Url
      *
      * @param  string $url
      * @param  bool   $queryArray
-     * @return array|bool
+     * @return array|false
      */
     public static function parse(string $url, bool $queryArray = false): array|false
     {
@@ -55,7 +55,7 @@ class Url
      * Parse query string and return array.
      *
      * @param string $query
-     * @return mixed
+     * @return array
      */
     public static function parseQuery(string $query): array
     {

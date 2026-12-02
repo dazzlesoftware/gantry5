@@ -243,7 +243,7 @@ abstract class Platform
     }
 
     /**
-     * @return array|bool
+     * @return array|false
      */
     public function listModules(): array|false
     {

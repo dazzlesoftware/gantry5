@@ -262,8 +262,8 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
 
     /**
      * @param array $params
-     * @param Config $menu
-     * @return AbstractMenu
+     * @param Config|null $menu
+     * @return static
      */
     public function instance(array $params = [], ?Config $menu = null): static
     {
@@ -445,7 +445,7 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
     }
 
     /**
-     * @return object
+     * @return Item|null
      */
     public function getBase(): ?Item
     {
@@ -455,7 +455,7 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
     }
 
     /**
-     * @return object
+     * @return Item|null
      */
     public function getDefault(): ?Item
     {
@@ -463,7 +463,7 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
     }
 
     /**
-     * @return object|null
+     * @return Item|null
      */
     public function getActive(): ?Item
     {

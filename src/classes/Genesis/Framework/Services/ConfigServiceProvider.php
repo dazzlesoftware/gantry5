@@ -73,7 +73,7 @@ class ConfigServiceProvider implements ServiceProviderInterface
 
     /**
      * @param Container $container
-     * @return mixed
+     * @return BlueprintSchema
      */
     public static function blueprints(Container $container): BlueprintSchema
     {
@@ -101,7 +101,7 @@ class ConfigServiceProvider implements ServiceProviderInterface
      * @param string $name
      * @param bool $combine
      * @param bool $withDefaults
-     * @return mixed
+     * @return Config
      */
     public static function load(Container $container, string $name = 'default', bool $combine = true, bool $withDefaults = true): Config
     {

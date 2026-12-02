@@ -127,7 +127,7 @@ class Item implements \ArrayAccess, \Iterator, \Serializable, \Countable, \JsonS
     }
 
     /**
-     * @return array|mixed
+     * @return array
      */
     public function jsonSerialize(): array
     {
@@ -206,8 +206,8 @@ class Item implements \ArrayAccess, \Iterator, \Serializable, \Countable, \JsonS
     }
 
     /**
-     * @param  string|null|bool $url
-     * @return string
+     * @param  string|null|false $url
+     * @return string|null
      */
     public function url(string|null|false $url = false): ?string
     {

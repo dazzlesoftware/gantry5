@@ -28,7 +28,7 @@ class Collection implements CollectionInterface
 
     /**
      * @param array $variables
-     * @return Collection
+     * @return static
      */
     public static function __set_state(array $variables): static
     {

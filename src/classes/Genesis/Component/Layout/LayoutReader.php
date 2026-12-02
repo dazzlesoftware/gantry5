@@ -80,7 +80,7 @@ class LayoutReader
      * @param array $preset
      * @param array $structure
      * @param int $version
-     * @return mixed
+     * @return array
      */
     public static function store(array $preset, array $structure, int $version = 3): array
     {
@@ -92,7 +92,7 @@ class LayoutReader
     /**
      * @param int $version
      * @param array $data
-     * @return object
+     * @return Version\CompactFormat
      */
     protected static function getClass(int $version, array $data = []): Version\CompactFormat
     {

@@ -194,7 +194,7 @@ abstract class BaseController implements RestfulControllerInterface
     /**
      * Catch all action for all undefined actions.
      *
-     * @return mixed
+     * @return never
      * @throws RuntimeException
      */
     public function undefined(): never
@@ -209,7 +209,7 @@ abstract class BaseController implements RestfulControllerInterface
     /**
      * Catch all action for forbidden actions.
      *
-     * @return mixed
+     * @return never
      * @throws RuntimeException
      */
     public function forbidden(): never

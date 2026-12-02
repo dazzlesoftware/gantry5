@@ -633,8 +633,8 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
     /**
      * @param string $string
      * @param bool $block  Block or Line processing
-     * @param array $settings
-     * @return mixed|string
+     * @param array|null $settings
+     * @return string
      */
     public function markdownFunction(string $string, bool $block = true, ?array $settings = null): string
     {
@@ -969,7 +969,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
      * @param string $pattern
      * @param string $subject
      * @param array $matches
-     * @return array|bool
+     * @return array|false
      */
     public function pregMatch(string $pattern, string $subject, array &$matches = []): array|false
     {

@@ -31,7 +31,7 @@ class Fontpicker extends JsonController
     ];
 
     /**
-     * @return JsonResponse|mixed
+     * @return JsonResponse
      */
     public function index(): JsonResponse
     {

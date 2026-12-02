@@ -122,8 +122,8 @@ class Functions
 
     /**
      * @param array $args
-     * @return string
-     * @throws \ScssPhp\ScssPhp\Exception\CompilerException
+     * @return SassString
+     * @throws \InvalidArgumentException
      */
     public function libUrl(array $args): Value
     {
@@ -163,7 +163,7 @@ class Functions
      * get-font-url($my-font-variable);
      *
      * @param array $args
-     * @return string|false
+     * @return SassString|SassBoolean URL, or false when the font was already used
      */
     public function libGetFontUrl(array $args): Value
     {
@@ -189,7 +189,7 @@ class Functions
      * font-family: get-font-family($my-font-variable);
      *
      * @param array $args
-     * @return string
+     * @return SassString
      */
     public function libGetFontFamily(array $args): Value
     {
@@ -202,7 +202,7 @@ class Functions
      * get-local-fonts($my-font-variable, $my-font-variable2, ...);
      *
      * @param array $args
-     * @return array
+     * @return SassList
      */
     public function libGetLocalFonts(array $args): Value
     {
@@ -227,7 +227,7 @@ class Functions
      * get-local-font-weights(roboto);
      *
      * @param array $args
-     * @return array
+     * @return SassList
      */
     public function libGetLocalFontWeights(array $args): Value
     {
@@ -246,7 +246,7 @@ class Functions
      * get-local-font-url(roboto, 400);
      *
      * @param array $args
-     * @return string|false
+     * @return SassString|SassBoolean URL, or false when the font was already used
      */
     public function libGetLocalFontUrl(array $args): Value
     {
@@ -336,7 +336,7 @@ class Functions
 
     /**
      * @param array $args
-     * @return mixed
+     * @return array
      */
     protected function expandArguments(array $args): array
     {

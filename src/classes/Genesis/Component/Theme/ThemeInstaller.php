@@ -215,7 +215,7 @@ abstract class ThemeInstaller
     /**
      * @param string $folder
      * @param array $params
-     * @return string|bool
+     * @return string|int
      */
     public function createOutline(string $folder, array $params = []): string|int
     {

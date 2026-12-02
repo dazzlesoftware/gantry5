@@ -137,8 +137,8 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
     }
 
     /**
-     * @param  string $name
-     * @return Layout
+     * @param  string|int $name
+     * @return static
      */
     public static function instance(string|int $name): static
     {
@@ -152,8 +152,8 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
     }
 
     /**
-     * @param  string $name
-     * @return Layout
+     * @param  string|int $name
+     * @return array
      */
     public static function index(string|int $name): array
     {
@@ -657,7 +657,6 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
     {
         $this->init();
 
-        /** @var Layout $old */
         $oldLayout = new static('tmp', $old);
 
         $leftover = [];

@@ -222,7 +222,7 @@ class ThemeDetails implements \ArrayAccess
     /**
      * @param string $name
      * @param array $paths
-     * @return string|null
+     * @return string
      */
     protected function addStream(string $name, array $paths): string
     {

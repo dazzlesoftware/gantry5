@@ -307,7 +307,7 @@ class HtmlDocument
     /**
      * Escape string (emulates twig filter).
      *
-     * @param string|object $string
+     * @param string $string
      * @param string $strategy
      * @return string
      */
@@ -639,7 +639,7 @@ class HtmlDocument
         }
 
         // \uHHHH
-        $char = static::convert_encoding($char, 'UTF-16BE', 'UTF-8');
+        $char = self::convert_encoding($char, 'UTF-16BE', 'UTF-8');
         $char = strtoupper(bin2hex($char));
 
         if (4 >= \strlen($char)) {
@@ -660,7 +660,7 @@ class HtmlDocument
     {
         $char = $matches[0];
 
-        return sprintf('\\%X ', 1 === \strlen($char) ? \ord($char) : static::ord($char));
+        return sprintf('\\%X ', 1 === \strlen($char) ? \ord($char) : self::ord($char));
     }
 
     /**
@@ -716,7 +716,7 @@ class HtmlDocument
          * Per OWASP recommendations, we'll use hex entities for any other
          * characters where a named entity does not exist.
          */
-        return sprintf('&#x%04X;', static::ord($chr));
+        return sprintf('&#x%04X;', self::ord($chr));
     }
 
     /**
@@ -801,7 +801,7 @@ class HtmlDocument
 
     /**
      * @param string $string
-     * @return false|int|mixed
+     * @return int|false
      * @internal
      */
     private static function ord(string $string): int|false

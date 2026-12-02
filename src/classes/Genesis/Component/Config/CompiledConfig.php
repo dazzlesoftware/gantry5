@@ -60,7 +60,7 @@ class CompiledConfig extends CompiledBase
 
     /**
      * @param bool $withDefaults
-     * @return mixed
+     * @return Config
      */
     public function load(bool $withDefaults = false): Config
     {

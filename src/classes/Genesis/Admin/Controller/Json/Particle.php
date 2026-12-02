@@ -49,7 +49,7 @@ class Particle extends JsonController
     /**
      * Return a modal for selecting a particle.
      *
-     * @return string
+     * @return JsonResponse
      */
     public function selectParticle(): JsonResponse
     {
@@ -128,7 +128,7 @@ class Particle extends JsonController
         $this->params += [
             'item'          => $item,
             // 'block'         => $block,
-            'data'          => ['particles' => [$name => $item->options['particle']]],
+            'data'          => ['particles' => [$name => $item->get('options.particle')]],
             'particle'      => $blueprints,
             'parent'        => 'settings',
             'prefix'        => "particles.{$name}.",

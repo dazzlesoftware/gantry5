@@ -39,7 +39,7 @@ class RedirectResponse extends Response
 
     /**
      * @param string $content
-     * @return Response
+     * @return static
      */
     public function setContent(mixed $content): static
     {

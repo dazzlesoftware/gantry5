@@ -77,7 +77,7 @@ class Styles
 
     /**
      * @param string $id
-     * @return string
+     * @return array
      */
     public function get(string $id): array
     {

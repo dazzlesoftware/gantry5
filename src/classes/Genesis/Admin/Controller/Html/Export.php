@@ -33,7 +33,7 @@ class Export extends HtmlController
     ];
 
     /**
-     * @return void
+     * @return never
      */
     public function index(): never
     {

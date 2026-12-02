@@ -131,7 +131,7 @@ abstract class Router implements RouterInterface
     abstract protected function boot(): mixed;
 
     /**
-     * @return mixed
+     * @return bool
      */
     abstract protected function checkSecurityToken(): bool;
 
