@@ -296,6 +296,11 @@ body #page-body {
 // Buttons
 // ---------------------------------------------------------------------------
 
+// White button text needs a background darker than the accent colour itself: white on Argon's
+// default accent (#4db2b3) is 2.5:1, darkened by 16% it is 5:1 (WCAG 2.1 AA: 4.5:1 for normal text).
+$phpbb-button-background: darken($accent-color-1, 16%);
+$phpbb-button-background-hover: darken($accent-color-1, 24%);
+
 body #page-body {
     a.button1, input.button1,
     a.button2, input.button2,
@@ -307,7 +312,7 @@ body #page-body {
         font-size: $core-font-size - 0.15;
         letter-spacing: 0.05rem;
         text-transform: uppercase;
-        background: $accent-color-1;
+        background: $phpbb-button-background;
         background-image: none;
         color: $white;
         border: 1px solid transparent;
@@ -317,7 +322,7 @@ body #page-body {
         transition: background 0.2s;
 
         &:hover, &:focus, &:active {
-            background: darken($accent-color-1, 10%);
+            background: $phpbb-button-background-hover;
             background-image: none;
             border-color: transparent;
             color: $white;
@@ -370,15 +375,15 @@ body #page-body {
         }
 
         li.active span {
-            background: $accent-color-1;
-            border-color: $accent-color-1;
+            background: $phpbb-button-background;
+            border-color: $phpbb-button-background;
             color: $white;
             border-radius: 50%;
         }
 
         li a:hover, li a:hover .icon {
-            background: $accent-color-1;
-            border-color: $accent-color-1;
+            background: $phpbb-button-background-hover;
+            border-color: $phpbb-button-background-hover;
             color: $white;
         }
     }
@@ -486,14 +491,14 @@ body #page-body {
             font-size: $core-font-size - 0.15;
             text-transform: uppercase;
             letter-spacing: 0.05rem;
-            background: $accent-color-1;
+            background: $phpbb-button-background;
             border-radius: 2.5rem;
             padding: 0.6rem 1.5rem;
             color: $white;
             border-color: transparent;
 
             &:hover, &:focus {
-                background: darken($accent-color-1, 10%);
+                background: $phpbb-button-background-hover;
                 color: $white;
                 border-color: transparent;
             }

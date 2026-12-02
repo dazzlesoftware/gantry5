@@ -190,7 +190,7 @@ body #page-body input[type=submit], body #page-body input[type=button], body #pa
   font-size: 0.85rem;
   letter-spacing: 0.05rem;
   text-transform: uppercase;
-  background: #4db2b3;
+  background: #347a7a;
   background-image: none;
   color: #ffffff;
   border: 1px solid transparent;
@@ -209,7 +209,7 @@ body #page-body input.button3:active,
 body #page-body input[type=submit]:hover,
 body #page-body input[type=submit]:focus,
 body #page-body input[type=submit]:active, body #page-body input[type=button]:hover, body #page-body input[type=button]:focus, body #page-body input[type=button]:active, body #page-body input[type=reset]:hover, body #page-body input[type=reset]:focus, body #page-body input[type=reset]:active {
-  background: #3d8f90;
+  background: #285d5e;
   background-image: none;
   border-color: transparent;
   color: #ffffff;
@@ -249,14 +249,14 @@ body #page-body .pagination a.button, body #page-body .pagination .button {
   border-radius: 50%;
 }
 body #page-body .pagination li.active span {
-  background: #4db2b3;
-  border-color: #4db2b3;
+  background: #347a7a;
+  border-color: #347a7a;
   color: #ffffff;
   border-radius: 50%;
 }
 body #page-body .pagination li a:hover, body #page-body .pagination li a:hover .icon {
-  background: #4db2b3;
-  border-color: #4db2b3;
+  background: #285d5e;
+  border-color: #285d5e;
   color: #ffffff;
 }
 
@@ -335,14 +335,14 @@ body #page-body .action-bar .button:not(.button-icon-only) {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.05rem;
-  background: #4db2b3;
+  background: #347a7a;
   border-radius: 2.5rem;
   padding: 0.6rem 1.5rem;
   color: #ffffff;
   border-color: transparent;
 }
 body #page-body .action-bar .button:not(.button-icon-only):hover, body #page-body .action-bar .button:not(.button-icon-only):focus {
-  background: #3d8f90;
+  background: #285d5e;
   color: #ffffff;
   border-color: transparent;
 }
