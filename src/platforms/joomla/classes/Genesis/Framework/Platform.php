@@ -793,6 +793,23 @@ class Platform extends BasePlatform
         EventDispatcher::dispatch($app, 'onGenesisContentProviders', ['registry' => $registry]);
     }
 
+    /**
+     * The site search: Joomla's search component.
+     *
+     * @return array{action: string, method: string, field: string, type: string, attributes: array<string, string>, hidden: array<string, string>}
+     */
+    public function searchForm(): ?array
+    {
+        return [
+            'action' => $this->route('index.php?option=com_search'),
+            'method' => 'post',
+            'field' => 'searchword',
+            'type' => 'text',
+            'attributes' => ['size' => '30', 'maxlength' => '200'],
+            'hidden' => ['task' => 'search'],
+        ];
+    }
+
     public function getContentCache(): ContentCacheInterface
     {
         return new JoomlaContentCache();

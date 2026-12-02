@@ -81,6 +81,19 @@ final class ContentcarouselproOutputTest extends ContentParticleOutputTestCase
         self::assertSame(0, $out->count('//button | //div[@data-carousel-dots]'));
     }
 
+    public function testFullWidthContent(): void
+    {
+        $default = $this->renderParticle('contentcarouselpro', ['contentwidth' => 70]);
+        self::assertStringNotContainsString('g-content-carousel-pro-fullwidth', $default->attr(self::ROOT, 'class'), 'Disabled by default.');
+        self::assertStringContainsString('--gcc-pro-width:70%', $default->attr(self::ROOT, 'style'));
+
+        $full = $this->renderParticle('contentcarouselpro', ['contentwidth' => 70, 'fullwidth' => 'enable']);
+        $root = $full->one(self::ROOT);
+        self::assertHasClass('g-content-carousel-pro-fullwidth', $root);
+        self::assertStringContainsString('--gcc-pro-width:100%', $root->getAttribute('style'), 'The content spans the slide; the content width is not used.');
+        self::assertStringNotContainsString('70%', $root->getAttribute('style'));
+    }
+
     public function testInvalidSlides(): void
     {
         $out = $this->renderParticle('contentcarouselpro', ['contentwidth' => 'wide', 'slides' => [[], 'x', ['layout' => 'diagonal', 'title' => 'T']]]);

@@ -388,6 +388,24 @@ abstract class Platform
     }
 
     /**
+     * The site search of the CMS, for search forms (theme search particles), or null when the
+     * platform has none.
+     *
+     * - action: the URL the form submits to (or, for client 'simplesearch', the search URL the
+     *   script opens: action + separator + keywords);
+     * - method: get or post; field: the name of the keywords input; type: the input type;
+     * - role: the form role, if any; attributes: extra input attributes; hidden: hidden inputs;
+     * - client: set when a script, not the form, performs the search ('simplesearch': separator,
+     *   min_length).
+     *
+     * @return array{action: string, method: string, field: string, type: string, role?: string, attributes?: array<string, string>, hidden?: array<string, string>, client?: string, separator?: string, min_length?: int}|null
+     */
+    public function searchForm(): ?array
+    {
+        return null;
+    }
+
+    /**
      * CMS-native cache for content query results.
      */
     public function getContentCache(): ContentCacheInterface

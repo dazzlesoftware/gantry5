@@ -468,6 +468,16 @@ class Platform extends BasePlatform
         do_action('genesis_content_providers', $registry);
     }
 
+    /**
+     * The site search: WordPress searches the site URL with the query variable "s".
+     *
+     * @return array{action: string, method: string, field: string, type: string, role: string}
+     */
+    public function searchForm(): ?array
+    {
+        return ['action' => Document::siteUrl(), 'method' => 'get', 'field' => 's', 'type' => 'search', 'role' => 'search'];
+    }
+
     public function getContentCache(): ContentCacheInterface
     {
         return new WordPressContentCache();

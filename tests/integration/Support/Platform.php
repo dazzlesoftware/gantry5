@@ -29,10 +29,18 @@ class Platform extends Base\Platform
     /** @var string|null A shared media folder (relative to GENESIS_ROOT) instead of the site's own (compiled theme CSS shared by a theme's tests). */
     public static ?string $media = null;
 
+    /** @var array<string, mixed>|null The site search a test describes (Platform::searchForm()); null: none, as the base platform. */
+    public static ?array $searchForm = null;
+
     protected string $name = 'test';
 
     /** Outline export and import as on Grav and phpBB (the shared Exporter and Importer). */
     protected array $features = ['outline_export' => true, 'outline_import' => true];
+
+    public function searchForm(): ?array
+    {
+        return static::$searchForm;
+    }
 
     public function __construct(\Pimple\Container $container)
     {

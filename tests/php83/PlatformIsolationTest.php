@@ -31,6 +31,21 @@ final class PlatformIsolationTest extends TestCase
         self::assertSame([], $offenders, 'Shared particles must use genesis.content (providers) or platform capabilities.');
     }
 
+    public function testThemeSearchParticlesUseThePlatformSearchCapability(): void
+    {
+        $templates = glob($this->root . '/themes/*/common/particles/search.html.twig') ?: [];
+        self::assertNotEmpty($templates);
+        $offenders = [];
+        foreach ($templates as $file) {
+            $source = (string) file_get_contents($file);
+            if (preg_match('/genesis\.platform\.name\s*==|\b(joomla|wordpress|grav)\.[a-z]/', $source) || !str_contains($source, 'genesis.platform.searchForm()')) {
+                $offenders[] = str_replace($this->root . '/', '', str_replace('\\', '/', $file));
+            }
+        }
+
+        self::assertSame([], $offenders, 'Theme search particles render the site search the platform describes (Platform::searchForm()).');
+    }
+
     public function testSharedPhpDoesNotBranchOnPlatforms(): void
     {
         // Direct-access guards and platform detection are the only allowed checks.

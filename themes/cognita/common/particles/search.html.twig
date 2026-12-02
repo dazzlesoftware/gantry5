@@ -1,33 +1,33 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
 {% block particle %}
+    {# The site search of the CMS (platform capability; none: no form). #}
+    {% set search = genesis.platform.searchForm() %}
     <div class="g-search {{ particle.class|e }}">
         <a href="#g-search-{{ id }}" data-rel="lightcase" title="{{ particle.title }}"><i class="fa fa-search" aria-hidden="true"></i></a>
 
         <div id="g-search-{{ id }}" class="g-search-lightcase">
-            {% if genesis.platform.name == "joomla" %}
-                <form action="{{ joomla.route('index.php?option=com_search') }}" method="post">
-                    <input type="text" name="searchword" placeholder="{{ particle.placeholder|default('Your keyword...') }}" size="30" maxlength="200" value="">
-                    <input type="hidden" name="task" value="search">
-                </form>
-            {% elseif genesis.platform.name == "wordpress"  %}
-                <form method="get" action="{{ genesis.siteUrl() }}" role="search">
-                    <input type="search" placeholder="{{ particle.placeholder|default('Your keyword...') }}" value="" name="s" title="Search">
-                </form>
-            {% elseif genesis.platform.name == "grav"  %}
+            {% if search.client|default('') == 'simplesearch' %}
                 <form name="search" onSubmit="return validateSearch(event);" data-simplesearch-form>
                     <input
-                        name="searchfield"
+                        name="{{ search.field }}"
                         class="search-input"
-                        type="text"
+                        type="{{ search.type }}"
                         required
                         value=""
                         placeholder="{{ particle.placeholder|default('Your keyword...') }}"
-                        data-search-separator="{{ config.system.param_sep }}"
-                        data-search-input="{{ genesis.siteUrl() }}{{ config.plugins.simplesearch.route == '@self' ? '' : (config.plugins.simplesearch.route == '/' ? '' : config.plugins.simplesearch.route) }}/query"
+                        data-search-separator="{{ search.separator }}"
+                        data-search-input="{{ search.action }}"
                     />
                 </form>
-            {% endif  %}
+            {% elseif search %}
+                <form action="{{ search.action }}" method="{{ search.method }}"{% if search.role|default('') %} role="{{ search.role }}"{% endif %}>
+                    <input type="{{ search.type }}" name="{{ search.field }}" placeholder="{{ particle.placeholder|default('Your keyword...') }}"{% for name, value in search.attributes|default({}) %} {{ name|e('html_attr') }}="{{ value }}"{% endfor %} value=""{% if search.type == 'search' %} title="Search"{% endif %}>
+                    {% for name, value in search.hidden|default({}) %}
+                    <input type="hidden" name="{{ name }}" value="{{ value }}">
+                    {% endfor %}
+                </form>
+            {% endif %}
         </div>
 
     </div>
@@ -35,11 +35,12 @@
 
 {% block javascript_footer %}
     {% do genesis.load('lightcase.init') %}
-    {% if genesis.platform.name == "grav" %}
+    {% set search = genesis.platform.searchForm() %}
+    {% if search.client|default('') == 'simplesearch' %}
         <script>
-            {% set min_chars = config.plugins.simplesearch.min_query_length|default('3') %}
+            {% set min_chars = search.min_length %}
             function validateSearch(event) {
-                var input = document.forms["search"]["searchfield"];
+                var input = document.forms["search"][{{ search.field|js_value }}];
                 var location = input.getAttribute('data-search-input');
                 var separator = input.getAttribute('data-search-separator');
                 if (input.value.length >= {{ min_chars|js_value }}) {

@@ -1,0 +1,10 @@
+// Text styled as a heading without being one
+//
+// The Swiper Carousel description was an <h2> (a description is not a heading: it is now a
+// <div>). Themes style it through the h2 rules, so the div takes every h2 rule of the stylesheet
+// (Bootstrap, Genesis Core and theme typography, in every context and media query).
+// div:where(...) has the specificity of h2 (0,0,1): the cascade is the same as for the h2.
+// Imported by every stylesheet (through the mixins); a rule with only @extend outputs nothing.
+div:where(.g-swipercarousel-item-desc) {
+	@extend h2 !optional;
+}

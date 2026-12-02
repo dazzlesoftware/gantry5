@@ -59,7 +59,8 @@ final class SwipercarouselOutputTest extends ContentParticleOutputTestCase
         self::assertSame('Two', $second->getAttribute('alt'), 'Alt is the title without markup.');
 
         self::assertSame(['One', 'Two'], self::texts($out, '//h1[@class="g-swipercarousel-item-title"]'));
-        self::assertSame(['First slide', 'Text only'], self::texts($out, '//h2[@class="g-swipercarousel-item-desc"]'));
+        self::assertSame(['First slide', 'Text only'], self::texts($out, '//div[@class="g-swipercarousel-item-desc"]'));
+        self::assertSame(0, $out->count('//h2[contains(@class, "g-swipercarousel-item-desc")]'), 'The description is not a heading.');
         $button = $out->one('(//div[@class="g-swipercarousel-item-link"])[1]/a');
         self::assertSame('https://example.com/1', $button->getAttribute('href'));
         self::assertSame('_blank', $button->getAttribute('target'));
@@ -132,7 +133,7 @@ final class SwipercarouselOutputTest extends ContentParticleOutputTestCase
         $raw = $this->renderParticle('swipercarousel', ['nav' => 'enable', 'prevText' => '<b class="p">P</b>', 'title' => '<em class="t">T</em>', 'items' => [['title' => '<b class="it">I</b>', 'desc' => '<q class="d">D</q>', 'link' => '/x', 'linktext' => '<span class="l">L</span>']]]);
         self::assertRawHtmlField($raw, '//h2/em[@class="t"]');
         self::assertRawHtmlField($raw, '//h1/b[@class="it"]', 'Slide title accepts HTML by design.');
-        self::assertRawHtmlField($raw, '//h2[@class="g-swipercarousel-item-desc"]/q[@class="d"]', 'Description (textarea) is HTML.');
+        self::assertRawHtmlField($raw, '//div[@class="g-swipercarousel-item-desc"]/q[@class="d"]', 'Description (textarea) is HTML.');
         self::assertRawHtmlField($raw, '//a/span[@class="l"]', 'Link text accepts HTML by design.');
         self::assertRawHtmlField($raw, '//button/b[@class="p"]', 'Arrow texts accept HTML (icons) by design.');
     }
@@ -159,8 +160,9 @@ final class SwipercarouselOutputTest extends ContentParticleOutputTestCase
         self::assertSame(['Tom & Jerry', 'CMS Title 2'], self::texts($out, '//h1'));
         self::assertSame('Tom & Jerry', $out->attr('(//img)[1]', 'alt'), 'HTML-safe CMS titles are not escaped twice in alt.');
         self::assertSame('/images/cms-1.jpg', $out->attr('(//img)[1]', 'src'));
-        // The excerpt is HTML (<p>) printed inside <h2 class="g-swipercarousel-item-desc">: parsers move the paragraph out of the heading. Known, not changed (theme CSS styles the h2).
+        // The excerpt is HTML (<p>): it stays inside the description (a <div>, no longer an <h2> the parser closes).
         self::assertStringContainsString('CMS excerpt 1', $out->text('(//div[@class="g-swipercarousel-item-content"])[1]'));
+        self::assertStringContainsString('CMS excerpt 1', $out->text('(//div[@class="g-swipercarousel-item-desc"])[1]'));
         self::assertSame('Discover', $out->text('(//div[@class="g-swipercarousel-item-link"])[1]/a'));
         self::assertSame('/posts/cms-1', $out->attr('(//div[@class="g-swipercarousel-item-link"])[1]/a', 'href'));
         self::assertQuery($provider, ['limit' => 2]);

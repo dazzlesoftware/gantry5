@@ -22,10 +22,10 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 324,
+    "totalFiles": 326,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 298,
+      "first_party_source": 300,
       "generated_bundle": 4,
       "platform_owned_integration": 3,
       "third_party_vendored": 14
@@ -37,12 +37,12 @@
       "platform_integration": 3,
       "recovered_theme": 33,
       "shared_browser_asset": 84,
-      "test": 102
+      "test": 104
     },
     "activeReferencedFiles": 233,
-    "unreferencedFiles": 91,
+    "unreferencedFiles": 93,
     "commonjsFiles": 10,
-    "esModuleFiles": 199,
+    "esModuleFiles": 201,
     "varFiles": 18,
     "legacyBrowserApiFiles": 5,
     "inlineCodeGenerationFiles": 0,
@@ -341,9 +341,9 @@
         "tests/js/README.md",
         "tests/js/frontend/swiper.test.js"
       ],
-      "bytes": 27172,
-      "lines": 697,
-      "sha256": "d3356dbf7fa06ab3f62655a5cc15a09a42e3b8a9e96ae6e7780a37c9ca37261a",
+      "bytes": 27316,
+      "lines": 698,
+      "sha256": "676fe024e922fdbba4dc3414a1161cbaa9cb8a4e520f1629cefa77b8cf67660a",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -3619,9 +3619,9 @@
         "themes/vortex/common/particles/swiper.html.twig",
         "themes/vortex/common/particles/testimonials.html.twig"
       ],
-      "bytes": 235160,
+      "bytes": 235273,
       "lines": 6084,
-      "sha256": "8fa4e9fdcbb57efc58638b63da1bedf423c1f624a17b2de0847ea35c3732280e",
+      "sha256": "50a9ed82ed8ec5d678aa23337d766bb14a876358d44df630de73f03ed82ff9bf",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -3950,16 +3950,17 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 4,
+      "activeReferenceCount": 5,
       "consumers": [
-        "tests/integration/Particles/ThemeParticleMarkupTest.php",
+        "tests/integration/Particles/MultipleInstanceThemeParticlesTest.php",
+        "tests/js/frontend/theme-instances.test.js",
         "tests/php83/ThemeJavaScriptConsolidationTest.php",
         "themes/apogee/common/particles/verticalmenu.html.twig",
         "themes/lilium/common/particles/verticalmenu.html.twig"
       ],
-      "bytes": 4961,
+      "bytes": 4973,
       "lines": 119,
-      "sha256": "df1e794c98b0b31a0934a57c7ca396a99adf63a130ff413d3e16022dbe0ed103",
+      "sha256": "969904c1804f302e5fb81bfd5d6becc5348fb712a69fb93054c3f553a5336108",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -3975,7 +3976,8 @@
           "allText",
           "breadcrumbLabel",
           "menu",
-          "submenu"
+          "submenu",
+          "vertical-menu"
         ],
         "storageKeys": []
       }
@@ -12838,9 +12840,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 22299,
-      "lines": 389,
-      "sha256": "2eab238ddf57621961198d9182fbae78492e6c0b165aa300b074e230d3d2d190",
+      "bytes": 22779,
+      "lines": 395,
+      "sha256": "b192e560b88563b64d13cb2557605e673a94c3abf2231711f141e7b89949e106",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -12899,6 +12901,64 @@
       }
     },
     {
+      "path": "tests/js/frontend/theme-contenttabs.test.js",
+      "area": "test",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 0,
+      "consumers": [],
+      "bytes": 4835,
+      "lines": 94,
+      "sha256": "90e10c528f14e6d1136ab66bce547a80d7b7547a696d2cf0eda0792963bdda9e",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [],
+        "dataAttributes": [],
+        "storageKeys": []
+      }
+    },
+    {
+      "path": "tests/js/frontend/theme-instances.test.js",
+      "area": "test",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 0,
+      "consumers": [],
+      "bytes": 5219,
+      "lines": 105,
+      "sha256": "14e4e034ec184793a056d4a5ec05824277348b322334ab6d3b5bbfd000fa051a",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [
+          "DOMContentLoaded"
+        ],
+        "dataAttributes": [
+          "all-text",
+          "menu",
+          "slidingmenu-open",
+          "submenu",
+          "vertical-menu"
+        ],
+        "storageKeys": []
+      }
+    },
+    {
       "path": "tests/js/frontend/totop/index.test.js",
       "area": "test",
       "classification": "first_party_source",
@@ -12932,7 +12992,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 76,
+      "activeReferenceCount": 78,
       "consumers": [
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
@@ -13009,6 +13069,8 @@
         "tests/js/frontend/menu/index.test.js",
         "tests/js/frontend/offcanvas/index.test.js",
         "tests/js/frontend/swiper.test.js",
+        "tests/js/frontend/theme-contenttabs.test.js",
+        "tests/js/frontend/theme-instances.test.js",
         "tests/js/frontend/totop/index.test.js"
       ],
       "bytes": 4474,
@@ -13758,14 +13820,15 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 2,
+      "activeReferenceCount": 3,
       "consumers": [
-        "tests/integration/Particles/ThemeParticleMarkupTest.php",
+        "tests/integration/Particles/MultipleInstanceThemeParticlesTest.php",
+        "tests/js/frontend/theme-instances.test.js",
         "themes/kovana/common/particles/slidingmenu.html.twig"
       ],
-      "bytes": 1016,
-      "lines": 23,
-      "sha256": "6ac047045b67e394ccd5ab597e171639e4647ea92246ca536ba958e2126af286",
+      "bytes": 1551,
+      "lines": 39,
+      "sha256": "395cc017738a2e0c2669c7adc81fe6a19cfb9c62c14b189cf7feb9515f44299e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13775,7 +13838,9 @@
         "inlineCodeGeneration": false,
         "globals": [],
         "customEvents": [],
-        "dataAttributes": [],
+        "dataAttributes": [
+          "slidingmenu-open"
+        ],
         "storageKeys": []
       }
     },

@@ -68,6 +68,29 @@ class Platform extends BasePlatform
     }
 
     /**
+     * The site search: the SimpleSearch plugin, opened by a script (route/query + separator + keywords).
+     *
+     * @return array{action: string, method: string, field: string, type: string, client: string, separator: string, min_length: mixed}
+     */
+    public function searchForm(): ?array
+    {
+        $config = Grav::instance()['config'];
+        $route = (string) $config->get('plugins.simplesearch.route');
+        $minLength = $config->get('plugins.simplesearch.min_query_length');
+
+        return [
+            'action' => Document::siteUrl() . ($route === '@self' || $route === '/' ? '' : $route) . '/query',
+            'method' => 'get',
+            'field' => 'searchfield',
+            'type' => 'text',
+            'client' => 'simplesearch',
+            'separator' => (string) $config->get('system.param_sep'),
+            // Twig default('3'): null, '' and false fall back.
+            'min_length' => \in_array($minLength, [null, '', false, []], true) ? '3' : $minLength,
+        ];
+    }
+
+    /**
      * @return string
      */
     public function getCachePath(): string
