@@ -124,7 +124,8 @@ result of every scan is attached to the test (`axe-frontend.json` / `axe-admin.j
 
 ## Visual baselines
 
-Screenshots live in `specs/__screenshots__/<project>/<page>.png` and are compared with
+Screenshots live in `specs/__screenshots__/<os>/<project>/<page>.png` (`win32`, `linux`: rendering
+differs between operating systems) and are compared with
 `maxDiffPixelRatio: 0.01`, animations disabled, autoplaying Swiper carousels masked.
 
 - A normal run **fails** when a baseline is missing (nothing is accepted silently).
@@ -134,19 +135,19 @@ Screenshots live in `specs/__screenshots__/<project>/<page>.png` and are compare
   time (Windows 11, Playwright 1.65.1). Review them before trusting them; regenerate deliberately
   (delete the files, run with `--update-baselines`, review the images) when the design changes on purpose.
 - Rendering differs between operating systems; baselines are only comparable on the OS they were made on.
+- Linux baselines (CI) can be made on Windows or macOS with `bin/e2e-linux-baselines` (Playwright's
+  Linux image on the environments' Docker network; start the environments with `bin/e2e --only-env`).
 
-## Known Genesis issues found by the suite (not fixed, tolerated or worked around)
+## Known issues found by the suite
 
-- Accessibility: the logo particle renders `title="" aria-label=""` when the logo text is empty (link
-  without a name), Argon's default social links are icon-only without a name, Argon contenttabs uses an
-  invalid tablist structure, several Genesis admin ARIA / contrast issues. All listed in the a11y baseline.
-- Outlines: the card inserted right after "Create outline" has no Duplicate button until the page is
-  reloaded (`genesis.outlines` is a container *factory*, so the template sees a collection loaded before
-  the new outline existed). The test reloads the list before duplicating.
-- Particle settings in the layout manager: editing a field does not switch its override toggle on; the
-  value is silently not saved unless the toggle is enabled (the test enables it as a user must).
-- Joomla Web Services: `POST /api/index.php/v1/menus/site/items` answers 500 for article menu items in
-  this setup (also with the Genesis plugin disabled), so provisioning uses the Menu table instead.
+The Genesis defects this suite found are fixed (CHANGELOG): the logo link without a name, the outline
+card without a Duplicate button until reload, the override toggle not switched on when an inherited
+value is edited, every Joomla page answering 500 (`ThemeList::reset()`), the particle defaults page
+taking two minutes in Firefox, the frontend accessibility issues (social link names, Content Tabs
+roles, Swiper bullets, Argon contrast). Still tolerated (`support/a11y-baseline.ts`): the admin colour
+contrast and accessible-name/visible-text issues. Not a Genesis issue: Joomla Web Services
+`POST /api/index.php/v1/menus/site/items` answers 500 for article menu items in this setup (also with
+the Genesis plugin disabled), so provisioning uses the Menu table instead.
 
 ## Artifacts (git-ignored: `tests/e2e/artifacts/`)
 

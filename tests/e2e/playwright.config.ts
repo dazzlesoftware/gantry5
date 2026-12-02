@@ -53,7 +53,8 @@ for (const platform of platforms) {
 export default defineConfig({
   testDir: './specs',
   outputDir: `./artifacts/test-results${phase}`,
-  snapshotPathTemplate: '{testDir}/__screenshots__/{projectName}/{arg}{ext}',
+  // Rendering differs between operating systems: one set of baselines per OS (win32, linux).
+  snapshotPathTemplate: '{testDir}/__screenshots__/{platform}/{projectName}/{arg}{ext}',
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: 0,
