@@ -110,18 +110,21 @@ final class PlatformTest extends IntegrationTestCase
         new \Genesis\Framework\Document();
 
         try {
-            self::assertTrue($this->genesis->load('mootools'));
-            self::assertSame([], $this->genesis->scripts());
+            // A framework is only registered as assets when the platform finalizes the page.
+            self::assertTrue($this->genesis->load('lightcase'));
+            self::assertSame([], $this->genesis->scripts('footer'));
+            self::assertSame([], $this->genesis->styles());
 
             /** @var Platform $platform */
             $platform = $this->genesis['platform'];
             $platform->finalize();
 
-            self::assertSame(
-                ['<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mootools/1.5.2/mootools-core-compat.min.js"></script>'],
-                $this->genesis->scripts()
-            );
-            self::assertSame([], $this->genesis->styles());
+            $scripts = $this->genesis->scripts('footer');
+            self::assertCount(1, $scripts);
+            self::assertMatchesRegularExpression('#<script type="text/javascript" src="[^"]*/js/lightcase\.js"></script>#', $scripts[0]);
+            $styles = $this->genesis->styles();
+            self::assertCount(1, $styles);
+            self::assertStringContainsString('/css/lightcase.css', $styles[0]);
         } finally {
             new \Genesis\Framework\Document();
         }

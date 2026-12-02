@@ -17,13 +17,6 @@ fails for any shared blueprint with a platform field type.
 implicitly nullable parameter, deprecated since PHP 8.4. Reported as *incomplete*
 by `SharedClassesLoadTest` on PHP 8.4 and 8.5. Fix: update or replace the library.
 
-## Page settings without an admin form
-
-The administration loads the Lucide, Tabler and Font Awesome icon fonts according to
-`page.lucide.enable`, `page.tabler.enable` and `page.fontawesome.version`, but no
-blueprint defines these settings, so they can only be changed by editing the outline
-YAML. (Reading them no longer fails on pages without an outline.)
-
 ## Test environments
 
 - Joomla, WordPress and Grav run in Docker for the end-to-end tests (`docker/testing`,
@@ -53,12 +46,6 @@ saved. Limits:
 - Nectarion's `particles_2` preset has test filler text in the logo's maximum height:
   `tests/integration/Particles/fixtures/presets-with-invalid-settings.txt` (may only shrink).
 - Text lengths are counted in bytes (`strlen`); no blueprint uses `minlength`/`maxlength` yet.
-## Legacy field type `checkboxes.checkboxes`
-
-Several checkboxes share one name (`name[]`); the admin save script keeps one value per name
-and posts checkboxes as 0/1, so this field cannot be saved. No blueprint uses it
-(`FieldDiscoveryTest` fails if one does); use `input.multicheckbox`.
-
 ## Outline import and export
 
 Outline export works on every platform; import works on WordPress, Grav and phpBB. Joomla has no
@@ -67,11 +54,6 @@ the Outlines page offers only Export. Imports from another platform bring the ou
 their assignments, menu settings or positions. On Grav, the old Joomla-to-Grav page conversion
 (`Importer::menus()`/`content()`) is not run by the Import page. The end-to-end tests do not cover
 import and export yet.
-
-## Remaining remote resources
-
-`HtmlDocument` still offers MooTools from cdnjs (framework atom), and `Changelog.php` reads the
-changelog from raw.githubusercontent.com.
 
 ## Admin JavaScript
 
@@ -103,7 +85,11 @@ reason for each): `#lists` (6 themes), Carmine `#feature-block`, Mosaic `#testim
   plugin disabled (Joomla issue; provisioning uses the Menu table).
 - Accessibility baseline (`tests/e2e/support/a11y-baseline.ts`): Argon's icon-only social links have
   no accessible name, the content tabs markup and Swiper bullets have ARIA issues, some theme colours
-  fail contrast, and the administration has ARIA, contrast and label/name issues.
+  fail contrast, and the administration has colour contrast issues and accessible names that do
+  not include the visible text (baselined rule-wide; the known cases are fixed). The popover trigger
+  ARIA, header list, outline selector label and selectize item role issues are fixed
+  (`tests/integration/Admin/AdminAccessibilityMarkupTest.php`); the modal tab links still combine
+  `role="presentation"` and `role="tab"`.
 
 ## Platform composer.lock files are not current
 

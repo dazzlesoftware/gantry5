@@ -73,6 +73,10 @@
       - Security: the Export page needs the file manager permission; Import refuses archives with more than 5000 entries, more than 64 MB uncompressed, symbolic links, no outlines or invalid YAML before writing anything, copies only allowed media types, and removes the extracted files after a failed import.
       - Theme particles (Swiper, Latest News, Slideshow, Block Content, Testimonials, Accordion, Swiper Carousel, Article/News Tabs and others: 137 in 44 themes) load CMS content through content providers instead of Joomla-only fields, so they work on every platform with any source (Joomla articles, WordPress posts, Genesis Blog, …). Particles saved with the old Joomla source keep showing the same Joomla articles; choose the source again before re-saving them.
       - Fixed `truncate_text` / `truncate_html` failing when a particle's limit setting is empty.
+      - Fixed the admin field `checkboxes.checkboxes`, which could not be saved (its value is now kept as JSON in one hidden input; the stored format is unchanged).
+      - Admin accessibility: popover menus are keyboard-operable buttons, the header menu only contains list items, the outline selector search input has a name, selected selectize items are no longer tree items, and edit-title icons are no longer hidden from screen readers.
+      - The changelog window shows a message with links to GitHub when the changelog cannot be downloaded.
+      - Removed the unused MooTools framework (loaded from cdnjs): `Document::addFramework('mootools…')` now returns false.
       - Fixed the WordPress admin Install page failing (its installer had no `loadExtension()`), and the Export page failing on WordPress (which exports widget positions only; it now answers 403).
       - Fixed new, duplicated and renamed outline cards missing their Duplicate button until the page was reloaded.
       - Fixed assignment labels: clicking the label of an unassigned item did nothing (its input is disabled until assigned); items that cannot be assigned are left alone.
