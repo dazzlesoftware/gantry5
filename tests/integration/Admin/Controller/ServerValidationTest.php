@@ -349,6 +349,136 @@ final class ServerValidationTest extends IntegrationTestCase
         $this->assertRejected('POST', 'configurations/default/layout/particles/section/validate', ['particles' => ['section' => ['boxed' => '7']]], 'Layout', 'section');
     }
 
+    // Layout structure (Layout::save()) --------------------------------------------------------
+
+    /**
+     * Saving the whole layout validates the settings of every item, as their modals do.
+     *
+     * @dataProvider invalidValues
+     */
+    public function testLayoutSave(array $invalid, string $label): void
+    {
+        $json = $this->adminRequest('POST', 'configurations/default/layout', ['layout' => json_encode([self::layoutSection(self::VALID)]), 'preset' => '{"name":"test"}'], 'json');
+        self::assertSame(200, $json->getStatusCode());
+        self::assertSame('My Title', Yaml::parseFile("{$this->config}/default/layout.yaml")['content']['check-1']['attributes']['title'] ?? null);
+        unlink("{$this->config}/default/layout.yaml");
+
+        $this->nextRequest();
+        $this->assertRejected('POST', 'configurations/default/layout', ['layout' => json_encode([self::layoutSection($invalid + self::VALID)]), 'preset' => '{"name":"test"}'], $label, 'particle "My Check" (check-1)');
+        self::assertFileDoesNotExist("{$this->config}/default/layout.yaml", 'Nothing is saved.');
+    }
+
+    public function testLayoutSaveValidatesSectionsBlocksAndFallsBackToTheParticleDefaults(): void
+    {
+        // Fields the item does not set are the particle defaults (the required title too).
+        $response = $this->adminRequest('POST', 'configurations/default/layout', ['layout' => json_encode([self::layoutSection(['count' => '2'])]), 'preset' => '{"name":"test"}'], 'json');
+        self::assertSame(200, $response->getStatusCode());
+
+        foreach ([
+            [self::layoutSection(self::VALID, ['boxed' => '7']), 'Layout', 'section "Saved"'],
+            [self::layoutSection(self::VALID, [], ['id' => "two\nlines"]), 'CSS ID', 'the block "block-check-1"'],
+        ] as [$section, $label, $context]) {
+            @unlink("{$this->config}/default/layout.yaml");
+            $this->nextRequest();
+            $this->assertRejected('POST', 'configurations/default/layout', ['layout' => json_encode([$section]), 'preset' => '{"name":"test"}'], $label, $context);
+            self::assertFileDoesNotExist("{$this->config}/default/layout.yaml", 'Nothing is saved.');
+        }
+
+        // Every invalid item is reported (one line each).
+        $this->nextRequest();
+        $second = self::layoutSection(['mode' => 'z'] + self::VALID);
+        $second['id'] = 'second';
+        $second['children'][0]['id'] = 'grid-second';
+        $second['children'][0]['children'][0]['id'] = 'block-check-2';
+        $second['children'][0]['children'][0]['children'][0]['id'] = 'check-2';
+        $e = $this->assertAdminError(400, 'POST', 'configurations/default/layout', ['layout' => json_encode([self::layoutSection(['count' => '0']), $second]), 'preset' => '{"name":"test"}'], 'json');
+        self::assertSame(
+            "Invalid settings for particle \"My Check\" (check-1): Invalid input in field: \"Count\"\nInvalid settings for particle \"My Check\" (check-2): Invalid input in field: \"Mode\"",
+            $e->getMessage()
+        );
+        self::assertFileDoesNotExist("{$this->config}/default/layout.yaml", 'Nothing is saved.');
+
+        // Particles that are not installed have no blueprint: their settings are kept.
+        $this->nextRequest();
+        $section = self::layoutSection(self::VALID);
+        $section['children'][0]['children'][0]['children'][0]['subtype'] = 'not-installed';
+        $section['children'][0]['children'][0]['children'][0]['attributes'] = ['count' => 'many'];
+        $response = $this->adminRequest('POST', 'configurations/default/layout', ['layout' => json_encode([$section]), 'preset' => '{"name":"test"}'], 'json');
+        self::assertSame(200, $response->getStatusCode());
+    }
+
+    /**
+     * Settings a layout item inherits from another outline are that outline's: not checked again.
+     */
+    public function testLayoutSaveDoesNotValidateInheritedSettings(): void
+    {
+        $section = self::layoutSection(['count' => 'many']);
+        $section['children'][0]['children'][0]['children'][0]['inherit'] = ['outline' => 'default', 'include' => ['attributes'], 'particle' => 'check-1'];
+        $response = $this->adminRequest('POST', 'configurations/blog/layout', ['layout' => json_encode([$section]), 'preset' => '{"name":"test"}'], 'json');
+        self::assertSame(200, $response->getStatusCode());
+
+        $this->nextRequest('blog');
+        unset($section['children'][0]['children'][0]['children'][0]['inherit']);
+        $this->assertRejected('POST', 'configurations/blog/layout', ['layout' => json_encode([$section]), 'preset' => '{"name":"test"}'], 'Count');
+    }
+
+    /**
+     * A layout section with one block holding the test particle "check-1".
+     *
+     * @param array<string, mixed> $attributes
+     * @param array<string, mixed> $section
+     * @param array<string, mixed> $block
+     * @return array<string, mixed>
+     */
+    private static function layoutSection(array $attributes, array $section = [], array $block = []): array
+    {
+        $particle = ['id' => 'check-1', 'type' => 'particle', 'subtype' => 'check', 'title' => 'My Check', 'attributes' => $attributes + ['enabled' => 1]];
+
+        return ['id' => 'saved', 'type' => 'section', 'subtype' => 'section', 'title' => 'Saved', 'attributes' => (object) $section, 'children' => [
+            ['id' => 'grid-saved', 'type' => 'grid', 'subtype' => false, 'attributes' => new \stdClass(), 'children' => [
+                ['id' => 'block-check-1', 'type' => 'block', 'subtype' => false, 'attributes' => $block + ['size' => 100], 'children' => [$particle]],
+            ]],
+        ]];
+    }
+
+    // Menu structure (Menu::save()) ------------------------------------------------------------
+
+    /**
+     * Saving the whole menu validates the settings and every item, as their modals do.
+     */
+    public function testMenuSave(): void
+    {
+        $file = "{$this->config}/menu/mainmenu.yaml";
+        $particle = ['type' => 'particle', 'particle' => 'check', 'title' => 'Checked', 'options' => ['particle' => self::VALID, 'block' => ['class' => 'x']]];
+        $post = static fn (array $items, array $settings = ['title' => 'Primary']): array => [
+            'items' => json_encode($items), 'ordering' => json_encode(['' => [['home', 'about', 'contact']]]), 'settings' => json_encode($settings),
+        ];
+
+        // An item posted with only some fields keeps the title the menu gives it.
+        $json = $this->adminJson('POST', 'menu/mainmenu', $post(['about' => ['title' => 'About', 'width' => '20rem'], 'contact' => ['enabled' => false], 'about/check-1' => $particle]));
+        self::assertTrue($json['success']);
+        self::assertSame('20rem', Yaml::parseFile($file)['items']['about']['width']);
+        unlink($file);
+
+        foreach ([
+            [['about' => ['title' => 'About', 'width' => 'wide']], 'Dropdown Width', 'menu item "About"'],
+            [['about' => ['title' => 'About', 'target' => '_top']], 'Link Target', 'menu item "About"'],
+            [['about' => ['title' => 'About', 'type' => 'bogus']], 'Menu Item Type', 'menu item "About"'],
+            [['about' => ['title' => '']], 'Menu Title', 'menu item "about"'],
+            [['about/check-1' => ['options' => ['particle' => ['count' => '11'] + self::VALID]] + $particle], 'Count', 'particle "Checked" (about/check-1)'],
+            [['about/check-1' => ['options' => ['particle' => ['title' => ''] + self::VALID]] + $particle], 'Title', 'particle "Checked" (about/check-1)'],
+            [['about/check-1' => ['options' => ['particle' => self::VALID, 'block' => ['class' => "two\nlines"]]] + $particle], 'CSS Classes', 'the block of "about/check-1"'],
+        ] as [$items, $label, $context]) {
+            $this->nextRequest();
+            $this->assertRejected('POST', 'menu/mainmenu', $post($items), $label, $context);
+            self::assertFileDoesNotExist($file, 'Nothing is saved.');
+        }
+
+        $this->nextRequest();
+        $this->assertRejected('POST', 'menu/mainmenu', $post([], ['title' => "two\nlines"]), 'Title', 'the menu');
+        self::assertFileDoesNotExist($file, 'Nothing is saved.');
+    }
+
     // Menu (Menu::validateParticle(), Menu::validate(), Menu::validateitem()) -----------------
 
     /**

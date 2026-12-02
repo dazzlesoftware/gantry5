@@ -144,6 +144,9 @@ class Layout extends HtmlController
         $layout = new LayoutObject($outline, $layout, $preset);
         $layout->init(false, false);
 
+        // Validate every item first: nothing is saved when a value is invalid.
+        $this->validateLayout($layout);
+
         /** @var Outlines $outlines */
         $outlines = $this->container['outlines'];
 
@@ -512,6 +515,96 @@ class Layout extends HtmlController
         }
 
         return new JsonResponse(['data' => $data->toArray()]);
+    }
+
+    /**
+     * Validates the settings of every item of a layout (Layout::save()) as their settings
+     * modals do (Layout::validate()): particles and atoms against the blueprint of the particle
+     * (fields the item does not set fall back to the particle defaults), sections, containers and
+     * offcanvas against their layout blueprint, blocks against the block blueprint.
+     *
+     * Settings an item inherits from another outline are that outline's: they are not checked
+     * here. Particles that are not installed have no blueprint: their settings are kept as they are.
+     *
+     * @param LayoutObject $layout
+     * @throws \RuntimeException with code 400 when a value is invalid
+     */
+    protected function validateLayout(LayoutObject $layout): void
+    {
+        $particles = $this->container['particles'];
+        $installed = $particles->all();
+        $blueprints = [];
+
+        // Every invalid item is reported, not only the first one.
+        $errors = [];
+        $first = null;
+        $check = static function (BlueprintForm $blueprint, array $data, array $fallback, string $context) use (&$errors, &$first): void {
+            try {
+                Validator::validate($blueprint, $data, $fallback, $context);
+            } catch (\RuntimeException $e) {
+                if ($e->getCode() !== 400) {
+                    throw $e;
+                }
+                $errors[] = $e->getMessage();
+                $first ??= $e;
+            }
+        };
+
+        foreach ($layout->references() as $id => $item) {
+            if (!is_object($item) || !isset($item->type) || !is_string($item->type)) {
+                continue;
+            }
+
+            $type = $item->type;
+            $include = isset($item->inherit->outline, $item->inherit->include) && $item->inherit->outline
+                ? (array) $item->inherit->include
+                : [];
+            $attributes = isset($item->attributes) ? json_decode((string) json_encode($item->attributes), true) : [];
+            $attributes = is_array($attributes) ? $attributes : [];
+
+            if ($layout->isLayoutType($type)) {
+                if ($type === 'block') {
+                    // As Layout::validate(): empty block settings are not set.
+                    $attributes = array_filter($attributes, static fn ($value): bool => $value !== '');
+                }
+                $file = "genesis-admin://blueprints/layout/{$type}.yaml";
+                if (in_array('attributes', $include, true) || !$attributes || !file_exists($file)) {
+                    // Wrappers and grids have no settings form.
+                    continue;
+                }
+                $blueprints[$type] ??= BlueprintForm::instance("layout/{$type}.yaml", 'genesis-admin://blueprints');
+                $context = $type === 'block' ? sprintf('the block "%s"', $id) : sprintf('%s "%s"', $type, $item->title ?? $id);
+                $check($blueprints[$type], $attributes, [], $context);
+
+                continue;
+            }
+
+            $name = !empty($item->subtype) && is_string($item->subtype) ? $item->subtype : $type;
+            if (!isset($installed[$name]) || in_array('attributes', $include, true)) {
+                continue;
+            }
+            $blueprint = $particles->getBlueprintForm($name);
+            $check(
+                $blueprint,
+                $attributes,
+                (array) $this->container['config']->get("particles.{$name}"),
+                sprintf('%s "%s" (%s)', $type === 'atom' ? 'atom' : 'particle', $item->title ?? ($blueprint->get('name') ?: $name), $id)
+            );
+
+            // A block posted with the particle (older layouts).
+            $block = isset($item->block) ? json_decode((string) json_encode($item->block), true) : null;
+            if (is_array($block) && !in_array('block', $include, true)) {
+                $block = array_filter($block, static fn ($value): bool => $value !== '');
+                if ($block) {
+                    $blueprints['block'] ??= BlueprintForm::instance('layout/block.yaml', 'genesis-admin://blueprints');
+                    $check($blueprints['block'], $block, [], sprintf('the block of "%s"', $id));
+                }
+            }
+        }
+
+        if ($errors) {
+            throw new \RuntimeException(implode("\n", array_unique($errors)), 400, $first);
+        }
     }
 
     /**

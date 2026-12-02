@@ -178,6 +178,10 @@ class Menu extends HtmlController
         }
 
         $data = $this->build($this->request->post);
+        if ($data) {
+            // Validate the settings and every item first: nothing is saved when a value is invalid.
+            $this->validateMenu($resource, $data);
+        }
 
         // Fire save event.
         $event = new MenuEvent();
@@ -538,6 +542,90 @@ class Menu extends HtmlController
         $html = $this->render('@genesis-admin/menu/item.html.twig', $this->params);
 
         return new JsonResponse(['path' => implode('/', $path), 'item' => $data->toArray(), 'html' => $html]);
+    }
+
+    /**
+     * Validates a menu structure (Menu::save()) as the settings and item modals do
+     * (Menu::validate(), validateitem() and validateParticle()): the menu settings against the
+     * menu blueprint, every item against the menu item blueprint, and the particles of the menu
+     * against the blueprint of the particle (fields the item does not set fall back to the
+     * particle defaults) and the block blueprint.
+     *
+     * The items keep the values the menu already has (an item posted with only "enabled" keeps
+     * its title), and the type the menu gives an item (a CMS type such as Joomla's "component",
+     * which the form does not offer) is not checked against the options of the form.
+     *
+     * @param AbstractMenu $resource
+     * @param Config $data
+     * @throws \RuntimeException with code 400 when a value is invalid
+     */
+    protected function validateMenu(AbstractMenu $resource, Config $data): void
+    {
+        $settings = $data->get('settings');
+        if (is_array($settings) && $settings) {
+            Validator::validate($this->loadBlueprints('menu'), ['settings' => $settings], [], 'the menu');
+        }
+
+        $items = $data->get('items');
+        if ($items === null) {
+            return;
+        }
+        if (!is_array($items)) {
+            throw new \RuntimeException('Invalid menu structure', 400);
+        }
+
+        $blueprint = $this->loadBlueprints('menuitem');
+        $particles = $this->container['particles'];
+        $installed = $particles->all();
+        foreach ($items as $path => $item) {
+            $path = (string) $path;
+            if (!is_array($item)) {
+                throw new \RuntimeException(sprintf('Invalid menu item "%s"', $path), 400);
+            }
+
+            $current = $resource->get($path);
+            $title = isset($item['title']) && is_scalar($item['title']) ? (string) $item['title'] : (string) ($current->title ?? '');
+            $values = $item;
+            if (!isset($values['title']) && $current && isset($current->title)) {
+                $values['title'] = (string) $current->title;
+            }
+
+            $particle = ($item['type'] ?? null) === 'particle';
+            if ($particle || ($current && isset($item['type']) && $item['type'] === $current->type)) {
+                // The type of a particle, or the type the menu gives the item.
+                unset($values['type']);
+            }
+            if ($particle) {
+                unset($values['options']);
+            }
+
+            Validator::validate($blueprint, ['items' => ['item' => $values]], [], sprintf('menu item "%s"', $title !== '' ? $title : $path), 'items');
+
+            if (!$particle) {
+                continue;
+            }
+
+            $name = isset($item['particle']) && is_string($item['particle']) ? $item['particle'] : '';
+            $options = isset($item['options']) && is_array($item['options']) ? $item['options'] : [];
+            if (isset($installed[$name]) && isset($options['particle'])) {
+                if (!is_array($options['particle'])) {
+                    throw new \RuntimeException(sprintf('Invalid settings for menu item "%s"', $title !== '' ? $title : $path), 400);
+                }
+                $particleBlueprint = $particles->getBlueprintForm($name);
+                Validator::validate(
+                    $particleBlueprint,
+                    $options['particle'],
+                    (array) $this->container['config']->get("particles.{$name}"),
+                    sprintf('particle "%s" (%s)', $title !== '' ? $title : ($particleBlueprint->get('name') ?: $name), $path)
+                );
+            }
+            if (isset($options['block']) && is_array($options['block'])) {
+                $block = array_filter($options['block'], static fn ($value): bool => $value !== '');
+                if ($block) {
+                    Validator::validate(BlueprintForm::instance('menu/block.yaml', 'genesis-admin://blueprints'), $block, [], sprintf('the block of "%s"', $path));
+                }
+            }
+        }
     }
 
     /**
