@@ -449,7 +449,9 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
      */
     public function getBase(): ?Item
     {
-        return $this->offsetGet($this->base);
+        // No item (e.g. no active menu item on the page): not the root item, whose key is ''
+        // (null array offsets are deprecated in PHP 8.5).
+        return $this->base !== null ? $this->offsetGet($this->base) : null;
     }
 
     /**
@@ -457,7 +459,7 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
      */
     public function getDefault(): ?Item
     {
-        return $this->offsetGet($this->default);
+        return $this->default !== null ? $this->offsetGet($this->default) : null;
     }
 
     /**
@@ -465,7 +467,7 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
      */
     public function getActive(): ?Item
     {
-        return $this->offsetGet($this->active);
+        return $this->active !== null ? $this->offsetGet($this->active) : null;
     }
 
     /**

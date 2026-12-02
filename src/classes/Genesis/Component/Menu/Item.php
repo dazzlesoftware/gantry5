@@ -474,10 +474,15 @@ class Item implements \ArrayAccess, \Iterator, \Serializable, \Countable, \JsonS
             }
 
             if ($children) {
-                // Add leftover children to the ordered list and to the first group.
-                $ordered += $children;
+                // Add leftover children to the first group.
                 $this->groups[0] += $children;
                 $this->items['columns_count'][0] = count($this->groups[0]);
+
+                // Children in the order of the groups: groups() slices them by the column counts.
+                $ordered = [];
+                foreach ($this->groups as $group) {
+                    $ordered += $group;
+                }
             }
 
             // Reorder children by their groups.

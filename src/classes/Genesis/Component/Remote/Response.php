@@ -116,7 +116,8 @@ class Response
     {
         static $filesize = null;
 
-        $isCurlResource = is_resource($args[0]) && get_resource_type($args[0]) === 'curl';
+        // cURL handles are CurlHandle objects since PHP 8.0 (no longer "curl" resources).
+        $isCurlResource = $args[0] instanceof \CurlHandle;
 
         $notification_code = !$isCurlResource ? $args[0] : false;
         $bytes_transferred = $isCurlResource ? $args[2] : $args[4];
@@ -176,7 +177,7 @@ class Response
         list($uri, $options, $callback) = $args;
 
         if ($callback) {
-            $options['fopen']['notification'] = ['self', 'progress'];
+            $options['fopen']['notification'] = [self::class, 'progress'];
         }
 
         $stream  = stream_context_create(['http' => $options['fopen']], $options['fopen']);
@@ -208,7 +209,7 @@ class Response
                 $ch,
                 [
                     CURLOPT_NOPROGRESS       => false,
-                    CURLOPT_PROGRESSFUNCTION => ['self', 'progress']
+                    CURLOPT_PROGRESSFUNCTION => [self::class, 'progress']
                 ]
             );
         }

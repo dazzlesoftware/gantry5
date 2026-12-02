@@ -37,6 +37,12 @@ class Response
     /** @var array */
     protected array $responseCodes = [
         200 => 'OK',
+        // Redirects (RedirectResponse): without them a redirect was sent as "500 Internal Server Error".
+        301 => 'Moved Permanently',
+        302 => 'Found',
+        303 => 'See Other',
+        307 => 'Temporary Redirect',
+        308 => 'Permanent Redirect',
         400 => 'Bad Request',
         401 => 'Unauthorized',
         403 => 'Forbidden',

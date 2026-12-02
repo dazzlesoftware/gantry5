@@ -380,7 +380,8 @@ class OutlineCollection extends Collection
 
         $list = [];
         foreach ($index['inherit'] as $name => $inherited) {
-            if (!$id || array_intersect_key((array) $id, $inherited[$id])) {
+            // $inherited: element id in this outline => id of the element it inherits.
+            if (!$id || array_intersect_key(array_flip((array) $id), (array) $inherited)) {
                 $list[$name] = isset($this->items[$name]) ? $this->items[$name] : $name;
             }
         }

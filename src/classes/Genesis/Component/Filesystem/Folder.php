@@ -108,7 +108,8 @@ abstract class Folder
      */
     public static function shift(?string &$path): ?string
     {
-        $parts = explode('/', trim($path, '/'), 2);
+        // The path is null after its last part was shifted.
+        $parts = explode('/', trim((string) $path, '/'), 2);
         $result = array_shift($parts);
         $path = array_shift($parts);
 
