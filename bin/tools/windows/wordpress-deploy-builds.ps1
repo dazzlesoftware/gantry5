@@ -57,32 +57,49 @@ if (
     throw 'Resolved plugin or theme directory is outside the requested wp-content directory.'
 }
 
-Write-Host "Removing old Genesis plugin: $genesisPlugin"
-if (Test-Path -LiteralPath $genesisPlugin) {
-    Remove-Item -LiteralPath $genesisPlugin -Recurse -Force
+# WordPress maintenance mode while the plugin and themes are replaced: a request served while the
+# active theme's folder is missing makes WordPress switch the site to a default theme. With a
+# .maintenance file in the WordPress root, requests stop before the theme is checked.
+$wordpressRoot = Split-Path -Parent $resolvedWpContent
+$maintenance = Join-Path $wordpressRoot '.maintenance'
+$ownMaintenance = $false
+if (-not (Test-Path -LiteralPath $maintenance)) {
+    Set-Content -LiteralPath $maintenance -Value '<?php $upgrading = time();' -Encoding ascii -NoNewline
+    $ownMaintenance = $true
 }
 
-$oldThemes = @(
-    Get-ChildItem -LiteralPath $themes -Directory |
-        Where-Object { $_.Name -like 'wp_*' -or $_.Name -like 'genesis_*' }
-)
-
-Write-Host "Removing $($oldThemes.Count) old Genesis themes..."
-foreach ($theme in $oldThemes) {
-    if (-not $theme.FullName.StartsWith("$resolvedThemes\", [StringComparison]::OrdinalIgnoreCase)) {
-        throw "Refusing to remove a theme outside the theme directory: $($theme.FullName)"
+try {
+    Write-Host "Removing old Genesis plugin: $genesisPlugin"
+    if (Test-Path -LiteralPath $genesisPlugin) {
+        Remove-Item -LiteralPath $genesisPlugin -Recurse -Force
     }
 
-    Remove-Item -LiteralPath $theme.FullName -Recurse -Force
-}
+    $oldThemes = @(
+        Get-ChildItem -LiteralPath $themes -Directory |
+            Where-Object { $_.Name -like 'wp_*' -or $_.Name -like 'genesis_*' }
+    )
 
-Write-Host "Installing plugin package: $($pluginArchives[0].Name)"
-Expand-Archive -LiteralPath $pluginArchives[0].FullName -DestinationPath $plugins -Force
+    Write-Host "Removing $($oldThemes.Count) old Genesis themes..."
+    foreach ($theme in $oldThemes) {
+        if (-not $theme.FullName.StartsWith("$resolvedThemes\", [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Refusing to remove a theme outside the theme directory: $($theme.FullName)"
+        }
 
-Write-Host "Installing $($themeArchives.Count) theme packages..."
-foreach ($archive in $themeArchives) {
-    Write-Host "  $($archive.Name)"
-    Expand-Archive -LiteralPath $archive.FullName -DestinationPath $themes -Force
+        Remove-Item -LiteralPath $theme.FullName -Recurse -Force
+    }
+
+    Write-Host "Installing plugin package: $($pluginArchives[0].Name)"
+    Expand-Archive -LiteralPath $pluginArchives[0].FullName -DestinationPath $plugins -Force
+
+    Write-Host "Installing $($themeArchives.Count) theme packages..."
+    foreach ($archive in $themeArchives) {
+        Write-Host "  $($archive.Name)"
+        Expand-Archive -LiteralPath $archive.FullName -DestinationPath $themes -Force
+    }
+} finally {
+    if ($ownMaintenance) {
+        Remove-Item -LiteralPath $maintenance -Force -ErrorAction SilentlyContinue
+    }
 }
 
 $installedThemes = @(
