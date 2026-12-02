@@ -99,6 +99,13 @@ builder = new Builder();
 lmhistory = new LMHistory();
 savestate = new SaveState();
 
+// Undo/Redo: the "disabled" class and aria-disabled change together (the buttons stay focusable).
+const setDisabled = function(element, disabled) {
+    if (!element) { return; }
+    element[disabled ? 'addClass' : 'removeClass']('disabled');
+    element.attribute('aria-disabled', disabled ? 'true' : 'false');
+};
+
 ready(function() {
     let body = dom('body');
 
@@ -121,8 +128,8 @@ ready(function() {
             forward: dom('[data-lm-forward]')
         };
 
-        if (index && HM.back && HM.back.hasClass('disabled')) HM.back.removeClass('disabled');
-        if (reset && HM.forward && !HM.forward.hasClass('disabled')) HM.forward.addClass('disabled');
+        if (index) setDisabled(HM.back, false);
+        if (reset) setDisabled(HM.forward, true);
         layoutmanager.updatePendingChanges();
     });
 
@@ -139,8 +146,8 @@ ready(function() {
         if (title) { title.text('(' + formatPresetName(preset_name) + ')'); }
 
         builder.reset(session.data);
-        HM.forward.removeClass('disabled');
-        if (!index) HM.back.addClass('disabled');
+        setDisabled(HM.forward, false);
+        if (!index) setDisabled(HM.back, true);
         layoutmanager.singles('disable');
         layoutmanager.updatePendingChanges();
     });
@@ -157,8 +164,8 @@ ready(function() {
         if (title) { title.text('(' + formatPresetName(preset_name) + ')'); }
 
         builder.reset(session.data);
-        HM.back.removeClass('disabled');
-        if (index == this.session.length - 1) HM.forward.addClass('disabled');
+        setDisabled(HM.back, false);
+        if (index == this.session.length - 1) setDisabled(HM.forward, true);
         layoutmanager.singles('disable');
         layoutmanager.updatePendingChanges();
     });

@@ -1,6 +1,6 @@
 // Core
 $core-text:                     #111 !default;
-$core-accent:                   #3180c2;
+$core-accent:                   #2D75B2; // #3180c2 darkened: white text on it reaches 4.5:1 (WCAG AA)
 $grav-accent:                   #349886;
 $light-gray:					#ddd;
 $secondary-text:				#314C59 !default;
@@ -24,7 +24,7 @@ $pink:                          #ec87c0 !default;
 $blue: 							#3288e6 !default;
 
 // Buttons
-$button-bg:						#999999;
+$button-bg:						#737373; // was #999: white text reaches 4.5:1
 
 // Body
 $body-bg:                       #404040;
@@ -36,5 +36,5 @@ $inner-header-text:				$core-accent;
 $update-header-bg:				#8F4DAE;
 
 // Grav
-$grav-link-color:               #0082ba;
+$grav-link-color:               #0070a1; // #0082ba darkened: 4.5:1 on the footer background (#f0f0f0)
 $grav-link-hover:               #003b54;

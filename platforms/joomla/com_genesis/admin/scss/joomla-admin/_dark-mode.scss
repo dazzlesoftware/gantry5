@@ -1,6 +1,9 @@
 // Dark mode styles for Joomla Genesis admin
 // These styles apply when the genesis-dark-mode class is present on the [data-genesis-container] element
 
+// Accent text on dark backgrounds keeps the lighter accent ($core-accent was darkened for white text on it).
+$dark-mode-accent: #3180C2;
+
 [data-genesis-container].genesis-dark-mode {
     // Base colors to match Joomla dark theme
     color: $white;
@@ -278,7 +281,7 @@
             background-color: $core-accent;
 
             &:hover {
-                background-color: lighten($core-accent, 5%);
+                background-color: lighten($dark-mode-accent, 5%);
             }
         }
     }
@@ -325,7 +328,7 @@
         }
 
         .g-menuitem-path {
-            color: lighten($core-accent, 10%) !important;
+            color: lighten($dark-mode-accent, 10%) !important;
         }
     }
 
@@ -510,10 +513,10 @@
 
     // Links
     a:not(.button) {
-        color: lighten($core-accent, 10%);
+        color: lighten($dark-mode-accent, 10%);
 
         &:hover {
-            color: lighten($core-accent, 20%);
+            color: lighten($dark-mode-accent, 20%);
         }
     }
 
@@ -1095,10 +1098,10 @@
         }
 
         a {
-            color: lighten($core-accent, 10%) !important;
+            color: lighten($dark-mode-accent, 10%) !important;
 
             &:hover {
-                color: lighten($core-accent, 20%) !important;
+                color: lighten($dark-mode-accent, 20%) !important;
             }
         }
     }
@@ -1327,10 +1330,10 @@
         }
 
         a {
-            color: lighten($core-accent, 10%) !important;
+            color: lighten($dark-mode-accent, 10%) !important;
 
             &:hover {
-                color: lighten($core-accent, 20%) !important;
+                color: lighten($dark-mode-accent, 20%) !important;
             }
         }
     }

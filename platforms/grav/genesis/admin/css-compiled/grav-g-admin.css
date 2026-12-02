@@ -106,12 +106,12 @@ body #admin-main .admin-block {
   right: 0;
   left: 240px;
 }
-@media only all and (min-width: 60rem) and (max-width: 74.99rem) {
+@media (min-width: 60rem) and (max-width: 74.98rem) {
   [data-genesis-container] #main-header {
     left: 50px;
   }
 }
-@media only all and (min-width: 48rem) and (max-width: 59.99rem) {
+@media (min-width: 48rem) and (max-width: 59.98rem) {
   [data-genesis-container] #main-header {
     left: 50px;
   }
@@ -122,12 +122,12 @@ body #admin-main .admin-block {
 [data-genesis-container] #main-header .genesis-content {
   padding: 0 3em !important;
 }
-@media only all and (min-width: 60rem) and (max-width: 74.99rem) {
+@media (min-width: 60rem) and (max-width: 74.98rem) {
   [data-genesis-container] #main-header .genesis-content {
     padding: 0 0.7em 0 3em !important;
   }
 }
-@media only all and (min-width: 48rem) and (max-width: 59.99rem) {
+@media (min-width: 48rem) and (max-width: 59.98rem) {
   [data-genesis-container] #main-header .genesis-content {
     padding: 0 0.7em 0 3em !important;
   }
@@ -135,7 +135,7 @@ body #admin-main .admin-block {
 [data-genesis-container] #main-header .theme-title {
   line-height: 4.2rem;
 }
-@media only all and (min-width: 48rem) and (max-width: 59.99rem) {
+@media (min-width: 48rem) and (max-width: 59.98rem) {
   [data-genesis-container] #main-header .theme-title small {
     display: none;
   }
@@ -143,12 +143,12 @@ body #admin-main .admin-block {
 [data-genesis-container] #main-header ul li a {
   padding: 1.33rem 0.938rem;
 }
-@media only all and (min-width: 60rem) and (max-width: 74.99rem) {
+@media (min-width: 60rem) and (max-width: 74.98rem) {
   [data-genesis-container] #main-header ul li a {
     padding: 1.33rem 0.638rem;
   }
 }
-@media only all and (min-width: 48rem) and (max-width: 59.99rem) {
+@media (min-width: 48rem) and (max-width: 59.98rem) {
   [data-genesis-container] #main-header ul li a {
     padding: 1.33rem 0.638rem;
   }
@@ -165,11 +165,11 @@ body #admin-main .admin-block {
 }
 
 #admin-main [data-genesis-container] .button {
-  background: #999999;
+  background: #737373;
   color: #fff;
 }
 #admin-main [data-genesis-container] .button:not(.disabled):not([disabled]):hover, #admin-main [data-genesis-container] .button:focus {
-  background: rgb(137.7, 137.7, 137.7);
+  background: rgb(99.7, 99.7, 99.7);
   color: #fff;
 }
 #admin-main [data-genesis-container] button.disabled, #admin-main [data-genesis-container] .button[disabled],
@@ -194,11 +194,11 @@ body #admin-main .admin-block {
   padding: 0 8px 6px;
 }
 #admin-main [data-genesis-container] .button-primary {
-  background: #3180c2;
+  background: #2D75B2;
   color: #fff;
 }
 #admin-main [data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, #admin-main [data-genesis-container] .button-primary:focus {
-  background: rgb(42.8296296296, 111.8814814815, 169.5703703704);
+  background: rgb(38.8251121076, 100.9452914798, 153.5748878924);
   color: #fff;
 }
 #admin-main [data-genesis-container] .button-secondary {
@@ -234,11 +234,11 @@ body #admin-main .admin-block {
   color: #111;
 }
 #admin-main [data-genesis-container] .button-primary {
-  background: #3180c2;
+  background: #2D75B2;
   color: #fff;
 }
 #admin-main [data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, #admin-main [data-genesis-container] .button-primary:focus {
-  background: rgb(42.8296296296, 111.8814814815, 169.5703703704);
+  background: rgb(38.8251121076, 100.9452914798, 153.5748878924);
   color: #fff;
 }
 
@@ -276,7 +276,7 @@ body #admin-main .admin-block {
 }
 [data-genesis-container] .inner-header {
   background-color: #222;
-  color: #3180c2;
+  color: #2D75B2;
 }
 [data-genesis-container] .settings-state {
   background: #349886;
@@ -298,7 +298,7 @@ body #admin-main .admin-block {
 }
 
 [data-genesis-container] .overview-header .theme-title {
-  color: #3180c2;
+  color: #2D75B2;
 }
 
 [data-genesis-container] h1, [data-genesis-container] h2, [data-genesis-container] h3, [data-genesis-container] h4, [data-genesis-container] h5, [data-genesis-container] h6 {
@@ -331,7 +331,7 @@ body #admin-main .admin-block {
   margin-bottom: 0;
 }
 [data-genesis-container] a {
-  color: #0082ba;
+  color: #0070a1;
 }
 [data-genesis-container] a:hover {
   color: #003b54;
@@ -348,7 +348,7 @@ body #admin-main .admin-block {
   margin-bottom: 0;
 }
 
-@media only all and (min-width: 60rem) and (max-width: 74.99rem) {
+@media (min-width: 60rem) and (max-width: 74.98rem) {
   [data-genesis-container] .navbar-block #navbar ul li:not(.config-select-wrap) a {
     padding: 0.938rem 0.538rem;
   }
@@ -361,7 +361,7 @@ body #admin-main .admin-block {
   background-color: #fff;
 }
 [data-genesis-container] .settings-block input:focus, [data-genesis-container] .settings-block textarea:focus, [data-genesis-container] .settings-block select:focus {
-  border-color: rgba(49, 128, 194, 0.5);
+  border-color: rgba(45, 117, 178, 0.5);
 }
 [data-genesis-container] .settings-block input[disabled], [data-genesis-container] .settings-block input[readonly], [data-genesis-container] .settings-block textarea[disabled], [data-genesis-container] .settings-block textarea[readonly], [data-genesis-container] .settings-block select[disabled], [data-genesis-container] .settings-block select[readonly] {
   cursor: not-allowed;
@@ -385,7 +385,7 @@ body #admin-main .admin-block {
   padding: 1rem 0;
 }
 [data-genesis-container] #footer a {
-  color: #0082ba !important;
+  color: #0070a1 !important;
 }
 [data-genesis-container] #footer a:hover {
   color: #003b54 !important;

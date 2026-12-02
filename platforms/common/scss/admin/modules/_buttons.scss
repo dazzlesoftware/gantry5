@@ -22,7 +22,7 @@
 
 @mixin button-color($color, $text: $white) {
     background: $color;
-    color: rgba($text, 0.9);
+    color: $text; // full opacity: rgba($text, 0.9) lowered the contrast below 4.5:1
     &:hover, &:focus {
         background: darken($color, 8%);
         color: $text;

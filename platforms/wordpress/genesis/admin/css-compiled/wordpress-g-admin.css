@@ -655,7 +655,7 @@ body.genesis.admin-color-sunrise [data-genesis-container] .overview-header .them
 [data-genesis-container] h1 {
   font-size: 2.25rem;
 }
-[data-genesis-container] h2 {
+[data-genesis-container] h2, [data-genesis-container] div:where(.g-swipercarousel-item-desc) {
   font-size: 1.9rem;
 }
 [data-genesis-container] h3 {
@@ -670,7 +670,7 @@ body.genesis.admin-color-sunrise [data-genesis-container] .overview-header .them
 [data-genesis-container] h6 {
   font-size: 0.85rem;
 }
-[data-genesis-container] h1, [data-genesis-container] h2, [data-genesis-container] h3, [data-genesis-container] h4, [data-genesis-container] h5, [data-genesis-container] h6 {
+[data-genesis-container] h1, [data-genesis-container] h2, [data-genesis-container] div:where(.g-swipercarousel-item-desc), [data-genesis-container] h3, [data-genesis-container] h4, [data-genesis-container] h5, [data-genesis-container] h6 {
   line-height: inherit;
 }
 [data-genesis-container] p {

@@ -42,7 +42,7 @@ body.com_genesis #status {
   box-shadow: none !important;
 }
 body.com_genesis #footer a {
-  color: #3180C2;
+  color: #2D75B2;
 }
 body.com_genesis [data-genesis-container] .inner-container {
   margin: 0;
@@ -96,52 +96,52 @@ body.com_modules [data-genesis-container] .g-instancepicker-title + .button, bod
 }
 
 [data-genesis-container] .button-primary {
-  background: #3180C2;
+  background: #2D75B2;
   color: #fff;
 }
 [data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, [data-genesis-container] .button-primary:focus {
-  background: rgb(42.8296296296, 111.8814814815, 169.5703703704);
+  background: rgb(38.8251121076, 100.9452914798, 153.5748878924);
   color: #fff;
 }
 
 body.com_genesis [data-genesis-container] [data-mode-indicator=production] {
-  background-color: #3180C2;
+  background-color: #2D75B2;
 }
 body.com_genesis [data-genesis-container] #main-header .genesis-content {
   padding: 0 1.563rem;
 }
 body.com_genesis [data-genesis-container] #main-header .dev-mode-toggle {
-  background: rgb(38.7160493827, 101.1358024691, 153.2839506173);
+  background: rgb(34.7085201794, 90.2421524664, 137.2914798206);
 }
 body.com_genesis [data-genesis-container] #main-header .dev-mode-toggle a {
-  background: rgb(102.9135802469, 164.8456790123, 216.5864197531);
+  background: rgb(86.9775784753, 154.9417040359, 212.5224215247);
 }
 body.com_genesis [data-genesis-container] #main-header .button-save {
-  background: rgb(102.9135802469, 164.8456790123, 216.5864197531);
+  background: rgb(86.9775784753, 154.9417040359, 212.5224215247);
   color: #fff;
 }
 body.com_genesis [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, body.com_genesis [data-genesis-container] #main-header .button-save:focus {
-  background: rgb(78.4839506173, 150.3641975309, 210.4160493827);
+  background: rgb(62.5524663677, 140.3964125561, 206.3475336323);
   color: #fff;
 }
 body.com_genesis [data-genesis-container] #main-header ul li a:focus {
-  background: rgb(40.7728395062, 106.5086419753, 161.4271604938);
+  background: rgb(36.7668161435, 95.5937219731, 145.4331838565);
 }
 body.com_genesis [data-genesis-container] #main-header ul li:hover a {
-  background: rgb(40.7728395062, 106.5086419753, 161.4271604938);
+  background: rgb(36.7668161435, 95.5937219731, 145.4331838565);
 }
 body.com_genesis [data-genesis-container] #main-header ul li.active a {
-  background: rgb(33.5740740741, 87.7037037037, 132.9259259259);
+  background: rgb(29.5627802691, 76.8632286996, 116.9372197309);
 }
 body.com_genesis [data-genesis-container] #navbar {
   padding: 0 0.625rem;
 }
 body.com_genesis [data-genesis-container] .inner-header {
   background-color: #222;
-  color: #3180C2;
+  color: #2D75B2;
 }
 body.com_genesis [data-genesis-container] .settings-state {
-  background: #3180C2;
+  background: #2D75B2;
   color: #fff;
 }
 body.com_genesis [data-genesis-container] .button.button-update {
@@ -160,7 +160,7 @@ body.com_genesis [data-genesis-container] .tooltip {
 }
 
 [data-genesis-container] .overview-header .theme-title {
-  color: #3180C2;
+  color: #2D75B2;
 }
 
 [data-genesis-container] h1 {
@@ -195,7 +195,7 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
 }
 
 [data-genesis-container] .settings-block input:focus, [data-genesis-container] .settings-block textarea:focus, [data-genesis-container] .settings-block select:focus {
-  border-color: rgba(49, 128, 194, 0.5);
+  border-color: rgba(45, 117, 178, 0.5);
 }
 
 [data-genesis-container].genesis-dark-mode {
@@ -311,7 +311,7 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
 }
 [data-genesis-container].genesis-dark-mode .genesis-tabs-container .g-tabs li.active a span {
   color: #fff !important;
-  background-color: #3180C2 !important;
+  background-color: #2D75B2 !important;
 }
 [data-genesis-container].genesis-dark-mode .genesis-tabs-container .g-panes {
   border-color: #374f6b !important;
@@ -350,7 +350,7 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
 [data-genesis-container].genesis-dark-mode textarea:focus,
 [data-genesis-container].genesis-dark-mode .g-colorpicker:focus {
   background-color: #43587a;
-  border-color: #3180C2;
+  border-color: #2D75B2;
 }
 [data-genesis-container].genesis-dark-mode input i,
 [data-genesis-container].genesis-dark-mode select i,
@@ -388,7 +388,7 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
 }
 [data-genesis-container].genesis-dark-mode .button.button-primary,
 [data-genesis-container].genesis-dark-mode button.button-primary {
-  background-color: #3180C2;
+  background-color: #2D75B2;
 }
 [data-genesis-container].genesis-dark-mode .button.button-primary:hover,
 [data-genesis-container].genesis-dark-mode button.button-primary:hover {
@@ -446,7 +446,7 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
   color: #fff !important;
 }
 [data-genesis-container].genesis-dark-mode .settings-block .g-panel-filters .search input:focus {
-  border-color: #3180C2 !important;
+  border-color: #2D75B2 !important;
   background-color: #374f6b !important;
 }
 [data-genesis-container].genesis-dark-mode .settings-block.disabled {
@@ -906,10 +906,10 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
   border-color: #273042 !important;
 }
 [data-genesis-container].genesis-dark-mode #configurations .outline-is-default {
-  border-color: #3180C2 !important;
+  border-color: #2D75B2 !important;
 }
 [data-genesis-container].genesis-dark-mode #configurations .outline-is-default:after {
-  background-color: #3180C2 !important;
+  background-color: #2D75B2 !important;
   color: #fff !important;
 }
 [data-genesis-container].genesis-dark-mode .g-footer-actions {

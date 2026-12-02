@@ -20,47 +20,22 @@ export interface BaselineEntry {
 // Initial baseline recorded on 2026-12-01 from the first full run (27 projects; scans of the home page,
 // one content page and the Genesis admin layout manager). None of these comes from the test environments.
 export const A11Y_BASELINE: BaselineEntry[] = [
+  // The Genesis admin colours were darkened to 4.5:1 (every node of the last Joomla scan is fixed); these
+  // two stay until a run confirms that the Grav and WordPress administration styles around the layout
+  // manager do not lower the contrast again.
   {
     platform: ['grav', 'grav2'],
     area: 'admin',
     rule: 'color-contrast',
     targets: [/.*/],
-    reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin",
-  },
-  {
-    platform: ['grav', 'grav2'],
-    area: 'admin',
-    rule: 'label-content-name-mismatch',
-    targets: [/.*/],
-    reason: "Genesis admin icon buttons whose aria-label does not contain the visible text: baselined rule-wide for the admin",
-  },
-  {
-    platform: 'joomla',
-    area: 'admin',
-    rule: 'color-contrast',
-    targets: [/.*/],
-    reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin",
-  },
-  {
-    platform: 'joomla',
-    area: 'admin',
-    rule: 'label-content-name-mismatch',
-    targets: [/.*/],
-    reason: "Genesis admin icon buttons whose aria-label does not contain the visible text: baselined rule-wide for the admin",
+    reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin until verified on Grav",
   },
   {
     platform: 'wordpress',
     area: 'admin',
     rule: 'color-contrast',
     targets: [/.*/],
-    reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin",
-  },
-  {
-    platform: 'wordpress',
-    area: 'admin',
-    rule: 'label-content-name-mismatch',
-    targets: [/.*/],
-    reason: "Genesis admin icon buttons whose aria-label does not contain the visible text: baselined rule-wide for the admin",
+    reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin until verified on WordPress",
   },
 ];
 

@@ -87,9 +87,9 @@
         <div class="lm-newblocks clearfix" data-lm-blocktypes="">
             {#<a class="button" href="{{ genesis.route('picker/particles')|e }}" data-lm-addparticle=""><i class="fa fa-plus" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_NEW_PARTICLE'|trans }}</span></a>#}
             <span class="float-end">
-                <button data-lm-back="" href="#" class="button disabled"><i class="fa fa-fw fa-arrow-left" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_UNDO'|trans }}</button>
+                <button data-lm-back="" href="#" class="button disabled" aria-disabled="true"><i class="fa fa-fw fa-arrow-left" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_UNDO'|trans }}</button>
                 {#<a href="#" class="button"><i class="fa fa-fw fa-history" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_HISTORY'|trans }}</span></a>#}
-                <button data-lm-forward="" href="#" class="button disabled">{{ 'GENESIS_PLATFORM_REDO'|trans }} <i class="fa fa-fw fa-arrow-right" aria-hidden="true"></i></button>
+                <button data-lm-forward="" href="#" class="button disabled" aria-disabled="true">{{ 'GENESIS_PLATFORM_REDO'|trans }} <i class="fa fa-fw fa-arrow-right" aria-hidden="true"></i></button>
             </span>
         </div>
         <div id="page">

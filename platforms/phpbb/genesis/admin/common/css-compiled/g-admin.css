@@ -229,7 +229,7 @@
   border-top: var(--bs-border-width) solid;
   opacity: 0.25;
 }
-[data-genesis-container] h6, [data-genesis-container] .h6, [data-genesis-container] h5, [data-genesis-container] .h5, [data-genesis-container] h4, [data-genesis-container] .h4, [data-genesis-container] h3, [data-genesis-container] .h3, [data-genesis-container] h2, [data-genesis-container] .h2, [data-genesis-container] h1, [data-genesis-container] .h1 {
+[data-genesis-container] h6, [data-genesis-container] .h6, [data-genesis-container] h5, [data-genesis-container] .h5, [data-genesis-container] h4, [data-genesis-container] .h4, [data-genesis-container] h3, [data-genesis-container] .h3, [data-genesis-container] h2, [data-genesis-container] .h2, [data-genesis-container] div:where(.g-swipercarousel-item-desc), [data-genesis-container] h1, [data-genesis-container] .h1 {
   margin-top: 0;
   margin-bottom: 0.5rem;
   font-weight: 500;
@@ -244,11 +244,11 @@
     font-size: 2.25rem;
   }
 }
-[data-genesis-container] h2, [data-genesis-container] .h2 {
+[data-genesis-container] h2, [data-genesis-container] .h2, [data-genesis-container] div:where(.g-swipercarousel-item-desc) {
   font-size: calc(1.315rem + 0.78vw);
 }
 @media (min-width: 1200px) {
-  [data-genesis-container] h2, [data-genesis-container] .h2 {
+  [data-genesis-container] h2, [data-genesis-container] .h2, [data-genesis-container] div:where(.g-swipercarousel-item-desc) {
     font-size: 1.9rem;
   }
 }
@@ -6090,7 +6090,7 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
   line-height: inherit;
   vertical-align: middle;
 }
-[data-genesis-container] .g-main-nav .menu-item-particle h1, [data-genesis-container] .g-main-nav .menu-item-particle .h1, [data-genesis-container] .g-main-nav .menu-item-particle h2, [data-genesis-container] .g-main-nav .menu-item-particle .h2, [data-genesis-container] .g-main-nav .menu-item-particle h3, [data-genesis-container] .g-main-nav .menu-item-particle .h3, [data-genesis-container] .g-main-nav .menu-item-particle h4, [data-genesis-container] .g-main-nav .menu-item-particle .h4, [data-genesis-container] .g-main-nav .menu-item-particle h5, [data-genesis-container] .g-main-nav .menu-item-particle .h5, [data-genesis-container] .g-main-nav .menu-item-particle h6, [data-genesis-container] .g-main-nav .menu-item-particle .h6, [data-genesis-container] .g-main-nav .menu-item-particle p {
+[data-genesis-container] .g-main-nav .menu-item-particle h1, [data-genesis-container] .g-main-nav .menu-item-particle .h1, [data-genesis-container] .g-main-nav .menu-item-particle h2, [data-genesis-container] .g-main-nav .menu-item-particle div:where(.g-swipercarousel-item-desc), [data-genesis-container] .g-main-nav .menu-item-particle .h2, [data-genesis-container] .g-main-nav .menu-item-particle h3, [data-genesis-container] .g-main-nav .menu-item-particle .h3, [data-genesis-container] .g-main-nav .menu-item-particle h4, [data-genesis-container] .g-main-nav .menu-item-particle .h4, [data-genesis-container] .g-main-nav .menu-item-particle h5, [data-genesis-container] .g-main-nav .menu-item-particle .h5, [data-genesis-container] .g-main-nav .menu-item-particle h6, [data-genesis-container] .g-main-nav .menu-item-particle .h6, [data-genesis-container] .g-main-nav .menu-item-particle p {
   margin: 0;
   font-size: inherit;
   font-weight: inherit;
@@ -6219,7 +6219,7 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
   background: var(--gmobilemenu-bg, inherit);
   color: var(--gmobilemenu-color, inherit);
 }
-[data-genesis-container] h1, [data-genesis-container] .h1, [data-genesis-container] h2, [data-genesis-container] .h2, [data-genesis-container] h3, [data-genesis-container] .h3, [data-genesis-container] h4, [data-genesis-container] .h4, [data-genesis-container] h5, [data-genesis-container] .h5, [data-genesis-container] h6, [data-genesis-container] .h6 {
+[data-genesis-container] h1, [data-genesis-container] .h1, [data-genesis-container] h2, [data-genesis-container] div:where(.g-swipercarousel-item-desc), [data-genesis-container] .h2, [data-genesis-container] h3, [data-genesis-container] .h3, [data-genesis-container] h4, [data-genesis-container] .h4, [data-genesis-container] h5, [data-genesis-container] .h5, [data-genesis-container] h6, [data-genesis-container] .h6 {
   margin: 0.75rem 0 1.5rem 0;
   text-rendering: optimizeLegibility;
 }
@@ -8605,7 +8605,7 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
   color: var(--gcc-content-color);
   font-size: var(--gcc-content-size);
 }
-[data-genesis-container] .g-genesis-carousel-content h2, [data-genesis-container] .g-genesis-carousel-content .h2 {
+[data-genesis-container] .g-genesis-carousel-content h2, [data-genesis-container] .g-genesis-carousel-content div:where(.g-swipercarousel-item-desc), [data-genesis-container] .g-genesis-carousel-content .h2 {
   color: var(--gcc-title-color);
   font-size: var(--gcc-title-size);
 }
@@ -9334,7 +9334,7 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
   flex-direction: column;
   justify-content: center;
 }
-[data-genesis-container] .g-image-content-body h2, [data-genesis-container] .g-image-content-body .h2,
+[data-genesis-container] .g-image-content-body h2, [data-genesis-container] .g-image-content-body div:where(.g-swipercarousel-item-desc), [data-genesis-container] .g-image-content-body .h2,
 [data-genesis-container] .g-image-content-body h3,
 [data-genesis-container] .g-image-content-body .h3,
 [data-genesis-container] .g-image-content-body h4,
@@ -9541,7 +9541,7 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
 [data-genesis-container] .g-image-overlay-content a {
   pointer-events: auto;
 }
-[data-genesis-container] .g-image-overlay-content h2, [data-genesis-container] .g-image-overlay-content .h2,
+[data-genesis-container] .g-image-overlay-content h2, [data-genesis-container] .g-image-overlay-content div:where(.g-swipercarousel-item-desc), [data-genesis-container] .g-image-overlay-content .h2,
 [data-genesis-container] .g-image-overlay-content h3,
 [data-genesis-container] .g-image-overlay-content .h3,
 [data-genesis-container] .g-image-overlay-content h4,
@@ -13884,7 +13884,7 @@ body.g-prime {
   text-decoration: underline;
 }
 [data-genesis-container] a {
-  color: #439A86;
+  color: #377E6D;
 }
 [data-genesis-container] .col {
   position: relative;
@@ -14082,7 +14082,7 @@ body.g-prime {
   background-color: #e7e7e7;
   padding: 1em 0 3rem;
   margin-bottom: 0;
-  color: #aaa;
+  color: #666;
   text-align: center;
   font-weight: 500;
   border-top: 1px solid #dedede;
@@ -14093,14 +14093,14 @@ body.g-prime {
   -moz-osx-font-smoothing: grayscale;
 }
 .com_genesis #footer .g-version, .com_genesis #footer .g-version-date, .genesis #footer .g-version, .genesis #footer .g-version-date, .admin-block #footer .g-version, .admin-block #footer .g-version-date {
-  color: #8F4DAE;
+  color: rgb(128.4721115538, 69.1772908367, 156.3227091633);
 }
 .com_genesis #footer a, .genesis #footer a, .admin-block #footer a {
-  color: #439A86 !important;
+  color: rgb(47.2513812155, 108.2486187845, 93.6436464088) !important;
   text-decoration: none;
 }
 .com_genesis #footer a:hover, .genesis #footer a:hover, .admin-block #footer a:hover {
-  color: rgb(36.0769230769, 82.9230769231, 72.1538461538) !important;
+  color: rgb(24.0055248619, 54.9944751381, 47.5745856354) !important;
 }
 
 .Whoops.container {
@@ -14135,7 +14135,7 @@ body.g-prime {
 }
 
 .g-tooltip:hover, .g-tooltip.g-tooltip-force {
-  color: #439A86;
+  color: #377E6D;
   text-decoration: none;
 }
 
@@ -14621,7 +14621,7 @@ body.g-prime {
   border-left-color: rgba(76.5, 76.5, 76.5, 0);
 }
 
-[data-genesis-container] #settings h2:first-child, [data-genesis-container] #settings .h2:first-child {
+[data-genesis-container] #settings h2:first-child, [data-genesis-container] #settings div:first-child:where(.g-swipercarousel-item-desc), [data-genesis-container] #settings .h2:first-child {
   margin-top: 0.5rem;
 }
 [data-genesis-container] .settings-block {
@@ -14762,7 +14762,7 @@ body.g-prime {
   vertical-align: middle;
 }
 [data-genesis-container] .settings-block input:focus, [data-genesis-container] .settings-block textarea:focus, [data-genesis-container] .settings-block select:focus {
-  border-color: rgba(67, 154, 134, 0.5);
+  border-color: rgba(55, 126, 109, 0.5);
 }
 [data-genesis-container] .settings-block .g-colorpicker input:focus {
   border-color: #ddd;
@@ -14932,15 +14932,15 @@ body.g-prime {
   padding-left: 0.4rem;
 }
 
-[data-genesis-container] #styles h2[data-g-collapse] .g-tooltip:before, [data-genesis-container] #styles [data-g-collapse].h2 .g-tooltip:before {
+[data-genesis-container] #styles h2[data-g-collapse] .g-tooltip:before, [data-genesis-container] #styles div[data-g-collapse]:where(.g-swipercarousel-item-desc) .g-tooltip:before, [data-genesis-container] #styles [data-g-collapse].h2 .g-tooltip:before {
   left: 0.3rem;
   bottom: 2rem;
 }
-[data-genesis-container] #styles h2[data-g-collapse] .g-tooltip:after, [data-genesis-container] #styles [data-g-collapse].h2 .g-tooltip:after {
+[data-genesis-container] #styles h2[data-g-collapse] .g-tooltip:after, [data-genesis-container] #styles div[data-g-collapse]:where(.g-swipercarousel-item-desc) .g-tooltip:after, [data-genesis-container] #styles [data-g-collapse].h2 .g-tooltip:after {
   left: -0.5rem;
   bottom: 2.4rem;
 }
-[data-genesis-container] #styles h2[data-g-collapse] i, [data-genesis-container] #styles [data-g-collapse].h2 i {
+[data-genesis-container] #styles h2[data-g-collapse] i, [data-genesis-container] #styles div[data-g-collapse]:where(.g-swipercarousel-item-desc) i, [data-genesis-container] #styles [data-g-collapse].h2 i {
   vertical-align: middle;
   cursor: pointer;
   display: inline-block;
@@ -14951,15 +14951,15 @@ body.g-prime {
   padding: 0 0 3px;
   font-size: 1rem;
 }
-[data-genesis-container] #styles h2[data-g-collapse] i:hover:before, [data-genesis-container] #styles [data-g-collapse].h2 i:hover:before {
+[data-genesis-container] #styles h2[data-g-collapse] i:hover:before, [data-genesis-container] #styles div[data-g-collapse]:where(.g-swipercarousel-item-desc) i:hover:before, [data-genesis-container] #styles [data-g-collapse].h2 i:hover:before {
   bottom: 1.65rem;
   left: 0.25rem;
 }
-[data-genesis-container] #styles h2[data-g-collapse] i:hover:after, [data-genesis-container] #styles [data-g-collapse].h2 i:hover:after {
+[data-genesis-container] #styles h2[data-g-collapse] i:hover:after, [data-genesis-container] #styles div[data-g-collapse]:where(.g-swipercarousel-item-desc) i:hover:after, [data-genesis-container] #styles [data-g-collapse].h2 i:hover:after {
   left: -0.5rem;
   bottom: 2rem;
 }
-[data-genesis-container] #styles h2[data-g-collapse].g-collapsed-main i, [data-genesis-container] #styles [data-g-collapse].g-collapsed-main.h2 i {
+[data-genesis-container] #styles h2[data-g-collapse].g-collapsed-main i, [data-genesis-container] #styles div[data-g-collapse].g-collapsed-main:where(.g-swipercarousel-item-desc) i, [data-genesis-container] #styles [data-g-collapse].g-collapsed-main.h2 i {
   transform: rotate(180deg);
 }
 [data-genesis-container] .g-preset-match .swatch-matched, [data-genesis-container] .g-preset-match .swatch-title-matched {
@@ -15284,7 +15284,7 @@ body.g-prime {
 }
 
 [data-genesis-container] [data-mode-indicator=production] {
-  background-color: #439A86;
+  background-color: #377E6D;
 }
 [data-genesis-container] #main-header {
   font-weight: 500;
@@ -15342,10 +15342,10 @@ body.g-prime {
   }
 }
 [data-genesis-container] #main-header ul li a:focus {
-  background: rgb(54.6307692308, 125.5692307692, 109.2615384615);
+  background: rgb(42.6022099448, 97.5977900552, 84.4298342541);
 }
 [data-genesis-container] #main-header ul li:hover a {
-  background: rgb(54.6307692308, 125.5692307692, 109.2615384615);
+  background: rgb(42.6022099448, 97.5977900552, 84.4298342541);
 }
 [data-genesis-container] #main-header ul li.active a {
   background: #354D59;
@@ -15356,7 +15356,7 @@ body.g-prime {
   float: right;
   margin-left: 0.938rem;
   margin-top: 0.5rem;
-  background: rgb(51.5384615385, 118.4615384615, 103.0769230769);
+  background: rgb(39.5027624309, 90.4972375691, 78.2872928177);
   border-radius: 0.1875rem;
   color: #fff;
 }
@@ -15402,7 +15402,7 @@ body.g-prime {
   width: 50%;
   height: 100%;
   border-radius: 0.1875rem;
-  background: rgb(106.9230769231, 190.5769230769, 171.3461538462);
+  background: rgb(79.226519337, 178.273480663, 154.5580110497);
   transition: all 0.1s ease-out;
 }
 [data-genesis-container] .dev-mode-toggle input:last-of-type:checked ~ a {
@@ -15437,7 +15437,7 @@ body.g-prime {
   display: inline-block;
   box-shadow: none;
   background: rgb(99.4163346614, 53.53187251, 120.96812749);
-  color: rgba(255, 255, 255, 0.9);
+  color: #fff;
 }
 [data-genesis-container] .button.button-update:hover, [data-genesis-container] .button.button-update:focus {
   background: rgb(76.1717131474, 41.0155378486, 92.6844621514);
@@ -15451,7 +15451,7 @@ body.g-prime {
   position: relative;
 }
 [data-genesis-container] .navbar-block #genesis-logo {
-  color: #666;
+  color: #5e5e5e;
   height: 32px;
   width: 148px;
   right: 1.563rem;
@@ -15495,7 +15495,7 @@ body.g-prime {
 [data-genesis-container] .genesis-dialog form > .g-tabs ul li:not(.config-select-wrap):hover, [data-genesis-container] .genesis-popover-content form > .g-tabs ul li:not(.config-select-wrap):hover,
 [data-genesis-container] .genesis-dialog .genesis-content > .g-tabs ul li:not(.config-select-wrap):hover, [data-genesis-container] .genesis-popover-content .genesis-content > .g-tabs ul li:not(.config-select-wrap):hover {
   background-color: rgb(200.15, 200.15, 200.15);
-  color: rgb(63.75, 63.75, 63.75);
+  color: rgb(55.75, 55.75, 55.75);
 }
 [data-genesis-container] #navbar ul li:not(.config-select-wrap).active, [data-genesis-container] .genesis-dialog > .g-tabs ul li:not(.config-select-wrap).active, [data-genesis-container] .genesis-popover-content > .g-tabs ul li:not(.config-select-wrap).active,
 [data-genesis-container] .genesis-dialog form > .g-tabs ul li:not(.config-select-wrap).active, [data-genesis-container] .genesis-popover-content form > .g-tabs ul li:not(.config-select-wrap).active,
@@ -15516,7 +15516,7 @@ body.g-prime {
 [data-genesis-container] #navbar ul li:not(.config-select-wrap) a, [data-genesis-container] .genesis-dialog > .g-tabs ul li:not(.config-select-wrap) a, [data-genesis-container] .genesis-popover-content > .g-tabs ul li:not(.config-select-wrap) a,
 [data-genesis-container] .genesis-dialog form > .g-tabs ul li:not(.config-select-wrap) a, [data-genesis-container] .genesis-popover-content form > .g-tabs ul li:not(.config-select-wrap) a,
 [data-genesis-container] .genesis-dialog .genesis-content > .g-tabs ul li:not(.config-select-wrap) a, [data-genesis-container] .genesis-popover-content .genesis-content > .g-tabs ul li:not(.config-select-wrap) a {
-  color: #666;
+  color: #5e5e5e;
   border-color: #C6C6C6;
   display: block;
   white-space: nowrap;
@@ -15542,7 +15542,7 @@ body.g-prime {
 [data-genesis-container] .genesis-dialog form > .g-tabs ul li:not(.config-select-wrap) a:focus, [data-genesis-container] .genesis-popover-content form > .g-tabs ul li:not(.config-select-wrap) a:focus,
 [data-genesis-container] .genesis-dialog .genesis-content > .g-tabs ul li:not(.config-select-wrap) a:focus, [data-genesis-container] .genesis-popover-content .genesis-content > .g-tabs ul li:not(.config-select-wrap) a:focus {
   background-color: rgb(200.15, 200.15, 200.15);
-  color: rgb(63.75, 63.75, 63.75);
+  color: rgb(55.75, 55.75, 55.75);
 }
 [data-genesis-container] #navbar ul li:not(.config-select-wrap) a i, [data-genesis-container] .genesis-dialog > .g-tabs ul li:not(.config-select-wrap) a i, [data-genesis-container] .genesis-popover-content > .g-tabs ul li:not(.config-select-wrap) a i,
 [data-genesis-container] .genesis-dialog form > .g-tabs ul li:not(.config-select-wrap) a i, [data-genesis-container] .genesis-popover-content form > .g-tabs ul li:not(.config-select-wrap) a i,
@@ -15626,7 +15626,7 @@ body.g-prime {
 [data-genesis-container] h1, [data-genesis-container] .h1 {
   font-size: 2.25rem;
 }
-[data-genesis-container] h2, [data-genesis-container] .h2 {
+[data-genesis-container] h2, [data-genesis-container] div:where(.g-swipercarousel-item-desc), [data-genesis-container] .h2 {
   font-size: 1.9rem;
 }
 [data-genesis-container] h3, [data-genesis-container] .h3 {
@@ -15661,10 +15661,10 @@ body.g-prime {
   font-weight: 400;
   font-family: "roboto", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
 }
-[data-genesis-container] h1, [data-genesis-container] .h1, [data-genesis-container] h2, [data-genesis-container] .h2, [data-genesis-container] h3, [data-genesis-container] .h3, [data-genesis-container] h4, [data-genesis-container] .h4, [data-genesis-container] h5, [data-genesis-container] .h5, [data-genesis-container] h6, [data-genesis-container] .h6 {
+[data-genesis-container] h1, [data-genesis-container] .h1, [data-genesis-container] h2, [data-genesis-container] div:where(.g-swipercarousel-item-desc), [data-genesis-container] .h2, [data-genesis-container] h3, [data-genesis-container] .h3, [data-genesis-container] h4, [data-genesis-container] .h4, [data-genesis-container] h5, [data-genesis-container] .h5, [data-genesis-container] h6, [data-genesis-container] .h6 {
   font-weight: 500;
 }
-[data-genesis-container] h1, [data-genesis-container] .h1, [data-genesis-container] h2, [data-genesis-container] .h2 {
+[data-genesis-container] h1, [data-genesis-container] .h1, [data-genesis-container] h2, [data-genesis-container] div:where(.g-swipercarousel-item-desc), [data-genesis-container] .h2 {
   margin: 1.5rem 0;
 }
 [data-genesis-container] h6, [data-genesis-container] .h6 {
@@ -15703,27 +15703,27 @@ body.g-prime {
 }
 
 [data-genesis-container] .button {
-  background: #999999;
-  color: rgba(255, 255, 255, 0.9);
+  background: #737373;
+  color: #fff;
 }
 [data-genesis-container] .button:hover, [data-genesis-container] .button:focus {
-  background: rgb(132.6, 132.6, 132.6);
+  background: rgb(94.6, 94.6, 94.6);
   color: #fff;
 }
 [data-genesis-container] .button-simple {
   padding: 0;
 }
 [data-genesis-container] .button-primary {
-  background: #439A86;
-  color: rgba(255, 255, 255, 0.9);
+  background: #377E6D;
+  color: #fff;
 }
 [data-genesis-container] .button-primary:hover, [data-genesis-container] .button-primary:focus {
-  background: rgb(54.6307692308, 125.5692307692, 109.2615384615);
+  background: rgb(42.6022099448, 97.5977900552, 84.4298342541);
   color: #fff;
 }
 [data-genesis-container] .button-secondary {
   background: #314C59;
-  color: rgba(255, 255, 255, 0.9);
+  color: #fff;
 }
 [data-genesis-container] .button-secondary:hover, [data-genesis-container] .button-secondary:focus {
   background: rgb(34.5130434783, 53.5304347826, 62.6869565217);
@@ -15739,7 +15739,7 @@ body.g-prime {
 }
 [data-genesis-container] .button.red {
   background: #ed5565;
-  color: rgba(255, 255, 255, 0.9);
+  color: #fff;
 }
 [data-genesis-container] .button.red:hover, [data-genesis-container] .button.red:focus {
   background: rgb(233.0936170213, 48.1063829787, 67.5787234043);
@@ -15747,7 +15747,7 @@ body.g-prime {
 }
 [data-genesis-container] .button.yellow {
   background: #ffce54;
-  color: rgba(135, 96.3157894737, 0, 0.9);
+  color: rgb(135, 96.3157894737, 0);
 }
 [data-genesis-container] .button.yellow:hover, [data-genesis-container] .button.yellow:focus {
   background: rgb(255, 194.3087719298, 43.2);
@@ -15755,7 +15755,7 @@ body.g-prime {
 }
 [data-genesis-container] .input-group-btn .button {
   background: #f6f6f6;
-  color: rgba(17, 17, 17, 0.9);
+  color: #111;
 }
 [data-genesis-container] .input-group-btn .button:hover, [data-genesis-container] .input-group-btn .button:focus {
   background: rgb(225.6, 225.6, 225.6);
@@ -15927,7 +15927,7 @@ body.g-prime {
 }
 [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper {
   padding: 0 4px 8px;
-  color: #888;
+  color: #5f5f5f;
 }
 [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .container-title {
   text-transform: capitalize;
@@ -16232,13 +16232,13 @@ body.g-prime {
   cursor: move;
   padding: 6px 13px;
   color: #fff;
-  background: #359AD9;
+  background: #2179B0;
   margin-right: 6px;
   position: relative;
   white-space: nowrap;
 }
 [data-genesis-container] .lm-blocks .particle.g-inheriting, [data-genesis-container] .lm-blocks .position.g-inheriting, [data-genesis-container] .lm-blocks .spacer.g-inheriting, [data-genesis-container] .lm-blocks .system.g-inheriting, [data-genesis-container] .lm-blocks .atom.g-inheriting {
-  background-image: linear-gradient(-45deg, #359AD9 25%, rgb(40.3275, 147.51375, 214.3725) 25%, rgb(40.3275, 147.51375, 214.3725) 50%, #359AD9 50%, #359AD9 75%, rgb(40.3275, 147.51375, 214.3725) 75%, rgb(40.3275, 147.51375, 214.3725));
+  background-image: linear-gradient(-45deg, #2179B0 25%, rgb(30.5842105263, 112.1421052632, 163.1157894737) 25%, rgb(30.5842105263, 112.1421052632, 163.1157894737) 50%, #2179B0 50%, #2179B0 75%, rgb(30.5842105263, 112.1421052632, 163.1157894737) 75%, rgb(30.5842105263, 112.1421052632, 163.1157894737));
   background-size: 50px 50px;
 }
 [data-genesis-container] .lm-blocks .particle[data-lm-nodrag], [data-genesis-container] .lm-blocks .position[data-lm-nodrag], [data-genesis-container] .lm-blocks .spacer[data-lm-nodrag], [data-genesis-container] .lm-blocks .system[data-lm-nodrag], [data-genesis-container] .lm-blocks .atom[data-lm-nodrag] {
@@ -16258,7 +16258,7 @@ body.g-prime {
   display: block;
 }
 [data-genesis-container] .lm-blocks .particle > span span:last-child, [data-genesis-container] .lm-blocks .position > span span:last-child, [data-genesis-container] .lm-blocks .spacer > span span:last-child, [data-genesis-container] .lm-blocks .system > span span:last-child, [data-genesis-container] .lm-blocks .atom > span span:last-child {
-  color: rgba(255, 255, 255, 0.7);
+  color: #fff;
 }
 [data-genesis-container] .lm-blocks .particle > span .title, [data-genesis-container] .lm-blocks .position > span .title, [data-genesis-container] .lm-blocks .spacer > span .title, [data-genesis-container] .lm-blocks .system > span .title, [data-genesis-container] .lm-blocks .atom > span .title {
   overflow: hidden;
@@ -16320,24 +16320,24 @@ body.g-prime {
   margin: 0 6px 6px 0px;
 }
 [data-genesis-container] .lm-blocks .particle {
-  background-color: #2A82B7;
+  background-color: #2779AB;
 }
 [data-genesis-container] .lm-blocks .particle.g-inheriting {
-  background-image: linear-gradient(-45deg, #2A82B7 25%, rgb(39.144, 121.16, 170.556) 25%, rgb(39.144, 121.16, 170.556) 50%, #2A82B7 50%, #2A82B7 75%, rgb(39.144, 121.16, 170.556) 75%, rgb(39.144, 121.16, 170.556));
+  background-image: linear-gradient(-45deg, #2779AB 25%, rgb(36.1585714286, 112.1842857143, 158.5414285714) 25%, rgb(36.1585714286, 112.1842857143, 158.5414285714) 50%, #2779AB 50%, #2779AB 75%, rgb(36.1585714286, 112.1842857143, 158.5414285714) 75%, rgb(36.1585714286, 112.1842857143, 158.5414285714));
   background-size: 50px 50px;
 }
 [data-genesis-container] .lm-blocks .particle.particle-category-dynamic-content {
-  background-color: #D35454;
+  background-color: #CE4040;
 }
 [data-genesis-container] .lm-blocks .particle.particle-category-dynamic-content.g-inheriting {
-  background-image: linear-gradient(-45deg, #D35454 25%, rgb(207.8688372093, 71.8311627907, 71.8311627907) 25%, rgb(207.8688372093, 71.8311627907, 71.8311627907) 50%, #D35454 50%, #D35454 75%, rgb(207.8688372093, 71.8311627907, 71.8311627907) 75%, rgb(207.8688372093, 71.8311627907, 71.8311627907));
+  background-image: linear-gradient(-45deg, #CE4040 25%, rgb(202.69875, 52.00125, 52.00125) 25%, rgb(202.69875, 52.00125, 52.00125) 50%, #CE4040 50%, #CE4040 75%, rgb(202.69875, 52.00125, 52.00125) 75%, rgb(202.69875, 52.00125, 52.00125));
   background-size: 50px 50px;
 }
 [data-genesis-container] .lm-blocks .particle.particle-category-general {
-  background-color: #2A82B7;
+  background-color: #2779AB;
 }
 [data-genesis-container] .lm-blocks .particle.particle-category-general.g-inheriting {
-  background-image: linear-gradient(-45deg, #2A82B7 25%, rgb(39.144, 121.16, 170.556) 25%, rgb(39.144, 121.16, 170.556) 50%, #2A82B7 50%, #2A82B7 75%, rgb(39.144, 121.16, 170.556) 75%, rgb(39.144, 121.16, 170.556));
+  background-image: linear-gradient(-45deg, #2779AB 25%, rgb(36.1585714286, 112.1842857143, 158.5414285714) 25%, rgb(36.1585714286, 112.1842857143, 158.5414285714) 50%, #2779AB 50%, #2779AB 75%, rgb(36.1585714286, 112.1842857143, 158.5414285714) 75%, rgb(36.1585714286, 112.1842857143, 158.5414285714));
   background-size: 50px 50px;
 }
 [data-genesis-container] .lm-blocks .particle.particle-category-content {
@@ -16348,29 +16348,29 @@ body.g-prime {
   background-size: 50px 50px;
 }
 [data-genesis-container] .lm-blocks .particle.particle-category-media {
-  background-color: #D9822B;
+  background-color: #A4611D;
 }
 [data-genesis-container] .lm-blocks .particle.particle-category-media.g-inheriting {
-  background-image: linear-gradient(-45deg, #D9822B 25%, rgb(207.5056, 122.35, 37.1944) 25%, rgb(207.5056, 122.35, 37.1944) 50%, #D9822B 50%, #D9822B 75%, rgb(207.5056, 122.35, 37.1944) 75%, rgb(207.5056, 122.35, 37.1944));
+  background-image: linear-gradient(-45deg, #A4611D 25%, rgb(150.9989637306, 89.3103626943, 26.7010362694) 25%, rgb(150.9989637306, 89.3103626943, 26.7010362694) 50%, #A4611D 50%, #A4611D 75%, rgb(150.9989637306, 89.3103626943, 26.7010362694) 75%, rgb(150.9989637306, 89.3103626943, 26.7010362694));
   background-size: 50px 50px;
 }
 [data-genesis-container] .lm-blocks .particle.particle-category-slider {
-  background-color: #2E9C76;
+  background-color: #268061;
 }
 [data-genesis-container] .lm-blocks .particle.particle-category-slider.g-inheriting {
-  background-image: linear-gradient(-45deg, #2E9C76 25%, rgb(42.5158415842, 144.1841584158, 109.0623762376) 25%, rgb(42.5158415842, 144.1841584158, 109.0623762376) 50%, #2E9C76 50%, #2E9C76 75%, rgb(42.5158415842, 144.1841584158, 109.0623762376) 75%, rgb(42.5158415842, 144.1841584158, 109.0623762376));
+  background-image: linear-gradient(-45deg, #268061 25%, rgb(34.4975903614, 116.2024096386, 88.0596385542) 25%, rgb(34.4975903614, 116.2024096386, 88.0596385542) 50%, #268061 50%, #268061 75%, rgb(34.4975903614, 116.2024096386, 88.0596385542) 75%, rgb(34.4975903614, 116.2024096386, 88.0596385542));
   background-size: 50px 50px;
 }
 [data-genesis-container] .lm-blocks .spacer {
   background-color: #eee;
-  color: rgba(102, 102, 102, 0.8);
+  color: #666;
 }
 [data-genesis-container] .lm-blocks .spacer.g-inheriting {
   background-image: linear-gradient(-45deg, #eee 25%, rgb(230.35, 230.35, 230.35) 25%, rgb(230.35, 230.35, 230.35) 50%, #eee 50%, #eee 75%, rgb(230.35, 230.35, 230.35) 75%, rgb(230.35, 230.35, 230.35));
   background-size: 50px 50px;
 }
 [data-genesis-container] .lm-blocks .spacer > span span:last-child {
-  color: rgba(102, 102, 102, 0.8);
+  color: #666;
 }
 [data-genesis-container] .lm-blocks .atom {
   background-color: #9055AF;
@@ -16380,10 +16380,10 @@ body.g-prime {
   background-size: 50px 50px;
 }
 [data-genesis-container] .lm-blocks .system {
-  background-color: #20A085;
+  background-color: #1A826C;
 }
 [data-genesis-container] .lm-blocks .system.g-inheriting {
-  background-image: linear-gradient(-45deg, #20A085 25%, rgb(29.45, 147.25, 122.4015625) 25%, rgb(29.45, 147.25, 122.4015625) 50%, #20A085 50%, #20A085 75%, rgb(29.45, 147.25, 122.4015625) 75%, rgb(29.45, 147.25, 122.4015625));
+  background-image: linear-gradient(-45deg, #1A826C 25%, rgb(23.45, 117.25, 97.4076923077) 25%, rgb(23.45, 117.25, 97.4076923077) 50%, #1A826C 50%, #1A826C 75%, rgb(23.45, 117.25, 97.4076923077) 75%, rgb(23.45, 117.25, 97.4076923077));
   background-size: 50px 50px;
 }
 [data-genesis-container] .lm-blocks .placeholder {
@@ -16663,36 +16663,36 @@ body.g-prime {
   border-radius: 3px;
 }
 [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=position], [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=position], [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=position], [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=module], [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=module], [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=module], [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=widget], [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=widget], [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=widget], [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=position], [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=position], [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=position], [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=module], [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=module], [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=module], [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=widget], [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=widget], [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=widget], [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=position], [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=position], [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=position], [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=module], [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=module], [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=module], [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=widget], [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=widget], [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=widget], [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=position], [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=position], [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=position], [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=module], [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=module], [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=module], [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=widget], [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=widget], [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=widget], [data-genesis-container] #positions li[data-lm-blocktype=position], [data-genesis-container] #positions li[data-mm-blocktype=position], [data-genesis-container] #positions li[data-pm-blocktype=position], [data-genesis-container] #positions li[data-lm-blocktype=module], [data-genesis-container] #positions li[data-mm-blocktype=module], [data-genesis-container] #positions li[data-pm-blocktype=module], [data-genesis-container] #positions li[data-lm-blocktype=widget], [data-genesis-container] #positions li[data-mm-blocktype=widget], [data-genesis-container] #positions li[data-pm-blocktype=widget] {
-  color: #359AD9;
-  border: 2px solid #359AD9;
+  color: #2179B0;
+  border: 2px solid #2179B0;
 }
 [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=position].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=position] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=module].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=module] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=widget] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=widget].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=widget] .particle-icon, [data-genesis-container] #positions li[data-lm-blocktype=position].original-placeholder, [data-genesis-container] #positions li[data-lm-blocktype=position] .particle-icon, [data-genesis-container] #positions li[data-mm-blocktype=position].original-placeholder, [data-genesis-container] #positions li[data-mm-blocktype=position] .particle-icon, [data-genesis-container] #positions li[data-pm-blocktype=position].original-placeholder, [data-genesis-container] #positions li[data-pm-blocktype=position] .particle-icon, [data-genesis-container] #positions li[data-lm-blocktype=module].original-placeholder, [data-genesis-container] #positions li[data-lm-blocktype=module] .particle-icon, [data-genesis-container] #positions li[data-mm-blocktype=module].original-placeholder, [data-genesis-container] #positions li[data-mm-blocktype=module] .particle-icon, [data-genesis-container] #positions li[data-pm-blocktype=module].original-placeholder, [data-genesis-container] #positions li[data-pm-blocktype=module] .particle-icon, [data-genesis-container] #positions li[data-lm-blocktype=widget].original-placeholder, [data-genesis-container] #positions li[data-lm-blocktype=widget] .particle-icon, [data-genesis-container] #positions li[data-mm-blocktype=widget].original-placeholder, [data-genesis-container] #positions li[data-mm-blocktype=widget] .particle-icon, [data-genesis-container] #positions li[data-pm-blocktype=widget].original-placeholder, [data-genesis-container] #positions li[data-pm-blocktype=widget] .particle-icon {
   border: 0;
-  background-color: #359AD9;
+  background-color: #2179B0;
   color: #fff;
 }
 [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=particle], [data-genesis-container] #positions li[data-lm-blocktype=particle], [data-genesis-container] #positions li[data-mm-blocktype=particle], [data-genesis-container] #positions li[data-pm-blocktype=particle] {
-  color: #2A82B7;
-  border: 2px solid #2A82B7;
+  color: #2779AB;
+  border: 2px solid #2779AB;
 }
 [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li[data-pm-blocktype=particle] .particle-icon {
   border: 0;
-  background-color: #2A82B7;
+  background-color: #2779AB;
   color: #fff;
 }
 [data-genesis-container] .genesis-lm-particles-picker li.particle-category-dynamic-content[data-lm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li.particle-category-dynamic-content[data-mm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li.particle-category-dynamic-content[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-dynamic-content[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-dynamic-content[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-dynamic-content[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-dynamic-content[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-dynamic-content[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-dynamic-content[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-dynamic-content[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-dynamic-content[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-dynamic-content[data-pm-blocktype=particle], [data-genesis-container] #positions li.particle-category-dynamic-content[data-lm-blocktype=particle], [data-genesis-container] #positions li.particle-category-dynamic-content[data-mm-blocktype=particle], [data-genesis-container] #positions li.particle-category-dynamic-content[data-pm-blocktype=particle] {
-  color: #D35454;
-  border-color: #D35454;
+  color: #CE4040;
+  border-color: #CE4040;
 }
 [data-genesis-container] .genesis-lm-particles-picker li.particle-category-dynamic-content[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-dynamic-content[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-dynamic-content[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-dynamic-content[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-dynamic-content[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-dynamic-content[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-dynamic-content[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-dynamic-content[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-dynamic-content[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-dynamic-content[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-dynamic-content[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-dynamic-content[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-dynamic-content[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-dynamic-content[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-dynamic-content[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-dynamic-content[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-dynamic-content[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-dynamic-content[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-dynamic-content[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-dynamic-content[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-dynamic-content[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-dynamic-content[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-dynamic-content[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-dynamic-content[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-dynamic-content[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-dynamic-content[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-dynamic-content[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-dynamic-content[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-dynamic-content[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-dynamic-content[data-pm-blocktype=particle] .particle-icon {
-  background-color: #D35454;
+  background-color: #CE4040;
 }
 [data-genesis-container] .genesis-lm-particles-picker li.particle-category-general[data-lm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li.particle-category-general[data-mm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li.particle-category-general[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-general[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-general[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-general[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-general[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-general[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-general[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-general[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-general[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-general[data-pm-blocktype=particle], [data-genesis-container] #positions li.particle-category-general[data-lm-blocktype=particle], [data-genesis-container] #positions li.particle-category-general[data-mm-blocktype=particle], [data-genesis-container] #positions li.particle-category-general[data-pm-blocktype=particle] {
-  color: #2A82B7;
-  border-color: #2A82B7;
+  color: #2779AB;
+  border-color: #2779AB;
 }
 [data-genesis-container] .genesis-lm-particles-picker li.particle-category-general[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-general[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-general[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-general[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-general[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-general[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-general[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-general[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-general[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-general[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-general[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-general[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-general[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-general[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-general[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-general[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-general[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-general[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-general[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-general[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-general[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-general[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-general[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-general[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-general[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-general[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-general[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-general[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-general[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-general[data-pm-blocktype=particle] .particle-icon {
-  background-color: #2A82B7;
+  background-color: #2779AB;
 }
 [data-genesis-container] .genesis-lm-particles-picker li.particle-category-content[data-lm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li.particle-category-content[data-mm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li.particle-category-content[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-content[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-content[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-content[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-content[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-content[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-content[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-content[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-content[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-content[data-pm-blocktype=particle], [data-genesis-container] #positions li.particle-category-content[data-lm-blocktype=particle], [data-genesis-container] #positions li.particle-category-content[data-mm-blocktype=particle], [data-genesis-container] #positions li.particle-category-content[data-pm-blocktype=particle] {
   color: #8F4DAE;
@@ -16702,26 +16702,26 @@ body.g-prime {
   background-color: #8F4DAE;
 }
 [data-genesis-container] .genesis-lm-particles-picker li.particle-category-media[data-lm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li.particle-category-media[data-mm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li.particle-category-media[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-media[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-media[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-media[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-media[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-media[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-media[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-media[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-media[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-media[data-pm-blocktype=particle], [data-genesis-container] #positions li.particle-category-media[data-lm-blocktype=particle], [data-genesis-container] #positions li.particle-category-media[data-mm-blocktype=particle], [data-genesis-container] #positions li.particle-category-media[data-pm-blocktype=particle] {
-  color: #D9822B;
-  border-color: #D9822B;
+  color: #A4611D;
+  border-color: #A4611D;
 }
 [data-genesis-container] .genesis-lm-particles-picker li.particle-category-media[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-media[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-media[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-media[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-media[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-media[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-media[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-media[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-media[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-media[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-media[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-media[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-media[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-media[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-media[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-media[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-media[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-media[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-media[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-media[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-media[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-media[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-media[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-media[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-media[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-media[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-media[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-media[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-media[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-media[data-pm-blocktype=particle] .particle-icon {
-  background-color: #D9822B;
+  background-color: #A4611D;
 }
 [data-genesis-container] .genesis-lm-particles-picker li.particle-category-slider[data-lm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li.particle-category-slider[data-mm-blocktype=particle], [data-genesis-container] .genesis-lm-particles-picker li.particle-category-slider[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-slider[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-slider[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-particles-picker li.particle-category-slider[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-slider[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-slider[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-modules-picker li.particle-category-slider[data-pm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-slider[data-lm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-slider[data-mm-blocktype=particle], [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-slider[data-pm-blocktype=particle], [data-genesis-container] #positions li.particle-category-slider[data-lm-blocktype=particle], [data-genesis-container] #positions li.particle-category-slider[data-mm-blocktype=particle], [data-genesis-container] #positions li.particle-category-slider[data-pm-blocktype=particle] {
-  color: #2E9C76;
-  border-color: #2E9C76;
+  color: #268061;
+  border-color: #268061;
 }
 [data-genesis-container] .genesis-lm-particles-picker li.particle-category-slider[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-slider[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-slider[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-slider[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-slider[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li.particle-category-slider[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-slider[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-slider[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-slider[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-slider[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-slider[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li.particle-category-slider[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-slider[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-slider[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-slider[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-slider[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-slider[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li.particle-category-slider[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-slider[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-slider[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-slider[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-slider[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-slider[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li.particle-category-slider[data-pm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-slider[data-lm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-slider[data-lm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-slider[data-mm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-slider[data-mm-blocktype=particle] .particle-icon, [data-genesis-container] #positions li.particle-category-slider[data-pm-blocktype=particle].original-placeholder, [data-genesis-container] #positions li.particle-category-slider[data-pm-blocktype=particle] .particle-icon {
-  background-color: #2E9C76;
+  background-color: #268061;
 }
 [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=system], [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=system], [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=system], [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=system], [data-genesis-container] #positions li[data-lm-blocktype=system] {
-  color: #20A085;
-  border: 2px solid #20A085;
+  color: #1A826C;
+  border: 2px solid #1A826C;
 }
 [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=system].original-placeholder, [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=system] .particle-icon, [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=system].original-placeholder, [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=system] .particle-icon, [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=system].original-placeholder, [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=system] .particle-icon, [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=system].original-placeholder, [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=system] .particle-icon, [data-genesis-container] #positions li[data-lm-blocktype=system].original-placeholder, [data-genesis-container] #positions li[data-lm-blocktype=system] .particle-icon {
   border: 0;
-  background-color: #20A085;
+  background-color: #1A826C;
   color: #fff;
 }
 [data-genesis-container] .genesis-lm-particles-picker li[data-lm-blocktype=atom], [data-genesis-container] .genesis-mm-particles-picker li[data-lm-blocktype=atom], [data-genesis-container] .genesis-mm-modules-picker li[data-lm-blocktype=atom], [data-genesis-container] .genesis-mm-widgets-picker li[data-lm-blocktype=atom], [data-genesis-container] #positions li[data-lm-blocktype=atom] {
@@ -16798,8 +16798,7 @@ body.g-prime {
   border: 1px solid #d9dfe8;
   border-radius: 4px;
   background: #fff;
-  color: #777;
-  opacity: 0.9;
+  color: #666;
   cursor: pointer;
 }
 [data-genesis-container] .grid-structure-menu:hover, [data-genesis-container] .grid-structure-menu:focus {
@@ -16893,7 +16892,7 @@ body.g-prime {
   cursor: pointer;
 }
 [data-genesis-container] .lm-particle-pick-active {
-  outline: 3px solid rgba(42, 130, 183, 0.45);
+  outline: 3px solid rgba(39, 121, 171, 0.45);
   outline-offset: 3px;
 }
 
@@ -16925,8 +16924,8 @@ body.g-prime {
   transition: border-color 0.2s, background 0.2s;
 }
 .lm-row-picker .lm-row-preset:hover, .lm-row-picker .lm-row-preset:focus {
-  border-color: #2A82B7;
-  background: rgb(209.86, 231.5666666667, 244.64);
+  border-color: #2779AB;
+  background: rgb(197.5928571429, 225.1214285714, 241.9071428571);
   outline: none;
 }
 .lm-row-picker .lm-row-preset-bars {
@@ -16979,8 +16978,8 @@ body.g-prime {
   cursor: pointer;
 }
 .lm-row-picker .lm-row-breakpoints button[aria-selected=true] {
-  border-color: #2A82B7;
-  background: #2A82B7;
+  border-color: #2779AB;
+  background: #2779AB;
   color: #fff;
 }
 .lm-row-picker .lm-row-breakpoint-help {
@@ -17018,8 +17017,8 @@ body.g-prime {
   font-size: 1.5rem;
 }
 .lm-column-chooser .lm-column-choice:hover, .lm-column-chooser .lm-column-choice:focus {
-  border-color: #2A82B7;
-  background: rgb(209.86, 231.5666666667, 244.64);
+  border-color: #2779AB;
+  background: rgb(197.5928571429, 225.1214285714, 241.9071428571);
 }
 
 .lm-particle-picker-dialog {
@@ -17071,10 +17070,10 @@ body.g-prime {
   align-items: center;
   gap: 10px;
   padding: 12px;
-  border: 2px solid #2A82B7;
+  border: 2px solid #2779AB;
   border-radius: 4px;
   background: #fff;
-  color: #2A82B7;
+  color: #2779AB;
   text-align: left;
   cursor: pointer;
 }
@@ -17087,15 +17086,15 @@ body.g-prime {
   justify-content: center;
   margin: -12px 2px -12px -12px;
   align-self: stretch;
-  background: #2A82B7;
+  background: #2779AB;
   color: #fff;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item[data-lm-blocktype=position], .lm-particle-picker-dialog .lm-particle-picker-item[data-lm-blocktype=module], .lm-particle-picker-dialog .lm-particle-picker-item[data-lm-blocktype=widget] {
-  border-color: #359AD9;
-  color: #359AD9;
+  border-color: #2179B0;
+  color: #2179B0;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item[data-lm-blocktype=position] .particle-icon, .lm-particle-picker-dialog .lm-particle-picker-item[data-lm-blocktype=module] .particle-icon, .lm-particle-picker-dialog .lm-particle-picker-item[data-lm-blocktype=widget] .particle-icon {
-  background: #359AD9;
+  background: #2179B0;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item[data-lm-blocktype=spacer] {
   border-color: rgb(208.25, 208.25, 208.25);
@@ -17106,25 +17105,25 @@ body.g-prime {
   color: #666;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item[data-lm-blocktype=system] {
-  border-color: #20A085;
-  color: #20A085;
+  border-color: #1A826C;
+  color: #1A826C;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item[data-lm-blocktype=system] .particle-icon {
-  background: #20A085;
+  background: #1A826C;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item.particle-category-dynamic-content[data-lm-blocktype=particle] {
-  border-color: #D35454;
-  color: #D35454;
+  border-color: #CE4040;
+  color: #CE4040;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item.particle-category-dynamic-content[data-lm-blocktype=particle] .particle-icon {
-  background: #D35454;
+  background: #CE4040;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item.particle-category-general[data-lm-blocktype=particle] {
-  border-color: #2A82B7;
-  color: #2A82B7;
+  border-color: #2779AB;
+  color: #2779AB;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item.particle-category-general[data-lm-blocktype=particle] .particle-icon {
-  background: #2A82B7;
+  background: #2779AB;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item.particle-category-content[data-lm-blocktype=particle] {
   border-color: #8F4DAE;
@@ -17134,18 +17133,18 @@ body.g-prime {
   background: #8F4DAE;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item.particle-category-media[data-lm-blocktype=particle] {
-  border-color: #D9822B;
-  color: #D9822B;
+  border-color: #A4611D;
+  color: #A4611D;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item.particle-category-media[data-lm-blocktype=particle] .particle-icon {
-  background: #D9822B;
+  background: #A4611D;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item.particle-category-slider[data-lm-blocktype=particle] {
-  border-color: #2E9C76;
-  color: #2E9C76;
+  border-color: #268061;
+  color: #268061;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item.particle-category-slider[data-lm-blocktype=particle] .particle-icon {
-  background: #2E9C76;
+  background: #268061;
 }
 .lm-particle-picker-dialog .lm-particle-picker-item:hover, .lm-particle-picker-dialog .lm-particle-picker-item:focus {
   background: #f5f7fa;
@@ -17333,7 +17332,7 @@ body.g-prime {
   background-image: linear-gradient(-45deg, #48B0D7 25%, rgb(59.4443946188, 170.5798206278, 212.2556053812) 25%, rgb(59.4443946188, 170.5798206278, 212.2556053812) 50%, #48B0D7 50%, #48B0D7 75%, rgb(59.4443946188, 170.5798206278, 212.2556053812) 75%, rgb(59.4443946188, 170.5798206278, 212.2556053812));
   background-size: 50px 50px;
 }
-[data-genesis-container] .menu-header h2, [data-genesis-container] .menu-header .h2 {
+[data-genesis-container] .menu-header h2, [data-genesis-container] .menu-header div:where(.g-swipercarousel-item-desc), [data-genesis-container] .menu-header .h2 {
   display: inline-block;
   margin-right: 1rem;
 }
@@ -17500,7 +17499,7 @@ body.g-prime {
 [data-genesis-container] .menu-add-dialog {
   min-width: 20rem;
 }
-[data-genesis-container] .menu-add-dialog h2, [data-genesis-container] .menu-add-dialog .h2 {
+[data-genesis-container] .menu-add-dialog h2, [data-genesis-container] .menu-add-dialog div:where(.g-swipercarousel-item-desc), [data-genesis-container] .menu-add-dialog .h2 {
   margin: 0 0 1rem;
 }
 [data-genesis-container] .menu-add-choices {
@@ -18080,7 +18079,7 @@ html.genesis-dialog-open {
   font-size: 1rem;
   line-height: 1.5;
 }
-[data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h1, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h1, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h2, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h2, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h3, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h3, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h4, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h4, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h5, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h5, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h6, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h6, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content p, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content ul {
+[data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h1, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h1, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h2, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content div:where(.g-swipercarousel-item-desc), [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h2, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h3, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h3, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h4, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h4, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h5, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h5, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content h6, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content .h6, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content p, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-content ul {
   color: inherit;
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-close {
@@ -18111,7 +18110,7 @@ html.genesis-dialog-open {
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .g-menuitem-path {
   display: block;
-  color: #439A86;
+  color: #377E6D;
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .g-modal-actions {
   background: #eaeaea;
@@ -18854,8 +18853,8 @@ html.genesis-dialog-open {
   background-color: rgb(244.8, 244.8, 244.8);
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default.genesis-modal-icons .genesis-content .icons-wrapper ul li.active {
-  background-color: #439A86;
-  color: rgb(231.3076923077, 244.6923076923, 241.6153846154);
+  background-color: #377E6D;
+  color: rgb(203.4861878453, 232.5138121547, 225.5635359116);
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default.genesis-modal-icons .genesis-content .icons-wrapper ul li.active i {
   color: #fff;
@@ -18898,8 +18897,8 @@ html.genesis-dialog-open {
   cursor: pointer;
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default.genesis-modal-filepicker .genesis-content .g-particles-header .files-mode .file-mode.active {
-  background-color: #439A86;
-  color: rgb(231.3076923077, 244.6923076923, 241.6153846154);
+  background-color: #377E6D;
+  color: rgb(203.4861878453, 232.5138121547, 225.5635359116);
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default.genesis-modal-filepicker .genesis-content .g-particles-header .files-mode .file-mode:first-child {
   border-radius: 0.1875rem 0 0 0.1875rem;
@@ -19106,7 +19105,7 @@ html.genesis-dialog-open {
   display: block;
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default.genesis-modal-filepicker .genesis-content .g-files.g-filemode-thumbnails li.selected span:not(.g-file-delete):not(.g-file-preview) {
-  background-color: #439A86 !important;
+  background-color: #377E6D !important;
   color: #fff !important;
   padding: 0 6px !important;
 }
@@ -19160,11 +19159,11 @@ html.genesis-dialog-open {
   background-color: #f5f5f5;
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default.genesis-modal-filepicker .genesis-content .g-files.g-filemode-list li.selected {
-  background-color: #439A86 !important;
+  background-color: #377E6D !important;
   color: #fff !important;
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default.genesis-modal-filepicker .genesis-content .g-files.g-filemode-list li.selected > span:not(.g-file-name):not(.g-file-delete):not(.g-file-preview) {
-  color: rgb(106.9230769231, 190.5769230769, 171.3461538462);
+  color: rgb(79.226519337, 178.273480663, 154.5580110497);
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default.genesis-modal-filepicker .genesis-content .g-files.g-filemode-list li.g-file-uploading .g-file-mtime, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default.genesis-modal-filepicker .genesis-content .g-files.g-filemode-list li.g-file-uploading .g-file-progress-text {
   display: none;
@@ -19313,17 +19312,17 @@ html.genesis-dialog-open {
 }
 [data-genesis-container] .genesis-tabs-container .g-tabs li a {
   display: block;
-  color: #439A86;
+  color: #377E6D;
 }
 [data-genesis-container] .genesis-tabs-container .g-tabs li a span {
   padding: 0.2rem 0.5rem;
 }
 [data-genesis-container] .genesis-tabs-container .g-tabs li a:hover {
-  color: rgb(36.0769230769, 82.9230769231, 72.1538461538);
+  color: rgb(24.0055248619, 54.9944751381, 47.5745856354);
 }
 [data-genesis-container] .genesis-tabs-container .g-tabs li.active a span {
   color: #fff;
-  background-color: #439A86;
+  background-color: #377E6D;
   border-radius: 1rem;
 }
 [data-genesis-container] .genesis-tabs-container .g-panes {
@@ -19370,7 +19369,7 @@ html.genesis-dialog-open {
   right: 5px;
   top: 2px;
   font-size: 0.6em;
-  color: #439A86;
+  color: #377E6D;
 }
 [data-genesis-container] .g-particles-footer {
   padding-top: 15px;
@@ -19385,12 +19384,12 @@ html.genesis-dialog-open {
   border-radius: 3px;
   border: 1px solid #ddd;
 }
-[data-genesis-container] #g-changelog h1, [data-genesis-container] #g-changelog .h1, [data-genesis-container] #g-changelog h2, [data-genesis-container] #g-changelog .h2 {
+[data-genesis-container] #g-changelog h1, [data-genesis-container] #g-changelog .h1, [data-genesis-container] #g-changelog h2, [data-genesis-container] #g-changelog div:where(.g-swipercarousel-item-desc), [data-genesis-container] #g-changelog .h2 {
   margin: 0;
   text-align: center;
   color: #8F4DAE;
 }
-[data-genesis-container] #g-changelog h2, [data-genesis-container] #g-changelog .h2 {
+[data-genesis-container] #g-changelog h2, [data-genesis-container] #g-changelog div:where(.g-swipercarousel-item-desc), [data-genesis-container] #g-changelog .h2 {
   font-size: 0.8rem;
   margin-bottom: 1.5rem;
   color: #999;
@@ -19703,7 +19702,7 @@ html.genesis-dialog-open {
   background-color: #202a34 !important;
   border-color: #35424e !important;
 }
-[data-genesis-container].genesis-dark-mode a, [data-genesis-container].genesis-dark-mode h1, [data-genesis-container].genesis-dark-mode .h1, [data-genesis-container].genesis-dark-mode h2, [data-genesis-container].genesis-dark-mode .h2, [data-genesis-container].genesis-dark-mode h3, [data-genesis-container].genesis-dark-mode .h3, [data-genesis-container].genesis-dark-mode h4, [data-genesis-container].genesis-dark-mode .h4, [data-genesis-container].genesis-dark-mode h5, [data-genesis-container].genesis-dark-mode .h5, [data-genesis-container].genesis-dark-mode label {
+[data-genesis-container].genesis-dark-mode a, [data-genesis-container].genesis-dark-mode h1, [data-genesis-container].genesis-dark-mode .h1, [data-genesis-container].genesis-dark-mode h2, [data-genesis-container].genesis-dark-mode div:where(.g-swipercarousel-item-desc), [data-genesis-container].genesis-dark-mode .h2, [data-genesis-container].genesis-dark-mode h3, [data-genesis-container].genesis-dark-mode .h3, [data-genesis-container].genesis-dark-mode h4, [data-genesis-container].genesis-dark-mode .h4, [data-genesis-container].genesis-dark-mode h5, [data-genesis-container].genesis-dark-mode .h5, [data-genesis-container].genesis-dark-mode label {
   color: #dfe7ed;
 }
 [data-genesis-container].genesis-dark-mode input, [data-genesis-container].genesis-dark-mode select, [data-genesis-container].genesis-dark-mode textarea,
@@ -19832,19 +19831,19 @@ html.genesis-dialog-open {
   color: #aebdc8;
 }
 [data-genesis-container].genesis-dark-mode .lm-particle-picker-item.particle-category-dynamic-content[data-lm-blocktype=particle] {
-  border-color: #D35454 !important;
-  color: rgb(229.7869767442, 157.0130232558, 157.0130232558) !important;
+  border-color: #CE4040 !important;
+  color: rgb(224.7425, 137.0575, 137.0575) !important;
 }
 [data-genesis-container].genesis-dark-mode .lm-particle-picker-item.particle-category-dynamic-content[data-lm-blocktype=particle] .particle-icon {
-  background: #D35454 !important;
+  background: #CE4040 !important;
   color: #fff !important;
 }
 [data-genesis-container].genesis-dark-mode .lm-particle-picker-item.particle-category-general[data-lm-blocktype=particle] {
-  border-color: #2A82B7 !important;
-  color: rgb(97.864, 173.4266666667, 218.936) !important;
+  border-color: #2779AB !important;
+  color: rgb(85.4657142857, 166.7628571429, 216.3342857143) !important;
 }
 [data-genesis-container].genesis-dark-mode .lm-particle-picker-item.particle-category-general[data-lm-blocktype=particle] .particle-icon {
-  background: #2A82B7 !important;
+  background: #2779AB !important;
   color: #fff !important;
 }
 [data-genesis-container].genesis-dark-mode .lm-particle-picker-item.particle-category-content[data-lm-blocktype=particle] {
@@ -19856,19 +19855,19 @@ html.genesis-dialog-open {
   color: #fff !important;
 }
 [data-genesis-container].genesis-dark-mode .lm-particle-picker-item.particle-category-media[data-lm-blocktype=particle] {
-  border-color: #D9822B !important;
-  color: rgb(230.9536, 175.9, 120.8464) !important;
+  border-color: #A4611D !important;
+  color: rgb(221.1616580311, 142.9834196891, 63.6383419689) !important;
 }
 [data-genesis-container].genesis-dark-mode .lm-particle-picker-item.particle-category-media[data-lm-blocktype=particle] .particle-icon {
-  background: #D9822B !important;
+  background: #A4611D !important;
   color: #fff !important;
 }
 [data-genesis-container].genesis-dark-mode .lm-particle-picker-item.particle-category-slider[data-lm-blocktype=particle] {
-  border-color: #2E9C76 !important;
-  color: rgb(88.0336633663, 205.7663366337, 165.095049505) !important;
+  border-color: #268061 !important;
+  color: rgb(60.5325301205, 197.2674698795, 150.1698795181) !important;
 }
 [data-genesis-container].genesis-dark-mode .lm-particle-picker-item.particle-category-slider[data-lm-blocktype=particle] .particle-icon {
-  background: #2E9C76 !important;
+  background: #268061 !important;
   color: #fff !important;
 }
 [data-genesis-container].genesis-dark-mode .button:not(.button-save), [data-genesis-container].genesis-dark-mode button:not(.particle-remove):not(.lm-column-add) {

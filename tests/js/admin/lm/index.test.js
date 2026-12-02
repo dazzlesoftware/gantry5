@@ -37,6 +37,7 @@ describe('lm/index (layout manager page)', () => {
         expect(lm.history.index).toBe(1);
         expect(lastSnapshot()[0].children[0].children[0].children).toEqual([]);
         expect(document.querySelector('[data-lm-back]').classList.contains('disabled')).toBe(false);
+        expect(document.querySelector('[data-lm-back]').getAttribute('aria-disabled')).toBe('false');
         // The layout now differs from the saved state.
         expect(document.querySelector('[data-save="Layout"] .changes-indicator')).not.toBeNull();
     });
@@ -50,6 +51,7 @@ describe('lm/index (layout manager page)', () => {
         expect(node('logo-1')).not.toBeNull();
         expect(back.classList.contains('disabled')).toBe(true);
         expect(forward.classList.contains('disabled')).toBe(false);
+        expect([back, forward].map((button) => button.getAttribute('aria-disabled'))).toEqual(['true', 'false']);
         expect(document.querySelector('.layout-title small').textContent).toBe('(Default)');
         expect(document.querySelector('[data-save="Layout"] .changes-indicator')).toBeNull();
 
@@ -60,6 +62,7 @@ describe('lm/index (layout manager page)', () => {
         expect(node('logo-1')).toBeNull();
         expect(forward.classList.contains('disabled')).toBe(true);
         expect(back.classList.contains('disabled')).toBe(false);
+        expect([back, forward].map((button) => button.getAttribute('aria-disabled'))).toEqual(['false', 'true']);
     });
 
     it('section "+" opens the row picker and inserts a preset row', () => {

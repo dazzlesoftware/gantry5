@@ -1,7 +1,7 @@
 // Core
 $core-text:                     #111 !default;
 $secondary-text:				#314C59 !default;
-$core-accent:                   #439A86 !default;
+$core-accent:                   #377E6D !default; // #439A86 darkened: white text on it reaches 4.5:1 (WCAG AA)
 $secondary-accent:              #729DAE !default;
 $tertiary-accent:              	#48B0D7 !default;
 $white:                         #fff !default;
@@ -21,7 +21,7 @@ $pink:                          #ec87c0 !default;
 $blue: 							#3288e6 !default;
 
 // Buttons
-$button-bg:						#999999 !default;
+$button-bg:						#737373 !default; // was #999: white text reaches 4.5:1
 
 // Body
 $body-bg:                       #354D59 !default;
@@ -38,7 +38,7 @@ $main-bg:                       #f0f0f0 !default;
 // NavBar
 $navbar-bg:                    	#DADADA !default;
 $navbar-border:					#C6C6C6 !default;
-$navbar-color:                 	#666 !default;
+$navbar-color:                 	#5e5e5e !default; // was #666: 4.5:1 on the navbar background
 $navbar-active:                	$main-bg !default;
 $navbar-active-color:          	$secondary-text !default;
 
