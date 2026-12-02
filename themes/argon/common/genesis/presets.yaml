@@ -12,7 +12,7 @@ preset1:
       color-1: '#4db2b3'
       color-2: '#8f4dae'
     link:
-      regular: '#4db2b3'
+      regular: '#337677'
       hover:   '#424753'
     font:
       family-default: 'Raleway, Helvetica, Tahoma, Geneva, Arial, sans-serif'

@@ -5684,8 +5684,9 @@
           el: this.getPaginationElement(),
           bulletElement: "button",
           clickable: true,
+          // Swiper's A11y module does not label bullets that renderBullet renders: name them here.
           renderBullet(index, className) {
-            return '<button class="'.concat(className, '" type="button"><span></span></button>');
+            return '<button class="'.concat(className, '" type="button" aria-label="Go to slide ').concat(index + 1, '"><span></span></button>');
           }
         } : false,
         slidesPerView,
@@ -6080,4 +6081,3 @@
   window.GenesisSwiper = window.GenesisSwiper;
 })();
 /*! Swiper 14.0.7 | Copyright 2014-2026 Vladimir Kharlampidi | MIT License */
-//# sourceMappingURL=swiper.js.map

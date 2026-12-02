@@ -4,6 +4,13 @@
     padding: $section-padding 0;
 }
 
+// The utility section is dark: links (and the Content Tabs titles on their 15 % accent tint) in a
+// light accent tint, 4.5:1 contrast. :where() keeps the specificity of the global link rule (a), so
+// buttons and hover colours still win as before.
+:where(#g-utility) a {
+    color: lighten($accent-color-1, 22%);
+}
+
 @media print {
     #g-utility {
         background: #fff !important;

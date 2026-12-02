@@ -225,8 +225,9 @@ class GenesisSwiper {
                 el: this.getPaginationElement(),
                 bulletElement: 'button',
                 clickable: true,
+                // Swiper's A11y module does not label bullets that renderBullet renders: name them here.
                 renderBullet(index, className) {
-                    return `<button class="${className}" type="button"><span></span></button>`;
+                    return `<button class="${className}" type="button" aria-label="Go to slide ${index + 1}"><span></span></button>`;
                 }
             } : false,
             slidesPerView,

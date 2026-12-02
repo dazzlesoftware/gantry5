@@ -82,7 +82,8 @@
             // Label
             .item-label {
                 display: inline-block;
-                background: $accent-color-1;
+                // Darkened: the white label text needs 4.5:1 contrast.
+                background: darken($accent-color-1, 14%);
                 padding: 0.35em 0.85em;
                 margin-bottom: 0.5rem;
                 font-size: $core-font-size - 0.1875;

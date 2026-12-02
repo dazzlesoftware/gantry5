@@ -81,7 +81,15 @@
             select(target, true);
         });
     });
-    tabs.querySelector('.g-contenttabs-tab-wrapper-container')?.setAttribute('role', 'tablist');
+    const tablist = tabs.querySelector('.g-contenttabs-tab-wrapper-container');
+    tablist?.setAttribute('role', 'tablist');
+    links.forEach((link, index) => {
+        // The list items (and heads) between the tablist and its tabs only lay the tabs out.
+        for (let node = link.parentElement; node && node !== tablist && tablist?.contains(node); node = node.parentElement) {
+            node.setAttribute('role', 'presentation');
+        }
+        if (panels[index]?.id) link.setAttribute('aria-controls', panels[index].id);
+    });
     select(0);
 })();
 </script>

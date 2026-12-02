@@ -73,7 +73,8 @@
 
 .ui-tabs-active {
     .g-contenttabs-tab-wrapper-head {
-        background: $accent-color-1;
+        // Darkened: white text needs 4.5:1 contrast.
+        background: darken($accent-color-1, 14%);
     }
 
     .g-contenttabs-tab-title {

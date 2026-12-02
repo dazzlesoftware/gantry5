@@ -76,6 +76,33 @@ final class SocialOutputTest extends ParticleOutputTestCase
         self::assertSame('/x', $unknown->attr('//a', 'href'));
     }
 
+    public function testIconOnlyLinksHaveAnAccessibleName(): void
+    {
+        // Argon's default social items: icon only, a name, no title or text (axe: link-name).
+        $out = $this->renderParticle('social', ['display' => 'icons_only', 'target' => '_blank', 'items' => [
+            ['icon' => 'fa fa-twitter fa-fw', 'text' => '', 'link' => '#', 'name' => 'Twitter'],
+            ['icon' => 'fa fa-google-plus fa-fw', 'link' => '#'],
+            ['icon' => 'fab fa-lg fa-x-twitter', 'link' => '#'],
+            ['icon' => 'custom-icon', 'link' => '#'],
+            self::ITEMS[2],
+            ['icon' => 'fa fa-facebook', 'name' => 'Facebook', 'title' => 'Like us', 'link' => '#'],
+            ['icon' => 'fa fa-facebook', 'name' => '"><b>x</b>', 'link' => '#'],
+        ]]);
+
+        $links = $out->all('//a');
+        self::assertSame(
+            ['Twitter', 'Google Plus', 'X Twitter', null, 'Mail', 'Like us', '"><b>x</b>'],
+            array_map(static fn (\DOMElement $a): ?string => $a->hasAttribute('aria-label') ? $a->getAttribute('aria-label') : null, $links),
+            'The accessible name: the title, the text, the item name, or the name of the Font Awesome icon.'
+        );
+        self::assertFalse($links[0]->hasAttribute('title'), 'No tooltip added: the name is only the accessible name.');
+        self::assertSame('Like us', $links[5]->getAttribute('title'));
+        self::assertNoInjectedMarkup($out);
+        foreach ($out->all('//a/span') as $icon) {
+            self::assertSame('true', $icon->getAttribute('aria-hidden'), 'The icon is decorative.');
+        }
+    }
+
     public function testSocialPayloadsAreEscaped(): void
     {
         $out = $this->renderParticle('social', [

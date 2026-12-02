@@ -118,7 +118,7 @@ body span.para {
 }
 
 a {
-  color: #4db2b3;
+  color: #337677;
   transition: all 0.2s;
 }
 a:hover {
@@ -1411,6 +1411,10 @@ input[type=color]:focus, input[type=date]:focus, input[type=datetime]:focus, inp
   padding: 3rem 0;
 }
 
+:where(#g-utility) a {
+  color: #9cd4d5;
+}
+
 @media print {
   #g-utility {
     background: #fff !important;
@@ -1943,7 +1947,7 @@ input[type=color]:focus, input[type=date]:focus, input[type=datetime]:focus, inp
 }
 .g-contentcubes .cube-items-wrapper .cube-content-wrapper .item-label {
   display: inline-block;
-  background: #4db2b3;
+  background: #378181;
   padding: 0.35em 0.85em;
   margin-bottom: 0.5rem;
   font-size: 0.8125rem;
@@ -2051,7 +2055,7 @@ input[type=color]:focus, input[type=date]:focus, input[type=datetime]:focus, inp
 }
 
 .ui-tabs-active .g-contenttabs-tab-wrapper-head {
-  background: #4db2b3;
+  background: #378181;
 }
 .ui-tabs-active .g-contenttabs-tab-title {
   color: #ffffff;

@@ -159,6 +159,90 @@ final class ThemePageTest extends IntegrationTestCase
         self::assertFileExists($responsive, 'The Genesis Core responsive stylesheet is compiled per outline.');
     }
 
+    /**
+     * Argon (the theme of the end-to-end accessibility scans): text colours of its default style
+     * meet WCAG AA contrast (4.5:1) on the backgrounds they are used on (axe color-contrast).
+     *
+     * @dataProvider argon
+     */
+    public function testArgonTextColoursMeetContrast(string $theme): void
+    {
+        $this->renderPage($theme, 'default');
+        $css = (string) file_get_contents(GENESIS_ROOT . "/tests/.sites/.cache/{$theme}/media/css-compiled/{$theme}.css");
+
+        $link = self::cssValue($css, 'a', 'color');
+        foreach (['#ffffff' => 'base background', '#f4f5f7' => 'intro and above backgrounds'] as $background => $where) {
+            self::assertGreaterThanOrEqual(4.5, self::contrast($link, $background), "Links ({$link}) on the {$where} ({$background}).");
+        }
+        // Content Tabs: inactive titles are links on a 15 % accent tint, the active title is white.
+        $tint = self::cssValue($css, '.g-contenttabs .g-contenttabs-tab-wrapper-head', 'background');
+        self::assertGreaterThanOrEqual(4.5, self::contrast($link, self::over($tint, '#ffffff')), "Inactive tab titles ({$link}) on {$tint}.");
+        // The dark utility section (the home page's Content Tabs): its own link colour.
+        $utility = self::cssValue($css, '#g-utility', 'background');
+        $utilityLink = self::cssValue($css, ':where(#g-utility) a', 'color');
+        self::assertGreaterThanOrEqual(4.5, self::contrast($utilityLink, $utility), "Utility links ({$utilityLink}) on {$utility}.");
+        self::assertGreaterThanOrEqual(4.5, self::contrast($utilityLink, self::over($tint, $utility)), "Inactive tab titles in the utility section ({$utilityLink}) on {$tint} over {$utility}.");
+        $active = self::cssValue($css, '.ui-tabs-active .g-contenttabs-tab-wrapper-head', 'background');
+        self::assertGreaterThanOrEqual(4.5, self::contrast('#ffffff', $active), "The active tab title (white) on {$active}.");
+        // Content Cubes: white labels.
+        $label = self::cssValue($css, '.g-contentcubes .cube-items-wrapper .cube-content-wrapper .item-label', 'background');
+        self::assertGreaterThanOrEqual(4.5, self::contrast('#ffffff', $label), "Content cube labels (white) on {$label}.");
+    }
+
+    public static function argon(): iterable
+    {
+        yield 'argon/contrast' => ['argon'];
+    }
+
+    /**
+     * The value of a property in the first rule whose selector is exactly $selector.
+     */
+    private static function cssValue(string $css, string $selector, string $property): string
+    {
+        $css = (string) preg_replace('#/\*.*?\*/#s', '', $css);
+        $pattern = '/(?:^|[}\s])' . preg_quote($selector, '/') . '\s*\{([^}]*)\}/';
+        self::assertSame(1, preg_match($pattern, $css, $rule), "Rule {$selector}");
+        self::assertSame(1, preg_match('/(?:^|;|\s)' . preg_quote($property, '/') . '\s*:\s*([^;]+)/', $rule[1], $value), "{$selector} { {$property} }");
+
+        return trim($value[1]);
+    }
+
+    /**
+     * @return array{float, float, float, float} r, g, b (0-255), alpha
+     */
+    private static function rgba(string $color): array
+    {
+        if (preg_match('/^#([0-9a-f]{6})$/i', $color, $m)) {
+            return [(float) hexdec(substr($m[1], 0, 2)), (float) hexdec(substr($m[1], 2, 2)), (float) hexdec(substr($m[1], 4, 2)), 1.0];
+        }
+        self::assertSame(1, preg_match('/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/', $color, $m), "Colour {$color}");
+
+        return [(float) $m[1], (float) $m[2], (float) $m[3], isset($m[4]) ? (float) $m[4] : 1.0];
+    }
+
+    /** A translucent colour over an opaque background. */
+    private static function over(string $color, string $background): string
+    {
+        [$r, $g, $b, $a] = self::rgba($color);
+        $under = self::rgba($background);
+
+        return sprintf('#%02x%02x%02x', ...array_map(static fn (float $c, float $u): int => (int) round($c * $a + $u * (1 - $a)), [$r, $g, $b], array_slice($under, 0, 3)));
+    }
+
+    /** WCAG 2 contrast ratio of two opaque colours. */
+    private static function contrast(string $a, string $b): float
+    {
+        $luminance = static function (string $color): float {
+            [$r, $g, $b] = self::rgba($color);
+            $c = array_map(static fn (float $v): float => ($v /= 255) <= 0.03928 ? $v / 12.92 : (($v + 0.055) / 1.055) ** 2.4, [$r, $g, $b]);
+
+            return 0.2126 * $c[0] + 0.7152 * $c[1] + 0.0722 * $c[2];
+        };
+        $l = [$luminance($a), $luminance($b)];
+
+        return (max($l) + 0.05) / (min($l) + 0.05);
+    }
+
     public static function themes(): iterable
     {
         foreach (glob(GENESIS_ROOT . '/themes/*/common/layouts/default.yaml') ?: [] as $file) {

@@ -66,7 +66,13 @@ describe('GenesisSwiper markup preparation', () => {
         expect(params.navigation.enabled === false || params.navigation === false).toBe(true);
         expect(params.pagination.el).toBe(element.querySelector(':scope > .swiper-pagination'));
         expect(params.pagination.clickable).toBe(true);
-        expect(params.pagination.renderBullet(2, 'bullet')).toBe('<button class="bullet" type="button"><span></span></button>');
+        // Swiper's A11y module does not label rendered bullets: the bullet carries its accessible name (axe: button-name).
+        expect(params.pagination.renderBullet(2, 'bullet')).toBe('<button class="bullet" type="button" aria-label="Go to slide 3"><span></span></button>');
+        element.querySelectorAll('.swiper-pagination-bullet').forEach((bullet, index) => {
+            expect(bullet.tagName).toBe('BUTTON');
+            expect(bullet.getAttribute('aria-label')).toBe(`Go to slide ${index + 1}`);
+        });
+        expect(element.querySelectorAll('.swiper-pagination-bullet')).toHaveLength(2);
     });
 
     it('completes partial navigation markup and gives non-button controls a role', async () => {

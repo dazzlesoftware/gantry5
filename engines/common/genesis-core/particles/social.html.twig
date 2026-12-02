@@ -13,9 +13,15 @@
             {% endif %}
             {% set title = (item.title is not empty) ? item.title|e : item.text|e %}
             {% set titleAttrib = (title is not empty) ? ' title="' ~ title ~ '" aria-label="' ~ title ~ '"' : '' %}
+            {% if title is empty %}
+                {# No title or text (an icon-only link): the accessible name is the item name, or the icon's name (fa-twitter: "Twitter"). #}
+                {% set iconName = (item.icon|default('') ~ '')|split(' ')|filter(c => c starts with 'fa-' and not (c matches '/^fa-(fw|xs|sm|lg|xl|2xs|2xl|\\d+x|li|ul|border|inverse|spin|pulse|beat|fade|beat-fade|bounce|flip|shake|spin-pulse|spin-reverse|brands|solid|regular|light|thin|duotone|sharp|classic|stack|stack-1x|stack-2x|pull-left|pull-right|pull-start|pull-end|rotate-\\d+|rotate-by|flip-horizontal|flip-vertical|flip-both|swap-opacity)$/'))|first %}
+                {% set name = item.name|default(iconName ? iconName[3:]|replace({'-': ' '})|title : '') %}
+                {% set titleAttrib = (name is not empty) ? ' aria-label="' ~ name|e ~ '"' : '' %}
+            {% endif %}
             {% set classAttrib = (item.class is not empty) ? ' class="' ~ item.class|e ~ '"' : '' %}
             <a href="{{ item.link|e }}"{{ classAttrib|raw }}{{ targetAttrib|raw }}{{ titleAttrib|raw }}>
-                {% if particle.display in ['both', 'icons_only'] %}<span class="{{ item.icon|e }}"></span>{% endif %}
+                {% if particle.display in ['both', 'icons_only'] %}<span class="{{ item.icon|e }}" aria-hidden="true"></span>{% endif %}
                 {% if particle.display in ['both', 'text_only'] %}<span class="g-social-text">{{ item.text|e }}</span>{% endif %}
             </a>
         {% endfor %}
