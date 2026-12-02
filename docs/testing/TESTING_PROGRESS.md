@@ -139,8 +139,29 @@ PHP branch coverage: a whole-suite `--path-coverage` run is impractical with Xde
 ConfigFileFinder 88.1 %, ContentBlock 98.5 %, HtmlBlock 96.3 %, Folder 88.0 %, ThemeDetails 88.6 %.
 The project-wide 90 % branch target is therefore not verified for PHP (JavaScript: 94.17 %).
 
+## Third round (2026-12-02)
+
+Done: branch coverage measured and raised; layout block widths (Format3); outline import/export
+ported from Gantry 5; 137 shared theme particles moved to content providers; theme particles safe
+with several instances; invalid preset values; frontend accessibility (baseline frontend entries
+removed) and admin ARIA; Grav 2 / Admin2 support with a Grav 2 e2e environment; Parsedown 1.8,
+updated lock files, PHPStan level 2; Firefox particle defaults page; pages unstyled while another
+request compiles the stylesheet; inline Twig in markdown; WordPress deploy maintenance mode;
+visual baselines per operating system.
+
+| Run | Result |
+| --- | --- |
+| `php bin/test` (PHP 8.3/8.4/8.5) | 15/15 PASS per version: php83 133 (2 skipped), php84 5, php85 7, integration 2762 (16 skipped, no incomplete), themes 4288 tests in 49 themes |
+| `npm run test:js:coverage` | 1443 tests; 99.1 % lines, 94.2 % branches |
+| `vendor/bin/phpstan analyse` (level 2) | no errors |
+| `bin/e2e` (Joomla, WordPress, Grav 1.7, Grav 2 x Chromium/Firefox/WebKit x 3 viewports: 492 tests) | 473 passed; 18 failures are the Grav 2 visual tests whose new baselines await review (branch `review/visual-baselines`); 1 test race fixed and re-verified (50/50) |
+| PHP coverage (`tests/coverage-branches`) | branches 92.12 %, lines 98.80 % |
+
+New visual baselines (72 Linux, 18 Windows Grav 2) are on `review/visual-baselines` for review;
+they are not on develop.
+
 ## Next task
 
-Follow-ups are in `KNOWN_ISSUES.md`: PHP branch coverage (needs PCOV or a faster path-coverage
-setup), PHPStan level 2, single-instance ids, Linux visual baselines, platform composer.lock files,
-Import page, Joomla-only fields in shared theme particles, Grav 2 support.
+Review and merge `review/visual-baselines`. Remaining items are in `KNOWN_ISSUES.md` (admin colour
+contrast and accessible-name entries of the a11y baseline, modal tab ARIA, Kovana menus opening
+together, legacy Joomla-source particles to re-save, phpBB without an e2e environment).
