@@ -1539,10 +1539,45 @@
     }
     $to.style(styles);
   };
+  var measureContext;
+  var measureWithCanvas = function(str, $parent) {
+    if (measureContext === void 0) {
+      let context = null;
+      try {
+        context = document.createElement("canvas").getContext("2d");
+      } catch (e) {
+        context = null;
+      }
+      measureContext = context && typeof context.measureText === "function" ? context : null;
+    }
+    let element = $parent && $parent[0];
+    if (!measureContext || !element || !element.isConnected) {
+      return null;
+    }
+    let style = window.getComputedStyle(element);
+    if (!style || !style.fontSize || !style.fontFamily) {
+      return null;
+    }
+    let text = str;
+    if (style.textTransform === "uppercase") {
+      text = text.toUpperCase();
+    } else if (style.textTransform === "lowercase") {
+      text = text.toLowerCase();
+    } else if (style.textTransform === "capitalize") {
+      text = text.replace(/(^|\s)(\S)/g, (match, space, character) => space + character.toUpperCase());
+    }
+    measureContext.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].filter(Boolean).join(" ");
+    let spacing = parseFloat(style.letterSpacing) || 0;
+    return Math.ceil(measureContext.measureText(text).width + spacing * text.length);
+  };
   var measured = null;
   var measureString = function(str, $parent) {
     if (!str) {
       return 0;
+    }
+    let width = measureWithCanvas(str, $parent);
+    if (width !== null) {
+      return width;
     }
     let $test;
     if (!measured) {
@@ -1775,6 +1810,7 @@
       this.setup();
     },
     setup: function() {
+      var _a;
       let $input = this.input, $wrapper, $control, $control_input, $dropdown, $dropdown_content, $dropdown_parent, inputMode, timeout_blur, timeout_focus, classes;
       inputMode = this.options.mode;
       classes = $input.attribute("class") || "";
@@ -1788,7 +1824,9 @@
         $dropdown.addClass(classes);
       }
       if (inputMode == "single") {
-        $wrapper.style("width", parseInt($input[0].offsetWidth) + 12 + 24);
+        let inputWidth = (_a = $input[0].selectizeInitialWidth) != null ? _a : $input[0].offsetWidth;
+        delete $input[0].selectizeInitialWidth;
+        $wrapper.style("width", parseInt(inputWidth) + 12 + 24);
       }
       if ((this.options.maxItems === null || this.options.maxItems > 1) && this.tagType === TAG_SELECT) {
         $input.attribute("multiple", "multiple");
@@ -3235,6 +3273,11 @@
           }
         }
       };
+      this.forEach(function(element) {
+        if (!element.selectizeInstance && !element.selectize) {
+          element.selectizeInitialWidth = element.offsetWidth;
+        }
+      });
       return this.forEach(function($input, i) {
         settings = merge({}, defaults6, settings_user), $input = dom4($input);
         if ($input[0].selectizeInstance || $input[0].selectize) return;

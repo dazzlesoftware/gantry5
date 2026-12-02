@@ -107,10 +107,6 @@ reason for each): `#lists` (6 themes), Carmine `#feature-block`, Mosaic `#testim
 - Accessibility baseline (`tests/e2e/support/a11y-baseline.ts`): Argon's icon-only social links have
   no accessible name, the content tabs markup and Swiper bullets have ARIA issues, some theme colours
   fail contrast, and the administration has ARIA, contrast and label/name issues.
-- The particle defaults page (Settings) takes 1.8 to 2.2 minutes in Firefox, against 2 s in
-  Chromium and 5 to 7 s in WebKit, on every platform: the server responds quickly and Firefox's main
-  thread stays busy in the admin scripts. The e2e test (2-minute timeout) fails on WordPress and
-  sometimes on Joomla (2026-12-01; under investigation).
 
 ## Platform composer.lock files are not current
 

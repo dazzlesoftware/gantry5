@@ -235,10 +235,56 @@ let transferStyles = function($from, $to, properties) {
     $to.style(styles);
 };
 
+// Text width from the computed font of the input, measured on a canvas: no layout.
+// Measuring with a DOM element (below) forces a layout of the whole page on every call,
+// right after each selectize changed the DOM: with ~140 selects on the particle defaults
+// page this took two minutes in Firefox (about a second per layout).
+let measureContext;
+let measureWithCanvas = function(str, $parent) {
+    if (measureContext === undefined) {
+        let context = null;
+        try {
+            context = document.createElement('canvas').getContext('2d');
+        } catch (e) {
+            context = null;
+        }
+        measureContext = context && typeof context.measureText === 'function' ? context : null;
+    }
+
+    let element = $parent && $parent[0];
+    if (!measureContext || !element || !element.isConnected) {
+        return null;
+    }
+
+    let style = window.getComputedStyle(element);
+    if (!style || !style.fontSize || !style.fontFamily) {
+        return null;
+    }
+
+    let text = str;
+    if (style.textTransform === 'uppercase') {
+        text = text.toUpperCase();
+    } else if (style.textTransform === 'lowercase') {
+        text = text.toLowerCase();
+    } else if (style.textTransform === 'capitalize') {
+        text = text.replace(/(^|\s)(\S)/g, (match, space, character) => space + character.toUpperCase());
+    }
+
+    measureContext.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].filter(Boolean).join(' ');
+    let spacing = parseFloat(style.letterSpacing) || 0;
+
+    return Math.ceil(measureContext.measureText(text).width + spacing * text.length);
+};
+
 let measured = null;
 let measureString = function(str, $parent) {
     if (!str) {
         return 0;
+    }
+
+    let width = measureWithCanvas(str, $parent);
+    if (width !== null) {
+        return width;
     }
 
     let $test;
@@ -546,7 +592,11 @@ let SelectizeDefinition = {
         }
 
         if (inputMode == 'single') {
-            $wrapper.style('width', parseInt($input[0].offsetWidth) + 12 + 24); // padding compensation
+            // Read before any selectize of the collection changed the DOM (see selectize()):
+            // reading it here forced a layout of the page for every select.
+            let inputWidth = $input[0].selectizeInitialWidth ?? $input[0].offsetWidth;
+            delete $input[0].selectizeInitialWidth;
+            $wrapper.style('width', parseInt(inputWidth) + 12 + 24); // padding compensation
         }
 
         if ((this.options.maxItems === null || this.options.maxItems > 1) && this.tagType === TAG_SELECT) {
@@ -2395,6 +2445,14 @@ dom.implement({
                 }
             }
         };
+
+        // Read the widths of all the inputs first, in one layout, before the first selectize
+        // changes the DOM (the single-mode wrapper takes the width of its input).
+        this.forEach(function(element) {
+            if (!element.selectizeInstance && !element.selectize) {
+                element.selectizeInitialWidth = element.offsetWidth;
+            }
+        });
 
         return this.forEach(function($input, i) {
             settings = merge({}, defaults, settings_user),

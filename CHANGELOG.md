@@ -59,6 +59,8 @@
       - Fixed `Validation` patterns matching only part of the value (`a|b` accepted `ab`); text fields no longer reject U+2028; added rules for multiple selectize fields, collection lists and key/value collections.
       - Fixed the Clients particle's Hover Scale step (0.1 made its default 1.05 invalid; now 0.01), and position keys rejecting underscores (`global_messages` in the Joomla "Genesis 4 center" presets of 23 themes).
       - Fixed the WordPress content settings save event using dynamic properties (deprecated in PHP 8.2).
+      - Fixed the particle defaults page taking about two minutes to open in Firefox (and 5 s in Safari): every select field measured its size right after the previous one changed the page, forcing a full layout each time. Text is now measured on a canvas and the field widths are read once; the page opens in about 6 s in Firefox and 2 s elsewhere.
+      - Fixed the WordPress admin Install page failing (its installer had no `loadExtension()`), and the Export page failing on WordPress (which exports widget positions only; it now answers 403).
       - Fixed new, duplicated and renamed outline cards missing their Duplicate button until the page was reloaded.
       - Fixed assignment labels: clicking the label of an unassigned item did nothing (its input is disabled until assigned); items that cannot be assigned are left alone.
       - Fixed the offcanvas toggle staying visible when the offcanvas only holds an empty mobile-menu container inside a row.
