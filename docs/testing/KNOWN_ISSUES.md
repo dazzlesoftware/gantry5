@@ -138,3 +138,17 @@ fields: administrators).
 Swiper Carousel puts the description inside an `<h2>` (theme styles target it); the Content
 Carousel Pro `fullwidth` option is unused; theme `search` particles branch on
 `genesis.platform.name`.
+
+## Found by the coverage tests, not fixed
+
+- `Format3::storeColumns()` (layout save) has no effect: `store()` calls it on the structure list
+  instead of its sections, and the recursion works on a copy of the children. A block with `xs` 0
+  or empty is saved as span 1, and `xs` over 12 as "12". Fixing it adds `columns: {xs: 12}` to
+  admin-saved blocks, which changes the saved layout format (`LayoutControllerTest` expects
+  `['size' => 100]`): needs a decision on the format.
+- `HtmlDocument::ord()` fallback without mbstring always returns 0 (`unpack('C*')` starts at 1);
+  untestable while mbstring is loaded.
+- PHP branch coverage is not measured for the whole suite: Xdebug `--path-coverage` ran 12 of 2351
+  tests in 2.5 hours. Line coverage is 98.63 % (`TESTING_PROGRESS.md`).
+- The markdown tests are incomplete on PHP 8.4+ when run alone (Parsedown deprecation, see above);
+  in a full run `SharedClassesLoadTest` loads the library first and they run.

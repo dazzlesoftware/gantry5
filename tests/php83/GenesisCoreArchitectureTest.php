@@ -178,10 +178,11 @@ final class GenesisCoreArchitectureTest extends TestCase
 
         foreach ($roots as $root) {
             // Pruned while walking: temporary test sites (tests/.sites) appear and disappear
-            // while other test runs are going, and dependency folders are large.
+            // while other test runs are going, end-to-end test output (tests/e2e/artifacts) is replaced
+            // by every end-to-end run, and dependency folders are large.
             $iterator = new \RecursiveIteratorIterator(new \RecursiveCallbackFilterIterator(
                 new \RecursiveDirectoryIterator($this->root . '/' . $root, \FilesystemIterator::SKIP_DOTS),
-                static fn (\SplFileInfo $file): bool => !$file->isDir() || !in_array($file->getFilename(), ['.sites', 'node_modules', 'vendor', '.git'], true)
+                static fn (\SplFileInfo $file): bool => !$file->isDir() || !in_array($file->getFilename(), ['.sites', 'node_modules', 'vendor', '.git', 'artifacts'], true)
             ));
 
             foreach ($iterator as $file) {

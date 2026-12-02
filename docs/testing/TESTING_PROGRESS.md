@@ -114,8 +114,33 @@ default of their own; the skip message says so).
 
 Reconciliation run after the last fixes (php83 + integration): 127 and 1833 tests on each of PHP 8.3, 8.4 and 8.5, all PASS (2 skipped: maintainer notes / CMS-only checks; 14 skipped with stated reasons; 2 incomplete on 8.4/8.5: Parsedown library deprecation).
 
+## Second round (2026-12-01)
+
+Fixed and tested: server-side validation of every admin save; JS/CSS context escaping of theme and
+engine particle output (about 2,200 outputs, new `css_value`/`css_url`/`js_value` filters, guard
+test); the admin JavaScript issues; missing particles in 21 presets; position keys with `_`;
+restart state; the configuration stream; a Joomla 500 on every page (found by e2e: a platform
+class without a method of the shared class it replaces, guarded by `PlatformClassReplacementTest`);
+the WordPress Install/Export pages; the particle defaults page taking two minutes in Firefox
+(found by e2e); compiled YAML cache files left open; and 16 bugs found by the coverage tests (Twig
+`switch`/`markdown`, SCSS functions, Gettext, redirects sent as 500, download progress, menus,
+outlines, folders, styles warnings, export temporary files).
+
+| Run | Result |
+| --- | --- |
+| `php bin/test` (PHP 8.3/8.4/8.5) | 15/15 PASS per version: php83 128, php84 5, php85 7, integration 2351 (15 skipped; 2 incomplete on 8.4/8.5: Parsedown), themes 3805 tests in 49 themes. PHP 8.3 php83 was rerun after a scan raced with the e2e run (fixed: the scan skips `tests/e2e/artifacts`). |
+| `npm run test:js:coverage` | 1409 tests; 99.1 % lines, 94.17 % branches |
+| `vendor/bin/phpstan analyse` | no errors |
+| `bin/e2e` (packages rebuilt) | 369/369 |
+| PHP coverage (`src/classes`, PHP 8.4 + Xdebug, integration without the per-theme group) | **98.63 % lines** (24209/24545), 88.2 % methods; was 92.23 % at the start of the round |
+
+PHP branch coverage: a whole-suite `--path-coverage` run is impractical with Xdebug on this machine
+(12 of 2351 tests in 2.5 hours); it was stopped. Measured per class on their own tests:
+ConfigFileFinder 88.1 %, ContentBlock 98.5 %, HtmlBlock 96.3 %, Folder 88.0 %, ThemeDetails 88.6 %.
+The project-wide 90 % branch target is therefore not verified for PHP (JavaScript: 94.17 %).
+
 ## Next task
 
-Nothing outstanding in the programme scope; follow-ups are in `KNOWN_ISSUES.md` (PHPStan level 2,
-JS/CSS-context escaping in theme templates, single-instance ids,
-Linux visual baselines, platform composer.lock files, Import page).
+Follow-ups are in `KNOWN_ISSUES.md`: PHP branch coverage (needs PCOV or a faster path-coverage
+setup), PHPStan level 2, single-instance ids, Linux visual baselines, platform composer.lock files,
+Import page, Joomla-only fields in shared theme particles, Grav 2 support.
