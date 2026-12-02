@@ -1,13 +1,13 @@
 
 <div class="g-tabs" role="tablist">
-    <ul>
-        <li class="active">
-            <a href="#" id="g-switcher-platforms-tab" role="presentation" aria-controls="g-switcher-platforms" role="tab" aria-expanded="true">
+    <ul role="presentation">
+        <li role="presentation" class="active">
+            <a href="#" id="g-switcher-platforms-tab" role="tab" aria-controls="g-switcher-platforms" aria-selected="true" aria-expanded="true">
                 {{ 'GENESIS_PLATFORM_PRESETS'|trans }}
             </a>
         </li>
-        <li>
-            <a href="#" id="g-switcher-platforms-outlines" role="presentation" aria-controls="g-switcher-outlines" role="tab" aria-expanded="false">
+        <li role="presentation">
+            <a href="#" id="g-switcher-outlines-tab" role="tab" aria-controls="g-switcher-outlines" aria-selected="false" aria-expanded="false">
                 {{ 'GENESIS_PLATFORM_OUTLINES'|trans }}
             </a>
         </li>
@@ -24,8 +24,8 @@
         </div>
 
         {% for name, group in presets %}
-        <ul class="g-switch-presets{% if name == 'user' %} float-start{% else %} float-end{% endif %}" role="tablist">
-            <li tabindex="0" class="g-switch-title" role="presentation">
+        <ul class="g-switch-presets{% if name == 'user' %} float-start{% else %} float-end{% endif %}" role="group">
+            <li class="g-switch-title" role="presentation">
                 {{ name == 'user' ? 'GENESIS_PLATFORM_LM_SWITCHER_USER'|trans : 'GENESIS_PLATFORM_LM_SWITCHER_PLATFORM'|trans }}
             </li>
             {% for key, current in group %}
@@ -56,8 +56,8 @@
             </label>
             {% endif %}
         </div>
-        <ul class="g-switch-conf-user{% if system_conf.count %} float-start{% endif %}" role="tablist">
-            <li tabindex="0" class="g-switch-title" role="presentation">{{ 'GENESIS_PLATFORM_LM_SWITCHER_USER'|trans }}</li>
+        <ul class="g-switch-conf-user{% if system_conf.count %} float-start{% endif %}" role="group">
+            <li class="g-switch-title" role="presentation">{{ 'GENESIS_PLATFORM_LM_SWITCHER_USER'|trans }}</li>
             <li tabindex="0"
                 aria-label="{{ 'GENESIS_PLATFORM_X_OUTLINE'|trans('GENESIS_PLATFORM_BASE_OUTLINE'|trans) }}"
                 role="button"
@@ -82,8 +82,8 @@
         </ul>
 
         {% if system_conf.count %}
-            <ul class="g-switch-conf-systems float-end">
-                <li tabindex="0" class="g-switch-title" role="presentation">{{ 'GENESIS_PLATFORM_LM_SWITCHER_SYSTEM'|trans }}</li>
+            <ul class="g-switch-conf-systems float-end" role="group">
+                <li class="g-switch-title" role="presentation">{{ 'GENESIS_PLATFORM_LM_SWITCHER_SYSTEM'|trans }}</li>
                 {% for key,current in system_conf %}
                     {% set label=current|replace({'_': ' '})|trim|capitalize|e %}
                     <li tabindex="0"

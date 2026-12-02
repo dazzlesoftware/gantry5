@@ -69,6 +69,37 @@ describe('lm/index: settings tabs', () => {
         expect(state()).toEqual(activeOnly(1));
     });
 
+    it('moves to and selects the next, previous, first and last tab with the arrow, Home and End keys', () => {
+        tabs();
+        const key = (id, keyCode) => {
+            const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, keyCode });
+            document.querySelector('#' + id).dispatchEvent(event);
+            return event;
+        };
+
+        expect(key('t0', 39).defaultPrevented).toBe(true); // Right
+        expect(state()).toEqual(activeOnly(1));
+        expect(document.activeElement.id).toBe('t1');
+
+        key('t1', 39);
+        key('t2', 39); // wraps to the first tab
+        expect(state()).toEqual(activeOnly(0));
+        expect(document.activeElement.id).toBe('t0');
+
+        key('t0', 37); // Left wraps to the last tab
+        expect(state()).toEqual(activeOnly(2));
+
+        key('t2', 36); // Home
+        expect(state()).toEqual(activeOnly(0));
+        key('t0', 35); // End
+        expect(state()).toEqual(activeOnly(2));
+        expect(document.activeElement.id).toBe('t2');
+
+        // Up and Down are left to the page.
+        expect(key('t2', 40).defaultPrevented).toBe(false);
+        expect(state()).toEqual(activeOnly(2));
+    });
+
     it('prevents the default navigation of tab links', () => {
         tabs();
         const click = new MouseEvent('click', { bubbles: true, cancelable: true });

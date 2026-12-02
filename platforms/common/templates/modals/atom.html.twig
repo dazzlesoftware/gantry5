@@ -7,10 +7,10 @@
     >
         <input type="hidden" name="id" value="{{ item.id }}" />
         <div class="g-tabs" role="tablist">
-            <ul>
+            <ul role="presentation">
                 {# Settings Tab #}
-                <li class="active">
-                    <a href="#" id="g-settings-atom-tab" role="presentation" aria-controls="g-settings-atom" role="tab" aria-expanded="true">
+                <li role="presentation" class="active">
+                    <a href="#" id="g-settings-atom-tab" role="tab" aria-controls="g-settings-atom" aria-selected="true" aria-expanded="true">
                         {% if inheritable %}<i class="fa fa-fw fa-{{ (item.inherit and ('attributes' in item.inherit.include)) ? 'lock' : 'unlock' }}" aria-hidden="true"></i>{% endif %}
                         {% block title %}
                             {{ 'GENESIS_PLATFORM_ATOM'|trans }}
@@ -19,8 +19,8 @@
                 </li>
                 {# Inheritance Tab #}
                 {% if inheritance %}
-                    <li>
-                        <a href="#" id="g-settings-inheritance-tab" role="presentation" aria-controls="g-settings-inheritance" aria-expanded="false">
+                    <li role="presentation">
+                        <a href="#" id="g-settings-inheritance-tab" role="tab" aria-controls="g-settings-inheritance" aria-selected="false" aria-expanded="false">
                             {{ 'GENESIS_PLATFORM_INHERITANCE'|trans }}
                         </a>
                     </li>

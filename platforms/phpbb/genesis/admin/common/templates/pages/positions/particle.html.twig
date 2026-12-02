@@ -3,19 +3,19 @@
 {% block genesis %}
 <form method="post" action="{{ genesis.route(action) }}">
     <div class="g-tabs" role="tablist">
-        <ul>
-            <li class="active">
-                <a href="#" id="g-switcher-platforms-tab" role="presentation" aria-controls="g-switcher-platforms" role="tab" aria-expanded="true">
+        <ul role="presentation">
+            <li role="presentation" class="active">
+                <a href="#" id="g-settings-particle-tab" role="tab" aria-controls="g-settings-particle" aria-selected="true" aria-expanded="true">
                     {{ 'GENESIS_PLATFORM_PARTICLE'|trans }}
                 </a>
             </li>
-            <li>
-                <a href="#" id="g-chrome-tab" role="presentation" aria-controls="g-chrome" role="tab" aria-expanded="false">
+            <li role="presentation">
+                <a href="#" id="g-chrome-tab" role="tab" aria-controls="g-chrome" aria-selected="false" aria-expanded="false">
                     {{ 'GENESIS_PLATFORM_CHROME'|trans }}
                 </a>
             </li>
-            <li>
-                <a href="#" id="g-settings-assignments-tab" role="presentation" aria-controls="g-settings-assignments" role="tab" aria-expanded="false">
+            <li role="presentation">
+                <a href="#" id="g-settings-assignments-tab" role="tab" aria-controls="g-settings-assignments" aria-selected="false" aria-expanded="false">
                     {{ 'GENESIS_PLATFORM_ASSIGNMENTS'|trans }}
                 </a>
             </li>

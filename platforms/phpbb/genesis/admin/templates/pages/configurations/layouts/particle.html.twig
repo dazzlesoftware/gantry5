@@ -6,10 +6,10 @@
       data-g-inheritance-settings="{{ {'id': item.id, 'type': item.type, 'subtype': item.subtype}|json_encode|e('html_attr') }}"
 >
     <div class="g-tabs" role="tablist">
-        <ul>
+        <ul role="presentation">
             {# Settings Tab #}
-            <li class="active">
-                <a href="#" id="g-settings-particle-tab" role="presentation" aria-controls="g-settings-particle" role="tab" aria-expanded="true">
+            <li role="presentation" class="active">
+                <a href="#" id="g-settings-particle-tab" role="tab" aria-controls="g-settings-particle" aria-selected="true" aria-expanded="true">
                     {% if inheritable %}<i class="fa fa-fw fa-{{ (item.inherit and ('attributes' in item.inherit.include)) ? 'lock' : 'unlock' }}" aria-hidden="true"></i>{% endif %}
                     {% block title %}
                     {{ 'GENESIS_PLATFORM_PARTICLE'|trans }}
@@ -18,8 +18,8 @@
             </li>
             {# Block Tab #}
             {% if extra %}
-            <li>
-                <a href="#" id="g-settings-block-tab" role="presentation" aria-controls="g-settings-block" role="tab" aria-expanded="false">
+            <li role="presentation">
+                <a href="#" id="g-settings-block-tab" role="tab" aria-controls="g-settings-block" aria-selected="false" aria-expanded="false">
                     {% if inheritable %}<i class="fa fa-fw fa-{{ (item.inherit and ('block' in item.inherit.include)) ? 'lock' : 'unlock' }}" aria-hidden="true"></i>{% endif %}
                     {{ 'GENESIS_PLATFORM_BLOCK'|trans }}
                 </a>
@@ -27,8 +27,8 @@
             {% endif %}
             {# Inheritance Tab #}
             {% if inheritance %}
-            <li>
-                <a href="#" id="g-settings-inheritance-tab" role="presentation" aria-controls="g-settings-inheritance" aria-expanded="false">
+            <li role="presentation">
+                <a href="#" id="g-settings-inheritance-tab" role="tab" aria-controls="g-settings-inheritance" aria-selected="false" aria-expanded="false">
                     {{ 'GENESIS_PLATFORM_INHERITANCE'|trans }}
                 </a>
             </li>

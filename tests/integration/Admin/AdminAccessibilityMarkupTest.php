@@ -149,6 +149,109 @@ final class AdminAccessibilityMarkupTest extends IntegrationTestCase
         self::assertSame([], $offenders);
     }
 
+    /**
+     * The tabs of the settings modals and of the preset switcher are valid ARIA tabs: the tab
+     * links had role="presentation" and role="tab" (the first one wins), and some tab ids did
+     * not match the aria-labelledby of their panel.
+     */
+    public function testTheModalTabsAreValidTabs(): void
+    {
+        $this->nextRequest('default', 'nectarion');
+        $switcher = $this->adminJson('GET', 'configurations/default/layout/switch');
+        $this->assertValidTabs($this->xpath($switcher['html']), 2, 'preset switcher');
+
+        $this->nextRequest('default', 'nectarion');
+        $html = $this->adminRequest('POST', 'configurations/default/layout/particle/logo-0000', ['subtype' => 'logo'])->getContent();
+        $this->assertValidTabs($this->xpath($html), 2, 'particle settings');
+
+        $this->nextRequest('default', 'nectarion');
+        $html = $this->adminRequest('POST', 'menu/particle', ['particle' => 'copyright'])->getContent();
+        $this->assertValidTabs($this->xpath($html), 2, 'menu particle settings');
+
+        // The lists of presets and outlines in the switcher are groups of buttons, not tab lists.
+        $xpath = $this->xpath($switcher['html']);
+        foreach ($xpath->query("//ul[contains(@class, 'g-switch-')]") as $list) {
+            \assert($list instanceof \DOMElement);
+            self::assertSame('group', $list->getAttribute('role'), $list->getAttribute('class'));
+        }
+        self::assertSame(0, $xpath->query("//*[contains(@class, 'g-switch-title')][@tabindex]")->length, 'Group titles are not focusable.');
+    }
+
+    /**
+     * Every template of the administration: no element has two role attributes (only the first
+     * counts), and every tab names its panel and its selected state.
+     */
+    public function testNoTemplateHasConflictingRolesOrIncompleteTabs(): void
+    {
+        $offenders = [];
+        foreach (['platforms/common/templates', 'platforms/grav/genesis/admin/templates', 'platforms/phpbb/genesis/admin/templates', 'platforms/phpbb/genesis/admin/common/templates', 'platforms/wordpress/genesis/admin/templates', 'platforms/joomla/com_genesis/admin/templates'] as $root) {
+            if (!is_dir(GENESIS_ROOT . '/' . $root)) {
+                continue;
+            }
+            $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(GENESIS_ROOT . '/' . $root, \FilesystemIterator::SKIP_DOTS));
+            foreach ($iterator as $file) {
+                if (!str_ends_with($file->getFilename(), '.twig')) {
+                    continue;
+                }
+                $path = substr(str_replace('\\', '/', $file->getPathname()), strlen(GENESIS_ROOT) + 1);
+                preg_match_all('/<[a-z]+\b[^>]*>/i', (string) file_get_contents($file->getPathname()), $tags);
+                foreach ($tags[0] as $tag) {
+                    if (preg_match_all('/\srole=/', $tag) > 1) {
+                        $offenders[] = "{$path}: two roles: {$tag}";
+                    }
+                    if (preg_match('/\srole="tab"/', $tag) && !(str_contains($tag, 'aria-selected=') && str_contains($tag, 'aria-controls='))) {
+                        $offenders[] = "{$path}: tab without aria-selected/aria-controls: {$tag}";
+                    }
+                }
+            }
+        }
+
+        self::assertSame([], $offenders);
+    }
+
+    private function assertValidTabs(\DOMXPath $xpath, int $minimum, string $where): void
+    {
+        $tabs = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' g-tabs ')]//a");
+        self::assertGreaterThanOrEqual($minimum, $tabs->length, "Tabs of the {$where}.");
+
+        $selected = 0;
+        foreach ($tabs as $tab) {
+            \assert($tab instanceof \DOMElement);
+            $id = $tab->getAttribute('id');
+            self::assertSame('tab', $tab->getAttribute('role'), "{$where}: {$id}");
+            self::assertContains($tab->getAttribute('aria-selected'), ['true', 'false'], "{$where}: {$id}");
+            $selected += $tab->getAttribute('aria-selected') === 'true' ? 1 : 0;
+
+            // The owner chain up to the tablist has no other semantics.
+            $item = $tab->parentNode;
+            \assert($item instanceof \DOMElement);
+            self::assertSame(['li', 'presentation'], [$item->tagName, $item->getAttribute('role')], "{$where}: {$id}");
+            $list = $item->parentNode;
+            \assert($list instanceof \DOMElement);
+            self::assertSame(['ul', 'presentation'], [$list->tagName, $list->getAttribute('role')], "{$where}: {$id}");
+            $tablist = $list->parentNode;
+            \assert($tablist instanceof \DOMElement);
+            self::assertSame('tablist', $tablist->getAttribute('role'), "{$where}: {$id}");
+
+            // The panel it controls exists and is labelled by it.
+            $panel = $xpath->query("//*[@id='" . $tab->getAttribute('aria-controls') . "']")->item(0);
+            self::assertInstanceOf(\DOMElement::class, $panel, "{$where}: the panel of {$id}");
+            self::assertSame('tabpanel', $panel->getAttribute('role'));
+            self::assertSame($id, $panel->getAttribute('aria-labelledby'), "{$where}: the panel of {$id} is labelled by it");
+        }
+        self::assertSame(1, $selected, "{$where}: one selected tab");
+    }
+
+    private function xpath(string $html): \DOMXPath
+    {
+        $document = new \DOMDocument();
+        libxml_use_internal_errors(true);
+        $document->loadHTML('<?xml encoding="UTF-8"><html><body>' . $html . '</body></html>');
+        libxml_clear_errors();
+
+        return new \DOMXPath($document);
+    }
+
     private function page(string $view): \DOMXPath
     {
         // A full page (not an AJAX request): with the header and the navigation.

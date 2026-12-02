@@ -205,10 +205,28 @@ ready(function() {
             body.emit('mouseup', event);
             return false;
         }
+
+        // ARIA tabs: Left / Right (wrapping), Home / End move to a tab and select it
+        if ([35, 36, 37, 39].indexOf(key) !== -1) {
+            let node = element[0] || element,
+                tabs = Array.prototype.slice.call(node.closest('.g-tabs').querySelectorAll('[role="tab"]')),
+                current = tabs.indexOf(node);
+            if (current === -1) { return; }
+
+            let next = key == 36 ? 0 : (key == 35 ? tabs.length - 1 : (current + (key == 39 ? 1 : -1) + tabs.length) % tabs.length);
+            event.preventDefault();
+            tabs[next].focus();
+            activateTab(tabs[next]);
+            return false;
+        }
     });
     body.delegate('mouseup', '.g-tabs a', function(event, element) {
-        element = dom(element);
         event.preventDefault();
+        activateTab(element);
+    });
+
+    const activateTab = function(element) {
+        element = dom(element);
 
         let index = 0,
             parent = element.parent('.g-tabs'),
@@ -232,7 +250,7 @@ ready(function() {
 
         panes.find('> .g-pane:nth-child(' + index + ')').attribute('aria-expanded', 'true');
         element.attribute('aria-expanded', 'true').attribute('aria-selected', 'true');
-    });
+    };
 
     // Picker
     body.delegate('statechangeBefore', '[data-genesis-lm-picker]', function() {

@@ -2,10 +2,10 @@
 
 {% block genesis %}
 <div class="g-tabs" role="tablist">
-    <ul>
+    <ul role="presentation">
         {# Settings Tab #}
-        <li class="active">
-            <a href="#" id="g-settings-atom-tab" role="presentation" aria-controls="g-settings-atom" role="tab" aria-expanded="true">
+        <li role="presentation" class="active">
+            <a href="#" id="g-settings-atom-tab" role="tab" aria-controls="g-settings-atom" aria-selected="true" aria-expanded="true">
                 {% block title %}
                 {{ 'GENESIS_PLATFORM_ATOM'|trans }}
                 {% endblock %}
