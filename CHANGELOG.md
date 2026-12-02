@@ -87,7 +87,8 @@
       - Tests: PHP branch coverage of the shared classes measured and raised to 92 % (lines 98.8 %); `tests/coverage-branches` has the collector.
       - Fixed pages showing unstyled when they were requested while another request was compiling the theme's stylesheet (e.g. the first visits after a cache clear): the request now waits for the other compilation to finish.
       - Updated Parsedown to 1.8 and Parsedown Extra to 0.9 (the implicitly nullable parameter of 1.7 is deprecated on PHP 8.4); Twig inside a markdown paragraph is kept as it is (Parsedown 1.8 encodes `>` and `"` in text). Plain text `>` is now output as `&gt;`.
-      - Updated the platform `composer.lock` files (they were out of date with their `composer.json`).
+      - Updated the platform `composer.lock` files (they were out of date with their `composer.json`) and the bundled libraries (Twig 3.31, Symfony 7.4.25, Whoops 2.19, League URI 7.10, …; minor and patch versions, `composer audit` clean). `bin/composer-install` and `bin/composer-update` also handle the phpBB package.
+      - Fixed the Modal particle's "Modal Title" and "Fullscreen" descriptions being cut short at a comma (unquoted YAML, rejected by Symfony YAML 7.4.25). The markdown `escape_markup` option now really escapes HTML.
       - Static analysis: PHPStan level 2 (was 1), with the reported type errors fixed.
       - Fixed the WordPress admin Install page failing (its installer had no `loadExtension()`), and the Export page failing on WordPress (which exports widget positions only; it now answers 403).
       - Fixed new, duplicated and renamed outline cards missing their Duplicate button until the page was reloaded.

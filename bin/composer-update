@@ -21,6 +21,9 @@ echo "# Running composer update for WP\n";
 composer_update('wordpress/genesis', true);
 composer_update('wordpress/genesis_debugbar', false);
 
+echo "# Running composer update for phpBB\n";
+composer_update('phpbb/genesis', true);
+
 function composer_update($folder, $link)
 {
     if (!is_file($folder . '/composer.json')) {

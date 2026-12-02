@@ -21,6 +21,9 @@ echo "# Running composer install for WP\n";
 composer_install('wordpress/genesis', true);
 composer_install('wordpress/genesis_debugbar', false);
 
+echo "# Running composer install for phpBB\n";
+composer_install('phpbb/genesis', true);
+
 function composer_install($folder, $link)
 {
     if (!is_file($folder . '/composer.json')) {
