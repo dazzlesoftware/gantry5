@@ -17,6 +17,9 @@ details:
   copyright: Copyright (C) 2026 Dazzle Software, LLC
   license: GPLv3 and later
   description: Argon Theme for phpBB
+  images:
+    thumbnail: 'screenshot.jpg'
+    preview: 'screenshot.jpg'
 
 configuration:
   genesis:
