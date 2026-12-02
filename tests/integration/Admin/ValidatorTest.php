@@ -10,7 +10,7 @@ use Genesis\Tests\Integration\Support\IntegrationTestCase;
 
 /**
  * Server-side validation of the administration saves (Admin\Validator): required fields that
- * fall back to inherited values, collection lists checked as lists, the scope of the form of
+ * fall back to inherited values, collection lists checked as lists with their items, the scope of the form of
  * one collection item, and the error message.
  */
 final class ValidatorTest extends IntegrationTestCase
@@ -62,8 +62,16 @@ final class ValidatorTest extends IntegrationTestCase
     {
         $schema = $this->schema();
 
-        // Saved items are not validated in the form of the whole particle (an item without title).
-        self::assertNull(self::error(static fn () => Validator::validate($schema, ['name' => 'x', 'items' => [['title' => '']], 'group' => ['links' => [['url' => 'a']]]])));
+        // The items posted back by the form of the whole particle are validated too (an item without title).
+        self::assertNull(self::error(static fn () => Validator::validate($schema, ['name' => 'x', 'items' => [['title' => 'Valid', 'legacy' => 'kept']], 'group' => ['links' => [['url' => 'a']]]])));
+        $e = self::error(static fn () => Validator::validate($schema, ['name' => 'x', 'items' => [['title' => 'Valid'], ['title' => '']], 'group' => ['links' => [['url' => 'a']]]]));
+        self::assertNotNull($e, 'The saved item without title.');
+        self::assertStringContainsString('Item title', $e->getMessage());
+
+        // A list inside a set, posted as something else.
+        $e = self::error(static fn () => Validator::validate($schema, ['name' => 'x', 'group' => ['links' => 'not a list']]));
+        self::assertNotNull($e);
+        self::assertStringContainsString('Links', $e->getMessage());
 
         // A posted value that is not a list.
         $e = self::error(static fn () => Validator::validate($schema, ['name' => 'x', 'items' => 'not a list']));
