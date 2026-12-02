@@ -333,6 +333,19 @@ final class HtmlDocumentTest extends IntegrationTestCase
         self::assertSame('<code>src="genesis-media://logo.png"</code>', Document::urlFilter('<code>src="genesis-media://logo.png"</code>', false, 0, true));
     }
 
+    /**
+     * Regression: the fallback used without mbstring always returned 0 (it checked unpack()'s
+     * index 0, which does not exist), so escaped characters became "&#x0000;" or "\0".
+     */
+    public function testCodePointsWithoutMbstring(): void
+    {
+        $ord = new \ReflectionMethod(HtmlDocument::class, 'ordWithoutMbstring');
+        foreach (['a', "\x01", 'é', 'ß', '€', '中', '😀', "\u{10FFFF}"] as $character) {
+            self::assertSame(mb_ord($character, 'UTF-8'), $ord->invoke(null, $character), bin2hex($character));
+        }
+        self::assertSame(0, $ord->invoke(null, ''));
+    }
+
     public function testEscape(): void
     {
         self::assertSame('&lt;a href=&quot;x&quot;&gt;&#039;&amp;', HtmlDocument::escape('<a href="x">\'&'));

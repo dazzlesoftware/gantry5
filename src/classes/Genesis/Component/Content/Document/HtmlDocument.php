@@ -820,8 +820,17 @@ class HtmlDocument
             return mb_ord($string, 'UTF-8');
         }
 
+        return self::ordWithoutMbstring($string);
+    }
+
+    /**
+     * Code point of the first UTF-8 character, without mbstring.
+     */
+    private static function ordWithoutMbstring(string $string): int
+    {
         $unpacked = unpack('C*', substr($string, 0, 4));
-        $code = isset($unpacked[0]) ? $unpacked[1] : 0;
+        // unpack() numbers from 1 (regression: checking index 0 always gave 0 without mbstring).
+        $code = $unpacked[1] ?? 0;
         if (0xF0 <= $code) {
             return (($code - 0xF0) << 18) + (($unpacked[2] - 0x80) << 12) + (($unpacked[3] - 0x80) << 6) + $unpacked[4] - 0x80;
         }

@@ -63,9 +63,6 @@ abstract class Genesis extends Container
             if (!defined('GENESIS_DEBUG')) {
                 define('GENESIS_DEBUG', $instance->debug());
             }
-            if (!defined('GENESIS_DEBUG')) {
-                define('GENESIS_DEBUG', GENESIS_DEBUG);
-            }
         }
 
         return $instance;

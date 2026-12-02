@@ -46,7 +46,14 @@ class Format3 extends CompactFormat
     public function store(array $preset, array $structure): array
     {
         $structure = json_decode(json_encode($structure), true);
-        $this->storeColumns($structure);
+        // The structure is a list of sections (regression: the list itself was passed, which has no
+        // type, so no block got its span: an empty span was saved as 1 and one over 12 as "12").
+        foreach ($structure as &$section) {
+            if (is_array($section)) {
+                $this->storeColumns($section);
+            }
+        }
+        unset($section);
 
         $result = parent::store($preset, $structure);
         $result['version'] = 3;
@@ -92,18 +99,36 @@ class Format3 extends CompactFormat
     protected function storeColumns(array &$item): void
     {
         if (($item['type'] ?? null) === 'block') {
-            $span = !empty($item['attributes']['columns']['xs'])
-                ? (int) $item['attributes']['columns']['xs']
-                : 12;
+            $xs = $item['attributes']['columns']['xs'] ?? null;
+            $size = $item['attributes']['size'] ?? null;
+            if (is_numeric($xs) && (int) $xs > 0) {
+                $span = (int) $xs;
+            } elseif (is_numeric($size) && (float) $size > 0) {
+                // A block without a span (older layouts): its width in percent.
+                $span = (int) round((float) $size * 12 / 100);
+            } else {
+                $span = 12;
+            }
             $span = max(1, min(12, $span));
 
+            if (!isset($item['attributes']) || !is_array($item['attributes'])) {
+                $item['attributes'] = [];
+            }
+            if (!isset($item['attributes']['columns']) || !is_array($item['attributes']['columns'])) {
+                $item['attributes']['columns'] = [];
+            }
             $item['attributes']['columns']['xs'] = $span;
         }
 
-        foreach ($item['children'] ?? [] as &$child) {
-            $this->storeColumns($child);
+        // By reference on the item itself: `$item['children'] ?? []` would loop over a copy.
+        if (isset($item['children']) && is_array($item['children'])) {
+            foreach ($item['children'] as &$child) {
+                if (is_array($child)) {
+                    $this->storeColumns($child);
+                }
+            }
+            unset($child);
         }
-        unset($child);
     }
 
     /**

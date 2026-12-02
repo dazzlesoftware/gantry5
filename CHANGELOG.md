@@ -66,6 +66,8 @@
       - Fixed saving styles ignoring the warnings title a theme compiler gives (it was shown as an outline named "__TITLE__"), and the Export page leaving an empty temporary file on every export.
       - Fixed redirects being sent as "500 Internal Server Error" (responses had no 3xx status codes), download progress with cURL on PHP 8 (deprecated `self` callable, cURL handles are objects), menu items missing from a saved column ordering moving other items between columns, menus without an active item, `OutlineCollection::getInheritedOutlines()` with element ids, and `Folder::shift()` with a null path.
       - Fixed compiled configuration files keeping their cache file open and locked when the YAML could not be read or another process held the lock (on Windows the cache folder could then not be removed).
+      - Fixed saved layouts losing block widths: a block without a width was saved as 1 column, one wider than 12 columns as "12", and blocks with a width in percent only lost it. Blocks posted with a percentage now also store their Bootstrap span (`columns: {xs: …}`).
+      - Fixed HTML/JS/CSS escaping without the mbstring extension turning every escaped character into code point 0.
       - Fixed the WordPress admin Install page failing (its installer had no `loadExtension()`), and the Export page failing on WordPress (which exports widget positions only; it now answers 403).
       - Fixed new, duplicated and renamed outline cards missing their Duplicate button until the page was reloaded.
       - Fixed assignment labels: clicking the label of an unassigned item did nothing (its input is disabled until assigned); items that cannot be assigned are left alone.

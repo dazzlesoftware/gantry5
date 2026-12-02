@@ -186,7 +186,8 @@ final class LayoutControllerTest extends IntegrationTestCase
         self::assertStringContainsString('copyright-1234', $yaml);
         self::assertSame('Saved Owner', $saved['content']['copyright-1234']['attributes']['owner'] ?? null, 'Particle settings are saved.');
         self::assertSame('My Copyright', $saved['content']['copyright-1234']['title'] ?? null);
-        self::assertSame(['size' => 100], $saved['content']['copyright-1234']['block'] ?? null, 'The block settings are saved.');
+        // A block posted with a width in percent only also gets its Bootstrap span (Format 3).
+        self::assertSame(['size' => 100, 'columns' => ['xs' => 12]], $saved['content']['copyright-1234']['block'] ?? null, 'The block settings are saved.');
 
         $index = Yaml::parseFile("{$this->config}/default/index.yaml");
         self::assertSame('home', $index['preset']['name']);
