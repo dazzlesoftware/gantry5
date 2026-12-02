@@ -15,7 +15,7 @@
         "pimple/pimple": "^3.6",
         "filp/whoops": "^2.15.2",
         "dazzlesoftware/toolbox": "^1.0",
-        "erusev/parsedown-extra": "^0.8.0",
+        "erusev/parsedown-extra": "^0.9.0",
         
         "twig/twig": "^3.27",
         "scssphp/scssphp": "^2.1.0"

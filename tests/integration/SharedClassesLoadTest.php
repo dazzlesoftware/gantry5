@@ -35,16 +35,7 @@ final class SharedClassesLoadTest extends TestCase
      */
     public function testClassLoads(string $class): void
     {
-        try {
-            $loaded = class_exists($class) || interface_exists($class) || trait_exists($class) || enum_exists($class);
-        } catch (\Exception $e) {
-            // A deprecation raised inside a third-party library is reported, not failed:
-            // it has to be fixed by updating the library.
-            if (str_contains(str_replace('\\', '/', $e->getFile()), '/vendor/')) {
-                self::markTestIncomplete("{$class}: library deprecation on PHP " . PHP_VERSION . ': ' . $e->getMessage() . ' (' . $e->getFile() . ')');
-            }
-            throw $e;
-        }
+        $loaded = class_exists($class) || interface_exists($class) || trait_exists($class) || enum_exists($class);
 
         self::assertTrue($loaded, "{$class} does not load.");
     }

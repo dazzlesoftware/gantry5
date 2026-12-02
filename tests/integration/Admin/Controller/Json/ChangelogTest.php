@@ -66,7 +66,6 @@ MD;
 
     public function testShowsTheWholeSectionOfTheVersion(): void
     {
-        $this->requireParsedown();
         FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.1.0/CHANGELOG.md'] = self::CHANGELOG;
         $this->bootTheme();
 
@@ -99,7 +98,6 @@ MD;
 
     public function testTheLastVersionOfADevelopmentBuild(): void
     {
-        $this->requireParsedown();
         FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/develop/CHANGELOG.md'] = self::CHANGELOG;
         FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/feature-x/CHANGELOG.md'] = str_replace('1.1.0', '1.2.0', self::CHANGELOG);
         $this->bootTheme();
@@ -117,7 +115,6 @@ MD;
 
     public function testVersionsAreMatchedLiterally(): void
     {
-        $this->requireParsedown();
         // "1.0.0" must not match "1x0x0": the version is not a regular expression.
         FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.0.0/CHANGELOG.md'] = "# 1x0x0\n\n- Wrong\n\n" . self::CHANGELOG;
         $this->bootTheme();
@@ -164,22 +161,6 @@ MD;
         FakeHttpsStream::$files['https://raw.githubusercontent.com/dazzlesoftware/gantry5/1.0.0/CHANGELOG.md'] = '';
         $json = $this->adminJson('POST', 'changelog', ['version' => '1.0.0']);
         self::assertStringContainsString('could not be downloaded from GitHub', $this->changelog($json['html']));
-    }
-
-    /**
-     * The changelog is Markdown (erusev/parsedown).
-     */
-    private function requireParsedown(): void
-    {
-        try {
-            class_exists(\Parsedown::class);
-        } catch (\Exception $e) {
-            // A deprecation raised inside the library (erusev/parsedown on PHP 8.4+): fixed by updating it.
-            if (str_contains(str_replace('\\', '/', $e->getFile()), '/vendor/')) {
-                self::markTestIncomplete('Parsedown: library deprecation on PHP ' . PHP_VERSION . ': ' . $e->getMessage());
-            }
-            throw $e;
-        }
     }
 
     private function changelog(string $html): string

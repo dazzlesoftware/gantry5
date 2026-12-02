@@ -253,22 +253,20 @@ final class TwigExtensionTest extends IntegrationTestCase
 
     public function testMarkdown(): void
     {
-        try {
-            class_exists(\Genesis\Framework\Markdown\ParsedownExtra::class);
-        } catch (\Exception $e) {
-            // A deprecation raised inside the library (erusev/parsedown on PHP 8.4+): fixed by updating it.
-            if (str_contains(str_replace('\\', '/', $e->getFile()), '/vendor/')) {
-                self::markTestIncomplete('Parsedown: library deprecation on PHP ' . PHP_VERSION . ': ' . $e->getMessage());
-            }
-            throw $e;
-        }
-
         self::assertSame('<p><strong>bold</strong> text</p>', $this->render('{{ "**bold** text"|markdown }}'), 'markdown is safe HTML.');
         self::assertSame('<em>line</em>', $this->render('{{ "*line*"|markdown(false) }}'), 'Inline markdown has no paragraph.');
         self::assertSame('', $this->render('{{ ""|markdown }}'));
         $extra = $this->render('{{ text|markdown(true, {extra: true}) }}', ['text' => "Term\n: Definition"]);
         self::assertStringContainsString('<dl>', $extra, 'Markdown Extra: definition lists.');
         self::assertStringNotContainsString('<dl>', $this->render('{{ text|markdown }}', ['text' => "Term\n: Definition"]));
+
+        // Entities are kept, a bare "&" is escaped.
+        self::assertSame('<p>A &amp; B &copy; &#169; &amp;</p>', $this->render('{{ text|markdown }}', ['text' => 'A & B &copy; &#169; &amp;']));
+        // Optional entities for special characters.
+        self::assertSame('<p>&quot;q&quot;</p>', $this->render('{{ text|markdown(true, {special_chars: {\'"\': "quot"}}) }}', ['text' => '"q"']));
+        // Twig tags are blocks of their own (no paragraph).
+        self::assertSame("{% if x %}\n<p>A</p>\n{% endif %}", $this->render('{{ text|markdown }}', ['text' => "{% if x %}\nA\n{% endif %}"]));
+        self::assertSame("{{ x }}\n<p>Text</p>", $this->render('{{ text|markdown(true, {extra: true}) }}', ['text' => "{{ x }}\n\nText"]));
     }
 
     public function testNicetime(): void

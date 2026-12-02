@@ -80,7 +80,7 @@ Shared by the folders: `tests/phpunit.phar` (PHPUnit 9.6), `tests/SourceCode.php
 Results:
 
 - **Skipped:** checks of the maintainer notes (migration registers) are skipped when the notes are not available: `local-notes/`, `../gantry5_Notes/local-notes` or `GENESIS_NOTES_DIR` (`tests/MaintainerNotes.php`). Joomla- and WordPress-only checks skip outside their CMS.
-- **Incomplete:** a deprecation raised inside a third-party library (for example `erusev/parsedown` on PHP 8.4+) is reported as incomplete, not failed: it has to be fixed by updating the library.
+- **Deprecations** raised inside a third-party library fail like any other: update or replace the library (none are known).
 
 ## Writing tests
 

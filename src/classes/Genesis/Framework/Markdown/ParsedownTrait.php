@@ -56,6 +56,17 @@ trait ParsedownTrait
     {
         $this->special_chars = $special_chars;
 
+        // Parsedown 1.8 only looks for "&" (Parsedown 1.7 also for "<", ">" and '"').
+        foreach (\is_array($special_chars) ? array_keys($special_chars) : [] as $char) {
+            $char = (string) $char;
+            if (!\in_array('SpecialCharacter', $this->InlineTypes[$char] ?? [], true)) {
+                $this->InlineTypes[$char][] = 'SpecialCharacter';
+            }
+            if (!str_contains($this->inlineMarkerList, $char)) {
+                $this->inlineMarkerList .= $char;
+            }
+        }
+
         return $this;
     }
 
@@ -68,7 +79,8 @@ trait ParsedownTrait
     protected function blockTwigTag($line)
     {
         if (preg_match('/(?:{{|{%|{#)(.*)(?:}}|%}|#})/', $line['body'], $matches)) {
-            return ['markup' => $line['body']];
+            // "markup" for Parsedown 1.7, "element" for 1.8 (on its own line, like 1.7 does).
+            return ['markup' => $line['body'], 'element' => ['rawHtml' => $line['body'], 'autobreak' => true]];
         }
 
         return null;
@@ -80,11 +92,9 @@ trait ParsedownTrait
      */
     protected function inlineSpecialCharacter($excerpt)
     {
-        if ($excerpt['text'][0] === '&' && !preg_match('/^&#?\w+;/', $excerpt['text'])) {
-            return [
-                'markup' => '&amp;',
-                'extent' => 1,
-            ];
+        // Entities and a bare "&": as Parsedown does.
+        if ($excerpt['text'][0] === '&') {
+            return parent::inlineSpecialCharacter($excerpt);
         }
 
         // Escaped markup (escape_markup): HTML tags are text, also when the special characters
@@ -97,8 +107,12 @@ trait ParsedownTrait
         }
 
         if (isset($this->special_chars[$excerpt['text'][0]])) {
+            $markup = '&' . $this->special_chars[$excerpt['text'][0]] . ';';
+
+            // "markup" for Parsedown 1.7, "element" for 1.8.
             return [
-                'markup' => '&' . $this->special_chars[$excerpt['text'][0]] . ';',
+                'markup' => $markup,
+                'element' => ['rawHtml' => $markup],
                 'extent' => 1,
             ];
         }
