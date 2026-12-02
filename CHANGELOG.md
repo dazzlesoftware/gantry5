@@ -77,6 +77,12 @@
       - Admin accessibility: popover menus are keyboard-operable buttons, the header menu only contains list items, the outline selector search input has a name, selected selectize items are no longer tree items, and edit-title icons are no longer hidden from screen readers.
       - The changelog window shows a message with links to GitHub when the changelog cannot be downloaded.
       - Removed the unused MooTools framework (loaded from cdnjs): `Document::addFramework('mootools…')` now returns false.
+      - Grav 2 support: Genesis runs on Grav 2 with Admin2 as well as on Grav 1.7. Admin2 shows Genesis in its sidebar and opens the Genesis administration at /admin/genesis through a single-use handoff, with the Grav 1.7 permissions plus their Admin2 equivalents (api.login/api.access, api.super, api.config.write). The plugin and the themes declare compatibility with Grav 1.7 and 2.0.
+      - Fixed the Grav themes requiring Genesis ">=5.5" (Gantry 5's numbering), which the Genesis plugin never satisfies.
+      - Fixed several instances of the lists, feature blocks, testimonials, strips slider, features slider, vertical menu and sliding menu particles on one page (shared ids).
+      - Fixed layout preset values that were not options of their fields (Swiper ordering, Swiper Carousel, Nuclide link targets, Pelagia, Nectarion).
+      - Accessibility: icon-only social links have an accessible name, Content Tabs have correct tab roles, Swiper bullets are labelled, and Argon's link, utility link, active tab and label colours meet WCAG AA contrast (visible change: darker teal).
+      - Fixed the Swiper Carousel description being a heading; added Content Carousel Pro full width; theme search particles use the platform's search form (`Platform::searchForm()`).
       - Fixed the WordPress admin Install page failing (its installer had no `loadExtension()`), and the Export page failing on WordPress (which exports widget positions only; it now answers 403).
       - Fixed new, duplicated and renamed outline cards missing their Duplicate button until the page was reloaded.
       - Fixed assignment labels: clicking the label of an unassigned item did nothing (its input is disabled until assigned); items that cannot be assigned are left alone.

@@ -23,8 +23,9 @@ by `SharedClassesLoadTest` on PHP 8.4 and 8.5. Fix: update or replace the librar
   `bin/e2e`, ports bound to 127.0.0.1). phpBB has no test environment: its platform layer is
   compiled and checked in source (`tests/php83`, `php84`, `php85`) and exercised manually on the
   local WAMP site.
-- The end-to-end tests cover Grav 1.7 only; Grav 2 (with the `admin2` plugin) is untested, and the
-  Genesis Grav plugin declares the Grav 1.7 `admin` plugin as a dependency.
+- The end-to-end tests cover Grav 1.7 and Grav 2.2 with Admin2 (`grav2`, 127.0.0.1:18084). On Grav 2
+  the Genesis administration is a standalone page at `{admin2 route}/genesis`, opened from Admin2's
+  sidebar through a single-use handoff (Admin2 cannot host it in its own pages).
 
 ## Server-side validation of settings
 
@@ -71,24 +72,21 @@ their styles and demo defaults (horizontalmenu from Carmine, iconmenu from Elara
 **Guard:** `tests/integration/Layouts/ThemePageTest.php` with the now empty
 `tests/integration/Layouts/fixtures/presets-with-missing-particles.txt`.
 
-## Particles limited to one instance per page
+## Particles limited to one instance per page (fixed)
 
-Some theme particles keep fixed ids because their theme SCSS or script selects them by id
-(`SINGLE_INSTANCE_IDS` in `tests/integration/Particles/ThemeParticleMarkupTest.php`, with the
-reason for each): `#lists` (6 themes), Carmine `#feature-block`, Mosaic `#testimonials`,
-`#strips`/`#strips-scroll`, `#slideshow`/`#slideshow2`, `ml-menu` (vertical-menu.js), Kovana
-`open-button`/`close-button`. Two of these particles on one page share ids.
+Ids are prefixed with the particle id; theme styles select a class through `:is(.class, #class)`
+(same specificity as the former id selector); vertical-menu.js and Kovana's slidingmenu.init.js set
+up every instance. Guard: `MultipleInstanceThemeParticlesTest`, empty `SINGLE_INSTANCE_IDS`. Kovana
+menus on one page still open together (`body.show-menu`).
 
 ## Found by the end-to-end tests, not fixed yet
 
 - Joomla's REST endpoint `POST /api/index.php/v1/menus/site/items` returns 500 even with the Genesis
   plugin disabled (Joomla issue; provisioning uses the Menu table).
-- Accessibility baseline (`tests/e2e/support/a11y-baseline.ts`): Argon's icon-only social links have
-  no accessible name, the content tabs markup and Swiper bullets have ARIA issues, some theme colours
-  fail contrast, and the administration has colour contrast issues and accessible names that do
-  not include the visible text (baselined rule-wide; the known cases are fixed). The popover trigger
-  ARIA, header list, outline selector label and selectize item role issues are fixed
-  (`tests/integration/Admin/AdminAccessibilityMarkupTest.php`); the modal tab links still combine
+- Accessibility baseline (`tests/e2e/support/a11y-baseline.ts`): the frontend entries are fixed
+  (social link names, Content Tabs roles, Swiper bullet labels, Argon colour contrast;
+  `ThemePageTest::testArgonTextColoursMeetContrast`). The administration keeps colour contrast and
+  accessible-name/visible-text entries (baselined rule-wide); the modal tab links still combine
   `role="presentation"` and `role="tab"`.
 
 ## Platform composer.lock files are not current
@@ -116,11 +114,13 @@ recognise, including quoted font names (none are printed into CSS today). Link f
 `javascript:` URLs by policy (decided 2026-12-01: escaped in the attribute, same trust as raw HTML
 fields: administrators).
 
-## Other particle findings not fixed
+## Other particle findings (fixed)
 
-Swiper Carousel puts the description inside an `<h2>` (theme styles target it); the Content
-Carousel Pro `fullwidth` option is unused; theme `search` particles branch on
-`genesis.platform.name`.
+The Swiper Carousel description is a div styled by every h2 rule (`div:where(.g-swipercarousel-item-desc)`
+extends h2, `genesis-core/mixins/_heading-styles.scss`); Content Carousel Pro implements `fullwidth`;
+theme search particles render `Platform::searchForm()` (`ThemeSearchParticleTest`,
+`PlatformIsolationTest`). Layout preset select values must be options of their fields
+(`ThemeSettingsValidationTest`, guard: the empty `presets-with-invalid-settings.txt`).
 
 ## Found by the coverage tests, not fixed
 

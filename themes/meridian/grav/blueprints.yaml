@@ -12,9 +12,11 @@ keywords: genesis, theme
 bugs: 'https://github.com/dazzlesoftware/gantry5/issues'
 license: GPL-3.0-or-later
 
+compatibility:
+  grav: ['1.7', '2.0']
 dependencies:
   - { name: grav, version: '>=1.7' }
-  - { name: genesis, version: '>=5.5' }
+  - { name: genesis, version: '>=1.0' }
 
 form:
   validation: loose
