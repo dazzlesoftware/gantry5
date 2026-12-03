@@ -31,6 +31,8 @@ class Request
     public Input $server;
     /** @var Input */
     public Input $request;
+    /** @var Input uploaded files ($_FILES) */
+    public Input $files;
 
     public function __construct()
     {
@@ -61,5 +63,6 @@ class Request
         $this->cookie = new Input($_COOKIE);
         $this->server = new Input($_SERVER);
         $this->request = new Input($_REQUEST);
+        $this->files = new Input($_FILES);
     }
 }

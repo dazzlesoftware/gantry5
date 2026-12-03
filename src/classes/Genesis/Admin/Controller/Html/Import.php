@@ -66,12 +66,11 @@ class Import extends HtmlController
             \check_admin_referer('genesis-layout-manager');
         }
 
-        if (!isset($_FILES['file']) || !is_array($_FILES['file']) || !isset($_FILES['file']['error']) || is_array($_FILES['file']['error'])) {
+        // The upload comes from the request object: phpBB disables $_FILES (Framework\Request).
+        $upload = $this->request->files['file'] ?? null;
+        if (!\is_array($upload) || !isset($upload['error']) || \is_array($upload['error'])) {
             throw new \RuntimeException('No file sent', 400);
         }
-
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The Genesis admin router already requires the matching nonce.
-        $upload = $_FILES['file'];
 
         switch ($upload['error']) {
             case UPLOAD_ERR_OK:

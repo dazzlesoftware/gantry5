@@ -34,5 +34,8 @@ final class AdminRequest extends Request
         $this->cookie = new Input($cookie);
         $this->server = new Input($server);
         $this->request = new Input($request);
+        // Uploads: the test sets $_FILES before the request, as PHP does.
+        $files = $_FILES;
+        $this->files = new Input($files);
     }
 }

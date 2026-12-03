@@ -39,5 +39,9 @@ class Request extends BaseRequest
 
         $request = array_merge($get, $post);
         $this->request = new Input($request);
+
+        // Uploads are not slashed by WordPress.
+        $files = $_FILES;
+        $this->files = new Input($files);
     }
 }

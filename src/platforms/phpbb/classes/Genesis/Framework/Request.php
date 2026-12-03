@@ -19,7 +19,7 @@ use Genesis\phpBB\Runtime;
  * Class Request
  * @package Genesis\Framework
  *
- * phpBB replaces $_GET/$_POST/$_COOKIE/$_SERVER/$_REQUEST with guarded objects that throw on any
+ * phpBB replaces $_GET/$_POST/$_COOKIE/$_SERVER/$_REQUEST/$_FILES with guarded objects that throw on any
  * access (`deactivated_super_global`) -- the common Request base class reads those directly, so
  * it can never be used as-is under phpBB. This override sources the same data from phpBB's own
  * \phpbb\request\request, which captured the real values before disabling the superglobals.
@@ -36,12 +36,14 @@ class Request extends BaseRequest
         $cookie = $this->extract($request, \phpbb\request\request_interface::COOKIE);
         $server = $this->extract($request, \phpbb\request\request_interface::SERVER);
         $all = $this->extract($request, \phpbb\request\request_interface::REQUEST);
+        $files = $this->extract($request, \phpbb\request\request_interface::FILES);
 
         $this->get = new Input($get);
         $this->post = new Input($post);
         $this->cookie = new Input($cookie);
         $this->server = new Input($server);
         $this->request = new Input($all);
+        $this->files = new Input($files);
     }
 
     /**

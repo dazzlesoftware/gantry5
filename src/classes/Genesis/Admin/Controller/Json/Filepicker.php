@@ -478,10 +478,11 @@ class Filepicker extends JsonController
 
         $path = PathGuard::assertCleanInput($path);
 
-        if (!isset($_FILES['file']) || !is_array($_FILES['file'])) {
+        // The upload comes from the request object: phpBB disables $_FILES (Framework\Request).
+        $uploadedFile = $this->request->files['file'] ?? null;
+        if (!\is_array($uploadedFile)) {
             throw new \RuntimeException('No file sent', 400);
         }
-        $uploadedFile = $_FILES['file'];
 
         if (!isset($uploadedFile['error']) || is_array($uploadedFile['error'])) {
             throw new \RuntimeException('No file sent', 400);
