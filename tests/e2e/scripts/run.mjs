@@ -70,9 +70,15 @@ const packageNames = {
   phpbb: (theme) => ['phpbb-ext_dazzlesoftware_genesis', `phpbb-style_${theme}`],
 };
 
+const buildSuffix = process.env.GENESIS_BUILD_SUFFIX ?? 'develop';
+const e2eTheme = process.env.GENESIS_E2E_THEME ?? 'argon';
+// The provisioning scripts run inside the containers: they get the package suffix and theme from here
+// (docker compose exec/run do not pass the host's environment on).
+const provisionEnv = ['-e', `GENESIS_BUILD_SUFFIX=${buildSuffix}`, '-e', `GENESIS_E2E_THEME=${e2eTheme}`];
+
 function requirePackages() {
-  const suffix = process.env.GENESIS_BUILD_SUFFIX ?? 'develop';
-  const theme = process.env.GENESIS_E2E_THEME ?? 'argon';
+  const suffix = buildSuffix;
+  const theme = e2eTheme;
   const needed = [...new Set(selected.flatMap((platform) => packageNames[platform](theme)))]
     .map((name) => path.join(repo, 'dist', `${name}_${suffix}.zip`));
   const missing = needed.filter((file) => !fs.existsSync(file));
@@ -110,16 +116,16 @@ function startEnvironments() {
   // The service of each platform has the platform's name; its database starts with it (depends_on).
   run('docker', compose('up', '-d', '--build', '--wait', ...selected));
   if (selected.includes('joomla')) {
-    run('docker', compose('exec', '-T', 'joomla', 'bash', '/provision/joomla.sh'), { capture: true, log: 'provision-joomla.log' });
+    run('docker', compose('exec', '-T', ...provisionEnv, 'joomla', 'bash', '/provision/joomla.sh'), { capture: true, log: 'provision-joomla.log' });
   }
   if (selected.includes('wordpress')) {
-    run('docker', compose('run', '--rm', '-T', 'wpcli'), { capture: true, log: 'provision-wordpress.log' });
+    run('docker', compose('run', '--rm', '-T', ...provisionEnv, 'wpcli'), { capture: true, log: 'provision-wordpress.log' });
   }
   for (const grav of ['grav', 'grav2'].filter((platform) => selected.includes(platform))) {
-    run('docker', compose('exec', '-T', grav, 'bash', '/provision/grav.sh'), { capture: true, log: `provision-${grav}.log` });
+    run('docker', compose('exec', '-T', ...provisionEnv, grav, 'bash', '/provision/grav.sh'), { capture: true, log: `provision-${grav}.log` });
   }
   if (selected.includes('phpbb')) {
-    run('docker', compose('exec', '-T', 'phpbb', 'bash', '/provision/phpbb.sh'), { capture: true, log: 'provision-phpbb.log' });
+    run('docker', compose('exec', '-T', ...provisionEnv, 'phpbb', 'bash', '/provision/phpbb.sh'), { capture: true, log: 'provision-phpbb.log' });
   }
 }
 
@@ -160,7 +166,9 @@ try {
     startEnvironments();
   }
   if (flags.has('--only-env')) {
-    console.log('\nEnvironments are up (default ports): Joomla http://127.0.0.1:18081  WordPress http://127.0.0.1:18082  Grav http://127.0.0.1:18083  Grav 2 http://127.0.0.1:18084  phpBB http://127.0.0.1:18085');
+    const defaultPorts = { joomla: 18081, wordpress: 18082, grav: 18083, grav2: 18084, phpbb: 18085 };
+    const urls = selected.map((name) => `${name} http://127.0.0.1:${process.env[`E2E_${name.toUpperCase()}_PORT`] || defaultPorts[name]}`);
+    console.log(`\nEnvironments are up: ${urls.join('  ')}`);
     console.log(`Stop them with: docker compose -f ${path.relative(process.cwd(), composeFile)} down -v`);
     process.exit(0);
   }
