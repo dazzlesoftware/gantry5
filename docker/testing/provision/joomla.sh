@@ -64,9 +64,20 @@ log "articles: $a1 $a2 $a3"
 # Make article dates fully deterministic (the API may stamp modified/created itself).
 SQL "UPDATE #__content SET created='2026-01-01 10:00:00', modified='2026-01-01 10:00:00', publish_up='2026-01-01 10:00:00', hits=0"
 
-# Menu items through the Menu table (the menus API endpoint answers 500 for article items, see joomla-menu.php).
-menuitem() { # title alias articleId
-  runuser -u www-data -- php /provision/joomla-menu.php mainmenu "$1" "$2" "$3" "$style_id" >/dev/null
+# Menu items through the Web Services API, without an alias: Joomla's Menu table copies the alias into
+# the path before store() generates it, so these requests fail in core ("Field 'path' doesn't have a
+# default value") unless the Genesis system plugin is active (plg_system_genesis onContentBeforeSave).
+# Provisioning therefore checks that workaround on every run.
+com_content=$(SQL "SELECT extension_id FROM #__extensions WHERE type='component' AND element='com_content'" --scalar)
+menuitem() { # title expectedAlias articleId
+  local alias
+  alias=$(API -X POST http://localhost/api/index.php/v1/menus/site/items --data @- <<JSON | php -r '$j=json_decode(stream_get_contents(STDIN), true); echo $j["data"]["attributes"]["alias"] ?? "";'
+{"title":"$1","menutype":"mainmenu","type":"component","component_id":${com_content},
+ "link":"index.php?option=com_content&view=article&id=$3","request":{"id":"$3"},
+ "parent_id":1,"published":1,"language":"*","access":1,"browserNav":0}
+JSON
+)
+  [[ "$alias" == "$2" ]] || { log "menu item '$1': alias '$alias', expected '$2'"; exit 1; }
 }
 menuitem 'Article One' 'article-one' "$a1"
 menuitem 'Article Two' 'article-two' "$a2"

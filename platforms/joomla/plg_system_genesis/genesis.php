@@ -642,6 +642,15 @@ class plgSystemGenesis extends CMSPlugin implements SubscriberInterface
     {
         switch ($context) {
             case 'com_menus.item':
+                // Joomla's Menu table check() copies the alias into the path, but store() generates a
+                // missing alias from the title only afterwards: an item saved without an alias (the Web
+                // Services API: POST /api/index.php/v1/menus/site/items) reached the database with a
+                // NULL path ("Field 'path' doesn't have a default value"; Joomla 5.4/6). An empty path
+                // is what the administration form produces; store() rebuilds the path from the alias.
+                if ($table instanceof \Joomla\CMS\Table\Menu && !isset($table->path)) {
+                    $table->path = (string) ($table->alias ?? '');
+                }
+
                 Loader::setup();
 
                 $params = new Registry($table->params ?: '{}');
