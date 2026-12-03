@@ -79,10 +79,20 @@ try {
             Where-Object { $_.Name -like 'wp_*' -or $_.Name -like 'genesis_*' }
     )
 
+    # The site's own settings (outlines, compiled CSS) are in each theme's custom folder: they are
+    # moved aside while the theme is replaced and put back afterwards.
+    $savedCustom = Join-Path $resolvedWpContent ('genesis-deploy-custom-' + [Guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $savedCustom | Out-Null
+
     Write-Host "Removing $($oldThemes.Count) old Genesis themes..."
     foreach ($theme in $oldThemes) {
         if (-not $theme.FullName.StartsWith("$resolvedThemes\", [StringComparison]::OrdinalIgnoreCase)) {
             throw "Refusing to remove a theme outside the theme directory: $($theme.FullName)"
+        }
+
+        $custom = Join-Path $theme.FullName 'custom'
+        if (Test-Path -LiteralPath $custom -PathType Container) {
+            Move-Item -LiteralPath $custom -Destination (Join-Path $savedCustom $theme.Name)
         }
 
         Remove-Item -LiteralPath $theme.FullName -Recurse -Force
@@ -95,6 +105,23 @@ try {
     foreach ($archive in $themeArchives) {
         Write-Host "  $($archive.Name)"
         Expand-Archive -LiteralPath $archive.FullName -DestinationPath $themes -Force
+    }
+
+    foreach ($saved in @(Get-ChildItem -LiteralPath $savedCustom -Directory)) {
+        $target = Join-Path $themes $saved.Name
+        if (-not (Test-Path -LiteralPath $target -PathType Container)) {
+            Write-Warning "Theme $($saved.Name) is no longer installed; its custom folder is kept in $savedCustom"
+            continue
+        }
+        $targetCustom = Join-Path $target 'custom'
+        if (Test-Path -LiteralPath $targetCustom) {
+            Remove-Item -LiteralPath $targetCustom -Recurse -Force
+        }
+        Move-Item -LiteralPath $saved.FullName -Destination $targetCustom
+        Write-Host "  Kept the custom folder of $($saved.Name)"
+    }
+    if (-not (Get-ChildItem -LiteralPath $savedCustom -Force)) {
+        Remove-Item -LiteralPath $savedCustom -Force
     }
 } finally {
     if ($ownMaintenance) {
