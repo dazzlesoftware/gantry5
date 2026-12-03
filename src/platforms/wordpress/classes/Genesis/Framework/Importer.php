@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Genesis\Framework;
 
 use Genesis\Component\Outline\OutlineArchive;
+use Genesis\WordPress\WidgetImporter;
 use Genesis\WordPress\Widgets;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 
@@ -19,20 +20,23 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
  * WordPress outline import (ported from Gantry 5, upstream acf718a85): imports an archive of
  * Html\Export that Html\Import extracted. The outlines of the archive replace the custom outlines;
  * from a WordPress archive, the Genesis menu settings and the outline assignments are imported
- * too, and the widgets of each sidebar of the archive replace the widgets of that sidebar (the
- * replaced widgets become inactive widgets). Media files are copied, then the CSS is compiled.
+ * too, and each sidebar of the archive gets the widgets of the archive (WidgetImporter: widgets
+ * imported before are updated instead of duplicated, widgets that were not imported are never
+ * overwritten; the sidebar's other widgets become inactive widgets). With the option
+ * `widget_copies`, the widgets are added as new widgets. Media files are copied, then the CSS is
+ * compiled.
  *
  * @package Genesis\Framework
  */
 class Importer
 {
     protected ?string $folder;
-    /** @var array<string, mixed> options of the Import page (pages: Grav only) */
+    /** @var array<string, mixed> options of the Import page (widget_copies: import the widgets as new widgets) */
     protected array $options;
 
     /**
      * @param string|null $folder the extracted archive
-     * @param array<string, mixed> $options not used on WordPress
+     * @param array<string, mixed> $options widget_copies (bool)
      */
     public function __construct(?string $folder = null, array $options = [])
     {
@@ -41,7 +45,8 @@ class Importer
     }
 
     /**
-     * @return array{platform: string, outlines: string[], menus: string[], files: int}
+     * @return array{platform: string, outlines: string[], menus: string[], files: int, widgets: list<array{sidebar: string, widget: string, type: string, action: string}>}
+     *         widgets: what was done with each widget of the archive (WidgetImporter::import())
      */
     public function all(): array
     {
@@ -54,18 +59,21 @@ class Importer
         $locator = $genesis['locator'];
         $archive = new OutlineArchive();
 
+        $widgets = [];
         $result = $archive->import(
             (string) $this->folder,
             $locator,
             'wordpress',
-            function (string $source) use ($archive): void {
-                $this->importPositions($archive->readPositions($source));
+            function (string $source) use ($archive, &$widgets): void {
+                $widgets = $this->importPositions($archive->readPositions($source));
             }
         );
 
+        // Particle settings of older formats in the imported layouts and particle defaults.
+        $genesis['particle_migrations']->migrateOutlines($result['outlines']);
         OutlineArchive::updateCss($genesis['theme'], $result['outlines']);
 
-        return $result;
+        return $result + ['widgets' => $widgets];
     }
 
     /**
@@ -79,36 +87,17 @@ class Importer
     }
 
     /**
-     * Replaces the widgets of the sidebars of the archive: their current widgets become inactive.
+     * Gives the sidebars of the archive the widgets of the archive (WidgetImporter).
      *
      * @param array $positions [sidebar => [widget data]]
+     * @return list<array{sidebar: string, widget: string, type: string, action: string}>
      */
-    protected function importPositions(array $positions): void
+    protected function importPositions(array $positions): array
     {
         if (!$positions) {
-            return;
+            return [];
         }
 
-        $sidebars = (array) \get_option('sidebars_widgets');
-
-        foreach (array_keys($positions) as $sidebarId) {
-            if (!isset($sidebars[$sidebarId]) || !\is_array($sidebars[$sidebarId])) {
-                continue;
-            }
-
-            if (!isset($sidebars['wp_inactive_widgets']) || !\is_array($sidebars['wp_inactive_widgets'])) {
-                $sidebars['wp_inactive_widgets'] = [];
-            }
-
-            foreach ($sidebars[$sidebarId] as $widgetId) {
-                $sidebars['wp_inactive_widgets'][] = $widgetId;
-            }
-
-            $sidebars[$sidebarId] = [];
-        }
-
-        \update_option('sidebars_widgets', $sidebars);
-
-        $this->positions($positions);
+        return (new WidgetImporter(!empty($this->options['widget_copies'])))->import($positions);
     }
 }

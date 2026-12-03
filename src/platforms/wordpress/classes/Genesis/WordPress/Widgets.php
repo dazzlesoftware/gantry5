@@ -249,6 +249,9 @@ abstract class Widgets
     {
         global $wp_registered_widget_controls;
 
+        // Where the widgets come from: re-imports update the widgets they created (WidgetImporter).
+        $site = WidgetImporter::siteId();
+
         // Get all widget instances.
         $list = [];
         foreach ((array) $wp_registered_widget_controls as $widget) {
@@ -265,7 +268,9 @@ abstract class Widgets
                     }
                 }
                 foreach ((array) \get_option("widget_{$base}") as $id => $instance) {
-                    if (is_numeric($id)) {
+                    if (is_numeric($id) && is_array($instance)) {
+                        // The import identity of this site's copy is not part of the widget.
+                        unset($instance[WidgetImporter::MARKER]);
                         $wordpress = $particle = [];
                         if (!$isParticle) {
                             $wordpress = $instance;
@@ -285,6 +290,7 @@ abstract class Widgets
                         if ($wordpress) {
                             $data['wordpress'] = $wordpress;
                         }
+                        $data['source'] = ['site' => $site, 'widget' => "{$base}-{$id}"];
 
                         $list["{$base}-{$id}"] = $data;
                     }
@@ -378,11 +384,42 @@ abstract class Widgets
     }
 
     /**
+     * The widget type (id base) of an archive's widget type ("wordpress.<id base>" or
+     * "genesis.particle"), if the site has it.
+     */
+    public static function importType(string $type): string|false
+    {
+        return static::getImportType($type);
+    }
+
+    /**
+     * The widget settings of an archive's widget (particle settings plus WordPress settings).
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
+    public static function importInstance(string $type, array $data): array
+    {
+        $widget = [];
+        if ($type === 'particle_widget' && isset($data['particle']) && is_array($data['particle'])) {
+            $widget = $data['particle'];
+        }
+        if (isset($data['wordpress']) && is_array($data['wordpress'])) {
+            $widget += $data['wordpress'];
+        }
+
+        return $widget;
+    }
+
+    /**
      * @param string $type
      * @return string|false
      */
     protected static function getImportType(string $type): string|false
     {
+        if (!str_contains($type, '.')) {
+            return false;
+        }
         if ($type === 'genesis.particle') {
             list ($scope, $type) = ['wordpress', 'particle_widget'];
         } else {
@@ -413,15 +450,7 @@ abstract class Widgets
     {
         global $wp_registered_sidebars;
 
-        $widget = [];
-        if ($type === 'particle_widget') {
-            $widget = isset($data['particle']) ? $data['particle'] : [];
-
-        }
-
-        if (isset($data['wordpress'])) {
-            $widget += $data['wordpress'];
-        }
+        $widget = static::importInstance($type, $data);
 
         // Check if sidebar exists in the site.
         if (!isset($wp_registered_sidebars[$sidebar])) {
@@ -590,6 +619,12 @@ abstract class Widgets
             $instance['genesis_classes'] = implode(' ', array_map('sanitize_html_class', explode(' ', $new_instance['genesis_classes'])));
         } else {
             $instance['genesis_classes'] = '';
+        }
+
+        // The identity of an imported widget stays when it is edited (WidgetImporter): the next
+        // import of the same archive finds it, and sees that it was changed here.
+        if (isset($old_instance[WidgetImporter::MARKER]) && is_array($old_instance[WidgetImporter::MARKER])) {
+            $instance[WidgetImporter::MARKER] = $old_instance[WidgetImporter::MARKER];
         }
 
         return $instance;

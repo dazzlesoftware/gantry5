@@ -138,14 +138,20 @@ class Import extends HtmlController
             }
 
             // Grav: "pages" converts the menus and articles of a Joomla archive to pages.
-            $importer = new Importer($folder, ['pages' => (bool) $this->request->post->get('pages')]);
-            $importer->all();
+            // WordPress: "widget_copies" adds the widgets of the archive as new widgets.
+            $importer = new Importer($folder, [
+                'pages' => (bool) $this->request->post->get('pages'),
+                'widget_copies' => (bool) $this->request->post->get('widget_copies'),
+            ]);
+            $result = $importer->all();
         } finally {
             // Also after a failed import: nothing of the archive stays in the cache.
             if (is_dir($folder)) Folder::delete($folder);
         }
 
         $this->params['success'] = true;
+        // What was done with the widgets of the archive (WordPress).
+        $this->params['widget_report'] = static::widgetReport(is_array($result['widgets'] ?? null) ? $result['widgets'] : []);
 
         return $this->render('@genesis-admin/pages/import/import.html.twig', $this->params);
     }
@@ -159,6 +165,26 @@ class Import extends HtmlController
         if (!$this->container['platform']->has('outline_import') || !method_exists(Importer::class, 'all')) {
             throw new \RuntimeException('Outline import is not available on this platform.', 403);
         }
+    }
+
+    /**
+     * The number of imported widgets per action (created, updated, unchanged, modified, conflict,
+     * copied), for the summary of the Import page.
+     *
+     * @param array<mixed> $widgets
+     * @return array<string, int>
+     */
+    protected static function widgetReport(array $widgets): array
+    {
+        $report = [];
+        foreach ($widgets as $widget) {
+            $action = is_array($widget) && is_string($widget['action'] ?? null) ? $widget['action'] : null;
+            if ($action !== null && preg_match('/^[a-z]+$/', $action)) {
+                $report[$action] = ($report[$action] ?? 0) + 1;
+            }
+        }
+
+        return $report;
     }
 
     /**

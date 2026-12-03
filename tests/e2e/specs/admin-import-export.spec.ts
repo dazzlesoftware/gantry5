@@ -112,12 +112,29 @@ test.describe('@mutating Genesis outline export and import', () => {
     } else {
       await expect(pages).toHaveCount(0);
     }
+    // Only WordPress imports widgets; adding them as copies is an option, off by default.
+    const copies = form.locator('input[type="checkbox"][name="widget_copies"]');
+    if (platform.name === 'wordpress') {
+      await expect(copies).toHaveCount(1);
+      await expect(copies).not.toBeChecked();
+    } else {
+      await expect(copies).toHaveCount(0);
+    }
 
     await form.locator('input[type="file"][name="file"]').setInputFiles(file);
     const answer = page.waitForResponse((response) => response.request().method() === 'POST' && response.request().resourceType() === 'document', { timeout: 120_000 });
     await form.locator('button[type="submit"]').click();
     expect((await answer).status(), 'import answer').toBe(200);
     await expect(page.locator('.alert-success')).toBeVisible({ timeout: 60_000 });
+
+    // WordPress: the site's own export brings back its own widgets, no new ones (WidgetImporter).
+    const widgetReport = page.locator('[data-genesis-import-widgets] li');
+    if (platform.name === 'wordpress' && (await widgetReport.count()) > 0) {
+      const actions = await widgetReport.evaluateAll((items) => items.map((item) => item.getAttribute('data-action')));
+      expect(actions, 'widget import actions').toEqual(['unchanged']);
+    } else {
+      await expect(widgetReport).toHaveCount(0);
+    }
 
     await openOutlines(page, platform);
     const after = await outlineCards(page);
