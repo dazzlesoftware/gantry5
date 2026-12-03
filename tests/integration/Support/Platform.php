@@ -37,9 +37,25 @@ class Platform extends Base\Platform
     /** Outline export and import as on Grav and phpBB (the shared Exporter and Importer). */
     protected array $features = ['outline_export' => true, 'outline_import' => true];
 
+    /** @var array<string, bool> Platform features a test adds (e.g. the Joomla import options). */
+    public static array $testFeatures = [];
+
+    /** @var list<string> Actions a test does not authorize (Platform::authorize()). */
+    public static array $deniedActions = [];
+
     public function searchForm(): ?array
     {
         return static::$searchForm;
+    }
+
+    public function has(string $feature): bool
+    {
+        return static::$testFeatures[$feature] ?? parent::has($feature);
+    }
+
+    public function authorize(string $action, string|int|null $id = null): bool
+    {
+        return !\in_array($action, static::$deniedActions, true) && parent::authorize($action, $id);
     }
 
     public function __construct(\Pimple\Container $container)

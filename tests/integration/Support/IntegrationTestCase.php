@@ -44,6 +44,8 @@ abstract class IntegrationTestCase extends TestCase
         Platform::$theme = null;
         Platform::$cache = null;
         Platform::$media = null;
+        Platform::$testFeatures = [];
+        Platform::$deniedActions = [];
         $this->genesis = Genesis::restart();
 
         // Debug mode: errors that the templates normally turn into a message ({% try %}) are
