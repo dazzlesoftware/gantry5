@@ -14,8 +14,9 @@
 
 // PHPBB THEME SPECIFIC
 
-// Bootstrap's breakpoint mixins (mixins only, no CSS output).
+// Bootstrap's breakpoint mixins and functions (contrast-ratio()); no CSS output.
 @import "genesis-core/mixins/breakpoints";
+@import "vendor/bootstrap5/functions";
 
 // Bootstrap's and Argon's base styles reconciled with prosilver's, inside phpBB's page.
 @import "phpbb-compat";

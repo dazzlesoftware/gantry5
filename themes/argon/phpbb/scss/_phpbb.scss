@@ -19,8 +19,18 @@ $phpbb-control-padding-x: 0.75rem;
 
 // White button text needs a background darker than the accent colour itself: white on Argon's
 // default accent (#4db2b3) is 2.5:1, darkened by 16% it is 5:1 (WCAG 2.1 AA: 4.5:1 for normal text).
-$phpbb-button-background: darken($accent-color-1, 16%);
-$phpbb-button-background-hover: darken($accent-color-1, 24%);
+// The accent is an outline setting: a lighter one is darkened further until white reaches 4.5:1
+// (Bootstrap's WCAG contrast-ratio(); 4.6 leaves room for the rounding of the colour channels).
+@function phpbb-readable-background($color, $darken, $minimum: 4.6) {
+    $result: darken($color, $darken);
+    @while contrast-ratio($result, #fff) < $minimum and lightness($result) > 0% {
+        $result: darken($result, 1%);
+    }
+    @return $result;
+}
+
+$phpbb-button-background: phpbb-readable-background($accent-color-1, 16%);
+$phpbb-button-background-hover: phpbb-readable-background($accent-color-1, 24%);
 
 // ---------------------------------------------------------------------------
 // Genesis navigation row of Argon's phpBB layout (layouts/default.yaml)

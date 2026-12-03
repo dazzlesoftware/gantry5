@@ -48,8 +48,33 @@ final class PhpbbArgonButtonContrastTest extends TestCase
     {
         $scss = (string) file_get_contents(dirname(__DIR__, 2) . '/themes/argon/phpbb/scss/_phpbb.scss');
 
-        self::assertStringContainsString('$phpbb-button-background: darken($accent-color-1, 16%);', $scss);
+        self::assertStringContainsString('$phpbb-button-background: phpbb-readable-background($accent-color-1, 16%);', $scss);
         self::assertSame(3, substr_count($scss, 'background: $phpbb-button-background;'));
+    }
+
+    /**
+     * The accent is an outline setting compiled at run time (scssphp): white button text stays at
+     * 4.5:1 or more for light accents too, and the default accent keeps its colour.
+     */
+    public function testWhiteButtonTextReachesAaForAnyAccent(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $autoload = $root . '/platforms/phpbb/genesis/vendor/autoload.php';
+        if (!is_file($autoload)) {
+            self::markTestSkipped('The phpBB extension dependencies (scssphp) are installed by bin/composer-install.');
+        }
+        require_once $autoload;
+
+        $compiler = new \ScssPhp\ScssPhp\Compiler();
+        $compiler->setImportPaths([$root . '/themes/argon/phpbb/scss', $root . '/engines/common/genesis-core/scss', $root . '/themes/argon/common/scss']);
+        $colours = [];
+        foreach (['#4db2b3', '#a8e6e6', '#ffd400', '#f0f0f0', '#ffffff', '#ff7f50'] as $accent) {
+            $css = $compiler->compileString("\$accent-color-1: {$accent};\n@import 'argon-phpbb';")->getCss();
+            self::assertSame(1, preg_match('/#phpbb input\[type=submit\], #phpbb input\[type=button\], #phpbb input\[type=reset\] \{[^}]*?background: (#[0-9a-f]{6})/i', $css, $match), $accent);
+            self::assertGreaterThanOrEqual(4.5, $this->contrastWithWhite($match[1]), "accent {$accent}: white on {$match[1]}");
+            $colours[$accent] = strtolower($match[1]);
+        }
+        self::assertSame('#347a7a', $colours['#4db2b3'], 'The default accent keeps its button colour (16% darker).');
     }
 
     private function contrastWithWhite(string $hex): float
