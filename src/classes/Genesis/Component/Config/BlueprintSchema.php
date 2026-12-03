@@ -281,7 +281,19 @@ class BlueprintSchema extends BlueprintSchemaBase
      */
     protected function parseProperties($key, array &$properties)
     {
+        // The parent stores "action-property@" keys by their property; "import@" (resolved when
+        // the blueprint is loaded, no schema action) has none, and a null array offset is
+        // deprecated in PHP 8.5. They are passed over and kept in the properties.
+        $imports = [];
+        foreach ($properties as $name => $value) {
+            if (\is_string($name) && str_ends_with($name, '@') && !str_contains($name, '-')) {
+                $imports[$name] = $value;
+                unset($properties[$name]);
+            }
+        }
+
         parent::parseProperties($key, $properties);
+        $properties += $imports;
 
         $rules = static::htmlRules($properties);
         if (!empty($properties['array'])) {
