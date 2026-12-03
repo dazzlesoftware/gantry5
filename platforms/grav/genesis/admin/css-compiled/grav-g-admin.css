@@ -325,7 +325,7 @@ body #admin-main .admin-block {
   margin: 0.5rem 0 1.5rem !important;
 }
 [data-genesis-container] .page-title {
-  color: inherit;
+  color: #3d424e;
   text-shadow: none;
   line-height: inherit;
 }
