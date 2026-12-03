@@ -215,10 +215,9 @@ export const platforms: Record<PlatformName, Platform> = {
     hasContentNav: false,
     // "It is currently ..." on the board index (CURRENT_TIME of phpBB's index_body.html).
     clockSelectors: ['#page-body p.time'],
-    // Argon's phpBB layout: Logo and Tagline (custom HTML) in the Navigation row, no Social particle.
+    // Argon's phpBB layout: Logo, Menu (the board's pages, Genesis\phpBB\MenuSource) and Tagline (custom HTML) in
+    // the Navigation row, no Social particle.
     layoutDrag: { source: 'custom', target: 'logo' },
-    withoutGenesisNavigation:
-      "Argon's phpBB layout (themes/argon/phpbb/layouts/default.yaml) has no Menu particle or offcanvas: the board is navigated with phpBB's own navigation bar, inside the page content (phpBB has no page tree to build a Genesis menu from)",
   },
 };
 
