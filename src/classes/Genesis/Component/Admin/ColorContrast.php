@@ -131,7 +131,11 @@ class ColorContrast
 
         if ($match[1][0] === 'r') {
             $rgb = [self::component($parts[0], 255), self::component($parts[1], 255), self::component($parts[2], 255)];
-        } elseif (preg_match('/^([+-]?(?:\d+\.?\d*|\.\d+))(deg)?$/', $parts[0], $hue) && substr($parts[1], -1) === '%' && substr($parts[2], -1) === '%') {
+        } elseif (
+            preg_match('/^([+-]?(?:\d+\.?\d*|\.\d+))(deg)?$/', $parts[0], $hue)
+            && substr($parts[1], -1) === '%'
+            && substr($parts[2], -1) === '%'
+        ) {
             $s = self::component($parts[1], 100);
             $l = self::component($parts[2], 100);
             $rgb = $s === null || $l === null ? [null, null, null] : self::hsl2rgb((float) $hue[1], $s, $l);
