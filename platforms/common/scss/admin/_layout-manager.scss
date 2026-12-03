@@ -1167,7 +1167,7 @@ $atom: #9055AF;
     // A selected preset immediately renders its Bootstrap columns as usable
     // drop targets, matching the row-builder reference instead of showing an
     // apparently empty grid.
-    .row > .col:not(:has(> [data-lm-id])) {
+    .lm-blocks .row > .col:not(:has(> [data-lm-id])) {
         min-height: 110px;
         margin-top: 8px;
         margin-bottom: 8px;

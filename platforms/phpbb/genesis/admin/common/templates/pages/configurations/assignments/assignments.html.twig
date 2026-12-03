@@ -28,12 +28,12 @@
                     </label>
                     {% if edit %}
                         <a href="#" data-g-assignments-check=""
-                           aria-label="{{ 'GENESIS_PLATFORM_ASSIGNMENTS_SELECT_ALL'|trans }}"
+                           aria-label="All: {{ 'GENESIS_PLATFORM_ASSIGNMENTS_SELECT_ALL'|trans }}"
                            data-tip="{{ 'GENESIS_PLATFORM_ASSIGNMENTS_SELECT_ALL'|trans }}"
                            data-tip-place="top">All
                         </a>
                         <a href="#" data-g-assignments-uncheck=""
-                           aria-label="{{ 'GENESIS_PLATFORM_ASSIGNMENTS_UNSELECT_ALL'|trans }}"
+                           aria-label="None: {{ 'GENESIS_PLATFORM_ASSIGNMENTS_UNSELECT_ALL'|trans }}"
                            data-tip="{{ 'GENESIS_PLATFORM_ASSIGNMENTS_UNSELECT_ALL'|trans }}"
                            data-tip-place="top">None
                         </a>
@@ -60,12 +60,12 @@
                                         </div>
                                         {% if edit %}
                                             <a href="#" data-g-assignments-check=""
-                                               aria-label="{{ 'GENESIS_PLATFORM_SELECT_ALL_MENU'|trans ~ ' in ' ~ list.label  }}"
+                                               aria-label="All: {{ 'GENESIS_PLATFORM_SELECT_ALL_MENU'|trans ~ ' in ' ~ list.label  }}"
                                                data-tip="{{ 'GENESIS_PLATFORM_SELECT_ALL_MENU'|trans ~ ' in ' ~ list.label  }}"
                                                data-tip-place="top">All
                                             </a>
                                             <a href="#" data-g-assignments-uncheck=""
-                                               aria-label="{{ 'GENESIS_PLATFORM_UNSELECT_ALL_MENU'|trans ~ ' in ' ~ list.label  }}"
+                                               aria-label="None: {{ 'GENESIS_PLATFORM_UNSELECT_ALL_MENU'|trans ~ ' in ' ~ list.label  }}"
                                                data-tip="{{ 'GENESIS_PLATFORM_UNSELECT_ALL_MENU'|trans ~ ' in ' ~ list.label  }}"
                                                data-tip-place="top">None
                                             </a>

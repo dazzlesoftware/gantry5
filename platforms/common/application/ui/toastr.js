@@ -1,3 +1,5 @@
+import translate from "../utils/translate.js";
+
 "use strict";
 
 let merge = function(target) {
@@ -140,7 +142,7 @@ class Toaster {
             message = createElement('div'),
             icon = createElement('i', 'fa'),
             progress = createElement('div', 'g-notifications-progress'),
-            close = createElement('a', 'fa fa-close', {href: '#'});
+            close = createElement('a', 'fa fa-close', {href: '#', 'aria-label': translate('GENESIS_PLATFORM_CLOSE')});
 
         if (!container) { return null; }
 

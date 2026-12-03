@@ -1918,6 +1918,7 @@ let SelectizeDefinition = {
         if (this.isOpen) {
             this.$wrapper
                 .attribute('aria-owns', this.rand)
+                .attribute('aria-controls', this.rand)
                 .attribute('aria-activedescendant', slugify(this.rand + '-' + this.getValue()))
                 .attribute('aria-expanded', true);
 
@@ -1927,6 +1928,7 @@ let SelectizeDefinition = {
         } else {
             this.$wrapper
                 .attribute('aria-owns', null)
+                .attribute('aria-controls', null)
                 .attribute('aria-activedescendant', null)
                 .attribute('aria-expanded', false);
 

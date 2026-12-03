@@ -2873,10 +2873,10 @@
       this.$control.toggleClass("g-has-options", !size(this.options.Options));
       this.$control.toggleClass("g-has-items", this.items.length > 0);
       if (this.isOpen) {
-        this.$wrapper.attribute("aria-owns", this.rand).attribute("aria-activedescendant", slugify(this.rand + "-" + this.getValue())).attribute("aria-expanded", true);
+        this.$wrapper.attribute("aria-owns", this.rand).attribute("aria-controls", this.rand).attribute("aria-activedescendant", slugify(this.rand + "-" + this.getValue())).attribute("aria-expanded", true);
         this.$dropdown_content.attribute("aria-expanded", true).attribute("aria-hidden", false);
       } else {
-        this.$wrapper.attribute("aria-owns", null).attribute("aria-activedescendant", null).attribute("aria-expanded", false);
+        this.$wrapper.attribute("aria-owns", null).attribute("aria-controls", null).attribute("aria-activedescendant", null).attribute("aria-expanded", false);
         this.$dropdown_content.attribute("aria-expanded", false).attribute("aria-hidden", true);
       }
       this.$control_input.selectizeGrow = !isFull && !isLocked;
@@ -3676,6 +3676,12 @@
   var modal = new Modal();
   var modal_default = modal;
 
+  // platforms/common/application/utils/translate.js
+  var translate_default = (key, replacement = "") => {
+    const translate21 = window.GenesisTranslate || window.GenesisT || ((value) => value);
+    return String(translate21(key)).split("%s").join(replacement);
+  };
+
   // platforms/common/application/ui/toastr.js
   var merge2 = function(target) {
     target = target || {};
@@ -3801,7 +3807,7 @@
       }
       this.id++;
       this.previousNotice = options.message;
-      let container = this.getContainer(options, true), element = createElement2("div"), title = createElement2("div"), message = createElement2("div"), icon = createElement2("i", "fa"), progress = createElement2("div", "g-notifications-progress"), close = createElement2("a", "fa fa-close", { href: "#" });
+      let container = this.getContainer(options, true), element = createElement2("div"), title = createElement2("div"), message = createElement2("div"), icon = createElement2("i", "fa"), progress = createElement2("div", "g-notifications-progress"), close = createElement2("a", "fa fa-close", { href: "#", "aria-label": translate_default("GENESIS_PLATFORM_CLOSE") });
       if (!container) {
         return null;
       }
@@ -4346,12 +4352,6 @@
       id = randomId();
     } while (existing.has("".concat(key, "-").concat(id)));
     return "".concat(key, "-").concat(id);
-  };
-
-  // platforms/common/application/utils/translate.js
-  var translate_default = (key, replacement = "") => {
-    const translate21 = window.GenesisTranslate || window.GenesisT || ((value) => value);
-    return String(translate21(key)).split("%s").join(replacement);
   };
 
   // platforms/common/application/utils/get-outline.js
