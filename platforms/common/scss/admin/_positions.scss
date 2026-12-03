@@ -4,7 +4,7 @@
         .position-key {
             @extend .font-small;
             display: block;
-            color: $dark-gray;
+            color: var(--g-admin-text-muted);
         }
 
         .button-simple {
@@ -37,7 +37,7 @@
                     margin: 0 auto;
                     vertical-align: middle;
                     line-height: 257px;
-                    color: #bababa;
+                    color: var(--g-admin-text-faint);
                     position: absolute;
                     font-size: 1rem;
                     top: 0;
@@ -69,7 +69,7 @@
 
             .position-dragging {
                 &.sortable-fallback {
-                    background: $white;
+                    background: var(--g-admin-surface);
                 }
             }
         }
@@ -79,12 +79,12 @@
         }
 
         .item-reorder, .item-settings, .title-status {
-            color: #333;
+            color: var(--g-admin-text-soft);
             text-align: left;
             line-height: 1.2rem;
 
             &:hover {
-                color: $core-text;
+                color: var(--g-admin-text);
             }
         }
 

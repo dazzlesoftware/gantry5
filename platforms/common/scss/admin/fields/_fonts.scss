@@ -79,14 +79,14 @@
                 text-transform: uppercase;
                 margin: 1rem 0 0.5rem;
                 font-size: 0.8rem;
-                color: #bbb;
+                color: var(--g-admin-text-faint);
                 text-shadow: 0 1px rgba(255, 255, 255, 0.8);
             }
 
             > li[data-font] {
                 padding: 0.5em 1em;
                 margin: 0.5em 0;
-                border: 1px solid #dfdfdf;
+                border: 1px solid var(--g-admin-border);
                 border-radius: 5px;
                 cursor: pointer;
 
@@ -99,10 +99,10 @@
                     }
                 }
 
-                background-color: #eaeaea;
+                background-color: var(--g-admin-surface-sunken);
 
                 &:nth-child(odd) {
-                    background-color: #f7f7f7;
+                    background-color: var(--g-admin-surface-muted);
                 }
 
                 &.selected {
@@ -119,7 +119,7 @@
                 }
 
                 .variant, .family {
-                    color: #999;
+                    color: var(--g-admin-text-subtle);
                 }
 
                 .preview {
@@ -134,7 +134,7 @@
                 li[data-font] {
                     padding: 0.5em 0;
                     border: 0;
-                    border-top: 1px solid #ddd;
+                    border-top: 1px solid var(--g-admin-border);
                     border-radius: 0;
                 }
             }

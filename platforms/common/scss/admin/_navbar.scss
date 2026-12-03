@@ -1,12 +1,12 @@
 [data-genesis-container] {//wrapper
 
 .navbar-block {
-    background: $navbar-bg;
+    background: var(--g-admin-navbar-bg);
     border-right: 1px solid;
-    border-color: $navbar-border;
+    border-color: var(--g-admin-navbar-border);
     position: relative;
     #genesis-logo {
-        color: $navbar-color;
+        color: var(--g-admin-navbar-text);
         height: 32px;
         width: 148px;
         right: $content-padding + $content-margin;
@@ -37,32 +37,32 @@
         li:not(.config-select-wrap) {
             display: inline-block;
             margin-right: -4px;
-            background-color: $navbar-bg;
+            background-color: var(--g-admin-navbar-bg);
             position: relative;
             z-index: 2;
             transition: background-color 0.2s ease-in-out;
 
             &:hover {
-                background-color: darken($navbar-bg, 7%);
-                color: darken($navbar-color, 15%);
+                background-color: var(--g-admin-navbar-hover-bg);
+                color: var(--g-admin-navbar-hover-text);
             }
 
             &.active {
-                background-color: $navbar-active;
+                background-color: var(--g-admin-navbar-active-bg);
 
                 a {
-                    color: $navbar-active-color;
+                    color: var(--g-admin-navbar-active-text);
 
                     &:focus {
                         background-color: inherit;
-                        color: $navbar-active-color;
+                        color: var(--g-admin-navbar-active-text);
                     }
                 }
             }
 
             a {
-                color: $navbar-color;
-                border-color: $navbar-border;
+                color: var(--g-admin-navbar-text);
+                border-color: var(--g-admin-navbar-border);
                 display: block;
                 white-space: nowrap;
                 padding: $content-padding;
@@ -76,8 +76,8 @@
                 }
 
                 &:focus {
-                    background-color: darken($navbar-bg, 7%);
-                    color: darken($navbar-color, 15%);
+                    background-color: var(--g-admin-navbar-hover-bg);
+                    color: var(--g-admin-navbar-hover-text);
                 }
 
                 i {
@@ -118,7 +118,7 @@
     ul ul {
         text-transform: none;
         li a {
-            color: #999;
+            color: var(--g-admin-text-subtle);
             padding-top: 0.2345rem;
             padding-bottom: 0.2345rem;
             padding-left: 42px;
@@ -132,7 +132,7 @@
                 display: inline-block;
                 font-weight: normal;
                 padding-right: 5px;
-                color: #ddd;
+                color: var(--g-admin-text-disabled);
             }
         }
     }

@@ -1,0 +1,121 @@
+// Colour modes of the Genesis administration.
+//
+// Every surface, text, border and state colour of the administration is a semantic token (a CSS custom
+// property, --g-admin-*). The stylesheets use the tokens instead of literal colours, so one set of values
+// per mode is all a colour mode needs:
+//
+// - light (the default): the administration's historical colours, unchanged;
+// - dark: applied with Bootstrap's colour-mode mechanism, `data-bs-theme="dark"` on an ancestor (Joomla's
+//   Atum puts it on <html> when the user's or the operating system's appearance is dark). Genesis has no
+//   appearance switch of its own: it follows the host administration.
+//
+// Elements the scripts create (modals, popovers, toasts, tooltips appended to <body>) inherit the tokens
+// from <html>, so they follow the mode too, also when it changes without a reload.
+//
+// Accent colours that carry white text (buttons, layout manager blocks, the header) are the same in both
+// modes; the accent *as text* has a lighter dark value (--g-admin-link...) to keep 4.5:1 on dark surfaces.
+// Dark values are checked for WCAG AA in tests/integration/Admin/AdminColourContrastTest.php.
+
+// name: (light, dark)
+$g-admin-color-tokens: (
+    // Page and surfaces
+    'body-bg':              ($body-bg, #11161c),
+    'main-bg':              ($main-bg, #161c23),
+    'surface':              ($white, #1f272f),
+    'surface-muted':        (#f6f6f6, #1a2129),
+    'surface-subtle':       ($light-gray, #28323c),
+    'surface-sunken':       (#e0e0e0, #2d3843),
+    'surface-strong':       (#ddd, #36434f),
+    'surface-hover':        (#f5f7fa, #2a3540),
+    'surface-raised':       ($white, #232c35),
+    // Text
+    'text':                 ($core-text, #e2e8ee),
+    'text-soft':            (lighten($core-text, 20%), #ccd5dd),
+    'text-secondary':       ($secondary-text, #b7c6d1),
+    'text-muted':           ($dark-gray, #a7b4bf),
+    'text-subtle':          (#888, #95a3af),
+    'text-faint':           (#aaa, #7f8d99),
+    'text-disabled':        (#ccc, #66737f),
+    'heading':              ($core-text, #eef2f6),
+    // Accent used as text or as a thin line on surfaces
+    'link':                 ($core-accent, #6cc9b0),
+    'link-hover':           (darken($core-accent, 20%), #93dcc8),
+    'link-alt':             ($tertiary-accent, #72c3e4),
+    // Borders
+    'border':               ($medium-gray, #3b4855),
+    'border-subtle':        ($light-gray, #2c3742),
+    'border-strong':        (#ccc, #50606e),
+    'border-emphasis':      (#aaa, #687987),
+    // Form controls
+    'input-bg':             ($white, #141a20),
+    'input-text':           ($core-text, #e2e8ee),
+    'input-border':         (#767676, #7b8b99),
+    'input-placeholder':    (#767676, #8e9ba6),
+    'input-disabled-bg':    (#fafafa, #1c232a),
+    // Navigation bar (outline navigation)
+    'navbar-bg':            ($navbar-bg, #1b2229),
+    'navbar-border':        ($navbar-border, #303c47),
+    'navbar-text':          ($navbar-color, #b9c5cf),
+    'navbar-hover-bg':      (darken($navbar-bg, 7%), #26303a),
+    'navbar-hover-text':    (darken($navbar-color, 15%), #f1f5f8),
+    'navbar-active-bg':     ($navbar-active, #161c23),
+    'navbar-active-text':   ($navbar-active-color, #f1f5f8),
+    // Footer of the administration
+    'footer-bg':            (#e7e7e7, #12171d),
+    'footer-text':          (#666, #a7b4bf),
+    'footer-border':        (#dedede, #26303a),
+    'footer-link':          (darken($core-accent, 5%), #6cc9b0),
+    'footer-link-hover':    (darken($core-accent, 20%), #93dcc8),
+    'footer-version':       (darken($update-header-bg, 5%), #d1a6e6),
+    // Overlays and shadows
+    'overlay':              (rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.65)),
+    'shadow':               (rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.55)),
+    'shadow-soft':          (rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.45)),
+    'popover-border':       (rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)),
+    'popover-arrow-outer':  (rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.16)),
+    // Translucent cover of inherited settings (the "Inheriting from" panel)
+    'inherit-overlay':      (rgba(244, 244, 244, 0.5), rgba(22, 28, 35, 0.6)),
+    // Layout manager canvas
+    'lm-canvas':            (#e0e0e0, #121820),
+    'lm-canvas-text':       (#5f5f5f, #a7b4bf),
+    'lm-spacer-bg':         (#eee, #3a4651), // $spacer of the layout manager
+    'lm-spacer-text':       ($dark-gray, #e2e8ee),
+    'lm-empty-bg':          (rgba($white, 0.55), rgba(255, 255, 255, 0.03)),
+    'lm-div-bg':            (rgba($white, 0.45), rgba(255, 255, 255, 0.02)),
+    'lm-delete-overlay':    (rgba(255, 255, 255, 0.8), rgba(17, 22, 28, 0.85)),
+    // Badges and code
+    'badge-bg':             ($light-gray, #2f3a45),
+    'badge-text':           (darken($medium-gray, 50%), #d6dee5),
+    // Selected items (selectize, file and icon pickers)
+    'selected-bg':          ($tertiary-accent, #237ea0),
+    'selected-text':        ($white, #fff),
+    'option-active-bg':     (rgba($tertiary-accent, 0.3), rgba(114, 195, 228, 0.22)),
+    'option-active-text':   (#495c68, #eef2f6),
+    // Status and category colours used as text
+    'danger-text':          (#c0392b, #ff8a7d),
+    'update-text':          ($update-header-bg, #d1a6e6),
+    'atom-text':            (#9055af, #c9a2e2), // $atom of the layout manager
+);
+
+@mixin g-admin-color-tokens($mode) {
+    $index: if($mode == 'dark', 2, 1);
+
+    @each $name, $values in $g-admin-color-tokens {
+        --g-admin-#{$name}: #{nth($values, $index)};
+    }
+}
+
+:root,
+[data-bs-theme="light"] {
+    @include g-admin-color-tokens('light');
+}
+
+[data-bs-theme="dark"] {
+    @include g-admin-color-tokens('dark');
+}
+
+// Native controls (scrollbars, select lists, date pickers, autofill) of the administration follow the mode.
+[data-bs-theme="dark"] [data-genesis-container],
+[data-bs-theme="dark"] .g-tips {
+    color-scheme: dark;
+}

@@ -16,8 +16,8 @@
             vertical-align: middle;
             cursor: pointer;
             display: inline-block;
-            border: 1px solid #ccc;
-            color: #aaa;
+            border: 1px solid var(--g-admin-border-strong);
+            color: var(--g-admin-text-faint);
             border-radius: 3px;
             line-height: 1rem;
             padding: 0 0 3px;
@@ -69,10 +69,10 @@
 			display: block;
 			padding: 4px;
 			width: 100%;
-			background: $white;
+			background: var(--g-admin-surface);
 			margin: 0 auto;
 			border-radius: $core-border-radius;
-			border: 1px solid $medium-gray;
+			border: 1px solid var(--g-admin-border);
 			position: relative;
             &:focus {
                 box-shadow: 0 0 7px rgba(0, 0, 0, 0.6);
@@ -123,8 +123,8 @@
     .swatch-description {
     	display: inline-block;
     	margin: 4px 0;
-    	background: $white;
-    	border: 1px solid #ddd;
+    	background: var(--g-admin-surface);
+    	border: 1px solid var(--g-admin-border);
     	border-radius: $core-border-radius;
     	padding: 0.1rem 0.4rem;
     	font-weight: 500;

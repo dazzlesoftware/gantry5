@@ -4,12 +4,12 @@
     }
 
     .genesis-tabs-container {
-        border-bottom: 1px solid #dedede;
+        border-bottom: 1px solid var(--g-admin-border);
 
         .g-tabs {
             ul {
                 @extend %list-reset;
-                border-bottom: 1px solid #e6e6e6;
+                border-bottom: 1px solid var(--g-admin-border);
                 padding: 0.5rem 0;
             }
 
@@ -18,14 +18,14 @@
 
                 a {
                     display: block;
-                    color: $core-accent;
+                    color: var(--g-admin-link);
 
                     span {
                         padding: 0.2rem 0.5rem;
                     }
 
                     &:hover {
-                        color: darken($core-accent, 20%);
+                        color: var(--g-admin-link-hover);
                     }
                 }
 
@@ -40,11 +40,11 @@
         }
 
         .g-panes {
-            border-right: 1px solid #e6e6e6;
-            border-left: 1px solid #e6e6e6;
+            border-right: 1px solid var(--g-admin-border);
+            border-left: 1px solid var(--g-admin-border);
 
             .settings-param {
-                background-color: #fafafa;
+                background-color: var(--g-admin-input-disabled-bg);
                 border-bottom: 1px solid darken(#fafafa, 5%);
 
                 /*.settings-param-override {

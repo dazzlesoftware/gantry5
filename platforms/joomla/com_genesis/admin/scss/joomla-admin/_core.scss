@@ -10,7 +10,7 @@ textarea, input, .input-append, .input-prepend, #sbox-window {
 
 body.com_genesis {
     color: $light-gray;
-    background-color: $body-bg !important;
+    background-color: var(--g-admin-body-bg) !important;
 
     #content { // Joomla 4
         padding: 0px;
@@ -51,7 +51,7 @@ body.com_genesis {
 
     #footer {
         a {
-            color: $core-accent;
+            color: var(--g-admin-footer-link);
         }
     }
 

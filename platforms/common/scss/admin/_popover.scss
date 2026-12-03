@@ -1,5 +1,5 @@
 //** Popover body background color
-$popover-bg:                        #fff;
+$popover-bg:                        var(--g-admin-surface-raised);
 
 $popover-inverse-bg:				#777;
 
@@ -10,25 +10,25 @@ $popover-width:                   	435px;
 $popover-min-height:                  50px;
 
 //** Popover border color
-$popover-border-color:                rgba(0,0,0,.1);
+$popover-border-color:                var(--g-admin-popover-border);
 //** Popover fallback border color
-$popover-fallback-border-color:       #eee;
+$popover-fallback-border-color:       var(--g-admin-border-subtle);
 
 //** Popover title background color
-$popover-title-bg:                    darken($popover-bg, 3%);
+$popover-title-bg:                    var(--g-admin-surface-muted);
 $popover-inverse-title-bg:            lighten($popover-inverse-bg, 3%);
 
 //** Popover arrow width
 $popover-arrow-width:                 10px;
 //** Popover arrow color
-$popover-arrow-color:                 #fff;
+$popover-arrow-color:                 var(--g-admin-surface-raised);
 
 //** Popover outer arrow width
 $popover-arrow-outer-width:           ($popover-arrow-width + 1);
 //** Popover outer arrow color
-$popover-arrow-outer-color:           opacify($popover-border-color, 0.05);
+$popover-arrow-outer-color:           var(--g-admin-popover-arrow-outer);
 //** Popover outer arrow fallback color
-$popover-arrow-outer-fallback-color:  darken($popover-fallback-border-color, 20%);
+$popover-arrow-outer-fallback-color:  var(--g-admin-popover-arrow-outer);
 
 $border-radius-base:        4px;
 $border-radius-large:       6px;
@@ -39,7 +39,7 @@ $font-size-large:         ceil(($font-size-base * 1.25)); // ~18px
 $font-size-small:         ceil(($font-size-base * 0.85)); // ~12px
 
 $close-size:                20px;
-$close-color:               #000;
+$close-color:               var(--g-admin-text);
 
 /*  webui popover  */
 [data-genesis-container] {
@@ -59,8 +59,8 @@ $close-color:               #000;
         border: 1px solid $popover-fallback-border-color;
         border: 1px solid $popover-border-color;
         border-radius: $border-radius-large;
-        box-shadow: 0 2px 6px rgba(0,0,0,.15);
-        color: $core-text;
+        box-shadow: 0 2px 6px var(--g-admin-shadow-soft);
+        color: var(--g-admin-text);
         outline: transparent;
 
         &.top,&.top-left,&.top-right     { margin-top: -$popover-arrow-width; }
@@ -88,7 +88,7 @@ $close-color:               #000;
         }
 
         &.genesis-popover-font-preview {
-            color: #333;
+            color: var(--g-admin-text-soft);
             ul, li {
                 @extend %list-reset;
             }
@@ -125,7 +125,7 @@ $close-color:               #000;
         font-weight: normal;
         line-height: 18px;
         background-color: $popover-title-bg;
-        border-bottom: 1px solid darken($popover-title-bg, 5%);
+        border-bottom: 1px solid var(--g-admin-border-subtle);
         border-radius: ($border-radius-large - 1) ($border-radius-large - 1) 0 0;
     }
 
@@ -307,11 +307,11 @@ $close-color:               #000;
         a {
             display: block;
             padding: 0.4rem;
-            color: $core-text !important;
+            color: var(--g-admin-text) !important;
 
             &:hover {
-                color: $core-text !important;
-                background-color: #eee;
+                color: var(--g-admin-text) !important;
+                background-color: var(--g-admin-surface-subtle);
                 border-radius: $border-radius-base;
             }
 
@@ -327,31 +327,19 @@ $close-color:               #000;
             @extend %list-reset;
         }
 
-        a, [data-g-devprod], [data-g-admin-theme] {
+        a, [data-g-devprod] {
             display: block;
             padding: 0.4rem;
-            color: $core-text !important;
+            color: var(--g-admin-text) !important;
 
             &:hover {
-                color: $core-text !important;
-                background-color: #eee;
+                color: var(--g-admin-text) !important;
+                background-color: var(--g-admin-surface-subtle);
                 border-radius: $border-radius-base;
             }
 
             &:focus {
                 outline: auto;
-            }
-        }
-
-        [data-g-admin-theme] {
-            display: flex;
-            min-height: 34px;
-            align-items: center;
-            clear: both;
-
-            > .float-end {
-                float: none;
-                margin-left: auto;
             }
         }
     }

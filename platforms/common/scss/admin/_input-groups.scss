@@ -38,10 +38,10 @@
         width: 42px;
         font-size: $core-font-size - 0.1;
         font-weight: 400;
-        color: $core-text;
+        color: var(--g-admin-text);
         text-align: center;
-        background-color: #f6f6f6;
-        border: 1px solid $medium-gray;
+        background-color: var(--g-admin-surface-muted);
+        border: 1px solid var(--g-admin-border);
         border-left: 0;
         border-radius: $core-border-radius;
     }
@@ -61,7 +61,7 @@
 
         .button {
             position: relative;
-            border: 1px solid $medium-gray;
+            border: 1px solid var(--g-admin-border);
             border-radius: $core-border-radius;
             margin: -1px;
 
@@ -132,9 +132,9 @@
     #g-inherit-particle, #g-inherit-atom {
         label {
             .fa {
-                color: $medium-gray;
+                color: var(--g-admin-text-disabled);
                 &:hover {
-                    color: $dark-gray;
+                    color: var(--g-admin-text-muted);
                 }
             }
         }

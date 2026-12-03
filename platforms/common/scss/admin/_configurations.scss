@@ -10,7 +10,7 @@
         border-color: $tertiary-accent;
 
         .float-end.font-small {
-            color: $tertiary-accent;
+            color: var(--g-admin-link-alt);
         }
 
         &:after {
@@ -42,7 +42,7 @@
 
             &.float-end {
                 margin-top: 5px;
-                color: $dark-gray; // lighten($dark-gray, 20%) was below 4.5:1
+                color: var(--g-admin-text-muted); // lighten($dark-gray, 20%) was below 4.5:1
             }
         }
     }
@@ -81,7 +81,7 @@
             top: 50%;
             left: 50%;
             font-size: 70px;
-            color: #ddd;
+            color: var(--g-admin-text-disabled);
             display: block;
 
             &.fa-spinner {
@@ -102,7 +102,7 @@
     .card .inner-params {
         margin: $content-margin 0 0;
         padding-top: $content-margin;
-        border-top: 1px solid $light-gray;
+        border-top: 1px solid var(--g-admin-border-subtle);
 
         & > :first-child {
             border-top: 0;
