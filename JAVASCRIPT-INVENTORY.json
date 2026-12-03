@@ -6144,13 +6144,12 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 7,
+      "activeReferenceCount": 6,
       "consumers": [
         "platforms/common/application/menu/index.js",
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "platforms/phpbb/genesis/admin/templates/pages/menu/menu.html.twig",
-        "src/platforms/phpbb/classes/Genesis/Framework/Menu.php",
         "tests/js/admin/menu/extra-items.test.js",
         "tests/js/admin/menu/menumanager.test.js"
       ],
@@ -8100,14 +8099,15 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 6,
+      "activeReferenceCount": 7,
       "consumers": [
         "platforms/common/application/particles/colorpicker/index.js",
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "src/classes/Genesis/Component/Admin/ColorContrast.php",
         "tests/integration/Admin/ColorContrastTest.php",
-        "tests/js/admin/utils/color-contrast.test.js"
+        "tests/js/admin/utils/color-contrast.test.js",
+        "tests/php83/AdministrationEsModulesBuildTest.php"
       ],
       "bytes": 9101,
       "lines": 160,
@@ -13503,14 +13503,17 @@
       "owner": "phpBB platform integration",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 2,
+      "activeReferenceCount": 5,
       "consumers": [
+        "platforms/phpbb/genesis/language/en/genesis_frontend.php",
+        "themes/argon/phpbb/template/navbar_header.html",
         "themes/argon/phpbb/template/overall_footer.html",
+        "themes/argon/phpbb/template/overall_header.html",
         "themes/argon/phpbb/template/simple_footer.html"
       ],
-      "bytes": 23206,
-      "lines": 929,
-      "sha256": "9bd21dad77f053de0e4617b4a5defd14c7eb01b19bda25b962e372cb107b3de7",
+      "bytes": 24973,
+      "lines": 979,
+      "sha256": "965f0017c498652e4ec689a01ab005caf9001b3ed3ece3cbe2bbff491121b5d0",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13526,6 +13529,7 @@
           "field-name",
           "focus",
           "form-name",
+          "l-more-links",
           "last-responsive",
           "per-page",
           "reset-on-edit",
