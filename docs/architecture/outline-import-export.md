@@ -104,8 +104,7 @@ Allowed, and nothing else (keywords in any case):
 
 ```sql
 INSERT [IGNORE] INTO `#__table` (`col`, ...) VALUES (literal, ...)[, (literal, ...)]...;
-REPLACE INTO `#__table` (`col`, ...) VALUES (literal, ...)[, (literal, ...)]...;
-UPDATE `#__table` SET `col` = literal[, ...] WHERE `col` = literal[ AND `col` = literal]...;
+UPDATE `#__table` SET `col` = literal[, ...] WHERE `key` = literal[ AND `key` = literal];
 ```
 
 - Tables: `categories`, `contact_details`, `content`, `content_frontpage`, `fields_values`,
@@ -116,11 +115,22 @@ UPDATE `#__table` SET `col` = literal[, ...] WHERE `col` = literal[ AND `col` = 
   (`LOAD_FILE`, `SLEEP`, `BENCHMARK`, ...), variables, sub-queries, column references, operators,
   hexadecimal/bit literals or charset introducers.
 - Column lists are required, each column once, and must exist in the table.
-- `UPDATE` needs a `WHERE` of `column = literal` joined by `AND`, cannot change `id`, `lft`,
-  `rgt`, `level` or `path`; on `menu`, `menu_types` and `modules` it only changes site rows
-  (`AND client_id = 0` is added); on nested-set tables never the root (`AND id > 1`).
+- An `UPDATE` changes **one row**: its `WHERE` compares exactly the key of the table with ids
+  (`id`; `content_frontpage`: `content_id`; `fields_values`: `field_id` and `item_id`;
+  `modules_menu`: `moduleid` and `menuid`; `workflow_associations`: `item_id` and `extension`),
+  and it cannot change the key, `lft`, `rgt`, `level` or `path`. On `menu`, `menu_types` and
+  `modules` it only changes site rows (`AND client_id = 0` is added); on nested-set tables never
+  the root (`AND id > 1`).
+- `REPLACE` is refused (it deletes and replaces existing rows); `INSERT IGNORE` keeps them.
 - `client_id` may only be 0; `asset_id` only 0 or NULL; the root node (id 0/1) of `menu` and
-  `categories` is never written; a `REPLACE` may not replace an administrator row.
+  `categories` is never written.
+- Menu items and categories are placed by `parent_id` only: an `INSERT` names a `parent_id` of 1
+  or more and no `lft`, `rgt` or `level`; the parent must be an existing site item or one the file
+  inserts before. The rebuild computes the tree positions and paths, so every item is reachable.
+- Menu items: `link` is empty, `index.php?...` or an `http(s)://` URL (no `javascript:` or
+  `data:`); `home` stays 0.
+- `fields_values` only for fields of articles, categories and contacts (`com_content.*`,
+  `com_contact.*`), never user fields.
 - Comments only on their own lines between statements (`# ...`, `-- ...`); block comments
   (also `/*! ... */`) and comments inside a statement are refused.
 - Outside strings only ASCII letters, digits, space, tab, line breaks and `( ) , ; = `` ` ``
@@ -131,9 +141,16 @@ UPDATE `#__table` SET `col` = literal[, ...] WHERE `col` = literal[ AND `col` = 
   `CREATE`, `LOAD DATA`, `CALL`, `GRANT`, ...), `INSERT ... SELECT`, `ON DUPLICATE KEY UPDATE`,
   `INTO OUTFILE`, database-qualified names, hard-coded prefixes.
 
-After the statements the nested sets of `menu` and `categories` are rebuilt and the caches
-cleaned. A database error rolls the transaction back and is reported (the outlines are already
-imported).
+The checks that need the site (columns, parents, field contexts: `SqlRunner::check()`) also run
+before anything is written. After the statements the nested sets of `menu` and `categories` are
+rebuilt in the same transaction; a database error or a failed rebuild rolls everything back and is
+reported (the outlines are already imported). The caches are cleaned after the commit.
+
+**Trust.** The allowed statements still write site content: article and module HTML, menu items,
+access levels of the rows they write. Run the SQL of archives you trust only, as you would install
+an extension (the option is limited to Super Users for that reason). These rules were tightened
+after a security review (2026-12-03): one row per `UPDATE`, no `REPLACE`, no forged tree
+positions, no script links, no home page change, no user field values.
 
 **The `custom.sql` that the Joomla Exporter writes is always refused**: it is the quickstart
 dump of Gantry 5 for an *empty* site (`TRUNCATE` of the menus and content, `SET`,

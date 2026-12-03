@@ -84,6 +84,14 @@ final class SqlRunner
 {
     /**
      * @param list<array<string, mixed>> $statements
+     */
+    public function check(array $statements): string
+    {
+        return (string) ($GLOBALS['joomla_test_sql_check_error'] ?? '');
+    }
+
+    /**
+     * @param list<array<string, mixed>> $statements
      * @return array{executed: int, rows: int, error: string}
      */
     public function run(array $statements): array

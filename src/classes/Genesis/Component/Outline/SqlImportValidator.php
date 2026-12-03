@@ -21,15 +21,22 @@ namespace Genesis\Component\Outline;
  * Accepted, and nothing else (keywords in any case):
  *
  *   INSERT [IGNORE] INTO `#__table` (`col`, ...) VALUES (literal, ...)[, (literal, ...)]... ;
- *   REPLACE INTO `#__table` (`col`, ...) VALUES (literal, ...)[, (literal, ...)]... ;
- *   UPDATE `#__table` SET `col` = literal[, `col` = literal]... WHERE `col` = literal[ AND `col` = literal]... ;
+ *   UPDATE `#__table` SET `col` = literal[, `col` = literal]... WHERE `key` = literal[ AND `key` = literal] ;
  *
  * - The table is written in backticks with the site prefix placeholder (`#__name`, lower case)
  *   and is one of TABLES. Columns are plain names (backticks optional), listed once.
  * - A literal is a string ('...' or "...", MySQL escapes), a decimal number (optionally negative,
  *   with a fraction or exponent) or NULL. No functions (LOAD_FILE, SLEEP, BENCHMARK, ...), user
  *   variables, sub-queries, hexadecimal or bit literals, column references or operators.
- * - UPDATE needs a WHERE clause of column = literal comparisons.
+ * - An UPDATE changes one row: its WHERE clause compares exactly the key columns of the table
+ *   (KEY_COLUMNS, e.g. `id`) with values, and it does not set them. REPLACE is refused (it would
+ *   delete and replace existing rows of the site); INSERT IGNORE keeps existing rows.
+ * - Rows of the nested-set tables (menu, categories) are placed by their parent_id only (an INSERT
+ *   names a parent_id of 1 or more and no lft, rgt or level; the rebuild after the statements
+ *   computes them and the path); the runner checks that every parent exists or is inserted by the
+ *   file, so every item is reached by the rebuild.
+ * - Menu items: link is empty, an internal "index.php?..." or an http(s) URL (no javascript: or
+ *   data: URLs); home stays 0 (the home page of the site is not changed by an import).
  * - Rows of the nested-set tables (menu, categories) may not use id 0 or 1 (the root node);
  *   asset_id may only be 0 or NULL (assets are not imported); client_id may only be 0 (site),
  *   and an UPDATE of a table with client_id only changes site rows (the runner adds
@@ -70,6 +77,23 @@ class SqlImportValidator
 
     /** Columns an UPDATE never sets. */
     public const PROTECTED_COLUMNS = ['id', 'lft', 'rgt', 'level', 'path'];
+
+    /** Columns of the nested-set tables that the rebuild computes: an INSERT does not name them (path, NOT NULL, may be given: the rebuild replaces it). */
+    public const TREE_COLUMNS = ['lft', 'rgt', 'level'];
+
+    /** The key of each table: an UPDATE compares exactly these columns (one row). */
+    public const KEY_COLUMNS = [
+        'categories' => ['id'],
+        'contact_details' => ['id'],
+        'content' => ['id'],
+        'content_frontpage' => ['content_id'],
+        'fields_values' => ['field_id', 'item_id'],
+        'menu' => ['id'],
+        'menu_types' => ['id'],
+        'modules' => ['id'],
+        'modules_menu' => ['moduleid', 'menuid'],
+        'workflow_associations' => ['item_id', 'extension'],
+    ];
 
     /** Largest SQL file accepted (bytes). */
     public const MAX_SIZE = 16 * 1024 * 1024;
@@ -179,7 +203,7 @@ class SqlImportValidator
             $rows[] = '(' . implode(', ', array_map($value, $row)) . ')';
         }
 
-        return ($statement['type'] === 'REPLACE' ? 'REPLACE' : ($statement['ignore'] ? 'INSERT IGNORE' : 'INSERT'))
+        return ($statement['ignore'] ? 'INSERT IGNORE' : 'INSERT')
             . ' INTO ' . $quoteName($table)
             . ' (' . implode(', ', array_map($quoteName, $statement['columns'])) . ')'
             . ' VALUES ' . implode(', ', $rows);
@@ -385,7 +409,7 @@ class SqlImportValidator
                 break;
 
             default:
-                throw new \UnexpectedValueException('only INSERT, REPLACE and UPDATE statements are allowed' . ($keyword !== '' ? " (found {$keyword})." : '.'));
+                throw new \UnexpectedValueException('only INSERT and UPDATE statements are allowed' . ($keyword !== '' ? " (found {$keyword})." : '.'));
         }
 
         if ($this->pos < \count($this->tokens)) {
@@ -408,6 +432,10 @@ class SqlImportValidator
         $table = $statement['table'];
         $nested = \in_array($table, static::NESTED_TABLES, true);
 
+        if ($statement['type'] === 'REPLACE') {
+            throw new \UnexpectedValueException('REPLACE is not allowed (it deletes and replaces existing rows of the site); use INSERT IGNORE.');
+        }
+
         $check = static function (string $column, mixed $value) use ($table, $nested): void {
             if ($nested && $column === 'id' && (int) $value <= 1) {
                 throw new \UnexpectedValueException("the root node (id 0 or 1) of #__{$table} cannot be written.");
@@ -418,7 +446,18 @@ class SqlImportValidator
             if ($column === 'client_id' && (string) $value !== '0') {
                 throw new \UnexpectedValueException('client_id can only be 0 (site).');
             }
+            if ($nested && $column === 'parent_id' && (!\is_int($value) || $value < 1)) {
+                throw new \UnexpectedValueException("parent_id of #__{$table} must be the id of an item (1 or more).");
+            }
+            if ($table === 'menu' && $column === 'home' && (string) $value !== '0') {
+                throw new \UnexpectedValueException('home can only be 0 (the home page of the site is not changed by an import).');
+            }
+            if ($table === 'menu' && $column === 'link'
+                && !($value === null || $value === '' || (\is_string($value) && preg_match('#^(index\.php\?|https?://)[^\s\x00-\x1f]*$#iD', $value)))) {
+                throw new \UnexpectedValueException('a menu item link can only be "index.php?..." or an http(s) URL.');
+            }
         };
+
 
         foreach ($statement['rows'] as $row) {
             foreach ($statement['columns'] as $index => $column) {
@@ -433,9 +472,38 @@ class SqlImportValidator
             $check($column, $value);
         }
 
-        foreach ($statement['where'] as $column => $value) {
-            if ($column === 'id' && $nested && (int) $value <= 1) {
-                throw new \UnexpectedValueException("the root node (id 0 or 1) of #__{$table} cannot be written.");
+        if ($nested && $statement['type'] === 'INSERT') {
+            foreach ($statement['columns'] as $column) {
+                if (\in_array($column, static::TREE_COLUMNS, true)) {
+                    throw new \UnexpectedValueException("{$column} of #__{$table} is computed by the import (items are placed by parent_id).");
+                }
+            }
+            if (!\in_array('parent_id', $statement['columns'], true)) {
+                throw new \UnexpectedValueException("an item of #__{$table} needs a parent_id.");
+            }
+        }
+
+        if ($statement['type'] === 'UPDATE') {
+            $keys = static::KEY_COLUMNS[$table];
+            $where = array_keys($statement['where']);
+            $sorted = $keys;
+            sort($where);
+            sort($sorted);
+            if ($where !== $sorted) {
+                throw new \UnexpectedValueException("an UPDATE of #__{$table} changes one row: WHERE compares exactly " . implode(' and ', $keys) . '.');
+            }
+            foreach ($statement['where'] as $column => $value) {
+                if ($column === 'extension' ? !\is_string($value) : (!\is_int($value) || $value < 1)) {
+                    throw new \UnexpectedValueException("{$column} in WHERE must be " . ($column === 'extension' ? 'a string.' : 'an id (1 or more).'));
+                }
+                if ($column === 'id' && $nested && $value <= 1) {
+                    throw new \UnexpectedValueException("the root node (id 0 or 1) of #__{$table} cannot be written.");
+                }
+            }
+            foreach ($keys as $key) {
+                if (\array_key_exists($key, $statement['set'])) {
+                    throw new \UnexpectedValueException("UPDATE cannot change {$key}.");
+                }
             }
         }
     }

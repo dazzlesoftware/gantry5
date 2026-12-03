@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * SqlImportValidator: the SQL of an import archive (joomla/mysql/custom.sql) is parsed into
- * INSERT, REPLACE and UPDATE statements of literal values into the allowed tables; everything
+ * INSERT and UPDATE statements of literal values into the allowed tables; everything
  * else refuses the whole file, and the SQL that runs is built from the parsed parts only.
  */
 final class SqlImportValidatorTest extends TestCase
@@ -48,8 +48,10 @@ final class SqlImportValidatorTest extends TestCase
             VALUES (12, 'It''s "quoted"; -- not a comment # nor this', 'Line\nbreak \' \\ /* no */', 1, 0, -3, 1.5e2),
                    (13, "Double ""quoted""", '', 0, NULL, 0, .5);
             insert ignore into `#__content_frontpage` (content_id, ordering) values (12, 1);
-            REPLACE INTO `#__modules` (`title`, `client_id`, `module`) VALUES ('Ünïcödé — ok in strings', 0, 'mod_custom');
-            UPDATE `#__menu` SET `title` = 'Blog', published = 1 WHERE `id` = 105 AND menutype = 'mainmenu';
+            INSERT IGNORE INTO `#__modules` (`title`, `client_id`, `module`) VALUES ('Ünïcödé — ok in strings', 0, 'mod_custom');
+            UPDATE `#__menu` SET `title` = 'Blog', published = 1, `link` = 'index.php?option=com_content&view=category&id=8' WHERE `id` = 105;
+            INSERT INTO `#__menu` (`id`, `parent_id`, `title`, `link`, `home`) VALUES (120, 105, 'Docs', 'https://example.org/docs', 0);
+            UPDATE `#__workflow_associations` SET `stage_id` = 1 WHERE `extension` = 'com_content.article' AND `item_id` = 12;
             UPDATE `#__categories` SET `title` = 'News' WHERE `id` = 8
             SQL;
 
@@ -58,19 +60,21 @@ final class SqlImportValidatorTest extends TestCase
                 . "(12, 'It\\'s \"quoted\"; -- not a comment # nor this', 'Line\\nbreak \\' \\\\ /* no */', 1, 0, -3, 150), "
                 . "(13, 'Double \"quoted\"', '', 0, NULL, 0, 0.5)",
             'INSERT IGNORE INTO `site_content_frontpage` (`content_id`, `ordering`) VALUES (12, 1)',
-            "REPLACE INTO `site_modules` (`title`, `client_id`, `module`) VALUES ('Ünïcödé — ok in strings', 0, 'mod_custom')",
-            "UPDATE `site_menu` SET `title` = 'Blog', `published` = 1 WHERE `id` = 105 AND `menutype` = 'mainmenu' AND `client_id` = 0 AND `id` > 1",
+            "INSERT IGNORE INTO `site_modules` (`title`, `client_id`, `module`) VALUES ('Ünïcödé — ok in strings', 0, 'mod_custom')",
+            "UPDATE `site_menu` SET `title` = 'Blog', `published` = 1, `link` = 'index.php?option=com_content&view=category&id=8' WHERE `id` = 105 AND `client_id` = 0 AND `id` > 1",
+            "INSERT INTO `site_menu` (`id`, `parent_id`, `title`, `link`, `home`) VALUES (120, 105, 'Docs', 'https://example.org/docs', 0)",
+            "UPDATE `site_workflow_associations` SET `stage_id` = 1 WHERE `extension` = 'com_content.article' AND `item_id` = 12",
             "UPDATE `site_categories` SET `title` = 'News' WHERE `id` = 8 AND `id` > 1",
         ], self::sql($file));
     }
 
     public function testStatementsKeepTheirLineAndValues(): void
     {
-        $result = (new SqlImportValidator())->validate("\xEF\xBB\xBF\n\nINSERT INTO `#__categories` (`id`, `title`) VALUES (2, 'a\\0b\\Zc\\%d');");
+        $result = (new SqlImportValidator())->validate("\xEF\xBB\xBF\n\nINSERT INTO `#__content` (`id`, `title`) VALUES (2, 'a\\0b\\Zc\\%d');");
 
         self::assertSame([], $result['errors']);
         self::assertSame([[
-            'type' => 'INSERT', 'table' => 'categories', 'ignore' => false, 'columns' => ['id', 'title'],
+            'type' => 'INSERT', 'table' => 'content', 'ignore' => false, 'columns' => ['id', 'title'],
             'rows' => [[2, "a\0b\x1Ac\\%d"]], 'set' => [], 'where' => [], 'line' => 3,
         ]], $result['statements']);
     }
@@ -89,21 +93,21 @@ final class SqlImportValidatorTest extends TestCase
 
         return [
             // Other statements.
-            'DROP' => ['DROP TABLE `#__users`;', 'only INSERT, REPLACE and UPDATE statements are allowed (found DROP).'],
-            'DELETE' => ['DELETE FROM `#__content` WHERE `id` = 1;', 'only INSERT, REPLACE and UPDATE statements are allowed (found DELETE).'],
-            'TRUNCATE' => ['TRUNCATE `#__menu`;', 'only INSERT, REPLACE and UPDATE statements are allowed (found TRUNCATE).'],
-            'SET' => ["SET SQL_MODE = 'NO_AUTO_VALUE_ON_ZERO';", 'only INSERT, REPLACE and UPDATE statements are allowed (found SET).'],
+            'DROP' => ['DROP TABLE `#__users`;', 'only INSERT and UPDATE statements are allowed (found DROP).'],
+            'DELETE' => ['DELETE FROM `#__content` WHERE `id` = 1;', 'only INSERT and UPDATE statements are allowed (found DELETE).'],
+            'TRUNCATE' => ['TRUNCATE `#__menu`;', 'only INSERT and UPDATE statements are allowed (found TRUNCATE).'],
+            'SET' => ["SET SQL_MODE = 'NO_AUTO_VALUE_ON_ZERO';", 'only INSERT and UPDATE statements are allowed (found SET).'],
             'SELECT INTO OUTFILE' => ["SELECT * FROM `#__users` INTO OUTFILE '/var/www/html/x.php';", "unexpected '*' outside a string."],
             'SELECT variable' => ["SELECT @id := 1;", "unexpected '@' outside a string."],
-            'ALTER' => ['ALTER TABLE `#__content` ADD `x` INT;', 'only INSERT, REPLACE and UPDATE statements are allowed (found ALTER).'],
-            'CREATE' => ['CREATE TABLE `#__x` (`a` INT);', 'only INSERT, REPLACE and UPDATE statements are allowed (found CREATE).'],
-            'LOAD DATA' => ["LOAD DATA INFILE '/etc/passwd' INTO TABLE `#__content`;", 'only INSERT, REPLACE and UPDATE statements are allowed (found LOAD).'],
-            'CALL' => ['CALL evil();', 'only INSERT, REPLACE and UPDATE statements are allowed (found CALL).'],
+            'ALTER' => ['ALTER TABLE `#__content` ADD `x` INT;', 'only INSERT and UPDATE statements are allowed (found ALTER).'],
+            'CREATE' => ['CREATE TABLE `#__x` (`a` INT);', 'only INSERT and UPDATE statements are allowed (found CREATE).'],
+            'LOAD DATA' => ["LOAD DATA INFILE '/etc/passwd' INTO TABLE `#__content`;", 'only INSERT and UPDATE statements are allowed (found LOAD).'],
+            'CALL' => ['CALL evil();', 'only INSERT and UPDATE statements are allowed (found CALL).'],
             'GRANT' => ["GRANT ALL ON *.* TO 'x'@'%';", "unexpected '*' outside a string."],
-            'HANDLER' => ['HANDLER `#__users` OPEN;', 'only INSERT, REPLACE and UPDATE statements are allowed (found HANDLER).'],
+            'HANDLER' => ['HANDLER `#__users` OPEN;', 'only INSERT and UPDATE statements are allowed (found HANDLER).'],
             // Stacked statements: the second one is refused on its own.
-            'stacked statement' => ["{$insert}(5, 'a'); DROP TABLE `#__users`", 'only INSERT, REPLACE and UPDATE statements are allowed (found DROP).'],
-            'stacked on one line after a string' => ["{$insert}(5, 'a;'); DELETE FROM `#__content`", 'only INSERT, REPLACE and UPDATE statements are allowed (found DELETE).'],
+            'stacked statement' => ["{$insert}(5, 'a'); DROP TABLE `#__users`", 'only INSERT and UPDATE statements are allowed (found DROP).'],
+            'stacked on one line after a string' => ["{$insert}(5, 'a;'); DELETE FROM `#__content`", 'only INSERT and UPDATE statements are allowed (found DELETE).'],
             // Comments hiding statements or changing them.
             'block comment' => ["{$insert}(5, /* x */ 'a');", 'block comments (/* ... */) are not allowed.'],
             'executable comment' => ["/*!50000 DROP TABLE `#__users` */;", 'block comments (/* ... */) are not allowed.'],
@@ -142,6 +146,25 @@ final class SqlImportValidatorTest extends TestCase
             'table name with a space' => ["INSERT INTO `#__content x` (`id`) VALUES (5);", 'invalid identifier.'],
             // Rules on values.
             'root menu item' => ["INSERT INTO `#__menu` (`id`, `title`) VALUES (1, 'Root');", 'the root node (id 0 or 1) of #__menu cannot be written.'],
+            // Security review 2026-12-03: one row per UPDATE, no REPLACE, no forged trees, safe links.
+            'REPLACE' => ["REPLACE INTO `#__content` (`id`, `title`) VALUES (5, 'x');", 'REPLACE is not allowed (it deletes and replaces existing rows of the site); use INSERT IGNORE.'],
+            'UPDATE of many rows' => ["UPDATE `#__content` SET `access` = 1 WHERE `access` = 3;", 'an UPDATE of #__content changes one row: WHERE compares exactly id.'],
+            'UPDATE by key and more' => ["UPDATE `#__contact_details` SET `email_to` = 'a@example.org' WHERE `id` = 5 AND `published` = 1;", 'an UPDATE of #__contact_details changes one row: WHERE compares exactly id.'],
+            'UPDATE of a part of a key' => ["UPDATE `#__fields_values` SET `value` = 'x' WHERE `field_id` = 5;", 'an UPDATE of #__fields_values changes one row: WHERE compares exactly field_id and item_id.'],
+            'UPDATE by a string id' => ["UPDATE `#__content` SET `state` = 0 WHERE `id` = '5';", 'id in WHERE must be an id (1 or more).'],
+            'UPDATE by id 0' => ["UPDATE `#__content` SET `state` = 0 WHERE `id` = 0;", 'id in WHERE must be an id (1 or more).'],
+            'UPDATE of a key column' => ["UPDATE `#__modules_menu` SET `moduleid` = 1 WHERE `moduleid` = 9 AND `menuid` = 3;", 'UPDATE cannot change moduleid.'],
+            'forged tree position' => ["INSERT INTO `#__categories` (`id`, `parent_id`, `lft`, `rgt`, `title`) VALUES (900, 1, 0, 999999, 'x');", 'lft of #__categories is computed by the import (items are placed by parent_id).'],
+            'forged level' => ["INSERT INTO `#__menu` (`id`, `parent_id`, `level`, `title`) VALUES (900, 1, 1, 'x');", 'level of #__menu is computed by the import (items are placed by parent_id).'],
+            'item without a parent' => ["INSERT INTO `#__categories` (`id`, `title`) VALUES (900, 'x');", 'an item of #__categories needs a parent_id.'],
+            'second root' => ["INSERT INTO `#__menu` (`id`, `parent_id`, `alias`, `title`) VALUES (900, 0, 'root', 'x');", 'parent_id of #__menu must be the id of an item (1 or more).'],
+            'string parent' => ["INSERT INTO `#__menu` (`id`, `parent_id`, `title`) VALUES (900, '1', 'x');", 'parent_id of #__menu must be the id of an item (1 or more).'],
+            'javascript link' => ["INSERT INTO `#__menu` (`id`, `parent_id`, `type`, `link`) VALUES (900, 1, 'url', 'javascript:alert(1)');", 'a menu item link can only be "index.php?..." or an http(s) URL.'],
+            'javascript link by UPDATE' => ["UPDATE `#__menu` SET `link` = 'JavaScript:alert(1)' WHERE `id` = 105;", 'a menu item link can only be "index.php?..." or an http(s) URL.'],
+            'data link' => ["UPDATE `#__menu` SET `link` = 'data:text/html,<script>x</script>' WHERE `id` = 105;", 'a menu item link can only be "index.php?..." or an http(s) URL.'],
+            'link with a leading space' => ["UPDATE `#__menu` SET `link` = ' javascript:x' WHERE `id` = 105;", 'a menu item link can only be "index.php?..." or an http(s) URL.'],
+            'link with a line break' => ["UPDATE `#__menu` SET `link` = 'https://a\njavascript:x' WHERE `id` = 105;", 'a menu item link can only be "index.php?..." or an http(s) URL.'],
+            'home page' => ["UPDATE `#__menu` SET `home` = 1 WHERE `id` = 105;", 'home can only be 0 (the home page of the site is not changed by an import).'],
             'update of the root category' => ["UPDATE `#__categories` SET `title` = 'x' WHERE `id` = 1;", 'the root node (id 0 or 1) of #__categories cannot be written.'],
             'asset' => ["INSERT INTO `#__content` (`id`, `asset_id`) VALUES (5, 1);", 'asset_id can only be 0 or NULL (assets are not imported).'],
             'administrator module' => ["INSERT INTO `#__modules` (`title`, `client_id`) VALUES ('x', 1);", 'client_id can only be 0 (site).'],
@@ -183,8 +206,8 @@ final class SqlImportValidatorTest extends TestCase
 
         self::assertSame([], $result['statements']);
         self::assertSame([
-            'Line 1: only INSERT, REPLACE and UPDATE statements are allowed (found DROP).',
-            'Line 3: only INSERT, REPLACE and UPDATE statements are allowed (found DELETE).',
+            'Line 1: only INSERT and UPDATE statements are allowed (found DROP).',
+            'Line 3: only INSERT and UPDATE statements are allowed (found DELETE).',
         ], $result['errors']);
     }
 
@@ -218,8 +241,8 @@ final class SqlImportValidatorTest extends TestCase
         $result = (new SqlImportValidator())->validate(str_replace("SELECT @theme_name := 'argon';\n", '', $dump));
         self::assertSame([], $result['statements']);
         self::assertSame([
-            'Line 1: only INSERT, REPLACE and UPDATE statements are allowed (found SET).',
-            'Line 2: only INSERT, REPLACE and UPDATE statements are allowed (found TRUNCATE).',
+            'Line 1: only INSERT and UPDATE statements are allowed (found SET).',
+            'Line 2: only INSERT and UPDATE statements are allowed (found TRUNCATE).',
             'Line 3: the table #__extensions is not allowed.',
         ], $result['errors']);
     }

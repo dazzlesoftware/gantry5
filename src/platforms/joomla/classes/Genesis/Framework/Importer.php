@@ -111,6 +111,9 @@ class Importer
             $statements = $this->readSql();
             if (!$statements) {
                 $messages[] = ['type' => 'info', 'text' => 'SQL: the export file has no SQL statements (joomla/mysql/custom.sql).'];
+            } elseif (($error = $this->sqlRunner()->check($statements)) !== '') {
+                // Checked against the site before a style is created or a file written.
+                throw new \RuntimeException('The SQL of the export file was refused, nothing was imported. ' . $error, 400);
             }
         }
 
@@ -173,7 +176,7 @@ class Importer
         OutlineArchive::updateCss($genesis['theme'], $written);
 
         if ($statements) {
-            $result = (new SqlRunner())->run($statements);
+            $result = $this->sqlRunner()->run($statements);
             $messages[] = $result['error'] === ''
                 ? ['type' => 'info', 'text' => sprintf('SQL: %d statement(s) run, %d row(s) changed.', $result['executed'], $result['rows'])]
                 : ['type' => 'warning', 'text' => 'SQL: ' . $result['error']];
@@ -187,6 +190,11 @@ class Importer
             'styles' => $styles,
             'messages' => $messages,
         ];
+    }
+
+    protected function sqlRunner(): SqlRunner
+    {
+        return new SqlRunner();
     }
 
     /**

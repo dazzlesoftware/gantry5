@@ -16,7 +16,7 @@ import { readZip, writeZip } from '../support/zip';
  *   item, and an item of a component the site does not have (with a child).
  * - outlines/<the style with assignments>/assignments.yaml: two items of e2e-import and one menu
  *   item that exists nowhere.
- * - joomla/mysql/custom.sql: an UPDATE of an imported item (accepted), or a DROP (refused).
+ * - joomla/mysql/custom.sql: an UPDATE of one existing site item by its id (accepted), or a DROP (refused).
  *
  * The archive is imported twice (the second import creates no menu item), a refused SQL file
  * changes nothing, a POST without the security token is refused. The new styles and the menu are
@@ -160,8 +160,12 @@ test.describe('@mutating Joomla import of menus, assignments and SQL', () => {
       changed.set('joomla/mysql/custom.sql', sql);
       return changed;
     };
+    // An UPDATE changes one row, by its id: the site's "Article One" menu item (the test site is disposable).
+    await page.goto('/administrator/index.php?option=com_menus&view=items&menutype=mainmenu&list[limit]=100&filter[search]=');
+    const articleOne = await page.locator('#menuitemList tbody tr').filter({ hasText: 'Article One' }).locator('input[name="cid[]"]').first().getAttribute('value');
+    expect(articleOne, 'id of the Article One menu item').toMatch(/^\d+$/);
     const good = testInfo.outputPath('import-good.zip');
-    fs.writeFileSync(good, writeZip(archive(`# Accepted: one UPDATE of an imported item\nUPDATE \`#__menu\` SET \`note\` = 'e2e-sql' WHERE \`alias\` = 'e2e-parent' AND \`menutype\` = '${MENU}';\n`)));
+    fs.writeFileSync(good, writeZip(archive(`# Accepted: one UPDATE of a site item, by its id\nUPDATE \`#__menu\` SET \`note\` = 'e2e-sql' WHERE \`id\` = ${articleOne};\n`)));
     const evil = testInfo.outputPath('import-evil.zip');
     fs.writeFileSync(evil, writeZip(archive(`UPDATE \`#__menu\` SET \`note\` = 'x' WHERE \`id\` = 2;\nDROP TABLE \`#__users\`;\nSELECT LOAD_FILE('/etc/passwd') INTO OUTFILE '/tmp/x';\n`)));
 
@@ -184,7 +188,7 @@ test.describe('@mutating Joomla import of menus, assignments and SQL', () => {
       const refused = await importArchive(page, platform, evil, ['menus', 'assignments', 'sql']);
       expect(refused.status, 'refused SQL').toBe(400);
       expect(refused.body).toContain('The SQL of the export file was refused, nothing was imported.');
-      expect(refused.body).toContain('Line 2: only INSERT, REPLACE and UPDATE statements are allowed (found DROP).');
+      expect(refused.body).toContain('Line 2: only INSERT and UPDATE statements are allowed (found DROP).');
       await openOutlines(page, platform);
       expect(await outlineCards(page), 'no style was created').toEqual(before);
       expect(await menuItems(page, MENU, MENU_TITLE)).toEqual([]);
@@ -207,13 +211,13 @@ test.describe('@mutating Joomla import of menus, assignments and SQL', () => {
 
       const items = await menuItems(page, MENU, MENU_TITLE);
       expect(items.join('\n')).toContain('E2E Import Parent');
-      expect(items.join('\n')).toContain('e2e-sql');
       expect(items.join('\n')).toContain('E2E Import Child');
       expect(items.join('\n')).toContain('home-2');
       expect(items.join('\n')).toContain('E2E Import Alias');
       expect(items.join('\n')).not.toContain('E2E Missing');
       expect(items, items.join('\n')).toHaveLength(4);
       const mainBefore = await menuItems(page, 'mainmenu', 'Main Menu');
+      expect(mainBefore.join('\n'), 'the SQL changed the note of Article One').toContain('e2e-sql');
 
       // The new style of the outline has the imported items assigned.
       const sourceTitle = before.find((card) => card.id !== 'default' && !card.id.startsWith('_') && card.title && afterFirst.filter((c) => c.title === card.title).length > 1);

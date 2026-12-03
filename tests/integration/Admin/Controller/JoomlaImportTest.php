@@ -304,7 +304,7 @@ final class JoomlaImportTest extends IntegrationTestCase
         self::assertCount(1, $GLOBALS['joomla_test_sql']);
         self::assertSame([
             ['type' => 'INSERT', 'table' => 'content', 'ignore' => false, 'columns' => ['title', 'alias', 'state'], 'rows' => [['Hello', 'hello', 1]], 'set' => [], 'where' => [], 'line' => 2],
-            ['type' => 'UPDATE', 'table' => 'menu', 'ignore' => false, 'columns' => [], 'rows' => [], 'set' => ['published' => 1], 'where' => ['alias' => 'blog'], 'line' => 3],
+            ['type' => 'UPDATE', 'table' => 'menu', 'ignore' => false, 'columns' => [], 'rows' => [], 'set' => ['published' => 1], 'where' => ['id' => 102], 'line' => 3],
         ], $GLOBALS['joomla_test_sql'][0]);
         self::assertStringContainsString('SQL: 2 statement(s) run, 2 row(s) changed.', $html);
         self::assertSame([20, 21], array_keys($GLOBALS['joomla_test_styles']), 'The outlines are imported too.');
@@ -332,13 +332,39 @@ final class JoomlaImportTest extends IntegrationTestCase
             self::fail('The archive is refused.');
         } catch (\RuntimeException $e) {
             self::assertSame(400, $e->getCode());
-            self::assertSame('The SQL of the export file was refused, nothing was imported. Line 2: only INSERT, REPLACE and UPDATE statements are allowed (found DROP). Line 3: the table #__users is not allowed.', $e->getMessage());
+            self::assertSame('The SQL of the export file was refused, nothing was imported. Line 2: only INSERT and UPDATE statements are allowed (found DROP). Line 3: the table #__users is not allowed.', $e->getMessage());
         }
 
         self::assertSame([], $GLOBALS['joomla_test_styles']);
         self::assertSame([], $GLOBALS['joomla_test_menus']->items);
         self::assertSame([], $GLOBALS['joomla_test_sql']);
         self::assertSame("base: {}\n", file_get_contents($this->site . '/theme/config/default/styles.yaml'));
+    }
+
+    /**
+     * The site checks of the SQL (columns, parents of menu items and categories, field contexts:
+     * SqlRunner::check()) run before a style is created or a file written.
+     */
+    public function testSqlThatDoesNotFitTheSiteRefusesTheArchiveBeforeAnythingIsWritten(): void
+    {
+        $this->joomlaOptions();
+        $this->siteFile('theme/config/default/styles.yaml', "base: {}
+");
+        $GLOBALS['joomla_test_sql_check_error'] = 'Line 3: #__menu has no item 999 (parent_id).';
+
+        try {
+            $this->importPage($this->joomlaArchiveWithMenus(), ['menus' => '1', 'assignments' => '1', 'sql' => '1']);
+            self::fail('The archive is refused.');
+        } catch (\RuntimeException $e) {
+            self::assertSame(400, $e->getCode());
+            self::assertSame('The SQL of the export file was refused, nothing was imported. Line 3: #__menu has no item 999 (parent_id).', $e->getMessage());
+        }
+
+        self::assertSame([], $GLOBALS['joomla_test_styles']);
+        self::assertSame([], $GLOBALS['joomla_test_menus']->items);
+        self::assertSame([], $GLOBALS['joomla_test_sql']);
+        self::assertSame("base: {}
+", file_get_contents($this->site . '/theme/config/default/styles.yaml'));
     }
 
     public function testOnlySuperUsersMayRunTheSql(): void
@@ -435,7 +461,7 @@ final class JoomlaImportTest extends IntegrationTestCase
                     ['id' => 105, 'menutype' => 'mainmenu', 'parent' => 102, 'title' => 'Archive', 'alias' => 'archive', 'path' => 'blog/archive', 'type' => 'component', 'link' => 'index.php?option=com_content&view=archive', 'component' => 'com_content', 'language' => '*', 'published' => 1, 'access' => 1, 'browserNav' => 0, 'home' => 0, 'img' => '', 'note' => '', 'params' => []],
                 ],
             ], 10, 2),
-            'joomla/mysql/custom.sql' => "# Demo content\nINSERT INTO `#__content` (`title`, `alias`, `state`) VALUES ('Hello', 'hello', 1);\nUPDATE `#__menu` SET `published` = 1 WHERE `alias` = 'blog';\n",
+            'joomla/mysql/custom.sql' => "# Demo content\nINSERT INTO `#__content` (`title`, `alias`, `state`) VALUES ('Hello', 'hello', 1);\nUPDATE `#__menu` SET `published` = 1 WHERE `id` = 102;\n",
         ] + $this->joomlaArchive();
     }
 

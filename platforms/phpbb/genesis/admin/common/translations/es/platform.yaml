@@ -68,7 +68,7 @@ GENESIS_PLATFORM_IMPORT_MENUS_DESC: "Crea los menús y elementos de menú del ar
 GENESIS_PLATFORM_IMPORT_ASSIGNMENTS: "Importar las asignaciones"
 GENESIS_PLATFORM_IMPORT_ASSIGNMENTS_DESC: "Asigna los elementos de menú de cada diseño a su nuevo estilo de plantilla. Los elementos de menú que el sitio no tiene se listan después de la importación."
 GENESIS_PLATFORM_IMPORT_SQL: "Ejecutar el SQL del archivo (custom.sql)"
-GENESIS_PLATFORM_IMPORT_SQL_DESC: "Solo Super Usuarios. Ejecuta joomla/mysql/custom.sql en una transacción si cada sentencia es un INSERT, REPLACE o UPDATE de valores literales en las tablas de contenido, menús y módulos; si no, no se importa nada. Úselo solo con archivos de confianza."
+GENESIS_PLATFORM_IMPORT_SQL_DESC: "Solo Super Usuarios. Ejecuta joomla/mysql/custom.sql en una transacción si cada sentencia es un INSERT, o un UPDATE de una fila, de valores literales en las tablas de contenido, menús y módulos; si no, no se importa nada. El SQL escribe contenido del sitio (HTML, menús): úselo solo con archivos de confianza."
 GENESIS_PLATFORM_IMPORT_REPORT: "Informe de importación"
 GENESIS_PLATFORM_NEW_PARTICLE: "Nueva Partícula"
 GENESIS_PLATFORM_HISTORY: "Historial"
