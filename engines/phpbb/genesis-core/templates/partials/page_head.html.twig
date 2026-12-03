@@ -1,5 +1,11 @@
 {% extends "@genesis-core/page_head.html.twig" %}
 
+{# phpBB's own head part (overall_header.html of the style: <title>, meta tags, feeds, stylesheets) ends the
+   head, so the page's title is phpBB's: no placeholder <title> of Genesis before it (browsers use the first). #}
+{% block head_title -%}
+    <meta charset="utf-8" />
+{%- endblock %}
+
 {% block head_application -%}
     {{ parent() }}
     {{ phpbb_head|raw }}
