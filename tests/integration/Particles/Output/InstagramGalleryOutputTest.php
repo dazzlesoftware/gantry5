@@ -23,6 +23,18 @@ final class InstagramGalleryOutputTest extends ParticleOutputTestCase
     /** @var list<string> */
     private array $cacheFiles = [];
 
+    /**
+     * The feed settings of a test. The feed cache of instagram_feed() is a file in the system temp
+     * folder keyed by these settings: a token of its own keeps test runs in other processes (parallel
+     * CI jobs, other checkouts) from replacing or deleting this test's cache file.
+     *
+     * @return array<string, mixed>
+     */
+    private function feed(): array
+    {
+        return ['accesstoken' => self::FEED['accesstoken'] . '-' . getmypid() . '-' . spl_object_id($this)] + self::FEED;
+    }
+
     protected function tearDown(): void
     {
         foreach ($this->cacheFiles as $file) {
@@ -135,12 +147,12 @@ final class InstagramGalleryOutputTest extends ParticleOutputTestCase
 
     public function testFeedItemsFromTheCache(): void
     {
-        $this->seedFeed(self::FEED, ['success' => true, 'username' => 'genesis.test', 'profile_picture_url' => '', 'error' => '', 'media' => [
+        $this->seedFeed($this->feed(), ['success' => true, 'username' => 'genesis.test', 'profile_picture_url' => '', 'error' => '', 'media' => [
             ['id' => '1', 'caption' => 'Sunset <b>beach</b>', 'media_type' => 'IMAGE', 'image_url' => 'https://cdn.example/1.jpg', 'media_url' => 'https://cdn.example/1.jpg', 'permalink' => 'https://www.instagram.com/p/1/', 'timestamp' => '', 'likes' => 10, 'comments' => 3],
             ['id' => '2', 'caption' => '', 'media_type' => 'VIDEO', 'image_url' => 'https://cdn.example/2.jpg', 'media_url' => 'https://cdn.example/2.mp4', 'permalink' => 'https://www.instagram.com/p/2/', 'timestamp' => '', 'likes' => 0, 'comments' => 0],
         ]]);
 
-        $out = $this->renderParticle('instagramgallery', self::FEED);
+        $out = $this->renderParticle('instagramgallery', $this->feed());
 
         self::assertSame(0, $out->count('//div[' . self::hasClass('alert') . ']'));
         self::assertSame('@genesis.test', $out->text('//div[' . self::hasClass('g-instagram-profile') . ']'));
@@ -153,18 +165,18 @@ final class InstagramGalleryOutputTest extends ParticleOutputTestCase
         self::assertSame('Instagram post', $out->attr('(//figure)[2]//img', 'alt'));
         self::assertStringNotContainsString('TOKEN-for-tests-only', $out->html, 'The access token is never rendered.');
 
-        $permalinks = $this->renderParticle('instagramgallery', ['lightbox' => 'disable'] + self::FEED);
+        $permalinks = $this->renderParticle('instagramgallery', ['lightbox' => 'disable'] + $this->feed());
         self::assertSame('https://www.instagram.com/p/1/', $permalinks->attr('(//figure)[1]/a', 'href'));
         self::assertSame('noopener noreferrer', $permalinks->attr('(//figure)[1]/a', 'rel'));
     }
 
     public function testFeedContentIsEscaped(): void
     {
-        $this->seedFeed(self::FEED, ['success' => true, 'username' => 'genesis.test', 'profile_picture_url' => '', 'error' => '', 'media' => [
+        $this->seedFeed($this->feed(), ['success' => true, 'username' => 'genesis.test', 'profile_picture_url' => '', 'error' => '', 'media' => [
             ['id' => '1', 'caption' => self::XSS_ATTR . self::XSS_SCRIPT, 'media_type' => 'IMAGE', 'image_url' => self::XSS_ATTR, 'media_url' => self::XSS_ATTR, 'permalink' => self::XSS_ATTR, 'timestamp' => '', 'likes' => self::XSS_SCRIPT, 'comments' => 0],
         ]]);
 
-        $out = $this->renderParticle('instagramgallery', self::FEED);
+        $out = $this->renderParticle('instagramgallery', $this->feed());
 
         self::assertNoInjectedMarkup($out);
         self::assertSame(self::XSS_ATTR, $out->attr('//figure//img', 'src'));
