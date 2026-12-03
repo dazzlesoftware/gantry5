@@ -66,7 +66,6 @@ final class PhpbbAdminMirrorTest extends TestCase
     {
         $root = dirname(__DIR__, 2);
         $overrides = [
-            'partials/header.html.twig',   // phpBB has no admin colour mode setting
             'partials/page.html.twig',     // ACP page chrome (phpBB only)
             'pages/menu/menu.html.twig',   // phpBB menus start empty: always show the drop zone
         ];
