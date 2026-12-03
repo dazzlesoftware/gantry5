@@ -3,21 +3,21 @@
     #g-changelog {
         max-height: 650px;
         overflow: auto;
-        background-color: $white;
+        background-color: var(--g-admin-surface);
         padding: 1em;
         border-radius: 3px;
-        border: 1px solid #ddd;
+        border: 1px solid var(--g-admin-border);
 
         h1, h2 {
             margin: 0;
             text-align: center;
-            color: $update-header-bg;
+            color: var(--g-admin-update-text);
         }
 
         h2 {
             font-size: 0.8rem;
             margin-bottom: 1.5rem;
-            color: #999;
+            color: var(--g-admin-text-subtle);
         }
 
         ul, ol {
@@ -27,7 +27,7 @@
         > ol > li > a {
             display: block;
             font-size: 1.5rem;
-            color: #888;
+            color: var(--g-admin-text-subtle);
             text-align: center;
             padding: 1rem 0 0;
             text-transform: uppercase;
@@ -45,7 +45,7 @@
 
             a[href='#improved'] + ul > li:before {
                 background-color: #fbca04;
-                color: #333;
+                color: var(--g-admin-text-soft);
                 content: 'Improved'
             }
 
@@ -56,7 +56,7 @@
 
         ul li {
             padding: 0.5rem 0;
-            border-bottom: 1px solid $light-gray;
+            border-bottom: 1px solid var(--g-admin-border-subtle);
             padding-left: 6rem;
 
             &:before {
@@ -85,7 +85,7 @@
             vertical-align: middle;
             display: inline-block;
             margin: -6px 0 0 6px;
-            color: lighten(#888, 10%);
+            color: var(--g-admin-text-subtle);
         }
     }
 

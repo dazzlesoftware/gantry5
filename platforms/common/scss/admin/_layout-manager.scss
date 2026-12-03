@@ -40,7 +40,7 @@ $atom: #9055AF;
     .lm-blocks {
         &.empty {
             min-height: 150px;
-            border: 2px dashed #dfdfdf;
+            border: 2px dashed var(--g-admin-border);
         }
 
         .row, .col {
@@ -75,11 +75,11 @@ $atom: #9055AF;
         [data-lm-blocktype="container"] {
             position: relative;
             padding: 8px;
-            background: #e0e0e0;
+            background: var(--g-admin-lm-canvas);
 
             .container-wrapper {
                 padding: 0 4px 8px;
-                color: #5f5f5f; // #888 was below 4.5:1 on #e0e0e0
+                color: var(--g-admin-lm-canvas-text); // #888 was below 4.5:1 on #e0e0e0
 
                 .container-title {
                     @extend .float-start;
@@ -108,7 +108,7 @@ $atom: #9055AF;
                         cursor: pointer;
                         transition: color 0.2s;
                         &:hover {
-                            color: darken($core-text, 10%);
+                            color: var(--g-admin-text);
                         }
                     }
                 }
@@ -135,7 +135,7 @@ $atom: #9055AF;
 
         .section, .atoms-section, .offcanvas-section {
             margin: 14px 0;
-            background: $white;
+            background: var(--g-admin-surface);
 
             .section-header {
                 font-size: 22px;
@@ -158,7 +158,7 @@ $atom: #9055AF;
 
                 i {
                     pointer-events: visible;
-                    color: #999;
+                    color: var(--g-admin-text-subtle);
                     margin: 0 4px;
                 }
             }
@@ -171,7 +171,7 @@ $atom: #9055AF;
                     cursor: pointer;
                     transition: color 0.2s;
                     &:hover {
-                        color: darken($core-text, 10%);
+                        color: var(--g-admin-text);
                     }
                 }
             }
@@ -187,10 +187,10 @@ $atom: #9055AF;
                 position: relative;
                 z-index: 6;
                 i {
-                    color: lighten($core-text, 5%);
+                    color: var(--g-admin-text-soft);
 
                     &:hover {
-                        color: darken($core-text, 10%);
+                        color: var(--g-admin-text);
                     }
                 }
             }
@@ -230,7 +230,7 @@ $atom: #9055AF;
                 padding: 4px;
                 border: 0;
                 box-shadow: none;
-                background-color: #f6f6f6;
+                background-color: var(--g-admin-surface-muted);
                 min-height: 58px;
 
                 &.original-placeholder {
@@ -241,7 +241,7 @@ $atom: #9055AF;
                 &:not(:empty):not(.no-hover):before, &:not(:empty):not(.no-hover):not(.no-gear):after {
                     display: block;
                     position: absolute;
-                    background: #f6f6f6;
+                    background: var(--g-admin-surface-muted);
                     top: -1px;
                     bottom: -1px;
                     width: 25px;
@@ -249,8 +249,8 @@ $atom: #9055AF;
                     line-height: 58px;
                     text-align: center;
                     z-index: 5;
-                    color: #aaa;
-                    border: 1px solid #ddd;
+                    color: var(--g-admin-text-faint);
+                    border: 1px solid var(--g-admin-border);
                     opacity: 0;
                 }
 
@@ -298,7 +298,7 @@ $atom: #9055AF;
                     position: relative;
                     vertical-align: middle;
                     line-height: 47px;
-                    color: #bababa;
+                    color: var(--g-admin-text-faint);
                     display: inline-block;
                     max-width: 100%;
                     overflow: hidden;
@@ -312,10 +312,10 @@ $atom: #9055AF;
         .atoms-section, .offcanvas-section {
             background-color: transparent;
             margin-top: 28px;
-            border-top: 1px solid #ddd;
+            border-top: 1px solid var(--g-admin-border);
 
             .row {
-                background: $white;
+                background: var(--g-admin-surface);
             }
         }
 
@@ -396,18 +396,18 @@ $atom: #9055AF;
         }
 
         > .row > .col, .g-lm-container > .row {
-            border-bottom: 8px solid #e0e0e0;
+            border-bottom: 8px solid var(--g-admin-border);
 
             &:last-child {
                 border-bottom: 0;
             }
 
             > .col {
-                background: $white;
+                background: var(--g-admin-surface);
                 padding-bottom: 50px;
 
                 > .section {
-                    border-bottom: 14px solid #eee;
+                    border-bottom: 14px solid var(--g-admin-border-subtle);
                     margin-top: 0;
                     margin-bottom: 0;
 
@@ -603,8 +603,8 @@ $atom: #9055AF;
         }
 
         .spacer {
-            background-color: $spacer;
-            color: $dark-gray;
+            background-color: var(--g-admin-lm-spacer-bg);
+            color: var(--g-admin-lm-spacer-text);
 
             &.g-inheriting {
                 @include stripes-background($spacer);
@@ -613,7 +613,7 @@ $atom: #9055AF;
             > span {
                 span {
                     &:last-child {
-                        color: $dark-gray;
+                        color: var(--g-admin-text-muted);
                     }
                 }
             }
@@ -639,7 +639,7 @@ $atom: #9055AF;
             text-align: center;
             color: rgb(89, 135, 160);
             text-shadow: 0 0 4px rgba(255, 255, 255, 0.7);
-            background-color: #ddd;
+            background-color: var(--g-admin-surface-strong);
             border: 0;
             padding: 1px;
             flex: 0 1 100%;
@@ -710,7 +710,7 @@ $atom: #9055AF;
         float: right;
         span {
             display: inline-block;
-            background: #eee;
+            background: var(--g-admin-surface-subtle);
             border-radius: 30px;
             width: 30px;
             height: 30px;
@@ -718,11 +718,11 @@ $atom: #9055AF;
             line-height: 30px;
             margin-left: 5px;
             font-size: 16px;
-            color: #777;
+            color: var(--g-admin-text-muted);
             text-shadow: 0 1px $white;
 
             &.disabled {
-                color: #ccc;
+                color: var(--g-admin-text-disabled);
             }
         }
     }
@@ -739,7 +739,7 @@ $atom: #9055AF;
         .col {
             display: inline-block;
             text-align: center;
-            background: $navbar-bg;
+            background: var(--g-admin-navbar-bg);
             padding: 4px 8px;
             border-radius: 3px;
             margin-right: 8px;
@@ -763,7 +763,7 @@ $atom: #9055AF;
         font-weight: bold;
         color: $white;
         padding: $content-padding;
-        background: rgba(255,255,255,0.8);
+        background: var(--g-admin-lm-delete-overlay);
         display: none;
 
         .trash-zone {
@@ -779,7 +779,7 @@ $atom: #9055AF;
 
         span {
             font-size: $navbar-font-size;
-            color: $dark-gray;
+            color: var(--g-admin-text-muted);
             text-shadow: 0 0 1px $white;
         }
     }
@@ -794,7 +794,7 @@ $atom: #9055AF;
         }
 
         ul {
-            background-color: $navbar-bg;
+            background-color: var(--g-admin-navbar-bg);
             margin: -1rem -1rem 1rem !important;
             border-radius: $core-border-radius $core-border-radius 0 0;
 
@@ -807,14 +807,14 @@ $atom: #9055AF;
     .genesis-popover-content .g-tabs {
         ul {
             margin: -0.55rem -0.9rem 1rem !important;
-            background-color: $light-gray;
+            background-color: var(--g-admin-surface-subtle);
 
             li.active {
-                background-color: $white !important;
+                background-color: var(--g-admin-surface) !important;
             }
 
             li:hover:not(.active) {
-                background-color: darken($light-gray, 5%) !important;
+                background-color: var(--g-admin-surface-sunken) !important;
             }
         }
     }
@@ -830,7 +830,7 @@ $atom: #9055AF;
             padding: 0.4rem;
 
             i {
-                color: #aaa;
+                color: var(--g-admin-text-faint);
             }
 
             &:not(.g-switch-title) {
@@ -838,7 +838,7 @@ $atom: #9055AF;
             }
 
             &:hover:not(.g-switch-title) {
-                background-color: $light-gray;
+                background-color: var(--g-admin-surface-subtle);
                 border-radius: $core-border-radius;
             }
         }
@@ -853,7 +853,7 @@ $atom: #9055AF;
             padding-bottom: 7px;
             font-weight: bold;
             font-size: 0.85em;
-            color: #ccc;
+            color: var(--g-admin-text-disabled);
             text-transform: uppercase;
         }
 
@@ -867,8 +867,8 @@ $atom: #9055AF;
     .g-preserve-particles {
         padding-bottom: 0.5rem;
         font-size: 0.8rem;
-        color: $dark-gray;
-        border-bottom: 1px solid lighten($light-gray, 2%);
+        color: var(--g-admin-text-muted);
+        border-bottom: 1px solid var(--g-admin-border-subtle);
         margin-bottom: 0.5rem;
 
         label {
@@ -886,8 +886,8 @@ $atom: #9055AF;
         $compensate: $content-padding + $content-margin;
         margin: $negate $compensate $negate $negate;
         padding: $compensate $content-padding;
-        background-color: darken($main-bg, 2);
-        border-right: 1px solid darken($main-bg, 5);
+        background-color: var(--g-admin-surface-subtle);
+        border-right: 1px solid var(--g-admin-border);
         position: relative;
     }
 
@@ -938,15 +938,15 @@ $atom: #9055AF;
             }
 
             &[data-lm-blocktype="spacer"], &[data-mm-blocktype="spacer"], &[data-pm-blocktype="spacer"] {
-                color: $dark-gray;
-                border: 2px solid darken($medium-gray, 5);
+                color: var(--g-admin-text-muted);
+                border: 2px solid var(--g-admin-border-strong);
 
                 &.original-placeholder {
                     background-color: $spacer;
                 }
 
                 .particle-icon {
-                    background-color: darken($medium-gray, 5);
+                    background-color: var(--g-admin-surface-strong);
                 }
             }
 
@@ -1027,8 +1027,8 @@ $atom: #9055AF;
             }
 
             &[data-lm-disabled] {
-                color: #666;
-                border: 2px solid #aaa;
+                color: var(--g-admin-text-muted);
+                border: 2px solid var(--g-admin-border-emphasis);
                 @include stripes-background(#ccc, 50px, 45deg);
 
                 .particle-icon {
@@ -1069,7 +1069,7 @@ $atom: #9055AF;
             transform: translateX(-50%);
             top: 0;
             left: 50%;
-            background-color: $white;
+            background-color: var(--g-admin-surface);
             padding: 0.5rem;
             border-radius: 0 0 3px 3px;
             opacity: 0.7;
@@ -1106,16 +1106,16 @@ $atom: #9055AF;
         gap: 7px;
         padding: 0;
         padding-inline: 9px;
-        border: 1px solid #d9dfe8;
+        border: 1px solid var(--g-admin-border);
         border-radius: 4px;
-        background: $white;
-        color: #666; // #777 at 0.9 opacity was below 4.5:1
+        background: var(--g-admin-surface);
+        color: var(--g-admin-text-muted); // #777 at 0.9 opacity was below 4.5:1
         cursor: pointer;
 
         &:hover, &:focus {
-            border-color: #ccc;
-            background: #eee;
-            color: #555;
+            border-color: var(--g-admin-border-strong);
+            background: var(--g-admin-surface-subtle);
+            color: var(--g-admin-text-muted);
             opacity: 1;
         }
     }
@@ -1129,7 +1129,7 @@ $atom: #9055AF;
         height: 26px;
         align-items: center;
         gap: 7px;
-        color: lighten($core-text, 22%);
+        color: var(--g-admin-text-soft);
         cursor: default;
         user-select: none;
     }
@@ -1167,12 +1167,12 @@ $atom: #9055AF;
     // A selected preset immediately renders its Bootstrap columns as usable
     // drop targets, matching the row-builder reference instead of showing an
     // apparently empty grid.
-    .row > .col:not(:has(> [data-lm-id])) {
+    .lm-blocks .row > .col:not(:has(> [data-lm-id])) {
         min-height: 110px;
         margin-top: 8px;
         margin-bottom: 8px;
-        border: 1px dashed lighten($core-text, 55%);
-        background: rgba($white, 0.55);
+        border: 1px dashed var(--g-admin-border-emphasis);
+        background: var(--g-admin-lm-empty-bg);
 
         > .lm-column-add {
             display: block;
@@ -1182,7 +1182,7 @@ $atom: #9055AF;
             padding: 1rem 2rem;
             border: 0;
             background: transparent;
-            color: lighten($core-text, 25%);
+            color: var(--g-admin-text-soft);
             font-size: 2rem;
             font-weight: 300;
             line-height: 1;
@@ -1199,15 +1199,15 @@ $atom: #9055AF;
         position: relative;
         width: 100%;
         padding: 10px;
-        border: 1px dashed lighten($core-text, 50%);
-        background: rgba($white, 0.45);
+        border: 1px dashed var(--g-admin-border-emphasis);
+        background: var(--g-admin-lm-div-bg);
 
         .g-lm-div-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 8px;
-            color: lighten($core-text, 15%);
+            color: var(--g-admin-text-soft);
         }
 
 
@@ -1257,9 +1257,9 @@ $atom: #9055AF;
         gap: 6px;
         padding: 8px;
         min-width: 84px;
-        border: 1px solid #dfdfdf;
+        border: 1px solid var(--g-admin-border);
         border-radius: 4px;
-        background: #fff;
+        background: var(--g-admin-surface);
         cursor: pointer;
         transition: border-color 0.2s, background 0.2s;
 
@@ -1280,13 +1280,13 @@ $atom: #9055AF;
     .lm-row-preset-bar {
         display: block;
         height: 100%;
-        background: #dfdfdf;
+        background: var(--g-admin-surface-strong);
         border-radius: 2px;
     }
 
     .lm-row-preset-label {
         font-size: 0.8rem;
-        color: $core-text;
+        color: var(--g-admin-text);
     }
 
     .lm-row-picker-custom {
@@ -1294,12 +1294,12 @@ $atom: #9055AF;
         align-items: center;
         gap: 8px;
         padding-top: $content-margin;
-        border-top: 1px solid #eee;
+        border-top: 1px solid var(--g-admin-border-subtle);
     }
 
     .lm-row-picker-custom-label {
         flex: 0 0 auto;
-        color: lighten($core-text, 20%);
+        color: var(--g-admin-text-soft);
     }
 
     .lm-row-picker-custom-input {
@@ -1309,7 +1309,7 @@ $atom: #9055AF;
 
     .lm-row-picker-error {
         margin: $content-margin 0 0;
-        color: #c0392b;
+        color: var(--g-admin-danger-text);
     }
 
     .lm-row-breakpoints {
@@ -1320,10 +1320,10 @@ $atom: #9055AF;
         button {
             min-width: 48px;
             padding: 7px 10px;
-            border: 1px solid #d8dfe5;
+            border: 1px solid var(--g-admin-border);
             border-radius: 4px;
-            background: $white;
-            color: $core-text;
+            background: var(--g-admin-surface);
+            color: var(--g-admin-text);
             cursor: pointer;
 
             &[aria-selected="true"] {
@@ -1336,7 +1336,7 @@ $atom: #9055AF;
 
     .lm-row-breakpoint-help {
         margin: 0 0 $content-margin;
-        color: lighten($core-text, 25%);
+        color: var(--g-admin-text-soft);
         font-size: 0.85rem;
     }
 }
@@ -1360,10 +1360,10 @@ $atom: #9055AF;
         align-items: center;
         justify-content: center;
         gap: 10px;
-        border: 1px solid #dfdfdf;
+        border: 1px solid var(--g-admin-border);
         border-radius: 4px;
-        background: $white;
-        color: $core-text;
+        background: var(--g-admin-surface);
+        color: var(--g-admin-text);
         cursor: pointer;
 
         i { font-size: 1.5rem; }
@@ -1389,7 +1389,7 @@ $atom: #9055AF;
         gap: 8px;
         margin-bottom: $content-margin;
         padding: 0 12px;
-        border: 1px solid #d8d8d8;
+        border: 1px solid var(--g-admin-border);
         border-radius: 4px;
 
         input {
@@ -1411,7 +1411,7 @@ $atom: #9055AF;
 
         h4 {
             margin: 0 0 8px;
-            color: lighten($core-text, 18%);
+            color: var(--g-admin-text-soft);
             font-size: 0.9rem;
             font-weight: 600;
             text-transform: uppercase;
@@ -1431,7 +1431,7 @@ $atom: #9055AF;
         padding: 12px;
         border: 2px solid $particle;
         border-radius: 4px;
-        background: $white;
+        background: var(--g-admin-surface);
         color: $particle;
         text-align: left;
         cursor: pointer;
@@ -1458,9 +1458,9 @@ $atom: #9055AF;
         }
 
         &[data-lm-blocktype="spacer"] {
-            border-color: darken($medium-gray, 5%);
-            color: $dark-gray;
-            .particle-icon { background: darken($medium-gray, 5%); color: $dark-gray; }
+            border-color: var(--g-admin-border-strong);
+            color: var(--g-admin-text-muted);
+            .particle-icon { background: var(--g-admin-surface-strong); color: var(--g-admin-text-muted); }
         }
 
         &[data-lm-blocktype="system"] {
@@ -1478,7 +1478,7 @@ $atom: #9055AF;
         }
 
         &:hover, &:focus {
-            background: #f5f7fa;
+            background: var(--g-admin-surface-hover);
             box-shadow: 0 0 0 1px currentColor;
         }
     }
@@ -1497,14 +1497,14 @@ $atom: #9055AF;
         gap: 10px;
         padding: 11px 8px;
         border: 0;
-        border-bottom: 1px solid #eee;
-        background: $white;
-        color: $core-text;
+        border-bottom: 1px solid var(--g-admin-border-subtle);
+        background: var(--g-admin-surface);
+        color: var(--g-admin-text);
         text-align: left;
         cursor: pointer;
 
-        &:hover, &:focus { background: #f5f7fa; }
-        &.danger { color: #c0392b; }
+        &:hover, &:focus { background: var(--g-admin-surface-hover); }
+        &.danger { color: var(--g-admin-danger-text); }
     }
 }
 

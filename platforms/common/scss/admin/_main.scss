@@ -1,7 +1,7 @@
 [data-genesis-container] { //wrapper
 
 .main-block {
-    background-color: $main-bg;
+    background-color: var(--g-admin-main-bg);
 
     @include media-breakpoint-up(md) {
     	min-height: 75vh;

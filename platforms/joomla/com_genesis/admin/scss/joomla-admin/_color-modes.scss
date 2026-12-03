@@ -1,0 +1,26 @@
+// Joomla's colour modes.
+//
+// Atum (Joomla 5 and 6) sets data-bs-theme="light|dark" on <html> from the user's colour scheme setting
+// (Users > Edit Profile > Accessibility Settings) or, with "Use the operating system setting", from
+// prefers-color-scheme (and keeps it up to date when it changes). The shared tokens of g-admin.css
+// (platforms/common/scss/admin/_color-modes.scss) follow it; this file only sets the Joomla values of the
+// tokens whose light value differs on Joomla, with the same selectors so the dark values still win in dark.
+
+$joomla-color-tokens: (
+    'body-bg':        ($body-bg, #11161c),
+    // Joomla's accent ($core-accent, blue) as text: the theme title.
+    'brand-text':     ($core-accent, #8cc0ec),
+);
+
+:root,
+[data-bs-theme="light"] {
+    @each $name, $values in $joomla-color-tokens {
+        --g-admin-#{$name}: #{nth($values, 1)};
+    }
+}
+
+[data-bs-theme="dark"] {
+    @each $name, $values in $joomla-color-tokens {
+        --g-admin-#{$name}: #{nth($values, 2)};
+    }
+}

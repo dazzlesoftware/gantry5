@@ -36,8 +36,8 @@
         position: absolute;
         width: 173px;
         height: 205px;
-        background: white;
-        border: solid 1px #CCC;
+        background: var(--g-admin-surface);
+        border: solid 1px var(--g-admin-border-strong);
         box-shadow: 0 0 20px rgba(0, 0, 0, .2);
         z-index: 9999999;
         box-sizing: content-box;
@@ -185,10 +185,10 @@
         box-sizing: border-box;
         position: absolute;
         bottom: 0;
-        color: #777;
+        color: var(--g-admin-text-muted);
         left: 0;
         right: 0;
-        background: #eee;
+        background: var(--g-admin-surface-subtle);
 
 
         > div {
@@ -196,7 +196,7 @@
             padding: 6px 0 4px;
             font-family: Helvetica, sans-serif;
             font-size: 11px;
-            border-left: 1px solid #ddd;
+            border-left: 1px solid var(--g-admin-border);
             width: 48px;
             border-right: 0;
             text-align: center;
@@ -207,12 +207,12 @@
             }
 
             &.active {
-                background-color: #fff;
+                background-color: var(--g-admin-surface);
             }
 
             &.cp-tab-transp {
                 width: 100%;
-                border-top: 1px solid #ddd;
+                border-top: 1px solid var(--g-admin-border);
             }
         }
     }

@@ -3,24 +3,24 @@ $selectize-font-smoothing: inherit;
 $selectize-font-size: inherit;
 $selectize-line-height: normal;
 
-$selectize-color-text: $core-text;
-$selectize-color-border: $medium-gray;
+$selectize-color-text: var(--g-admin-input-text);
+$selectize-color-border: var(--g-admin-border);
 $selectize-color-highlight: rgba($tertiary-accent, 0.5);
-$selectize-color-input: #fff;
+$selectize-color-input: var(--g-admin-input-bg);
 $selectize-color-input-full: $selectize-color-input;
-$selectize-color-disabled: #fafafa;
+$selectize-color-disabled: var(--g-admin-input-disabled-bg);
 $selectize-color-item: $tertiary-accent;
 $selectize-color-item-text: #fff;
 $selectize-color-item-active-text: #fff;
 $selectize-color-item-border: transparent;
 $selectize-color-item-active: #92c836;
 $selectize-color-item-active-border: transparent;
-$selectize-color-dropdown: #fff;
+$selectize-color-dropdown: var(--g-admin-surface-raised);
 $selectize-color-dropdown-border: $selectize-color-border;
-$selectize-color-dropdown-border-top: #f0f0f0;
-$selectize-color-dropdown-item-active: rgba($tertiary-accent, 0.3);//#f5fafd;
-$selectize-color-dropdown-item-active-text: #495c68;
-$selectize-color-dropdown-item-create-text: rgba(red($selectize-color-text), green($selectize-color-text), blue($selectize-color-text), 0.6);
+$selectize-color-dropdown-border-top: var(--g-admin-border-subtle);
+$selectize-color-dropdown-item-active: var(--g-admin-option-active-bg);
+$selectize-color-dropdown-item-active-text: var(--g-admin-option-active-text);
+$selectize-color-dropdown-item-create-text: var(--g-admin-text-subtle);
 $selectize-color-dropdown-item-create-active-text: $selectize-color-dropdown-item-active-text;
 $selectize-color-optgroup: $selectize-color-dropdown;
 $selectize-color-optgroup-text: $selectize-color-text;
@@ -47,7 +47,7 @@ $selectize-margin-item-x: 3px;
 $selectize-margin-item-y: 3px;
 
 $selectize-arrow-size: 5px;
-$selectize-arrow-color: #808080;
+$selectize-arrow-color: var(--g-admin-text-subtle);
 $selectize-arrow-offset: 15px;
 
 $selectize-caret-margin: 0 1px;
@@ -232,7 +232,7 @@ $selectize-caret-margin-rtl: 0 4px 0 -2px;
         display: inline-block;
         border-radius: 3px;
         padding: 0 5px;
-        color: #8c8c8c;
+        color: var(--g-admin-text-subtle);
     }
 }
 
@@ -261,7 +261,7 @@ $selectize-caret-margin-rtl: 0 4px 0 -2px;
         margin-top: -8px;
         width: 0;
         height: 0;
-        color: #808080;
+        color: var(--g-admin-text-subtle);
         font-size: 0.8em;
     }
 
@@ -286,13 +286,13 @@ $selectize-caret-margin-rtl: 0 4px 0 -2px;
                 padding-right: $padding-x;
             }
             &.g-disabled [data-value] {
-                color: #999;
+                color: var(--g-admin-text-subtle);
                 text-shadow: none;
                 background: none;
                 box-shadow: none;
 
                 &, .g-remove {
-                    border-color: #e6e6e6;
+                    border-color: var(--g-admin-border);
                 }
                 .g-remove {
                     background: none;
@@ -317,7 +317,7 @@ $selectize-caret-margin-rtl: 0 4px 0 -2px;
 }
 
 .g-selectize-control.g-single .g-selectize-input, .g-selectize-dropdown.g-single {
-    border-color: $selectize-color-border;
+    border-color: var(--g-admin-border);
 }
 
 .g-selectize-dropdown {
@@ -325,7 +325,7 @@ $selectize-caret-margin-rtl: 0 4px 0 -2px;
         padding-top: $selectize-padding-dropdown-item-y + 2px;
         font-weight: bold;
         font-size: 0.85em;
-        color: $medium-gray;
+        color: var(--g-admin-text-muted); // text-disabled (#ccc) was below 4.5:1
         text-transform: uppercase;
     }
     .g-optgroup {

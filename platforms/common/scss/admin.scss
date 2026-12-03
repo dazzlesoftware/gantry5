@@ -24,6 +24,9 @@
 // Load Template Configuration
 @import "configuration/admin/base";
 
+// Colour tokens of the light and dark modes (--g-admin-*)
+@import "admin/color-modes";
+
 // Load Admin Mixins
 @import "admin/mixins/base";
 
@@ -94,9 +97,6 @@
 
 // Tooltips
 @import "admin/tooltips";
-
-// Shared administrator color modes
-@import "admin/dark-mode";
 
 // RTL
 @import "admin/rtl";

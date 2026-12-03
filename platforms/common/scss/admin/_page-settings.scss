@@ -23,7 +23,7 @@
             }
 
             &:empty {
-                background-color: #f6f6f6;
+                background-color: var(--g-admin-surface-muted);
 
                 &:after {
                     content: "Drop atoms here...";
@@ -32,7 +32,7 @@
                     margin: 0 auto;
                     position: relative;
                     vertical-align: middle;
-                    color: #bababa;
+                    color: var(--g-admin-text-faint);
                     line-height: 3.5rem;
                 }
             }
@@ -40,7 +40,7 @@
 
         .atoms-picker, .atoms-list {
             .atom-settings, .atom-remove {
-                color: $core-text;
+                color: var(--g-admin-text);
                 opacity: 0.7;
                 cursor: pointer;
                 transition: opacity 0.2s ease-in-out;
@@ -66,8 +66,8 @@
                 cursor: move;
                 display: inline-block;
                 border-radius: $core-border-radius;
-                color: $atom;
-                border: 2px solid $atom;
+                color: var(--g-admin-atom-text);
+                border: 2px solid var(--g-admin-atom-text);
                 padding: $content-padding / 2;
                 margin: $content-margin / 2;
                 vertical-align: middle;
@@ -100,8 +100,8 @@
 
                 &.atom-disabled {
                     @extend .particle-disabled;
-                    border-color: rgba(0, 0, 0, 0.1);
-                    color: $dark-gray;
+                    border-color: var(--g-admin-popover-border);
+                    color: var(--g-admin-text-muted);
                     opacity: 0.7;
 
                     &.g-inheriting {
@@ -116,8 +116,8 @@
         }
 
         .atoms-picker li {
-            color: $dark-gray;
-            border-color: $dark-gray;
+            color: var(--g-admin-text-muted);
+            border-color: var(--g-admin-text-muted);
         }
 
         &.atoms-override .atoms-list {

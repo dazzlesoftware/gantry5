@@ -1,10 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { adminContainer, click, flush, mockFetch } from '../helpers.js';
 
-// main.js reads the admin colour mode and the save sentence once, when the
-// page is ready, so these scenarios load the bundle on a prepared page.
-const themeToggle = `<div data-g-admin-theme><span class="enabler" aria-checked="false"><input type="hidden" name="admin_color_mode" value="0"></span><i class="fa fa-moon"></i></div>
-    <button data-g-extras>Extras</button>
+// main.js reads the save sentence once, when the page is ready, so these
+// scenarios load the bundle on a prepared page.
+const page = `<button data-g-extras>Extras</button>
     <form><button type="submit" class="button-save" data-save="Settings">Save</button></form>`;
 
 const boot = async (translations = {}) => {
@@ -15,14 +14,15 @@ const boot = async (translations = {}) => {
 
 afterEach(() => {
     window.localStorage.clear();
-    document.body.classList.remove('genesis-dark-mode');
+    document.documentElement.removeAttribute('data-bs-theme');
+    document.documentElement.removeAttribute('style');
 });
 
 describe('main.js on page load', () => {
     // Every boot registers its delegated handlers again, and the first handler
     // to see a save click runs it: this scenario must load the bundle first.
     it('leaves unknown placeholders of the save sentence empty', async () => {
-        adminContainer(themeToggle);
+        adminContainer(page);
         await boot({
             GENESIS_PLATFORM_JS_SAVE_SUCCESS: '[{{type}}|{{user.name}}|{{type.length}}]',
             GENESIS_PLATFORM_SAVED: 'saved'
@@ -33,45 +33,21 @@ describe('main.js on page load', () => {
         expect(document.querySelector('#g-notifications-container').textContent).toContain('[Settings||8]');
     });
 
-    it('applies the stored dark mode to the page and every theme toggle', async () => {
-        window.localStorage.setItem('genesis-admin-color-mode', 'dark');
-        adminContainer(themeToggle);
+    // The host administration owns the appearance (Joomla's Atum sets data-bs-theme on <html>):
+    // Genesis neither stores a colour mode of its own nor overrides the host's.
+    it('leaves the colour mode to the host administration', async () => {
+        document.documentElement.setAttribute('data-bs-theme', 'dark');
+        const setItem = vi.spyOn(Storage.prototype, 'setItem');
+        adminContainer(page);
         await boot();
-
-        expect(document.querySelector('[data-genesis-container]').classList.contains('genesis-dark-mode')).toBe(true);
-        expect(document.documentElement.style.colorScheme).toBe('dark');
-        expect(document.querySelector('.enabler').getAttribute('aria-checked')).toBe('true');
-        expect(document.querySelector('[name="admin_color_mode"]').value).toBe('1');
-        expect(document.querySelector('[data-g-admin-theme] .fa').classList.contains('fa-sun')).toBe(true);
-    });
-
-    it('re-applies the theme from the container after the extras menu is used', async () => {
-        adminContainer(themeToggle);
-        await boot();
-        expect(document.body.classList.contains('genesis-dark-mode')).toBe(false);
-
-        // Something in the extras menu switched the container to dark mode.
-        document.querySelector('[data-genesis-container]').classList.add('genesis-dark-mode');
         click(document.querySelector('[data-g-extras]'));
         await flush();
-        expect(document.body.classList.contains('genesis-dark-mode')).toBe(true);
-        expect(document.querySelector('.enabler').getAttribute('aria-checked')).toBe('true');
+
+        expect(document.documentElement.getAttribute('data-bs-theme')).toBe('dark');
+        expect(document.documentElement.style.colorScheme).toBe('');
+        expect(document.querySelector('[data-genesis-container]').className).not.toContain('dark');
+        expect(document.body.className).not.toContain('dark');
+        expect(setItem).not.toHaveBeenCalled();
+        setItem.mockRestore();
     });
-
-    it('falls back to the light theme when storage is unavailable', async () => {
-        adminContainer(themeToggle);
-        const getItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('SecurityError'); });
-        const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('SecurityError'); });
-        await boot();
-        expect(getItem).toHaveBeenCalled();
-        expect(document.documentElement.style.colorScheme).toBe('light');
-
-        // Switching still works for the current page.
-        const input = document.querySelector('[name="admin_color_mode"]');
-        input.value = '1';
-        input.dispatchEvent(new Event('change', { bubbles: true }));
-        expect(setItem).toHaveBeenCalled();
-        expect(document.body.classList.contains('genesis-dark-mode')).toBe(true);
-    });
-
 });

@@ -45,7 +45,7 @@
         padding: 10px 5px;
         clear: both;
         position: relative;
-        border-bottom: 1px solid #f4f4f4;
+        border-bottom: 1px solid var(--g-admin-border-subtle);
 
         &.input-hidden {
             display: none;
@@ -57,13 +57,13 @@
         }
 
         .button.button-simple {
-            background-color: $light-gray;
-            color: darken($light-gray, 30%);
+            background-color: var(--g-admin-surface-subtle);
+            color: var(--g-admin-text-faint);
             padding: 6px 8px;
 
             &:hover {
-                background-color: darken($light-gray, 10%);
-                color: darken($light-gray, 50%);
+                background-color: var(--g-admin-surface-strong);
+                color: var(--g-admin-text-muted);
             }
         }
     }
@@ -97,11 +97,11 @@
         margin: -0.5rem 15px 0 0;
         z-index: 5;
         // The box keeps a 3:1 contrast with the field rows (WCAG 1.4.11).
-        border: 1px solid #767676;
+        border: 1px solid var(--g-admin-input-border);
         border-radius: 0.25em;
 
         &:not(:checked) {
-            background-color: $white;
+            background-color: var(--g-admin-input-bg);
         }
 
         &:checked {
@@ -120,7 +120,7 @@
         bottom: 0;
         margin: 0;
         padding: 0;
-        background-color: transparentize(#f4f4f4, 0.5);
+        background-color: var(--g-admin-inherit-overlay);
         z-index: 4;
         opacity: 1;
         transition: opacity 0.3s ease-in-out, z-index 0.3s ease-in-out;
@@ -189,7 +189,7 @@
     // padding and height would stretch them into a pill.
     input:not([type="checkbox"]):not([type="radio"]), textarea, select {
         padding: 6px 12px;
-        border: 1px solid $medium-gray;
+        border: 1px solid var(--g-admin-border);
         margin: 0;
         height: auto;
         max-width: 100%;
@@ -206,7 +206,7 @@
     .g-colorpicker {
         input {
             &:focus {
-                border-color: $medium-gray;
+                border-color: var(--g-admin-border);
             }
         }
     }
@@ -294,7 +294,7 @@
         @extend .font-small;
         display: inline-block;
         margin: 0 0 0 0.5rem;
-        border-left: 1px solid $medium-gray;
+        border-left: 1px solid var(--g-admin-border);
         padding-left: 0.5rem;
         line-height: 1;
         // line-height: 30px;
@@ -379,7 +379,7 @@
 
     .item-reorder {
         cursor: row-resize;
-        color: lighten($dark-gray, 20%);
+        color: var(--g-admin-text-subtle);
         display: table-cell;
     }
 }
@@ -392,17 +392,17 @@
 .collection-list .settings-param-field {
     ul:not(.collection-sorting) li {
         &:hover [data-title-edit], &:hover [data-collection-remove], &:hover [data-collection-duplicate] {
-            color: $dark-gray;
+            color: var(--g-admin-text-muted);
             opacity: 1;
         }
 
         &[data-collection-item]:hover a {
-            color: $black;
+            color: var(--g-admin-text);
         }
     }
 
     [data-collection-item] a {
-        color: $core-text;
+        color: var(--g-admin-text);
         margin-left: 5px;
         vertical-align: middle;
         display: table-cell;
@@ -411,7 +411,7 @@
 
     [data-title-edit], [data-collection-remove], [data-collection-duplicate] {
         cursor: pointer;
-        color: lighten($dark-gray, 40%);
+        color: var(--g-admin-text-disabled);
         //float: right;
         //margin-top: 0.4rem;
         opacity: 0;

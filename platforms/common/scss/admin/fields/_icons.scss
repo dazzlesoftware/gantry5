@@ -9,7 +9,7 @@
             cursor: pointer;
 
             &.picker {
-                color: $tertiary-accent;
+                color: var(--g-admin-link-alt);
                 opacity: 0.5;
             }
         }
@@ -41,7 +41,7 @@
             transform: translateZ(0);
 
             span {
-                color: lighten(#000, 70);
+                color: var(--g-admin-text-faint);
                 display: block;
             }
 
@@ -52,7 +52,7 @@
         }
 
         .g-particles-header {
-            color: lighten(#000, 50);
+            color: var(--g-admin-text-subtle);
             display: flex;
             align-items: flex-end;
             flex-wrap: wrap;
@@ -108,7 +108,7 @@
             overflow: auto;
             ul {
                 @extend %list-reset;
-                background-color: $white;
+                background-color: var(--g-admin-surface);
                 border-radius: 3px;
                 padding: 10px;
                 display: grid;
@@ -118,7 +118,7 @@
                 li {
                     min-width: 0;
                     font-size: 0.9em;
-                    color: lighten(#000, 70);
+                    color: var(--g-admin-text-faint);
                     cursor: pointer;
                     padding: 4px;
                     margin: 0;
@@ -132,11 +132,11 @@
                     }
 
                     i {
-                        color: #333;
+                        color: var(--g-admin-text-soft);
                     }
 
                     &:hover {
-                        background-color: darken($white, 4);
+                        background-color: var(--g-admin-surface-subtle);
                     }
 
                     &.active {

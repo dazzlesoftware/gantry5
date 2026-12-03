@@ -15,20 +15,40 @@ final class AdminColourContrastTest extends TestCase
 {
     private const COMMON = 'platforms/common/css-compiled/g-admin.css';
 
-    /**
-     * @return iterable<string, array{string}>
-     */
-    public static function commonStylesheets(): iterable
+    private const JOOMLA = 'platforms/joomla/com_genesis/admin/css-compiled/joomla-g-admin.css';
+
+    /** Colour mode the colour tokens (var(--g-admin-*)) are resolved in, see setUp(). */
+    private static string $mode = 'light';
+
+    /** Stylesheets the tokens are read from (null: the stylesheet of the selectors). */
+    private static ?string $tokenCss = null;
+
+    protected function setUp(): void
     {
-        yield 'common' => [self::COMMON];
-        yield 'phpBB copy' => ['platforms/phpbb/genesis/admin/common/css-compiled/g-admin.css'];
+        self::$mode = 'light';
+        self::$tokenCss = null;
     }
 
     /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function commonStylesheets(): iterable
+    {
+        foreach (['light', 'dark'] as $mode) {
+            yield "common, {$mode}" => [self::COMMON, $mode];
+            yield "phpBB copy, {$mode}" => ['platforms/phpbb/genesis/admin/common/css-compiled/g-admin.css', $mode];
+        }
+    }
+
+    /**
+     * The same pairs in both colour modes: the stylesheets use colour tokens, so one test checks the light
+     * values and the dark values (data-bs-theme="dark", Joomla's dark appearance).
+     *
      * @dataProvider commonStylesheets
      */
-    public function testTheCommonAdministrationColours(string $file): void
+    public function testTheCommonAdministrationColours(string $file, string $mode): void
     {
+        self::$mode = $mode;
         $css = self::css($file);
         $c = '[data-genesis-container]';
 
@@ -74,7 +94,7 @@ final class AdminColourContrastTest extends TestCase
         $item = '.g-selectize-control.g-multi .g-selectize-input > div';
         self::assertContrast(self::value($css, $item, 'color'), self::value($css, $item, 'background'), 'Selected items');
         self::assertContrast('#fff', self::value($css, "{$c} #configurations .outline-is-default:after", 'background'), 'Default outline badge');
-        self::assertContrast(self::value($css, "{$c} #configurations h4 > *.float-end", 'color'), '#fff', 'Outline card hint');
+        self::assertContrast(self::value($css, "{$c} #configurations h4 > *.float-end", 'color'), self::token($css, 'surface'), 'Outline card hint');
         // The colour picker shows black or white text (colorContrast() chooses), never a grey.
         self::assertSame('#000', self::value($css, "{$c} .g-colorpicker input", 'color'));
         self::assertSame('#fff', self::value($css, "{$c} .g-colorpicker.light-text input", 'color'));
@@ -85,13 +105,104 @@ final class AdminColourContrastTest extends TestCase
         self::assertFileEquals(GENESIS_ROOT . '/' . self::COMMON, GENESIS_ROOT . '/platforms/phpbb/genesis/admin/common/css-compiled/g-admin.css');
     }
 
-    public function testJoomlaColours(): void
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function modes(): iterable
     {
-        $css = self::css('platforms/joomla/com_genesis/admin/css-compiled/joomla-g-admin.css');
+        yield 'light' => ['light'];
+        yield 'dark' => ['dark'];
+    }
+
+    /**
+     * @dataProvider modes
+     */
+    public function testJoomlaColours(string $mode): void
+    {
+        self::$mode = $mode;
+        // Joomla loads g-admin.css, then joomla-g-admin.css (which sets the Joomla values of some tokens).
+        self::$tokenCss = self::css(self::COMMON) . self::css(self::JOOMLA);
+        $css = self::css(self::JOOMLA);
         self::assertContrast('#fff', self::value($css, 'body.com_genesis [data-genesis-container] [data-mode-indicator=production]', 'background-color'), 'Header text');
         self::assertContrast(self::value($css, '[data-genesis-container] .button-primary', 'color'), self::value($css, '[data-genesis-container] .button-primary', 'background'), 'Primary buttons');
         $save = 'body.com_genesis [data-genesis-container] #main-header .button-save';
         self::assertContrast(self::value($css, $save, 'color'), self::value($css, $save, 'background'), 'Header Save button');
+        self::assertContrast(self::value($css, '[data-genesis-container] .overview-header .theme-title', 'color'), self::token($css, 'surface'), 'Theme title');
+        $footer = self::value(self::css(self::COMMON), '.com_genesis #footer', 'background-color');
+        self::assertContrast(self::value($css, 'body.com_genesis #footer a', 'color'), $footer, 'Footer links');
+    }
+
+    /**
+     * Text and background tokens used together, in the dark mode (Joomla's dark appearance). Light values
+     * are the historical colours (the selector based tests above check the light pairs).
+     *
+     * @return iterable<string, array{string, string, 2?: float, 3?: string}>
+     */
+    public static function darkTokenPairs(): iterable
+    {
+        $text = ['text', 'text-soft', 'text-secondary', 'text-muted', 'heading', 'link', 'link-hover', 'link-alt', 'danger-text', 'update-text', 'atom-text'];
+        foreach (['surface', 'main-bg', 'surface-muted', 'surface-subtle', 'surface-raised', 'surface-hover'] as $surface) {
+            foreach ($text as $colour) {
+                yield "{$colour} on {$surface}" => [$colour, $surface];
+            }
+        }
+        yield 'text on surface-sunken' => ['text', 'surface-sunken'];
+        yield 'text on surface-strong' => ['text', 'surface-strong'];
+        yield 'text-muted on surface-strong' => ['text-muted', 'surface-strong'];
+        yield 'input text' => ['input-text', 'input-bg'];
+        yield 'input placeholder' => ['input-placeholder', 'input-bg'];
+        yield 'disabled input' => ['input-text', 'input-disabled-bg'];
+        // Non-text contrast of the input border (WCAG 1.4.11).
+        yield 'input border' => ['input-border', 'input-bg', 3.0];
+        yield 'input border on its surface' => ['input-border', 'surface', 3.0];
+        yield 'navigation' => ['navbar-text', 'navbar-bg'];
+        yield 'navigation hover' => ['navbar-hover-text', 'navbar-hover-bg'];
+        yield 'navigation active' => ['navbar-active-text', 'navbar-active-bg'];
+        yield 'footer text' => ['footer-text', 'footer-bg'];
+        yield 'footer link' => ['footer-link', 'footer-bg'];
+        yield 'footer link hover' => ['footer-link-hover', 'footer-bg'];
+        yield 'footer version' => ['footer-version', 'footer-bg'];
+        yield 'layout manager container title' => ['lm-canvas-text', 'lm-canvas'];
+        yield 'layout manager spacer' => ['lm-spacer-text', 'lm-spacer-bg'];
+        yield 'badge' => ['badge-text', 'badge-bg'];
+        yield 'selected item' => ['selected-text', 'selected-bg'];
+        yield 'active option' => ['option-active-text', 'option-active-bg', 4.5, 'surface-raised'];
+        yield 'inherited settings cover' => ['text', 'inherit-overlay', 4.5, 'surface'];
+        yield 'Joomla theme title' => ['brand-text', 'surface'];
+        yield 'Joomla theme title on the main background' => ['brand-text', 'main-bg'];
+    }
+
+    /**
+     * @dataProvider darkTokenPairs
+     */
+    public function testDarkModeTokenContrast(string $foreground, string $background, float $minimum = 4.5, ?string $under = null): void
+    {
+        self::$mode = 'dark';
+        $css = self::css(self::COMMON) . self::css(self::JOOMLA);
+        $bg = self::token($css, $background);
+        if ($under !== null) {
+            $bg = self::flatten($bg, self::token($css, $under));
+        }
+        $ratio = self::contrast(self::flatten(self::token($css, $foreground), $bg), $bg);
+        self::assertGreaterThanOrEqual($minimum, $ratio, "{$foreground} on {$background}");
+    }
+
+    /**
+     * Every token has a light and a dark value, and the dark values are opaque where they are backgrounds
+     * of text (only overlays, shadows and covers are translucent).
+     */
+    public function testEveryTokenHasBothValues(): void
+    {
+        $css = self::css(self::COMMON);
+        $light = self::tokens($css, 'light');
+        $dark = self::tokens($css, 'dark');
+        self::assertGreaterThan(40, count($light));
+        self::assertSame(array_keys($light), array_keys($dark));
+        // The shared stylesheet uses only defined tokens.
+        preg_match_all('/var\(--g-admin-([a-z0-9-]+)\)/', $css, $used);
+        self::assertSame([], array_values(array_diff(array_unique($used[1]), array_keys($light))), 'Undefined tokens');
+        // No leftovers of the class based dark mode it replaces.
+        self::assertStringNotContainsString('genesis-dark-mode', $css . self::css(self::JOOMLA));
     }
 
     /**
@@ -237,13 +348,89 @@ final class AdminColourContrastTest extends TestCase
 
             $found = strtolower(trim($value[1]));
             if (!$exact) {
-                return $found;
+                return self::resolve($css, $found);
             }
         }
         if ($found !== null) {
-            return $found;
+            return self::resolve($css, $found);
         }
         self::fail("No {$property} for {$selector}");
+    }
+
+    /** A colour token (var(--g-admin-*)) resolved to its value in the current mode. */
+    private static function resolve(string $css, string $value): string
+    {
+        if (preg_match('/^var\(--g-admin-([a-z0-9-]+)\)$/', $value, $m)) {
+            return self::token($css, $m[1]);
+        }
+
+        return $value;
+    }
+
+    /**
+     * The value of a token in the current mode: the last definition in the rules of the mode
+     * (`:root, [data-bs-theme=light]` or `[data-bs-theme=dark]`, see _color-modes.scss).
+     */
+    private static function token(string $css, string $name): string
+    {
+        $tokens = self::tokens(self::$tokenCss ?? $css, self::$mode);
+        self::assertArrayHasKey($name, $tokens, "Colour token --g-admin-{$name} ({$name})");
+
+        return $tokens[$name];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private static function tokens(string $css, string $mode): array
+    {
+        $selectors = $mode === 'dark' ? ['[data-bs-theme=dark]'] : [':root', '[data-bs-theme=light]'];
+        preg_match_all('/([^{}]+)\{([^{}]*)\}/', $css, $rules, PREG_SET_ORDER);
+        $tokens = [];
+        foreach ($rules as $rule) {
+            if (array_map(static fn ($s) => trim((string) preg_replace('/\s+/', ' ', $s)), explode(',', $rule[1])) !== $selectors) {
+                continue;
+            }
+            preg_match_all('/--g-admin-([a-z0-9-]+)\s*:\s*([^;]+)/', $rule[2], $values, PREG_SET_ORDER);
+            foreach ($values as $value) {
+                $tokens[$value[1]] = strtolower(trim($value[2]));
+            }
+        }
+
+        return $tokens;
+    }
+
+    /** A translucent colour (rgba) over a solid background, as rendered. */
+    private static function flatten(string $colour, string $background): string
+    {
+        if (!preg_match('/^rgba\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)\)$/', $colour, $m)) {
+            return $colour;
+        }
+        $under = self::rgb($background);
+        $alpha = (float) $m[4];
+        $mixed = [];
+        foreach ([1, 2, 3] as $i) {
+            $mixed[] = round((float) $m[$i] * $alpha + $under[$i - 1] * (1 - $alpha));
+        }
+
+        return 'rgb(' . implode(', ', $mixed) . ')';
+    }
+
+    /**
+     * @return array{float, float, float}
+     */
+    private static function rgb(string $colour): array
+    {
+        if (preg_match('/^rgba?\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)/', $colour, $m)) {
+            return [(float) $m[1], (float) $m[2], (float) $m[3]];
+        }
+        $hex = ltrim($colour, '#');
+        self::assertMatchesRegularExpression('/^([0-9a-f]{3}|[0-9a-f]{6})$/', $hex, "A solid colour: {$colour}");
+        if (strlen($hex) === 3) {
+            $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+        }
+
+        return array_map(static fn (string $pair): float => (float) hexdec($pair), str_split($hex, 2));
     }
 
     private static function assertContrast(string $foreground, string $background, string $what): void
@@ -297,16 +484,7 @@ final class AdminColourContrastTest extends TestCase
 
     private static function luminance(string $colour): float
     {
-        if (preg_match('/^rgba?\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)/', $colour, $m)) {
-            $rgb = [(float) $m[1], (float) $m[2], (float) $m[3]];
-        } else {
-            $hex = ltrim($colour, '#');
-            self::assertMatchesRegularExpression('/^([0-9a-f]{3}|[0-9a-f]{6})$/', $hex, "A solid colour: {$colour}");
-            if (strlen($hex) === 3) {
-                $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
-            }
-            $rgb = array_map('hexdec', str_split($hex, 2));
-        }
+        $rgb = self::rgb($colour);
         $linear = array_map(static function ($channel): float {
             $channel /= 255;
 

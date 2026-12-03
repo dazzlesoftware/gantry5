@@ -22,10 +22,10 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 330,
+    "totalFiles": 329,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 304,
+      "first_party_source": 303,
       "generated_bundle": 4,
       "platform_owned_integration": 3,
       "third_party_vendored": 14
@@ -34,12 +34,12 @@
       "administration": 91,
       "build": 7,
       "frontend_core": 5,
-      "platform_integration": 4,
+      "platform_integration": 3,
       "recovered_theme": 33,
       "shared_browser_asset": 84,
       "test": 106
     },
-    "activeReferencedFiles": 236,
+    "activeReferencedFiles": 235,
     "unreferencedFiles": 94,
     "commonjsFiles": 10,
     "esModuleFiles": 204,
@@ -5895,9 +5895,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 23128,
-      "lines": 561,
-      "sha256": "130254219f89f1704f0a74ba7370726261c99c211b8a16922f3ab7234f168677",
+      "bytes": 21270,
+      "lines": 524,
+      "sha256": "e785da1fb40737c2d8ddc6bc7a62315e7a997b8ed0504e3b754bcbf1d25bf843",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5917,11 +5917,10 @@
         ],
         "dataAttributes": [
           "ajax-action",
-          "g-admin-theme",
+          "bs-theme",
           "g-close",
           "g-extras",
           "g-popover",
-          "genesis-container",
           "genesis-position",
           "lm-preset",
           "lm-root",
@@ -5931,9 +5930,7 @@
           "title-edit",
           "title-editable"
         ],
-        "storageKeys": [
-          "genesis-admin-color-mode"
-        ]
+        "storageKeys": []
       }
     },
     {
@@ -7876,9 +7873,9 @@
         "tests/js/admin/utils/ajaxify-links.test.js",
         "tests/php83/AdministrationDomFacadeRemovalTest.php"
       ],
-      "bytes": 91282,
-      "lines": 2544,
-      "sha256": "bf0b2b349ba8123775caada76b3eae9a1ed397ba37416ece0fc711e954800c9c",
+      "bytes": 91387,
+      "lines": 2546,
+      "sha256": "7cbda2876e5b1f8edfc1f03a81fab1f64d9af5c0c8cc6f3151e48c1201f8a3ab",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -7917,9 +7914,9 @@
         "tests/js/admin/ui/toastr.test.js",
         "tests/js/admin/ui/togglers.test.js"
       ],
-      "bytes": 11063,
-      "lines": 303,
-      "sha256": "1b1c0697b3a51ae3b49e4a7382544dbe773396a2c6fd53ce5bbe61bfe329a477",
+      "bytes": 11162,
+      "lines": 305,
+      "sha256": "5e7fa2f5035cb3338fa4a934b1b6613f7b1cf0899b0614614e24c6cd12a44802",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -9044,7 +9041,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 23,
+      "activeReferenceCount": 24,
       "consumers": [
         "platforms/common/application/lm/blocks/base.js",
         "platforms/common/application/lm/blocks/container.js",
@@ -9066,6 +9063,7 @@
         "platforms/common/application/particles/instancepicker/index.js",
         "platforms/common/application/particles/keyvalue/index.js",
         "platforms/common/application/positions/index.js",
+        "platforms/common/application/ui/toastr.js",
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/js/admin/utils/translate.test.js"
@@ -9189,9 +9187,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 650339,
-      "lines": 15918,
-      "sha256": "9b9b2e23eb31ec41ada1d0dd17b4f6753adb6dd20490f3e21c5d6a37a4a99b75",
+      "bytes": 648541,
+      "lines": 15873,
+      "sha256": "03efc30d81894c469b448858f0d334f3662308294eaedba4732ffaee283d8923",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -9250,7 +9248,6 @@
           "folder",
           "font",
           "font-categories",
-          "g-admin-theme",
           "g-assignments-check",
           "g-assignments-group",
           "g-assignments-parent",
@@ -9425,9 +9422,7 @@
           "variant",
           "variants"
         ],
-        "storageKeys": [
-          "genesis-admin-color-mode"
-        ]
+        "storageKeys": []
       }
     },
     {
@@ -9456,36 +9451,6 @@
         "globals": [],
         "customEvents": [],
         "dataAttributes": [],
-        "storageKeys": []
-      }
-    },
-    {
-      "path": "platforms/joomla/com_genesis/admin/js/dark-mode.js",
-      "area": "platform_integration",
-      "classification": "first_party_source",
-      "owner": "Genesis",
-      "generatedFrom": null,
-      "entryPoint": false,
-      "activeReferenceCount": 1,
-      "consumers": [
-        "platforms/joomla/com_genesis/admin/templates/partials/page.html.twig"
-      ],
-      "bytes": 3174,
-      "lines": 75,
-      "sha256": "d27ae3cb50496ab61494e55dff4be7cebb0d1d9b0dcb14349883b22cbdb0090c",
-      "signals": {
-        "commonjs": false,
-        "esModule": false,
-        "var": false,
-        "prototype": false,
-        "legacyBrowserApi": false,
-        "inlineCodeGeneration": false,
-        "globals": [],
-        "customEvents": [],
-        "dataAttributes": [
-          "bs-theme",
-          "color-scheme"
-        ],
         "storageKeys": []
       }
     },
@@ -9528,9 +9493,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 650339,
-      "lines": 15918,
-      "sha256": "9b9b2e23eb31ec41ada1d0dd17b4f6753adb6dd20490f3e21c5d6a37a4a99b75",
+      "bytes": 648541,
+      "lines": 15873,
+      "sha256": "03efc30d81894c469b448858f0d334f3662308294eaedba4732ffaee283d8923",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -9589,7 +9554,6 @@
           "folder",
           "font",
           "font-categories",
-          "g-admin-theme",
           "g-assignments-check",
           "g-assignments-group",
           "g-assignments-parent",
@@ -9764,9 +9728,7 @@
           "variant",
           "variants"
         ],
-        "storageKeys": [
-          "genesis-admin-color-mode"
-        ]
+        "storageKeys": []
       }
     },
     {
@@ -10776,9 +10738,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 3881,
-      "lines": 78,
-      "sha256": "5f19a2966372cac2d93c1611778e99519f12064d21f3eedb0cfe4721be0b8aee",
+      "bytes": 2401,
+      "lines": 54,
+      "sha256": "6f50ff04fa952417e8edeabe0fc695e5a2d9165f654714e4da2c8d13b2afb449",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -10789,18 +10751,14 @@
         "globals": [
           "GenesisTranslate"
         ],
-        "customEvents": [
-          "change"
-        ],
+        "customEvents": [],
         "dataAttributes": [
-          "g-admin-theme",
+          "bs-theme",
           "g-extras",
           "genesis-container",
           "save"
         ],
-        "storageKeys": [
-          "genesis-admin-color-mode"
-        ]
+        "storageKeys": []
       }
     },
     {
@@ -10846,9 +10804,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 33146,
-      "lines": 607,
-      "sha256": "fb097510fab22e28c0cc3c9a1014002d659e97d0ca7a892bc65ac4f3aea4a75f",
+      "bytes": 31471,
+      "lines": 579,
+      "sha256": "2543c0fa18ddcc0b70156e59adffc65847aa3e07a7de55e78e0709a5cd59759e",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -10865,13 +10823,11 @@
           "ajax-action",
           "ajax-action-indicator",
           "ajax-action-method",
-          "g-admin-theme",
           "g-close",
           "g-extras",
           "g-popover",
           "g-popover-style",
           "g-popover-width",
-          "genesis-container",
           "genesis-position",
           "mm-id",
           "override-target",
@@ -10884,9 +10840,7 @@
           "title-edit",
           "title-editable"
         ],
-        "storageKeys": [
-          "genesis-admin-color-mode"
-        ]
+        "storageKeys": []
       }
     },
     {

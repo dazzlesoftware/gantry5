@@ -41,7 +41,7 @@ Caveats found while reading the tests:
 | Styles | 10 | 5 | 5 | 0 | 0 | 0 |
 | Twig | 44 | 25 | 6 | 13 | 0 | 0 |
 | Streams | 14 | 0 | 14 | 0 | 0 | 0 |
-| Admin | 36 | 2 | 31 | 2 | 1 | 0 |
+| Admin | 36 | 1 | 31 | 2 | 2 | 0 |
 | Admin field | 71 | 28 | 43 | 0 | 0 | 0 |
 | Admin JS | 11 | 0 | 11 | 0 | 0 | 0 |
 | Frontend JS | 3 | 0 | 2 | 1 | 0 | 0 |
@@ -54,7 +54,7 @@ Caveats found while reading the tests:
 | CLI | 1 | 0 | 1 | 0 | 0 | 0 |
 | Build/Packaging | 10 | 3 | 7 | 0 | 0 | 0 |
 | Theme | 50 | 0 | 1 | 49 | 0 | 0 |
-| **Total** | **446** | **69** | **223** | **141** | **13** | **0** |
+| **Total** | **446** | **68** | **223** | **141** | **14** | **0** |
 
 ## Core
 
@@ -210,7 +210,7 @@ Caveats found while reading the tests:
 | --- | --- | --- | --- | --- | --- | --- |
 | `ADM-ADMIN-theme` | Admin | J/WP/G/phpBB | integration/Admin/AdminChromeTest::testPagesWithoutAnOutlineUseTheDefaultOutlineSettings<br>integration/SharedClassesLoadTest::testClassLoads | **renders** | Admin\Particles categorisation and ThemeList untested | - |
 | `ADM-CHROME` | Admin | J/WP/G/phpBB | integration/Admin/AdminChromeTest::testPagesWithoutAnOutlineUseTheDefaultOutlineSettings<br>integration/Admin/AdminChromeTest::testOutlinePagesUseTheirOutlineSettings<br>php83/PhpbbAdminMirrorTest::testSharedAdministrationFilesAreIdentical | **renders** | Only base.html.twig rendered on the test platform; Joomla/WP/Grav/phpBB page.html.twig chrome never rendered | tests/e2e Playwright (in progress: package.json only) |
-| `ADM-DARKMODE` | Admin | J/WP/G/phpBB | - | **none** | Untested | tests/e2e Playwright (in progress: package.json only) |
+| `ADM-COLOR-MODES` | Admin | J/WP/G/phpBB | integration/Admin/AdminColourContrastTest (light and dark tokens, WCAG AA pairs)<br>js/admin/main-boot.test.js (no Genesis colour mode of its own)<br>e2e/specs/admin-color-modes.spec.ts (Joomla light and dark: axe and screenshots of every major screen, live switch) | **behaviour** | Grav 2 Admin2 has a colour mode that Genesis (/admin/genesis) does not follow yet | - |
 | `ADM-JSON-atoms` | Admin | J/WP/G/phpBB | integration/SharedClassesLoadTest::testClassLoads<br>php83/PhpSyntaxTest::testEveryPhpFileCompiles | **source-check** | No controller or template render test | tests/e2e Playwright (in progress: package.json only) |
 | `ADM-JSON-changelog` | Admin | J/WP/G/phpBB | integration/SharedClassesLoadTest::testClassLoads<br>php83/PhpSyntaxTest::testEveryPhpFileCompiles | **source-check** | No controller or template render test | tests/e2e Playwright (in progress: package.json only) |
 | `ADM-JSON-confirmdeletion` | Admin | J/WP/G/phpBB | integration/SharedClassesLoadTest::testClassLoads<br>php83/PhpSyntaxTest::testEveryPhpFileCompiles | **source-check** | No controller or template render test | tests/e2e Playwright (in progress: package.json only) |

@@ -228,7 +228,7 @@ WordPress `admin.php?page=layout-manager&view=<route>` + `wp_ajax_genesis`, Grav
 | --- | --- | --- | --- |
 | `ADM-ADMIN-theme` | J/WP/G/phpBB | Admin theme (Twig env for admin), theme list, particle list/categories for picker, styles blueprints | src/classes/Genesis/Admin/{Theme,ThemeList,Page,Particles,Styles}.php |
 | `ADM-CHROME` | J/WP/G/phpBB | Admin page chrome: navigation, outline selector, icon fonts, js translations, update notices | platforms/common/templates/partials/{base,layout,header,navigation,configuration-selector,outlines-list,updates,php_unsupported,js-translations,genesis-details}.html.twig; platform partials/page.html.twig |
-| `ADM-DARKMODE` | J/WP/G/phpBB | Admin dark mode toggle (via platform adapter) | platforms/joomla/com_genesis/admin/js/dark-mode.js, platforms/common/scss/admin/_dark-mode.scss |
+| `ADM-COLOR-MODES` | J (light/dark), WP/G/phpBB (light) | Admin colour modes: semantic colour tokens (`--g-admin-*`) with light and dark values; dark follows the host administration (`data-bs-theme="dark"`, Joomla Atum), no Genesis switch | platforms/common/scss/admin/_color-modes.scss, platforms/joomla/com_genesis/admin/scss/joomla-admin/_color-modes.scss |
 | `ADM-JSON-atoms` | J/WP/G/phpBB | Atom picker/settings JSON | src/classes/Genesis/Admin/Controller/Json/Atoms.php; platforms/common/templates/modals/atom.html.twig |
 | `ADM-JSON-changelog` | J/WP/G/phpBB | Changelog popup | src/classes/Genesis/Admin/Controller/Json/Changelog.php; platforms/common/templates/ajax/changelog.html.twig |
 | `ADM-JSON-confirmdeletion` | J/WP/G/phpBB | Confirm outline deletion | src/classes/Genesis/Admin/Controller/Json/Confirmdeletion.php; platforms/common/templates/ajax/confirm-deletion.html.twig |

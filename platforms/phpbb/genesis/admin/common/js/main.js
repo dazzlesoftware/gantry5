@@ -2873,10 +2873,10 @@
       this.$control.toggleClass("g-has-options", !size(this.options.Options));
       this.$control.toggleClass("g-has-items", this.items.length > 0);
       if (this.isOpen) {
-        this.$wrapper.attribute("aria-owns", this.rand).attribute("aria-activedescendant", slugify(this.rand + "-" + this.getValue())).attribute("aria-expanded", true);
+        this.$wrapper.attribute("aria-owns", this.rand).attribute("aria-controls", this.rand).attribute("aria-activedescendant", slugify(this.rand + "-" + this.getValue())).attribute("aria-expanded", true);
         this.$dropdown_content.attribute("aria-expanded", true).attribute("aria-hidden", false);
       } else {
-        this.$wrapper.attribute("aria-owns", null).attribute("aria-activedescendant", null).attribute("aria-expanded", false);
+        this.$wrapper.attribute("aria-owns", null).attribute("aria-controls", null).attribute("aria-activedescendant", null).attribute("aria-expanded", false);
         this.$dropdown_content.attribute("aria-expanded", false).attribute("aria-hidden", true);
       }
       this.$control_input.selectizeGrow = !isFull && !isLocked;
@@ -3746,6 +3746,12 @@
   var modal = new Modal();
   var modal_default = modal;
 
+  // platforms/common/application/utils/translate.js
+  var translate_default = (key, replacement = "") => {
+    const translate21 = window.GenesisTranslate || window.GenesisT || ((value) => value);
+    return String(translate21(key)).split("%s").join(replacement);
+  };
+
   // platforms/common/application/ui/toastr.js
   var merge2 = function(target) {
     target = target || {};
@@ -3871,7 +3877,7 @@
       }
       this.id++;
       this.previousNotice = options.message;
-      let container = this.getContainer(options, true), element = createElement2("div"), title = createElement2("div"), message = createElement2("div"), icon = createElement2("i", "fa"), progress = createElement2("div", "g-notifications-progress"), close = createElement2("a", "fa fa-close", { href: "#" });
+      let container = this.getContainer(options, true), element = createElement2("div"), title = createElement2("div"), message = createElement2("div"), icon = createElement2("i", "fa"), progress = createElement2("div", "g-notifications-progress"), close = createElement2("a", "fa fa-close", { href: "#", "aria-label": translate_default("GENESIS_PLATFORM_CLOSE") });
       if (!container) {
         return null;
       }
@@ -4416,12 +4422,6 @@
       id = randomId();
     } while (existing.has("".concat(key, "-").concat(id)));
     return "".concat(key, "-").concat(id);
-  };
-
-  // platforms/common/application/utils/translate.js
-  var translate_default = (key, replacement = "") => {
-    const translate21 = window.GenesisTranslate || window.GenesisT || ((value) => value);
-    return String(translate21(key)).split("%s").join(replacement);
   };
 
   // platforms/common/application/utils/get-outline.js
@@ -15575,51 +15575,6 @@
   };
   ready18(function() {
     let body = dom26("body"), sentence = translate20("GENESIS_PLATFORM_JS_SAVE_SUCCESS");
-    let adminThemeToggle = document.querySelector("[data-g-admin-theme]");
-    let applyAdminTheme = function(mode) {
-      let dark = mode === "dark", container = document.querySelector("[data-genesis-container]");
-      if (container) {
-        container.classList.toggle("genesis-dark-mode", dark);
-      }
-      document.body.classList.toggle("genesis-dark-mode", dark);
-      document.documentElement.style.colorScheme = dark ? "dark" : "light";
-      document.querySelectorAll("[data-g-admin-theme]").forEach(function(toggle2) {
-        let checkbox = toggle2.querySelector(".enabler"), input = toggle2.querySelector('[name="admin_color_mode"]'), icon = toggle2.querySelector(".fa");
-        if (checkbox) {
-          checkbox.setAttribute("aria-checked", dark ? "true" : "false");
-        }
-        if (input) {
-          input.value = dark ? "1" : "0";
-        }
-        if (icon) {
-          icon.classList.toggle("fa-moon", !dark);
-          icon.classList.toggle("fa-sun", dark);
-        }
-      });
-    };
-    if (adminThemeToggle) {
-      let adminTheme = "light";
-      try {
-        adminTheme = window.localStorage.getItem("genesis-admin-color-mode") || "light";
-      } catch (error) {
-      }
-      applyAdminTheme(adminTheme);
-    }
-    body.delegate("change", '[data-g-admin-theme] [name="admin_color_mode"]', function(event, element) {
-      let input = element[0] || element, mode = input.value === "1" ? "dark" : "light";
-      try {
-        window.localStorage.setItem("genesis-admin-color-mode", mode);
-      } catch (error) {
-      }
-      applyAdminTheme(mode);
-    });
-    body.delegate("click", "[data-g-extras]", function() {
-      if (!adminThemeToggle) return;
-      setTimeout(function() {
-        let container = document.querySelector("[data-genesis-container]");
-        applyAdminTheme(container && container.classList.contains("genesis-dark-mode") ? "dark" : "light");
-      }, 0);
-    });
     body.delegate("click", "[data-g-close]", function(event, element) {
       if (event && event.preventDefault) {
         event.preventDefault();
