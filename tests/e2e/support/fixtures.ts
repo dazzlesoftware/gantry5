@@ -73,6 +73,13 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
       let builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']);
       if (options.include) builder = builder.include(options.include);
       for (const selector of options.exclude ?? []) builder = builder.exclude(selector);
+      // Scan the page as it is shown: the Genesis admin content fades in (fadeIn, about 450ms), and
+      // axe measures the colours of a running fade blended with what is behind them.
+      await page.waitForFunction(
+        () => document.getAnimations().every((animation) => animation.playState !== 'running' || animation.effect?.getComputedTiming().iterations === Infinity),
+        undefined,
+        { timeout: 10_000 },
+      );
       const results = await builder.analyze();
       const { remaining, baselined } = applyBaseline(platform.name, area, results.violations);
       await testInfo.attach(`axe-${area}.json`, {

@@ -20,30 +20,6 @@ export interface BaselineEntry {
 // Initial baseline recorded on 2026-12-01 from the first full run (27 projects; scans of the home page,
 // one content page and the Genesis admin layout manager). None of these comes from the test environments.
 export const A11Y_BASELINE: BaselineEntry[] = [
-  // The Genesis admin colours were darkened to 4.5:1 (every node of the last Joomla scan is fixed); these
-  // two stay until a run confirms that the Grav and WordPress administration styles around the layout
-  // manager do not lower the contrast again.
-  {
-    platform: ['grav', 'grav2'],
-    area: 'admin',
-    rule: 'color-contrast',
-    targets: [/.*/],
-    reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin until verified on Grav",
-  },
-  {
-    platform: 'wordpress',
-    area: 'admin',
-    rule: 'color-contrast',
-    targets: [/.*/],
-    reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin until verified on WordPress",
-  },
-  {
-    platform: 'phpbb',
-    area: 'admin',
-    rule: 'color-contrast',
-    targets: [/.*/],
-    reason: "Genesis admin colour scheme (navigation, buttons, hints): many nodes, baselined rule-wide for the admin",
-  },
   // phpBB 3.3 (recorded 2026-12-02): the navigation bars of phpBB's prosilver templates, which Argon's phpBB
   // style keeps unchanged (themes/argon/phpbb/template/navbar_header.html and navbar_footer.html are
   // prosilver 3.3's): <ul role="menubar"> whose <li> are neither menu items nor list items.
