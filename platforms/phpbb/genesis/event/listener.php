@@ -212,7 +212,7 @@ class listener implements EventSubscriberInterface
             \define('GENESIS_PHPBB_EXT_PATH', $extPath);
         }
 
-        require_once $extPath . 'vendor/autoload.php';
+        require_once $extPath . 'autoload.php';
         require_once $extPath . 'src/Loader.php';
 
         \Genesis\Loader::setup();
