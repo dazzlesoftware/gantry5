@@ -79,9 +79,10 @@
 
     // invalid fields
     input:invalid, textarea:invalid, select:invalid, .invalid-field {
-        color: $red;
+        // $red (#ed5565) was 3.5:1 on white: the danger text colour of the colour mode.
+        color: var(--g-admin-danger-text);
         text-decoration: underline;
-        border-bottom: 1px dotted $red;
+        border-bottom: 1px dotted var(--g-admin-danger-text);
     }
 
     .theme-title > * {

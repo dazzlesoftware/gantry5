@@ -38,9 +38,9 @@ $g-admin-color-tokens: (
     'text-disabled':        (#ccc, #66737f),
     'heading':              ($core-text, #eef2f6),
     // Accent used as text or as a thin line on surfaces
-    'link':                 ($core-accent, #6cc9b0),
+    'link':                 (darken($core-accent, 5%), #6cc9b0), // 5.2:1 on the main background (#f0f0f0)
     'link-hover':           (darken($core-accent, 20%), #93dcc8),
-    'link-alt':             ($tertiary-accent, #72c3e4),
+    'link-alt':             (darken($tertiary-accent, 6%), #72c3e4), // 4.5:1 or more on #f0f0f0
     // Borders
     'border':               ($medium-gray, #3b4855),
     'border-subtle':        ($light-gray, #2c3742),

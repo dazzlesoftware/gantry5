@@ -13825,9 +13825,9 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
   --g-admin-text-faint: #aaa;
   --g-admin-text-disabled: #ccc;
   --g-admin-heading: #111;
-  --g-admin-link: #377E6D;
+  --g-admin-link: rgb(47.2513812155, 108.2486187845, 93.6436464088);
   --g-admin-link-hover: rgb(24.0055248619, 54.9944751381, 47.5745856354);
-  --g-admin-link-alt: #237EA0;
+  --g-admin-link-alt: rgb(29.5076923077, 106.2276923077, 134.8923076923);
   --g-admin-border: #ddd;
   --g-admin-border-subtle: #eee;
   --g-admin-border-strong: #ccc;
@@ -15837,9 +15837,9 @@ body.g-prime {
   display: none;
 }
 [data-genesis-container] input:invalid, [data-genesis-container] textarea:invalid, [data-genesis-container] select:invalid, [data-genesis-container] .invalid-field {
-  color: #ed5565;
+  color: var(--g-admin-danger-text);
   text-decoration: underline;
-  border-bottom: 1px dotted #ed5565;
+  border-bottom: 1px dotted var(--g-admin-danger-text);
 }
 [data-genesis-container] .theme-title > * {
   display: inline-block;
