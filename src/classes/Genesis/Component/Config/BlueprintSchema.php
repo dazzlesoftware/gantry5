@@ -113,18 +113,14 @@ class BlueprintSchema extends BlueprintSchemaBase
     /**
      * Validate data against blueprints.
      *
+     * Values without a field in the blueprints are not validated (and kept by filter()).
+     *
      * @param  array $data
-     * @throws \RuntimeException
+     * @throws ValidationException
      */
     public function validate(array $data): void
     {
-        try {
-            $messages = $this->validateArray($data, $this->nested);
-
-        } catch (\RuntimeException $e) {
-            $exception = new ValidationException($e->getMessage(), $e->getCode(), $e);
-            throw $exception->setMessages();
-        }
+        $messages = $this->validateArray($data, $this->nested);
 
         if (!empty($messages)) {
             $exception = new ValidationException();
@@ -147,7 +143,6 @@ class BlueprintSchema extends BlueprintSchemaBase
      * @param array $data
      * @param array $rules
      * @returns array
-     * @throws \RuntimeException
      * @internal
      */
     protected function validateArray(array $data, array $rules): array
@@ -164,9 +159,6 @@ class BlueprintSchema extends BlueprintSchemaBase
             } elseif (is_array($field) && is_array($val)) {
                 // Array has been defined in blueprints.
                 $messages += $this->validateArray($field, $val);
-            } elseif (isset($rules['validation']) && $rules['validation'] === 'strict') {
-                // Undefined/extra item.
-                throw new \RuntimeException(sprintf('%s is not defined in blueprints', $key));
             }
         }
 
@@ -192,8 +184,6 @@ class BlueprintSchema extends BlueprintSchemaBase
             } elseif (is_array($field) && is_array($val)) {
                 // Array has been defined in blueprints.
                 $field = $this->filterArray($field, $val);
-            } elseif (isset($rules['validation']) && $rules['validation'] === 'strict') {
-                $field = null;
             }
 
             if (isset($field) && (!is_array($field) || !empty($field))) {

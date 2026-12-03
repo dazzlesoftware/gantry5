@@ -313,14 +313,6 @@ class HtmlDocument
      */
     public static function escape(string $string, string $strategy = 'html'): string
     {
-        if (!is_string($string)) {
-            if (is_object($string) && method_exists($string, '__toString')) {
-                $string = (string) $string;
-            } elseif (\in_array($strategy, ['html', 'js', 'css', 'html_attr', 'url'])) {
-                return '';
-            }
-        }
-
         switch ($strategy) {
             case 'html':
                 return htmlspecialchars($string, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

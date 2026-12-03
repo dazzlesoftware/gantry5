@@ -79,8 +79,6 @@ class TwigCacheFilesystem implements CacheInterface
                 // Compile cached file into bytecode cache
                 if (\function_exists('opcache_invalidate') && filter_var(ini_get('opcache.enable'), FILTER_VALIDATE_BOOLEAN)) {
                     @opcache_invalidate($key, true);
-                } elseif (\function_exists('apc_compile_file')) {
-                    apc_compile_file($key);
                 }
             }
 

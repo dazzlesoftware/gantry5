@@ -74,8 +74,9 @@ class Validator
             }
         }
 
-        if ($messages || $exception) {
-            throw new \RuntimeException(static::message($messages, $exception, $context), 400, $exception);
+        // BlueprintSchema::validate() throws only with field messages.
+        if ($messages) {
+            throw new \RuntimeException(static::message($messages, $context), 400, $exception);
         }
     }
 
@@ -172,21 +173,16 @@ class Validator
 
     /**
      * @param array $fieldMessages field name => list of messages
-     * @param ValidationException|null $e
      * @param string $context
      * @return string
      */
-    protected static function message(array $fieldMessages, ?ValidationException $e, string $context): string
+    protected static function message(array $fieldMessages, string $context): string
     {
         $messages = [];
         foreach ($fieldMessages as $list) {
             foreach ((array) $list as $message) {
                 $messages[] = (string) $message;
             }
-        }
-        if (!$messages && $e) {
-            // Errors without field messages (e.g. a strict blueprint with an undefined key).
-            $messages[] = \trim(\str_replace('Form validation failed:', '', $e->getMessage()));
         }
 
         $prefix = $context !== '' ? "Invalid settings for {$context}" : 'Invalid settings';
