@@ -101,14 +101,15 @@ export class Diagnostics {
   }
 
   /** Problems a test causes on purpose (expectProblem()); each must occur at least once. */
-  readonly expected: { pattern: RegExp; reason: string; seen: number }[] = [];
+  readonly expected: { pattern: RegExp; reason: string; seen: number; required: boolean }[] = [];
 
   /**
    * Declares a problem the test causes on purpose (e.g. an error answer it checks): matching problems
-   * are not failures, but the test fails if none occurs (fixtures.ts).
+   * are not failures, but the test fails if none occurs (fixtures.ts), unless it is not required
+   * (problems that only some browsers report, such as their console message about the answer).
    */
-  expectProblem(pattern: RegExp, reason: string): void {
-    this.expected.push({ pattern, reason, seen: 0 });
+  expectProblem(pattern: RegExp, reason: string, required = true): void {
+    this.expected.push({ pattern, reason, seen: 0, required });
   }
 
   private add(kind: Problem['kind'], message: string): void {

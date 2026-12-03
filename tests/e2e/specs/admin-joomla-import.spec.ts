@@ -109,7 +109,7 @@ test.describe('@mutating Joomla import of menus, assignments and SQL', () => {
   test('menus, assignments and SQL of an archive; repeated import; refused SQL; missing token', async ({ page, platform, diagnostics }, testInfo) => {
     // The import of the archive with refused SQL answers 400 (checked below).
     diagnostics.expectProblem(/^POST \S+option=com_genesis&view=import\S* -> HTTP 400$/, 'refused SQL answers 400');
-    diagnostics.expectProblem(/status of 400 \(Bad Request\) \(\S+option=com_genesis&view=import/, 'the browser logs the 400 answer');
+    diagnostics.expectProblem(/status of 400 \(Bad Request\) \(\S+option=com_genesis&view=import/, 'the browser logs the 400 answer (Chromium, WebKit)', false);
     // The site's export.
     await openOutlines(page, platform);
     const before = await outlineCards(page);
@@ -128,7 +128,7 @@ test.describe('@mutating Joomla import of menus, assignments and SQL', () => {
     expect(assigned.length, 'an exported style has assignments').toBeGreaterThan(0);
     const outline = assigned[0];
     const exportedAssignments = entries.get(`outlines/${outline}/assignments.yaml`)!.toString('utf8');
-    expect(exportedAssignments, 'assignments by menu, path and language').toMatch(/menutype: mainmenu[\s\S]*path: home/);
+    expect(exportedAssignments, 'assignments by menu, path and language').toMatch(/id: \d+\s+menutype: mainmenu\s+path: [a-z0-9-]+\s+alias: [a-z0-9-]+\s+language: '\*'/);
 
     const item = (id: number, menutype: string, parent: number, title: string, alias: string, path: string, type: string, link: string, component = '', params: Record<string, string> = {}) =>
       ({ id, menutype, parent, title, alias, path, type, link, component, language: '*', published: 1, access: 1, browserNav: 0, home: 0, img: '', note: '', params });
