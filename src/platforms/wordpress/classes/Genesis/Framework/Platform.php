@@ -47,7 +47,7 @@ class Platform extends BasePlatform
     /** @var string */
     protected string $name = 'wordpress';
     /** @var array */
-    protected array $features = ['widgets' => true, 'fontawesome' => false, 'admin_color_mode' => true, 'outline_export' => true, 'outline_import' => true];
+    protected array $features = ['widgets' => true, 'fontawesome' => false, 'outline_export' => true, 'outline_import' => true];
     /** @var string */
     protected string $file = 'genesis/genesis.php';
 
