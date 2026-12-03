@@ -80,7 +80,7 @@ class Theme extends AbstractTheme
         $locator = $genesis['locator'];
 
         $enginePaths = $patform->getEnginePaths('genesis-core')[''];
-        if (strpos($this->path, '://') !== false) {
+        if (\strpos($this->path, '://') !== false) {
             $relpath = $this->path;
         } else {
             $relpath = Folder::getRelativePath($this->path);
@@ -144,7 +144,7 @@ class Theme extends AbstractTheme
         // physical path explicitly because the admin stream starts empty and may
         // not yet expose paths when Twig is initialized during error handling.
         $platformTemplates = $this->path . '/templates';
-        if (is_dir($platformTemplates) && !in_array($platformTemplates, $paths, true)) {
+        if (is_dir($platformTemplates) && !\in_array($platformTemplates, $paths, true)) {
             array_unshift($paths, $platformTemplates);
         }
 

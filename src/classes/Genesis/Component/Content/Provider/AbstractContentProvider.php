@@ -95,7 +95,7 @@ abstract class AbstractContentProvider implements ContentProviderInterface
      */
     protected function date(?string $value): string
     {
-        if (!$value || str_starts_with($value, '0000-00-00')) {
+        if (!$value || \str_starts_with($value, '0000-00-00')) {
             return '';
         }
 

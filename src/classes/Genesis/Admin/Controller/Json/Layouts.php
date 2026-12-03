@@ -41,7 +41,7 @@ class Layouts extends JsonController
      */
     public function index(string ...$pathParts): JsonResponse
     {
-        $path = implode('/', $pathParts);
+        $path = \implode('/', $pathParts);
 
         $post = $this->request->request;
 
@@ -162,7 +162,7 @@ class Layouts extends JsonController
             'particle'      => $particleBlueprints,
             'parent'        => 'settings',
             'route'         => "configurations.{$outline}.settings",
-            'action'        => str_replace('.', '/', 'configurations.' . $outline . '.layout.' . $prefix . '.validate'),
+            'action'        => \str_replace('.', '/', "configurations.{$outline}.layout.{$prefix}.validate"),
             'skip'          => ['enabled'],
             'editable'      => false,
             'overrideable'  => true,

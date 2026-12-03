@@ -126,7 +126,7 @@ class Position extends Collection
             $name = ($item instanceof Module) ? $item->name : (string) $item;
 
             $list[] = $name;
-            if (!in_array($name, $this->items, true)) {
+            if (!\in_array($name, $this->items, true)) {
                 $this->add($item);
             }
         }

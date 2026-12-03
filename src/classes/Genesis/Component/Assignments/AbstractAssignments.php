@@ -133,7 +133,7 @@ abstract class AbstractAssignments
         // Make sure that base or system outlines aren't in the list.
         foreach ($files as $key => $array) {
             $key = (string)$key;
-            if ($key === 'default' || strpos($key, '_') === 0) {
+            if ($key === 'default' || \strpos($key, '_') === 0) {
                 unset($files[$key]);
             }
         }
@@ -155,9 +155,9 @@ abstract class AbstractAssignments
         $list = [];
 
         foreach($this->types() as $class => $type) {
-            $class = is_numeric($class) ? sprintf($this->className, $this->platform, ucfirst($type)) : $class;
+            $class = \is_numeric($class) ? sprintf($this->className, $this->platform, ucfirst($type)) : $class;
 
-            if (!class_exists($class)) {
+            if (!\class_exists($class)) {
                 throw new \RuntimeException("Assignment type {$type} is missing");
             }
 
@@ -248,9 +248,9 @@ abstract class AbstractAssignments
         $list = [];
 
         foreach ($this->types() as $class => $type) {
-            $class = is_numeric($class) ? sprintf($this->className, $this->platform, ucfirst($type)) : $class;
+            $class = \is_numeric($class) ? sprintf($this->className, $this->platform, ucfirst($type)) : $class;
 
-            if (!class_exists($class)) {
+            if (!\class_exists($class)) {
                 throw new \RuntimeException("Assignment type '{$type}' is missing");
             }
 

@@ -61,11 +61,11 @@ class ConfigFileFinder
     {
         $list = [];
         foreach ($paths as $folder) {
-            $path = trim(Folder::getRelativePath($folder), '/');
+            $path = \trim(Folder::getRelativePath($folder), '/');
 
             $files = $this->detectRecursive($folder, $pattern, $levels);
 
-            $list += $files[trim($path, '/')] ?? [];
+            $list += $files[\trim($path, '/')] ?? [];
         }
         return $list;
     }
@@ -118,7 +118,7 @@ class ConfigFileFinder
     {
         $list = [];
         foreach ($folders as $folder) {
-            $path = trim(Folder::getRelativePath($folder), '/');
+            $path = \trim(Folder::getRelativePath($folder), '/');
             $list[$path] = $this->detectInFolder($folder, $filename);
         }
 
@@ -135,11 +135,11 @@ class ConfigFileFinder
      */
     public function locateFile(array $paths, string $name, string $ext = '.yaml'): array
     {
-        $filename = preg_replace('|[./]+|', '/', $name) . $ext;
+        $filename = \preg_replace('|[./]+|', '/', $name) . $ext;
 
         $list = [];
         foreach ($paths as $folder) {
-            $path = trim(Folder::getRelativePath($folder), '/');
+            $path = \trim(Folder::getRelativePath($folder), '/');
 
             if (is_file("{$folder}/{$filename}")) {
                 $modified = filemtime("{$folder}/{$filename}");
@@ -164,7 +164,7 @@ class ConfigFileFinder
      */
     protected function detectRecursive(string $folder, string $pattern, int $levels): array
     {
-        $path = trim(Folder::getRelativePath($folder), '/');
+        $path = \trim(Folder::getRelativePath($folder), '/');
 
         if (is_dir($folder)) {
             // Find all system and user configuration files.
@@ -202,12 +202,12 @@ class ConfigFileFinder
      */
     protected function detectInFolder(string $folder, ?string $lookup = null): array
     {
-        $folder = rtrim($folder, '/');
-        $path = trim(Folder::getRelativePath($folder), '/');
+        $folder = \rtrim($folder, '/');
+        $path = \trim(Folder::getRelativePath($folder), '/');
         if ($path === $folder) {
             $base = '';
         } else {
-            $base = $path ? substr($folder, 0, -strlen($path)) : $folder . '/';
+            $base = $path ? \substr($folder, 0, -strlen($path)) : $folder . '/';
         }
 
         $list = [];
@@ -246,7 +246,7 @@ class ConfigFileFinder
      */
     protected function detectAll(string $folder, string $pattern, int $levels): array
     {
-        $path = trim(Folder::getRelativePath($folder), '/');
+        $path = \trim(Folder::getRelativePath($folder), '/');
 
         if (is_dir($folder)) {
             // Find all system and user configuration files.

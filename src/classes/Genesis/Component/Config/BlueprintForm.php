@@ -139,7 +139,7 @@ class BlueprintForm extends BaseBlueprintForm
      */
     protected function getFiles(mixed $path, mixed $context = null): array
     {
-        if (is_string($path) && !strpos($path, '://')) {
+        if (is_string($path) && !\strpos($path, '://')) {
             // Resolve filename.
             if (isset($this->overrides[$path])) {
                 $path = $this->overrides[$path];
@@ -152,13 +152,13 @@ class BlueprintForm extends BaseBlueprintForm
                 }
                 $path = $context . $path;
 
-                if (!preg_match('/\.yaml$/', $path)) {
+                if (!\preg_match('/\.yaml$/', $path)) {
                     $path .= '.yaml';
                 }
             }
         }
 
-        if (is_string($path) && strpos($path, '://')) {
+        if (is_string($path) && \strpos($path, '://')) {
             /** @var UniformResourceLocator $locator */
             $locator = Genesis::instance()['locator'];
 
@@ -248,7 +248,7 @@ class BlueprintForm extends BaseBlueprintForm
         while (($field = current($path)) !== false) {
             if (!$fields && isset($current['fields'])) {
                 if (!empty($current['array'])) {
-                    $result = [$current, $parts, $path ? implode($separator, $path) : null];
+                    $result = [$current, $parts, $path ? \implode($separator, $path) : null];
                     // Skip item offset.
                     $parts[] = array_shift($path);
                 }
@@ -289,7 +289,7 @@ class BlueprintForm extends BaseBlueprintForm
         }
 
         if (!$fields && !empty($current['array'])) {
-            $result = [$current, $parts, $path ? implode($separator, $path) : null];
+            $result = [$current, $parts, $path ? \implode($separator, $path) : null];
         }
 
         return $result;
@@ -305,7 +305,7 @@ class BlueprintForm extends BaseBlueprintForm
     {
         foreach ($current as $field) {
             $type = isset($field['type']) ? $field['type'] : 'container._implicit';
-            $container = (0 === strpos($type, 'container.'));
+            $container = (0 === \strpos($type, 'container.'));
 
             if (!$container || !isset($field['fields'])) {
                 continue;
@@ -334,7 +334,7 @@ class BlueprintForm extends BaseBlueprintForm
     protected function fieldExists(string $prefix, array $list): bool
     {
         foreach ($list as $field => $data) {
-            $pos = strpos($field, $prefix);
+            $pos = \strpos($field, $prefix);
             if ($pos === 0 || ($pos === 1 && $field[0] === '.')) {
                 return true;
             }

@@ -55,7 +55,7 @@ class Particle extends \WP_Widget
 
         $action = isset($_POST['action']) ? sanitize_key(wp_unslash($_POST['action'])) : '';
         $ajax = $pagenow === 'admin-ajax.php' && $action === 'save-widget';
-        if (\is_admin() && (in_array($pagenow, ['widgets.php', 'customize.php']) || $ajax)) {
+        if (\is_admin() && (\in_array($pagenow, ['widgets.php', 'customize.php']) || $ajax)) {
             // Initialize administrator if already not done that.
             $this->initialiseGenesis();
         }
@@ -103,7 +103,7 @@ class Particle extends \WP_Widget
         }
 
         $sidebar = isset($args['id']) ? (string)$args['id'] : '';
-        $widget_id = isset($args['widget_id']) ? preg_replace('/\D/', '', $args['widget_id']) : null;
+        $widget_id = isset($args['widget_id']) ? \preg_replace('/\D/', '', $args['widget_id']) : null;
         $md5 = md5((string) json_encode($instance));
         $id = isset($instance['id']) ? $instance['id'] : ($widget_id ?: "widget-{$md5}");
 
@@ -162,7 +162,7 @@ class Particle extends \WP_Widget
 
         $html = \apply_filters('widget_content', $content->toString());
 
-        if (trim($html)) {
+        if (\trim($html)) {
             echo $args['before_widget'];
             echo $html;
             echo $args['after_widget'];

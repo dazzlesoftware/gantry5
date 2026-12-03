@@ -102,7 +102,7 @@ class EventListener implements EventSubscriberInterface
         /** @var GravConfig $config */
         $config = $grav['config'];
 
-        $path   = (string) $config->get('system.session.path', '/' . ltrim($uri->rootUrl(false), '/'));
+        $path   = (string) $config->get('system.session.path', '/' . \ltrim($uri->rootUrl(false), '/'));
         $domain = (string) $uri->host();
 
         setcookie($name, $value, $expire, $path, $domain);
@@ -240,9 +240,9 @@ class EventListener implements EventSubscriberInterface
         $group = isset($ordering[0]);
         foreach ($ordering as $id => $children) {
             $tree = $parents;
-            if (!$group && !preg_match('/^(__particle|__widget)/', $id)) {
+            if (!$group && !\preg_match('/^(__particle|__widget)/', $id)) {
                 $tree[] = $id;
-                $name = implode('/', $tree);
+                $name = \implode('/', $tree);
                 $list[$name] = ++$i;
             }
             if (is_array($children)) {
@@ -266,7 +266,7 @@ class EventListener implements EventSubscriberInterface
     protected function embedMeta(array $ordering, Config $menu, array $parents = [], int $pos = 0): void
     {
         $isGroup = isset($ordering[0]);
-        $name = implode('/', $parents);
+        $name = \implode('/', $parents);
 
         $counts = [];
         foreach ($ordering as $id => $children) {

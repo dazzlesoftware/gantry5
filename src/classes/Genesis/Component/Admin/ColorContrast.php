@@ -95,7 +95,7 @@ class ColorContrast
      */
     public static function parse(?string $value): ?array
     {
-        $value = strtolower(trim((string) $value));
+        $value = \strtolower(\trim((string) $value));
         if ($value === '') {
             return null;
         }
@@ -106,21 +106,21 @@ class ColorContrast
             $value = '#' . self::NAMED[$value];
         }
 
-        if (preg_match('/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/', $value, $match)) {
+        if (\preg_match('/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/', $value, $match)) {
             $hex = $match[1];
             if (\strlen($hex) <= 4) {
-                $hex = implode('', array_map(static fn (string $digit): string => $digit . $digit, str_split($hex)));
+                $hex = \implode('', array_map(static fn (string $digit): string => $digit . $digit, str_split($hex)));
             }
 
             return [
-                (float) hexdec(substr($hex, 0, 2)),
-                (float) hexdec(substr($hex, 2, 2)),
-                (float) hexdec(substr($hex, 4, 2)),
-                \strlen($hex) === 8 ? hexdec(substr($hex, 6, 2)) / 255 : 1.0,
+                (float) hexdec(\substr($hex, 0, 2)),
+                (float) hexdec(\substr($hex, 2, 2)),
+                (float) hexdec(\substr($hex, 4, 2)),
+                \strlen($hex) === 8 ? hexdec(\substr($hex, 6, 2)) / 255 : 1.0,
             ];
         }
 
-        if (!preg_match('/^(rgba?|hsla?)\((.*)\)$/', $value, $match)) {
+        if (!\preg_match('/^(rgba?|hsla?)\((.*)\)$/', $value, $match)) {
             return null;
         }
         $parts = self::arguments($match[2]);
@@ -132,9 +132,9 @@ class ColorContrast
         if ($match[1][0] === 'r') {
             $rgb = [self::component($parts[0], 255), self::component($parts[1], 255), self::component($parts[2], 255)];
         } elseif (
-            preg_match('/^([+-]?(?:\d+\.?\d*|\.\d+))(deg)?$/', $parts[0], $hue)
-            && substr($parts[1], -1) === '%'
-            && substr($parts[2], -1) === '%'
+            \preg_match('/^([+-]?(?:\d+\.?\d*|\.\d+))(deg)?$/', $parts[0], $hue)
+            && \substr($parts[1], -1) === '%'
+            && \substr($parts[2], -1) === '%'
         ) {
             $s = self::component($parts[1], 100);
             $l = self::component($parts[2], 100);
@@ -146,7 +146,7 @@ class ColorContrast
         if (\in_array(null, $rgb, true) || $alpha === null) {
             return null;
         }
-        $clamp = static fn (float $v, float $max): float => max(0.0, min($max, $v));
+        $clamp = static fn (float $v, float $max): float => \max(0.0, \min($max, $v));
 
         return [$clamp($rgb[0], 255), $clamp($rgb[1], 255), $clamp($rgb[2], 255), $clamp($alpha, 1)];
     }
@@ -180,7 +180,7 @@ class ColorContrast
         $a = self::luminance($first);
         $b = self::luminance($second);
 
-        return (max($a, $b) + 0.05) / (min($a, $b) + 0.05);
+        return (\max($a, $b) + 0.05) / (\min($a, $b) + 0.05);
     }
 
     /**
@@ -210,7 +210,7 @@ class ColorContrast
     {
         $worst = INF;
         foreach ($backgrounds as $background) {
-            $worst = min($worst, self::contrastRatio($text, self::composite($colour, $background)));
+            $worst = \min($worst, self::contrastRatio($text, self::composite($colour, $background)));
         }
 
         return $worst;
@@ -223,14 +223,14 @@ class ColorContrast
      */
     private static function arguments(string $body): array
     {
-        $body = trim($body);
-        if (strpos($body, ',') !== false) {
+        $body = \trim($body);
+        if (\strpos($body, ',') !== false) {
             return array_map('trim', explode(',', $body));
         }
         $split = explode('/', $body);
-        $parts = preg_split('/\s+/', trim($split[0])) ?: [];
+        $parts = preg_split('/\s+/', \trim($split[0])) ?: [];
         if (\count($split) > 1) {
-            $parts[] = trim(implode('/', \array_slice($split, 1)));
+            $parts[] = \trim(\implode('/', \array_slice($split, 1)));
         }
 
         return $parts;
@@ -241,7 +241,7 @@ class ColorContrast
      */
     private static function component(string $value, float $full): ?float
     {
-        if (!preg_match('/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%?)$/', $value, $match)) {
+        if (!\preg_match('/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%?)$/', $value, $match)) {
             return null;
         }
 
@@ -254,13 +254,13 @@ class ColorContrast
     private static function hsl2rgb(float $h, float $s, float $l): array
     {
         $h = fmod(fmod($h, 360) + 360, 360);
-        $s = max(0.0, min(100.0, $s)) / 100;
-        $l = max(0.0, min(100.0, $l)) / 100;
-        $a = $s * min($l, 1 - $l);
+        $s = \max(0.0, \min(100.0, $s)) / 100;
+        $l = \max(0.0, \min(100.0, $l)) / 100;
+        $a = $s * \min($l, 1 - $l);
         $f = static function (int $n) use ($h, $l, $a): float {
             $k = fmod($n + $h / 30, 12);
 
-            return 255 * ($l - $a * max(-1, min($k - 3, 9 - $k, 1)));
+            return 255 * ($l - $a * \max(-1, \min($k - 3, 9 - $k, 1)));
         };
 
         return [$f(0), $f(8), $f(4)];

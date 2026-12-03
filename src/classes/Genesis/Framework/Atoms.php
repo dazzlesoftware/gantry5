@@ -282,7 +282,7 @@ class Atoms implements \ArrayAccess, \Iterator, ExportInterface
             $inheritance = BlueprintForm::instance('layout/inheritance/messages/inherited.yaml', 'genesis-admin://blueprints');
             $inheritance->set(
                 'form/fields/_note/content',
-                sprintf($inheritance->get('form/fields/_note/content'), 'atom', ' <ul><li>' . implode('</li> <li>', $inheriting) . '</li></ul>')
+                sprintf($inheritance->get('form/fields/_note/content'), 'atom', ' <ul><li>' . \implode('</li> <li>', $inheriting) . '</li></ul>')
             );
 
         } elseif ($this->name === 'default') {

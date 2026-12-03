@@ -95,7 +95,7 @@ class Filepicker extends JsonController
             $this->value  = (string) ($this->request->post['value'] ?: '');
 
             // Ignore filters that are not valid regular expressions.
-            if ($this->filter !== false && @preg_match('/' . $this->filter . '/i', '') === false) {
+            if ($this->filter !== false && @\preg_match('/' . $this->filter . '/i', '') === false) {
                 $this->filter = false;
             }
         }
@@ -111,22 +111,22 @@ class Filepicker extends JsonController
             }
 
             $isStream = $locator->isStream($drive);
-            $path     = rtrim($this->base, '/') . '/' . ltrim($drive, '/');
+            $path     = \rtrim($this->base, '/') . '/' . \ltrim($drive, '/');
 
             if ($isStream) {
-                if (!in_array(explode('://', $drive, 2)[0], static::$readSchemes, true) || !$locator->findResources($drive)) {
+                if (!\in_array(explode('://', $drive, 2)[0], static::$readSchemes, true) || !$locator->findResources($drive)) {
                     continue;
                 }
-            } elseif (strpos($drive, '://') !== false || !file_exists($path) || !$guard->isUnderRoots($path)) {
+            } elseif (\strpos($drive, '://') !== false || !file_exists($path) || !$guard->isUnderRoots($path)) {
                 continue;
             }
 
-            $key = $isStream ? $drive : preg_replace('#/{2,}+#', '/', $drive);
+            $key = $isStream ? $drive : \preg_replace('#/{2,}+#', '/', $drive);
 
             if (!array_key_exists($key, $bookmarks)) {
                 $bookmarks[$key] = $isStream
                     ? [$locator->getIterator($drive)]
-                    : [rtrim(Folder::getRelativePath($path), '/') . '/'];
+                    : [\rtrim(Folder::getRelativePath($path), '/') . '/'];
             }
         }
 
@@ -161,7 +161,7 @@ class Filepicker extends JsonController
                     $iterator = new \IteratorIterator($folder);
                     $folder   = $key;
                 } else {
-                    $iterator = new \DirectoryIterator($this->base . '/' . ltrim($folder, '/'));
+                    $iterator = new \DirectoryIterator($this->base . '/' . \ltrim($folder, '/'));
                 }
 
                 $folders[$key][$folder] = new \ArrayObject();
@@ -172,7 +172,7 @@ class Filepicker extends JsonController
                 /** @var \DirectoryIterator $info */
                 foreach ($iterator as $info) {
                     // no dot files nor files beginning with dot
-                    if ($info->isDot() || substr($info->getFilename(), 0, 1) === '.') {
+                    if ($info->isDot() || \substr($info->getFilename(), 0, 1) === '.') {
                         continue;
                     }
 
@@ -185,7 +185,7 @@ class Filepicker extends JsonController
                     $this->attachData($file, $info, $folder);
 
                     if ($file->dir) {
-                        if ($file->pathname === dirname($this->value)) {
+                        if ($file->pathname === \dirname($this->value)) {
                             $active[] = $file->pathname;
                         }
 
@@ -254,14 +254,14 @@ class Filepicker extends JsonController
             ['getFilename', 'getExtension', 'getPerms', 'getMTime', 'getBasename', 'getPathname', 'getSize', 'getType', 'isReadable', 'isWritable',
              'isDir', 'isFile'] as $method
         ) {
-            $keyMethod          = strtolower(preg_replace('/^(is|get)/', '', $method));
+            $keyMethod          = \strtolower(\preg_replace('/^(is|get)/', '', $method));
             $node->{$keyMethod} = $iteration->{$method}();
 
             if ($method === 'getPathname') {
                 $node->{$keyMethod} = $this->isStream($folder) ? $iteration->getUrl() : Folder::getRelativePath($node->{$keyMethod});
             } else {
                 if ($method === 'getExtension') {
-                    $node->isImage = in_array(strtolower((string) $node->{$keyMethod}), ['jpg', 'jpeg', 'png', 'gif', 'ico', 'svg', 'bmp', 'webp'], true);
+                    $node->isImage = \in_array(\strtolower((string) $node->{$keyMethod}), ['jpg', 'jpeg', 'png', 'gif', 'ico', 'svg', 'bmp', 'webp'], true);
                 }
             }
         }
@@ -284,19 +284,19 @@ class Filepicker extends JsonController
             return $files;
         }
         if ($isStream) {
-            if (!in_array(explode('://', $folder, 2)[0], static::$readSchemes, true)) {
+            if (!\in_array(explode('://', $folder, 2)[0], static::$readSchemes, true)) {
                 return $files;
             }
-        } elseif (!$this->getPathGuard()->isUnderRoots($this->base . '/' . ltrim($folder, '/'))) {
+        } elseif (!$this->getPathGuard()->isUnderRoots($this->base . '/' . \ltrim($folder, '/'))) {
             return $files;
         }
 
-        $iterator = $isStream ? new \IteratorIterator($locator->getIterator($folder)) : new \DirectoryIterator($this->base . '/' . ltrim($folder, '/'));
+        $iterator = $isStream ? new \IteratorIterator($locator->getIterator($folder)) : new \DirectoryIterator($this->base . '/' . \ltrim($folder, '/'));
 
         /** @var \DirectoryIterator $info */
         foreach ($iterator as $info) {
             // no dot files nor files beginning with dot
-            if ($info->isDot() || substr($info->getFilename(), 0, 1) === '.') {
+            if ($info->isDot() || \substr($info->getFilename(), 0, 1) === '.') {
                 continue;
             }
 
@@ -309,7 +309,7 @@ class Filepicker extends JsonController
             $this->attachData($file, $info, $folder);
 
             if (!$file->dir) {
-                if ($this->filter && !preg_match("/" . $this->filter . "/i", $file->filename)) {
+                if ($this->filter && !\preg_match("/" . $this->filter . "/i", $file->filename)) {
                     continue;
                 }
 
@@ -319,7 +319,7 @@ class Filepicker extends JsonController
                     $stream         = explode('://', $folder);
                     $stream         = array_shift($stream) . '://';
                     $customLocation = $locator->findResource($stream, true, true);
-                    if (is_string($customLocation) && substr($info->getPathname(), 0, strlen($customLocation)) === $customLocation) {
+                    if (is_string($customLocation) && \substr($info->getPathname(), 0, strlen($customLocation)) === $customLocation) {
                         $file->isInCustom = true;
                     }
                 }
@@ -348,7 +348,7 @@ class Filepicker extends JsonController
 
     public function displayFile(string ...$pathParts): never
     {
-        $path = implode('/', $pathParts);
+        $path = \implode('/', $pathParts);
 
         $this->doDownload($path, false);
     }
@@ -379,13 +379,13 @@ class Filepicker extends JsonController
         // Only raster images are displayed inline (SVG or HTML could run scripts in the admin origin).
         $info = @getimagesize($targetPath);
         $safeInlineMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/avif', 'image/bmp', 'image/x-icon', 'image/vnd.microsoft.icon'];
-        $inline = !$download && is_array($info) && isset($info['mime']) && in_array($info['mime'], $safeInlineMimes, true);
+        $inline = !$download && is_array($info) && isset($info['mime']) && \in_array($info['mime'], $safeInlineMimes, true);
 
         return [
             'path'   => $targetPath,
             'inline' => $inline,
             'mime'   => $inline ? $info['mime'] : null,
-            'name'   => str_replace(['"', '\\', "\r", "\n"], '', Genesis::basename($targetPath)),
+            'name'   => \str_replace(['"', '\\', "\r", "\n"], '', Genesis::basename($targetPath)),
         ];
     }
 
@@ -450,7 +450,7 @@ class Filepicker extends JsonController
 
     public function downloadFile(string ...$pathParts): never
     {
-        $path = implode('/', $pathParts);
+        $path = \implode('/', $pathParts);
 
         $this->doDownload($path, true);
     }
@@ -466,7 +466,7 @@ class Filepicker extends JsonController
 
         /** @var UniformResourceLocator $locator */
         $locator = $this->container['locator'];
-        $path    = implode('/', $pathParts);
+        $path    = \implode('/', $pathParts);
 
         if (function_exists('check_ajax_referer') && !check_ajax_referer('genesis-layout-manager', '_wpnonce', false)) {
             throw new \RuntimeException('Invalid request token.', 403);
@@ -501,7 +501,7 @@ class Filepicker extends JsonController
                 throw new \RuntimeException('Unknown upload error', 400);
         }
 
-        $maxSize = min(
+        $maxSize = \min(
             $this->returnBytes((string) ini_get('post_max_size')),
             $this->returnBytes((string) ini_get('upload_max_filesize'))
         );
@@ -534,7 +534,7 @@ class Filepicker extends JsonController
             Folder::create($targetPath);
         }
 
-        $destination = str_replace('\\', '/', $guard->resolveNewFile($targetPath, $uploadedName));
+        $destination = \str_replace('\\', '/', $guard->resolveNewFile($targetPath, $uploadedName));
 
         if (!$this->writeUploadedFile($tmpName, $destination)) {
             throw new \RuntimeException('Failed to move uploaded file.', 500);
@@ -592,7 +592,7 @@ class Filepicker extends JsonController
         $stream = explode('://', $path, 2);
         $scheme = $stream[0];
 
-        if (count($stream) === 2 && !in_array($scheme, static::$writeSchemes, true)) {
+        if (count($stream) === 2 && !\in_array($scheme, static::$writeSchemes, true)) {
             throw new \RuntimeException('Access denied.', 403);
         }
 
@@ -610,13 +610,13 @@ class Filepicker extends JsonController
                 );
             }
 
-            return rtrim($targetPath, '/\\');
+            return \rtrim($targetPath, '/\\');
         }
 
-        $directory = dirname($path);
-        $directory = $directory === '.' ? '' : trim($directory, '/');
+        $directory = \dirname($path);
+        $directory = $directory === '.' ? '' : \trim($directory, '/');
 
-        return rtrim($this->getSiteRoot(), '/\\') . ($directory ? '/' . $directory : '');
+        return \rtrim($this->getSiteRoot(), '/\\') . ($directory ? '/' . $directory : '');
     }
 
     /**
@@ -638,7 +638,7 @@ class Filepicker extends JsonController
                 return $scheme . '://';
             }
 
-            return $scheme . '://' . substr($target, 0, $separator);
+            return $scheme . '://' . \substr($target, 0, $separator);
         }
 
         $separator = strrpos($path, '/');
@@ -647,7 +647,7 @@ class Filepicker extends JsonController
             return $path;
         }
 
-        return substr($path, 0, $separator);
+        return \substr($path, 0, $separator);
     }
 
     /**
@@ -656,7 +656,7 @@ class Filepicker extends JsonController
      */
     protected function returnBytes(string $size_str): int
     {
-        switch (strtolower(substr($size_str, -1))) {
+        switch (\strtolower(\substr($size_str, -1))) {
             case 'm':
             case 'mb':
                 return (int)$size_str * 1048576;
@@ -680,7 +680,7 @@ class Filepicker extends JsonController
             throw new \RuntimeException('Not authorized.', 403);
         }
 
-        $path = implode('/', $pathParts);
+        $path = \implode('/', $pathParts);
 
         if (base64_decode($path, true) !== false) {
             $path = urldecode(base64_decode($path));
@@ -745,12 +745,12 @@ class Filepicker extends JsonController
         $path = PathGuard::assertCleanInput($path);
         $guard = $this->getPathGuard();
 
-        if (strpos($path, '://') !== false) {
+        if (\strpos($path, '://') !== false) {
             /** @var UniformResourceLocator $locator */
             $locator = $this->container['locator'];
 
             $scheme = explode('://', $path, 2)[0];
-            if (!in_array($scheme, $write ? static::$writeSchemes : static::$readSchemes, true)) {
+            if (!\in_array($scheme, $write ? static::$writeSchemes : static::$readSchemes, true)) {
                 throw new \RuntimeException('Access denied.', 403);
             }
 
@@ -762,7 +762,7 @@ class Filepicker extends JsonController
             return $guard->resolveExisting($resolved, $write);
         }
 
-        return $guard->resolveExisting(rtrim($this->getSiteRoot(), '/\\') . '/' . ltrim($path, '/'), $write);
+        return $guard->resolveExisting(\rtrim($this->getSiteRoot(), '/\\') . '/' . \ltrim($path, '/'), $write);
     }
 
     /**
@@ -820,6 +820,6 @@ class Filepicker extends JsonController
      */
     private function isStream(string|UniformResourceIterator $folder): bool
     {
-        return $folder instanceof UniformResourceIterator || strpos($folder, '://') !== false;
+        return $folder instanceof UniformResourceIterator || \strpos($folder, '://') !== false;
     }
 }

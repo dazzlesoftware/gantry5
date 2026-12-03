@@ -56,7 +56,7 @@ abstract class Page
     {
         /** @var Theme $theme */
         $theme = $this->container['theme'];
-        return 'g-' . preg_replace('/[^a-z0-9-]/', '', $theme->type());
+        return 'g-' . \preg_replace('/[^a-z0-9-]/', '', $theme->type());
     }
 
     /**
@@ -91,17 +91,18 @@ abstract class Page
             if (!$value) { continue; }
             if (!is_array($value) || !count(array_filter($value, 'is_array'))) {
                 $value = array_filter(array_unique((array) $value));
-                $list[] = $param . '="' . htmlspecialchars(implode(' ', $value), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '"';
+                $list[] = $param . '="'
+                    . htmlspecialchars(\implode(' ', $value), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '"';
             } else {
                 $values = new \RecursiveIteratorIterator(new \RecursiveArrayIterator($value));
                 foreach ($values as $iparam => $ivalue) {
                     $ivalue = array_filter(array_unique((array) $ivalue));
-                    $list[] = $iparam . '="' . htmlspecialchars(implode(' ', $ivalue), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '"';
+                    $list[] = $iparam . '="' . htmlspecialchars(\implode(' ', $ivalue), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '"';
                 }
             }
 
         }
 
-        return $list ? ' ' . implode(' ', $list) : '';
+        return $list ? ' ' . \implode(' ', $list) : '';
     }
 }

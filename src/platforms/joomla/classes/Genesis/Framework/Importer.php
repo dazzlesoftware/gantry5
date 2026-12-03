@@ -83,7 +83,7 @@ class Importer
         $from = $manifest['platform']['name'] ?? '';
         $joomla = $from === 'joomla';
         // Joomla exports the titles of the styles, which begin with the theme name ("Argon - Home").
-        $themeTitle = is_string($manifest['theme']['title'] ?? null) ? trim($manifest['theme']['title']) : '';
+        $themeTitle = is_string($manifest['theme']['title'] ?? null) ? \trim($manifest['theme']['title']) : '';
         $outlines = $archive->readOutlines($this->folder . '/outlines', false);
         $list = $archive->readOutlineList($this->folder . '/outlines');
         $messages = [];
@@ -235,7 +235,7 @@ class Importer
             $shown = array_slice($result['errors'], 0, 5);
             $more = count($result['errors']) - count($shown);
             throw new \RuntimeException(
-                'The SQL of the export file was refused, nothing was imported. ' . implode(' ', $shown)
+                'The SQL of the export file was refused, nothing was imported. ' . \implode(' ', $shown)
                 . ($more > 0 ? " ({$more} more.)" : ''),
                 400
             );
@@ -254,7 +254,7 @@ class Importer
     {
         $installer = new ThemeInstaller(Genesis::instance()['theme.name']);
         // "%s" is the theme name (ThemeInstaller::getStyleName()); a "%" of the title stays a "%".
-        $style = $installer->addStyle('%s - ' . str_replace('%', '%%', $title));
+        $style = $installer->addStyle('%s - ' . \str_replace('%', '%%', $title));
 
         $id = (string) (int) ($style->id ?? 0);
         if ($id === '0') {
@@ -272,7 +272,7 @@ class Importer
      */
     protected static function isSystemOutline(string $name): bool
     {
-        return $name === 'default' || str_starts_with($name, '_');
+        return $name === 'default' || \str_starts_with($name, '_');
     }
 
     /**
@@ -280,16 +280,16 @@ class Importer
      */
     protected static function styleTitle(string $title, string $themeTitle = ''): string
     {
-        $title = trim((string) preg_replace('/[\x00-\x1f\x7f]+/u', ' ', $title));
+        $title = \trim((string) \preg_replace('/[\x00-\x1f\x7f]+/u', ' ', $title));
         // The theme name goes before the title (createStyle()): not twice.
         if ($themeTitle !== '' && stripos($title, $themeTitle . ' - ') === 0) {
-            $title = trim(substr($title, strlen($themeTitle) + 3));
+            $title = \trim(\substr($title, strlen($themeTitle) + 3));
         }
         if ($title === '') {
             $title = 'Untitled';
         }
 
-        return function_exists('mb_substr') ? mb_substr($title, 0, 200) : substr($title, 0, 200);
+        return function_exists('mb_substr') ? mb_substr($title, 0, 200) : \substr($title, 0, 200);
     }
 
     /**
@@ -305,7 +305,7 @@ class Importer
             $preset = is_array($layout) ? ($layout['preset']['name'] ?? null) : null;
         }
 
-        return is_string($preset) && preg_match('/^[a-z0-9_-]+$/i', $preset) ? $preset : 'default';
+        return is_string($preset) && \preg_match('/^[a-z0-9_-]+$/i', $preset) ? $preset : 'default';
     }
 
     /**

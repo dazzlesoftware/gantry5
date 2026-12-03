@@ -150,7 +150,7 @@ class ContentBlock implements ContentBlockInterface
             $replacements[] = $block->toString();
         }
 
-        return str_replace($tokens, $replacements, (string) $this->content);
+        return \str_replace($tokens, $replacements, (string) $this->content);
     }
 
     /**

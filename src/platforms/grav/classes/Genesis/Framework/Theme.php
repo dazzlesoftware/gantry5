@@ -95,7 +95,7 @@ class Theme extends AbstractTheme
         }
         if ($id) {
             // Render module.
-            if (preg_match('`^(.*?)-module-(.*)$`', $id, $matches)) {
+            if (\preg_match('`^(.*?)-module-(.*)$`', $id, $matches)) {
                 list(, $position, $id) = $matches;
 
                 $genesis = Genesis::instance();
@@ -110,7 +110,7 @@ class Theme extends AbstractTheme
                 /** @var Document $document */
                 $document = $genesis['document'];
                 $document::push();
-                $html = trim($platform->displayModule("{$position}/{$id}", $attribs + ['position' => ['key' => $position]]));
+                $html = \trim($platform->displayModule("{$position}/{$id}", $attribs + ['position' => ['key' => $position]]));
 
                 return $document::pop()->setContent($html);
             }

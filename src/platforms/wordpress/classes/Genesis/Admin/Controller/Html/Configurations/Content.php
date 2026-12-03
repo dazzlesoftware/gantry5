@@ -155,7 +155,7 @@ class Content extends HtmlController
 
         $data = $this->request->post->getJsonArray('data');
 
-        $offset = "content.{$group}.{$id}." . implode('.', $path);
+        $offset = "content.{$group}.{$id}." . \implode('.', $path);
         if ($value !== null) {
             $parent = $fields;
             $fields = ['fields' => $fields['fields']];
@@ -181,7 +181,7 @@ class Content extends HtmlController
                 'data' => $data,
                 'prefix' => $prefix,
                 'parent' => $path
-                    ? "$configuration/content/content/{$group}/{$id}/" . implode('/', $path)
+                    ? "$configuration/content/content/{$group}/{$id}/" . \implode('/', $path)
                     : "$configuration/content/content/{$group}/{$id}",
                 'route' => 'content.' . $offset
             ] + $this->params;
@@ -203,7 +203,7 @@ class Content extends HtmlController
      */
     public function validate(string $group, string $id, string ...$segments): JsonResponse
     {
-        $path = implode('.', array_slice([$group, $id, ...$segments], 1, -2));
+        $path = \implode('.', array_slice([$group, $id, ...$segments], 1, -2));
 
         // Validate only exists for JSON.
         if (empty($this->params['ajax'])) {

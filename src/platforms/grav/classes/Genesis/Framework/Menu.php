@@ -38,12 +38,12 @@ class Menu extends AbstractMenu
         /** @var PageInterface $page */
         $page = $grav['page'];
         // rawRoute() is null for pages without a route (e.g. Grav admin pages).
-        $route = trim((string) $page->rawRoute(), '/');
+        $route = \trim((string) $page->rawRoute(), '/');
 
         /** @var GravConfig $config */
         $config = $grav['config'];
 
-        $this->default = trim($config->get('system.home.alias', '/home'), '/');
+        $this->default = \trim($config->get('system.home.alias', '/home'), '/');
         $this->active = $route ?: $this->default;
     }
 
@@ -121,7 +121,7 @@ class Menu extends AbstractMenu
                 continue;
             }
 
-            $name = trim($page->rawRoute(), '/') ?: $this->default;
+            $name = \trim($page->rawRoute(), '/') ?: $this->default;
             $path = explode('/', $name);
 
             $groups['mainmenu'][$name] = [
@@ -226,7 +226,7 @@ class Menu extends AbstractMenu
             return [];
         }
 
-        $name = trim($page->rawRoute(), '/');
+        $name = \trim($page->rawRoute(), '/');
         $list = [$name => $page];
 
         if ($levels) {
@@ -260,7 +260,7 @@ class Menu extends AbstractMenu
             $item = $this->createMenuItem($data, $page);
             $id = $item->id;
 
-            $this->pathMap->set(preg_replace('|/|u', '/children/', $name) . '/id', $id, '/');
+            $this->pathMap->set(\preg_replace('|/|u', '/children/', $name) . '/id', $id, '/');
 
             $list[$id] = $item;
         }
@@ -277,7 +277,7 @@ class Menu extends AbstractMenu
             $item = $this->createMenuItem($data);
             $id = $item->id;
 
-            $this->pathMap->set(preg_replace('|/|u', '/children/', $name) . '/id', $id, '/');
+            $this->pathMap->set(\preg_replace('|/|u', '/children/', $name) . '/id', $id, '/');
 
             $list[$id] = $item;
         }
@@ -294,7 +294,7 @@ class Menu extends AbstractMenu
     {
         $route = $page ? $page->rawRoute() : $data['id'];
         $level = substr_count($route, '/');
-        $name = trim($route, '/');
+        $name = \trim($route, '/');
         $dirname = \dirname($name);
 
         // TODO: Grav is missing rel support
@@ -325,7 +325,7 @@ class Menu extends AbstractMenu
         }
 
         // Deal with special types which do not have link.
-        if (in_array($properties['type'], ['module', 'particle', 'separator', 'heading'], true)) {
+        if (\in_array($properties['type'], ['module', 'particle', 'separator', 'heading'], true)) {
             $properties['link'] = null;
         } elseif ($properties['link'] === "/{$this->default}") {
             // Deal with home page.
@@ -351,7 +351,7 @@ class Menu extends AbstractMenu
      */
     protected function calcBase(mixed $path, array $menuItems = []): string|int|null
     {
-        $path = trim($path, '/');
+        $path = \trim($path, '/');
         if ($path === '' || !isset($menuItems[$path])) {
             // Use active menu item or fall back to default menu item.
             return $this->active ?: $this->default;
@@ -383,7 +383,7 @@ class Menu extends AbstractMenu
         $this->base = $this->calcBase($params['base'], $menuItems);
         if ($start > 1) {
             $parts = explode('/', $this->base);
-            $this->root = implode('/', array_splice($parts, 0, $start-1));
+            $this->root = \implode('/', array_splice($parts, 0, $start-1));
         }
 
         foreach ($menuItems as $name => $item) {
@@ -396,7 +396,7 @@ class Menu extends AbstractMenu
 
             if (($start && $start > $level)
                 || ($end && $level > $end)
-                || ($start > 1 && strpos($name, $this->root . '/') !== 0)
+                || ($start > 1 && \strpos($name, $this->root . '/') !== 0)
             ) {
                 continue;
             }

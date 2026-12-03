@@ -106,7 +106,7 @@ class JsonResponse extends Response
         } elseif ($value instanceof HtmlResponse) {
             // Add HTML response (numeric keys are always integers).
             $key =  !$key || is_int($key) ? 'html' : $key;
-            $this->content[$key] = trim((string) $value);
+            $this->content[$key] = \trim((string) $value);
 
         } elseif (null === $key) {
             // If the returned value was not an array, put the contents into data variable.

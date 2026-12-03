@@ -67,7 +67,7 @@ final class JoomlaContentCache implements ContentCacheInterface
             $controller = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController('output', [
                 'defaultgroup' => $group,
                 'caching' => true,
-                'lifetime' => max(1, (int) ceil(min($lifetime, (int) $app->get('cachetime', 15) * 60) / 60)),
+                'lifetime' => \max(1, (int) ceil(\min($lifetime, (int) $app->get('cachetime', 15) * 60) / 60)),
             ]);
             $this->controllers[$group] = $controller;
         }

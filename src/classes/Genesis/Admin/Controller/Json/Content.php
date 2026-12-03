@@ -59,7 +59,7 @@ class Content extends JsonController
     public function terms(): JsonResponse
     {
         $provider = $this->manager()->provider($this->param('source'));
-        $taxonomy = preg_replace('/[^a-z0-9_\-]/i', '', $this->param('taxonomy'));
+        $taxonomy = \preg_replace('/[^a-z0-9_\-]/i', '', $this->param('taxonomy'));
         if (!$provider || !isset($provider->getTaxonomies()[$taxonomy])) {
             return new JsonResponse(['items' => []]);
         }
@@ -78,7 +78,7 @@ class Content extends JsonController
     {
         $value = $this->request->get[$name] ?? '';
 
-        return is_scalar($value) ? trim((string) $value) : '';
+        return is_scalar($value) ? \trim((string) $value) : '';
     }
 
     protected function term(): string
@@ -88,7 +88,7 @@ class Content extends JsonController
 
     protected function limit(): int
     {
-        return max(1, min(self::MAX_RESULTS, (int) ($this->param('limit') ?: 20)));
+        return \max(1, \min(self::MAX_RESULTS, (int) ($this->param('limit') ?: 20)));
     }
 
     /**

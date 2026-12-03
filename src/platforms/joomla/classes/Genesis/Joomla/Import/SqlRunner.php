@@ -71,7 +71,7 @@ class SqlRunner
                     $parents = $this->values($statement, 'parent_id');
                     $missing = array_diff($parents, $inserted[$table] ?? [], $this->existing($table, $parents));
                     if ($missing) {
-                        return "Line {$line}: #__{$table} has no item " . implode(', ', $missing) . ' (parent_id).';
+                        return "Line {$line}: #__{$table} has no item " . \implode(', ', $missing) . ' (parent_id).';
                     }
                     $inserted[$table] = array_merge($inserted[$table] ?? [], $this->values($statement, 'id'));
                 }
@@ -81,7 +81,7 @@ class SqlRunner
                     $allowed = $this->fieldsOfContexts($fields);
                     $refused = array_diff($fields, $allowed);
                     if ($refused) {
-                        return "Line {$line}: field " . implode(', ', $refused) . ' is not an article, category or contact field of this site.';
+                        return "Line {$line}: field " . \implode(', ', $refused) . ' is not an article, category or contact field of this site.';
                     }
                 }
             }
@@ -115,7 +115,7 @@ class SqlRunner
             foreach ($statements as $statement) {
                 $line = $statement['line'];
                 $this->db->setQuery(SqlImportValidator::toSql($statement, $prefix . $statement['table'], $quoteName, $quote))->execute();
-                $rows += max(0, (int) $this->db->getAffectedRows());
+                $rows += \max(0, (int) $this->db->getAffectedRows());
                 $executed++;
             }
 
@@ -185,7 +185,7 @@ class SqlRunner
         $query = $this->db->getQuery(true)
             ->select($this->db->quoteName('id'))
             ->from($this->db->quoteName('#__' . $table))
-            ->where($this->db->quoteName('id') . ' IN (' . implode(',', array_map('intval', $ids)) . ')');
+            ->where($this->db->quoteName('id') . ' IN (' . \implode(',', array_map('intval', $ids)) . ')');
         if ($table === 'menu') {
             $query->where($this->db->quoteName('client_id') . ' = 0');
         }
@@ -208,8 +208,8 @@ class SqlRunner
         $query = $this->db->getQuery(true)
             ->select($this->db->quoteName('id'))
             ->from($this->db->quoteName('#__fields'))
-            ->where($this->db->quoteName('id') . ' IN (' . implode(',', array_map('intval', $ids)) . ')')
-            ->where($this->db->quoteName('context') . ' IN (' . implode(',', $contexts) . ')');
+            ->where($this->db->quoteName('id') . ' IN (' . \implode(',', array_map('intval', $ids)) . ')')
+            ->where($this->db->quoteName('context') . ' IN (' . \implode(',', $contexts) . ')');
 
         return array_map('intval', (array) $this->db->setQuery($query)->loadColumn());
     }

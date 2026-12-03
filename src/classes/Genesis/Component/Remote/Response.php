@@ -59,7 +59,7 @@ class Response
      */
     public static function setMethod(string $method = 'auto'): self
     {
-        if (!in_array($method, ['auto', 'curl', 'fopen'], true)) {
+        if (!\in_array($method, ['auto', 'curl', 'fopen'], true)) {
             $method = 'auto';
         }
 
@@ -83,7 +83,7 @@ class Response
         }
 
         $options = array_replace_recursive(self::$defaults, $options);
-        $method  = 'get' . ucfirst(strtolower(self::$method));
+        $method  = 'get' . ucfirst(\strtolower(self::$method));
 
         self::$callback = $callback;
         return static::$method($uri, $options, $callback);
@@ -106,7 +106,7 @@ class Response
      */
     public static function isFopenAvailable(): bool
     {
-        return preg_match('/1|yes|on|true/i', (string) ini_get('allow_url_fopen')) === 1;
+        return \preg_match('/1|yes|on|true/i', (string) ini_get('allow_url_fopen')) === 1;
     }
 
     /**
@@ -129,7 +129,7 @@ class Response
         }
 
         if ($bytes_transferred > 0) {
-            if (in_array($notification_code, [STREAM_NOTIFY_PROGRESS, STREAM_NOTIFY_COMPLETED], true) || $isCurlResource) {
+            if (\in_array($notification_code, [STREAM_NOTIFY_PROGRESS, STREAM_NOTIFY_COMPLETED], true) || $isCurlResource) {
 
                 $progress = [
                     'code'        => $notification_code,

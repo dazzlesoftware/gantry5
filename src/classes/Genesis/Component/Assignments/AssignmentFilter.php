@@ -142,7 +142,7 @@ class AssignmentFilter
      */
     protected function calcMin(float|int $carry, float|int $item): float
     {
-        return $carry ? min($carry, $item) : $item;
+        return $carry ? \min($carry, $item) : $item;
     }
 
     /**
@@ -153,7 +153,7 @@ class AssignmentFilter
      */
     protected function calcMax(float|int $carry, float|int $item): float
     {
-        return (float) max($carry, $item);
+        return (float) \max($carry, $item);
     }
 
     /**

@@ -115,10 +115,10 @@ class Particles
         $list = [];
         foreach ($particles as $name => $particle) {
             $type = isset($particle['type']) ? $particle['type'] : 'particle';
-            if (in_array($type, $exclude, true)) {
+            if (\in_array($type, $exclude, true)) {
                 continue;
             }
-            if (in_array($type, ['spacer', 'system'], true)) {
+            if (\in_array($type, ['spacer', 'system'], true)) {
                 $type = 'position';
             }
             if ($this->isThemeParticle($name)) {
@@ -296,8 +296,8 @@ class Particles
      */
     public function category(string $name, array $particle = []): array
     {
-        $category = strtolower(trim((string)($particle['category'] ?? '')));
-        $category = str_replace(['_', ' '], '-', $category);
+        $category = \strtolower(\trim((string)($particle['category'] ?? '')));
+        $category = \str_replace(['_', ' '], '-', $category);
 
         if (!isset(self::CATEGORIES[$category])) {
             $category = 'general';

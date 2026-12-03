@@ -103,6 +103,55 @@ final class SourceCode
     }
 
     /**
+     * Functions PHP compiles as frameless calls (FRAMELESS_ICALL) for some argument counts:
+     * PHP 8.4 and 8.5; PHP 8.6 adds clamp, ltrim, rtrim, str_ends_with, strtolower, strtoupper.
+     * (opcache.opt_debug_level=0x10000 of a call of every internal function, 0 to 3 arguments.)
+     */
+    public const FRAMELESS_FUNCTIONS = [
+        'clamp', 'class_exists', 'dechex', 'dirname', 'implode', 'in_array', 'is_numeric', 'ltrim', 'max', 'min',
+        'preg_match', 'preg_replace', 'property_exists', 'rtrim', 'str_contains', 'str_ends_with', 'str_replace',
+        'str_starts_with', 'strpos', 'strstr', 'strtolower', 'strtoupper', 'strtr', 'substr', 'trim',
+    ];
+
+    /**
+     * Token indexes of unqualified calls of frameless functions in a namespaced file. In a namespace,
+     * PHP 8.4+ compiles them with a fallback to a namespaced function of the same name (JMP_FRAMELESS):
+     * an extra branch that only runs if such a function exists.
+     *
+     * @param list<array{0:int|string,1:string,2:int}|string> $tokens
+     * @return list<int>
+     */
+    public static function unqualifiedFramelessCalls(array $tokens): array
+    {
+        $found = [];
+        $namespaced = false;
+        foreach ($tokens as $i => $token) {
+            if (!is_array($token)) {
+                continue;
+            }
+            if ($token[0] === T_NAMESPACE && self::next($tokens, $i) !== T_NS_SEPARATOR) {
+                $namespaced = true;
+                continue;
+            }
+            if (!$namespaced || $token[0] !== T_STRING || !in_array(strtolower($token[1]), self::FRAMELESS_FUNCTIONS, true) || self::next($tokens, $i) !== '(') {
+                continue;
+            }
+            // Not a method, a static call, a declaration or an import.
+            $previous = self::previousIndex($tokens, $i);
+            $type = $previous === null ? null : (is_array($tokens[$previous]) ? $tokens[$previous][0] : $tokens[$previous]);
+            if (in_array($type, [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON, T_FUNCTION, T_NEW, T_CONST, T_USE], true)) {
+                continue;
+            }
+            if ($type === '&' && self::previous($tokens, $previous) === T_FUNCTION) {
+                continue;
+            }
+            $found[] = $i;
+        }
+
+        return $found;
+    }
+
+    /**
      * Calls of methods with these names (->name( or ::name().
      *
      * @param list<string> $names lower case method names

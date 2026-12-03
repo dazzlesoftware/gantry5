@@ -256,7 +256,7 @@ abstract class AbstractTableProvider extends AbstractContentProvider
         $terms = [];
         foreach ((array) $db->setQuery($query)->loadObjectList() as $row) {
             $level = (int) ($row->level ?? 1);
-            $terms[] = ['id' => (int) $row->id, 'title' => str_repeat('- ', max(0, $level - 1)) . $row->title];
+            $terms[] = ['id' => (int) $row->id, 'title' => str_repeat('- ', \max(0, $level - 1)) . $row->title];
         }
 
         return $terms;
@@ -338,7 +338,7 @@ abstract class AbstractTableProvider extends AbstractContentProvider
                         ->select($db->quoteName('m.content_item_id'))
                         ->from($db->quoteName($this->tagMapTable, 'm'))
                         ->where($db->quoteName('m.type_alias') . ' = :genesis_type_alias')
-                        ->where($db->quoteName('m.tag_id') . ' IN (' . implode(',', array_map('intval', $tags)) . ')');
+                        ->where($db->quoteName('m.tag_id') . ' IN (' . \implode(',', array_map('intval', $tags)) . ')');
                     $query->where($db->quoteName('a.id') . ' IN (' . $sub . ')')
                         ->bind(':genesis_type_alias', $alias);
                 }
@@ -437,7 +437,7 @@ abstract class AbstractTableProvider extends AbstractContentProvider
             $item->title = htmlspecialchars((string) $row->title, ENT_QUOTES | ENT_HTML5, 'UTF-8', false);
             $item->alias = (string) $row->alias;
             $intro = (string) ($row->{$this->introColumn} ?? '');
-            $excerpt = $this->excerptColumn ? trim((string) ($row->{$this->excerptColumn} ?? '')) : '';
+            $excerpt = $this->excerptColumn ? \trim((string) ($row->{$this->excerptColumn} ?? '')) : '';
             $item->excerpt = $excerpt !== '' ? $excerpt : $intro;
             $item->content = $query->withContent ? $intro . (string) ($row->{$this->fullColumn} ?? '') : '';
             $item->image = $this->image($images, $this->primaryImage, $item->title);
@@ -448,7 +448,7 @@ abstract class AbstractTableProvider extends AbstractContentProvider
             $item->featured = (bool) $row->featured;
 
             $authorId = (int) $row->created_by;
-            $authorName = trim((string) $row->created_by_alias) ?: ($authors[$authorId] ?? '');
+            $authorName = \trim((string) $row->created_by_alias) ?: ($authors[$authorId] ?? '');
             $item->author = $authorName !== '' ? ['id' => $authorId, 'name' => $authorName, 'url' => ''] : null;
 
             $item->categories = [[
@@ -459,7 +459,7 @@ abstract class AbstractTableProvider extends AbstractContentProvider
             ]];
             $item->tags = $tags[$id] ?? [];
             $item->fields = $fields[$id] ?? [];
-            $item->meta = ['hits' => (int) $row->hits, 'language' => $language, 'created' => $this->date($row->created), 'created_by_alias' => trim((string) $row->created_by_alias)];
+            $item->meta = ['hits' => (int) $row->hits, 'language' => $language, 'created' => $this->date($row->created), 'created_by_alias' => \trim((string) $row->created_by_alias)];
 
             $items[] = $item;
         }

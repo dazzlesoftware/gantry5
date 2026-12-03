@@ -70,7 +70,7 @@ class CategoryFinder extends Finder
 
             $db = $this->db;
             array_walk($ids, static function (mixed &$item) use ($db): void { $item = $db->quote($item); });
-            $idList = implode(',', $ids);
+            $idList = \implode(',', $ids);
 
             // Create a subquery for the subcategory list
             $subQuery = $this->db->getQuery(true)
@@ -79,7 +79,7 @@ class CategoryFinder extends Finder
                 ->join('INNER', '#__categories AS this ON sub.lft > this.lft AND sub.rgt < this.rgt')
                 ->where("this.id IN ({$idList})");
 
-            if (is_numeric($levels)) {
+            if (\is_numeric($levels)) {
                 $subQuery->where('sub.level <= this.level + ' . (int) $levels);
             }
 
@@ -101,7 +101,7 @@ class CategoryFinder extends Finder
         if (!$language) {
             return $this;
         }
-        if ($language === true || is_numeric($language)) {
+        if ($language === true || \is_numeric($language)) {
             /** @var CMSApplication $application */
             $application = Factory::getApplication();
 

@@ -116,7 +116,7 @@ final class MenuSource
      */
     private static function item(string $path, string $parent, int $level, string $title, string $url): array
     {
-        $alias = ($pos = strrpos($path, '/')) === false ? $path : substr($path, $pos + 1);
+        $alias = ($pos = strrpos($path, '/')) === false ? $path : \substr($path, $pos + 1);
 
         return [
             'id' => $path,

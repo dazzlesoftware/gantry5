@@ -119,7 +119,7 @@ class ContentFinder extends Finder
         if (!$language) {
             return $this;
         }
-        if ($language === true || is_numeric($language)) {
+        if ($language === true || \is_numeric($language)) {
             /** @var CMSApplication $application */
             $application = Factory::getApplication();
             $language = $application->getLanguage()->getTag();
@@ -227,7 +227,7 @@ class ContentFinder extends Finder
         $items = array_map('trim', explode(',', $input));
 
         foreach ($items as $item) {
-            if (is_numeric($item)) {
+            if (\is_numeric($item)) {
                 $tagIdsArray[] = (int)$item;
             } else {
                 $tagNamesArray[] = $item;
@@ -240,7 +240,7 @@ class ContentFinder extends Finder
             $query = $this->db->getQuery(true)
                 ->select($this->db->quoteName('id'))
                 ->from($this->db->quoteName('#__tags'))
-                ->where($this->db->quoteName('title') . ' IN (' . implode(',', array_map([$this->db, 'quote'], $tagNamesArray)) . ')');
+                ->where($this->db->quoteName('title') . ' IN (' . \implode(',', array_map([$this->db, 'quote'], $tagNamesArray)) . ')');
 
             $this->db->setQuery($query);
             $tagIdsFromNames = $this->db->loadColumn();

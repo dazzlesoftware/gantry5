@@ -166,7 +166,7 @@ class OutlineArchive
 
         /** @var \SplFileInfo $file */
         foreach ($iterator as $file) {
-            if (is_link($file->getPathname()) || preg_match('/[\x00-\x1f\x7f]/', $file->getFilename())) {
+            if (is_link($file->getPathname()) || \preg_match('/[\x00-\x1f\x7f]/', $file->getFilename())) {
                 throw new \RuntimeException('Invalid export file.', 400);
             }
         }
@@ -204,7 +204,7 @@ class OutlineArchive
                 }
 
                 foreach ($this->collectYamlFiles($outlineDir) as $relPath => $absPath) {
-                    $key = (string) preg_replace('/\.ya?ml$/i', '', (string) $relPath);
+                    $key = (string) \preg_replace('/\.ya?ml$/i', '', (string) $relPath);
                     // The export writes the "particles" and "page" sections as one file per
                     // particle or page section: a particles.yaml or page.yaml would collide.
                     if (isset($config[$key]) || $key === 'particles' || $key === 'page') {
@@ -252,7 +252,7 @@ class OutlineArchive
                 continue;
             }
             foreach ($this->entries($menuDir) as $entry) {
-                if (!preg_match('/^([a-z0-9_-]+)\.ya?ml$/i', $entry, $match) || isset($menus[$match[1]])) {
+                if (!\preg_match('/^([a-z0-9_-]+)\.ya?ml$/i', $entry, $match) || isset($menus[$match[1]])) {
                     continue;
                 }
 
@@ -326,14 +326,14 @@ class OutlineArchive
                 return;
             }
 
-            if (!is_string($value) || !preg_match('#^(genesis-media|genesis-theme)://([A-Za-z0-9_./ -]+)$#', $value, $match)) {
+            if (!is_string($value) || !\preg_match('#^(genesis-media|genesis-theme)://([A-Za-z0-9_./ -]+)$#', $value, $match)) {
                 return;
             }
 
             [, $stream, $path] = $match;
             if (!static::isSafeRelativePath($path)
-                || ($stream === 'genesis-theme' && !str_starts_with($path, 'images/'))
-                || !in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), $extensions, true)
+                || ($stream === 'genesis-theme' && !\str_starts_with($path, 'images/'))
+                || !\in_array(\strtolower(pathinfo($path, PATHINFO_EXTENSION)), $extensions, true)
                 || PathGuard::isForbiddenFile($path)
                 || !$exists($value)
             ) {
@@ -377,7 +377,7 @@ class OutlineArchive
                 }
 
                 $type = isset($data['type']) && is_string($data['type']) ? $data['type'] : 'item';
-                $slug = trim((string) preg_replace('/[^a-z0-9_-]+/', '-', strtolower(str_replace('.', '-', $type))), '-');
+                $slug = \trim((string) \preg_replace('/[^a-z0-9_-]+/', '-', \strtolower(\str_replace('.', '-', $type))), '-');
                 $ordered[sprintf('%02d-%s', count($ordered) + 1, $slug)] = $data;
             }
 
@@ -548,7 +548,7 @@ class OutlineArchive
         $this->deleteRecursive($outlineDir);
         foreach ($files as $relPath => $raw) {
             $destination = "{$outlineDir}/{$relPath}";
-            $this->createFolder(dirname($destination));
+            $this->createFolder(\dirname($destination));
             file_put_contents($destination, $raw);
         }
     }
@@ -564,7 +564,7 @@ class OutlineArchive
         $prepared = [];
         foreach ($this->entries($sourceDir) as $entry) {
             $path = $sourceDir . '/' . $entry;
-            if (!preg_match('/^([a-z0-9_-]+)\.ya?ml$/i', $entry, $match) || !is_file($path) || is_link($path)) {
+            if (!\preg_match('/^([a-z0-9_-]+)\.ya?ml$/i', $entry, $match) || !is_file($path) || is_link($path)) {
                 continue;
             }
 
@@ -616,19 +616,19 @@ class OutlineArchive
                     continue;
                 }
 
-                $rel = str_replace('\\', '/', substr($full, strlen($streamDir) + 1));
+                $rel = \str_replace('\\', '/', \substr($full, strlen($streamDir) + 1));
                 if (!static::isSafeRelativePath($rel)
-                    || !preg_match('#^[A-Za-z0-9_. /-]+$#', $rel)
-                    || ($stream === 'genesis-theme' && !str_starts_with($rel, 'images/'))
-                    || !in_array(strtolower(pathinfo($rel, PATHINFO_EXTENSION)), static::fileExtensions(), true)
+                    || !\preg_match('#^[A-Za-z0-9_. /-]+$#', $rel)
+                    || ($stream === 'genesis-theme' && !\str_starts_with($rel, 'images/'))
+                    || !\in_array(\strtolower(pathinfo($rel, PATHINFO_EXTENSION)), static::fileExtensions(), true)
                     || PathGuard::isForbiddenFile($rel)
                 ) {
                     continue;
                 }
 
-                if (strtolower(pathinfo($rel, PATHINFO_EXTENSION)) === 'svg') {
+                if (\strtolower(pathinfo($rel, PATHINFO_EXTENSION)) === 'svg') {
                     $content = @file_get_contents($full);
-                    if ($content === false || preg_match('/<\s*script|\bon[a-z]+\s*=|javascript\s*:|<\s*foreignObject|<!ENTITY|<\s*iframe|<\s*embed|<\s*object/i', $content)) {
+                    if ($content === false || \preg_match('/<\s*script|\bon[a-z]+\s*=|javascript\s*:|<\s*foreignObject|<!ENTITY|<\s*iframe|<\s*embed|<\s*object/i', $content)) {
                         continue;
                     }
                 }
@@ -638,7 +638,7 @@ class OutlineArchive
                     continue;
                 }
 
-                $parent = dirname($target);
+                $parent = \dirname($target);
                 if (!is_dir($parent) && !@mkdir($parent, 0755, true) && !is_dir($parent)) {
                     continue;
                 }
@@ -776,7 +776,7 @@ class OutlineArchive
 
         foreach ($this->entries($positionsDir) as $entry) {
             $path = $positionsDir . '/' . $entry;
-            if (!preg_match('/^([A-Za-z0-9_-]+)\.ya?ml$/', $entry, $match) || !is_file($path) || is_link($path)) {
+            if (!\preg_match('/^([A-Za-z0-9_-]+)\.ya?ml$/', $entry, $match) || !is_file($path) || is_link($path)) {
                 continue;
             }
 
@@ -791,7 +791,7 @@ class OutlineArchive
             if (is_dir($moduleDir) && !is_link($moduleDir)) {
                 foreach ($this->entries($moduleDir) as $moduleEntry) {
                     $modulePath = $moduleDir . '/' . $moduleEntry;
-                    if (preg_match('/^([A-Za-z0-9_-]+)\.ya?ml$/', $moduleEntry, $moduleMatch) && is_file($modulePath) && !is_link($modulePath)) {
+                    if (\preg_match('/^([A-Za-z0-9_-]+)\.ya?ml$/', $moduleEntry, $moduleMatch) && is_file($modulePath) && !is_link($modulePath)) {
                         $modules[$moduleMatch[1]] = $this->parseConfiguration((string) file_get_contents($modulePath)) ?? [];
                     }
                 }
@@ -841,7 +841,7 @@ class OutlineArchive
      */
     protected static function isName(string $name): bool
     {
-        return (bool) preg_match('/^[a-z0-9_-]+$/i', $name);
+        return (bool) \preg_match('/^[a-z0-9_-]+$/i', $name);
     }
 
     /**
@@ -853,8 +853,8 @@ class OutlineArchive
             return false;
         }
 
-        foreach (explode('/', str_replace('\\', '/', $path)) as $segment) {
-            if ($segment === '' || $segment[0] === '.' || trim($segment) !== $segment) {
+        foreach (explode('/', \str_replace('\\', '/', $path)) as $segment) {
+            if ($segment === '' || $segment[0] === '.' || \trim($segment) !== $segment) {
                 return false;
             }
         }
@@ -867,7 +867,7 @@ class OutlineArchive
      */
     public static function title(string $name): string
     {
-        return $name === 'default' ? 'Default' : ucwords(trim((string) preg_replace(['|_|', '|/|'], [' ', ' / '], $name)));
+        return $name === 'default' ? 'Default' : ucwords(\trim((string) \preg_replace(['|_|', '|/|'], [' ', ' / '], $name)));
     }
 
     /**
@@ -918,13 +918,13 @@ class OutlineArchive
             }
 
             if (is_dir($path)) {
-                if ($maxDepth > 1 && preg_match('/^[A-Za-z0-9_-]+$/', $entry)) {
+                if ($maxDepth > 1 && \preg_match('/^[A-Za-z0-9_-]+$/', $entry)) {
                     $result += $this->collectYamlFiles($path, $maxDepth - 1, $rel);
                 }
                 continue;
             }
 
-            if (is_file($path) && preg_match('/^[A-Za-z0-9_.-]+\.ya?ml$/i', $entry)) {
+            if (is_file($path) && \preg_match('/^[A-Za-z0-9_.-]+\.ya?ml$/i', $entry)) {
                 $result[$rel] = $path;
             }
         }

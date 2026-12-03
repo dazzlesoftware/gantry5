@@ -118,11 +118,11 @@ class SqlImportValidator
             return ['statements' => [], 'errors' => ['The SQL file is larger than ' . (static::MAX_SIZE >> 20) . ' MB.']];
         }
 
-        if (str_starts_with($sql, "\xEF\xBB\xBF")) {
-            $sql = substr($sql, 3);
+        if (\str_starts_with($sql, "\xEF\xBB\xBF")) {
+            $sql = \substr($sql, 3);
         }
 
-        if (!preg_match('//u', $sql)) {
+        if (!\preg_match('//u', $sql)) {
             return ['statements' => [], 'errors' => ['The SQL file is not valid UTF-8.']];
         }
 
@@ -183,7 +183,7 @@ class SqlImportValidator
                 $sql[] = $quoteName((string) $column) . ' = ' . $value($item);
             }
 
-            return implode($glue, $sql);
+            return \implode($glue, $sql);
         };
 
         if ($statement['type'] === 'UPDATE') {
@@ -200,13 +200,13 @@ class SqlImportValidator
 
         $rows = [];
         foreach ($statement['rows'] as $row) {
-            $rows[] = '(' . implode(', ', array_map($value, $row)) . ')';
+            $rows[] = '(' . \implode(', ', array_map($value, $row)) . ')';
         }
 
         return ($statement['ignore'] ? 'INSERT IGNORE' : 'INSERT')
             . ' INTO ' . $quoteName($table)
-            . ' (' . implode(', ', array_map($quoteName, $statement['columns'])) . ')'
-            . ' VALUES ' . implode(', ', $rows);
+            . ' (' . \implode(', ', array_map($quoteName, $statement['columns'])) . ')'
+            . ' VALUES ' . \implode(', ', $rows);
     }
 
     /**
@@ -242,7 +242,7 @@ class SqlImportValidator
                 if ($current) {
                     throw new \UnexpectedValueException("Line {$line}: a comment inside a statement is not allowed.");
                 }
-                $end = strpos($sql, "\n", $i);
+                $end = \strpos($sql, "\n", $i);
                 $i = $end === false ? $n : $end;
                 continue;
             }
@@ -267,12 +267,12 @@ class SqlImportValidator
             }
 
             if ($c === '`') {
-                $end = strpos($sql, '`', $i + 1);
+                $end = \strpos($sql, '`', $i + 1);
                 if ($end === false) {
                     throw new \UnexpectedValueException("Line {$line}: unterminated identifier.");
                 }
-                $name = substr($sql, $i + 1, $end - $i - 1);
-                if (!preg_match('/^(#__)?[A-Za-z0-9_]+$/D', $name)) {
+                $name = \substr($sql, $i + 1, $end - $i - 1);
+                if (!\preg_match('/^(#__)?[A-Za-z0-9_]+$/D', $name)) {
                     throw new \UnexpectedValueException("Line {$line}: invalid identifier.");
                 }
                 $current[] = ['ident', $name, $line];
@@ -280,9 +280,9 @@ class SqlImportValidator
                 continue;
             }
 
-            if (preg_match('/\G-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?/A', $sql, $m, 0, $i) && !($c === '-' && $current && \in_array(end($current)[0], ['number', 'string', 'ident', 'word'], true))) {
+            if (\preg_match('/\G-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?/A', $sql, $m, 0, $i) && !($c === '-' && $current && \in_array(end($current)[0], ['number', 'string', 'ident', 'word'], true))) {
                 $next = $sql[$i + \strlen($m[0])] ?? '';
-                if ($next !== '' && preg_match('/[A-Za-z0-9_]/', $next)) {
+                if ($next !== '' && \preg_match('/[A-Za-z0-9_]/', $next)) {
                     throw new \UnexpectedValueException("Line {$line}: invalid number.");
                 }
                 $current[] = ['number', $m[0], $line];
@@ -290,7 +290,7 @@ class SqlImportValidator
                 continue;
             }
 
-            if (preg_match('/\G[A-Za-z_][A-Za-z0-9_]*/A', $sql, $m, 0, $i)) {
+            if (\preg_match('/\G[A-Za-z_][A-Za-z0-9_]*/A', $sql, $m, 0, $i)) {
                 $current[] = ['word', $m[0], $line];
                 $i += \strlen($m[0]);
                 continue;
@@ -453,7 +453,7 @@ class SqlImportValidator
                 throw new \UnexpectedValueException('home can only be 0 (the home page of the site is not changed by an import).');
             }
             if ($table === 'menu' && $column === 'link'
-                && !($value === null || $value === '' || (\is_string($value) && preg_match('#^(index\.php\?|https?://)[^\s\x00-\x1f]*$#iD', $value)))) {
+                && !($value === null || $value === '' || (\is_string($value) && \preg_match('#^(index\.php\?|https?://)[^\s\x00-\x1f]*$#iD', $value)))) {
                 throw new \UnexpectedValueException('a menu item link can only be "index.php?..." or an http(s) URL.');
             }
         };
@@ -490,7 +490,7 @@ class SqlImportValidator
             sort($where);
             sort($sorted);
             if ($where !== $sorted) {
-                throw new \UnexpectedValueException("an UPDATE of #__{$table} changes one row: WHERE compares exactly " . implode(' and ', $keys) . '.');
+                throw new \UnexpectedValueException("an UPDATE of #__{$table} changes one row: WHERE compares exactly " . \implode(' and ', $keys) . '.');
             }
             foreach ($statement['where'] as $column => $value) {
                 if ($column === 'extension' ? !\is_string($value) : (!\is_int($value) || $value < 1)) {
@@ -516,13 +516,13 @@ class SqlImportValidator
         }
         $this->pos++;
 
-        return strtoupper((string) $token[1]);
+        return \strtoupper((string) $token[1]);
     }
 
     protected function acceptKeyword(string $keyword): bool
     {
         $token = $this->tokens[$this->pos] ?? null;
-        if ($token !== null && $token[0] === 'word' && strtoupper((string) $token[1]) === $keyword) {
+        if ($token !== null && $token[0] === 'word' && \strtoupper((string) $token[1]) === $keyword) {
             $this->pos++;
 
             return true;
@@ -564,7 +564,7 @@ class SqlImportValidator
     {
         $token = $this->tokens[$this->pos] ?? null;
         $name = $token !== null && $token[0] === 'ident' ? (string) $token[1] : '';
-        if (!preg_match('/^#__([a-z0-9_]+)$/D', $name, $m)) {
+        if (!\preg_match('/^#__([a-z0-9_]+)$/D', $name, $m)) {
             throw new \UnexpectedValueException('the table must be written as `#__name` (the site prefix placeholder in backticks).');
         }
         if (!\in_array($m[1], static::TABLES, true)) {
@@ -578,12 +578,12 @@ class SqlImportValidator
     protected function column(): string
     {
         $token = $this->tokens[$this->pos] ?? null;
-        if ($token === null || !\in_array($token[0], ['word', 'ident'], true) || !preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/D', (string) $token[1])) {
+        if ($token === null || !\in_array($token[0], ['word', 'ident'], true) || !\preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/D', (string) $token[1])) {
             throw new \UnexpectedValueException('column name expected.');
         }
         $this->pos++;
 
-        return strtolower((string) $token[1]);
+        return \strtolower((string) $token[1]);
     }
 
     /**
@@ -651,7 +651,7 @@ class SqlImportValidator
             $this->pos++;
             $number = (string) $token[1];
 
-            if (preg_match('/^-?\d+$/D', $number) && \strlen(ltrim($number, '-')) < 19) {
+            if (\preg_match('/^-?\d+$/D', $number) && \strlen(\ltrim($number, '-')) < 19) {
                 return (int) $number;
             }
             $float = (float) $number;
@@ -662,7 +662,7 @@ class SqlImportValidator
             return $float;
         }
 
-        if ($token[0] === 'word' && strtoupper((string) $token[1]) === 'NULL') {
+        if ($token[0] === 'word' && \strtoupper((string) $token[1]) === 'NULL') {
             $this->pos++;
 
             return null;

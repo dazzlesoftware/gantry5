@@ -26,7 +26,7 @@ class Translator extends BaseTranslator
             /** @var \phpbb\language\language $language */
             $language = Runtime::service('language');
 
-            $this->active(substr($language->get_used_language(), 0, 2) ?: 'en');
+            $this->active(\substr($language->get_used_language(), 0, 2) ?: 'en');
         }
     }
 }

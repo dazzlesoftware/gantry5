@@ -17,10 +17,10 @@ class NavMenuEditWalker extends \Walker_Nav_Menu_Edit
     {
         parent::start_el($output, $item, $depth, $args, $id);
 
-        if ('custom' !== $item->type || strpos($item->attr_title, 'genesis-particle-') !== 0) {
+        if ('custom' !== $item->type || \strpos($item->attr_title, 'genesis-particle-') !== 0) {
             return;
         }
 
-        $output = str_replace('field-url', 'field-url hidden', $output);
+        $output = \str_replace('field-url', 'field-url hidden', $output);
     }
 }

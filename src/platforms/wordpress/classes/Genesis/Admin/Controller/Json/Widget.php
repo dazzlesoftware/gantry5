@@ -238,9 +238,9 @@ class Widget extends JsonController
         foreach ($input as $key => $field) {
             if (is_array($field)) {
                 $input[$key] = $this->castInput($field);
-            } elseif (is_string($field) && strtolower($field) === 'true') {
+            } elseif (is_string($field) && \strtolower($field) === 'true') {
                 $input[$key] = true;
-            } elseif (is_string($field) && strtolower($field) === 'false') {
+            } elseif (is_string($field) && \strtolower($field) === 'false') {
                 $input[$key] = false;
             } elseif ((string) $field === (string)(int) $field) {
                 $input[$key] = (int)$field;

@@ -66,7 +66,7 @@ class Validator
             // Fields outside the scope are not in the form (e.g. required fields of the particle).
             $messages = array_filter(
                 $messages,
-                static fn ($name): bool => $name === $scope || str_starts_with((string) $name, $scope . '.'),
+                static fn ($name): bool => $name === $scope || \str_starts_with((string) $name, $scope . '.'),
                 ARRAY_FILTER_USE_KEY
             );
             if (!$messages) {
@@ -74,8 +74,9 @@ class Validator
             }
         }
 
-        if ($messages || $exception) {
-            throw new \RuntimeException(static::message($messages, $exception, $context), 400, $exception);
+        // BlueprintSchema::validate() throws only with field messages.
+        if ($messages) {
+            throw new \RuntimeException(static::message($messages, $context), 400, $exception);
         }
     }
 
@@ -154,7 +155,7 @@ class Validator
         $state = $schema->getState();
         foreach ((array) $state['items'] as $name => $field) {
             $name = (string) $name;
-            if (!is_array($field) || empty($field['validate']['required']) || str_contains($name, '*')) {
+            if (!is_array($field) || empty($field['validate']['required']) || \str_contains($name, '*')) {
                 continue;
             }
 
@@ -172,11 +173,10 @@ class Validator
 
     /**
      * @param array $fieldMessages field name => list of messages
-     * @param ValidationException|null $e
      * @param string $context
      * @return string
      */
-    protected static function message(array $fieldMessages, ?ValidationException $e, string $context): string
+    protected static function message(array $fieldMessages, string $context): string
     {
         $messages = [];
         foreach ($fieldMessages as $list) {
@@ -184,14 +184,10 @@ class Validator
                 $messages[] = (string) $message;
             }
         }
-        if (!$messages && $e) {
-            // Errors without field messages (e.g. a strict blueprint with an undefined key).
-            $messages[] = trim(str_replace('Form validation failed:', '', $e->getMessage()));
-        }
 
         $prefix = $context !== '' ? "Invalid settings for {$context}" : 'Invalid settings';
 
-        return $prefix . ': ' . implode('; ', array_unique($messages));
+        return $prefix . ': ' . \implode('; ', array_unique($messages));
     }
 
     /**

@@ -32,7 +32,7 @@ final class ContentProviderRegistry
     public function register(ContentProviderInterface $provider): self
     {
         $name = $provider->getName();
-        if (!preg_match('/^[a-z0-9][a-z0-9._\-]{0,63}$/', $name) || $name === ContentManager::MANUAL) {
+        if (!\preg_match('/^[a-z0-9][a-z0-9._\-]{0,63}$/', $name) || $name === ContentManager::MANUAL) {
             throw new \InvalidArgumentException(sprintf('Invalid content provider name "%s".', $name));
         }
 

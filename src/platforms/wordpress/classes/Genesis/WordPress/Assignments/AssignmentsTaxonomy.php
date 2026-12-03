@@ -88,7 +88,7 @@ class AssignmentsTaxonomy implements AssignmentsInterface
 			$list[$tax->name]['items'][] = [
 				'name'     => '',
                 // Pluralize the label (it can be "taxonomy", "archive" and maybe even something else)
-				'label'    => substr($this->type, -1, 1) === 'y' ? substr($this->type, 0, -1) . 'ies' : $this->type . 's',
+				'label'    => \substr($this->type, -1, 1) === 'y' ? \substr($this->type, 0, -1) . 'ies' : $this->type . 's',
 				'section'  => true,
 				'disabled' => true
 			];
@@ -165,7 +165,7 @@ class AssignmentsTaxonomy implements AssignmentsInterface
             foreach ($terms as $term) {
                 $items[] = [
                     'name'     => $term->term_id,
-                    'label'    => $term->level > 0 ? str_repeat('—', max(0, $term->level)) . ' ' . $term->name : $term->name,
+                    'label'    => $term->level > 0 ? str_repeat('—', \max(0, $term->level)) . ' ' . $term->name : $term->name,
                     'disabled' => false
                 ];
             }

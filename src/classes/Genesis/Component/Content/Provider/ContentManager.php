@@ -248,10 +248,10 @@ class ContentManager
         $data['text'] = $this->text($item, $config);
         $data['title_text'] = html_entity_decode(strip_tags($item->title), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         // Decoded text without markup, for templates that escape it themselves.
-        $data['plaintext'] = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($this->text($item, ['length' => 0] + $config)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        $data['plaintext'] = \trim((string) \preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($this->text($item, ['length' => 0] + $config)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
         $data['image'] = $this->image($item, $config);
         $data['date'] = $item->published;
-        $data['readmore'] = trim((string) ($config['readmore'] ?? '')) ?: 'Read More';
+        $data['readmore'] = \trim((string) ($config['readmore'] ?? '')) ?: 'Read More';
 
         $mapped = [];
         foreach ($map as $target => $path) {
@@ -364,7 +364,7 @@ class ContentManager
 
         // Joomla article finder orderings that providers name differently.
         if (isset($settings['orderby'])) {
-            $orderby = strtolower((string) $settings['orderby']);
+            $orderby = \strtolower((string) $settings['orderby']);
             $settings['orderby'] = ['publish_up' => 'published', 'date' => 'published', 'alias' => 'title'][$orderby] ?? $orderby;
         }
         // The finder treated 0 as "no limit".
@@ -405,24 +405,24 @@ class ContentManager
         // The values the content/query fields offer (ContentQuery reads them the same way).
         foreach (['categories', 'items'] as $key) {
             if (isset($content[$key]) && is_array($content[$key])) {
-                $content[$key] = implode(',', array_map('strval', $content[$key]));
+                $content[$key] = \implode(',', array_map('strval', $content[$key]));
             }
         }
         if (isset($content['ordering'])) {
-            $ordering = strtoupper((string) $content['ordering']);
+            $ordering = \strtoupper((string) $content['ordering']);
             if ($ordering === 'RANDOM') {
                 $content['orderby'] = 'random';
             }
             $content['ordering'] = $ordering === 'ASC' ? 'ASC' : 'DESC';
         }
-        if (isset($content['featured']) && !in_array($content['featured'], [ContentQuery::FEATURED_EXCLUDE, ContentQuery::FEATURED_ONLY], true)) {
+        if (isset($content['featured']) && !\in_array($content['featured'], [ContentQuery::FEATURED_EXCLUDE, ContentQuery::FEATURED_ONLY], true)) {
             $content['featured'] = ContentQuery::FEATURED_INCLUDE;
         }
         if (isset($content['limit'])) {
-            $content['limit'] = max(1, min(ContentQuery::MAX_LIMIT, (int) $content['limit']));
+            $content['limit'] = \max(1, \min(ContentQuery::MAX_LIMIT, (int) $content['limit']));
         }
         if (isset($content['offset'])) {
-            $content['offset'] = max(0, (int) $content['offset']);
+            $content['offset'] = \max(0, (int) $content['offset']);
         }
 
         unset($particle[$legacySourceKey]);
@@ -595,11 +595,11 @@ class ContentManager
         $length = (int) ($config['length'] ?? 0);
 
         if ($length > 0) {
-            $plain = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+            $plain = \trim((string) \preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
             if (mb_strlen($plain) > $length) {
                 $cut = mb_substr($plain, 0, $length);
                 $space = mb_strrpos($cut, ' ');
-                $plain = rtrim($space !== false && $space > $length * 0.6 ? mb_substr($cut, 0, $space) : $cut, " \t.,;:") . '…';
+                $plain = \rtrim($space !== false && $space > $length * 0.6 ? mb_substr($cut, 0, $space) : $cut, " \t.,;:") . '…';
             }
 
             return htmlspecialchars($plain, ENT_QUOTES | ENT_HTML5, 'UTF-8');

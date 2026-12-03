@@ -101,7 +101,7 @@ class Menu extends AbstractMenu
             foreach ($instance as $item) {
                 // Build the options array.
                 $groups[$menu][$item->id] = [
-                    'spacing' => str_repeat('&nbsp; ', max(0, $item->level)),
+                    'spacing' => str_repeat('&nbsp; ', \max(0, $item->level)),
                     'label' => $item->title
                 ];
             }
@@ -306,7 +306,7 @@ class Menu extends AbstractMenu
                 $id = reset($matches);
             } else {
                 // Try to match Genesis menu path to the menu item.
-                $route = trim(dirname("/{$path}"), '/\\');
+                $route = \trim(\dirname("/{$path}"), '/\\');
                 $slug = Genesis::basename($path);
 
                 // We may already have parent path matched to WP menu item; using it allows us to narrow down choices.
@@ -363,7 +363,7 @@ class Menu extends AbstractMenu
                 $tree = explode('/', $path);
                 $tree = array_combine($tree, $tree);
             }
-            $item['path'] = implode('/', $tree);
+            $item['path'] = \implode('/', $tree);
             $item['tree'] = $tree;
             $item['level'] = count($tree);
 
@@ -473,11 +473,11 @@ class Menu extends AbstractMenu
         }
 
         if ('custom' === $properties['type']) {
-            if (strpos($properties['link_title'], 'genesis-particle-') === 0) {
+            if (\strpos($properties['link_title'], 'genesis-particle-') === 0) {
                 // Detect newly created particle instance and convert it to a particle.
                 $properties['type'] = 'particle';
                 $properties['link'] = null;
-                $properties['particle'] = substr($properties['link_title'],  16);
+                $properties['particle'] = \substr($properties['link_title'],  16);
                 $properties['options'] = [
                     'particle' => ['enabled' => '0'],
                     'block' => ['extra' => []]
@@ -493,7 +493,7 @@ class Menu extends AbstractMenu
         $properties += [
             'title' => html_entity_decode($post->title, ENT_COMPAT | ENT_HTML5, 'UTF-8'),
             'target' => $post->target ?: '_self',
-            'class' => trim(implode(' ', $post->classes))
+            'class' => \trim(\implode(' ', $post->classes))
         ];
 
         // YAML file path compatibility.
@@ -508,8 +508,8 @@ class Menu extends AbstractMenu
      */
     protected function getMenuAlias(string $title): string
     {
-        $alias = preg_replace('|[ /]|u', '-', $title);
-        if (preg_match('|^[a-zA-Z0-9-_]+$|', $alias)) {
+        $alias = \preg_replace('|[ /]|u', '-', $title);
+        if (\preg_match('|^[a-zA-Z0-9-_]+$|', $alias)) {
             $alias = \strtolower($alias);
         }
 
@@ -605,7 +605,7 @@ class Menu extends AbstractMenu
             if ($object) {
                 // Update properties which do not come from WordPress.
                 foreach ($item as $key => $value) {
-                    if (!in_array($key, ['id', 'parent_id', 'object_id', 'type', 'alias', 'link', 'link_title', 'rel'])) {
+                    if (!\in_array($key, ['id', 'parent_id', 'object_id', 'type', 'alias', 'link', 'link_title', 'rel'])) {
                         $object[$key] = $value;
                     }
                 }
@@ -622,7 +622,7 @@ class Menu extends AbstractMenu
                     $tree = explode('/', $route);
                     $parentTree = $tree;
                     $alias = array_pop($parentTree);
-                    $parentRoute = implode('/', $parentTree);
+                    $parentRoute = \implode('/', $parentTree);
                     $check = isset($items[$parentRoute]) ? $items[$parentRoute] : null;
                     $parent_id = isset($check['id']) ? $check['id'] : null;
 

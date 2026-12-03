@@ -55,6 +55,6 @@ class ArticlesProvider extends AbstractTableProvider
 
     protected function tagRoute(int $id, string $alias, string $language): string
     {
-        return class_exists(TagsRouteHelper::class) ? \Joomla\CMS\Router\Route::_(TagsRouteHelper::getComponentTagRoute($id . ':' . $alias, $language)) : '';
+        return \class_exists(TagsRouteHelper::class) ? \Joomla\CMS\Router\Route::_(TagsRouteHelper::getComponentTagRoute($id . ':' . $alias, $language)) : '';
     }
 }

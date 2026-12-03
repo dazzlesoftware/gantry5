@@ -54,9 +54,9 @@ class ScssCompiler extends CssCompiler
      */
     public function __construct()
     {
-        if (!class_exists(Compiler::class, false)) {
+        if (!\class_exists(Compiler::class, false)) {
             // Do not use SCSS compiler from Grav Admin.
-            $adminPlugin = class_exists(Plugins::class) ? Plugins::getPlugin('admin') : null;
+            $adminPlugin = \class_exists(Plugins::class) ? Plugins::getPlugin('admin') : null;
             if ($adminPlugin && method_exists($adminPlugin, 'getAutoloader')) {
                 $adminLoader = $adminPlugin->getAutoloader();
                 if ($adminLoader) {
@@ -181,7 +181,7 @@ class ScssCompiler extends CssCompiler
             $this->releaseFailedTarget($file, $path);
             throw new \RuntimeException("ERROR: CSS Compilation on file '{$in}.scss' failed on fatal error: {$e->getMessage()}", 500, $e);
         }
-        if (strpos($css, $scss) === 0) {
+        if (\strpos($css, $scss) === 0) {
             $css = '/* ' . $scss . ' */';
         }
 
@@ -190,15 +190,15 @@ class ScssCompiler extends CssCompiler
         $pos = strrpos($css, $sourceMapMarker);
         if ($pos !== false) {
             $sourceMapStart = $pos + strlen($sourceMapMarker);
-            $sourceMapEnd = strpos($css, ' */', $sourceMapStart);
+            $sourceMapEnd = \strpos($css, ' */', $sourceMapStart);
             $sourceMapUrl = $sourceMapEnd !== false
-                ? trim(substr($css, $sourceMapStart, $sourceMapEnd - $sourceMapStart))
+                ? \trim(\substr($css, $sourceMapStart, $sourceMapEnd - $sourceMapStart))
                 : '';
-            $separator = strpos($sourceMapUrl, ',');
-            $metadata = $separator !== false ? substr($sourceMapUrl, 0, $separator) : '';
-            $sourceMapData = $separator !== false ? substr($sourceMapUrl, $separator + 1) : '';
+            $separator = \strpos($sourceMapUrl, ',');
+            $metadata = $separator !== false ? \substr($sourceMapUrl, 0, $separator) : '';
+            $sourceMapData = $separator !== false ? \substr($sourceMapUrl, $separator + 1) : '';
 
-            if (str_contains($metadata, ';base64')) {
+            if (\str_contains($metadata, ';base64')) {
                 $sourceMapData = base64_decode($sourceMapData, true) ?: '';
             } else {
                 $sourceMapData = rawurldecode($sourceMapData);
@@ -224,11 +224,11 @@ class ScssCompiler extends CssCompiler
                 $mapFile->save($map);
                 $mapFile->free();
 
-                $css = substr($css, 0, $pos) . '/*# sourceMappingURL=' . Genesis::basename($out) . '.map */';
+                $css = \substr($css, 0, $pos) . '/*# sourceMappingURL=' . Genesis::basename($out) . '.map */';
             }
         }
 
-        $warnings = preg_replace('/\n +(\w)/mu', '\1', stream_get_contents($logfile, -1, 0));
+        $warnings = \preg_replace('/\n +(\w)/mu', '\1', stream_get_contents($logfile, -1, 0));
         if ($warnings) {
             $warnings = explode("\n\n", $warnings);
             foreach ($warnings as $i => $warning) {
@@ -266,7 +266,7 @@ WARN;
             // the BOM in place after the checksum makes it part of the first
             // selector and corrupts that rule (for example, `.genesis-content`).
             if (strncmp($css, "\xEF\xBB\xBF", 3) === 0) {
-                $css = substr($css, 3);
+                $css = \substr($css, 3);
             }
 
             $css = "{$this->checksum()}\n{$css}";
@@ -319,7 +319,7 @@ WARN;
     public function findImport(string $url): ?string
     {
         // Leave plain CSS and external URLs to the browser.
-        if (preg_match('/\.css$|^https?:\/\//', $url)) {
+        if (\preg_match('/\.css$|^https?:\/\//', $url)) {
             return null;
         }
 
@@ -334,21 +334,21 @@ WARN;
      */
     protected function tryImport(string $url): ?string
     {
-        $url = str_replace('\\', '/', static::urlToPath($url));
+        $url = \str_replace('\\', '/', static::urlToPath($url));
 
         // Imports outside every configured base are recorded as absolute paths.
-        if (preg_match('#^([a-zA-Z]:)?/#', $url) && is_file($url)) {
+        if (\preg_match('#^([a-zA-Z]:)?/#', $url) && is_file($url)) {
             return $url;
         }
-        $files = [$url, preg_replace('/[^\/]+$/', '_\0', $url)];
+        $files = [$url, \preg_replace('/[^\/]+$/', '_\0', $url)];
 
         foreach ($this->realPaths as $base) {
             foreach ($files as $file) {
-                if (!preg_match('/\.scss$/', $file)) {
+                if (!\preg_match('/\.scss$/', $file)) {
                     $file .= '.scss';
                 }
 
-                $filepath = rtrim($base, '/\\') . '/' . $file;
+                $filepath = \rtrim($base, '/\\') . '/' . $file;
                 if (is_file($filepath)) {
                     return $filepath;
                 }
@@ -372,7 +372,7 @@ WARN;
         $list = [];
         foreach($variables as $key => $value) {
             // A trailing semicolon ("#ffffff;") is a common typing mistake in style settings.
-            $value = rtrim(trim((string) $value), "; 	");
+            $value = \rtrim(\trim((string) $value), "; 	");
             try {
                 $list[$key] = ValueConverter::parseValue($value);
             } catch (\Throwable $e) {
@@ -433,7 +433,7 @@ WARN;
             return;
         }
 
-        $deadline = microtime(true) + max(0.0, static::$lockWaitSeconds);
+        $deadline = microtime(true) + \max(0.0, static::$lockWaitSeconds);
         try {
             while (!flock($handle, LOCK_SH | LOCK_NB)) {
                 if (microtime(true) >= $deadline) {
@@ -453,11 +453,11 @@ WARN;
             return $url;
         }
 
-        $path = rawurldecode(substr($url, 7));
+        $path = rawurldecode(\substr($url, 7));
 
         // file:///C:/path -> C:/path on Windows.
-        if (preg_match('#^/[a-zA-Z]:/#', $path)) {
-            $path = substr($path, 1);
+        if (\preg_match('#^/[a-zA-Z]:/#', $path)) {
+            $path = \substr($path, 1);
         }
 
         return $path;
@@ -472,7 +472,7 @@ WARN;
             $list = [];
             foreach ($this->result->getIncludedFiles() as $filename) {
                 // scssphp 2.x reports included files as file:// URLs.
-                $filename = str_replace('\\', '/', static::urlToPath($filename));
+                $filename = \str_replace('\\', '/', static::urlToPath($filename));
                 $time = filemtime($filename);
                 // Convert real paths back to paths relative to an import base.
                 foreach ($this->realPaths as $base) {
@@ -481,9 +481,9 @@ WARN;
                         continue;
                     }
 
-                    $realBase = rtrim(str_replace('\\', '/', $realBase), '/') . '/';
+                    $realBase = \rtrim(\str_replace('\\', '/', $realBase), '/') . '/';
                     if (stripos($filename, $realBase) === 0) {
-                        $filename = substr($filename, strlen($realBase));
+                        $filename = \substr($filename, strlen($realBase));
                         break;
                     }
                 }

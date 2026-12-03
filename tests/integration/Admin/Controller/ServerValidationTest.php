@@ -408,6 +408,32 @@ final class ServerValidationTest extends IntegrationTestCase
     }
 
     /**
+     * A block posted with the particle (layouts of earlier versions) is checked with the block
+     * settings; empty values are not settings, and an inherited block is not checked again.
+     */
+    public function testLayoutSaveValidatesTheBlockOfAParticle(): void
+    {
+        $section = self::layoutSection(self::VALID);
+        $section['children'][0]['children'][0]['children'][0]['block'] = ['class' => "two\nlines"];
+        @unlink("{$this->config}/default/layout.yaml");
+        $this->assertRejected('POST', 'configurations/default/layout', ['layout' => json_encode([$section]), 'preset' => '{"name":"test"}'], 'CSS Classes', 'the block of "check-1"');
+        self::assertFileDoesNotExist("{$this->config}/default/layout.yaml", 'Nothing is saved.');
+
+        foreach ([
+            ['class' => '', 'id' => ''],
+            ['class' => "two\nlines"],
+        ] as $i => $block) {
+            $this->nextRequest();
+            $section['children'][0]['children'][0]['children'][0]['block'] = $block;
+            if ($i === 1) {
+                $section['children'][0]['children'][0]['children'][0]['inherit'] = ['outline' => 'default', 'include' => ['block'], 'particle' => 'check-1'];
+            }
+            $response = $this->adminRequest('POST', 'configurations/default/layout', ['layout' => json_encode([$section]), 'preset' => '{"name":"test"}'], 'json');
+            self::assertSame(200, $response->getStatusCode());
+        }
+    }
+
+    /**
      * Settings a layout item inherits from another outline are that outline's: not checked again.
      */
     public function testLayoutSaveDoesNotValidateInheritedSettings(): void
@@ -477,6 +503,31 @@ final class ServerValidationTest extends IntegrationTestCase
         $this->nextRequest();
         $this->assertRejected('POST', 'menu/mainmenu', $post([], ['title' => "two\nlines"]), 'Title', 'the menu');
         self::assertFileDoesNotExist($file, 'Nothing is saved.');
+    }
+
+    /**
+     * A menu posted with items that are not lists of settings is refused, and nothing is saved:
+     * the items (also when base64-encoded, as the menu editor posts them), an item, and the
+     * settings of a particle item.
+     */
+    public function testMenuSaveRefusesMalformedItems(): void
+    {
+        $file = "{$this->config}/menu/mainmenu.yaml";
+        $post = static fn (string $items): array => [
+            'items' => $items, 'ordering' => json_encode(['' => [['home', 'about']]]), 'settings' => json_encode(['title' => 'Primary']),
+        ];
+        $particle = ['type' => 'particle', 'particle' => 'check', 'title' => 'Checked'];
+
+        foreach ([
+            [base64_encode(urlencode('5')), 'Invalid menu structure'],
+            [(string) json_encode(['about' => 'About']), 'Invalid menu item "about"'],
+            [(string) json_encode(['about/check-1' => $particle + ['options' => ['particle' => 'x']]]), 'Invalid settings for menu item "Checked"'],
+        ] as [$items, $message]) {
+            $this->nextRequest();
+            $e = $this->assertAdminError(400, 'POST', 'menu/mainmenu', $post($items), 'json');
+            self::assertSame($message, $e->getMessage());
+            self::assertFileDoesNotExist($file, 'Nothing is saved.');
+        }
     }
 
     // Menu (Menu::validateParticle(), Menu::validate(), Menu::validateitem()) -----------------

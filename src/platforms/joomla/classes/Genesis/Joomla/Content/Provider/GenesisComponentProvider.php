@@ -119,6 +119,6 @@ class GenesisComponentProvider extends AbstractTableProvider
     {
         $class = 'Joomla\\Component\\' . ucfirst($this->family) . '\\Site\\Helper\\RouteHelper';
 
-        return class_exists($class) ? $class : null;
+        return \class_exists($class) ? $class : null;
     }
 }

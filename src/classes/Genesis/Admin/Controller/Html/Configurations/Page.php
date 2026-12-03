@@ -153,7 +153,7 @@ class Page extends HtmlController
 
         $data = $this->request->post->getJsonArray('data');
 
-        $offset = "page.{$id}." . implode('.', $path);
+        $offset = "page.{$id}." . \implode('.', $path);
         if ($value !== null) {
             $parent = $fields;
             $fields = ['fields' => $fields['fields']];
@@ -179,7 +179,7 @@ class Page extends HtmlController
                 'prefix' => '',
                 'scope' => $scope,
                 'parent' => $path
-                    ? "$configuration/settings/particles/{$id}/" . implode('/', $path)
+                    ? "$configuration/settings/particles/{$id}/" . \implode('/', $path)
                     : "$configuration/settings/particles/{$id}",
                 'route' => "configurations.{$outline}.{$offset}",
             ] + $this->params;
@@ -200,7 +200,7 @@ class Page extends HtmlController
      */
     public function validate(string $particle, string ...$pathParts): JsonResponse
     {
-        $path = implode('.', array_slice($pathParts, 0, -1));
+        $path = \implode('.', array_slice($pathParts, 0, -1));
 
         // Validate only exists for JSON.
         if (empty($this->params['ajax'])) {
@@ -226,7 +226,7 @@ class Page extends HtmlController
             $data->toArray(),
             [],
             sprintf('page settings "%s"', $validator->get('name') ?: $particle),
-            (string) strstr($path . '.', '.', true)
+            (string) \strstr($path . '.', '.', true)
         );
 
         return new JsonResponse(['data' => $data->get($path)]);
@@ -340,7 +340,7 @@ class Page extends HtmlController
     protected function validateItem(string $id, mixed $data): void
     {
         // Blueprint names come from the posted keys (checked again when saving).
-        if (!is_array($data) || !preg_match('/^[\w-]+$/', $id)) {
+        if (!is_array($data) || !\preg_match('/^[\w-]+$/', $id)) {
             return;
         }
 
@@ -361,7 +361,7 @@ class Page extends HtmlController
     protected function saveItem(string $id, mixed $data): void
     {
         // Blueprint names come from the posted keys: "../name" saved or deleted files outside the folder.
-        if (!preg_match('/^[\w-]+$/', $id)) {
+        if (!\preg_match('/^[\w-]+$/', $id)) {
             throw new \RuntimeException('Invalid page settings name', 400);
         }
 

@@ -151,7 +151,7 @@ abstract class Widgets
         \the_widget($widgetClass, $options['widget'], $args);
         $html = ob_get_clean();
 
-        if (!$genesisWidget && trim($html)) {
+        if (!$genesisWidget && \trim($html)) {
             /** @var Theme $theme */
             $theme = static::genesis()['theme'];
             $theme->wordpress(true);
@@ -265,7 +265,7 @@ abstract class Widgets
                     }
                 }
                 foreach ((array) \get_option("widget_{$base}") as $id => $instance) {
-                    if (is_numeric($id)) {
+                    if (\is_numeric($id)) {
                         $wordpress = $particle = [];
                         if (!$isParticle) {
                             $wordpress = $instance;
@@ -294,7 +294,7 @@ abstract class Widgets
 
         $sidebars = [];
         foreach ((array) \get_option('sidebars_widgets') as $sidebar => $widgets) {
-            if (!is_array($widgets) || $sidebar === 'wp_inactive_widgets' || strpos($sidebar, 'orphaned_widgets_') === 0) {
+            if (!is_array($widgets) || $sidebar === 'wp_inactive_widgets' || \strpos($sidebar, 'orphaned_widgets_') === 0) {
                 continue;
             }
 
@@ -482,7 +482,7 @@ abstract class Widgets
             }
         }
 
-        return ltrim($classname, '_');
+        return \ltrim($classname, '_');
     }
 
     /**
@@ -546,7 +546,7 @@ abstract class Widgets
         ];
 
         foreach ($chromeArgs as $key => $arg) {
-            $arg        = str_replace($search, $replace, $arg);
+            $arg        = \str_replace($search, $replace, $arg);
             $args[$key] = $arg;
         }
 
@@ -587,7 +587,7 @@ abstract class Widgets
     public static function widgetCustomClassesUpdate(array $instance, array $new_instance, array $old_instance, mixed $widget): array
     {
         if (!empty($new_instance['genesis_classes'])) {
-            $instance['genesis_classes'] = implode(' ', array_map('sanitize_html_class', explode(' ', $new_instance['genesis_classes'])));
+            $instance['genesis_classes'] = \implode(' ', array_map('sanitize_html_class', explode(' ', $new_instance['genesis_classes'])));
         } else {
             $instance['genesis_classes'] = '';
         }
@@ -625,7 +625,7 @@ abstract class Widgets
         $instance = $widget_options[$widget_num];
 
         if (!empty($instance['genesis_classes'])) {
-            $params[0]['before_widget'] = preg_replace('/class="/', sprintf('class="%s ', $instance['genesis_classes']), $params[0]['before_widget'], 1);
+            $params[0]['before_widget'] = \preg_replace('/class="/', sprintf('class="%s ', $instance['genesis_classes']), $params[0]['before_widget'], 1);
         }
 
         return $params;

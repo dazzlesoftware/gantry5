@@ -149,12 +149,12 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
      */
     public function instagramFeed(array $settings = []): array
     {
-        $username = ltrim(trim((string) ($settings['username'] ?? '')), '@');
-        $accountId = trim((string) ($settings['account_id'] ?? ''));
-        $accessToken = trim((string) ($settings['access_token'] ?? ''));
-        $apiVersion = trim((string) ($settings['api_version'] ?? 'v23.0'));
-        $limit = max(1, min(100, (int) ($settings['limit'] ?? 12)));
-        $cacheLifetime = max(60, min(86400, (int) ($settings['cache_lifetime'] ?? 3600)));
+        $username = \ltrim(\trim((string) ($settings['username'] ?? '')), '@');
+        $accountId = \trim((string) ($settings['account_id'] ?? ''));
+        $accessToken = \trim((string) ($settings['access_token'] ?? ''));
+        $apiVersion = \trim((string) ($settings['api_version'] ?? 'v23.0'));
+        $limit = \max(1, \min(100, (int) ($settings['limit'] ?? 12)));
+        $cacheLifetime = \max(60, \min(86400, (int) ($settings['cache_lifetime'] ?? 3600)));
 
         $empty = [
             'success' => false,
@@ -164,22 +164,22 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
             'error' => '',
         ];
 
-        if (!preg_match('/^[A-Za-z0-9._]+$/', $username)) {
+        if (!\preg_match('/^[A-Za-z0-9._]+$/', $username)) {
             $empty['error'] = 'Enter a valid Instagram username.';
             return $empty;
         }
 
-        if (!preg_match('/^\d+$/', $accountId) || $accessToken === '') {
+        if (!\preg_match('/^\d+$/', $accountId) || $accessToken === '') {
             $empty['error'] = 'Instagram feed credentials have not been configured.';
             return $empty;
         }
 
-        if (!preg_match('/^v\d+\.\d+$/', $apiVersion)) {
+        if (!\preg_match('/^v\d+\.\d+$/', $apiVersion)) {
             $apiVersion = 'v23.0';
         }
 
-        $cacheKey = hash('sha256', implode('|', [$username, $accountId, $accessToken, $apiVersion, $limit]));
-        $cacheDirectory = rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'genesis-instagram';
+        $cacheKey = hash('sha256', \implode('|', [$username, $accountId, $accessToken, $apiVersion, $limit]));
+        $cacheDirectory = \rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'genesis-instagram';
         $cacheFile = $cacheDirectory . DIRECTORY_SEPARATOR . $cacheKey . '.json';
 
         if (is_file($cacheFile) && (time() - (int) filemtime($cacheFile)) < $cacheLifetime) {
@@ -225,7 +225,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         $result['profile_picture_url'] = (string) ($discovery['profile_picture_url'] ?? '');
 
         foreach (($discovery['media']['data'] ?? []) as $media) {
-            $type = strtoupper((string) ($media['media_type'] ?? 'IMAGE'));
+            $type = \strtoupper((string) ($media['media_type'] ?? 'IMAGE'));
             $image = $type === 'VIDEO'
                 ? (string) ($media['thumbnail_url'] ?? '')
                 : (string) ($media['media_url'] ?? '');
@@ -242,8 +242,8 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
                 'media_url' => (string) ($media['media_url'] ?? $image),
                 'permalink' => (string) ($media['permalink'] ?? ''),
                 'timestamp' => (string) ($media['timestamp'] ?? ''),
-                'likes' => max(0, (int) ($media['like_count'] ?? 0)),
-                'comments' => max(0, (int) ($media['comments_count'] ?? 0)),
+                'likes' => \max(0, (int) ($media['like_count'] ?? 0)),
+                'comments' => \max(0, (int) ($media['comments_count'] ?? 0)),
             ];
         }
 
@@ -285,7 +285,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         // Empty optional values arrive as null from templates.
         $path = explode('.', (string) $str);
 
-        return array_shift($path) . ($path ? '[' . implode('][', $path) . ']' : '');
+        return array_shift($path) . ($path ? '[' . \implode('][', $path) . ']' : '');
     }
 
     /**
@@ -300,7 +300,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         $params = \func_get_args();
         array_shift($params);
 
-        $key = preg_replace('|[^A-Z0-9]+|', '_', strtoupper(implode('_', $params)));
+        $key = \preg_replace('|[^A-Z0-9]+|', '_', \strtoupper(\implode('_', $params)));
 
         $translation = $this->transFilter($key);
 
@@ -336,7 +336,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
      */
     public function repeatFilter(string $str, int $count): string
     {
-        return str_repeat($str, max(0, (int) $count));
+        return str_repeat($str, \max(0, (int) $count));
     }
 
 
@@ -465,10 +465,10 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
 
         $value = (string) $input;
         // Quoted names are checked as one character each: an unpaired quote is rejected below.
-        $unquoted = preg_replace('/"[\p{L}\p{N} \-_.,!+#%]*"|\'[\p{L}\p{N} \-_.,!+#%]*\'/u', '_', $value);
+        $unquoted = \preg_replace('/"[\p{L}\p{N} \-_.,!+#%]*"|\'[\p{L}\p{N} \-_.,!+#%]*\'/u', '_', $value);
         if ($unquoted === null
-            || !preg_match('/^[\p{L}\p{N} \t#%.,+\-\/*()!_]*$/u', $unquoted)
-            || preg_match('#/\*|\*/|\b(?:url|expression|image|image-set|element|src|attr)\s*\(#i', $value)
+            || !\preg_match('/^[\p{L}\p{N} \t#%.,+\-\/*()!_]*$/u', $unquoted)
+            || \preg_match('#/\*|\*/|\b(?:url|expression|image|image-set|element|src|attr)\s*\(#i', $value)
         ) {
             return '';
         }
@@ -520,8 +520,8 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         }
         if (is_string($input) || $input instanceof \Stringable) {
             $input = (string) $input;
-            $trimmed = trim($input);
-            if (is_numeric($trimmed) || in_array($trimmed, ['true', 'false', 'null'], true)) {
+            $trimmed = \trim($input);
+            if (\is_numeric($trimmed) || \in_array($trimmed, ['true', 'false', 'null'], true)) {
                 return $trimmed;
             }
         }
@@ -579,7 +579,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
                 $array[] = HtmlDocument::escape($key) . '="' . HtmlDocument::escape($value, 'html_attr') . '"';
             }
         }
-        return $array ? ' ' . implode(' ', $array) : '';
+        return $array ? ' ' . \implode(' ', $array) : '';
     }
 
     /**
@@ -618,7 +618,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         /** @var Platform $platform */
         $platform = Genesis::instance()['platform'];
 
-        return $platform->truncate((string) $string, is_numeric($limit) ? (int) $limit : 0, false);
+        return $platform->truncate((string) $string, \is_numeric($limit) ? (int) $limit : 0, false);
     }
 
     /**
@@ -634,7 +634,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         /** @var Platform $platform */
         $platform = Genesis::instance()['platform'];
 
-        return $platform->truncate((string) $string, is_numeric($limit) ? (int) $limit : 0, true);
+        return $platform->truncate((string) $string, \is_numeric($limit) ? (int) $limit : 0, true);
     }
 
     /**
@@ -714,7 +714,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         /** @var Document $document */
         $document = $genesis['document'];
 
-        return $document::url(trim($input ?? ''), $domain, $timestamp_age);
+        return $document::url(\trim($input ?? ''), $domain, $timestamp_age);
     }
 
     /**
@@ -828,7 +828,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
             }
         }
 
-        return implode("\n", $raw);
+        return \implode("\n", $raw);
     }
 
     /**
@@ -955,7 +955,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
      */
     public function pregMatch(string $pattern, string $subject, array &$matches = []): array|false
     {
-        preg_match($pattern, $subject, $matches);
+        \preg_match($pattern, $subject, $matches);
 
         return $matches ?: false;
     }

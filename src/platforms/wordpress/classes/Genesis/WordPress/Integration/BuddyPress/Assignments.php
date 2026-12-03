@@ -84,7 +84,7 @@ class AssignmentsBuddyPress implements AssignmentsInterface
                     $user_member_types = \bp_get_member_type($user_id, false);
                     if (!empty($user_member_types)) {
                         foreach ($this->member_types as $var => $label) {
-                            if (in_array($var, $user_member_types, true)) {
+                            if (\in_array($var, $user_member_types, true)) {
                                 $rules_member_types[$var] = $this->priority - 3;
                             }
                         }
@@ -94,7 +94,7 @@ class AssignmentsBuddyPress implements AssignmentsInterface
                 if (\bp_is_active('groups')) {
                     $user_groups = \groups_get_user_groups($user_id)['groups'];
                     foreach ($this->groups as $var => $label) {
-                        if (in_array($var, $user_groups, true)) {
+                        if (\in_array($var, $user_groups, true)) {
                             $rules_groups[$var] = $this->priority - 3;
                         }
                     }

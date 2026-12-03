@@ -70,7 +70,7 @@ final class ContentQuery
         $query->authors = self::list($config['authors'] ?? []);
 
         foreach ((array) ($config['terms'] ?? []) as $taxonomy => $terms) {
-            $taxonomy = preg_replace('/[^a-z0-9_\-]/i', '', (string) $taxonomy);
+            $taxonomy = \preg_replace('/[^a-z0-9_\-]/i', '', (string) $taxonomy);
             $terms = self::list($terms);
             if ($taxonomy !== '' && $terms) {
                 $query->terms[$taxonomy] = $terms;
@@ -80,18 +80,18 @@ final class ContentQuery
         $featured = self::string($config['featured'] ?? '');
         $query->featured = \in_array($featured, [self::FEATURED_EXCLUDE, self::FEATURED_ONLY], true) ? $featured : self::FEATURED_INCLUDE;
 
-        $orderBy = preg_replace('/[^a-z_]/', '', strtolower(self::string($config['orderby'] ?? '')));
+        $orderBy = \preg_replace('/[^a-z_]/', '', \strtolower(self::string($config['orderby'] ?? '')));
         $query->orderBy = $orderBy ?: 'published';
 
-        $direction = strtoupper(self::string($config['ordering'] ?? $config['direction'] ?? 'DESC'));
+        $direction = \strtoupper(self::string($config['ordering'] ?? $config['direction'] ?? 'DESC'));
         if ($direction === 'RANDOM') {
             $query->orderBy = 'random';
             $direction = 'DESC';
         }
         $query->direction = $direction === 'ASC' ? 'ASC' : 'DESC';
 
-        $query->limit = max(1, min(self::MAX_LIMIT, (int) ($config['limit'] ?? 10)));
-        $query->offset = max(0, (int) ($config['offset'] ?? 0));
+        $query->limit = \max(1, \min(self::MAX_LIMIT, (int) ($config['limit'] ?? 10)));
+        $query->offset = \max(0, (int) ($config['offset'] ?? 0));
 
         $text = self::string($config['text'] ?? 'excerpt');
         $query->withContent = self::bool($config['with_content'] ?? ($text === 'content'));
@@ -158,7 +158,7 @@ final class ContentQuery
             if (!is_scalar($item)) {
                 continue;
             }
-            $item = trim((string) $item);
+            $item = \trim((string) $item);
             if ($item === '' || mb_strlen($item) > 190) {
                 continue;
             }
@@ -170,7 +170,7 @@ final class ContentQuery
 
     private static function string(mixed $value): string
     {
-        return is_scalar($value) ? trim((string) $value) : '';
+        return is_scalar($value) ? \trim((string) $value) : '';
     }
 
     private static function bool(mixed $value): bool

@@ -121,7 +121,7 @@ class Category extends AbstractObject
         $properties = $this->getProperties(true);
 
         foreach ($properties as $key => $val) {
-            if (str_starts_with($key, '_')) {
+            if (\str_starts_with($key, '_')) {
                 unset($properties[$key]);
             }
         }

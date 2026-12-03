@@ -180,7 +180,7 @@ class Menu extends AbstractMenu
         $indexTitle = (string) ($config['board_index_text'] ?? '') !== '' ? (string) $config['board_index_text'] : $language->lang('FORUM_INDEX');
         $index = ['title' => $indexTitle, 'url' => $this->link('index')];
 
-        return $this->boardItems = MenuSource::items($index, $forums, $pages, max(0, (int) $levels));
+        return $this->boardItems = MenuSource::items($index, $forums, $pages, \max(0, (int) $levels));
     }
 
     /**
@@ -245,7 +245,7 @@ class Menu extends AbstractMenu
         $user = Runtime::service('user');
         $page = (string) ($user->page['page_name'] ?? '');
         $query = (string) ($user->page['query_string'] ?? '');
-        $script = preg_replace('/\.' . preg_quote(Runtime::phpExt(), '/') . '$/', '', $page);
+        $script = \preg_replace('/\.' . preg_quote(Runtime::phpExt(), '/') . '$/', '', $page);
 
         switch ($script) {
             case 'index':
@@ -266,7 +266,7 @@ class Menu extends AbstractMenu
                 return ($vars['mode'] ?? '') === 'team' ? 'team' : 'memberlist';
         }
 
-        return str_starts_with($page, 'app.' . Runtime::phpExt() . '/help/') ? 'faq' : null;
+        return \str_starts_with($page, 'app.' . Runtime::phpExt() . '/help/') ? 'faq' : null;
     }
 
     /**
@@ -276,7 +276,7 @@ class Menu extends AbstractMenu
      */
     protected function calcBase(mixed $path, array $menuItems = []): string|int|null
     {
-        $path = trim((string) $path, '/');
+        $path = \trim((string) $path, '/');
         if ($path === '' || !isset($menuItems[$path])) {
             return $this->active ?: $this->default;
         }
@@ -302,7 +302,7 @@ class Menu extends AbstractMenu
         $this->base = $this->calcBase($params['base'], $menuItems);
         if ($start > 1 && $this->base !== null) {
             $parts = explode('/', (string) $this->base);
-            $this->root = implode('/', \array_slice($parts, 0, $start - 1));
+            $this->root = \implode('/', \array_slice($parts, 0, $start - 1));
         }
 
         foreach ($menuItems as $name => $item) {
@@ -313,7 +313,7 @@ class Menu extends AbstractMenu
             }
             if (($start && $start > $level)
                 || ($end && $level > $end)
-                || ($start > 1 && !str_starts_with((string) $name, $this->root . '/'))
+                || ($start > 1 && !\str_starts_with((string) $name, $this->root . '/'))
             ) {
                 continue;
             }
@@ -359,14 +359,14 @@ class Menu extends AbstractMenu
             $data['alias'] = end($tree);
             $data['level'] = \count($tree);
             array_pop($tree);
-            $data['parent_id'] = implode('/', $tree);
+            $data['parent_id'] = \implode('/', $tree);
             $data['enabled'] = !isset($data['options']['particle']['enabled']) || !empty($data['options']['particle']['enabled']);
 
             $list[(string) $name] = $this->createMenuItem($data);
         }
 
         foreach ($list as $name => $item) {
-            $this->pathMap->set(preg_replace('|/|u', '/children/', (string) $name) . '/id', $item->id, '/');
+            $this->pathMap->set(\preg_replace('|/|u', '/children/', (string) $name) . '/id', $item->id, '/');
         }
 
         return $list;

@@ -84,7 +84,7 @@ class ErrorServiceProvider implements ServiceProviderInterface
         // No editor links: they expose absolute file paths as URLs.
         $error_page->setEditor(static fn () => false);
         foreach ($locator->findResources('genesis-assets://css/whoops.css') as $path) {
-            $error_page->addResourcePath(dirname($path));
+            $error_page->addResourcePath(\dirname($path));
         }
         $error_page->addCustomCss('whoops.css');
 
@@ -103,7 +103,7 @@ class ErrorServiceProvider implements ServiceProviderInterface
         $requestedWith = (string) $request->server['HTTP_X_REQUESTED_WITH'];
 
         $jsonRequest = $this->format === 'json' || $accept === 'application/json';
-        $ajaxRequest = strtolower($requestedWith) === 'xmlhttprequest';
+        $ajaxRequest = \strtolower($requestedWith) === 'xmlhttprequest';
 
         if ($ajaxRequest || $jsonRequest) {
             $json_handler = new JsonResponseHandler();
@@ -150,7 +150,7 @@ class ErrorServiceProvider implements ServiceProviderInterface
 
         foreach ($globals as $global => $values) {
             foreach (array_keys($values) as $key) {
-                if ($global !== '_SERVER' || !in_array($key, $safeServerKeys, true)) {
+                if ($global !== '_SERVER' || !\in_array($key, $safeServerKeys, true)) {
                     $page->hideSuperglobalKey($global, $key);
                 }
             }
@@ -159,7 +159,7 @@ class ErrorServiceProvider implements ServiceProviderInterface
         // Environment variables also show up in $_SERVER on most hosts.
         foreach (array_keys((array) getenv()) as $key) {
             $page->hideSuperglobalKey('_ENV', $key);
-            if (!in_array($key, $safeServerKeys, true)) {
+            if (!\in_array($key, $safeServerKeys, true)) {
                 $page->hideSuperglobalKey('_SERVER', $key);
             }
         }

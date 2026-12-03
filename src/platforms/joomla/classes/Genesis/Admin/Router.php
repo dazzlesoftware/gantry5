@@ -54,7 +54,7 @@ class Router extends BaseRouter
         $this->method = $request->getMethod();
         $this->path = $path ?: (isset($this->container['theme.name']) ? ['configurations', 'default', 'layout'] : ['themes']);
         $this->resource = array_shift($this->path);
-        $this->format = strtolower($input->getCmd('format', 'html'));
+        $this->format = \strtolower($input->getCmd('format', 'html'));
         $ajax = ($this->format === 'json');
 
         $this->params = [

@@ -36,6 +36,6 @@ class Site
 
         $this->title = isset($config['sitename']) ? (string) $config['sitename'] : '';
         $this->description = isset($config['site_desc']) ? (string) $config['site_desc'] : '';
-        $this->url = rtrim((string) $pathHelper->get_web_root_path(), '/');
+        $this->url = \rtrim((string) $pathHelper->get_web_root_path(), '/');
     }
 }

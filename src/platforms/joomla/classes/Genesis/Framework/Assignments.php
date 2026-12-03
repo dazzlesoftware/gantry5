@@ -152,7 +152,7 @@ class Assignments extends AbstractAssignments
                 $query = $db->getQuery(true)
                     ->update('#__menu')
                     ->set('template_style_id = ' . (int) $style->id)
-                    ->where('id IN (' . implode(',', $active) . ')')
+                    ->where('id IN (' . \implode(',', $active) . ')')
                     ->where('template_style_id != ' . (int) $style->id)
                     ->where('(checked_out = ' . (int) $user->id . ' OR ' . $checked_out_default . ')');
                 $db->setQuery($query);
@@ -167,7 +167,7 @@ class Assignments extends AbstractAssignments
                 ->set('template_style_id = 0');
 
             if (!empty($active)) {
-                $query2->where('id NOT IN (' . implode(',', $active) . ')');
+                $query2->where('id NOT IN (' . \implode(',', $active) . ')');
             }
 
             $query2->where('template_style_id = ' . (int) $style->id)

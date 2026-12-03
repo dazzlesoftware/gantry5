@@ -209,12 +209,12 @@ abstract class Genesis extends Container
             return $this->offsetGet('base_url');
         }
 
-        $path = implode('/', array_filter(func_get_args(), static function($var) { return isset($var) && $var !== ''; }));
+        $path = \implode('/', array_filter(func_get_args(), static function($var) { return isset($var) && $var !== ''; }));
 
         // rawurlencode() the whole path, but keep the slashes.
-        $path = preg_replace(['|%2F|', '|%25|'], ['/', '%'], rawurlencode($path));
+        $path = \preg_replace(['|%2F|', '|%25|'], ['/', '%'], rawurlencode($path));
 
-        return preg_replace('|/+|', '/', '/' . $this->offsetGet('base_url') . sprintf($route, $path));
+        return \preg_replace('|/+|', '/', '/' . $this->offsetGet('base_url') . sprintf($route, $path));
     }
 
     /**
@@ -368,7 +368,7 @@ abstract class Genesis extends Container
      */
     public static function pathinfo(string $path, ?int $flags = null): array|string
     {
-        $path = str_replace(['%2F', '%5C'], ['/', '\\'], rawurlencode($path));
+        $path = \str_replace(['%2F', '%5C'], ['/', '\\'], rawurlencode($path));
 
         if (null === $flags) {
             $info = pathinfo($path);
@@ -394,7 +394,7 @@ abstract class Genesis extends Container
      */
     public static function basename(string $path, string $suffix = ''): string
     {
-        return rawurldecode(basename(str_replace(['%2F', '%5C'], '/', rawurlencode($path)), $suffix));
+        return rawurldecode(basename(\str_replace(['%2F', '%5C'], '/', rawurlencode($path)), $suffix));
     }
 
     /**
@@ -449,7 +449,7 @@ abstract class Genesis extends Container
      */
     public function isDev(): bool
     {
-        return '@version@' === GENESIS_VERSION || strpos(GENESIS_VERSION, 'dev-') === 0;
+        return '@version@' === GENESIS_VERSION || \strpos(GENESIS_VERSION, 'dev-') === 0;
     }
 
     /**

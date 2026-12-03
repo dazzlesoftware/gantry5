@@ -91,7 +91,7 @@ class MenuImport
             if (!\is_int($id) || $id <= 0 || isset($ids[$id]) || !\is_int($parent) || $parent < 0
                 || !\is_string($menutype) || !isset($menus[$menutype])
                 || !\in_array($type, static::TYPES, true)
-                || !\is_string($alias) || !preg_match('/^[^\/\x00-\x1f\\\\]{1,400}$/uD', $alias)
+                || !\is_string($alias) || !\preg_match('/^[^\/\x00-\x1f\\\\]{1,400}$/uD', $alias)
                 || ($parent !== 0 && !isset($ids[$parent]))
                 || !\is_array($item['params'] ?? [])
             ) {
@@ -109,10 +109,10 @@ class MenuImport
                 'path' => \is_string($item['path'] ?? null) ? $item['path'] : $alias,
                 'type' => $type,
                 'link' => static::text($item['link'] ?? null, '', 1024),
-                'component' => \is_string($item['component'] ?? null) && preg_match('/^com_[a-z0-9_]+$/D', $item['component']) ? $item['component'] : '',
-                'language' => \is_string($item['language'] ?? null) && preg_match('/^(\*|[a-z]{2,3}-[A-Z]{2})$/D', $item['language']) ? $item['language'] : '*',
+                'component' => \is_string($item['component'] ?? null) && \preg_match('/^com_[a-z0-9_]+$/D', $item['component']) ? $item['component'] : '',
+                'language' => \is_string($item['language'] ?? null) && \preg_match('/^(\*|[a-z]{2,3}-[A-Z]{2})$/D', $item['language']) ? $item['language'] : '*',
                 'published' => (int) \in_array($item['published'] ?? 1, [1, '1', true], true),
-                'access' => max(1, (int) ($item['access'] ?? 1)),
+                'access' => \max(1, (int) ($item['access'] ?? 1)),
                 'browserNav' => \in_array((int) ($item['browserNav'] ?? 0), [0, 1, 2], true) ? (int) ($item['browserNav'] ?? 0) : 0,
                 'home' => (int) !empty($item['home']),
                 'img' => static::text($item['img'] ?? null, '', 255),
@@ -233,7 +233,7 @@ class MenuImport
             if ($item['type'] === 'alias') {
                 $aliasItems[$stored['id']] = $item;
             }
-            if ($item['type'] === 'component' && preg_match('/[?&]id=\d/', $item['link'])) {
+            if ($item['type'] === 'component' && \preg_match('/[?&]id=\d/', $item['link'])) {
                 $this->itemMessage('info', "Menu item {$label} links to {$item['link']}: the id is the one of the exported site.");
             }
         }
@@ -253,7 +253,7 @@ class MenuImport
 
         $summary = sprintf('Menus: %d menu item(s) created, %d already on the site, %d not imported.', $created, $matched, $skipped);
         if ($menusCreated) {
-            $summary .= ' New menus: ' . implode(', ', $menusCreated) . '.';
+            $summary .= ' New menus: ' . \implode(', ', $menusCreated) . '.';
         }
         array_unshift($this->messages, ['type' => $skipped ? 'warning' : 'info', 'text' => $summary]);
 
@@ -288,7 +288,7 @@ class MenuImport
                 continue;
             }
             if ($site['alias'] === $item['alias']
-                || (preg_match($pattern, $site['alias']) && $site['type'] === $item['type'] && $site['link'] === $item['link'])
+                || (\preg_match($pattern, $site['alias']) && $site['type'] === $item['type'] && $site['link'] === $item['link'])
             ) {
                 return $site;
             }
@@ -309,22 +309,22 @@ class MenuImport
     /** The component of an index.php?option=com_... link. */
     protected static function linkOption(string $link): string
     {
-        return preg_match('/[?&]option=(com_[a-z0-9_]+)/', $link, $m) ? $m[1] : '';
+        return \preg_match('/[?&]option=(com_[a-z0-9_]+)/', $link, $m) ? $m[1] : '';
     }
 
     /** Joomla menu types: at most 24 characters, no quotes, spaces or other special characters. */
     public static function isMenuType(string $menutype): bool
     {
-        return (bool) preg_match('/^[A-Za-z0-9_-]{1,24}$/D', $menutype);
+        return (bool) \preg_match('/^[A-Za-z0-9_-]{1,24}$/D', $menutype);
     }
 
     protected static function text(mixed $value, string $default, int $max): string
     {
-        $text = \is_string($value) || \is_int($value) ? trim((string) preg_replace('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]+/u', '', (string) $value)) : '';
+        $text = \is_string($value) || \is_int($value) ? \trim((string) \preg_replace('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]+/u', '', (string) $value)) : '';
         if ($text === '') {
             $text = $default;
         }
 
-        return \function_exists('mb_substr') ? mb_substr($text, 0, $max) : substr($text, 0, $max);
+        return \function_exists('mb_substr') ? mb_substr($text, 0, $max) : \substr($text, 0, $max);
     }
 }

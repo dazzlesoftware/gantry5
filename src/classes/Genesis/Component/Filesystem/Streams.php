@@ -105,7 +105,7 @@ class Streams
      */
     protected function doRegister(string $scheme, string $type): void
     {
-        if (in_array($scheme, $this->registered, true)) {
+        if (\in_array($scheme, $this->registered, true)) {
             stream_wrapper_unregister($scheme);
         }
 

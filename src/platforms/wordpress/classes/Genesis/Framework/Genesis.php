@@ -51,7 +51,7 @@ class Genesis extends Base\Genesis
     public function scripts(string $location = 'head', bool $force = false): array
     {
         // Do not display head and footer, WordPress will take care of it (most of the time).
-        return !$force && in_array($location, ['head', 'footer']) ? Document::$wp_scripts[$location] : parent::scripts($location);
+        return !$force && \in_array($location, ['head', 'footer']) ? Document::$wp_scripts[$location] : parent::scripts($location);
     }
 
     /**
@@ -76,7 +76,7 @@ class Genesis extends Base\Genesis
                 continue;
             }
             $class = "Genesis\\WordPress\\Integration\\{$file->getBasename()}\\{$file->getBasename()}";
-            if (class_exists($class) && call_user_func([$class, 'enabled'])) {
+            if (\class_exists($class) && call_user_func([$class, 'enabled'])) {
                 $integration = new $class;
                 if ($integration instanceof ServiceProviderInterface) {
                     $container->register($integration);

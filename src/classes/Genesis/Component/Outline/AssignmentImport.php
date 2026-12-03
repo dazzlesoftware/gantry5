@@ -52,7 +52,7 @@ class AssignmentImport
             $entries[] = [
                 'id' => \is_int($item['id'] ?? null) ? $item['id'] : 0,
                 'menutype' => \is_string($item['menutype'] ?? null) ? $item['menutype'] : '',
-                'path' => trim($item['path'], '/'),
+                'path' => \trim($item['path'], '/'),
                 'language' => \is_string($item['language'] ?? null) ? $item['language'] : '',
             ];
         }
@@ -60,8 +60,8 @@ class AssignmentImport
         // Older archives: page: [{route: 1}, ...].
         foreach ((array) ($assignments['page'] ?? []) as $group) {
             foreach ((array) $group as $route => $enabled) {
-                if (\is_string($route) && trim($route, '/') !== '' && $enabled) {
-                    $entries[] = ['id' => 0, 'menutype' => '', 'path' => trim($route, '/'), 'language' => ''];
+                if (\is_string($route) && \trim($route, '/') !== '' && $enabled) {
+                    $entries[] = ['id' => 0, 'menutype' => '', 'path' => \trim($route, '/'), 'language' => ''];
                 }
             }
         }

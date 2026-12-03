@@ -36,11 +36,11 @@ class ModuleEditorAccess
      */
     public static function isAllowed(string $view, string $format, string $method): bool
     {
-        if (strtolower($format) !== 'json') {
+        if (\strtolower($format) !== 'json') {
             return false;
         }
 
-        if (str_contains($view, '\\') || str_contains($view, "\0")) {
+        if (\str_contains($view, '\\') || \str_contains($view, "\0")) {
             return false;
         }
 
@@ -50,15 +50,15 @@ class ModuleEditorAccess
         }
 
         foreach ($segments as $segment) {
-            if (str_contains($segment, '..') || str_contains(rawurldecode($segment), '..')) {
+            if (\str_contains($segment, '..') || \str_contains(rawurldecode($segment), '..')) {
                 return false;
             }
         }
 
-        $method = strtoupper($method);
+        $method = \strtoupper($method);
         $first = $segments[0];
 
-        if (!in_array($first, static::$views, true)) {
+        if (!\in_array($first, static::$views, true)) {
             return false;
         }
 

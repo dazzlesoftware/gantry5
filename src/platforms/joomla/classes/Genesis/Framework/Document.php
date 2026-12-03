@@ -78,7 +78,7 @@ class Document extends HtmlDocument
         $absolute = Uri::root(false);
         $relative = Uri::root(true);
 
-        return substr($absolute, 0, -strlen($relative));
+        return \substr($absolute, 0, -strlen($relative));
     }
 
     /**
@@ -86,7 +86,7 @@ class Document extends HtmlDocument
      */
     public static function rootUri(): string
     {
-        return rtrim(Uri::root(true), '/') ?: '/';
+        return \rtrim(Uri::root(true), '/') ?: '/';
     }
 
     /**
@@ -178,10 +178,10 @@ class Document extends HtmlDocument
      */
     public static function linkHandler(array $matches): string
     {
-        $url = trim($matches[3]);
-        if (strpos($url, 'index.php?') !== 0) {
+        $url = \trim($matches[3]);
+        if (\strpos($url, 'index.php?') !== 0) {
             list($domain, $timestamp_age) = static::$urlFilterParams;
-            $url = static::url(trim($matches[3]), $domain, $timestamp_age);
+            $url = static::url(\trim($matches[3]), $domain, $timestamp_age);
         }
 
         return "{$matches[1]}{$matches[2]}=\"{$url}\"";

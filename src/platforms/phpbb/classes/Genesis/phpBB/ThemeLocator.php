@@ -32,13 +32,13 @@ final class ThemeLocator
     {
         $styleName = (string) $styleName;
         // A folder name, never a path (style_path comes from the database).
-        if (\in_array($styleName, ['', '.', '..'], true) || !preg_match('/^[A-Za-z0-9._-]+$/', $styleName)) {
+        if (\in_array($styleName, ['', '.', '..'], true) || !\preg_match('/^[A-Za-z0-9._-]+$/', $styleName)) {
             return null;
         }
 
         $candidates = [
-            rtrim($rootPath, '/\\') . '/styles/' . $styleName,
-            rtrim($extensionPath, '/\\') . '/themes/' . $styleName,
+            \rtrim($rootPath, '/\\') . '/styles/' . $styleName,
+            \rtrim($extensionPath, '/\\') . '/themes/' . $styleName,
         ];
 
         foreach ($candidates as $path) {

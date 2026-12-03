@@ -78,7 +78,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
         foreach ($styles as $key => $style) {
             if (isset($style['href'])) {
                 $url = $style['href'];
-                if ($theme && preg_match('|\.scss$|', $url)) {
+                if ($theme && \preg_match('|\.scss$|', $url)) {
                     // Compile SCSS files.
                     $url = $theme->css(Genesis::basename($url, '.scss'));
                 }

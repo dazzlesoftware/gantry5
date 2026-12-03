@@ -62,7 +62,7 @@ class ThemeDetails implements \ArrayAccess
         // Some platforms (eg. WordPress) install themes under a prefixed folder name to avoid collisions,
         // while 'configuration.theme.parent' always refers to the theme's own (unprefixed) name.
         $prefix = (string) $genesis['platform']->getThemeFolderPrefix();
-        if ($prefix !== '' && strpos($parent, $prefix) !== 0) {
+        if ($prefix !== '' && \strpos($parent, $prefix) !== 0) {
             if ($prefix . $parent === $theme) {
                 // Self-reference under the installed (prefixed) name.
                 $parent = $theme;
@@ -94,7 +94,7 @@ class ThemeDetails implements \ArrayAccess
         $details = $this;
 
         while (($details = $details->parent())) {
-            if (in_array($details->name, $loaded, true)) {
+            if (\in_array($details->name, $loaded, true)) {
                 break;
             }
             $this->addStream($details->name, $details->getPaths(false));
@@ -145,7 +145,7 @@ class ThemeDetails implements \ArrayAccess
         $parent = $this->offsetGet('parent');
         if ($parent) {
             // Stream needs to be valid URL.
-            $streamName = 'genesis-themes-' . preg_replace('|[^a-z\d+.-]|ui', '-', $parent);
+            $streamName = 'genesis-themes-' . \preg_replace('|[^a-z\d+.-]|ui', '-', $parent);
             $paths[] = "{$streamName}://";
         }
 
@@ -162,14 +162,14 @@ class ThemeDetails implements \ArrayAccess
     {
         $uri = (string) $this->offsetGet($path);
 
-        if (strpos($uri, 'genesis-theme://') === 0) {
+        if (\strpos($uri, 'genesis-theme://') === 0) {
             list (, $uri) = explode('://', $uri, 2);
         }
-        if (!strpos($uri, '://')) {
+        if (!\strpos($uri, '://')) {
             $name = $this->offsetGet('name');
 
             // Stream needs to be valid URL.
-            $streamName = 'genesis-themes-' . preg_replace('|[^a-z\d+.-]|ui', '-', $name);
+            $streamName = 'genesis-themes-' . \preg_replace('|[^a-z\d+.-]|ui', '-', $name);
             $uri = "{$streamName}://{$uri}";
         }
 
@@ -199,10 +199,10 @@ class ThemeDetails implements \ArrayAccess
      */
     public function parsePath(string $path): string
     {
-        if (strpos($path, 'genesis-theme://') === 0) {
+        if (\strpos($path, 'genesis-theme://') === 0) {
             list (, $path) = explode('://', $path, 2);
         }
-        if (!strpos($path, '://')) {
+        if (!\strpos($path, '://')) {
             $name = $this->offsetGet('name');
             $path = "genesis-themes://{$name}/{$path}";
         }
@@ -235,7 +235,7 @@ class ThemeDetails implements \ArrayAccess
         $streams = $genesis['streams'];
 
         // Add theme stream.
-        $streamName = 'genesis-themes-' . preg_replace('|[^a-z\d+.-]|ui', '-', $name);
+        $streamName = 'genesis-themes-' . \preg_replace('|[^a-z\d+.-]|ui', '-', $name);
         if (!$locator->schemeExists($streamName)) {
             $streams->add([$streamName => ['paths' => $paths]]);
         }

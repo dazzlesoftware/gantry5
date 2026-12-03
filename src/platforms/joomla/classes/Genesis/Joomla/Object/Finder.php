@@ -119,10 +119,10 @@ abstract class Finder
             return $this;
         }
 
-        if (is_numeric($direction)) {
+        if (\is_numeric($direction)) {
             $direction = $direction > 0 ? 'ASC' : 'DESC';
         } else {
-            $direction = strtolower((string)$direction) === 'desc' ? 'DESC' : 'ASC';
+            $direction = \strtolower((string)$direction) === 'desc' ? 'DESC' : 'ASC';
         }
         $by = (string)$alias . '.' . $this->db->quoteName($by);
         $this->query->order("{$by} {$direction}");
@@ -142,7 +142,7 @@ abstract class Finder
     public function where(string $field, string $operation, string|int|array $value): static
     {
         $db = $this->db;
-        $operation = strtoupper($operation);
+        $operation = \strtoupper($operation);
         switch ($operation)
         {
             case '>':
@@ -171,7 +171,7 @@ abstract class Finder
                 } else {
                     // Quote all non integer values.
                     array_walk($value, static function (mixed &$value) use ($db): void { $value = (string)(int)$value === (string)$value ? (int)$value : $db->quote($value); });
-                    $list = implode(',', $value);
+                    $list = \implode(',', $value);
                     $this->query->where("{$this->db->quoteName($field)} {$operation} ({$list})");
                 }
                 break;

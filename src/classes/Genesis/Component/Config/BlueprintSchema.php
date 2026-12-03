@@ -113,18 +113,14 @@ class BlueprintSchema extends BlueprintSchemaBase
     /**
      * Validate data against blueprints.
      *
+     * Values without a field in the blueprints are not validated (and kept by filter()).
+     *
      * @param  array $data
-     * @throws \RuntimeException
+     * @throws ValidationException
      */
     public function validate(array $data): void
     {
-        try {
-            $messages = $this->validateArray($data, $this->nested);
-
-        } catch (\RuntimeException $e) {
-            $exception = new ValidationException($e->getMessage(), $e->getCode(), $e);
-            throw $exception->setMessages();
-        }
+        $messages = $this->validateArray($data, $this->nested);
 
         if (!empty($messages)) {
             $exception = new ValidationException();
@@ -147,7 +143,6 @@ class BlueprintSchema extends BlueprintSchemaBase
      * @param array $data
      * @param array $rules
      * @returns array
-     * @throws \RuntimeException
      * @internal
      */
     protected function validateArray(array $data, array $rules): array
@@ -164,9 +159,6 @@ class BlueprintSchema extends BlueprintSchemaBase
             } elseif (is_array($field) && is_array($val)) {
                 // Array has been defined in blueprints.
                 $messages += $this->validateArray($field, $val);
-            } elseif (isset($rules['validation']) && $rules['validation'] === 'strict') {
-                // Undefined/extra item.
-                throw new \RuntimeException(sprintf('%s is not defined in blueprints', $key));
             }
         }
 
@@ -192,8 +184,6 @@ class BlueprintSchema extends BlueprintSchemaBase
             } elseif (is_array($field) && is_array($val)) {
                 // Array has been defined in blueprints.
                 $field = $this->filterArray($field, $val);
-            } elseif (isset($rules['validation']) && $rules['validation'] === 'strict') {
-                $field = null;
             }
 
             if (isset($field) && (!is_array($field) || !empty($field))) {
@@ -248,7 +238,7 @@ class BlueprintSchema extends BlueprintSchemaBase
     {
         $key = parent::getFieldKey($key, $prefix, $parent);
 
-        return is_string($key) && str_starts_with($key, '.') ? substr($key, 1) : $key;
+        return is_string($key) && \str_starts_with($key, '.') ? \substr($key, 1) : $key;
     }
 
     /**
@@ -286,7 +276,7 @@ class BlueprintSchema extends BlueprintSchemaBase
         // deprecated in PHP 8.5. They are passed over and kept in the properties.
         $imports = [];
         foreach ($properties as $name => $value) {
-            if (\is_string($name) && str_ends_with($name, '@') && !str_contains($name, '-')) {
+            if (\is_string($name) && \str_ends_with($name, '@') && !\str_contains($name, '-')) {
                 $imports[$name] = $value;
                 unset($properties[$name]);
             }
@@ -318,27 +308,27 @@ class BlueprintSchema extends BlueprintSchemaBase
         $rules = [];
 
         // Templates: {% if field.required in ['on', 'true', 1] %}.
-        if (isset($field['required']) && in_array($field['required'], [true, 1, '1', 'on', 'true'], true)) {
+        if (isset($field['required']) && \in_array($field['required'], [true, 1, '1', 'on', 'true'], true)) {
             $rules['required'] = true;
         }
 
-        if (in_array($type, static::TEXT_TYPES, true) && isset($field['pattern']) && is_string($field['pattern']) && $field['pattern'] !== '') {
+        if (\in_array($type, static::TEXT_TYPES, true) && isset($field['pattern']) && is_string($field['pattern']) && $field['pattern'] !== '') {
             $rules['pattern'] = $field['pattern'];
         }
 
-        if (in_array($type, static::TEXT_TYPES, true) || in_array($type, static::TEXTAREA_TYPES, true)) {
+        if (\in_array($type, static::TEXT_TYPES, true) || \in_array($type, static::TEXTAREA_TYPES, true)) {
             // Text lengths: "min" and "max" of the text rules.
             foreach (['minlength' => 'min', 'maxlength' => 'max'] as $attribute => $rule) {
-                if (isset($field[$attribute]) && is_numeric($field[$attribute])) {
+                if (isset($field[$attribute]) && \is_numeric($field[$attribute])) {
                     $rules[$rule] = $field[$attribute];
                 }
             }
         }
 
-        if (in_array($type, static::NUMBER_TYPES, true)) {
+        if (\in_array($type, static::NUMBER_TYPES, true)) {
             foreach (['min', 'max', 'step'] as $attribute) {
                 // step: "any" (no step) is not a number.
-                if (isset($field[$attribute]) && is_numeric($field[$attribute])) {
+                if (isset($field[$attribute]) && \is_numeric($field[$attribute])) {
                     $rules[$attribute] = $field[$attribute];
                 }
             }
