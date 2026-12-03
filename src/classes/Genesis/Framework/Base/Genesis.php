@@ -22,6 +22,7 @@ use Genesis\Component\Event\Event;
 use Genesis\Component\System\Messages;
 use Genesis\Component\Content\Provider\ContentManager;
 use Genesis\Component\Content\Provider\ContentProviderRegistry;
+use Genesis\Component\Particle\Migration\ParticleMigrator;
 use Genesis\Debugger;
 use Genesis\Framework\Document;
 use Genesis\Framework\Menu;
@@ -337,6 +338,11 @@ abstract class Genesis extends Container
                 static fn () => $c['platform']->getContentCache(),
                 $c
             );
+        };
+
+        // Particle settings migrations, applied when layouts are saved and outlines imported.
+        $instance['particle_migrations'] = static function (Genesis $c) {
+            return new ParticleMigrator($c);
         };
 
         $instance['global'] = static function (Genesis $c) {

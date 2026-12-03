@@ -87,6 +87,8 @@ class Importer
             $this->content();
         }
 
+        // Particle settings of older formats in the imported layouts and particle defaults.
+        Genesis::instance()['particle_migrations']->migrateOutlines($result['outlines']);
         OutlineArchive::updateCss(Genesis::instance()['theme'], $result['outlines']);
 
         return $result + ['pages' => $pages];
@@ -129,7 +131,8 @@ class Importer
             throw new \RuntimeException('Unable to resolve the outline import folder');
         }
 
-        (new OutlineArchive())->importOutlines("{$this->folder}/outlines", $folder, false);
+        $outlines = (new OutlineArchive())->importOutlines("{$this->folder}/outlines", $folder, false);
+        Genesis::instance()['particle_migrations']->migrateOutlines($outlines);
     }
 
     /**

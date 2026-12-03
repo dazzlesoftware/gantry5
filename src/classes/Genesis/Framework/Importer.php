@@ -63,6 +63,8 @@ class Importer
 
         $result = $archive->import($this->folder, $locator, $genesis['platform']->getName(), $positions);
 
+        // Particle settings of older formats in the imported layouts and particle defaults.
+        $genesis['particle_migrations']->migrateOutlines($result['outlines']);
         OutlineArchive::updateCss($genesis['theme'], $result['outlines']);
 
         return $result;
