@@ -17,6 +17,8 @@ final class AdminColourContrastTest extends TestCase
 
     private const JOOMLA = 'platforms/joomla/com_genesis/admin/css-compiled/joomla-g-admin.css';
 
+    private const GRAV = 'platforms/grav/genesis/admin/css-compiled/grav-g-admin.css';
+
     /** Colour mode the colour tokens (var(--g-admin-*)) are resolved in, see setUp(). */
     private static string $mode = 'light';
 
@@ -280,40 +282,55 @@ final class AdminColourContrastTest extends TestCase
     }
 
     /**
-     * @return iterable<string, array{string}>
+     * @return iterable<string, array{string, string}>
      */
     public static function alertStylesheets(): iterable
     {
-        yield 'WordPress' => ['platforms/wordpress/genesis/admin/css-compiled/wordpress-g-admin.css'];
-        yield 'Grav' => ['platforms/grav/genesis/admin/css-compiled/grav-g-admin.css'];
+        yield 'WordPress' => ['platforms/wordpress/genesis/admin/css-compiled/wordpress-g-admin.css', 'light'];
+        // Grav 2's Admin2 has a dark appearance (the alerts use Grav's colour tokens).
+        yield 'Grav, light' => [self::GRAV, 'light'];
+        yield 'Grav, dark' => [self::GRAV, 'dark'];
     }
 
     /**
-     * The genesis-core alerts these stylesheets include (hints on the settings pages).
+     * The genesis-core alerts these stylesheets include (hints on the settings pages). The last rule with exactly
+     * these selectors counts: the platform stylesheets override the core colours.
      *
      * @dataProvider alertStylesheets
      */
-    public function testAlertTextColours(string $file): void
+    public function testAlertTextColours(string $file, string $mode): void
     {
+        self::$mode = $mode;
         $css = self::css($file);
         $alerts = [
             '.alert, .alert h4' => '.alert',
             '.alert-success, .alert-success h4' => '.alert-success',
-            '.alert-danger, .alert-danger h4, .alert-error, .alert-error h4' => '.alert-danger',
+            '.alert-danger, .alert-danger h4, .alert-error, .alert-error h4' => '.alert-danger, .alert-error',
             '.alert-info, .alert-info h4' => '.alert-info',
         ];
         foreach ($alerts as $text => $background) {
-            self::assertContrast(self::value($css, $text, 'color', true), self::value($css, $background, 'background-color'), $background);
+            self::assertContrast(self::value($css, $text, 'color', true), self::value($css, $background, 'background-color', true), $background);
         }
     }
 
-    public function testGravColours(): void
+    /**
+     * Grav's stylesheet in both colour modes: Grav 1.7 (light only) and Grav 2, whose Genesis page follows Admin2's
+     * appearance (data-bs-theme, see grav-admin/_color-modes.scss).
+     *
+     * @dataProvider modes
+     */
+    public function testGravColours(string $mode): void
     {
-        $css = self::css('platforms/grav/genesis/admin/css-compiled/grav-g-admin.css');
+        self::$mode = $mode;
+        // Grav loads g-admin.css, then grav-g-admin.css (with the tokens of the Grav colours).
+        self::$tokenCss = self::css(self::COMMON) . self::css(self::GRAV);
+        $css = self::css(self::GRAV);
         foreach (['.button', '.button-primary'] as $button) {
             $selector = "#admin-main [data-genesis-container] {$button}";
             self::assertContrast(self::value($css, $selector, 'color'), self::value($css, $selector, 'background'), $button);
         }
+        $input = '#admin-main [data-genesis-container] .input-group-btn .button';
+        self::assertContrast(self::value($css, $input, 'color'), self::value($css, $input, 'background'), 'Input group buttons');
         $link = self::value($css, '[data-genesis-container] #footer a', 'color');
         self::assertContrast($link, self::value($css, '[data-genesis-container] #footer', 'background'), 'Footer links');
         self::assertContrast($link, self::value($css, '.ga-theme-17x [data-genesis-container] #footer', 'background'), 'Footer links (Grav 1.7 theme)');
@@ -321,6 +338,73 @@ final class AdminColourContrastTest extends TestCase
         self::assertContrast(self::value($css, $save, 'color'), self::value($css, $save, 'background'), 'Header Save button');
         $state = '[data-genesis-container] .settings-state';
         self::assertContrast(self::value($css, $state, 'color'), self::value($css, $state, 'background'), 'Settings state');
+
+        // Text on the pages (main background and surfaces of the shared stylesheet).
+        self::assertContrast(self::value($css, '[data-genesis-container] a', 'color'), self::token($css, 'main-bg'), 'Links on the page');
+        self::assertContrast(self::value($css, '[data-genesis-container] a', 'color'), self::token($css, 'surface'), 'Links on cards');
+        self::assertContrast(self::value($css, '[data-genesis-container] .page-title', 'color'), self::token($css, 'main-bg'), 'Page title');
+        self::assertContrast(self::value($css, '[data-genesis-container] .overview-header .theme-title', 'color'), self::token($css, 'surface'), 'Theme title');
+
+        // Grav 2: the header of the Genesis page and the page around it.
+        $header = self::value($css, '.genesis-admin2 [data-genesis-container] #main-header', 'background');
+        self::assertContrast(self::value($css, '.ga-theme-17x [data-genesis-container] #main-header', 'color'), $header, 'Header text (Grav 2)');
+        self::assertContrast(self::value($css, 'body.genesis-admin2', 'color'), self::value($css, 'body.genesis-admin2', 'background'), 'Page text (Grav 2)');
+        self::assertContrast(self::value($css, '.genesis-admin2-bar a', 'color'), self::value($css, '.genesis-admin2-bar', 'background'), 'Bar of the Genesis page (Grav 2)');
+    }
+
+    /**
+     * Grav's text and background tokens used together, in the dark mode (Grav 2 with Admin2's dark appearance).
+     *
+     * @return iterable<string, array{string, string, 2?: float}>
+     */
+    public static function gravDarkTokenPairs(): iterable
+    {
+        foreach (['grav-link', 'grav-link-hover', 'grav-header-text', 'brand-text'] as $text) {
+            foreach (['surface', 'main-bg', 'grav-footer-bg', 'grav-page-bg'] as $surface) {
+                yield "{$text} on {$surface}" => [$text, $surface];
+            }
+        }
+        yield 'simple button' => ['grav-button-simple-text', 'grav-button-simple-bg'];
+        yield 'simple button hover' => ['grav-button-simple-text', 'grav-button-simple-hover'];
+        yield 'input group button' => ['grav-button-light-text', 'grav-button-light-bg'];
+        yield 'input group button hover' => ['grav-button-light-text', 'grav-button-light-hover'];
+        yield 'read-only field' => ['input-text', 'grav-input-readonly-bg'];
+        foreach (['alert', 'alert-success', 'alert-danger', 'alert-info'] as $alert) {
+            yield "{$alert} text" => ["{$alert}-text", "{$alert}-bg"];
+        }
+    }
+
+    /**
+     * @dataProvider gravDarkTokenPairs
+     */
+    public function testGravDarkModeTokenContrast(string $foreground, string $background, float $minimum = 4.5): void
+    {
+        self::$mode = 'dark';
+        $css = self::css(self::COMMON) . self::css(self::GRAV);
+        $ratio = self::contrast(self::token($css, $foreground), self::token($css, $background));
+        self::assertGreaterThanOrEqual($minimum, $ratio, "{$foreground} on {$background}");
+    }
+
+    /**
+     * Grav's tokens have a light and a dark value, and Grav's stylesheet uses only defined tokens. The light values
+     * are Grav's historical colours (Grav 1.7 has no dark appearance and must look as before).
+     */
+    public function testEveryGravTokenHasBothValues(): void
+    {
+        $grav = self::css(self::GRAV);
+        $light = self::tokens($grav, 'light');
+        $dark = self::tokens($grav, 'dark');
+        self::assertNotEmpty($light);
+        self::assertSame(array_keys($light), array_keys($dark));
+        $defined = array_keys($light + self::tokens(self::css(self::COMMON), 'light'));
+        preg_match_all('/var\(--g-admin-([a-z0-9-]+)\)/', $grav, $used);
+        self::assertSame([], array_values(array_diff(array_unique($used[1]), $defined)), 'Undefined tokens');
+
+        self::assertSame('#0070a1', $light['grav-link']);
+        self::assertSame('#3d424e', $light['grav-header-text']);
+        self::assertSame('#f7f7f7', $light['grav-page-bg']);
+        self::assertSame('#fcf8e3', $light['alert-bg']);
+        self::assertSame('#8a6a32', $light['alert-text']);
     }
 
     private static function css(string $file): string

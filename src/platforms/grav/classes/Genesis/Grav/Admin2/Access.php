@@ -209,6 +209,31 @@ final class Access
         return $timeout <= 0 || (int) ($session['last'] ?? 0) + $timeout >= $now;
     }
 
+    /**
+     * The colour mode of the Genesis administration: Admin2's appearance setting of the user ('light', 'dark',
+     * or 'system' to follow the operating system's).
+     *
+     * Admin2 keeps the appearance ("colorMode": '' for the operating system's, 'light' or 'dark') with its other
+     * preferences on the server, through the API plugin (Grav\Plugin\Api\Services\PreferencesResolver): a site
+     * default (user/config/admin-next.yaml, ui.defaults) and the user's override (account file,
+     * admin_next.preferences, saved by Admin2 when the user changes it). As Admin2's resolution: the user's value,
+     * unless it is missing or null, then the site's, then the operating system's. A value that is none of these
+     * (a hand-edited file) counts as missing.
+     */
+    public static function colorMode(mixed $site, mixed $user): string
+    {
+        foreach ([$user, $site] as $value) {
+            if ($value === 'light' || $value === 'dark') {
+                return $value;
+            }
+            if ($value === '') {
+                return 'system';
+            }
+        }
+
+        return 'system';
+    }
+
     private static function base64UrlEncode(string $value): string
     {
         return rtrim(strtr(base64_encode($value), '+/', '-_'), '=');

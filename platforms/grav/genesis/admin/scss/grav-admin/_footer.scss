@@ -1,14 +1,14 @@
 [data-genesis-container] {
     #footer {
-        background: $white;
+        background: var(--g-admin-surface);
         margin-top: 1rem;
-        border-top: 1px solid darken($white, 20);
+        border-top: 1px solid var(--g-admin-border-strong);
         padding: 1rem 0;
 
         a {
-            color: $grav-link-color !important;
+            color: var(--g-admin-grav-link) !important;
             &:hover {
-                color: $grav-link-hover !important;
+                color: var(--g-admin-grav-link-hover) !important;
             }
         }
     }

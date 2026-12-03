@@ -1,27 +1,23 @@
 {#
  # Genesis administration on Grav 2 with Admin2: the whole document. Admin2 has no server rendered layout to
  # extend, unlike the classic Admin (partials/base.html.twig, see genesis.html.twig).
+ #
+ # Colour mode: Admin2's appearance setting of the user (Standalone::colorMode()). Light or dark: data-bs-theme
+ # from the server (no flash of the other mode). The operating system's ("system"): set before the first paint
+ # by admin2-color-mode.js, which also follows its changes. Styles of the page: grav-admin/_admin2.scss.
  #}
+{% set color_mode = genesis_admin2.color_mode ?? 'system' %}
 <!DOCTYPE html>
-<html lang="{{ (grav.language.getActive ?: 'en')|e('html_attr') }}">
+<html lang="{{ (grav.language.getActive ?: 'en')|e('html_attr') }}" data-genesis-color-mode="{{ color_mode|e('html_attr') }}"{% if color_mode == 'light' or color_mode == 'dark' %} data-bs-theme="{{ color_mode }}"{% endif %}>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="same-origin">
     <title>Genesis | {{ site.title|e }}</title>
+    <script src="{{ url('plugins://genesis/admin/js/admin2-color-mode.js')|e('html_attr') }}"></script>
     {{ assets.css()|raw }}
     {{ assets.js()|raw }}
-    <style>
-        body.genesis-admin2 { margin: 0; background: #f7f7f7; color: #3d424e; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-        .genesis-admin2 [data-genesis-container] #main-header { background: #fff; border-bottom: 1px solid #e5e7eb; }
-        .genesis-admin2-bar { display: flex; align-items: center; gap: 1.5rem; height: 2.75rem; padding: 0 1.5rem; background: #1c2333; color: #fff; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-        .genesis-admin2-bar a { color: #fff; text-decoration: none; }
-        .genesis-admin2-bar a:hover, .genesis-admin2-bar a:focus { text-decoration: underline; }
-        .genesis-admin2-site { flex: 1; opacity: .85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        /* The classic Admin's sidebar and fixed title bar do not exist here. */
-        .genesis-admin2 [data-genesis-container] #main-header { position: static; left: auto; right: auto; }
-    </style>
 </head>
 {# ga-theme-17x: the classic Admin's theme class, which the Genesis Grav admin styles (grav-g-admin.css) expect. #}
 <body class="genesis-admin2 ga-theme-17x">

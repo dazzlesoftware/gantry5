@@ -30,6 +30,7 @@ Tests mirror the source tree, one test file per module:
 | --- | --- |
 | `platforms/common/application/<path>.js` | `tests/js/admin/<path>.test.js` |
 | `assets/common/application/<path>.js` | `tests/js/frontend/<path>.test.js` |
+| `platforms/grav/genesis/admin/js/<file>.js` | `tests/js/grav/<file>.test.js` |
 
 A few modules have extra files for scenarios that need a fresh window (for example
 `admin/utils/ajaxify-links-boot.test.js`), and `admin/lm/tabs.test.js` covers the

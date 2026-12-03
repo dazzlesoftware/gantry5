@@ -10,7 +10,7 @@
 
 	.page-title {
         // Not Grav's admin text colour (#6f7b8a, 3.8:1 on the page header): WCAG AA.
-        color: #3d424e;
+        color: var(--g-admin-grav-header-text);
         text-shadow: none;
         line-height: inherit;
     }
@@ -38,9 +38,9 @@
 	}
 
 	a {
-		color: $grav-link-color;
+		color: var(--g-admin-grav-link);
 		&:hover {
-			color: $grav-link-hover;
+			color: var(--g-admin-grav-link-hover);
 		}
 	}
 }

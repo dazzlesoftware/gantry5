@@ -139,6 +139,36 @@ class Standalone
         return null;
     }
 
+    /**
+     * Admin2's appearance for the user: 'light', 'dark' or 'system' (the operating system's). See Access::colorMode().
+     *
+     * Read on the server, from the preferences Admin2 saves through the API plugin, so the page is rendered in the
+     * right mode (no flash of the other one). Without the API plugin's resolver (or when it fails), Admin2's own
+     * default: the operating system's.
+     */
+    public function colorMode(): string
+    {
+        $resolverClass = '\Grav\Plugin\Api\Services\PreferencesResolver';
+        $user = $this->user();
+        if ($user === null || !class_exists($resolverClass)) {
+            return Access::colorMode(null, null);
+        }
+
+        try {
+            /** @var object $resolver */
+            $resolver = new $resolverClass($this->grav);
+            $site = method_exists($resolver, 'sitePreferences') ? $resolver->sitePreferences() : [];
+            $own = method_exists($resolver, 'userPreferences') ? $resolver->userPreferences($user) : [];
+        } catch (\Throwable $e) {
+            return Access::colorMode(null, null);
+        }
+
+        return Access::colorMode(
+            is_array($site) ? ($site['colorMode'] ?? null) : null,
+            is_array($own) ? ($own['colorMode'] ?? null) : null
+        );
+    }
+
     /** True when the user may use the Genesis administration. */
     public function allows(UserInterface $user): bool
     {

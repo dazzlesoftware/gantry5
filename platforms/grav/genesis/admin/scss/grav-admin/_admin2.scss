@@ -1,0 +1,53 @@
+// Grav 2 with Admin2: the standalone page of the Genesis administration (templates/genesis_admin2.html.twig).
+// Admin2 has no server rendered layout to host it: the page has its own bar (back to Admin2, close Genesis).
+
+// The page follows Admin2's appearance (data-genesis-color-mode is only on this page): native controls and
+// scrollbars of the document too.
+[data-genesis-color-mode][data-bs-theme="dark"] {
+    color-scheme: dark;
+}
+
+body.genesis-admin2 {
+    margin: 0;
+    background: var(--g-admin-grav-page-bg);
+    color: var(--g-admin-grav-header-text);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+// The classic Admin's sidebar and fixed title bar do not exist here.
+.genesis-admin2 [data-genesis-container] #main-header {
+    position: static;
+    left: auto;
+    right: auto;
+    background: var(--g-admin-surface);
+    border-bottom: 1px solid var(--g-admin-grav-page-border);
+}
+
+// The bar is dark in both modes (white text, 15:1).
+.genesis-admin2-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 2.75rem;
+    padding: 0 1.5rem;
+    background: #1c2333;
+    color: #fff;
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    a {
+        color: #fff;
+        text-decoration: none;
+
+        &:hover, &:focus {
+            text-decoration: underline;
+        }
+    }
+}
+
+.genesis-admin2-site {
+    flex: 1;
+    opacity: .85;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -710,6 +710,8 @@ class GenesisPlugin extends Plugin
                 'content' => $this->admin2Body,
                 'admin_url' => $root . $this->admin2->adminRoute(),
                 'signout_url' => $this->base . '/signout?nonce=' . Utils::getNonce('genesis-admin'),
+                // Admin2's appearance of the user: light, dark or system (the operating system's).
+                'color_mode' => $this->admin2->colorMode(),
             ];
         }
     }

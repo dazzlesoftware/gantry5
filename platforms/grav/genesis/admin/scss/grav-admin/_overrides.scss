@@ -1,8 +1,8 @@
 .ga-theme-17x {
 
   // Override Vars
-  $header-text-color: #3D424E;
-  $footer-background-color: #f0f0f0;
+  $header-text-color: var(--g-admin-grav-header-text);
+  $footer-background-color: var(--g-admin-grav-footer-bg);
 
   #admin-main {
    .content-padding {

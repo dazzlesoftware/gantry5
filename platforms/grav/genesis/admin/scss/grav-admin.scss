@@ -3,6 +3,9 @@
 @import "configuration/genesis-core/breakpoints";
 @import "configuration/genesis-core/layout";
 
+// Colour modes (tokens of the Grav colours, light and dark)
+@import "grav-admin/color-modes";
+
 // Load Optional Genesis Core Assets
 @import "genesis-core/theme/alerts";
 @import "grav-admin/alerts";
@@ -35,3 +38,5 @@
 // Admin Overrides
 @import "grav-admin/overrides";
 
+// Grav 2 (Admin2): the page around the Genesis administration
+@import "grav-admin/admin2";

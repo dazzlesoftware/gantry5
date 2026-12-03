@@ -1,6 +1,10 @@
-// The text colours of genesis-core/theme/alerts are below 4.5:1 on their backgrounds (WCAG AA):
-// darker ones for the administration.
-.alert, .alert h4 { color: #8a6a32; }
-.alert-success, .alert-success h4 { color: #3c743c; }
-.alert-danger, .alert-danger h4, .alert-error, .alert-error h4 { color: #a74240; }
-.alert-info, .alert-info h4 { color: #2e6c8b; }
+// The alerts of genesis-core/theme/alerts in the colour mode. Their text colours are darker than the core ones,
+// which are below 4.5:1 on their backgrounds (WCAG AA).
+.alert { background-color: var(--g-admin-alert-bg); border-color: var(--g-admin-alert-border); }
+.alert, .alert h4 { color: var(--g-admin-alert-text); }
+.alert-success { background-color: var(--g-admin-alert-success-bg); border-color: var(--g-admin-alert-success-border); }
+.alert-success, .alert-success h4 { color: var(--g-admin-alert-success-text); }
+.alert-danger, .alert-error { background-color: var(--g-admin-alert-danger-bg); border-color: var(--g-admin-alert-danger-border); }
+.alert-danger, .alert-danger h4, .alert-error, .alert-error h4 { color: var(--g-admin-alert-danger-text); }
+.alert-info { background-color: var(--g-admin-alert-info-bg); border-color: var(--g-admin-alert-info-border); }
+.alert-info, .alert-info h4 { color: var(--g-admin-alert-info-text); }

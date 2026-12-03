@@ -134,6 +134,27 @@ final class Admin2AccessTest extends TestCase
         Access::signTicket($payload, '');
     }
 
+    /**
+     * The Genesis page follows Admin2's appearance: the user's setting, else the site default, else the operating
+     * system's (Admin2's own default, colorMode '').
+     */
+    public function testColorModeFollowsAdmin2(): void
+    {
+        self::assertSame('dark', Access::colorMode('light', 'dark'));
+        self::assertSame('light', Access::colorMode('dark', 'light'));
+        // The user follows the operating system although the site default is dark.
+        self::assertSame('system', Access::colorMode('dark', ''));
+        // No user value (null removes it in Admin2): the site default.
+        self::assertSame('dark', Access::colorMode('dark', null));
+        self::assertSame('light', Access::colorMode('light', null));
+        self::assertSame('system', Access::colorMode('', null));
+        self::assertSame('system', Access::colorMode(null, null));
+        // Values Admin2 does not know (hand-edited files) count as missing.
+        self::assertSame('dark', Access::colorMode('dark', 'purple'));
+        self::assertSame('system', Access::colorMode(['dark'], 1));
+        self::assertSame('system', Access::colorMode('auto', 'Dark'));
+    }
+
     public function testSession(): void
     {
         $now = 1_800_000_000;
