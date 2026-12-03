@@ -90,10 +90,11 @@ test.describe('@mutating Genesis outline export and import', () => {
     expect(entries).toEqual(expect.arrayContaining(['export.yaml', 'outlines/outlines.yaml']));
     expect(entries.some((name) => /^outlines\/default\/[^/]+\.yaml$/.test(name)), `base outline files in ${entries.join(', ')}`).toBe(true);
     for (const name of entries) {
-      expect(name, 'archive entry names').toMatch(/^(export\.yaml|outlines\/|menus\/|positions\/|files\/|content\/|joomla\/mysql\/custom\.sql$)/);
+      expect(name, 'archive entry names').toMatch(/^(export\.yaml|outlines\/|menus\/|positions\/|files\/|content\/|joomla\/mysql\/custom\.sql$|joomla\/menus\.yaml$)/);
     }
     if (platform.name === 'joomla') {
       expect(entries).toContain('joomla/mysql/custom.sql');
+      expect(entries).toContain('joomla/menus.yaml');
     }
 
     // Import: the Outlines page links to the Import page (every platform has the outline import).

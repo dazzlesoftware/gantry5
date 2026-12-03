@@ -63,6 +63,9 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
       await diagnostics.report(testInfo);
       const problems = diagnostics.problems.map((p) => `[${p.kind}] ${p.message}`);
       expect(problems, 'console errors, page errors, failed requests, HTTP >= 400 or invalid Genesis AJAX answers').toEqual([]);
+      for (const entry of diagnostics.expected) {
+        expect(entry.seen, `expected problem did not occur: ${entry.reason} (${entry.pattern})`).toBeGreaterThan(0);
+      }
     },
     { auto: true },
   ],

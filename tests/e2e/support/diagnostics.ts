@@ -100,7 +100,24 @@ export class Diagnostics {
     }
   }
 
+  /** Problems a test causes on purpose (expectProblem()); each must occur at least once. */
+  readonly expected: { pattern: RegExp; reason: string; seen: number }[] = [];
+
+  /**
+   * Declares a problem the test causes on purpose (e.g. an error answer it checks): matching problems
+   * are not failures, but the test fails if none occurs (fixtures.ts).
+   */
+  expectProblem(pattern: RegExp, reason: string): void {
+    this.expected.push({ pattern, reason, seen: 0 });
+  }
+
   private add(kind: Problem['kind'], message: string): void {
+    const expected = this.expected.find((entry) => entry.pattern.test(message));
+    if (expected) {
+      expected.seen++;
+      this.warnings.push(`[expected: ${expected.reason}] ${message}`);
+      return;
+    }
     const known = KNOWN_ISSUES.find((issue) => (issue.platform === '*' || issue.platform === this.platform.name) && issue.pattern.test(message));
     if (known) {
       this.warnings.push(`[known issue: ${known.reason}] ${message}`);
