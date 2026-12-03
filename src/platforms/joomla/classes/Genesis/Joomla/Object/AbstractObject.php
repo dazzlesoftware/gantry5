@@ -412,7 +412,7 @@ abstract class AbstractObject extends \stdClass
         // Initialize table object.
         $table = self::getTable();
         $table->bind($this->getProperties());
-        $dbo = $table->getDatabase();
+        $dbo = Factory::getContainer()->get(DatabaseInterface::class);
 
         $values = $this->getFieldValues($ignore);
 
@@ -437,7 +437,7 @@ abstract class AbstractObject extends \stdClass
         // Initialize table object.
         $table = self::getTable();
         $table->bind($this->getProperties());
-        $dbo = $table->getDatabase();
+        $dbo = Factory::getContainer()->get(DatabaseInterface::class);
 
         $values       = [];
         $tableColumns = $table->getFields();
@@ -474,7 +474,7 @@ abstract class AbstractObject extends \stdClass
     protected function fixValue(Table $table, string $k, mixed $v): mixed
     {
         if (is_string($v)) {
-            $dbo = $table->getDatabase();
+            $dbo = Factory::getContainer()->get(DatabaseInterface::class);
             $v = $dbo->quote($v);
         }
 

@@ -261,7 +261,7 @@ class Content extends AbstractObject
         if ($k === '`created`' || $k === '`modified`') {
             $v = 'NOW()';
         } elseif (is_string($v)) {
-            $dbo = $table->getDatabase();
+            $dbo = Factory::getContainer()->get(DatabaseInterface::class);
             $v = $dbo->quote($v);
         }
 

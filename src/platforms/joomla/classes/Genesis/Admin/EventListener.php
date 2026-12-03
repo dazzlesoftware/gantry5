@@ -25,6 +25,7 @@ use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 use Genesis\Component\Event\Event;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -351,7 +352,7 @@ class EventListener implements EventSubscriberInterface
     protected function getAll(string $menutype): array
 	{
 	    $table = MenuHelper::getMenu();
-        $db = $table->getDatabase();
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
         $name = $table->getTableName();
 		$key = $table->getKeyName();
 

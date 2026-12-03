@@ -14,9 +14,11 @@ namespace Genesis\Joomla\Category;
 use Genesis\Framework\Genesis;
 use Genesis\Framework\Theme;
 use Genesis\Joomla\Object\AbstractObject;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Router\Route;
 use Joomla\Component\Content\Site\Helper\RouteHelper;
 use Joomla\CMS\Table\Table;
+use Joomla\Database\DatabaseInterface;
 
 /**
  * Class Category
@@ -137,7 +139,7 @@ class Category extends AbstractObject
         if ($k === '`created_time`' || $k === '`modified_time`') {
             $v = 'NOW()';
         } elseif (is_string($v)) {
-            $dbo = $table->getDatabase();
+            $dbo = Factory::getContainer()->get(DatabaseInterface::class);
             $v = $dbo->quote($v);
         }
 

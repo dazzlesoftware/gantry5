@@ -112,14 +112,14 @@ class Exporter
         }
 
         foreach ($list as $name => &$style) {
-            $id = isset($style['id']) ? $style['id'] : $name;
+            $id = (string) ($style['id'] ?? $name);
             $config = ConfigServiceProvider::load($genesis, $id, false, false);
 
             // Update layout inheritance.
             $layout = Layout::instance($id);
             $layout->name = $name;
             foreach ($inheritance as $from => $to) {
-                $layout->updateInheritance($from, $to);
+                $layout->updateInheritance((string) $from, $to);
             }
             $style['preset'] = $layout->preset['name'];
             $config['index'] = $layout->buildIndex();
@@ -130,7 +130,7 @@ class Exporter
             if (\is_array($atoms)) {
                 $atoms = new Atoms($atoms);
                 foreach ($inheritance as $from => $to) {
-                    $atoms->updateInheritance($from, $to);
+                    $atoms->updateInheritance((string) $from, $to);
                 }
                 $config->set('page.head.atoms', $atoms->update()->toArray());
             }
