@@ -27,6 +27,10 @@ npm run test:e2e -- --build         # rebuild the packages first (composer build
 5. copies container and CMS logs to `artifacts/logs/` and prints per-project pass/fail/skip counts;
 6. **stops and deletes the environments** (`docker compose down -v`).
 
+Packages built on another branch than `develop` (also in a linked worktree) are named `*_dev-<branch>.zip`: set
+`GENESIS_BUILD_SUFFIX=dev-<branch>` (and `GENESIS_E2E_THEME` for another theme than Argon); `run.mjs` checks for those
+packages and passes both variables to the provisioning scripts inside the containers.
+
 Options: `--keep` (leave the environments running), `--only-env` (start + provision, no tests),
 `--skip-env` (test already running environments), `--update-baselines` (create *missing* screenshots),
 `-- <playwright args>` (passed to both phases). Filters: `E2E_PLATFORMS=grav,grav2` (platforms:
@@ -66,7 +70,9 @@ was created, so the sign-ins wait one second before posting.
 
 The ports can be moved (`E2E_JOOMLA_PORT`, `E2E_WORDPRESS_PORT`, `E2E_GRAV_PORT`, `E2E_GRAV2_PORT`, `E2E_PHPBB_PORT`, always on
 127.0.0.1) and the Compose project renamed (`COMPOSE_PROJECT_NAME`), to run a second set of environments next to
-the default one; point the tests at it with `E2E_<PLATFORM>_URL`:
+the default one. `run.mjs` points the tests at a moved port (`E2E_<PLATFORM>_URL` defaults to
+`http://127.0.0.1:<E2E_<PLATFORM>_PORT>`) and passes WordPress' site URL to its provisioning; set `E2E_<PLATFORM>_URL` only
+for another address:
 
 ```bash
 COMPOSE_PROJECT_NAME=genesis-e2e-dev E2E_GRAV_PORT=18093 E2E_GRAV2_PORT=18094 \
@@ -117,13 +123,14 @@ They exist only inside the throw-away containers. Never reuse them anywhere else
 - Browsers: Chromium, Firefox, WebKit (Playwright builds).
 - Viewports: desktop 1440x900, tablet 768x1024, mobile 390x844 (touch; `isMobile` on Chromium/WebKit,
   Firefox does not support `isMobile` and runs the same size with touch).
-- `specs/frontend.spec.ts` runs in all projects; `specs/admin*.spec.ts` run at the desktop viewport only.
+- `specs/frontend.spec.ts` and `specs/phpbb-board.spec.ts` (phpBB only) run in all projects; `specs/admin*.spec.ts` run at the desktop viewport only.
 
 ## What is tested
 
 | Spec | Checks |
 | --- | --- |
 | `frontend.spec.ts` (home + a content page) | HTTP 200 and fixture text; Genesis Core CSS + theme CSS loaded; Bootstrap CSS active (`--bs-blue`, `.d-none`); Bootstrap 5.3 JS available (`window.bootstrap.Offcanvas.VERSION`); no horizontal overflow; exactly one navigation mode per viewport (desktop menu, or offcanvas toggle that opens a Bootstrap offcanvas containing the menu); axe-core scan; `toHaveScreenshot` full page |
+| `phpbb-board.spec.ts` (phpBB only, signed in to the board) | axe-core scan of the posting form (new topic; reply with its topic review), the member list, team page, member search and a profile, the private message form and settings, and UCP pages (signature, avatar, global and display preferences, notification options, subscriptions); the posting form's option panels are tabs (`aria-selected` follows the panel shown, Space activates a tab), the topic icons and the message field are named, the topic review's post links are named; the desktop Genesis main menu with an open submenu (hovered; the submenu indicator of a parent item in the dropdown has its link's colour and at least 3:1 against the dropdown) and an axe-core scan of that state (skipped below the mobile menu breakpoint, where the menu is in the offcanvas: Argon's offcanvas colours are a known AA failure). Nothing is submitted |
 | `admin.spec.ts` | login, wrong password rejected; Genesis admin: default theme + outline navigation, themes list, layout manager, styles, page settings, particle defaults, outlines, menu editor, about; axe-core scan of the Genesis admin |
 | `admin-color-modes.spec.ts` (Joomla only) | the Genesis admin in Atum's light and dark appearance (the browser's `prefers-color-scheme`, which Atum's default "use the operating system setting" follows by setting `data-bs-theme` on `<html>`): themes, layout manager, particle settings modal, styles, colour picker, page settings, a selectize dropdown, particle defaults, assignments (the Argon template style), outlines, menu editor, about, the Extras popover, a notification, import. For each screen and mode: `data-bs-theme` is the mode, the Genesis surfaces follow it, an axe-core scan (colour contrast included) and a screenshot (`admin-<screen>-<mode>.png`, taken after fonts, stylesheets, AJAX and the fade-ins settled). Also: switching the appearance without a reload restyles the page and an open modal. The other administrations have no dark appearance Genesis follows (Grav 2's Admin2 has one, the standalone Genesis page does not follow it yet), so the spec is skipped there |
 | `admin-mutations.spec.ts` (`@mutating`) | outline create / duplicate / delete (persisted after reload); layout manager drag & drop of a particle, save, order persisted after reload; assignments toggle + save + reload; particle setting (copyright owner) edit + save, persisted after reload and shown on the frontend; styles colour change + save, persisted and applied on the frontend (computed style). Everything changed is restored / deleted. |

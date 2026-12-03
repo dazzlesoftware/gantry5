@@ -80,6 +80,21 @@ async function phpbbFormAge(page: Page): Promise<void> {
   await page.waitForTimeout(1_100);
 }
 
+/**
+ * Signs in to the phpBB board (not the ACP). Returns false when phpBB shows the login form again (wrong
+ * credentials: the user cookie stays anonymous).
+ */
+export async function phpbbBoardLogin(page: Page, user = ADMIN_USER, password = ADMIN_PASSWORD): Promise<boolean> {
+  await page.goto('/ucp.php?mode=login');
+  const form = page.locator('form#login');
+  await form.locator('input[name="username"]').fill(user);
+  await form.locator('input[name="password"]').fill(password);
+  await phpbbFormAge(page);
+  await Promise.all([page.waitForEvent('framenavigated'), form.locator('input[name="login"]').click()]);
+  await page.waitForLoadState('load');
+  return (await phpbbCookie(page, 'u')) !== '1';
+}
+
 export const platforms: Record<PlatformName, Platform> = {
   joomla: {
     name: 'joomla',
@@ -182,15 +197,8 @@ export const platforms: Record<PlatformName, Platform> = {
     baseURL: process.env.E2E_PHPBB_URL ?? 'http://127.0.0.1:18085',
     loginPath: '/ucp.php?mode=login',
     async login(page, user = ADMIN_USER, password = ADMIN_PASSWORD) {
-      await page.goto('/ucp.php?mode=login');
-      const form = page.locator('form#login');
-      await form.locator('input[name="username"]').fill(user);
-      await form.locator('input[name="password"]').fill(password);
-      await phpbbFormAge(page);
-      await Promise.all([page.waitForEvent('framenavigated'), form.locator('input[name="login"]').click()]);
-      await page.waitForLoadState('load');
       // Wrong credentials: phpBB shows the login form again with an error (the user cookie stays anonymous).
-      if ((await phpbbCookie(page, 'u')) === '1') return;
+      if (!(await phpbbBoardLogin(page, user, password))) return;
       // ACP re-authentication (its form uses random field names): the password again.
       await page.goto(`/adm/index.php?sid=${await phpbbCookie(page, 'sid')}`);
       const acp = page.locator('form#login');
