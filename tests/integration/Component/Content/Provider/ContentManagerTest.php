@@ -323,6 +323,59 @@ final class ContentManagerTest extends IntegrationTestCase
     }
 
     /**
+     * Theme particles saved with the legacy Joomla source: legacy() maps the article settings
+     * (a limit of 0 was "no limit"); upgrade() turns them into the values of the content/query
+     * fields for the admin forms.
+     */
+    public function testLegacyJoomlaSettingsAreUpgraded(): void
+    {
+        $manager = $this->manager([new TestContentProvider('posts')]);
+        $particle = ['source' => 'joomla', 'title' => 'News', 'article' => [
+            'filter' => ['categories' => [3, '7'], 'articles' => [12], 'featured' => 'maybe'],
+            'limit' => ['total' => 0, 'start' => -2],
+            'sort' => ['orderby' => 'publish_up', 'ordering' => 'random'],
+        ]];
+
+        self::assertSame(ContentQuery::MAX_LIMIT, $manager->legacy($particle)['limit']);
+
+        $upgraded = $manager->upgrade($particle);
+        self::assertSame(['title' => 'News', 'content' => [
+            'source' => 'joomla.articles',
+            'categories' => '3,7',
+            'items' => '12',
+            'featured' => ContentQuery::FEATURED_INCLUDE,
+            'limit' => ContentQuery::MAX_LIMIT,
+            'offset' => 0,
+            'orderby' => 'random',
+            'ordering' => 'DESC',
+        ]], ['title' => $upgraded['title'], 'content' => $upgraded['content']]);
+        self::assertArrayNotHasKey('source', $upgraded);
+        self::assertArrayNotHasKey('article', $upgraded, 'The mapped legacy settings are removed.');
+
+        // Inherited from the particle defaults; a content source already chosen is kept.
+        self::assertSame('joomla.articles', $manager->upgrade(['title' => 'X'], [], [], 'source', ['source' => 'joomla'])['content']['source']);
+        self::assertSame(['content' => ['source' => 'posts'], 'source' => 'joomla'], $manager->upgrade(['content' => ['source' => 'posts'], 'source' => 'joomla']));
+    }
+
+    /**
+     * The categories of a list of articles: distinct, in order of appearance; articles without
+     * a category (or with an empty id) and lists that are not iterable give none.
+     */
+    public function testCategoriesOfArticles(): void
+    {
+        $manager = $this->manager([]);
+        $news = ['id' => 2, 'title' => 'News'];
+        $blog = ['id' => '5', 'title' => 'Blog'];
+
+        self::assertSame([$news, $blog], $manager->categories([
+            ['category' => $news], ['category' => $blog], ['category' => ['id' => 2, 'title' => 'Again']],
+            ['category' => ['id' => '', 'title' => 'No id']], ['title' => 'No category'], ['category' => 'text'],
+        ]));
+        self::assertSame([$news], $manager->categories(new \ArrayIterator([new Config(['category' => $news])])));
+        self::assertSame([], $manager->categories('not a list'));
+    }
+
+    /**
      * @param list<\Genesis\Component\Content\Provider\ContentProviderInterface> $providers
      */
     private function manager(array $providers, mixed $cacheFactory = false): ContentManager
