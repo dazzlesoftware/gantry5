@@ -26,6 +26,33 @@ The built extension contains its runtime dependencies. Do not run Composer insid
 
 Install and enable the Genesis extension before installing a Genesis style. Before replacing an active style during an upgrade, temporarily switch the board's default to another installed style.
 
+## Navigation of a Genesis style
+
+Genesis renders the page around phpBB's board (logo, menus, footer); phpBB's own navigation bar stays inside
+the board.
+
+- **Genesis menu.** The menu items of a Genesis menu on phpBB are the board's pages
+  (`Genesis\phpBB\MenuSource`, `Genesis\Framework\Menu`): the board index with the categories and forums the
+  visitor may see as its submenu, the FAQ, the search, the member list and the team page, each only when phpBB
+  would link it for the visitor (the same permissions as phpBB's `page_header()`). The page shown is the active
+  item (a topic marks its forum). The Menu Manager (ACP > Board Configuration > Genesis > Menu) changes their
+  titles, icons and order, and adds particles; a menu of type *custom* has only the items made there. Argon's
+  phpBB layout has the Menu particle in the Navigation row and the Mobile Menu in the offcanvas: below the
+  mobile menu breakpoint the menu opens from the offcanvas toggle.
+- **phpBB's navigation bar** (`navbar_header.html`, `navbar_footer.html` of the style): quick links, FAQ,
+  ACP/MCP, notifications, private messages, the user menu, login and registration, the breadcrumbs and the
+  search box. Its lists are inside `<nav>` landmarks (named by the extension's `genesis_frontend` language
+  file), its dropdown toggles report their state (`aria-expanded`) and close with Escape (`forum_fn.js`).
+- **Upgrading a board** whose outline was saved before the Menu particle existed: the saved layout
+  (`styles/<theme>/custom/config/default/layout.yaml`) keeps its old Navigation row. Add the Menu particle in
+  the Layout Manager, or load the *default* preset.
+
+The style's stylesheets (prosilver's, in `styles/<theme>/theme`) apply to phpBB's page only: it is wrapped in
+`<div id="phpbb">` (prosilver's `<body id="phpbb" class="nojs ...">`, which Genesis renders) and their selectors
+are scoped with `:where(#phpbb)`, which adds no specificity. Bootstrap's and the theme's base styles are
+reconciled with prosilver's in `scss/_phpbb-compat.scss`. phpBB's navigation bar has the class `phpbb-navbar`
+(Bootstrap's `.navbar` is Genesis' menu).
+
 ## Build only phpBB packages
 
 From `bin/builder`, run:

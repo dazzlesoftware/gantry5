@@ -11,13 +11,14 @@ use PHPUnit\Framework\TestCase;
  */
 final class PhpbbArgonButtonContrastTest extends TestCase
 {
+    // The rules are scoped to phpBB's page (#phpbb, overall_header.html); the main toolbar action is a link button.
     private const SELECTORS = [
-        'body #page-body a.button1',
-        'body #page-body a.button1:hover',
-        'body #page-body .pagination li.active span',
-        'body #page-body .pagination li a:hover',
-        'body #page-body .action-bar .button:not(.button-icon-only)',
-        'body #page-body .action-bar .button:not(.button-icon-only):hover',
+        '#phpbb a.button1',
+        '#phpbb a.button1:hover',
+        '#phpbb .pagination li.active span',
+        '#phpbb .pagination li a:hover',
+        '#phpbb .action-bar a.button:not(.button-icon-only):not(.button-search-end)',
+        '#phpbb .action-bar a.button:not(.button-icon-only):not(.button-search-end):hover',
     ];
 
     public function testWhiteButtonTextReachesAa(): void

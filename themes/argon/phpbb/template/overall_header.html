@@ -1,6 +1,4 @@
-<meta charset="utf-8" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+{# The charset, X-UA-Compatible and viewport meta tags are in Genesis' head (partials/page_head.html.twig). #}
 {META}
 <title><!-- IF UNREAD_NOTIFICATIONS_COUNT -->({UNREAD_NOTIFICATIONS_COUNT}) <!-- ENDIF --><!-- IF not S_VIEWTOPIC and not S_VIEWFORUM -->{SITENAME} - <!-- ENDIF --><!-- IF S_IN_MCP -->{L_MCP} - <!-- ELSEIF S_IN_UCP -->{L_UCP} - <!-- ENDIF -->{PAGE_TITLE}<!-- IF S_VIEWTOPIC or S_VIEWFORUM --> - {SITENAME}<!-- ENDIF --></title>
 
@@ -70,41 +68,27 @@
 
 <!-- GENESIS:HEAD_END -->
 
+{#
+	prosilver's <body id="phpbb" class="nojs notouch section-... ltr ..."> (Genesis renders <body>): phpBB's
+	scripts and stylesheets need this element (core.js closes the dropdowns on clicks inside #phpbb, forum_fn.js
+	swaps nojs for hasjs on it, the theme's .hasjs, .hastouch and .rtl rules depend on its classes), and the
+	theme's document rules (font, size, colour of phpBB's text) apply to it rather than to Genesis' <body>.
+#}
+<div id="phpbb" class="phpbb-page nojs notouch section-{SCRIPT_NAME} {S_CONTENT_DIRECTION} {BODY_CLASS}">
 <!-- EVENT overall_header_body_before -->
 
-<div id="wrap" class="wrap">
+<div id="wrap" class="wrap" data-l-more-links="{{ lang('GENESIS_PHPBB_MORE_LINKS')|e('html_attr') }}">
 	<a id="top" class="top-anchor" accesskey="t"></a>
-	<div id="page-header">
-		<div class="headerbar" role="banner">
+	<a class="skiplink sr-only sr-only-focusable" href="#start_here">{L_SKIP}</a>
+	{#
+		Genesis renders the page banner (logo, site name, main menu) and the page landmarks around this page body:
+		Argon's phpBB style has no header bar of its own (prosilver's dark .headerbar with the logo, the site
+		description and the search box, role="banner"). The search box is in the navigation bar
+		(navbar_header.html); the template events of the header bar are kept, in their order, for extensions.
+	#}
+	<div id="page-header" class="page-header">
 		<!-- EVENT overall_header_headerbar_before -->
-			<div class="inner">
-
-			<div id="site-description" class="site-description">
-				<p class="skiplink"><a href="#start_here">{L_SKIP}</a></p>
-			</div>
-
-			<!-- EVENT overall_header_searchbox_before -->
-			<!-- IF S_DISPLAY_SEARCH and not S_IN_SEARCH -->
-			<div id="search-box" class="search-box search-header" role="search">
-				<form action="{U_SEARCH}" method="get" id="search">
-				<fieldset>
-					<input name="keywords" id="keywords" type="search" maxlength="128" title="{L_SEARCH_KEYWORDS}" class="inputbox search tiny" size="20" value="{SEARCH_WORDS}" placeholder="{L_SEARCH_MINI}" />
-					<button class="button button-search" type="submit" title="{L_SEARCH}">
-						<i class="icon fa-search fa-fw" aria-hidden="true"></i><span class="sr-only">{L_SEARCH}</span>
-					</button>
-					<a href="{U_SEARCH}" class="button button-search-end" title="{L_SEARCH_ADV}">
-						<i class="icon fa-cog fa-fw" aria-hidden="true"></i><span class="sr-only">{L_SEARCH_ADV}</span>
-					</a>
-					{S_SEARCH_HIDDEN_FIELDS}
-				</fieldset>
-				</form>
-			</div>
-			<!-- ENDIF -->
-			<!-- EVENT overall_header_searchbox_after -->
-
-			</div>
-			<!-- EVENT overall_header_headerbar_after -->
-		</div>
+		<!-- EVENT overall_header_headerbar_after -->
 		<!-- EVENT overall_header_navbar_before -->
 		<!-- INCLUDE navbar_header.html -->
 	</div>
@@ -112,7 +96,7 @@
 	<!-- EVENT overall_header_page_body_before -->
 
 	<a id="start_here" class="anchor"></a>
-	<div id="page-body" class="page-body" role="main">
+	<div id="page-body" class="page-body">
 		<!-- IF S_BOARD_DISABLED and S_USER_LOGGED_IN and (U_MCP or U_ACP) -->
 		<div id="information" class="rules">
 			<div class="inner">

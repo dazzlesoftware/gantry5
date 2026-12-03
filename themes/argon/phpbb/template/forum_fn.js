@@ -438,7 +438,9 @@ function parseDocument($container) {
 	* Responsive link lists
 	*/
 	var selector = '.linklist:not(.navlinks, [data-skip-responsive]),' +
-		'.postbody .post-buttons:not([data-skip-responsive])';
+		'.postbody .post-buttons:not([data-skip-responsive])',
+		// Argon: the menu toggle's accessible name (it shows only an icon), from overall_header.html.
+		moreLinks = $('<span />').text($('#wrap').attr('data-l-more-links') || '').html();
 	$container.find(selector).each(function() {
 		var $this = $(this),
 			filterSkip = '.breadcrumbs, [data-skip-responsive]',
@@ -448,7 +450,7 @@ function parseDocument($container) {
 			$linksFirst = $linksNotSkip.not(filterLast), // The items that will be hidden first
 			$linksLast = $linksNotSkip.filter(filterLast), // The items that will be hidden last
 			persistent = $this.attr('id') === 'nav-main', // Does this list already have a menu (such as quick-links)?
-			html = '<li class="responsive-menu hidden"><a href="javascript:void(0);" class="js-responsive-menu-link responsive-menu-link"><i class="icon fa-bars fa-fw" aria-hidden="true"></i></a><div class="dropdown"><div class="pointer"><div class="pointer-inner"></div></div><ul class="dropdown-contents" /></div></li>',
+			html = '<li class="responsive-menu hidden"><a href="javascript:void(0);" class="js-responsive-menu-link responsive-menu-link" role="button" aria-expanded="false"><i class="icon fa-bars fa-fw" aria-hidden="true"></i><span class="sr-only">' + moreLinks + '</span></a><div class="dropdown"><div class="pointer"><div class="pointer-inner"></div></div><ul class="dropdown-contents" /></div></li>',
 			slack = 3; // Vertical slack space (in pixels). Determines how sensitive the script is in determining whether a line-break has occurred.
 
 		// Add a hidden drop-down menu to each links list (except those that already have one)
@@ -804,7 +806,7 @@ function parseDocument($container) {
 			$ul = $this.children(),
 			$tabs = $ul.children().not('[data-skip-responsive]'),
 			$links = $tabs.children('a'),
-			$item = $ul.append('<li class="tab responsive-tab" style="display:none;"><a href="javascript:void(0);" class="responsive-tab-link">&nbsp;</a><div class="dropdown tab-dropdown" style="display: none;"><div class="pointer"><div class="pointer-inner"></div></div><ul class="dropdown-contents" /></div></li>').find('li.responsive-tab'),
+			$item = $ul.append('<li class="tab responsive-tab" style="display:none;"><a href="javascript:void(0);" class="responsive-tab-link" role="button" aria-expanded="false">&nbsp;<span class="sr-only">' + moreLinks + '</span></a><div class="dropdown tab-dropdown" style="display: none;"><div class="pointer"><div class="pointer-inner"></div></div><ul class="dropdown-contents" /></div></li>').find('li.responsive-tab'),
 			$menu = $item.find('.dropdown-contents'),
 			maxHeight = 0,
 			lastWidth = false,
@@ -926,3 +928,51 @@ jQuery(function($) {
 
 	parseDocument($('body'));
 });
+
+/**
+* Argon: phpBB's dropdowns (quick links, account, notifications, topic tools, ...) for keyboards and assistive
+* technology. Their toggles say whether their dropdown is open (aria-expanded), and Escape closes an open
+* dropdown and returns the focus to its toggle. Runs before core.js registers the dropdowns (on DOM ready), so
+* the toggles' click handlers call the wrapped phpbb.toggleDropdown.
+*/
+(function($) {
+	'use strict';
+
+	var toggleDropdown = phpbb.toggleDropdown;
+
+	function syncExpanded() {
+		$('.dropdown-toggle').each(function() {
+			var options = $(this).data('dropdown-options');
+			if (options && options.parent) {
+				this.setAttribute('aria-expanded', options.parent.hasClass('dropdown-visible') ? 'true' : 'false');
+			}
+		});
+	}
+
+	phpbb.toggleDropdown = function() {
+		var result = toggleDropdown.apply(this, arguments);
+		syncExpanded();
+		return result;
+	};
+
+	// Links acting as buttons (role="button") are activated by Space too, like buttons.
+	$(document).on('keydown', 'a[role="button"]', function(e) {
+		if (e.key === ' ' || e.keyCode === 32) {
+			e.preventDefault();
+			$(this).trigger('click');
+		}
+	});
+
+	$(document).on('keydown', function(e) {
+		if (e.key !== 'Escape' && e.keyCode !== 27) {
+			return;
+		}
+		var $open = $(phpbb.dropdownHandles);
+		if (!$open.length) {
+			return;
+		}
+		var toggle = $open.get(0);
+		$open.each(phpbb.toggleDropdown);
+		toggle.focus();
+	});
+})(jQuery);

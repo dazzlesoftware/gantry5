@@ -3,7 +3,7 @@
 
 <!-- EVENT overall_footer_page_body_after -->
 
-<div id="page-footer" class="page-footer" role="contentinfo">
+<div id="page-footer" class="page-footer">
 	<!-- INCLUDE navbar_footer.html -->
 
 	<div class="copyright">
@@ -17,12 +17,12 @@
 		</p>
 		<!-- ENDIF -->
 		<!-- EVENT overall_footer_copyright_append -->
-		<p class="footer-row" role="menu">
-			<a class="footer-link" href="{{ U_PRIVACY }}" title="{{ lang('PRIVACY_LINK') }}" role="menuitem">
+		<p class="footer-row">
+			<a class="footer-link" href="{{ U_PRIVACY }}" title="{{ lang('PRIVACY_LINK') }}">
 				<span class="footer-link-text">{{ lang('PRIVACY_LINK') }}</span>
 			</a>
 			|
-			<a class="footer-link" href="{{ U_TERMS_USE }}" title="{{ lang('TERMS_LINK') }}" role="menuitem">
+			<a class="footer-link" href="{{ U_TERMS_USE }}" title="{{ lang('TERMS_LINK') }}">
 				<span class="footer-link-text">{{ lang('TERMS_LINK') }}</span>
 			</a>
 		</p>
@@ -62,6 +62,8 @@
 	<a id="bottom" class="anchor" accesskey="z"></a>
 	{% if not S_IS_BOT %}{{ RUN_CRON_TASK }}{% endif %}
 </div>
+
+</div>{# #phpbb (overall_header.html) #}
 
 <script src="{T_JQUERY_LINK}"></script>
 <!-- IF S_ALLOW_CDN --><script>window.jQuery || document.write('\x3Cscript src="{T_ASSETS_PATH}/javascript/jquery-3.7.1.min.js?assets_version={T_ASSETS_VERSION}">\x3C/script>');</script><!-- ENDIF -->
