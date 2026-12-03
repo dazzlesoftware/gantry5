@@ -24,7 +24,9 @@ use Genesis\Joomla\StyleHelper;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * @package Genesis\Framework
@@ -73,6 +75,8 @@ class Exporter
 
         $export['joomla']['mysql'] = $this->customSql($export);
         $export['archive']['joomla/mysql/custom.sql'] = $export['joomla']['mysql'];
+        // The menus with the identities the import maps them by (Genesis\Component\Outline\MenuImport).
+        $export['archive']['joomla/menus.yaml'] = Yaml::dump($this->joomlaMenus(), 10, 2);
 
         return $export;
     }
@@ -139,7 +143,7 @@ class Exporter
             if (is_numeric($id)) {
                 $assignments = $this->getOutlineAssignments($id);
                 if ($assignments) {
-                    $config->set('assignments', $this->getOutlineAssignments($id));
+                    $config->set('assignments', $assignments);
                 }
             }
 
@@ -298,28 +302,103 @@ class Exporter
      */
     public function getOutlineAssignments(int|string $configuration): array
     {
-        $app = Factory::getContainer()->get(\Joomla\CMS\Application\SiteApplication::class);
-        $menu = $app->getMenu();
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+        $style = (int) $configuration;
 
-        // Works also in Joomla 4
-        require_once JPATH_ADMINISTRATOR . '/components/com_menus/helpers/menus.php';
-
-        $data = (array)\MenusHelper::getMenuLinks();
+        // The menu items of the site that use the style, with the identities that the import
+        // finds them by on another site (Genesis\Component\Outline\AssignmentImport).
+        $query = $db->getQuery(true)
+            ->select($db->quoteName(['id', 'menutype', 'path', 'alias', 'language', 'link', 'title']))
+            ->from($db->quoteName('#__menu'))
+            ->where($db->quoteName('template_style_id') . ' = :style')
+            ->where($db->quoteName('client_id') . ' = 0')
+            ->where($db->quoteName('parent_id') . ' > 0')
+            ->where($db->quoteName('published') . ' >= 0')
+            ->order($db->quoteName('lft'))
+            ->bind(':style', $style, ParameterType::INTEGER);
 
         $items = [];
-        foreach ($data as $item) {
-            foreach ($item->links as $link) {
-                if ($link->template_style_id == $configuration) {
-                    $items[$menu->getItem($link->value)->route] = 1;
-                }
+        foreach ($db->setQuery($query)->loadAssocList() as $row) {
+            $items[] = [
+                'id' => (int) $row['id'],
+                'menutype' => (string) $row['menutype'],
+                'path' => (string) $row['path'],
+                'alias' => (string) $row['alias'],
+                'language' => (string) $row['language'],
+                'link' => (string) $row['link'],
+                'title' => (string) $row['title'],
+            ];
+        }
+
+        return $items ? ['menu' => $items] : [];
+    }
+
+    /**
+     * The site menus and menu items as the Joomla import reads them (joomla/menus.yaml,
+     * Genesis\Component\Outline\MenuImport): menu types, then the items (not trashed) in menu
+     * order with the id of their parent, the component by name and the parameters decoded.
+     *
+     * @return array{menus: array<string, array{title: string, description: string}>, items: list<array<string, mixed>>}
+     */
+    public function joomlaMenus(): array
+    {
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+
+        $query = $db->getQuery(true)
+            ->select($db->quoteName(['menutype', 'title', 'description']))
+            ->from($db->quoteName('#__menu_types'))
+            ->where($db->quoteName('client_id') . ' = 0')
+            ->order($db->quoteName('id'));
+
+        $menus = [];
+        foreach ($db->setQuery($query)->loadAssocList() as $row) {
+            $menus[(string) $row['menutype']] = ['title' => (string) $row['title'], 'description' => (string) $row['description']];
+        }
+
+        $query = $db->getQuery(true)
+            ->select($db->quoteName(['m.id', 'm.menutype', 'm.parent_id', 'm.title', 'm.alias', 'm.path', 'm.type', 'm.link', 'm.language', 'm.published', 'm.access', 'm.browserNav', 'm.home', 'm.img', 'm.note', 'm.params', 'm.level']))
+            ->select($db->quoteName('e.element', 'component'))
+            ->from($db->quoteName('#__menu', 'm'))
+            ->join('LEFT', $db->quoteName('#__extensions', 'e'), $db->quoteName('e.extension_id') . ' = ' . $db->quoteName('m.component_id'))
+            ->where($db->quoteName('m.client_id') . ' = 0')
+            ->where($db->quoteName('m.parent_id') . ' > 0')
+            ->where($db->quoteName('m.published') . ' >= 0')
+            ->order($db->quoteName('m.lft'));
+
+        $items = [];
+        $ids = [];
+        foreach ($db->setQuery($query)->loadAssocList() as $row) {
+            $menutype = (string) $row['menutype'];
+            $parent = (int) $row['level'] > 1 ? (int) $row['parent_id'] : 0;
+            // Items of menus without a menu type, or below items that are left out.
+            if (!isset($menus[$menutype]) || ($parent && !isset($ids[$parent]))) {
+                continue;
             }
+            $ids[(int) $row['id']] = true;
+
+            $params = json_decode((string) $row['params'], true);
+            $items[] = [
+                'id' => (int) $row['id'],
+                'menutype' => $menutype,
+                'parent' => $parent,
+                'title' => (string) $row['title'],
+                'alias' => (string) $row['alias'],
+                'path' => (string) $row['path'],
+                'type' => (string) $row['type'],
+                'link' => (string) $row['link'],
+                'component' => (string) ($row['component'] ?? ''),
+                'language' => (string) $row['language'],
+                'published' => (int) $row['published'],
+                'access' => (int) $row['access'],
+                'browserNav' => (int) $row['browserNav'],
+                'home' => (int) $row['home'],
+                'img' => trim((string) $row['img']),
+                'note' => (string) $row['note'],
+                'params' => \is_array($params) ? $params : [],
+            ];
         }
 
-        if ($items) {
-            return ['page' => [$items]];
-        }
-
-        return [];
+        return ['menus' => $menus, 'items' => $items];
     }
 
     /**
