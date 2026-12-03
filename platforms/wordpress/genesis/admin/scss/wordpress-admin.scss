@@ -16,8 +16,14 @@
 // Load Admin Configuration
 @import "configuration/admin/base";
 
+// Contrast functions (WCAG)
+@import "wordpress-admin/contrast";
+
 // Core
 @import "wordpress-admin/core";
+
+// Keyboard focus
+@import "wordpress-admin/focus";
 
 // Buttons
 @import "wordpress-admin/buttons";

@@ -1,8 +1,11 @@
 // Core
-// Accent of each WordPress admin colour scheme, darkened where needed so that white text on it (header,
-// buttons) and the accent as text on white reach 4.5:1 (WCAG AA). Scheme colours: light #888888,
-// coffee #C7A589, ectoplasm #A3B745, midnight #E14D43, ocean #9EBAA0, sunrise #DD823B.
-$wp-admin-presets:              (fresh: #0073AA, light: #747474, "blue": #096484, coffee: #946A46, ectoplasm: #6B782D, midnight: #DC3024, ocean: #587C5A, sunrise: #B25F1F);
+// Accent of each WordPress admin colour scheme (every scheme of WordPress 6.8+, wp-admin/css/colors): the
+// scheme's highlight colour, darkened in HSL lightness (same hue and saturation) by the smallest whole-percent step that
+// makes white text on it (header, buttons) and the accent as text on white reach 4.5:1 (WCAG AA).
+// Scheme highlights: fresh #2271B1, modern #3858E9 and blue #096484 (unchanged, already 4.5:1),
+// light #888888 (-7%), coffee #C7A589 (-22%), ectoplasm #A3B745 (-16%), midnight #E14D43 (-6%),
+// ocean #9EBAA0 (-25%), sunrise #DD823B (-14%). AdminColourContrastTest checks every scheme.
+$wp-admin-presets:              (fresh: #2271B1, light: #767676, modern: #3858E9, "blue": #096484, coffee: #986C48, ectoplasm: #6E7C2F, midnight: #DD3429, ocean: #5A7F5D, sunrise: #B25F1F);
 $white:							#fff;
 $light-gray:					#ddd;
 

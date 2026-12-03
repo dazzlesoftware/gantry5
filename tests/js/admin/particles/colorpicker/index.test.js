@@ -80,6 +80,32 @@ describe('particles/colorpicker input', () => {
         expect(['#000000', '#1a237e', '#cc0000', '#2d75b2', '#666666'].filter((value) => !light(value))).toEqual([]);
     });
 
+    it('chooses the text for a translucent colour as drawn over the checkerboard', () => {
+        const light = (value) => {
+            open(value);
+            return input().closest('.g-colorpicker').classList.contains('light-text');
+        };
+        // Half blue over the white and #cacaca squares: black 4.54:1 at worst, white 3.27:1.
+        expect(light('rgba(0, 0, 255, 0.5)')).toBe(false);
+        // Mostly transparent black and transparent: the light checkerboard shows through.
+        expect(light('rgba(0, 0, 0, 0.2)')).toBe(false);
+        expect(light('rgba(0, 0, 0, 0)')).toBe(false);
+        // Nearly opaque dark colours keep white text.
+        expect(light('rgba(0, 0, 0, 0.8)')).toBe(true);
+        expect(light('rgba(0, 0, 128, 0.9)')).toBe(true);
+    });
+
+    it('picks the text when the opacity slider changes the colour', () => {
+        open('#000000');
+        expect(input().closest('.g-colorpicker').classList.contains('light-text')).toBe(true);
+        // Drag the opacity marker to the bottom: fully transparent, black text on the checkerboard.
+        const slider = wrapper().querySelector('.cp-opacity-slider');
+        pointer(slider, 'pointerdown', 0, 150);
+        pointer(document.body, 'pointerup', 0, 150);
+        expect(input().value).toBe('rgba(0, 0, 0, 0)');
+        expect(input().closest('.g-colorpicker').classList.contains('light-text')).toBe(false);
+    });
+
     it('keeps rgba values and their opacity', () => {
         open('rgba(0, 0, 255, 0.5)');
         expect(input().value).toBe('rgba(0, 0, 255, 0.5)');

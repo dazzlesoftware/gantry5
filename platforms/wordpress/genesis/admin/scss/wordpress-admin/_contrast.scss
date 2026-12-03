@@ -1,0 +1,45 @@
+@use "sass:color";
+@use "sass:list";
+@use "sass:math";
+
+// WCAG 2 relative luminance and contrast ratio, for colours derived from the admin colour scheme accents.
+
+@function wp-luminance($color) {
+    $result: 0;
+    $weights: (0.2126, 0.7152, 0.0722);
+    @each $channel in ("red", "green", "blue") {
+        $value: math.div(color.channel($color, $channel, $space: rgb), 255);
+        @if $value <= 0.03928 {
+            $value: math.div($value, 12.92);
+        } @else {
+            $value: math.pow(math.div($value + 0.055, 1.055), 2.4);
+        }
+        $result: $result + $value * list.nth($weights, list.index(("red", "green", "blue"), $channel));
+    }
+    @return $result;
+}
+
+@function wp-contrast-ratio($a, $b) {
+    $la: wp-luminance($a);
+    $lb: wp-luminance($b);
+    @return math.div(math.max($la, $lb) + 0.05, math.min($la, $lb) + 0.05);
+}
+
+// $color darkened (HSL lightness, 1% steps) until it reaches $ratio with $background: the accent as text
+// on a grey background, where the accent itself reaches 4.5:1 on white only.
+// The result is rounded to whole RGB channels, as browsers draw it.
+@function wp-readable-on($color, $background, $ratio: 4.5) {
+    $color: wp-rounded($color);
+    @while wp-contrast-ratio($color, $background) < $ratio and color.channel($color, "lightness", $space: hsl) > 0% {
+        $color: wp-rounded(color.adjust($color, $lightness: -1%, $space: hsl));
+    }
+    @return $color;
+}
+
+@function wp-rounded($color) {
+    @return rgb(
+        math.round(color.channel($color, "red", $space: rgb)),
+        math.round(color.channel($color, "green", $space: rgb)),
+        math.round(color.channel($color, "blue", $space: rgb))
+    );
+}

@@ -1,16 +1,19 @@
+$wpfooter-bg: #e7e7e7;
+
 body.genesis {
     @each $preset, $core-accent in $wp-admin-presets {
         &.admin-color-#{$preset} {
             #footer {
                 a {
-                    color: $core-accent;
+                    color: wp-readable-on($core-accent, $wpfooter-bg); // the Genesis footer is #e7e7e7 too
                 }
             }
 
             #wpfooter {
-                background-color: #e7e7e7;
+                background-color: $wpfooter-bg;
                 a {
-                    color: $core-accent;
+                    // The accent reaches 4.5:1 on white only: darker where needed on the grey footer.
+                    color: wp-readable-on($core-accent, $wpfooter-bg);
                 }
             }
         }

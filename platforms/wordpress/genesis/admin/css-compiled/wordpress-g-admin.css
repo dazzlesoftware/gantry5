@@ -100,7 +100,6 @@ body.genesis.auto-fold #wpcontent {
   padding-left: 0;
 }
 body.genesis {
-  color: #ddd;
   background-color: #F1F1F1;
 }
 body.genesis .g-tips {
@@ -209,20 +208,92 @@ body.genesis input[type=checkbox][readonly] {
   z-index: 600000;
 }
 
+body.genesis.admin-color-fresh [data-genesis-container] a:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] button:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] .button:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] input:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] select:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] textarea:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] [tabindex]:focus-visible {
+  outline: 2px solid #2271B1;
+  outline-offset: 2px;
+}
+body.genesis.admin-color-fresh [data-genesis-container] #main-header a:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] #main-header button:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] #main-header .button:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] #main-header input:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] #main-header select:focus-visible, body.genesis.admin-color-fresh [data-genesis-container] #main-header [tabindex]:focus-visible {
+  outline-color: #fff;
+}
+body.genesis.admin-color-light [data-genesis-container] a:focus-visible, body.genesis.admin-color-light [data-genesis-container] button:focus-visible, body.genesis.admin-color-light [data-genesis-container] .button:focus-visible, body.genesis.admin-color-light [data-genesis-container] input:focus-visible, body.genesis.admin-color-light [data-genesis-container] select:focus-visible, body.genesis.admin-color-light [data-genesis-container] textarea:focus-visible, body.genesis.admin-color-light [data-genesis-container] [tabindex]:focus-visible {
+  outline: 2px solid #767676;
+  outline-offset: 2px;
+}
+body.genesis.admin-color-light [data-genesis-container] #main-header a:focus-visible, body.genesis.admin-color-light [data-genesis-container] #main-header button:focus-visible, body.genesis.admin-color-light [data-genesis-container] #main-header .button:focus-visible, body.genesis.admin-color-light [data-genesis-container] #main-header input:focus-visible, body.genesis.admin-color-light [data-genesis-container] #main-header select:focus-visible, body.genesis.admin-color-light [data-genesis-container] #main-header [tabindex]:focus-visible {
+  outline-color: #fff;
+}
+body.genesis.admin-color-modern [data-genesis-container] a:focus-visible, body.genesis.admin-color-modern [data-genesis-container] button:focus-visible, body.genesis.admin-color-modern [data-genesis-container] .button:focus-visible, body.genesis.admin-color-modern [data-genesis-container] input:focus-visible, body.genesis.admin-color-modern [data-genesis-container] select:focus-visible, body.genesis.admin-color-modern [data-genesis-container] textarea:focus-visible, body.genesis.admin-color-modern [data-genesis-container] [tabindex]:focus-visible {
+  outline: 2px solid #3858E9;
+  outline-offset: 2px;
+}
+body.genesis.admin-color-modern [data-genesis-container] #main-header a:focus-visible, body.genesis.admin-color-modern [data-genesis-container] #main-header button:focus-visible, body.genesis.admin-color-modern [data-genesis-container] #main-header .button:focus-visible, body.genesis.admin-color-modern [data-genesis-container] #main-header input:focus-visible, body.genesis.admin-color-modern [data-genesis-container] #main-header select:focus-visible, body.genesis.admin-color-modern [data-genesis-container] #main-header [tabindex]:focus-visible {
+  outline-color: #fff;
+}
+body.genesis.admin-color-blue [data-genesis-container] a:focus-visible, body.genesis.admin-color-blue [data-genesis-container] button:focus-visible, body.genesis.admin-color-blue [data-genesis-container] .button:focus-visible, body.genesis.admin-color-blue [data-genesis-container] input:focus-visible, body.genesis.admin-color-blue [data-genesis-container] select:focus-visible, body.genesis.admin-color-blue [data-genesis-container] textarea:focus-visible, body.genesis.admin-color-blue [data-genesis-container] [tabindex]:focus-visible {
+  outline: 2px solid #096484;
+  outline-offset: 2px;
+}
+body.genesis.admin-color-blue [data-genesis-container] #main-header a:focus-visible, body.genesis.admin-color-blue [data-genesis-container] #main-header button:focus-visible, body.genesis.admin-color-blue [data-genesis-container] #main-header .button:focus-visible, body.genesis.admin-color-blue [data-genesis-container] #main-header input:focus-visible, body.genesis.admin-color-blue [data-genesis-container] #main-header select:focus-visible, body.genesis.admin-color-blue [data-genesis-container] #main-header [tabindex]:focus-visible {
+  outline-color: #fff;
+}
+body.genesis.admin-color-coffee [data-genesis-container] a:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] button:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] .button:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] input:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] select:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] textarea:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] [tabindex]:focus-visible {
+  outline: 2px solid #986C48;
+  outline-offset: 2px;
+}
+body.genesis.admin-color-coffee [data-genesis-container] #main-header a:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] #main-header button:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] #main-header .button:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] #main-header input:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] #main-header select:focus-visible, body.genesis.admin-color-coffee [data-genesis-container] #main-header [tabindex]:focus-visible {
+  outline-color: #fff;
+}
+body.genesis.admin-color-ectoplasm [data-genesis-container] a:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] button:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] .button:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] input:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] select:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] textarea:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] [tabindex]:focus-visible {
+  outline: 2px solid #6E7C2F;
+  outline-offset: 2px;
+}
+body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header a:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header button:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header .button:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header input:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header select:focus-visible, body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header [tabindex]:focus-visible {
+  outline-color: #fff;
+}
+body.genesis.admin-color-midnight [data-genesis-container] a:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] button:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] .button:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] input:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] select:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] textarea:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] [tabindex]:focus-visible {
+  outline: 2px solid #DD3429;
+  outline-offset: 2px;
+}
+body.genesis.admin-color-midnight [data-genesis-container] #main-header a:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] #main-header button:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] #main-header .button:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] #main-header input:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] #main-header select:focus-visible, body.genesis.admin-color-midnight [data-genesis-container] #main-header [tabindex]:focus-visible {
+  outline-color: #fff;
+}
+body.genesis.admin-color-ocean [data-genesis-container] a:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] button:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] .button:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] input:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] select:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] textarea:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] [tabindex]:focus-visible {
+  outline: 2px solid #5A7F5D;
+  outline-offset: 2px;
+}
+body.genesis.admin-color-ocean [data-genesis-container] #main-header a:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] #main-header button:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] #main-header .button:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] #main-header input:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] #main-header select:focus-visible, body.genesis.admin-color-ocean [data-genesis-container] #main-header [tabindex]:focus-visible {
+  outline-color: #fff;
+}
+body.genesis.admin-color-sunrise [data-genesis-container] a:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] button:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] .button:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] input:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] select:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] textarea:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] [tabindex]:focus-visible {
+  outline: 2px solid #B25F1F;
+  outline-offset: 2px;
+}
+body.genesis.admin-color-sunrise [data-genesis-container] #main-header a:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] #main-header button:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] #main-header .button:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] #main-header input:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] #main-header select:focus-visible, body.genesis.admin-color-sunrise [data-genesis-container] #main-header [tabindex]:focus-visible {
+  outline-color: #fff;
+}
+
 body.genesis.admin-color-fresh [data-genesis-container] .button-primary {
-  background: #0073AA;
+  background: #2271B1;
   color: #fff;
 }
 body.genesis.admin-color-fresh [data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, body.genesis.admin-color-fresh [data-genesis-container] .button-primary:focus {
-  background: rgb(0, 94.3, 139.4);
+  background: rgb(29.0691943128, 96.6123222749, 151.3308056872);
   color: #fff;
 }
 body.genesis.admin-color-light [data-genesis-container] .button-primary {
-  background: #747474;
+  background: #767676;
   color: #fff;
 }
 body.genesis.admin-color-light [data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, body.genesis.admin-color-light [data-genesis-container] .button-primary:focus {
-  background: rgb(100.7, 100.7, 100.7);
+  background: rgb(102.7, 102.7, 102.7);
+  color: #fff;
+}
+body.genesis.admin-color-modern [data-genesis-container] .button-primary {
+  background: #3858E9;
+  color: #fff;
+}
+body.genesis.admin-color-modern [data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, body.genesis.admin-color-modern [data-genesis-container] .button-primary:focus {
+  background: rgb(28.4461538462, 64.8769230769, 229.9538461538);
   color: #fff;
 }
 body.genesis.admin-color-blue [data-genesis-container] .button-primary {
@@ -234,35 +305,35 @@ body.genesis.admin-color-blue [data-genesis-container] .button-primary:not(.disa
   color: #fff;
 }
 body.genesis.admin-color-coffee [data-genesis-container] .button-primary {
-  background: #946A46;
+  background: #986C48;
   color: #fff;
 }
 body.genesis.admin-color-coffee [data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, body.genesis.admin-color-coffee [data-genesis-container] .button-primary:focus {
-  background: rgb(127.2256880734, 91.1211009174, 60.1743119266);
+  background: rgb(131.2357142857, 93.2464285714, 62.1642857143);
   color: #fff;
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] .button-primary {
-  background: #6B782D;
+  background: #6E7C2F;
   color: #fff;
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, body.genesis.admin-color-ectoplasm [data-genesis-container] .button-primary:focus {
-  background: rgb(87.1563636364, 97.7454545455, 36.6545454545);
+  background: rgb(90.3157894737, 101.8105263158, 38.5894736842);
   color: #fff;
 }
 body.genesis.admin-color-midnight [data-genesis-container] .button-primary {
-  background: #DC3024;
+  background: #DD3429;
   color: #fff;
 }
 body.genesis.admin-color-midnight [data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, body.genesis.admin-color-midnight [data-genesis-container] .button-primary:focus {
-  background: rgb(194.3409448819, 41.7078740157, 31.0590551181);
+  background: rgb(199.6758064516, 41.9879032258, 31.7241935484);
   color: #fff;
 }
 body.genesis.admin-color-ocean [data-genesis-container] .button-primary {
-  background: #587C5A;
+  background: #5A7F5D;
   color: #fff;
 }
 body.genesis.admin-color-ocean [data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, body.genesis.admin-color-ocean [data-genesis-container] .button-primary:focus {
-  background: rgb(75.2981132075, 106.1018867925, 77.0094339623);
+  background: rgb(77.3087557604, 109.0912442396, 79.8857142857);
   color: #fff;
 }
 body.genesis.admin-color-sunrise [data-genesis-container] .button-primary {
@@ -286,62 +357,91 @@ body.genesis.admin-color-sunrise [data-genesis-container] .button-primary:not(.d
 }
 
 body.genesis.admin-color-fresh [data-genesis-container] [data-mode-indicator=production] {
-  background-color: #0073AA;
+  background-color: #2271B1;
 }
 body.genesis.admin-color-fresh [data-genesis-container] #main-header .dev-mode-toggle {
-  background: rgb(0, 80.5, 119);
+  background: rgb(25.7819905213, 85.6872037915, 134.2180094787);
 }
 body.genesis.admin-color-fresh [data-genesis-container] #main-header .dev-mode-toggle a {
-  background: rgb(0, 166.75, 246.5);
+  background: rgb(68.3530805687, 151.6587677725, 219.1469194313);
 }
 body.genesis.admin-color-fresh [data-genesis-container] #main-header .button-save {
-  background: rgb(0, 80.5, 119);
+  background: rgb(25.7819905213, 85.6872037915, 134.2180094787);
   color: #fff;
 }
 body.genesis.admin-color-fresh [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, body.genesis.admin-color-fresh [data-genesis-container] #main-header .button-save:focus {
-  background: rgb(0, 59.8, 88.4);
+  background: rgb(20.8511848341, 69.2995260664, 108.5488151659);
   color: #fff;
 }
 body.genesis.admin-color-fresh [data-genesis-container] #main-header ul li a:focus {
-  background: rgb(0, 87.4, 129.2);
+  background: rgb(27.4255924171, 91.1497630332, 142.7744075829);
 }
 body.genesis.admin-color-fresh [data-genesis-container] #main-header ul li:hover a {
-  background: rgb(0, 87.4, 129.2);
+  background: rgb(27.4255924171, 91.1497630332, 142.7744075829);
 }
 body.genesis.admin-color-fresh [data-genesis-container] #main-header ul li.active a {
-  background: rgb(0, 63.25, 93.5);
+  background: rgb(21.672985782, 72.0308056872, 112.827014218);
 }
 body.genesis.admin-color-fresh [data-genesis-container] #main-header .settings-state {
-  background: #0073AA;
+  background: #2271B1;
 }
 body.genesis.admin-color-light [data-genesis-container] [data-mode-indicator=production] {
-  background-color: #747474;
+  background-color: #767676;
 }
 body.genesis.admin-color-light [data-genesis-container] #main-header .dev-mode-toggle {
-  background: rgb(90.5, 90.5, 90.5);
+  background: rgb(92.5, 92.5, 92.5);
 }
 body.genesis.admin-color-light [data-genesis-container] #main-header .dev-mode-toggle a {
-  background: rgb(154.25, 154.25, 154.25);
+  background: rgb(156.25, 156.25, 156.25);
 }
 body.genesis.admin-color-light [data-genesis-container] #main-header .button-save {
-  background: rgb(90.5, 90.5, 90.5);
+  background: rgb(92.5, 92.5, 92.5);
   color: #fff;
 }
 body.genesis.admin-color-light [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, body.genesis.admin-color-light [data-genesis-container] #main-header .button-save:focus {
-  background: rgb(75.2, 75.2, 75.2);
+  background: rgb(77.2, 77.2, 77.2);
   color: #fff;
 }
 body.genesis.admin-color-light [data-genesis-container] #main-header ul li a:focus {
-  background: rgb(95.6, 95.6, 95.6);
+  background: rgb(97.6, 97.6, 97.6);
 }
 body.genesis.admin-color-light [data-genesis-container] #main-header ul li:hover a {
-  background: rgb(95.6, 95.6, 95.6);
+  background: rgb(97.6, 97.6, 97.6);
 }
 body.genesis.admin-color-light [data-genesis-container] #main-header ul li.active a {
-  background: rgb(77.75, 77.75, 77.75);
+  background: rgb(79.75, 79.75, 79.75);
 }
 body.genesis.admin-color-light [data-genesis-container] #main-header .settings-state {
-  background: #747474;
+  background: #767676;
+}
+body.genesis.admin-color-modern [data-genesis-container] [data-mode-indicator=production] {
+  background-color: #3858E9;
+}
+body.genesis.admin-color-modern [data-genesis-container] #main-header .dev-mode-toggle {
+  background: rgb(23.6923076923, 58.1538461538, 214.3076923077);
+}
+body.genesis.admin-color-modern [data-genesis-container] #main-header .dev-mode-toggle a {
+  background: rgb(124.8846153846, 145.8076923077, 240.6153846154);
+}
+body.genesis.admin-color-modern [data-genesis-container] #main-header .button-save {
+  background: rgb(23.6923076923, 58.1538461538, 214.3076923077);
+  color: #fff;
+}
+body.genesis.admin-color-modern [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, body.genesis.admin-color-modern [data-genesis-container] #main-header .button-save:focus {
+  background: rgb(20.6461538462, 50.6769230769, 186.7538461538);
+  color: #fff;
+}
+body.genesis.admin-color-modern [data-genesis-container] #main-header ul li a:focus {
+  background: rgb(24.7076923077, 60.6461538462, 223.4923076923);
+}
+body.genesis.admin-color-modern [data-genesis-container] #main-header ul li:hover a {
+  background: rgb(24.7076923077, 60.6461538462, 223.4923076923);
+}
+body.genesis.admin-color-modern [data-genesis-container] #main-header ul li.active a {
+  background: rgb(21.1538461538, 51.9230769231, 191.3461538462);
+}
+body.genesis.admin-color-modern [data-genesis-container] #main-header .settings-state {
+  background: #3858E9;
 }
 body.genesis.admin-color-blue [data-genesis-container] [data-mode-indicator=production] {
   background-color: #096484;
@@ -373,120 +473,120 @@ body.genesis.admin-color-blue [data-genesis-container] #main-header .settings-st
   background: #096484;
 }
 body.genesis.admin-color-coffee [data-genesis-container] [data-mode-indicator=production] {
-  background-color: #946A46;
+  background-color: #986C48;
 }
 body.genesis.admin-color-coffee [data-genesis-container] #main-header .dev-mode-toggle {
-  background: rgb(113.376146789, 81.2018348624, 53.623853211);
+  background: rgb(117.3928571429, 83.4107142857, 55.6071428571);
 }
 body.genesis.admin-color-coffee [data-genesis-container] #main-header .dev-mode-toggle a {
-  background: rgb(185.8027522936, 144.2844036697, 108.6972477064);
+  background: rgb(187.6607142857, 146.5089285714, 112.8392857143);
 }
 body.genesis.admin-color-coffee [data-genesis-container] #main-header .button-save {
-  background: rgb(113.376146789, 81.2018348624, 53.623853211);
+  background: rgb(117.3928571429, 83.4107142857, 55.6071428571);
   color: #fff;
 }
 body.genesis.admin-color-coffee [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, body.genesis.admin-color-coffee [data-genesis-container] #main-header .button-save:focus {
-  background: rgb(92.6018348624, 66.3229357798, 43.7981651376);
+  background: rgb(96.6285714286, 68.6571428571, 45.7714285714);
   color: #fff;
 }
 body.genesis.admin-color-coffee [data-genesis-container] #main-header ul li a:focus {
-  background: rgb(120.3009174312, 86.1614678899, 56.8990825688);
+  background: rgb(124.3142857143, 88.3285714286, 58.8857142857);
 }
 body.genesis.admin-color-coffee [data-genesis-container] #main-header ul li:hover a {
-  background: rgb(120.3009174312, 86.1614678899, 56.8990825688);
+  background: rgb(124.3142857143, 88.3285714286, 58.8857142857);
 }
 body.genesis.admin-color-coffee [data-genesis-container] #main-header ul li.active a {
-  background: rgb(96.0642201835, 68.8027522936, 45.4357798165);
+  background: rgb(100.0892857143, 71.1160714286, 47.4107142857);
 }
 body.genesis.admin-color-coffee [data-genesis-container] #main-header .settings-state {
-  background: #946A46;
+  background: #986C48;
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] [data-mode-indicator=production] {
-  background-color: #6B782D;
+  background-color: #6E7C2F;
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header .dev-mode-toggle {
-  background: rgb(73.9272727273, 82.9090909091, 31.0909090909);
+  background: rgb(77.1929824561, 87.0175438596, 32.9824561404);
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header .dev-mode-toggle a {
-  background: rgb(156.6090909091, 175.6363636364, 65.8636363636);
+  background: rgb(159.2105263158, 179.4736842105, 68.0263157895);
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header .button-save {
-  background: rgb(73.9272727273, 82.9090909091, 31.0909090909);
+  background: rgb(77.1929824561, 87.0175438596, 32.9824561404);
   color: #fff;
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header .button-save:focus {
-  background: rgb(54.0836363636, 60.6545454545, 22.7454545455);
+  background: rgb(57.5087719298, 64.8280701754, 24.5719298246);
   color: #fff;
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header ul li a:focus {
-  background: rgb(80.5418181818, 90.3272727273, 33.8727272727);
+  background: rgb(83.7543859649, 94.4140350877, 35.7859649123);
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header ul li:hover a {
-  background: rgb(80.5418181818, 90.3272727273, 33.8727272727);
+  background: rgb(83.7543859649, 94.4140350877, 35.7859649123);
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header ul li.active a {
-  background: rgb(57.3909090909, 64.3636363636, 24.1363636364);
+  background: rgb(60.7894736842, 68.5263157895, 25.9736842105);
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] #main-header .settings-state {
-  background: #6B782D;
+  background: #6E7C2F;
 }
 body.genesis.admin-color-midnight [data-genesis-container] [data-mode-indicator=production] {
-  background-color: #DC3024;
+  background-color: #DD3429;
 }
 body.genesis.admin-color-midnight [data-genesis-container] #main-header .dev-mode-toggle {
-  background: rgb(176.7519685039, 37.9330708661, 28.2480314961);
+  background: rgb(182.0725806452, 38.2862903226, 28.9274193548);
 }
 body.genesis.admin-color-midnight [data-genesis-container] #main-header .dev-mode-toggle a {
-  background: rgb(230.5413385827, 110.344488189, 101.9586614173);
+  background: rgb(231.4879032258, 114.6189516129, 107.0120967742);
 }
 body.genesis.admin-color-midnight [data-genesis-container] #main-header .button-save {
-  background: rgb(176.7519685039, 37.9330708661, 28.2480314961);
+  background: rgb(182.0725806452, 38.2862903226, 28.9274193548);
   color: #fff;
 }
 body.genesis.admin-color-midnight [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, body.genesis.admin-color-midnight [data-genesis-container] #main-header .button-save:focus {
-  background: rgb(150.368503937, 32.2708661417, 24.031496063);
+  background: rgb(155.6677419355, 32.7338709677, 24.7322580645);
   color: #fff;
 }
 body.genesis.admin-color-midnight [data-genesis-container] #main-header ul li a:focus {
-  background: rgb(185.5464566929, 39.8204724409, 29.6535433071);
+  background: rgb(190.8741935484, 40.1370967742, 30.3258064516);
 }
 body.genesis.admin-color-midnight [data-genesis-container] #main-header ul li:hover a {
-  background: rgb(185.5464566929, 39.8204724409, 29.6535433071);
+  background: rgb(190.8741935484, 40.1370967742, 30.3258064516);
 }
 body.genesis.admin-color-midnight [data-genesis-container] #main-header ul li.active a {
-  background: rgb(154.7657480315, 33.2145669291, 24.7342519685);
+  background: rgb(160.0685483871, 33.6592741935, 25.4314516129);
 }
 body.genesis.admin-color-midnight [data-genesis-container] #main-header .settings-state {
-  background: #DC3024;
+  background: #DD3429;
 }
 body.genesis.admin-color-ocean [data-genesis-container] [data-mode-indicator=production] {
-  background-color: #587C5A;
+  background-color: #5A7F5D;
 }
 body.genesis.admin-color-ocean [data-genesis-container] #main-header .dev-mode-toggle {
-  background: rgb(66.8301886792, 94.1698113208, 68.3490566038);
+  background: rgb(68.8479262673, 97.1520737327, 71.1428571429);
 }
 body.genesis.admin-color-ocean [data-genesis-container] #main-header .dev-mode-toggle a {
-  background: rgb(125.4433962264, 163.0566037736, 127.5330188679);
+  background: rgb(128.2926267281, 165.2073732719, 131.2857142857);
 }
 body.genesis.admin-color-ocean [data-genesis-container] #main-header .button-save {
-  background: rgb(66.8301886792, 94.1698113208, 68.3490566038);
+  background: rgb(68.8479262673, 97.1520737327, 71.1428571429);
   color: #fff;
 }
 body.genesis.admin-color-ocean [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, body.genesis.admin-color-ocean [data-genesis-container] #main-header .button-save:focus {
-  background: rgb(54.1283018868, 76.2716981132, 55.358490566);
+  background: rgb(56.1566820276, 79.2433179724, 58.0285714286);
   color: #fff;
 }
 body.genesis.admin-color-ocean [data-genesis-container] #main-header ul li a:focus {
-  background: rgb(71.0641509434, 100.1358490566, 72.679245283);
+  background: rgb(73.0783410138, 103.1216589862, 75.5142857143);
 }
 body.genesis.admin-color-ocean [data-genesis-container] #main-header ul li:hover a {
-  background: rgb(71.0641509434, 100.1358490566, 72.679245283);
+  background: rgb(73.0783410138, 103.1216589862, 75.5142857143);
 }
 body.genesis.admin-color-ocean [data-genesis-container] #main-header ul li.active a {
-  background: rgb(56.2452830189, 79.2547169811, 57.5235849057);
+  background: rgb(58.2718894009, 82.2281105991, 60.2142857143);
 }
 body.genesis.admin-color-ocean [data-genesis-container] #main-header .settings-state {
-  background: #587C5A;
+  background: #5A7F5D;
 }
 body.genesis.admin-color-sunrise [data-genesis-container] [data-mode-indicator=production] {
   background-color: #B25F1F;
@@ -542,76 +642,85 @@ body.genesis [data-genesis-container] .tooltip {
 }
 
 body.genesis.admin-color-fresh #footer a {
-  color: #0073AA;
+  color: rgb(32, 107, 169);
 }
 body.genesis.admin-color-fresh #wpfooter {
   background-color: #e7e7e7;
 }
 body.genesis.admin-color-fresh #wpfooter a {
-  color: #0073AA;
+  color: rgb(32, 107, 169);
 }
 body.genesis.admin-color-light #footer a {
-  color: #747474;
+  color: rgb(103, 103, 103);
 }
 body.genesis.admin-color-light #wpfooter {
   background-color: #e7e7e7;
 }
 body.genesis.admin-color-light #wpfooter a {
-  color: #747474;
+  color: rgb(103, 103, 103);
+}
+body.genesis.admin-color-modern #footer a {
+  color: rgb(56, 88, 233);
+}
+body.genesis.admin-color-modern #wpfooter {
+  background-color: #e7e7e7;
+}
+body.genesis.admin-color-modern #wpfooter a {
+  color: rgb(56, 88, 233);
 }
 body.genesis.admin-color-blue #footer a {
-  color: #096484;
+  color: rgb(9, 100, 132);
 }
 body.genesis.admin-color-blue #wpfooter {
   background-color: #e7e7e7;
 }
 body.genesis.admin-color-blue #wpfooter a {
-  color: #096484;
+  color: rgb(9, 100, 132);
 }
 body.genesis.admin-color-coffee #footer a {
-  color: #946A46;
+  color: rgb(133, 95, 60);
 }
 body.genesis.admin-color-coffee #wpfooter {
   background-color: #e7e7e7;
 }
 body.genesis.admin-color-coffee #wpfooter a {
-  color: #946A46;
+  color: rgb(133, 95, 60);
 }
 body.genesis.admin-color-ectoplasm #footer a {
-  color: #6B782D;
+  color: rgb(98, 108, 43);
 }
 body.genesis.admin-color-ectoplasm #wpfooter {
   background-color: #e7e7e7;
 }
 body.genesis.admin-color-ectoplasm #wpfooter a {
-  color: #6B782D;
+  color: rgb(98, 108, 43);
 }
 body.genesis.admin-color-midnight #footer a {
-  color: #DC3024;
+  color: rgb(197, 41, 30);
 }
 body.genesis.admin-color-midnight #wpfooter {
   background-color: #e7e7e7;
 }
 body.genesis.admin-color-midnight #wpfooter a {
-  color: #DC3024;
+  color: rgb(197, 41, 30);
 }
 body.genesis.admin-color-ocean #footer a {
-  color: #587C5A;
+  color: rgb(78, 109, 81);
 }
 body.genesis.admin-color-ocean #wpfooter {
   background-color: #e7e7e7;
 }
 body.genesis.admin-color-ocean #wpfooter a {
-  color: #587C5A;
+  color: rgb(78, 109, 81);
 }
 body.genesis.admin-color-sunrise #footer a {
-  color: #B25F1F;
+  color: rgb(158, 85, 26);
 }
 body.genesis.admin-color-sunrise #wpfooter {
   background-color: #e7e7e7;
 }
 body.genesis.admin-color-sunrise #wpfooter a {
-  color: #B25F1F;
+  color: rgb(158, 85, 26);
 }
 
 @media (min-width: 60rem) {
@@ -644,25 +753,28 @@ body.genesis [data-genesis-container] .genesis-dialog-loading-spinner.genesis-di
 }
 
 body.genesis.admin-color-fresh [data-genesis-container] .overview-header .theme-title {
-  color: #0073AA;
+  color: #2271B1;
 }
 body.genesis.admin-color-light [data-genesis-container] .overview-header .theme-title {
-  color: #747474;
+  color: #767676;
+}
+body.genesis.admin-color-modern [data-genesis-container] .overview-header .theme-title {
+  color: #3858E9;
 }
 body.genesis.admin-color-blue [data-genesis-container] .overview-header .theme-title {
   color: #096484;
 }
 body.genesis.admin-color-coffee [data-genesis-container] .overview-header .theme-title {
-  color: #946A46;
+  color: #986C48;
 }
 body.genesis.admin-color-ectoplasm [data-genesis-container] .overview-header .theme-title {
-  color: #6B782D;
+  color: #6E7C2F;
 }
 body.genesis.admin-color-midnight [data-genesis-container] .overview-header .theme-title {
-  color: #DC3024;
+  color: #DD3429;
 }
 body.genesis.admin-color-ocean [data-genesis-container] .overview-header .theme-title {
-  color: #587C5A;
+  color: #5A7F5D;
 }
 body.genesis.admin-color-sunrise [data-genesis-container] .overview-header .theme-title {
   color: #B25F1F;
@@ -722,11 +834,15 @@ body.genesis [data-genesis-container] nav.navbar * {
 }
 
 .admin-color-fresh [data-genesis-container] .settings-block input:focus, .admin-color-fresh [data-genesis-container] .settings-block textarea:focus, .admin-color-fresh [data-genesis-container] .settings-block select:focus {
-  border-color: rgba(0, 115, 170, 0.5);
+  border-color: rgba(34, 113, 177, 0.5);
 }
 
 .admin-color-light [data-genesis-container] .settings-block input:focus, .admin-color-light [data-genesis-container] .settings-block textarea:focus, .admin-color-light [data-genesis-container] .settings-block select:focus {
-  border-color: rgba(116, 116, 116, 0.5);
+  border-color: rgba(118, 118, 118, 0.5);
+}
+
+.admin-color-modern [data-genesis-container] .settings-block input:focus, .admin-color-modern [data-genesis-container] .settings-block textarea:focus, .admin-color-modern [data-genesis-container] .settings-block select:focus {
+  border-color: rgba(56, 88, 233, 0.5);
 }
 
 .admin-color-blue [data-genesis-container] .settings-block input:focus, .admin-color-blue [data-genesis-container] .settings-block textarea:focus, .admin-color-blue [data-genesis-container] .settings-block select:focus {
@@ -734,19 +850,19 @@ body.genesis [data-genesis-container] nav.navbar * {
 }
 
 .admin-color-coffee [data-genesis-container] .settings-block input:focus, .admin-color-coffee [data-genesis-container] .settings-block textarea:focus, .admin-color-coffee [data-genesis-container] .settings-block select:focus {
-  border-color: rgba(148, 106, 70, 0.5);
+  border-color: rgba(152, 108, 72, 0.5);
 }
 
 .admin-color-ectoplasm [data-genesis-container] .settings-block input:focus, .admin-color-ectoplasm [data-genesis-container] .settings-block textarea:focus, .admin-color-ectoplasm [data-genesis-container] .settings-block select:focus {
-  border-color: rgba(107, 120, 45, 0.5);
+  border-color: rgba(110, 124, 47, 0.5);
 }
 
 .admin-color-midnight [data-genesis-container] .settings-block input:focus, .admin-color-midnight [data-genesis-container] .settings-block textarea:focus, .admin-color-midnight [data-genesis-container] .settings-block select:focus {
-  border-color: rgba(220, 48, 36, 0.5);
+  border-color: rgba(221, 52, 41, 0.5);
 }
 
 .admin-color-ocean [data-genesis-container] .settings-block input:focus, .admin-color-ocean [data-genesis-container] .settings-block textarea:focus, .admin-color-ocean [data-genesis-container] .settings-block select:focus {
-  border-color: rgba(88, 124, 90, 0.5);
+  border-color: rgba(90, 127, 93, 0.5);
 }
 
 .admin-color-sunrise [data-genesis-container] .settings-block input:focus, .admin-color-sunrise [data-genesis-container] .settings-block textarea:focus, .admin-color-sunrise [data-genesis-container] .settings-block select:focus {

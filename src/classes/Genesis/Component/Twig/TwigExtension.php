@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Genesis\Component\Twig;
 
+use Genesis\Component\Admin\ColorContrast;
 use Genesis\Component\Content\Document\HtmlDocument;
 use Genesis\Component\Genesis\GenesisTrait;
 use Genesis\Component\Remote\Response;
@@ -831,50 +832,17 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
     }
 
     /**
-     * Whether dark text is more readable than white text on the given colour, for the admin colour picker.
-     * Values that are not a hex or rgb()/rgba() colour (empty, a CSS variable, invalid input
-     * saved in the configuration) count as dark: the picker shows light text.
+     * Whether black text contrasts more than white text with the colour drawn by an admin colour field
+     * (the colour composited over the field's checkerboard when it is not opaque): the field shows black
+     * text when true, white text (light-text) otherwise. A value that is not a CSS colour (empty, invalid
+     * or a CSS variable) leaves the checkerboard visible: true. See ColorContrast::prefersDarkText().
      *
      * @param string|null $value
      * @return bool
      */
     public function colorContrastFunc(?string $value): bool
     {
-        $value = str_replace(' ', '', (string) $value);
-        $opacity = 1;
-
-        if (0 !== strpos($value, 'rgb')) {
-            $value = str_replace('#', '', $value);
-            if (\strlen($value) === 3) {
-                $value = $value[0] . $value[0] . $value[1] . $value[1] . $value[2] . $value[2];
-            }
-            if (\strlen($value) < 6 || !ctype_xdigit(substr($value, 0, 6))) {
-                return false;
-            }
-
-            $r = hexdec(substr($value, 0, 2));
-            $g = hexdec(substr($value, 2, 2));
-            $b = hexdec(substr($value, 4, 2));
-        } else {
-            if (!preg_match("/(\d+),\s*(\d+),\s*(\d+)(?:,\s*(1\.|0?\.?[0-9]?+))?/uim", $value, $matches)) {
-                return false;
-            }
-            [$r, $g, $b] = [(int) $matches[1], (int) $matches[2], (int) $matches[3]];
-            $opacity = isset($matches[4]) ? $matches[4] : 1;
-            $opacity = substr((string) $opacity, 0, 1) === '.' ? '0' . $opacity : $opacity;
-        }
-
-        // WCAG relative luminance: dark (black) text when it contrasts more than white text, so the
-        // better of the two always reaches 4.5:1. Same rule as particles/colorpicker/index.js.
-        $channel = static function (float $value): float {
-            $value /= 255;
-
-            return $value <= 0.03928 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
-        };
-        $luminance = 0.2126 * $channel((float) $r) + 0.7152 * $channel((float) $g) + 0.0722 * $channel((float) $b);
-        $dark = ($luminance + 0.05) / 0.05 >= 1.05 / ($luminance + 0.05);
-
-        return $dark || (!$opacity || (float) $opacity < 0.35);
+        return ColorContrast::prefersDarkText($value);
     }
 
     /**
