@@ -1163,6 +1163,9 @@ input[type=color]:focus, input[type=date]:focus, input[type=datetime]:focus, inp
 #g-navigation .g-main-nav .g-sublevel > li > .g-menu-item-container > .g-selected {
   color: #ffffff;
 }
+#g-navigation .g-main-nav .g-sublevel > li > .g-menu-parent-indicator {
+  color: #ffffff;
+}
 #g-navigation .g-main-nav .g-sublevel > li:not(:last-child) > .g-menu-item-container {
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
@@ -1173,6 +1176,9 @@ input[type=color]:focus, input[type=date]:focus, input[type=datetime]:focus, inp
   color: #4db2b3;
 }
 #g-navigation .g-main-nav .g-sublevel > li:hover > .g-menu-item-container > .g-selected, #g-navigation .g-main-nav .g-sublevel > li.active > .g-menu-item-container > .g-selected {
+  color: #4db2b3;
+}
+#g-navigation .g-main-nav .g-sublevel > li:hover > .g-menu-parent-indicator, #g-navigation .g-main-nav .g-sublevel > li.active > .g-menu-parent-indicator {
   color: #4db2b3;
 }
 #g-navigation .g-main-nav .g-sublevel > li.g-menu-item-type-particle > .g-menu-item-container {
@@ -1268,7 +1274,7 @@ input[type=color]:focus, input[type=date]:focus, input[type=datetime]:focus, inp
   word-break: normal;
   line-height: normal;
 }
-.g-main-nav .g-toplevel > li.g-parent .g-menu-parent-indicator:after {
+.g-main-nav .g-toplevel > li.g-parent > .g-menu-parent-indicator:after, .g-main-nav .g-toplevel > li.g-parent > .g-menu-item-container > .g-menu-parent-indicator:after {
   content: "";
   display: inline-block;
   width: 0.4rem;
