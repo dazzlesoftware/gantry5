@@ -17186,6 +17186,15 @@ body.g-prime {
   color: #c0392b;
 }
 
+[data-lm-root] i[role=button] {
+  cursor: pointer;
+}
+[data-lm-root] i[role=button]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 [data-genesis-container] #page-settings #atoms .card {
   position: relative;
 }

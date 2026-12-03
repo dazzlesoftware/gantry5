@@ -22,10 +22,10 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 327,
+    "totalFiles": 328,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 301,
+      "first_party_source": 302,
       "generated_bundle": 4,
       "platform_owned_integration": 3,
       "third_party_vendored": 14
@@ -37,12 +37,12 @@
       "platform_integration": 4,
       "recovered_theme": 33,
       "shared_browser_asset": 84,
-      "test": 104
+      "test": 105
     },
     "activeReferencedFiles": 234,
-    "unreferencedFiles": 93,
+    "unreferencedFiles": 94,
     "commonjsFiles": 10,
-    "esModuleFiles": 201,
+    "esModuleFiles": 202,
     "varFiles": 18,
     "legacyBrowserApiFiles": 5,
     "inlineCodeGenerationFiles": 0,
@@ -135,7 +135,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -178,6 +178,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -236,7 +237,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/js/main.js",
@@ -278,6 +279,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -417,7 +419,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -460,6 +462,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -4212,7 +4215,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -4255,6 +4258,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -4318,7 +4322,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -4360,6 +4364,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -4449,7 +4454,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -4491,6 +4496,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -4601,7 +4607,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -4644,6 +4650,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -4827,9 +4834,9 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js"
       ],
-      "bytes": 2274,
+      "bytes": 2282,
       "lines": 57,
-      "sha256": "b0a9aaac6c8cd3ca61acee59d696771372fb7f007f25a7e0281ad08e70f9a8ef",
+      "sha256": "105b4bd56bd74721833a5f8a526ca4edb6802a0145441f41cee45f7201580168",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -4970,9 +4977,9 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js"
       ],
-      "bytes": 2184,
+      "bytes": 2192,
       "lines": 59,
-      "sha256": "842281cc3d3f8979e400e3bc1ed692da677f76745461940c1ecbbccb1f85680f",
+      "sha256": "511fe5a636dbb9315bd42beb4e3c7525e38b34caba0d15f03cacd9a1d4a5c5d3",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5005,9 +5012,9 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js"
       ],
-      "bytes": 1670,
+      "bytes": 1697,
       "lines": 38,
-      "sha256": "24aff62a280a6a3546a61c4b145e5c81e96c4dba04e10fd5b972dc175b51bbd2",
+      "sha256": "0440e2b12bb79434672ff7737bf171823b2433ecde97a5b0ea949e7e190fc7d2",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5073,7 +5080,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -5116,6 +5123,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -5175,9 +5183,9 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js"
       ],
-      "bytes": 2159,
+      "bytes": 2175,
       "lines": 39,
-      "sha256": "b0d97683c4f815e46b13df9653a4421ae75ab209adc61034a063c31e10359207",
+      "sha256": "90a6bd5ebddc56c8937662116fd6f10756abcf369580a993dcbe872a7cf54fea",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5216,9 +5224,9 @@
         "tests/integration/Component/Content/ContentBlockBranchesTest.php",
         "tests/integration/Component/Content/HtmlDocumentTest.php"
       ],
-      "bytes": 5773,
+      "bytes": 5789,
       "lines": 134,
-      "sha256": "9d8d6b36a29a27deaa03bc548a73e58a09f1243ae8174752d1103b48ce80c1fc",
+      "sha256": "f6c8001947e6a2e0616e65567ce6ed0cd1ac946daf1936ddfdb16a05b6d173b4",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5288,9 +5296,9 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js"
       ],
-      "bytes": 7040,
+      "bytes": 7056,
       "lines": 164,
-      "sha256": "52eaaf08ef37969c2feaddf5a10d662501c2435d4f541065b5b1eb0a8b0c9a1a",
+      "sha256": "c5d35fda9737e58784c4168cc3f97fdc7e722613bfc19aa8f8178ec325ccd02a",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5517,7 +5525,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -5559,6 +5567,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -5589,9 +5598,9 @@
         "tests/js/frontend/totop/index.test.js",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 45616,
-      "lines": 961,
-      "sha256": "f422cd8c1f244515a5bc577115e4ba74f99e49429669bdb43df9e8b66edab41a",
+      "bytes": 46041,
+      "lines": 969,
+      "sha256": "51f55bef081574153e0a7628c60ac421a42fc6f1028f1183dd1307974fcee858",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5653,7 +5662,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -5695,6 +5704,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -6031,7 +6041,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6073,6 +6083,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -6190,7 +6201,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6232,6 +6243,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -6293,7 +6305,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6335,6 +6347,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -6403,7 +6416,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6446,6 +6459,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -6503,7 +6517,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6545,6 +6559,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -6613,7 +6628,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6655,6 +6670,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -6717,7 +6733,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6759,6 +6775,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -6822,7 +6839,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6864,6 +6881,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -6917,7 +6935,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6959,6 +6977,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -7023,7 +7042,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -7066,6 +7085,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -7135,7 +7155,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -7178,6 +7198,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -7273,7 +7294,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -7315,6 +7336,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -7387,7 +7409,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -7429,6 +7451,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -7630,7 +7653,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -7673,6 +7696,7 @@
         "tests/js/admin/lm/blocks/blocks.test.js",
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -9157,9 +9181,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 639933,
-      "lines": 15598,
-      "sha256": "31121ccf4ea952ffe28e7e744a78dbccff6cb96eebd00a5aacc660a8dbc095b1",
+      "bytes": 640259,
+      "lines": 15605,
+      "sha256": "e2674bf3915afe3b8e8e48514e6e4b6d5c8101951e9ab23178a45675c5b15962",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -9496,9 +9520,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 639933,
-      "lines": 15598,
-      "sha256": "31121ccf4ea952ffe28e7e744a78dbccff6cb96eebd00a5aacc660a8dbc095b1",
+      "bytes": 640259,
+      "lines": 15605,
+      "sha256": "e2674bf3915afe3b8e8e48514e6e4b6d5c8101951e9ab23178a45675c5b15962",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -10210,9 +10234,10 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 8,
+      "activeReferenceCount": 9,
       "consumers": [
         "tests/js/README.md",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -10301,6 +10326,37 @@
         "globals": [],
         "customEvents": [],
         "dataAttributes": [],
+        "storageKeys": []
+      }
+    },
+    {
+      "path": "tests/js/admin/lm/index-keyboard.test.js",
+      "area": "test",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 0,
+      "consumers": [],
+      "bytes": 2097,
+      "lines": 48,
+      "sha256": "7ef8302dd929e2fd037f2b2935d907749614eabf433e28bf9e98ba6fadf74233",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [
+          "Genesis"
+        ],
+        "customEvents": [],
+        "dataAttributes": [
+          "lm-particle-remove",
+          "lm-root",
+          "lm-settings"
+        ],
         "storageKeys": []
       }
     },
@@ -10940,9 +10996,10 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 8,
+      "activeReferenceCount": 9,
       "consumers": [
         "tests/js/README.md",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",
@@ -13047,7 +13104,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 78,
+      "activeReferenceCount": 79,
       "consumers": [
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
@@ -13060,6 +13117,7 @@
         "tests/js/admin/fields/show-when.test.js",
         "tests/js/admin/fields/submit.test.js",
         "tests/js/admin/lm/fixture.js",
+        "tests/js/admin/lm/index-keyboard.test.js",
         "tests/js/admin/lm/index-settings.test.js",
         "tests/js/admin/lm/index-structure.test.js",
         "tests/js/admin/lm/index-switcher.test.js",

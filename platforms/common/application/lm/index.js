@@ -326,6 +326,14 @@ ready(function() {
         }
     });
 
+    // Icon actions of the layout blocks (settings, remove, add row) are <i role="button" tabindex="0">:
+    // Enter and Space activate them like a click (the click handlers below are delegated).
+    body.delegate('keydown', '[data-lm-root] i[role="button"]', function(event, element) {
+        if (event.key !== 'Enter' && event.key !== ' ') { return; }
+        event.preventDefault();
+        element[0].click();
+    });
+
     // Disable keeping particles if inherit option is selected
     body.delegate('change', '[data-g-inherit="outline"]', function(event, element) {
         let keeper = element.parent('.g-pane').find('input[type="checkbox"][data-g-preserve="outline"]');

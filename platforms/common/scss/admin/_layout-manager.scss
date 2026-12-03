@@ -1507,3 +1507,14 @@ $atom: #9055AF;
         &.danger { color: #c0392b; }
     }
 }
+
+// Icon actions of the layout blocks (settings, remove, add row) are keyboard buttons.
+[data-lm-root] i[role="button"] {
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+}
