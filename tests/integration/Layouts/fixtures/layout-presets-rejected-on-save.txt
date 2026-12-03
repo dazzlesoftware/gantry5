@@ -3,6 +3,3 @@
 # issues: the settings modal of the item rejects these values too. Fix the preset (or the
 # blueprint) and remove the line; the list may only shrink.
 # <theme>/<preset>: <message>
-nectarion/particles_2: Invalid settings for particle "Articlesscroller — Showcase" (articlesscroller-2301): Invalid input in field: "Published Date"
-nectarion/particles_2: Invalid settings for particle "Articlesscroller — Mainbar" (articlesscroller-2101): Invalid input in field: "Published Date"
-nectarion/particles_2: Invalid settings for particle "Articlesscroller — Sidebar" (articlesscroller-2201): Invalid input in field: "Published Date"

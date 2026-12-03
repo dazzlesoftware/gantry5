@@ -4,6 +4,3 @@
 # and save another option). Theme data issues: the browser rejects these values too. Fix the
 # preset (or the blueprint) and remove the line; the list may only shrink.
 # <theme>/<preset>:<particle id>: <message>
-nectarion/particles_2:articlesscroller-2101: Invalid settings: Invalid input in field: "Published Date"
-nectarion/particles_2:articlesscroller-2201: Invalid settings: Invalid input in field: "Published Date"
-nectarion/particles_2:articlesscroller-2301: Invalid settings: Invalid input in field: "Published Date"
