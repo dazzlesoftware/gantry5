@@ -376,11 +376,17 @@ final class TwigExtensionTest extends IntegrationTestCase
         foreach (['#cc0000', '#2d75b2', '#666666'] as $colour) {
             self::assertFalse($extension->colorContrastFunc($colour), $colour);
         }
-        // Invalid or empty values: false.
-        self::assertFalse($extension->colorContrastFunc(null));
-        self::assertFalse($extension->colorContrastFunc(''));
-        self::assertFalse($extension->colorContrastFunc('#zzz'));
-        self::assertFalse($extension->colorContrastFunc('rgb(a, b, c)'));
+        // Translucent colours are composited over the checkerboard (no opacity threshold): half blue is
+        // light enough for black text; the alpha of 8-digit hex counts.
+        self::assertTrue($extension->colorContrastFunc('rgba(0, 0, 255, 0.5)'));
+        self::assertTrue($extension->colorContrastFunc('#00000000'));
+        self::assertTrue($extension->colorContrastFunc('red'), 'Named colours.');
+        // Invalid or empty values draw nothing: black text on the light checkerboard, as the colour picker.
+        self::assertTrue($extension->colorContrastFunc(null));
+        self::assertTrue($extension->colorContrastFunc(''));
+        self::assertTrue($extension->colorContrastFunc('#zzz'));
+        self::assertTrue($extension->colorContrastFunc('rgb(a, b, c)'));
+        // More cases: tests/integration/Admin/ColorContrastTest.php.
         self::assertSame('light', $this->render('{{ colorContrast("#fafafa") ? "light" : "dark" }}'));
     }
 
