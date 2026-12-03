@@ -56,9 +56,33 @@ final class PageRenderingTest extends IntegrationTestCase
         self::assertInstanceOf(\DOMElement::class, $header);
         $columns = $xpath->query('.//*[starts-with(@class, "col col-")]', $header);
         self::assertSame(2, $columns->length);
-        self::assertStringContainsString('col-4', $columns->item(0)->getAttribute('class'));
-        self::assertStringContainsString('col-8', $columns->item(1)->getAttribute('class'));
+        // Blocks stack below the tablet breakpoint and take their span from it up (as in Gantry 5).
+        self::assertSame('col col-12 col-md-4', $columns->item(0)->getAttribute('class'));
+        self::assertSame('col col-12 col-md-8', $columns->item(1)->getAttribute('class'));
         self::assertSame(1, $xpath->query('//*[@id="g-mainbar"]//*[@id="page-content"]')->length, 'The page content is in the content section.');
+    }
+
+    /**
+     * Regression: block spans were printed as bare `col-N` classes, so multi-column rows (such as
+     * the WordPress post page with its sidebar) kept their columns on phones and overflowed.
+     * Explicit small-screen widths are kept as configured.
+     */
+    public function testBlocksStackOnPhonesUnlessSmallScreenWidthsAreSet(): void
+    {
+        $layout = self::LAYOUT;
+        $layout['layout']['/footer/'] = [['custom-3 6', 'custom-4 6']];
+        $layout['content']['custom-3'] = ['attributes' => ['html' => '<p>A</p>'], 'block' => ['columns' => ['sm' => 6, 'lg' => 3]]];
+        $layout['content']['custom-4'] = ['attributes' => ['html' => '<p>B</p>'], 'block' => ['columns' => ['lg' => 9]]];
+        $layout['layout']['/mainbar/'] = [['system-content-1 12']];
+        $xpath = $this->render($layout);
+
+        $footer = $xpath->query('//*[@id="g-footer"]//*[starts-with(@class, "col col-")]');
+        self::assertSame(2, $footer->length);
+        self::assertSame('col col-6 col-sm-6 col-lg-3', $footer->item(0)->getAttribute('class'), 'Explicit sm width: unchanged.');
+        self::assertSame('col col-12 col-md-6 col-lg-9', $footer->item(1)->getAttribute('class'), 'Stacks on phones, keeps its lg width.');
+
+        $main = $xpath->query('//*[@id="g-mainbar"]//*[starts-with(@class, "col col-")]');
+        self::assertSame('col col-12', $main->item(0)->getAttribute('class'), 'A full-width block needs no tier.');
     }
 
     /**

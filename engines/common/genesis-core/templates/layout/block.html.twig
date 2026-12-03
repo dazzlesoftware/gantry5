@@ -1,6 +1,15 @@
 {% set attr_extra = segment.attributes.extra|attribute_array %}
 
-{% set column_classes = ['col-' ~ segment.attributes.columns.xs|default(12)] %}
+{% set columns = segment.attributes.columns|default({}) %}
+{% set span = columns.xs|default(12) %}
+{#- The block span is its width from the tablet breakpoint up; below it blocks stack (as in
+    Gantry 5, where every block was full width on mobile). Explicit small-screen widths
+    (sm or md overrides) replace this behaviour. -#}
+{% if span != 12 and not columns.sm|default(false) and not columns.md|default(false) %}
+    {% set column_classes = ['col-12', 'col-md-' ~ span] %}
+{% else %}
+    {% set column_classes = ['col-' ~ span] %}
+{% endif %}
 {% for breakpoint in ['sm', 'md', 'lg', 'xl'] %}
     {% if attribute(segment.attributes.columns, breakpoint)|default(false) %}
         {% set column_classes = column_classes|merge(['col-' ~ breakpoint ~ '-' ~ attribute(segment.attributes.columns, breakpoint)]) %}
