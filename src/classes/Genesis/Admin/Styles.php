@@ -50,7 +50,13 @@ class Styles
 
             $this->blocks = [];
             foreach ($files as $key => $fileArray) {
-                $this->blocks[$key] = $this->load((string) $key, (string) key($fileArray));
+                $block = $this->load((string) $key, (string) key($fileArray));
+                // Particle Styles of a particle the theme does not have, or replaced by its own
+                // particle without a Style Source field, would change nothing: not a block.
+                if (($block['type'] ?? null) === 'particle' && !$this->isParticleStyleActive((string) $key)) {
+                    continue;
+                }
+                $this->blocks[$key] = $block;
             }
         }
 
@@ -67,11 +73,6 @@ class Styles
         $list = [];
         foreach ($blocks as $name => $style) {
             $type = isset($style['type']) ? $style['type'] : 'block';
-            // Particle Styles of a particle the theme does not have, or replaced by its own
-            // particle without a Style Source field, would change nothing: not shown.
-            if ($type === 'particle' && !$this->isParticleStyleActive((string) $name)) {
-                continue;
-            }
             $list[$type][$name] = $style;
         }
 
@@ -94,7 +95,12 @@ class Styles
             throw new \RuntimeException('Settings not found.', 404);
         }
 
-        return $this->load($id, (string) key($files[$id]));
+        $block = $this->load($id, (string) key($files[$id]));
+        if (($block['type'] ?? null) === 'particle' && !$this->isParticleStyleActive($id)) {
+            throw new \RuntimeException('Settings not found.', 404);
+        }
+
+        return $block;
     }
 
     /**
@@ -131,13 +137,7 @@ class Styles
             return true;
         }
 
-        try {
-            $config = $this->container['config'];
-        } catch (\LogicException) {
-            return true;
-        }
-
-        return ParticleStyles::forConfig($config)->has(substr($id, \strlen('particle-')));
+        return ParticleStyles::fieldsOf($this->container['blueprints'], substr($id, \strlen('particle-'))) !== [];
     }
 
     /**

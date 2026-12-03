@@ -205,25 +205,15 @@ class Particles
         // Styles for this particle: it is not shown (it stays in the blueprint, so stored values
         // remain valid).
         $sourceFields = array_intersect(ParticleStyles::SOURCE_FIELDS, array_keys($blueprint->fields()));
-        if ($sourceFields && !$this->particleStyles()?->has($id)) {
+        // The compiled blueprints of the theme, not the outline configuration: loading it here
+        // (forms are validated before a save) would show the values from before the save.
+        if ($sourceFields && !ParticleStyles::fieldsOf($this->container['blueprints'], $id)) {
             foreach ($sourceFields as $field) {
                 $blueprint->set("form/fields/{$field}/skip", true, '/');
             }
         }
 
         return $blueprint;
-    }
-
-    /**
-     * The Particle Styles of the current outline (null before an outline is selected).
-     */
-    protected function particleStyles(): ?ParticleStyles
-    {
-        try {
-            return ParticleStyles::forConfig($this->container['config']);
-        } catch (\LogicException) {
-            return null;
-        }
     }
 
     /**

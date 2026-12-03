@@ -71,21 +71,32 @@ class ParticleStyles
     public function fields(string $particle): array
     {
         if (!isset($this->fields[$particle])) {
-            $this->fields[$particle] = [];
-
             $schema = $this->config->blueprint();
-            if ($schema instanceof BlueprintSchema && $particle !== '') {
-                $particleFields = $schema->getFieldNames("particles.{$particle}");
-                if (array_intersect(self::SOURCE_FIELDS, $particleFields)) {
-                    $styleFields = $schema->getFieldNames("styles.particle-{$particle}");
-                    $this->fields[$particle] = array_values(
-                        array_diff(array_intersect($styleFields, $particleFields), self::SOURCE_FIELDS)
-                    );
-                }
-            }
+            $this->fields[$particle] = $schema instanceof BlueprintSchema ? self::fieldsOf($schema, $particle) : [];
         }
 
         return $this->fields[$particle];
+    }
+
+    /**
+     * The style fields of a particle in the compiled blueprints of the theme ($genesis['blueprints'],
+     * the same for every outline: the administration uses it without loading an outline).
+     *
+     * @return string[]
+     */
+    public static function fieldsOf(BlueprintSchema $schema, string $particle): array
+    {
+        if ($particle === '') {
+            return [];
+        }
+
+        $particleFields = $schema->getFieldNames("particles.{$particle}");
+        if (!array_intersect(self::SOURCE_FIELDS, $particleFields)) {
+            return [];
+        }
+        $styleFields = $schema->getFieldNames("styles.particle-{$particle}");
+
+        return array_values(array_diff(array_intersect($styleFields, $particleFields), self::SOURCE_FIELDS));
     }
 
     /**

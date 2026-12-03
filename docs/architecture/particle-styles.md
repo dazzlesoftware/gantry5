@@ -73,18 +73,19 @@ Styles page does not show that section (below).
 
 ### Which particles have Particle Styles
 
-`Genesis\Framework\ParticleStyles::fields($particle)`: the active particle blueprint has a Style
-Source field (`stylesource` or `colorsource`) and the compiled blueprints have a
-`styles.particle-<name>` section sharing at least one field with it. Read from the compiled
-configuration blueprint (`BlueprintSchema::getFieldNames()`), shared by the frontend and every
-admin page on every platform:
+`Genesis\Framework\ParticleStyles::fieldsOf($blueprints, $particle)`: the active particle
+blueprint has a Style Source field (`stylesource` or `colorsource`) and the compiled blueprints
+have a `styles.particle-<name>` section sharing at least one field with it. Read from the
+compiled blueprints of the theme (`$genesis['blueprints']`, `BlueprintSchema::getFieldNames()`;
+the same for every outline, so the administration does not load an outline configuration for
+it), shared by the frontend and every admin page on every platform:
 
 - `Admin\Particles::getBlueprintForm()` (layout manager, Particle Defaults, menu and position
   particle forms) marks the Style Source field `skip: true` when the particle has no Particle
   Styles. `forms/fields.html.twig` does not render skipped fields; the field stays in the
   blueprint, so stored values remain valid and saving does not fail.
-- `Admin\Styles::group()` (Styles page) does not list a `type: particle` section that applies to
-  no particle of the theme.
+- `Admin\Styles::all()` (Styles page, its save validation) leaves out a `type: particle` section
+  that applies to no particle of the theme.
 
 ### Precedence
 
