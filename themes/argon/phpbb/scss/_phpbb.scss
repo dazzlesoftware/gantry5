@@ -277,6 +277,24 @@ $phpbb-button-background-hover: phpbb-readable-background($accent-color-1, 24%);
         }
     }
 
+    // The header row of the tables in these cards (member list, team page, member search): the card's header bar,
+    // like the lists'. prosilver's header text is white for its coloured .forumbg; on Argon's light table
+    // header (styles/_tables.scss: th on $off-white) it was 1.15:1.
+    .forumbg table.table1 thead th {
+        background: $navigation-background;
+        color: $navigation-text-color;
+        padding-top: 0.375rem;
+        padding-bottom: 0.375rem;
+
+        a {
+            color: $navigation-text-color;
+
+            &:hover {
+                color: $accent-color-1;
+            }
+        }
+    }
+
     ul.forums, ul.topics {
         background: transparent;
         background-image: none;
@@ -609,6 +627,12 @@ $phpbb-button-background-hover: phpbb-readable-background($accent-color-1, 24%);
 
     .bg2 {
         background: $off-white;
+    }
+
+    // Table rows set apart with prosilver's .bg3 tint (the groups of UCP > Edit notification options): Argon's
+    // text colour (prosilver's table text, #536482, is 4.25:1 on that tint).
+    table.table1 tr.bg3 td {
+        color: $base-text-color;
     }
 
     .postprofile {
