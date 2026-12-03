@@ -25,7 +25,7 @@
 
     a, h1, h2, h3, h4, h5, label { color: #dfe7ed; }
 
-    input, select, textarea,
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea,
     .settings-param-input,
     .search input {
         color: #e4ebf0 !important;
@@ -33,6 +33,19 @@
         border-color: #40505e !important;
 
         &::placeholder { color: #83919d; }
+    }
+
+    .badge {
+        color: #cbd9e8;
+        background-color: #2a394f;
+    }
+
+    // Checkboxes and radios keep the bootstrap check image and the accent of the checked state.
+    input[type="checkbox"],
+    input[type="radio"] {
+        border-color: #8193a3 !important;
+
+        &:not(:checked) { background-color: #111820 !important; }
     }
 
     .section,

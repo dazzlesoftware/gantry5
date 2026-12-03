@@ -230,8 +230,8 @@ $dark-mode-accent: #3180C2;
         background-color: #2a394f !important;
     }
 
-    // Input elements styling
-    input,
+    // Input elements styling (checkboxes and radios: shared dark mode, admin/_dark-mode.scss)
+    input:not([type="checkbox"]):not([type="radio"]),
     select,
     textarea,
     .g-colorpicker {
@@ -808,7 +808,8 @@ $dark-mode-accent: #3180C2;
             border-bottom-color: #273042 !important;
 
             .settings-param-override {
-                background-color: rgba(26, 37, 55, 0.85) !important; // Semi-transparent dark overlay - darker for more visibility
+                // Inherited fields stay readable under the overlay (as in light mode), dimmed until overridden.
+                background-color: rgba(26, 37, 55, 0.45) !important;
 
             }
 
@@ -1094,7 +1095,7 @@ $dark-mode-accent: #3180C2;
 
         .g-version,
         .g-version-date {
-            color: lighten($update-header-bg, 10%) !important;
+            color: lighten($update-header-bg, 20%) !important; // 4.5:1 on the dark footer
         }
 
         a {
@@ -1326,7 +1327,7 @@ $dark-mode-accent: #3180C2;
 
         .g-version,
         .g-version-date {
-            color: lighten($update-header-bg, 10%) !important;
+            color: lighten($update-header-bg, 20%) !important; // 4.5:1 on the dark footer
         }
 
         a {

@@ -13927,7 +13927,7 @@ body.g-prime {
 [data-genesis-container] .badge, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default.genesis-modal-filepicker .genesis-content .g-files.g-filemode-thumbnails li.selected span:not(.g-file-delete):not(.g-file-preview) {
   border-radius: 100px;
   background-color: #eee;
-  color: rgb(157.25, 157.25, 157.25);
+  color: rgb(93.5, 93.5, 93.5);
   padding: 3px 6px;
   text-shadow: none;
 }
@@ -14687,8 +14687,16 @@ body.g-prime {
   position: absolute;
   top: 50%;
   right: 0;
-  margin: -7px 15px 0 0;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  margin: -0.5rem 15px 0 0;
   z-index: 5;
+  border: 1px solid #767676;
+  border-radius: 0.25em;
+}
+[data-genesis-container] .settings-block input.settings-param-toggle:not(:checked) {
+  background-color: #fff;
 }
 [data-genesis-container] .settings-block input.settings-param-toggle:checked + .settings-param-override {
   opacity: 0;
@@ -14750,7 +14758,7 @@ body.g-prime {
   font-size: inherit;
   vertical-align: inherit;
 }
-[data-genesis-container] .settings-block input, [data-genesis-container] .settings-block textarea, [data-genesis-container] .settings-block select {
+[data-genesis-container] .settings-block input:not([type=checkbox]):not([type=radio]), [data-genesis-container] .settings-block textarea, [data-genesis-container] .settings-block select {
   padding: 6px 12px;
   border: 1px solid #ddd;
   margin: 0;
@@ -14761,7 +14769,7 @@ body.g-prime {
   border-radius: 0.1875rem;
   vertical-align: middle;
 }
-[data-genesis-container] .settings-block input:focus, [data-genesis-container] .settings-block textarea:focus, [data-genesis-container] .settings-block select:focus {
+[data-genesis-container] .settings-block input:not([type=checkbox]):not([type=radio]):focus, [data-genesis-container] .settings-block textarea:focus, [data-genesis-container] .settings-block select:focus {
   border-color: rgba(55, 126, 109, 0.5);
 }
 [data-genesis-container] .settings-block .g-colorpicker input:focus {
@@ -19705,17 +19713,29 @@ html.genesis-dialog-open {
 [data-genesis-container].genesis-dark-mode a, [data-genesis-container].genesis-dark-mode h1, [data-genesis-container].genesis-dark-mode .h1, [data-genesis-container].genesis-dark-mode h2, [data-genesis-container].genesis-dark-mode div:where(.g-swipercarousel-item-desc), [data-genesis-container].genesis-dark-mode .h2, [data-genesis-container].genesis-dark-mode h3, [data-genesis-container].genesis-dark-mode .h3, [data-genesis-container].genesis-dark-mode h4, [data-genesis-container].genesis-dark-mode .h4, [data-genesis-container].genesis-dark-mode h5, [data-genesis-container].genesis-dark-mode .h5, [data-genesis-container].genesis-dark-mode label {
   color: #dfe7ed;
 }
-[data-genesis-container].genesis-dark-mode input, [data-genesis-container].genesis-dark-mode select, [data-genesis-container].genesis-dark-mode textarea,
+[data-genesis-container].genesis-dark-mode input:not([type=checkbox]):not([type=radio]), [data-genesis-container].genesis-dark-mode select, [data-genesis-container].genesis-dark-mode textarea,
 [data-genesis-container].genesis-dark-mode .settings-param-input,
 [data-genesis-container].genesis-dark-mode .search input {
   color: #e4ebf0 !important;
   background: #111820 !important;
   border-color: #40505e !important;
 }
-[data-genesis-container].genesis-dark-mode input::placeholder, [data-genesis-container].genesis-dark-mode select::placeholder, [data-genesis-container].genesis-dark-mode textarea::placeholder,
+[data-genesis-container].genesis-dark-mode input:not([type=checkbox]):not([type=radio])::placeholder, [data-genesis-container].genesis-dark-mode select::placeholder, [data-genesis-container].genesis-dark-mode textarea::placeholder,
 [data-genesis-container].genesis-dark-mode .settings-param-input::placeholder,
 [data-genesis-container].genesis-dark-mode .search input::placeholder {
   color: #83919d;
+}
+[data-genesis-container].genesis-dark-mode .badge, [data-genesis-container].genesis-dark-mode .genesis-dialog.genesis-dialog-theme-default.genesis-modal-filepicker .genesis-content .g-files.g-filemode-thumbnails li.selected span:not(.g-file-delete):not(.g-file-preview) {
+  color: #cbd9e8;
+  background-color: #2a394f;
+}
+[data-genesis-container].genesis-dark-mode input[type=checkbox],
+[data-genesis-container].genesis-dark-mode input[type=radio] {
+  border-color: #8193a3 !important;
+}
+[data-genesis-container].genesis-dark-mode input[type=checkbox]:not(:checked),
+[data-genesis-container].genesis-dark-mode input[type=radio]:not(:checked) {
+  background-color: #111820 !important;
 }
 [data-genesis-container].genesis-dark-mode .section,
 [data-genesis-container].genesis-dark-mode .atoms-section,
@@ -20030,4 +20050,3 @@ body.genesis-dark-mode [data-genesis-container] *::-webkit-scrollbar-thumb {
 [dir=rtl] [data-genesis-container] .sidebar-block {
   margin: -1.563rem -1.563rem -1.563rem 1.563rem;
 }
-/*# sourceMappingURL=g-admin.css.map */

@@ -91,8 +91,18 @@
         position: absolute;
         top: 50%;
         right: 0;
-        margin: -7px 15px 0 0;
+        width: 1rem;
+        height: 1rem;
+        padding: 0;
+        margin: -0.5rem 15px 0 0;
         z-index: 5;
+        // The box keeps a 3:1 contrast with the field rows (WCAG 1.4.11).
+        border: 1px solid #767676;
+        border-radius: 0.25em;
+
+        &:not(:checked) {
+            background-color: $white;
+        }
 
         &:checked {
             + .settings-param-override {
@@ -175,7 +185,9 @@
         vertical-align: inherit;
     }
 
-    input, textarea, select {
+    // Checkboxes and radios keep their own box (bootstrap form-check styles): the text field
+    // padding and height would stretch them into a pill.
+    input:not([type="checkbox"]):not([type="radio"]), textarea, select {
         padding: 6px 12px;
         border: 1px solid $medium-gray;
         margin: 0;

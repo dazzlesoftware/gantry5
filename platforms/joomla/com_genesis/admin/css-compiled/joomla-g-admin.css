@@ -337,7 +337,7 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
 [data-genesis-container].genesis-dark-mode .genesis-content {
   background-color: #2a394f !important;
 }
-[data-genesis-container].genesis-dark-mode input,
+[data-genesis-container].genesis-dark-mode input:not([type=checkbox]):not([type=radio]),
 [data-genesis-container].genesis-dark-mode select,
 [data-genesis-container].genesis-dark-mode textarea,
 [data-genesis-container].genesis-dark-mode .g-colorpicker {
@@ -345,20 +345,20 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
   border-color: #415a79;
   color: #fff;
 }
-[data-genesis-container].genesis-dark-mode input:focus,
+[data-genesis-container].genesis-dark-mode input:not([type=checkbox]):not([type=radio]):focus,
 [data-genesis-container].genesis-dark-mode select:focus,
 [data-genesis-container].genesis-dark-mode textarea:focus,
 [data-genesis-container].genesis-dark-mode .g-colorpicker:focus {
   background-color: #43587a;
   border-color: #2D75B2;
 }
-[data-genesis-container].genesis-dark-mode input i,
+[data-genesis-container].genesis-dark-mode input:not([type=checkbox]):not([type=radio]) i,
 [data-genesis-container].genesis-dark-mode select i,
 [data-genesis-container].genesis-dark-mode textarea i,
 [data-genesis-container].genesis-dark-mode .g-colorpicker i {
   color: #000;
 }
-[data-genesis-container].genesis-dark-mode input.light-text input, [data-genesis-container].genesis-dark-mode input.light-text i,
+[data-genesis-container].genesis-dark-mode input:not([type=checkbox]):not([type=radio]).light-text input, [data-genesis-container].genesis-dark-mode input:not([type=checkbox]):not([type=radio]).light-text i,
 [data-genesis-container].genesis-dark-mode select.light-text input,
 [data-genesis-container].genesis-dark-mode select.light-text i,
 [data-genesis-container].genesis-dark-mode textarea.light-text input,
@@ -840,7 +840,7 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
 [data-genesis-container].genesis-dark-mode .card-block .settings-param .settings-param-override,
 [data-genesis-container].genesis-dark-mode .settings-block .settings-param .settings-param-override,
 [data-genesis-container].genesis-dark-mode .swatches-block .settings-param .settings-param-override {
-  background-color: rgba(26, 37, 55, 0.85) !important;
+  background-color: rgba(26, 37, 55, 0.45) !important;
 }
 [data-genesis-container].genesis-dark-mode .card .settings-param .settings-param-field .g-reset-field,
 [data-genesis-container].genesis-dark-mode .card-block .settings-param .settings-param-field .g-reset-field,
@@ -1085,7 +1085,7 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
 [data-genesis-container].genesis-dark-mode .genesis #footer .g-version-date,
 [data-genesis-container].genesis-dark-mode .admin-block #footer .g-version,
 [data-genesis-container].genesis-dark-mode .admin-block #footer .g-version-date {
-  color: rgb(165.5019920319, 110.8087649402, 191.1912350598) !important;
+  color: rgb(187.4462151394, 146.1633466135, 206.8366533865) !important;
 }
 [data-genesis-container].genesis-dark-mode [data-genesis-container] #footer a,
 [data-genesis-container].genesis-dark-mode .com_genesis #footer a,
@@ -1367,7 +1367,7 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
 [data-color-scheme=dark] .genesis #footer .g-version-date,
 [data-color-scheme=dark] .admin-block #footer .g-version,
 [data-color-scheme=dark] .admin-block #footer .g-version-date {
-  color: rgb(165.5019920319, 110.8087649402, 191.1912350598) !important;
+  color: rgb(187.4462151394, 146.1633466135, 206.8366533865) !important;
 }
 [data-color-scheme=dark] [data-genesis-container] #footer a,
 [data-color-scheme=dark] .com_genesis #footer a,
@@ -1381,4 +1381,3 @@ body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
 [data-color-scheme=dark] .admin-block #footer a:hover {
   color: rgb(123.2716049383, 176.9135802469, 221.7283950617) !important;
 }
-/*# sourceMappingURL=joomla-g-admin.css.map */
