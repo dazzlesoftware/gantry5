@@ -97,7 +97,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
         $results = ['user' => [], 'system' => []];
         foreach ($files as $preset) {
             $scope = $preset && $preset[0] !== '_' ? 'user' : 'system';
-            $results[$scope][$preset] = ucwords(trim(preg_replace(['|_|', '|/|'], [' ', ' / '], $preset)));
+            $results[$scope][$preset] = ucwords(\trim(\preg_replace(['|_|', '|/|'], [' ', ' / '], $preset)));
         }
 
         return $results;
@@ -308,7 +308,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
             Debugger::addMessage("Saving layout for outline {$this->name}");
         }
 
-        $name = strtolower(preg_replace('|[^a-z\d_-]|ui', '_', $this->name));
+        $name = \strtolower(\preg_replace('|[^a-z\d_-]|ui', '_', $this->name));
 
         $genesis = Genesis::instance();
 
@@ -423,7 +423,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
      */
     public function isLayoutType(string $type): bool
     {
-        return in_array($type, $this->layout, true);
+        return \in_array($type, $this->layout, true);
     }
 
     /**
@@ -523,7 +523,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
         foreach ($blocks as $blockId => $block) {
             if (!empty($block->children)) {
                 foreach ($block->children as $id => $particle) {
-                    if (!empty($particle->layout) || in_array($particle->type, $this->layout, true)) {
+                    if (!empty($particle->layout) || \in_array($particle->type, $this->layout, true)) {
                         continue;
                     }
                     if ($grouped) {
@@ -641,7 +641,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
                 $item->children = $this->clearChildren($item->children);
             }
 
-            if (empty($item->children) && in_array($item->type, ['grid', 'block', 'particle', 'position', 'spacer', 'system'], true)) {
+            if (empty($item->children) && \in_array($item->type, ['grid', 'block', 'particle', 'position', 'spacer', 'system'], true)) {
                 unset($items[$key]);
             }
         }
@@ -815,7 +815,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
         $inheriting = $this->inherit();
 
         if (\GENESIS_DEBUGGER && $inheriting) {
-            Debugger::addMessage(sprintf('Layout from outline %s inherits %s', $this->name, implode(', ', array_keys($inheriting))));
+            Debugger::addMessage(sprintf('Layout from outline %s inherits %s', $this->name, \implode(', ', array_keys($inheriting))));
         }
 
         foreach ($inheriting as $outlineId => $list) {
@@ -963,7 +963,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
         if ($subtype && ($subtype !== $type || $subtype === 'position')) {
             $result[] = $subtype;
         }
-        $key = implode('-', $result);
+        $key = \implode('-', $result);
 
         $key_id = $key . '-'. $id;
         if (!$id || isset($this->references[$key_id])) {
@@ -1060,13 +1060,13 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
                 continue;
             }
 
-            $available = max(0, 12 - $fixedColumns);
+            $available = \max(0, 12 - $fixedColumns);
             $multiplier = $available / ($dynamicColumns ?: 1);
             $fraction = 0;
             foreach ($dynamic as $child) {
                 // Carry fractions forward so integer rounding remains stable.
                 $value = ($child->attributes->columns[$breakpoint] * $multiplier) + $fraction;
-                $newValue = (int) max(1, min(12, round($value)));
+                $newValue = (int) \max(1, \min(12, round($value)));
                 $fraction = $value - $newValue;
                 $child->attributes->columns[$breakpoint] = $newValue;
             }

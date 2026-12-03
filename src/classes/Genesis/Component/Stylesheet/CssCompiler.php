@@ -115,7 +115,7 @@ abstract class CssCompiler implements CssCompilerInterface
             // Normalize font data.
             $list = [];
             foreach ($fonts as $family => $data) {
-                $family = strtolower($family);
+                $family = \strtolower($family);
 
                 if (is_array($data)) {
                     // font: [400: url1, 500: url2, 700: url3]
@@ -306,18 +306,18 @@ abstract class CssCompiler implements CssCompilerInterface
         $this->variables = array_filter($variables);
 
         foreach($this->variables as $var => &$value) {
-            if (strpos($var, 'breakpoints-') === 0) {
+            if (\strpos($var, 'breakpoints-') === 0) {
                 // Breakpoints need to be in rem
                 $len = strlen($value);
-                if (strpos($value, 'px', $len - 2)) {
-                    $value = ((float)substr($value, 0, $len - 2) / 16.0) . 'rem';
+                if (\strpos($value, 'px', $len - 2)) {
+                    $value = ((float)\substr($value, 0, $len - 2) / 16.0) . 'rem';
                 } else {
-                    $value = preg_replace('/(\d+(\.\d+))em$/i', '\1rem', $value);
+                    $value = \preg_replace('/(\d+(\.\d+))em$/i', '\1rem', $value);
                 }
 
             }
 
-            if (is_numeric($value)) {
+            if (\is_numeric($value)) {
                 continue;
             }
 
@@ -335,12 +335,12 @@ abstract class CssCompiler implements CssCompilerInterface
              *      + rgba(125,200,100,0.3)
              *      - rgb(120,12,12)
              */
-            if (preg_match('/(^(#([a-fA-F0-9]{6})|(rgba\(\s*(0|[1-9]\d?|1\d\d?|2[0-4]\d|25[0-5])\s*,\s*(0|[1-9]\d?|1\d\d?|2[0-4]\d|25[0-5])\s*,\s*(0|[1-9]\d?|1\d\d?|2[0-4]\d|25[0-5])\s*,\s*((0.[0-9]+)|[01])\s*\)))|(\d+(\.\d+){0,1}(rem|em|ex|ch|vw|vh|vmin|vmax|%|px|cm|mm|in|pt|pc))$)/i', $value)) {
+            if (\preg_match('/(^(#([a-fA-F0-9]{6})|(rgba\(\s*(0|[1-9]\d?|1\d\d?|2[0-4]\d|25[0-5])\s*,\s*(0|[1-9]\d?|1\d\d?|2[0-4]\d|25[0-5])\s*,\s*(0|[1-9]\d?|1\d\d?|2[0-4]\d|25[0-5])\s*,\s*((0.[0-9]+)|[01])\s*\)))|(\d+(\.\d+){0,1}(rem|em|ex|ch|vw|vh|vmin|vmax|%|px|cm|mm|in|pt|pc))$)/i', $value)) {
                 continue;
             }
 
             // Check variable against predefined color names (we use ScssPhp SCSS Color class to do that).
-            if (Colors::colorNameToColor(strtolower($value)) !== null) {
+            if (Colors::colorNameToColor(\strtolower($value)) !== null) {
                 continue;
             }
 
@@ -390,7 +390,7 @@ abstract class CssCompiler implements CssCompilerInterface
             $checksum = md5(GENESIS_VERSION . ' ' . Genesis::instance()['theme']->version);
         }
 
-        return '/*' . substr($checksum, 0, $len - 4) . '*/';
+        return '/*' . \substr($checksum, 0, $len - 4) . '*/';
     }
 
     /**

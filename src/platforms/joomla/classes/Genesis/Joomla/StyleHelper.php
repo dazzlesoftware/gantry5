@@ -75,7 +75,7 @@ class StyleHelper
         $list = $db->loadObjectList('id') ?: [];
 
         foreach ($list as $id => &$style) {
-            $style->title = preg_replace('/' . preg_quote(Text::_($style->template), '/') . '\s*-\s*/u', '', $style->long_title);
+            $style->title = \preg_replace('/' . preg_quote(Text::_($style->template), '/') . '\s*-\s*/u', '', $style->long_title);
             $style->home = $style->home && $style->home !== '1' ? $style->home : (bool)$style->home;
         }
 

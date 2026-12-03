@@ -52,7 +52,7 @@ class Validation
 
         // Validate type with fallback type text.
         $type = (string) isset($field['validate']['type']) ? $field['validate']['type'] : $field['type'];
-        $method = 'type_'.strtr($type, '-.', '__');
+        $method = 'type_'.\strtr($type, '-.', '__');
 
         if (!method_exists(__CLASS__, $method)) {
             $method = 'type_Input_Text';
@@ -72,7 +72,7 @@ class Validation
 
         // Check individual rules.
         foreach ($validate as $rule => $params) {
-            $method = 'validate_' . ucfirst(strtr($rule, '-.', '__'));
+            $method = 'validate_' . ucfirst(\strtr($rule, '-.', '__'));
 
             if (method_exists(__CLASS__, $method)) {
                 $success = self::$method($value, $params);
@@ -114,7 +114,7 @@ class Validation
 
         // Validate type with fallback type text.
         $type = (string) isset($field['validate']['type']) ? $field['validate']['type'] : $field['type'];
-        $method = 'filter_' . strtr($type, '-.', '__');
+        $method = 'filter_' . \strtr($type, '-.', '__');
 
         if (!method_exists(__CLASS__, $method)) {
             $method = 'filter_Input_Text';
@@ -133,7 +133,7 @@ class Validation
      */
     public static function type_Input_Text(mixed $value, array $params, array $field): bool
     {
-        if (!\is_string($value) && !is_numeric($value)) {
+        if (!\is_string($value) && !\is_numeric($value)) {
             return false;
         }
 
@@ -157,7 +157,7 @@ class Validation
 
         // Line breaks as an HTML text input has none (it strips CR and LF): other separators
         // such as U+2028 can be typed or pasted into it, and saved.
-        if ((!isset($params['multiline']) || !$params['multiline']) && preg_match('/[\r\n]/', $value)) {
+        if ((!isset($params['multiline']) || !$params['multiline']) && \preg_match('/[\r\n]/', $value)) {
             return false;
         }
 
@@ -494,7 +494,7 @@ class Validation
      */
     public static function type_Input_Number(mixed $value, array $params, array $field): bool
     {
-        if (!is_numeric($value)) {
+        if (!\is_numeric($value)) {
             return false;
         }
 
@@ -573,7 +573,7 @@ class Validation
     public static function type_Input_Color(mixed $value, array $params, array $field): bool
     {
         // #rgb or #rrggbb.
-        return preg_match('/^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/u', (string) $value) === 1;
+        return \preg_match('/^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/u', (string) $value) === 1;
     }
 
     /**
@@ -705,7 +705,7 @@ class Validation
      */
     public static function type_Input_Week(mixed $value, array $params, array $field): bool
     {
-        if (!isset($params['format']) && (!\is_string($value) || !preg_match('/^\d{4}-W\d{2}$/u', $value))) {
+        if (!isset($params['format']) && (!\is_string($value) || !\preg_match('/^\d{4}-W\d{2}$/u', $value))) {
             return false;
         }
 
@@ -791,7 +791,7 @@ class Validation
         if ($multi) {
             foreach ($values as $key => $val) {
                 if (\is_array($val)) {
-                    $val = implode(',', $val);
+                    $val = \implode(',', $val);
                 }
 
                 $values[$key] =  array_map('trim', explode(',', $val));
@@ -883,7 +883,7 @@ class Validation
         }
 
         // As the HTML pattern attribute: the whole value matches the whole pattern ("a|b" is "^(?:a|b)$").
-        $matched = @preg_match('`^(?:' . str_replace('`', '\`', (string) $params) . ')$`u', (string) $value);
+        $matched = @\preg_match('`^(?:' . \str_replace('`', '\`', (string) $params) . ')$`u', (string) $value);
 
         // Browsers ignore an invalid pattern.
         return $matched === false || $matched === 1;
@@ -990,7 +990,7 @@ class Validation
      */
     public static function validate_Int(mixed $value, mixed $params): bool
     {
-        return is_numeric($value) && (int) $value == $value;
+        return \is_numeric($value) && (int) $value == $value;
     }
 
     /**

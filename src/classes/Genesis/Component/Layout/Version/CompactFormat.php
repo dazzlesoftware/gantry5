@@ -101,7 +101,7 @@ abstract class CompactFormat
      */
     protected function parse(string|int $field, array &$content, int $scope = 0, ?object $parent = null): object
     {
-        if (is_numeric($field)) {
+        if (\is_numeric($field)) {
             // Row or block
             $result = (object)['id' => $this->id($this->scopes[$scope]), 'type' => $this->scopes[$scope], 'subtype' => $this->scopes[$scope], 'layout' => true, 'attributes' => (object)[]];
             $scope = ($scope + 1) % 2;
@@ -197,7 +197,7 @@ abstract class CompactFormat
 
         $result = (object) $result;
 
-        if ($type === 'position' && !isset($result->attributes->key) && !in_array($subtype, ['module', 'widget'])) {
+        if ($type === 'position' && !isset($result->attributes->key) && !\in_array($subtype, ['module', 'widget'])) {
             $result->attributes->key = $id;
         }
         if ($scope > 1) {
@@ -233,7 +233,7 @@ abstract class CompactFormat
         $result = [];
         $ctype = isset($content['type']) ? $content['type'] : null;
 
-        if (in_array($ctype, ['grid', 'block'])) {
+        if (\in_array($ctype, ['grid', 'block'])) {
             if (empty($content['attributes']['id']) || $content['attributes']['id'] === $content['id']) {
                 unset ($content['attributes']['id']);
             }
@@ -268,7 +268,7 @@ abstract class CompactFormat
             $subtype = is_string($child['subtype'] ?? null) && $child['subtype'] !== ''
                 ? $child['subtype']
                 : null;
-            $isSection = in_array($type, $this->sections, true);
+            $isSection = \in_array($type, $this->sections, true);
 
             if (empty($child['inherit']['outline']) || empty($child['inherit']['include'])) {
                 unset ($child['inherit']);
@@ -349,15 +349,15 @@ abstract class CompactFormat
             }
 
             // Special handling for grid and block elements.
-            if (in_array($type, ['grid', 'block'], true) && count($child) === 1 && isset($child['type'])) {
+            if (\in_array($type, ['grid', 'block'], true) && count($child) === 1 && isset($child['type'])) {
                 $id = "";
             }
  
             // Check if type and subtype can be generated from the id.
-            if ($subtype && (preg_match("/^{$type}-{$subtype}(-|$)/", $id))
-                || (in_array($type, ['section', 'particle']) && preg_match("/^{$subtype}(-|$)/", $id))) {
+            if ($subtype && (\preg_match("/^{$type}-{$subtype}(-|$)/", $id))
+                || (\in_array($type, ['section', 'particle']) && \preg_match("/^{$subtype}(-|$)/", $id))) {
                 unset ($child['type'], $child['subtype']);
-            } elseif (preg_match("/^{$type}(-|$)/", $id)) {
+            } elseif (\preg_match("/^{$type}(-|$)/", $id)) {
                 unset ($child['type']);
             }
 
@@ -376,14 +376,14 @@ abstract class CompactFormat
                 if ($id) {
                     // Sections and other complex items.
                     $id = isset($child['attributes']['boxed']) ? "/{$id}/" : $id;
-                    $result[trim("{$id} {$widthToken}")] = $value;
+                    $result[\trim("{$id} {$widthToken}")] = $value;
                 } elseif (!empty($value)) {
                     // Simple grid / block item.
                     $result[] = $value;
                 }
             } else {
                 // Add content item.
-                $result[] = trim("{$value} {$widthToken}");
+                $result[] = \trim("{$value} {$widthToken}");
             }
         }
         unset($child);
@@ -407,7 +407,7 @@ abstract class CompactFormat
     {
         $span = (int) ($attributes['columns']['xs'] ?? 12);
 
-        return $span === 12 ? null : max(1, min(12, $span));
+        return $span === 12 ? null : \max(1, \min(12, $span));
     }
 
     /**
@@ -421,7 +421,7 @@ abstract class CompactFormat
         $columns = isset($item->attributes->columns)
             ? (array) $item->attributes->columns
             : [];
-        $columns['xs'] = max(1, min(12, (int) round($widthToken)));
+        $columns['xs'] = \max(1, \min(12, (int) round($widthToken)));
         $item->attributes->columns = $columns;
     }
 
@@ -440,18 +440,18 @@ abstract class CompactFormat
         $boxedLeft = $section_id[0] === '/';
         $boxedRight = $section_id[strlen($section_id)-1] === '/';
         $boxed = ($boxedLeft && $boxedRight ? '' : ($boxedLeft ? '1' : ($boxedRight ? '0' : null)));
-        $section_id = trim($section_id, '/');
+        $section_id = \trim($section_id, '/');
 
         // Extract section id if it exists: "[section]-[id]".
         $list = explode('-', $section_id, 2);
 
         // Get section and its type.
         $section = reset($list);
-        $type = in_array($section, $this->sections, true) ? $section : 'section';
-        $subtype = ($type !== 'section' || in_array($section, $this->structures, true)) ? $section : 'section';
+        $type = \in_array($section, $this->sections, true) ? $section : 'section';
+        $subtype = ($type !== 'section' || \in_array($section, $this->structures, true)) ? $section : 'section';
 
         // Extract id.
-        if ($type === 'section' && in_array($section, $this->structures, true)) {
+        if ($type === 'section' && \in_array($section, $this->structures, true)) {
             $id = array_pop($list);
         } else {
             $id = $section_id;
@@ -478,14 +478,14 @@ abstract class CompactFormat
         $type = reset($list);
         $test = end($list);
         $id = ((string)(int) $test === (string) $test) ? array_pop($list) : null;
-        if (in_array($type, ['system', 'position', 'particle', 'spacer'])) {
+        if (\in_array($type, ['system', 'position', 'particle', 'spacer'])) {
             array_shift($list);
         } else {
             $type = 'particle';
         }
-        $subtype = implode('-', $list);
+        $subtype = \implode('-', $list);
 
-        if ($type === 'position' && !in_array($subtype, ['module', 'widget'])) {
+        if ($type === 'position' && !\in_array($subtype, ['module', 'widget'])) {
             $id = ($subtype ?: $type) . ($id !== null ? "-{$id}" : '');
             $subtype = 'position';
         }
@@ -502,7 +502,7 @@ abstract class CompactFormat
     protected function getTitle(string $type, ?string $subtype, string|int|null $id): ?string
     {
         $id = (string) ($id ?? '');
-        if (in_array($type, $this->sections, true)) {
+        if (\in_array($type, $this->sections, true)) {
             if ($type === 'offcanvas') {
                 return 'Offcanvas';
             }
@@ -514,8 +514,8 @@ abstract class CompactFormat
             return ucfirst((string)(int) $id === (string) $id ? ($subtype ?: $type) . "-{$id}" : $id);
         }
 
-        if ($type === 'position' && !in_array($subtype, ['module', 'widget'])) {
-            return ucfirst(preg_replace('/^position-(.*?[a-z])/ui', '\1', $id));
+        if ($type === 'position' && !\in_array($subtype, ['module', 'widget'])) {
+            return ucfirst(\preg_replace('/^position-(.*?[a-z])/ui', '\1', $id));
         }
 
         if ($type === 'system') {
@@ -545,7 +545,7 @@ abstract class CompactFormat
         if ($subtype && $subtype !== $type) {
             $result[] = $subtype;
         }
-        $key = implode('-', $result);
+        $key = \implode('-', $result);
 
         if (!$id || isset($this->keys[$key][$id])) {
             do {

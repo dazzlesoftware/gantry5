@@ -78,7 +78,7 @@ class Format3 extends CompactFormat
                 ? (array) $item->attributes->columns
                 : [];
             $span = !empty($existing['xs']) ? (int) $existing['xs'] : 12;
-            $span = max(1, min(12, $span));
+            $span = \max(1, \min(12, $span));
 
             $existing['xs'] = $span;
             $item->attributes->columns = $existing;
@@ -101,15 +101,15 @@ class Format3 extends CompactFormat
         if (($item['type'] ?? null) === 'block') {
             $xs = $item['attributes']['columns']['xs'] ?? null;
             $size = $item['attributes']['size'] ?? null;
-            if (is_numeric($xs) && (int) $xs > 0) {
+            if (\is_numeric($xs) && (int) $xs > 0) {
                 $span = (int) $xs;
-            } elseif (is_numeric($size) && (float) $size > 0) {
+            } elseif (\is_numeric($size) && (float) $size > 0) {
                 // A block without a span (older layouts): its width in percent.
                 $span = (int) round((float) $size * 12 / 100);
             } else {
                 $span = 12;
             }
-            $span = max(1, min(12, $span));
+            $span = \max(1, \min(12, $span));
 
             if (!isset($item['attributes']) || !is_array($item['attributes'])) {
                 $item['attributes'] = [];
@@ -141,6 +141,6 @@ class Format3 extends CompactFormat
     {
         $span = (int) ($attributes['columns']['xs'] ?? 12);
 
-        return $span === 12 ? null : max(1, min(12, $span));
+        return $span === 12 ? null : \max(1, \min(12, $span));
     }
 }

@@ -82,7 +82,7 @@ class Manifest
             throw new \RuntimeException('Template manifest has no positions element.');
         }
 
-        $xml = "<positions>\n        <position>" . implode("</position>\n        <position>", $positions) . "</position>\n    </positions>";
+        $xml = "<positions>\n        <position>" . \implode("</position>\n        <position>", $positions) . "</position>\n    </positions>";
         $insert = new \SimpleXMLElement($xml);
 
         // Replace all positions.
@@ -94,7 +94,7 @@ class Manifest
     public function save(): void
     {
         // Do not save manifest if template has been symbolically linked.
-        if (is_link(dirname($this->path))) {
+        if (is_link(\dirname($this->path))) {
             return;
         }
 

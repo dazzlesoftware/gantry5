@@ -149,7 +149,7 @@ class Positions extends Collection
      */
     public function create(string $title = 'Untitled', ?string $id = null): string
     {
-        $name = strtolower(preg_replace('|[^a-z\d_-]|ui', '_', $id ?: $title));
+        $name = \strtolower(\preg_replace('|[^a-z\d_-]|ui', '_', $id ?: $title));
 
         if (!$name) {
             throw new \RuntimeException('Position needs a name', 400);
@@ -178,7 +178,7 @@ class Positions extends Collection
             throw new \RuntimeException(sprintf("Duplicating Position failed: '%s' not found.", $id), 400);
         }
 
-        $new = $this->findFreeName($new ? strtolower(preg_replace('|[^a-z\d_-]|ui', '_', $new)) : $id);
+        $new = $this->findFreeName($new ? \strtolower(\preg_replace('|[^a-z\d_-]|ui', '_', $new)) : $id);
 
         $position = $this->items[$id];
         $new = $position->duplicate($new);
@@ -200,7 +200,7 @@ class Positions extends Collection
             throw new \RuntimeException(sprintf("Renaming Position failed: '%s' not found.", $id), 400);
         }
 
-        $newId = strtolower(preg_replace('|[^a-z\d_-]|ui', '_', $new));
+        $newId = \strtolower(\preg_replace('|[^a-z\d_-]|ui', '_', $new));
 
         if (!$newId) {
             throw new \RuntimeException('Position needs a name', 400);
@@ -247,12 +247,12 @@ class Positions extends Collection
 
         $name  = $id;
         $count = 0;
-        if (preg_match('|^(?:_)?(.*?)(?:_(\d+))?$|u', $id, $matches)) {
+        if (\preg_match('|^(?:_)?(.*?)(?:_(\d+))?$|u', $id, $matches)) {
             $matches += ['', '', ''];
             list (, $name, $count) = $matches;
         }
 
-        $count = max(1, $count);
+        $count = \max(1, $count);
 
         do {
             $count++;

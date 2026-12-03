@@ -50,7 +50,7 @@ class Standalone
     {
         $this->grav = $grav;
         $this->adminRoute = $adminRoute;
-        $this->base = rtrim($adminRoute, '/') . '/genesis';
+        $this->base = \rtrim($adminRoute, '/') . '/genesis';
     }
 
     /**
@@ -238,7 +238,7 @@ class Standalone
 
     protected function loadAccount(string $username): ?UserInterface
     {
-        if ($username === '' || !preg_match('/^[\w.@+-]+$/u', $username)) {
+        if ($username === '' || !\preg_match('/^[\w.@+-]+$/u', $username)) {
             return null;
         }
 
@@ -312,9 +312,9 @@ class Standalone
 
         // The Genesis administration expects its nonce; add a fresh one.
         $nonce = Utils::getNonce('genesis-admin');
-        $target = preg_replace('/([?&])nonce=[^&#]*&?/', '$1', $target) ?? $target;
-        $target = rtrim($target, '?&');
+        $target = \preg_replace('/([?&])nonce=[^&#]*&?/', '$1', $target) ?? $target;
+        $target = \rtrim($target, '?&');
 
-        return $target . (str_contains($target, '?') ? '&' : '?') . 'nonce=' . $nonce;
+        return $target . (\str_contains($target, '?') ? '&' : '?') . 'nonce=' . $nonce;
     }
 }

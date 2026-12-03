@@ -118,7 +118,7 @@ class EventListener implements EventSubscriberInterface
         $translations = [];
         foreach ($positions as $key => $translation) {
             // Encode translation key in Joomla way.
-            $key = preg_replace('/[^A-Z0-9_\-]/', '_', strtoupper("TPL_{$theme}_POSITION_{$key}"));
+            $key = \preg_replace('/[^A-Z0-9_\-]/', '_', \strtoupper("TPL_{$theme}_POSITION_{$key}"));
             $translations[$key] = $translation;
         }
 
@@ -221,7 +221,7 @@ class EventListener implements EventSubscriberInterface
 
                 // Move particles.
                 if ($type === 'particle') {
-                    $parentKey = dirname($key);
+                    $parentKey = \dirname($key);
                     $parent = isset($items[$parentKey]) ? $items[$parentKey] : null;
                     $parentId = $parent ? $parent['id'] : null;
                     if ($item['parent_id'] !== $parentId && $item['id'] !== $parentId) {
@@ -235,8 +235,8 @@ class EventListener implements EventSubscriberInterface
                     throw new \RuntimeException("Failed to save /{$key}: New menu item is not a particle");
                 }
                 $modified = true;
-                $item['alias'] = strtolower($item['alias'] ?: Genesis::basename($key));
-                $parentKey = dirname($key);
+                $item['alias'] = \strtolower($item['alias'] ?: Genesis::basename($key));
+                $parentKey = \dirname($key);
                 $parentId = !empty($items[$parentKey]['id']) ? (int)$items[$parentKey]['id'] : $table->getRootId();
                 $model = isset($stored[$parentId]) ? $stored[$parentId] : $first;
 

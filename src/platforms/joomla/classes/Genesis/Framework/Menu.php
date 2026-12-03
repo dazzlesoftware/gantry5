@@ -211,7 +211,7 @@ class Menu extends AbstractMenu
             // Build the options array.
             foreach ($item->links as $link) {
                 $groups[$item->menutype][$link->value] = [
-                    'spacing' => str_repeat('&nbsp; ', max(0, $link->level-1)),
+                    'spacing' => str_repeat('&nbsp; ', \max(0, $link->level-1)),
                     'label' => $link->text
                 ];
             }
@@ -356,11 +356,11 @@ class Menu extends AbstractMenu
                 $path = $item['yaml_path'];
             }
 
-            $path = strtolower(str_replace('/__', '/', trim($path, '_')));
+            $path = \strtolower(\str_replace('/__', '/', \trim($path, '_')));
             $item['yaml_path'] = $path;
             $pathLookup[$path] = &$item;
 
-            if (isset($item['id']) && is_numeric($item['id'])) {
+            if (isset($item['id']) && \is_numeric($item['id'])) {
                 $idLookup[$item['id']] = &$item;
             }
         }
@@ -399,7 +399,7 @@ class Menu extends AbstractMenu
 
             $level = substr_count($path, '/');
             if ($level) {
-                $parentRoute = $level ? dirname($path) : '';
+                $parentRoute = $level ? \dirname($path) : '';
 
                 // If we cannot locate parent, we need to skip the menu item.
                 if (!isset($map[$parentRoute])) {
@@ -480,7 +480,7 @@ class Menu extends AbstractMenu
         foreach ($item as $var => $value) {
             if (is_array($value)) {
                 // Joomla has different format for lists than Genesis, convert to Joomla supported version.
-                if (in_array($var, ['attributes', 'link_attributes'], true)) {
+                if (\in_array($var, ['attributes', 'link_attributes'], true)) {
                     $i = $version < 4 ? 0 : 10;
                     $list = [];
                     foreach ($value as $k => $v) {
@@ -498,7 +498,7 @@ class Menu extends AbstractMenu
                         $i++;
                     }
                     $value = $list;
-                } elseif (in_array($var, ['options', 'columns', 'columns_count'])) {
+                } elseif (\in_array($var, ['options', 'columns', 'columns_count'])) {
                     $value = json_encode($value);
                 }
             }
@@ -527,14 +527,14 @@ class Menu extends AbstractMenu
         // Add Genesis menu item properties from the menu item.
         $paramsEmbedded = !empty($params['genesis']);
         foreach ($params as $param => $value) {
-            if (strpos($param, 'Genesis-') === 0) {
-                $param = substr($param, 7);
+            if (\strpos($param, 'Genesis-') === 0) {
+                $param = \substr($param, 7);
 
                 // Convert input from Joomla list format.
                 if (is_object($value)) {
                     $value = get_object_vars($value);
                 }
-                if (is_array($value) && in_array($param, ['attributes', 'link_attributes'], true)) {
+                if (is_array($value) && \in_array($param, ['attributes', 'link_attributes'], true)) {
                     $list = [];
                     foreach ($value as $v) {
                         if (is_object($v) && isset($v->key, $v->value)) {
@@ -546,7 +546,7 @@ class Menu extends AbstractMenu
                     $value = $list;
                 } elseif ($param === 'options') {
                     $value = $value ? json_decode($value, true) : [];
-                } elseif (!is_array($value) && in_array($param, ['columns', 'columns_count'], true)) {
+                } elseif (!is_array($value) && \in_array($param, ['columns', 'columns_count'], true)) {
                     $value = $value ? json_decode($value, true) : [];
                 }
 
@@ -590,7 +590,7 @@ class Menu extends AbstractMenu
                     break;
 
                 case 'url':
-                    if ((strpos($link, 'index.php?') === 0) && (strpos($link, 'Itemid=') === false)) {
+                    if ((\strpos($link, 'index.php?') === 0) && (\strpos($link, 'Itemid=') === false)) {
                         // If this is an internal Joomla link, ensure the Itemid is set.
                         $link .= '&Itemid=' . $id;
                     }
@@ -692,7 +692,7 @@ class Menu extends AbstractMenu
             $properties['level'] = $level;
 
             // Deal with special types which do not have link.
-            if (in_array($properties['type'], ['module', 'particle', 'separator', 'heading'], true)) {
+            if (\in_array($properties['type'], ['module', 'particle', 'separator', 'heading'], true)) {
                 $properties['link'] = null;
             }
         }
@@ -704,12 +704,12 @@ class Menu extends AbstractMenu
             // Moved from modules/mod_menu/tmpl/default_url.php, not sure why Joomla had application logic in there.
             // Keep compatibility to Joomla menu module, but we need non-encoded version of the url.
             $link = htmlspecialchars_decode(
-                str_replace('&amp;', '&', htmlspecialchars($link, ENT_COMPAT|ENT_SUBSTITUTE, 'UTF-8'))
+                \str_replace('&amp;', '&', htmlspecialchars($link, ENT_COMPAT|ENT_SUBSTITUTE, 'UTF-8'))
             );
         }
         if (!$link) {
             $url = false;
-        } elseif ((strpos($link, 'index.php?') !== false) && strcasecmp(substr($link, 0, 4), 'http')) {
+        } elseif ((\strpos($link, 'index.php?') !== false) && strcasecmp(\substr($link, 0, 4), 'http')) {
             $url = Route::_($link, false, $params->get('secure'));
         } else {
             $url = Route::_($link, false);
@@ -791,7 +791,7 @@ class Menu extends AbstractMenu
 
             if (($start && $start > $level)
                 || ($end && $level > $end)
-                || ($start > 1 && !in_array($this->root, $item->tree, false))) {
+                || ($start > 1 && !\in_array($this->root, $item->tree, false))) {
                 continue;
             }
 
@@ -906,8 +906,8 @@ class Menu extends AbstractMenu
             $item->tree = $parent_tree;
 
             // Create the query array.
-            $url = str_replace('index.php?', '', $item->link);
-            $url = str_replace('&amp;', '&', $url);
+            $url = \str_replace('index.php?', '', $item->link);
+            $url = \str_replace('&amp;', '&', $url);
 
             parse_str($url, $item->query);
         }

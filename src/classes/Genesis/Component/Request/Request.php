@@ -50,7 +50,7 @@ class Request
                 $method = $this->server['X-HTTP-METHOD-OVERRIDE'] ?: $method;
                 $method = $this->post['METHOD'] ?: $method;
             }
-            $this->method = strtoupper((string) $method);
+            $this->method = \strtoupper((string) $method);
         }
 
         return $this->method;

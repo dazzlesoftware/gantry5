@@ -199,14 +199,14 @@ abstract class Runtime
             $scriptName = (string) $request->server('SCRIPT_NAME', '');
 
             foreach (['/adm/index.' . static::phpExt(), '/index.' . static::phpExt()] as $suffix) {
-                if ($suffix !== '/' && substr($scriptName, -\strlen($suffix)) === $suffix) {
-                    $webRoot = substr($scriptName, 0, -\strlen($suffix));
+                if ($suffix !== '/' && \substr($scriptName, -\strlen($suffix)) === $suffix) {
+                    $webRoot = \substr($scriptName, 0, -\strlen($suffix));
                     break;
                 }
             }
 
             if ($webRoot === null) {
-                $webRoot = rtrim(\dirname($scriptName), '/');
+                $webRoot = \rtrim(\dirname($scriptName), '/');
                 if ($webRoot === '.' || $webRoot === '\\') {
                     $webRoot = '';
                 }

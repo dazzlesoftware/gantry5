@@ -199,7 +199,7 @@ abstract class BaseController implements RestfulControllerInterface
      */
     public function undefined(): never
     {
-        if (in_array($this->method, ['HEAD', 'GET'])) {
+        if (\in_array($this->method, ['HEAD', 'GET'])) {
             throw new RuntimeException('Page Not Found', 404);
         }
 

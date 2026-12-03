@@ -60,7 +60,7 @@ abstract class RealLoader
             define('DS', DIRECTORY_SEPARATOR);
         }
 
-        self::defineRuntimeConstant('GENESIS_DEBUGGER', class_exists('Genesis\\Debugger'));
+        self::defineRuntimeConstant('GENESIS_DEBUGGER', \class_exists('Genesis\\Debugger'));
 
         return self::autoload();
     }
@@ -79,12 +79,12 @@ abstract class RealLoader
             self::defineRuntimeConstant('GENESIS_LIBRARY', JPATH_ROOT . '/libraries/genesis');
         } elseif (defined('WP_DEBUG') && defined('ABSPATH') && defined('WP_CONTENT_DIR')) {
             self::defineRuntimeConstant('GENESIS_PLATFORM', 'wordpress');
-            if (defined('CONTENT_DIR') && class_exists('Env')) {
+            if (defined('CONTENT_DIR') && \class_exists('Env')) {
                 // Bedrock support.
-                $root = preg_replace('|' . preg_quote(CONTENT_DIR, '|'). '$|', '', WP_CONTENT_DIR);
+                $root = \preg_replace('|' . preg_quote(CONTENT_DIR, '|'). '$|', '', WP_CONTENT_DIR);
             } else {
                 // Plain WP support.
-                $root = dirname(WP_CONTENT_DIR);
+                $root = \dirname(WP_CONTENT_DIR);
             }
             self::defineRuntimeConstant('GENESIS_ROOT', $root);
             self::defineRuntimeConstant('GENESIS_LIBRARY', WP_CONTENT_DIR . '/plugins/genesis');
@@ -92,14 +92,14 @@ abstract class RealLoader
             /** @var \DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator $locator */
             $locator = \Grav\Common\Grav::instance()['locator'];
             self::defineRuntimeConstant('GENESIS_PLATFORM', 'grav');
-            self::defineRuntimeConstant('GENESIS_ROOT', rtrim(ROOT_DIR, '/'));
+            self::defineRuntimeConstant('GENESIS_ROOT', \rtrim(ROOT_DIR, '/'));
             self::defineRuntimeConstant('GENESIS_LIBRARY', $locator('plugin://genesis'));
         } elseif (defined('IN_PHPBB') && defined('GENESIS_PHPBB_ROOT_PATH') && defined('GENESIS_PHPBB_EXT_PATH')) {
             // phpBB has no native constant for its absolute root path or this extension's own
             // path, so the extension's listener defines these two before booting the loader.
             self::defineRuntimeConstant('GENESIS_PLATFORM', 'phpbb');
-            self::defineRuntimeConstant('GENESIS_ROOT', rtrim(GENESIS_PHPBB_ROOT_PATH, '/\\'));
-            self::defineRuntimeConstant('GENESIS_LIBRARY', rtrim(GENESIS_PHPBB_EXT_PATH, '/\\'));
+            self::defineRuntimeConstant('GENESIS_ROOT', \rtrim(GENESIS_PHPBB_ROOT_PATH, '/\\'));
+            self::defineRuntimeConstant('GENESIS_LIBRARY', \rtrim(GENESIS_PHPBB_EXT_PATH, '/\\'));
         } else {
             throw new \RuntimeException('Genesis: CMS not detected!');
         }

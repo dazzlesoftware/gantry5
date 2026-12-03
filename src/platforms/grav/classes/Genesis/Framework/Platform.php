@@ -206,7 +206,7 @@ class Platform extends BasePlatform
             $assignments = $module['assignments'];
             $outline = Genesis::instance()['configuration'];
 
-            if (is_array($assignments) && !in_array($outline, ['_error', '_offline'])) {
+            if (is_array($assignments) && !\in_array($outline, ['_error', '_offline'])) {
                 // TODO: move Assignments to DI to speed it up.
                 $matches = (new Assignments())->matches(['test' => $assignments]);
                 if (\GENESIS_DEBUGGER) {
@@ -233,7 +233,7 @@ class Platform extends BasePlatform
             $attribs['style'] = 'none';
         }
 
-        $html = trim($theme->render('@genesis-core/partials/module.html.twig', $attribs + ['inContent' => true, 'segment' => $module]));
+        $html = \trim($theme->render('@genesis-core/partials/module.html.twig', $attribs + ['inContent' => true, 'segment' => $module]));
 
         return $html;
     }

@@ -74,7 +74,7 @@ class Export extends HtmlController
             $this->forbidden();
         }
 
-        if (!class_exists('ZipArchive')) {
+        if (!\class_exists('ZipArchive')) {
             throw new \RuntimeException('Please enable PHP ZIP extension to use this feature.', 500);
         }
     }
@@ -90,7 +90,7 @@ class Export extends HtmlController
         $exporter = new Exporter;
         $exported = $exporter->all();
 
-        $theme = preg_replace('/[^A-Za-z0-9_.-]+/', '-', (string) ($exported['export']['theme']['name'] ?? '')) ?: 'genesis';
+        $theme = \preg_replace('/[^A-Za-z0-9_.-]+/', '-', (string) ($exported['export']['theme']['name'] ?? '')) ?: 'genesis';
         $zipname = $theme . '-export.zip';
         // tempnam() creates the (empty) file: the zip file is written next to it.
         $tmpfile = (string) tempnam(sys_get_temp_dir(), 'zip');
@@ -118,7 +118,7 @@ class Export extends HtmlController
         foreach ($exported['outlines'] as $outline => &$data) {
             if (!empty($data['config'])) {
                 foreach ($data['config'] as $name => $config) {
-                    if (in_array($name, ['particles', 'page'])) {
+                    if (\in_array($name, ['particles', 'page'])) {
                         foreach ($config as $sub => $subconfig) {
                             $zip->addFromString("outlines/{$outline}/{$name}/{$sub}.yaml", Yaml::dump($subconfig, 10, 2));
                         }

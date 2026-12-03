@@ -53,7 +53,7 @@ class Router extends BaseRouter
         /** @var Request $request */
         $request = $this->container['request'];
 
-        $path = trim((string) $request->request['genesis_path'], '/');
+        $path = \trim((string) $request->request['genesis_path'], '/');
         $parts = $path !== '' ? explode('/', $path) : ['configurations', 'default', 'layout'];
 
         $this->method = $request->getMethod();
@@ -92,7 +92,7 @@ class Router extends BaseRouter
         // basename (functions_module.php::get_module_identifier(): backslashes become dashes),
         // not by anything we choose ourselves -- "i=genesis" 404s because that identifier simply
         // doesn't exist.
-        $moduleId = str_replace('\\', '-', '\\' . \dazzlesoftware\genesis\acp\genesis_module::class);
+        $moduleId = \str_replace('\\', '-', '\\' . \dazzlesoftware\genesis\acp\genesis_module::class);
 
         // phpBB's ACP redirects (302) any adm/index.php request whose `sid` doesn't match the
         // current admin session -- a plain browser navigation always carries it (phpBB injects it
@@ -128,7 +128,7 @@ class Router extends BaseRouter
         /** @var \phpbb\config\config $config */
         $config = Runtime::service('config');
 
-        return substr(hash_hmac('sha1', 'genesis-admin|' . $user->session_id, (string) $config['server_name']), 0, 16);
+        return \substr(hash_hmac('sha1', 'genesis-admin|' . $user->session_id, (string) $config['server_name']), 0, 16);
     }
 
     /**

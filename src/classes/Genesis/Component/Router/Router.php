@@ -96,13 +96,13 @@ abstract class Router implements RouterInterface
         string $format = 'html'
     ): Response
     {
-        $class = '\\Genesis\\Admin\\Controller\\' . ucfirst($format) . '\\' . str_replace(' ', '\\', ucwords(str_replace('/', ' ', $resource)));
+        $class = '\\Genesis\\Admin\\Controller\\' . ucfirst($format) . '\\' . \str_replace(' ', '\\', ucwords(\str_replace('/', ' ', $resource)));
         // Protect against CSRF Attacks.
-        if (!in_array($method, ['GET', 'HEAD'], true) && !$this->checkSecurityToken()) {
+        if (!\in_array($method, ['GET', 'HEAD'], true) && !$this->checkSecurityToken()) {
             throw new \RuntimeException('Invalid security token; please reload the page and try again.', 403);
         }
 
-        if (!class_exists($class)) {
+        if (!\class_exists($class)) {
             if ($format === 'json' && empty($this->container['admin.restricted'])) {
                 // Special case: All HTML requests can be returned also as JSON (not for restricted admin access).
                 $response = $this->execute($resource, $method, $path, $params, 'html');
@@ -178,7 +178,7 @@ abstract class Router implements RouterInterface
         };
 
         // Add event listener.
-        if (class_exists('Genesis\\Admin\\EventListener')) {
+        if (\class_exists('Genesis\\Admin\\EventListener')) {
             $listener = new EventListener;
 
             /** @var EventDispatcher $events */

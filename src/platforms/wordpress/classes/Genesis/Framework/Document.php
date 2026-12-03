@@ -57,7 +57,7 @@ class Document extends HtmlDocument
                     $href = array_shift($array);
                     $version = array_shift($array) ?: false;
                     $name = isset($style['id']) ? $style['id'] : Genesis::basename($href, '.css');
-                    if (is_string($version) && str_contains($version, '=')) {
+                    if (is_string($version) && \str_contains($version, '=')) {
                         $href .= '?' . $version;
                         $version = null;
                     }
@@ -92,7 +92,7 @@ class Document extends HtmlDocument
                         $name = $script['handle'];
                     }
                     self::$script_info[$name] = $script;
-                    if (is_string($version) && str_contains($version, '=')) {
+                    if (is_string($version) && \str_contains($version, '=')) {
                         $src .= '?' . $version;
                         $version = null;
                     }
@@ -202,9 +202,9 @@ class Document extends HtmlDocument
             return $tag;
         }
 
-        $append = implode(' ', $append);
+        $append = \implode(' ', $append);
 
-        return str_replace(' src=', " {$append} src=", $tag);
+        return \str_replace(' src=', " {$append} src=", $tag);
     }
 
     protected static function registerBootstrap5(): void

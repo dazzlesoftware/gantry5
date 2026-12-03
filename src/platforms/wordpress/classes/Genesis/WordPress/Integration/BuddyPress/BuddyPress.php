@@ -35,7 +35,7 @@ class BuddyPress implements ServiceProviderInterface, EventSubscriberInterface
         // Required BuddyPress version
         $req_bp_version = '2.6';
 
-        return in_array('buddypress/bp-loader.php', \apply_filters('active_plugins', \get_option('active_plugins')), true)
+        return \in_array('buddypress/bp-loader.php', \apply_filters('active_plugins', \get_option('active_plugins')), true)
             && version_compare(BP_VERSION, $req_bp_version, '>');
     }
 

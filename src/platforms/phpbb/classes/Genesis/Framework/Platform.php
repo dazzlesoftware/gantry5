@@ -62,7 +62,7 @@ class Platform extends BasePlatform
      */
     public function getCachePath(): string
     {
-        return rtrim(Runtime::rootPath(), '/\\') . '/cache/genesis';
+        return \rtrim(Runtime::rootPath(), '/\\') . '/cache/genesis';
     }
 
     /**
@@ -109,11 +109,11 @@ class Platform extends BasePlatform
      */
     protected function relativeExtensionPath(): string
     {
-        $root = rtrim(Runtime::rootPath(), '/\\');
-        $ext = rtrim(Runtime::extensionPath(), '/\\');
+        $root = \rtrim(Runtime::rootPath(), '/\\');
+        $ext = \rtrim(Runtime::extensionPath(), '/\\');
 
-        if (strpos($ext, $root) === 0) {
-            return ltrim(substr($ext, \strlen($root)), '/\\');
+        if (\strpos($ext, $root) === 0) {
+            return \ltrim(\substr($ext, \strlen($root)), '/\\');
         }
 
         return $ext;
@@ -184,7 +184,7 @@ class Platform extends BasePlatform
             $attribs['style'] = 'none';
         }
 
-        return trim($theme->render('@genesis-core/partials/module.html.twig', $attribs + ['inContent' => true, 'segment' => $module]));
+        return \trim($theme->render('@genesis-core/partials/module.html.twig', $attribs + ['inContent' => true, 'segment' => $module]));
     }
 
     /**

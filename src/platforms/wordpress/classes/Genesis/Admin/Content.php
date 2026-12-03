@@ -70,7 +70,7 @@ class Content
 
         $list = [];
         foreach ($content as $name => $item) {
-            $type = dirname($name);
+            $type = \dirname($name);
             $name = Genesis::basename($name);
             $type = isset($item['type']) ? $item['type'] : ($type !== '.' ? $type : 'content');
             $list[$type][$name] = $item;

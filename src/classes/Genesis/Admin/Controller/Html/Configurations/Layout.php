@@ -120,10 +120,10 @@ class Layout extends HtmlController
         $this->params['page_id'] = $outline;
         $this->params['layout'] = $layout->prepareColumns()->toArray();
         $this->params['preset'] = $layout->preset;
-        $this->params['preset_title'] = ucwords(trim(str_replace('_', ' ', $layout->preset['name'])));
-        $this->params['id'] = ucwords(str_replace('_', ' ', ltrim($outline, '_')));
+        $this->params['preset_title'] = ucwords(\trim(\str_replace('_', ' ', $layout->preset['name'])));
+        $this->params['id'] = ucwords(\str_replace('_', ' ', \ltrim($outline, '_')));
         $this->params['particles'] = $groups;
-        $this->params['switcher_url'] = str_replace('.', '/', "configurations.{$outline}.layout.switch");
+        $this->params['switcher_url'] = \str_replace('.', '/', "configurations.{$outline}.layout.switch");
 
         return $this->render('@genesis-admin/pages/configurations/layouts/edit.html.twig', $this->params);
     }
@@ -269,7 +269,7 @@ class Layout extends HtmlController
                 $inheritance = BlueprintForm::instance('layout/inheritance/messages/inherited.yaml', 'genesis-admin://blueprints');
                 $inheritance->set(
                     'form/fields/_note/content',
-                    sprintf($inheritance->get('form/fields/_note/content'), $inheritType, ' <ul><li>' . implode('</li> <li>', $inheriting) . '</li></ul>')
+                    sprintf($inheritance->get('form/fields/_note/content'), $inheritType, ' <ul><li>' . \implode('</li> <li>', $inheriting) . '</li></ul>')
                 );
 
             } elseif ($outline === 'default') {
@@ -298,7 +298,7 @@ class Layout extends HtmlController
             'particle'      => $blueprints,
             'parent'        => 'settings',
             'route'         => "configurations.{$outline}.settings",
-            'action'        => str_replace('.', '/', 'configurations.' . $outline . '.layout.' . $prefix . '.validate'),
+            'action'        => \str_replace('.', '/', "configurations.{$outline}.layout.{$prefix}.validate"),
             'skip'          => ['enabled'],
             'editable'      => $particle,
             'overrideable'  => $particle,
@@ -361,7 +361,7 @@ class Layout extends HtmlController
             : null;
 
         return new JsonResponse([
-            'title' => ucwords(trim(str_replace('_', ' ', $layout->preset['name']))),
+            'title' => ucwords(\trim(\str_replace('_', ' ', $layout->preset['name']))),
             'preset' => json_encode($layout->preset),
             'data' => $layout->prepareColumns()->toJson(),
             'deleted' => $deleted,
@@ -394,7 +394,7 @@ class Layout extends HtmlController
             : null;
 
         return new JsonResponse([
-            'title' => ucwords(trim(str_replace('_', ' ', $id))),
+            'title' => ucwords(\trim(\str_replace('_', ' ', $id))),
             'preset' => json_encode($layout->preset),
             'data' => $layout->prepareColumns()->toJson(),
             'deleted' => $deleted,
@@ -421,14 +421,14 @@ class Layout extends HtmlController
         }
 
         $name = $particle;
-        if (in_array($particle, ['wrapper', 'section', 'container', 'grid', 'offcanvas'], true)) {
+        if (\in_array($particle, ['wrapper', 'section', 'container', 'grid', 'offcanvas'], true)) {
             $type = $particle;
             $particle = null;
             $file = CompiledYamlFile::instance("genesis-admin://blueprints/layout/{$type}.yaml");
             $validator->embed('options', (array)$file->content());
             $file->free();
         } else {
-            $type = in_array($particle, ['spacer', 'system', 'position'], true) ? $particle :  'particle';
+            $type = \in_array($particle, ['spacer', 'system', 'position'], true) ? $particle :  'particle';
             $validator->embed('options', $this->container['particles']->get($particle));
         }
 
@@ -483,7 +483,7 @@ class Layout extends HtmlController
         }
 
         // Optionally send children of the object.
-        if (in_array('children', $inherit['include'], true)) {
+        if (\in_array('children', $inherit['include'], true)) {
             $layout = LayoutObject::instance((string) ($inherit['outline'] ?: $this->params['outline']));
             if ($clone) {
                 $item = $layout->find($inherit['section']);
@@ -568,7 +568,7 @@ class Layout extends HtmlController
                     $attributes = array_filter($attributes, static fn ($value): bool => $value !== '');
                 }
                 $file = "genesis-admin://blueprints/layout/{$type}.yaml";
-                if (in_array('attributes', $include, true) || !$attributes || !file_exists($file)) {
+                if (\in_array('attributes', $include, true) || !$attributes || !file_exists($file)) {
                     // Wrappers and grids have no settings form.
                     continue;
                 }
@@ -580,7 +580,7 @@ class Layout extends HtmlController
             }
 
             $name = !empty($item->subtype) && is_string($item->subtype) ? $item->subtype : $type;
-            if (!isset($installed[$name]) || in_array('attributes', $include, true)) {
+            if (!isset($installed[$name]) || \in_array('attributes', $include, true)) {
                 continue;
             }
             $blueprint = $particles->getBlueprintForm($name);
@@ -593,7 +593,7 @@ class Layout extends HtmlController
 
             // A block posted with the particle (older layouts).
             $block = isset($item->block) ? json_decode((string) json_encode($item->block), true) : null;
-            if (is_array($block) && !in_array('block', $include, true)) {
+            if (is_array($block) && !\in_array('block', $include, true)) {
                 $block = array_filter($block, static fn ($value): bool => $value !== '');
                 if ($block) {
                     $blueprints['block'] ??= BlueprintForm::instance('layout/block.yaml', 'genesis-admin://blueprints');
@@ -603,7 +603,7 @@ class Layout extends HtmlController
         }
 
         if ($errors) {
-            throw new \RuntimeException(implode("\n", array_unique($errors)), 400, $first);
+            throw new \RuntimeException(\implode("\n", array_unique($errors)), 400, $first);
         }
     }
 

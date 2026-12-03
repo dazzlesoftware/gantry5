@@ -230,7 +230,7 @@ abstract class ThemeInstaller
             'title' => null
         ];
 
-        $title = $params['title'] ?: ucwords(trim(strtr($folder, ['_' => ' '])));
+        $title = $params['title'] ?: ucwords(\trim(\strtr($folder, ['_' => ' '])));
         $preset = $params['preset'] ?: 'default';
 
         // Copy configuration for the new layout.
@@ -376,7 +376,7 @@ abstract class ThemeInstaller
         if (!$this->script) {
             $className = ucfirst($this->name) . 'InstallerScript';
 
-            if (!class_exists($className)) {
+            if (!\class_exists($className)) {
 
                 $path = "{$this->getPath()}/install.php";
                 if (is_file($path)) {
@@ -384,7 +384,7 @@ abstract class ThemeInstaller
                 }
             }
 
-            if (class_exists($className)) {
+            if (\class_exists($className)) {
                 $this->script = new $className;
             }
         }

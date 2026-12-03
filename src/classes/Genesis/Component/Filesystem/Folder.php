@@ -53,10 +53,10 @@ abstract class Folder
      */
     public static function getRelativePath(string $path, string $base = GENESIS_ROOT): string
     {
-        $base = preg_replace('![\\\/]+!', '/', $base);
-        $path = preg_replace('![\\\/]+!', '/', $path);
-        if (strpos($path, $base) === 0) {
-            $path = ltrim(substr($path, strlen($base)), '/');
+        $base = \preg_replace('![\\\/]+!', '/', $base);
+        $path = \preg_replace('![\\\/]+!', '/', $path);
+        if (\strpos($path, $base) === 0) {
+            $path = \ltrim(\substr($path, strlen($base)), '/');
         }
 
         return $path;
@@ -71,15 +71,15 @@ abstract class Folder
      */
     public static function getRelativePathDotDot(string $path, string $base): string
     {
-        $base = preg_replace('![\\\/]+!', '/', $base);
-        $path = preg_replace('![\\\/]+!', '/', $path);
+        $base = \preg_replace('![\\\/]+!', '/', $base);
+        $path = \preg_replace('![\\\/]+!', '/', $path);
 
         if ($path === $base) {
             return '';
         }
 
-        $baseParts = explode('/', isset($base[0]) && '/' === $base[0] ? substr($base, 1) : $base);
-        $pathParts = explode('/', isset($path[0]) && '/' === $path[0] ? substr($path, 1) : $path);
+        $baseParts = explode('/', isset($base[0]) && '/' === $base[0] ? \substr($base, 1) : $base);
+        $pathParts = explode('/', isset($path[0]) && '/' === $path[0] ? \substr($path, 1) : $path);
 
         array_pop($baseParts);
         $lastPart = array_pop($pathParts);
@@ -91,12 +91,12 @@ abstract class Folder
             }
         }
         $pathParts[] = $lastPart;
-        $path = str_repeat('../', count($baseParts)) . implode('/', $pathParts);
+        $path = str_repeat('../', count($baseParts)) . \implode('/', $pathParts);
 
         /** @phpstan-ignore-next-line */
         return '' === $path
             || '/' === $path[0]
-            || (false !== ($colonPos = strpos($path, ':')) && ($colonPos < ($slashPos = strpos($path, '/')) || false === $slashPos))
+            || (false !== ($colonPos = \strpos($path, ':')) && ($colonPos < ($slashPos = \strpos($path, '/')) || false === $slashPos))
             ? "./$path" : $path;
     }
 
@@ -109,7 +109,7 @@ abstract class Folder
     public static function shift(?string &$path): ?string
     {
         // The path is null after its last part was shifted.
-        $parts = explode('/', trim((string) $path, '/'), 2);
+        $parts = explode('/', \trim((string) $path, '/'), 2);
         $result = array_shift($parts);
         $path = array_shift($parts);
 
@@ -144,7 +144,7 @@ abstract class Folder
             $directory = new \RecursiveDirectoryIterator($path,
                 \RecursiveDirectoryIterator::SKIP_DOTS + \FilesystemIterator::UNIX_PATHS + \FilesystemIterator::CURRENT_AS_SELF);
             $iterator = new \RecursiveIteratorIterator($directory, \RecursiveIteratorIterator::SELF_FIRST);
-            $iterator->setMaxDepth(max($levels, -1));
+            $iterator->setMaxDepth(\max($levels, -1));
         } else {
             $iterator = new \FilesystemIterator($path);
         }
@@ -163,7 +163,7 @@ abstract class Folder
             if (!$files && $file->isFile()) {
                 continue;
             }
-            if ($compare && $pattern && !preg_match($pattern, $file->{$compare}())) {
+            if ($compare && $pattern && !\preg_match($pattern, $file->{$compare}())) {
                 continue;
             }
             $fileKey = $key ? $file->{$key}() : null;
@@ -175,7 +175,7 @@ abstract class Folder
                     if (is_callable($filter)) {
                         $fileKey = $pre . $filter($fileKey);
                     } else {
-                        $fileKey = $pre . preg_replace($filter, '', $fileKey);
+                        $fileKey = $pre . \preg_replace($filter, '', $fileKey);
                     }
                 }
                 if (isset($filters['value'])) {
@@ -183,7 +183,7 @@ abstract class Folder
                     if (is_callable($filter)) {
                         $filePath = $filter($file);
                     } else {
-                        $filePath = preg_replace($filter, '', $filePath);
+                        $filePath = \preg_replace($filter, '', $filePath);
                     }
                 }
             }
@@ -208,8 +208,8 @@ abstract class Folder
      */
     public static function copy(string $source, string $target, ?string $ignore = null): void
     {
-        $source = rtrim($source, '\\/');
-        $target = rtrim($target, '\\/');
+        $source = \rtrim($source, '\\/');
+        $target = \rtrim($target, '\\/');
 
         if (!is_dir($source)) {
             throw new \RuntimeException('Cannot copy non-existing folder.');
@@ -223,7 +223,7 @@ abstract class Folder
         // Go through all sub-directories and copy everything.
         $files = self::all($source);
         foreach ($files as $file) {
-            if ($ignore && preg_match($ignore, $file)) {
+            if ($ignore && \preg_match($ignore, $file)) {
                 continue;
             }
             $src = $source .'/'. $file;
@@ -246,7 +246,7 @@ abstract class Folder
         }
 
         // Make sure that the change will be detected when caching.
-        @touch(dirname($target));
+        @touch(\dirname($target));
     }
 
     /**
@@ -263,7 +263,7 @@ abstract class Folder
         }
 
         // Make sure that path to the target exists before moving.
-        self::create(dirname($target));
+        self::create(\dirname($target));
 
         // Just rename the directory.
         $success = @rename($source, $target);
@@ -274,8 +274,8 @@ abstract class Folder
         }
 
         // Make sure that the change will be detected when caching.
-        @touch(dirname($source));
-        @touch(dirname($target));
+        @touch(\dirname($source));
+        @touch(\dirname($target));
     }
 
     /**
@@ -291,16 +291,16 @@ abstract class Folder
             throw new \RuntimeException('Cannot move non-existing file.');
         }
 
-        self::create(dirname($target));
+        self::create(\dirname($target));
 
         if (@rename($source, $target)) {
-            @touch(dirname($target));
+            @touch(\dirname($target));
             return;
         }
 
         if (@copy($source, $target)) {
             @unlink($source);
-            @touch(dirname($target));
+            @touch(\dirname($target));
             return;
         }
 
@@ -334,7 +334,7 @@ abstract class Folder
 
         // Make sure that the change will be detected when caching.
         if ($include_target) {
-            @touch(dirname($target));
+            @touch(\dirname($target));
         } else {
             @touch($target);
         }

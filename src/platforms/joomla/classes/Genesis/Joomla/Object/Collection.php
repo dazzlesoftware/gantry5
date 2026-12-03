@@ -68,12 +68,12 @@ class Collection extends BaseCollection
         $objects = [];
         foreach ($this as $object) {
             // Initialize table object.
-            $objects[] = trim($object->exportSql());
+            $objects[] = \trim($object->exportSql());
         }
 
         $out = '';
         if ($objects) {
-            $out .= implode("\n", $objects);
+            $out .= \implode("\n", $objects);
         }
 
         return $out;

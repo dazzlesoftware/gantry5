@@ -248,7 +248,7 @@ class BlueprintSchema extends BlueprintSchemaBase
     {
         $key = parent::getFieldKey($key, $prefix, $parent);
 
-        return is_string($key) && str_starts_with($key, '.') ? substr($key, 1) : $key;
+        return is_string($key) && \str_starts_with($key, '.') ? \substr($key, 1) : $key;
     }
 
     /**
@@ -286,7 +286,7 @@ class BlueprintSchema extends BlueprintSchemaBase
         // deprecated in PHP 8.5. They are passed over and kept in the properties.
         $imports = [];
         foreach ($properties as $name => $value) {
-            if (\is_string($name) && str_ends_with($name, '@') && !str_contains($name, '-')) {
+            if (\is_string($name) && \str_ends_with($name, '@') && !\str_contains($name, '-')) {
                 $imports[$name] = $value;
                 unset($properties[$name]);
             }
@@ -318,27 +318,27 @@ class BlueprintSchema extends BlueprintSchemaBase
         $rules = [];
 
         // Templates: {% if field.required in ['on', 'true', 1] %}.
-        if (isset($field['required']) && in_array($field['required'], [true, 1, '1', 'on', 'true'], true)) {
+        if (isset($field['required']) && \in_array($field['required'], [true, 1, '1', 'on', 'true'], true)) {
             $rules['required'] = true;
         }
 
-        if (in_array($type, static::TEXT_TYPES, true) && isset($field['pattern']) && is_string($field['pattern']) && $field['pattern'] !== '') {
+        if (\in_array($type, static::TEXT_TYPES, true) && isset($field['pattern']) && is_string($field['pattern']) && $field['pattern'] !== '') {
             $rules['pattern'] = $field['pattern'];
         }
 
-        if (in_array($type, static::TEXT_TYPES, true) || in_array($type, static::TEXTAREA_TYPES, true)) {
+        if (\in_array($type, static::TEXT_TYPES, true) || \in_array($type, static::TEXTAREA_TYPES, true)) {
             // Text lengths: "min" and "max" of the text rules.
             foreach (['minlength' => 'min', 'maxlength' => 'max'] as $attribute => $rule) {
-                if (isset($field[$attribute]) && is_numeric($field[$attribute])) {
+                if (isset($field[$attribute]) && \is_numeric($field[$attribute])) {
                     $rules[$rule] = $field[$attribute];
                 }
             }
         }
 
-        if (in_array($type, static::NUMBER_TYPES, true)) {
+        if (\in_array($type, static::NUMBER_TYPES, true)) {
             foreach (['min', 'max', 'step'] as $attribute) {
                 // step: "any" (no step) is not a number.
-                if (isset($field[$attribute]) && is_numeric($field[$attribute])) {
+                if (isset($field[$attribute]) && \is_numeric($field[$attribute])) {
                     $rules[$attribute] = $field[$attribute];
                 }
             }

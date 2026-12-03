@@ -138,7 +138,7 @@ class Menu extends AbstractMenu
      */
     protected function calcBase(mixed $path, array $menuItems = []): string|int|null
     {
-        $path = trim((string) $path, '/');
+        $path = \trim((string) $path, '/');
 
         return $path !== '' ? $path : ($this->active ?: $this->default);
     }

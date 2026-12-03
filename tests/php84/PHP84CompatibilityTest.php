@@ -62,6 +62,27 @@ final class PHP84CompatibilityTest extends TestCase
         self::assertSame([], $found);
     }
 
+    /**
+     * In a namespace, PHP 8.4+ compiles an unqualified call of a frameless function (in_array(),
+     * implode(), ...) with a fallback to a namespaced function of that name: a run-time check per
+     * call and a branch no code can reach. src/ calls them fully qualified (\in_array()); fix with
+     * `php tests/coverage-branches/qualify-frameless.php`.
+     */
+    public function testSharedCodeCallsFramelessFunctionsFullyQualified(): void
+    {
+        $found = [];
+        foreach (SourceCode::tokens() as $file => $tokens) {
+            if (!str_starts_with($file, 'src/')) {
+                continue;
+            }
+            foreach (SourceCode::unqualifiedFramelessCalls($tokens) as $index) {
+                $found[] = "{$file}:{$tokens[$index][2]} {$tokens[$index][1]}()";
+            }
+        }
+
+        self::assertSame([], $found);
+    }
+
     public function testCsvFunctionsPassTheEscapeArgument(): void
     {
         // Relying on the default $escape argument is deprecated.

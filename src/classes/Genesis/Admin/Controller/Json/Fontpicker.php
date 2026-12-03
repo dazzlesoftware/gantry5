@@ -58,7 +58,7 @@ class Fontpicker extends JsonController
 
         // create list of unique categories and subsets
         array_walk($fonts, static function (object &$item) use ($data): void {
-            if (!in_array($item->category, $data->categories, true)) {
+            if (!\in_array($item->category, $data->categories, true)) {
                 $data->categories[] = $item->category;
             }
             $data->subsets = array_unique(array_merge($data->subsets, $item->subsets));

@@ -54,7 +54,7 @@ abstract class CompiledBase
 
         $this->cacheFolder = $cacheFolder;
         $this->files = $files;
-        $this->path = $path ? rtrim($path, '\\/') . '/' : '';
+        $this->path = $path ? \rtrim($path, '\\/') . '/' : '';
     }
 
     /**

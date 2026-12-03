@@ -288,7 +288,7 @@ abstract class Platform
      */
     public function truncate(string $text, int $length, bool $html = false): string
     {
-        $plain = trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        $plain = \trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         if ($html && mb_strlen($plain) <= $length) {
             return $text;
         }
@@ -296,7 +296,7 @@ abstract class Platform
             return $html ? $text : $plain;
         }
 
-        return rtrim(mb_substr($plain, 0, $length)) . '…';
+        return \rtrim(mb_substr($plain, 0, $length)) . '…';
     }
 
     public function finalize(): void
@@ -357,7 +357,7 @@ abstract class Platform
             if (is_string($platform)) {
                 return $platform === $this->name;
             }
-            if (is_array($platform) && !isset($platform[$this->name]) && !in_array($this->name, $platform, true)) {
+            if (is_array($platform) && !isset($platform[$this->name]) && !\in_array($this->name, $platform, true)) {
                 return false;
             }
         }

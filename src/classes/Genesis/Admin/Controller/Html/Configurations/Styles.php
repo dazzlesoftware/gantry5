@@ -136,7 +136,7 @@ class Styles extends HtmlController
         $fields['is_current'] = true;
 
         // Get the prefix.
-        $prefix = "styles.{$id}." . implode('.', $path);
+        $prefix = "styles.{$id}." . \implode('.', $path);
         if ($value !== null) {
             $parent = $fields;
             $fields = ['fields' => $fields['fields']];
@@ -156,11 +156,11 @@ class Styles extends HtmlController
         $this->params = [
                 'blueprints' => $fields,
                 'parent' => $path
-                    ? "configurations/{$outline}/styles/blocks/{$id}/" . implode('/', $path)
+                    ? "configurations/{$outline}/styles/blocks/{$id}/" . \implode('/', $path)
                     : "configurations/{$outline}/styles/blocks/{$id}",
                 // Like the particle settings field: "configurations.<outline>.styles.blocks.<id>.<field>"
                 // (regression: "styles." was added to a prefix that already starts with it).
-                'route' => "configurations.{$outline}.styles.blocks." . substr($prefix, \strlen('styles.'))
+                'route' => "configurations.{$outline}.styles.blocks." . \substr($prefix, \strlen('styles.'))
             ] + $this->params;
 
         if (isset($parent['key'])) {

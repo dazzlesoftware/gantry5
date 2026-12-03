@@ -167,7 +167,7 @@ class Configurations extends HtmlController
         /** @var OutlinesObject $outlines */
         $outlines = $this->container['outlines'];
         $title = (string) $this->request->post['title'];
-        $inherit = in_array((string) $this->request->post['inherit'], ['1', 'true'], true);
+        $inherit = \in_array((string) $this->request->post['inherit'], ['1', 'true'], true);
 
         $id = $outlines->duplicate($outline, $title, $inherit);
 
@@ -270,8 +270,8 @@ class Configurations extends HtmlController
      */
     protected function executeForward(string $resource, string $method = 'GET', array $path = [], array $params = []): Response
     {
-        $class = '\\Genesis\\Admin\\Controller\\Html\\' . strtr(ucwords(strtr($resource, '/', ' ')), ' ', '\\');
-        if (!class_exists($class)) {
+        $class = '\\Genesis\\Admin\\Controller\\Html\\' . \strtr(ucwords(\strtr($resource, '/', ' ')), ' ', '\\');
+        if (!\class_exists($class)) {
             throw new \RuntimeException('Page not found', 404);
         }
 

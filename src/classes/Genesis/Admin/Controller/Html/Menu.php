@@ -83,7 +83,7 @@ class Menu extends HtmlController
     public function item(?string $id = null, string ...$parts): string
     {
         // All extra arguments become the path.
-        $path = $parts ? implode('/', $parts) : '';
+        $path = $parts ? \implode('/', $parts) : '';
 
         // Load the menu.
         try {
@@ -117,7 +117,7 @@ class Menu extends HtmlController
             $group = (int)$group;
             $level++;
         } else {
-            $group = (int)$resource->get(implode('/', array_slice($parts, 0, 2)))->group;
+            $group = (int)$resource->get(\implode('/', array_slice($parts, 0, 2)))->group;
         }
 
         if (empty($this->params['ajax']) || empty($this->request->get['inline'])) {
@@ -243,7 +243,7 @@ class Menu extends HtmlController
             return call_user_func_array([$this, 'validateitem'], $params);
         }
 
-        $path = html_entity_decode(implode('/', $path), ENT_COMPAT | ENT_HTML5, 'UTF-8');
+        $path = html_entity_decode(\implode('/', $path), ENT_COMPAT | ENT_HTML5, 'UTF-8');
 
         // Load the menu.
         $resource = $this->loadResource($id);
@@ -512,13 +512,13 @@ class Menu extends HtmlController
         // Create configuration from the defaults.
         $data = new Config($this->request->post->getArray(), $callable);
 
-        $item = $resource->get(implode('/', $path));
+        $item = $resource->get(\implode('/', $path));
         if (!$item) {
             throw new \RuntimeException('Menu item not found', 404);
         }
         // In memory only: nothing is saved here (the menu is saved by save()).
         $item->update($data->toArray());
-        $group = $resource->get(implode('/', array_slice($path, 0, 2)))->group;
+        $group = $resource->get(\implode('/', array_slice($path, 0, 2)))->group;
 
         // Fill parameters to be passed to the template file.
         $this->params['id'] = $resource->name();
@@ -541,7 +541,7 @@ class Menu extends HtmlController
 
         $html = $this->render('@genesis-admin/menu/item.html.twig', $this->params);
 
-        return new JsonResponse(['path' => implode('/', $path), 'item' => $data->toArray(), 'html' => $html]);
+        return new JsonResponse(['path' => \implode('/', $path), 'item' => $data->toArray(), 'html' => $html]);
     }
 
     /**
@@ -716,7 +716,7 @@ class Menu extends HtmlController
                 $list = [];
                 foreach ($colitems as $item) {
                     $item = (string) $item;
-                    $name = trim(substr($item, strlen($path)), '/');
+                    $name = \trim(\substr($item, strlen($path)), '/');
                     if (isset($ordering[$item])) {
                         $list[$name] = $ordering[$item];
                         unset($ordering[$item]);
@@ -774,8 +774,8 @@ class Menu extends HtmlController
      */
     protected function executeForward(string $resource, string $method = 'GET', array $path = [], array $params = []): Response
     {
-        $class = '\\Genesis\\Admin\\Controller\\Json\\' . strtr(ucwords(strtr($resource, '/', ' ')), ' ', '\\');
-        if (!class_exists($class)) {
+        $class = '\\Genesis\\Admin\\Controller\\Json\\' . \strtr(ucwords(\strtr($resource, '/', ' ')), ' ', '\\');
+        if (!\class_exists($class)) {
             throw new \RuntimeException('Page not found', 404);
         }
 

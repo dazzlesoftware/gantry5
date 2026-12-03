@@ -94,7 +94,7 @@ class Exporter
         $inheritance = [];
 
         foreach ($styles as $style) {
-            $name = $base = strtolower(trim(preg_replace('|[^a-z\d_-]+|ui', '_', $style->title), '_'));
+            $name = $base = \strtolower(\trim(\preg_replace('|[^a-z\d_-]+|ui', '_', $style->title), '_'));
             $i = 1;
             while (isset($list[$name])) {
                 $i++;
@@ -136,7 +136,7 @@ class Exporter
             }
 
             // Add assignments.
-            if (is_numeric($id)) {
+            if (\is_numeric($id)) {
                 $assignments = $this->getOutlineAssignments($id);
                 if ($assignments) {
                     $config->set('assignments', $this->getOutlineAssignments($id));
@@ -341,7 +341,7 @@ class Exporter
 
         $temp = preg_replace_callback('^(\s)(src|href)="(.*?)"^', [$this, 'linkHandler'], $temp);
         $temp = preg_replace_callback('^(\s)url\((.*?)\)^', [$this, 'urlHandler'], $temp);
-        $temp = preg_replace(array_keys($tokens), array_values($tokens), $temp); // restore tokens
+        $temp = \preg_replace(array_keys($tokens), array_values($tokens), $temp); // restore tokens
 
         // Fall back to original input if ran into errors.
         return null !== $temp ? $temp : $html;
@@ -362,7 +362,7 @@ class Exporter
         $locator = Genesis::instance()['locator'];
 
         // Handle URIs.
-        if (strpos($url, '://')) {
+        if (\strpos($url, '://')) {
             if ($locator->isStream($url)) {
                 // File is a stream, include it to files list.
                 list ($stream, $path) = explode('://', $url);
@@ -382,8 +382,8 @@ class Exporter
             /** @var array $paths */
             foreach ($prefixes as $prefix => $paths) {
                 foreach ($paths as $path) {
-                    if (\is_string($path) && strpos($url, $path) === 0) {
-                        $path = ($prefix ? "{$prefix}/" : '') . substr($url, \strlen($path) + 1);
+                    if (\is_string($path) && \strpos($url, $path) === 0) {
+                        $path = ($prefix ? "{$prefix}/" : '') . \substr($url, \strlen($path) + 1);
                         $found = true;
                         break 3;
                     }
@@ -406,7 +406,7 @@ class Exporter
      */
     public function linkHandler(array $matches): string
     {
-        $url = $this->url(trim($matches[3]));
+        $url = $this->url(\trim($matches[3]));
 
         return "{$matches[1]}{$matches[2]}=\"{$url}\"";
     }
@@ -418,7 +418,7 @@ class Exporter
      */
     public function urlHandler(array $matches): string
     {
-        $url = $this->url(trim($matches[2], '"\''));
+        $url = $this->url(\trim($matches[2], '"\''));
 
         return "{$matches[1]}url({$url})";
     }
@@ -557,7 +557,7 @@ EOS;
             $out .= "\n# Template styles\n\n";
             $out .= 'UPDATE `#__template_styles` SET `home` = 0 WHERE `client_id` = 0;' . "\n";
             $out .= 'INSERT INTO `#__template_styles` (`id`, `template`, `client_id`, `home`, `title`, `inheritable`, `parent`, `params`) VALUES';
-            $out .= "\n" . implode(",\n", $outlines) . ';';
+            $out .= "\n" . \implode(",\n", $outlines) . ';';
         }
 
         return $out;
@@ -582,7 +582,7 @@ EOS;
         if ($menus) {
             $out .= "\n\n# Menus\n\n";
             $out .= 'INSERT INTO `#__menu_types` (`id`, `asset_id`, `menutype`, `title`, `description`, `client_id`) VALUES';
-            $out .= "\n" . implode(",\n", $menus) . ';';
+            $out .= "\n" . \implode(",\n", $menus) . ';';
             $out .= "\n\n# Menu Items\n\n";
 
             $finder = new MenuItemFinder();

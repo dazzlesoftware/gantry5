@@ -166,7 +166,7 @@ class Settings extends HtmlController
         /** @var Config $config */
         $config = $this->container['config'];
 
-        $offset = "particles.{$id}." . implode('.', $path);
+        $offset = "particles.{$id}." . \implode('.', $path);
         if ($value !== null) {
             $parent = $fields;
             $fields = ['fields' => $fields['fields']];
@@ -191,7 +191,7 @@ class Settings extends HtmlController
                 'data' => $data,
                 'scope' => $scope,
                 'parent' => $path
-                    ? "{$configuration}/settings/particles/{$id}/" . implode('/', $path)
+                    ? "{$configuration}/settings/particles/{$id}/" . \implode('/', $path)
                     : "{$configuration}/settings/particles/{$id}",
                 'route' => "configurations.{$outline}.settings.{$offset}",
             ] + $this->params;
@@ -212,7 +212,7 @@ class Settings extends HtmlController
      */
     public function validate(string $particle, string ...$pathParts): JsonResponse
     {
-        $path = implode('.', array_slice($pathParts, 0, -1));
+        $path = \implode('.', array_slice($pathParts, 0, -1));
 
         // Validate only exists for JSON.
         if (empty($this->params['ajax'])) {
@@ -242,7 +242,7 @@ class Settings extends HtmlController
             $data->toArray(),
             [],
             sprintf('particle "%s"', $blueprints->get('name') ?: $particle),
-            (string) strstr($path . '.', '.', true)
+            (string) \strstr($path . '.', '.', true)
         );
 
         return new JsonResponse(['data' => $data->get($path)]);
@@ -301,7 +301,7 @@ class Settings extends HtmlController
     protected function validateItem(string $id, mixed $data): void
     {
         // Particle names come from the posted keys (checked again when saving).
-        if (!is_array($data) || !preg_match('/^[\w-]+$/', $id)) {
+        if (!is_array($data) || !\preg_match('/^[\w-]+$/', $id)) {
             return;
         }
 
@@ -325,7 +325,7 @@ class Settings extends HtmlController
     protected function saveItem(string $id, mixed $data, string $save_dir): void
     {
         // Particle names come from the posted keys: "../name" saved or deleted files outside the folder.
-        if (!preg_match('/^[\w-]+$/', $id)) {
+        if (!\preg_match('/^[\w-]+$/', $id)) {
             throw new \RuntimeException('Invalid particle name', 400);
         }
 

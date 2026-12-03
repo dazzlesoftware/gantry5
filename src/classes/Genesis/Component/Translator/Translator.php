@@ -38,7 +38,7 @@ class Translator implements TranslatorInterface
      */
     public function translate(string $string, mixed ...$arguments): string
     {
-        if (preg_match('|^GENESIS(_[A-Z0-9]+){2,}$|', $string)) {
+        if (\preg_match('|^GENESIS(_[A-Z0-9]+){2,}$|', $string)) {
             list(, $section, $code) = explode('_', $string, 3);
 
             $translated = $this->find($this->active, $section, $string)
@@ -47,8 +47,8 @@ class Translator implements TranslatorInterface
             // Translation catalogs retain the historical GANTRY5_* keys for compatibility
             // with existing language packs. Genesis templates use GENESIS_* keys, so fall back
             // to the corresponding legacy key until those external catalogs are migrated.
-            if (!$translated && str_starts_with($string, 'GENESIS_')) {
-                $legacy = 'GANTRY5_' . substr($string, 8);
+            if (!$translated && \str_starts_with($string, 'GENESIS_')) {
+                $legacy = 'GANTRY5_' . \substr($string, 8);
                 $translated = $this->find($this->active, $section, $legacy)
                     ?: $this->find($this->default, $section, $legacy);
             }
@@ -129,7 +129,7 @@ class Translator implements TranslatorInterface
         /** @var UniformResourceLocator $locator */
         $locator = $genesis['locator'];
 
-        $section = strtolower($section);
+        $section = \strtolower($section);
         if ($section === 'engine') {
             // Genesis Core is the only rendering engine.
             $section = 'genesis-core';
@@ -138,8 +138,8 @@ class Translator implements TranslatorInterface
         $filename = 'genesis-admin://translations/' . $language . '/' . $section . '.yaml';
         $file = CompiledYamlFile::instance($filename);
 
-        if (!$file->exists() && ($pos = strpos($language, '-'))) {
-            $filename = 'genesis-admin://translations/' . substr($language, 0, $pos) . '/' . $section . '.yaml';
+        if (!$file->exists() && ($pos = \strpos($language, '-'))) {
+            $filename = 'genesis-admin://translations/' . \substr($language, 0, $pos) . '/' . $section . '.yaml';
             $file = CompiledYamlFile::instance($filename);
         }
 

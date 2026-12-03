@@ -25,7 +25,7 @@ class Install extends HtmlController
      */
     public function index(): string
     {
-        if (!$this->authorize('updates.manage') || !class_exists('\Genesis\Framework\ThemeInstaller')) {
+        if (!$this->authorize('updates.manage') || !\class_exists('\Genesis\Framework\ThemeInstaller')) {
             $this->forbidden();
         }
 

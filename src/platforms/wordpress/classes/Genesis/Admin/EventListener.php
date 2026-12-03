@@ -136,7 +136,7 @@ class EventListener implements EventSubscriberInterface
         }
 
         $options = [
-            'menu-name' => trim(\esc_html($menu['settings.title']))
+            'menu-name' => \trim(\esc_html($menu['settings.title']))
         ];
 
         $debug['update_menu'] = ['menu_id' => $menuId, 'options' => $options];
@@ -175,7 +175,7 @@ class EventListener implements EventSubscriberInterface
         // Delete removed particles from the menu.
         foreach ($menu_items as $wpItem) {
             $path = isset($map[$wpItem->db_id]) ? $map[$wpItem->db_id] : '\\';
-            if ($wpItem->type === 'custom' && !isset($items[$path]) && strpos($wpItem->attr_title, 'genesis-particle-') === 0) {
+            if ($wpItem->type === 'custom' && !isset($items[$path]) && \strpos($wpItem->attr_title, 'genesis-particle-') === 0) {
                 $db_id = $wpItem->db_id;
 
                 $debug['delete_' . $db_id] = ['id' => $db_id];
@@ -205,7 +205,7 @@ class EventListener implements EventSubscriberInterface
                 $db_id = $wpItem->db_id;
 
                 // Set parent and position.
-                $parent_path = ltrim(dirname('/' . $key), '/\\');
+                $parent_path = \ltrim(\dirname('/' . $key), '/\\');
                 if ($parent_path && isset($items[$parent_path])) {
                     $parent = $items[$parent_path];
                     $parent_id = isset($parent['id']) ? (int)$parent['id'] : 0;
@@ -224,12 +224,12 @@ class EventListener implements EventSubscriberInterface
                     'menu-item-parent-id' => $parent_id,
                     'menu-item-position' => $position,
                     'menu-item-type' => $wpItem->type,
-                    'menu-item-title' => \wp_slash(trim($item['title'])),
+                    'menu-item-title' => \wp_slash(\trim($item['title'])),
                     'menu-item-url' => $wpItem->url,
                     'menu-item-description' => $wpItem->description,
                     'menu-item-attr-title' => $wpItem->attr_title,
                     'menu-item-target' => $item['target'] !== '_self' ? $item['target'] : '',
-                    'menu-item-classes' => \wp_slash(trim($item['class'])),
+                    'menu-item-classes' => \wp_slash(\trim($item['class'])),
                     'menu-item-xfn' => $wpItem->xfn,
                     'menu-item-status' => $wpItem->status
                 ];
@@ -246,13 +246,13 @@ class EventListener implements EventSubscriberInterface
                     }
                 }
             } elseif ($item['type'] === 'particle') {
-                if (isset($item['parent_id']) && is_numeric($item['parent_id'])) {
+                if (isset($item['parent_id']) && \is_numeric($item['parent_id'])) {
                     // We have parent id available, use it.
                     $parent_id = $item['parent_id'];
                 } else {
                     $parts = explode('/', $key);
                     $slug = array_pop($parts);
-                    $parent_path = implode('/', $parts);
+                    $parent_path = \implode('/', $parts);
                     $parent_item = $parent_path && isset($items[$parent_path]) ? $items[$parent_path] : null;
 
                     $item['path'] = $key;
@@ -271,12 +271,12 @@ class EventListener implements EventSubscriberInterface
                     'menu-item-parent-id' => $parent_id,
                     'menu-item-position' => isset($ordering[$key]) ? $ordering[$key] : 0,
                     'menu-item-type' => 'custom',
-                    'menu-item-title' => \wp_slash(trim($item['title'])),
+                    'menu-item-title' => \wp_slash(\trim($item['title'])),
                     'menu-item-url' => '',
                     'menu-item-description' => '',
                     'menu-item-attr-title' => 'genesis-particle-' . $particle,
                     'menu-item-target' => $item['target'] !== '_self' ? $item['target'] : '',
-                    'menu-item-classes' => \wp_slash(trim($item['class'])),
+                    'menu-item-classes' => \wp_slash(\trim($item['class'])),
                     'menu-item-xfn' => ''
                 ];
                 $meta = $this->normalizeMenuItem($item, $ignore_db);
@@ -335,7 +335,7 @@ class EventListener implements EventSubscriberInterface
         ];
 
         if (isset($item['link_title'])) {
-            $item['link_title'] = trim($item['link_title']);
+            $item['link_title'] = \trim($item['link_title']);
         }
 
         if (isset($item['object_id'])) {

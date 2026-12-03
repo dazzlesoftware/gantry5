@@ -38,8 +38,8 @@ class MenuItem extends AbstractObject
             $array = $this->getFieldValues(['asset_id', 'checked_out', 'checked_out_time']);
             $array['`component_id`'] = '`extension_id`';
 
-            $keys = implode(',', array_keys($array));
-            $values = implode(',', array_values($array));
+            $keys = \implode(',', array_keys($array));
+            $values = \implode(',', array_values($array));
 
             return "INSERT INTO `#__menu` ($keys)\nSELECT {$values}\nFROM `#__extensions` WHERE `name` = '{$component}';";
         }

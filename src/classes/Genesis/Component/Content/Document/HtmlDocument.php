@@ -316,7 +316,7 @@ class HtmlDocument
         if (!is_string($string)) {
             if (is_object($string) && method_exists($string, '__toString')) {
                 $string = (string) $string;
-            } elseif (in_array($strategy, ['html', 'js', 'css', 'html_attr', 'url'])) {
+            } elseif (\in_array($strategy, ['html', 'js', 'css', 'html_attr', 'url'])) {
                 return '';
             }
         }
@@ -326,7 +326,7 @@ class HtmlDocument
                 return htmlspecialchars($string, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
             case 'js':
-                if (!($string === '' || 1 === preg_match('/^./su', $string))) {
+                if (!($string === '' || 1 === \preg_match('/^./su', $string))) {
                     throw new \RuntimeException('The string to escape is not a valid UTF-8 string.');
                 }
 
@@ -337,7 +337,7 @@ class HtmlDocument
                 return $string;
 
             case 'css':
-                if (!($string === '' || 1 === preg_match('/^./su', $string))) {
+                if (!($string === '' || 1 === \preg_match('/^./su', $string))) {
                     throw new \RuntimeException('The string to escape is not a valid UTF-8 string.');
                 }
 
@@ -348,7 +348,7 @@ class HtmlDocument
                 return $string;
 
             case 'html_attr':
-                if (!($string === '' || 1 === preg_match('/^./su', $string))) {
+                if (!($string === '' || 1 === \preg_match('/^./su', $string))) {
                     throw new \RuntimeException('The string to escape is not a valid UTF-8 string.');
                 }
 
@@ -436,14 +436,14 @@ class HtmlDocument
 
         if ($url[0] === '#' || $url[0] === '?') {
             // Handle urls with query string or fragment only.
-            return str_replace(' ', '%20', $url);
+            return \str_replace(' ', '%20', $url);
         }
 
         $parts = Url::parse($url);
 
         if (!is_array($parts)) {
             // URL could not be parsed.
-            return $allowNull ? null : str_replace(' ', '%20', $url);
+            return $allowNull ? null : \str_replace(' ', '%20', $url);
         }
 
         // Make sure we always have scheme, host, port and path.
@@ -461,7 +461,7 @@ class HtmlDocument
 
             if (!$locator->schemeExists($scheme)) {
                 // If scheme does not exists as a stream, assume it's external.
-                return str_replace(' ', '%20', $url);
+                return \str_replace(' ', '%20', $url);
             }
 
             // Attempt to find the resource (because of parse_url() we need to put host back to path).
@@ -480,7 +480,7 @@ class HtmlDocument
 
         } elseif ($host || $port) {
             // If URL doesn't have scheme but has host or port, it is external.
-            return str_replace(' ', '%20', $url);
+            return \str_replace(' ', '%20', $url);
         }
 
         // At this point URL is either relative or absolute path; let us find if it is relative and not . or ..
@@ -501,7 +501,7 @@ class HtmlDocument
             }
 
             // We need absolute URI instead of relative.
-            $path = rtrim(static::rootUri(), '/') . '/' . $path;
+            $path = \rtrim(static::rootUri(), '/') . '/' . $path;
         }
 
         // Set absolute URI.
@@ -519,7 +519,7 @@ class HtmlDocument
             $uri .= '#' . $parts['fragment'];
         }
 
-        return static::domain($domain) . str_replace(' ', '%20', $uri);
+        return static::domain($domain) . \str_replace(' ', '%20', $uri);
     }
 
     /**
@@ -559,9 +559,9 @@ class HtmlDocument
 
             $list = [];
             foreach ($schemes as $scheme) {
-                if (strpos($scheme, 'genesis-') === 0) {
+                if (\strpos($scheme, 'genesis-') === 0) {
                     // The scheme without its "genesis-" prefix (8 characters).
-                    $list[] = substr($scheme, 8);
+                    $list[] = \substr($scheme, 8);
                 }
             }
             if (empty($list)) {
@@ -569,7 +569,7 @@ class HtmlDocument
                 return static::replaceTokens($tokens, $html);
             }
 
-            $match = '(genesis-(' . implode('|', $list). ')://.*?)';
+            $match = '(genesis-(' . \implode('|', $list). ')://.*?)';
         } else {
             $match = '(.*?)';
         }
@@ -588,7 +588,7 @@ class HtmlDocument
     public static function linkHandler(array $matches): string
     {
         list($domain, $timestamp_age) = static::$urlFilterParams;
-        $url = trim($matches[3]);
+        $url = \trim($matches[3]);
         $url = static::url($url, $domain, $timestamp_age, false);
 
         return "{$matches[1]}{$matches[2]}=\"{$url}\"";
@@ -602,7 +602,7 @@ class HtmlDocument
     public static function urlHandler(array $matches): string
     {
         list($domain, $timestamp_age) = static::$urlFilterParams;
-        $url = trim($matches[2], '"\'');
+        $url = \trim($matches[2], '"\'');
         $url = static::url($url, $domain, $timestamp_age, false);
 
         return "{$matches[1]}url({$url})";
@@ -640,13 +640,13 @@ class HtmlDocument
 
         // \uHHHH
         $char = self::convert_encoding($char, 'UTF-16BE', 'UTF-8');
-        $char = strtoupper(bin2hex($char));
+        $char = \strtoupper(bin2hex($char));
 
         if (4 >= \strlen($char)) {
             return sprintf('\u%04s', $char);
         }
 
-        return sprintf('\u%04s\u%04s', substr($char, 0, -4), substr($char, -4));
+        return sprintf('\u%04s\u%04s', \substr($char, 0, -4), \substr($char, -4));
     }
 
     /**
@@ -818,7 +818,7 @@ class HtmlDocument
      */
     private static function ordWithoutMbstring(string $string): int
     {
-        $unpacked = unpack('C*', substr($string, 0, 4));
+        $unpacked = unpack('C*', \substr($string, 0, 4));
         // unpack() numbers from 1 (regression: checking index 0 always gave 0 without mbstring).
         $code = $unpacked[1] ?? 0;
         if (0xF0 <= $code) {

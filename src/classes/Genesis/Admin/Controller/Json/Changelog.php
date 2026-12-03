@@ -56,8 +56,8 @@ class Changelog extends JsonController
             $lookup  = '';
         }
 
-        if (strpos($version, 'dev-') === 0) {
-            $version = preg_replace('/^dev-/i', '', $version);
+        if (\strpos($version, 'dev-') === 0) {
+            $version = \preg_replace('/^dev-/i', '', $version);
             $lookup  = '';
         }
 
@@ -75,20 +75,20 @@ class Changelog extends JsonController
             $changelog = '<p class="g-changelog-unavailable">The changelog could not be downloaded from GitHub. Use the links below to read it there.</p>';
         } else {
             // The section of the version: up to the next version heading ("# x.y.z"), with its subsections ("## ...").
-            $found = preg_match("/(#\\s" . preg_quote((string) $lookup, '/') . ".+?\\n.*?)(?=\\n+#\\s|$)/uis", $changelog, $changelog);
+            $found = \preg_match("/(#\\s" . preg_quote((string) $lookup, '/') . ".+?\\n.*?)(?=\\n+#\\s|$)/uis", $changelog, $changelog);
 
             if ($found) {
                 $changelog = \Parsedown::instance()->parse($changelog[0]);
 
                 // auto-link issues
-                $changelog = preg_replace("/#(\\d{1,})/ui", '<a target="_blank" rel="noopener" href="' . $this->issues . '/$1">#$1</a>', $changelog);
+                $changelog = \preg_replace("/#(\\d{1,})/ui", '<a target="_blank" rel="noopener" href="' . $this->issues . '/$1">#$1</a>', $changelog);
 
                 // auto-link contributors
-                $changelog = preg_replace("/@([\\w]+)[^\\w]/ui", '<a target="_blank" rel="noopener" href="' . $this->contrib . '/$1">@$1</a> ', $changelog);
+                $changelog = \preg_replace("/@([\\w]+)[^\\w]/ui", '<a target="_blank" rel="noopener" href="' . $this->contrib . '/$1">@$1</a> ', $changelog);
 
                 // add icons for platforms
                 foreach($this->platforms as $platform => $icon) {
-                    $changelog = preg_replace('/(<a href="\#' . $platform . '">)/uis', '$1<i class="fa fa-' . ($icon ?: $platform) . '" aria-hidden="true"></i> ', $changelog);
+                    $changelog = \preg_replace('/(<a href="\#' . $platform . '">)/uis', '$1<i class="fa fa-' . ($icon ?: $platform) . '" aria-hidden="true"></i> ', $changelog);
                 }
             } else {
                 $changelog = 'No changelog for version <strong>' . htmlspecialchars($version, ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</strong> was found.';

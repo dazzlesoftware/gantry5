@@ -88,7 +88,7 @@ final class Access
      */
     public static function normalizeRoute(?string $route): ?string
     {
-        $route = trim((string) $route, " \t\n\r\0\x0B/");
+        $route = \trim((string) $route, " \t\n\r\0\x0B/");
 
         return $route === '' ? null : '/' . $route;
     }
@@ -99,16 +99,16 @@ final class Access
      */
     public static function subRoute(string $route, string $base): ?string
     {
-        $route = '/' . trim($route, '/');
-        $base = '/' . trim($base, '/');
+        $route = '/' . \trim($route, '/');
+        $base = '/' . \trim($base, '/');
         if ($route === $base) {
             return '';
         }
-        if ($base === '/' || !str_starts_with($route, $base . '/')) {
+        if ($base === '/' || !\str_starts_with($route, $base . '/')) {
             return null;
         }
 
-        return trim(substr($route, strlen($base)), '/');
+        return \trim(\substr($route, strlen($base)), '/');
     }
 
     /**
@@ -118,16 +118,16 @@ final class Access
     public static function safeReturn(?string $target, string $base): string
     {
         $target = (string) $target;
-        if ($target === '' || preg_match('/[\x00-\x1F\x7F\\\\]/', $target) || !str_starts_with($target, '/') || str_starts_with($target, '//')) {
+        if ($target === '' || \preg_match('/[\x00-\x1F\x7F\\\\]/', $target) || !\str_starts_with($target, '/') || \str_starts_with($target, '//')) {
             return $base;
         }
 
         $path = (string) strtok($target, '?#');
-        if (str_contains($path, '/../') || str_ends_with($path, '/..') || str_contains($path, '/./')) {
+        if (\str_contains($path, '/../') || \str_ends_with($path, '/..') || \str_contains($path, '/./')) {
             return $base;
         }
         // Grav adds the page extension (.json) to AJAX routes; the handoff only leads to HTML pages.
-        $path = preg_replace('/\.json$/', '', $path) ?? $path;
+        $path = \preg_replace('/\.json$/', '', $path) ?? $path;
 
         return self::subRoute($path, $base) === null ? $base : $target;
     }
@@ -171,7 +171,7 @@ final class Access
             || !isset($payload['u'], $payload['c'], $payload['n'], $payload['e'])
             || !is_string($payload['u']) || $payload['u'] === ''
             || !is_int($payload['c']) || !is_int($payload['e'])
-            || !is_string($payload['n']) || !preg_match('/^[a-f0-9]{32}$/', $payload['n'])
+            || !is_string($payload['n']) || !\preg_match('/^[a-f0-9]{32}$/', $payload['n'])
         ) {
             return null;
         }
@@ -211,15 +211,15 @@ final class Access
 
     private static function base64UrlEncode(string $value): string
     {
-        return rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
+        return \rtrim(\strtr(base64_encode($value), '+/', '-_'), '=');
     }
 
     private static function base64UrlDecode(string $value): ?string
     {
-        if (!preg_match('/^[A-Za-z0-9_-]*$/', $value)) {
+        if (!\preg_match('/^[A-Za-z0-9_-]*$/', $value)) {
             return null;
         }
-        $decoded = base64_decode(strtr($value, '-_', '+/') . str_repeat('=', (4 - strlen($value) % 4) % 4), true);
+        $decoded = base64_decode(\strtr($value, '-_', '+/') . str_repeat('=', (4 - strlen($value) % 4) % 4), true);
 
         return $decoded === false ? null : $decoded;
     }

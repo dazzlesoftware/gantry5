@@ -66,7 +66,7 @@ class Validator
             // Fields outside the scope are not in the form (e.g. required fields of the particle).
             $messages = array_filter(
                 $messages,
-                static fn ($name): bool => $name === $scope || str_starts_with((string) $name, $scope . '.'),
+                static fn ($name): bool => $name === $scope || \str_starts_with((string) $name, $scope . '.'),
                 ARRAY_FILTER_USE_KEY
             );
             if (!$messages) {
@@ -154,7 +154,7 @@ class Validator
         $state = $schema->getState();
         foreach ((array) $state['items'] as $name => $field) {
             $name = (string) $name;
-            if (!is_array($field) || empty($field['validate']['required']) || str_contains($name, '*')) {
+            if (!is_array($field) || empty($field['validate']['required']) || \str_contains($name, '*')) {
                 continue;
             }
 
@@ -186,12 +186,12 @@ class Validator
         }
         if (!$messages && $e) {
             // Errors without field messages (e.g. a strict blueprint with an undefined key).
-            $messages[] = trim(str_replace('Form validation failed:', '', $e->getMessage()));
+            $messages[] = \trim(\str_replace('Form validation failed:', '', $e->getMessage()));
         }
 
         $prefix = $context !== '' ? "Invalid settings for {$context}" : 'Invalid settings';
 
-        return $prefix . ': ' . implode('; ', array_unique($messages));
+        return $prefix . ': ' . \implode('; ', array_unique($messages));
     }
 
     /**

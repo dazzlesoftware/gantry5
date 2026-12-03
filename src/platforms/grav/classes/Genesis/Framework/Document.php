@@ -48,7 +48,7 @@ class Document extends HtmlDocument
         $absolute = $grav['base_url_absolute'];
         $relative = $grav['base_url_relative'];
 
-        return substr($absolute, 0, -strlen($relative));
+        return \substr($absolute, 0, -strlen($relative));
     }
 
     /**
@@ -58,7 +58,7 @@ class Document extends HtmlDocument
     {
         $grav = Grav::instance();
 
-        return rtrim($grav['base_url'], '/') ?: '/';
+        return \rtrim($grav['base_url'], '/') ?: '/';
     }
 
     /**
@@ -83,12 +83,12 @@ class Document extends HtmlDocument
 
             $active_language = $language->getActive();
 
-            $path_append = rtrim($pages->base(), '/');
+            $path_append = \rtrim($pages->base(), '/');
             if ($language->getDefault() !== $active_language || $config->get('system.languages.include_default_lang') === true) {
                 $path_append .= $active_language ? '/' . $active_language : '';
             }
 
-            $url = rtrim($grav['base_url_absolute'] . $path_append, '/') ?: '/';
+            $url = \rtrim($grav['base_url_absolute'] . $path_append, '/') ?: '/';
         }
 
         return $url;
@@ -166,15 +166,15 @@ class Document extends HtmlDocument
      */
     protected static function getRelativeUrl(string $url, bool $pipeline): string
     {
-        $base = rtrim(static::rootUri(), '/') . '/';
+        $base = \rtrim(static::rootUri(), '/') . '/';
 
-        if (strpos($url, $base) === 0) {
+        if (\strpos($url, $base) === 0) {
             if ($pipeline) {
                 // Remove file timestamp if CSS pipeline has been enabled.
-                $url = preg_replace('|[?#].*|', '', $url);
+                $url = \preg_replace('|[?#].*|', '', $url);
             }
 
-            return substr($url, strlen($base) - 1);
+            return \substr($url, strlen($base) - 1);
         }
         return $url;
     }

@@ -186,7 +186,7 @@ class Config implements \ArrayAccess, \Countable, \Iterator, ExportInterface
             return [$name => $element];
         }
 
-        if (is_string($separator) && strlen($separator) === 2 && in_array($separator, ['][', ')(', '}{'], true)) {
+        if (is_string($separator) && strlen($separator) === 2 && \in_array($separator, ['][', ')(', '}{'], true)) {
             $separator = [$separator[1], $separator[0]];
         }
 

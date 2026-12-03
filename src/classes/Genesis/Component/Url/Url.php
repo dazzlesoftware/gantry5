@@ -105,6 +105,6 @@ class Url
             $list[] = $key . '=' . rawurlencode((string) $var);
         }
 
-        return $list ? implode('&', $list) : null;
+        return $list ? \implode('&', $list) : null;
     }
 }

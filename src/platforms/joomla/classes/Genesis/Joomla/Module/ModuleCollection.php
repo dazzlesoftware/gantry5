@@ -50,7 +50,7 @@ class ModuleCollection extends Collection
             }
             if (empty($item['assignments'])) {
                 $item['assignments'] = [];
-            } elseif (in_array(0, $item['assignments'], true)) {
+            } elseif (\in_array(0, $item['assignments'], true)) {
                 $item['assignments'] = ['page' => true];
             } else {
                 $list = [];
@@ -82,7 +82,7 @@ class ModuleCollection extends Collection
         if ($modules) {
             $out .= "\n\n# Modules\n";
             $out .= "\nDELETE FROM `#__modules` WHERE `client_id` = 0;\n";
-            $out .= implode("\n", $modules);
+            $out .= \implode("\n", $modules);
         }
 
         return $out;
@@ -107,7 +107,7 @@ class ModuleCollection extends Collection
             return;
         }
 
-        $idlist = implode(',', array_keys($ids));
+        $idlist = \implode(',', array_keys($ids));
 
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
@@ -137,7 +137,7 @@ class ModuleCollection extends Collection
             return [];
         }
 
-        $idlist = implode(',', array_map('intval', $ids));
+        $idlist = \implode(',', array_map('intval', $ids));
 
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);

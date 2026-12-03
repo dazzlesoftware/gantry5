@@ -147,7 +147,7 @@ class AssignmentsMenu implements AssignmentsInterface
             foreach($menu_items as $menu_item) {
                 $items[] = [
                     'name'     => $menu_item->ID,
-                    'label'    => $menu_item->level > 0 ? str_repeat('—', max(0, $menu_item->level)) . ' ' . $menu_item->title : $menu_item->title,
+                    'label'    => $menu_item->level > 0 ? str_repeat('—', \max(0, $menu_item->level)) . ' ' . $menu_item->title : $menu_item->title,
                     'disabled' => false
                 ];
             }
@@ -168,8 +168,8 @@ class AssignmentsMenu implements AssignmentsInterface
         $s_ssl_port = \apply_filters('genesis_current_url_server_ssl_port', '443');
 
         $ssl      = (!empty($s['HTTPS']) && $s['HTTPS'] === 'on');
-        $sp       = strtolower($s['SERVER_PROTOCOL']);
-        $protocol = substr($sp, 0, strpos($sp, '/')) . (($ssl) ? 's' : '');
+        $sp       = \strtolower($s['SERVER_PROTOCOL']);
+        $protocol = \substr($sp, 0, \strpos($sp, '/')) . (($ssl) ? 's' : '');
         $port     = $s['SERVER_PORT'];
         $port     = ((!$ssl && $port == $s_port) || ($ssl && $port == $s_ssl_port)) ? '' : ':' . $port;
         $host     = ($use_forwarded_host && isset($s['HTTP_X_FORWARDED_HOST'])) ? $s['HTTP_X_FORWARDED_HOST'] : (isset($s['HTTP_HOST']) ? $s['HTTP_HOST'] : null);

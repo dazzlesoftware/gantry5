@@ -225,7 +225,7 @@ trait ThemeTrait
         if (!$this->compiler) {
             $compilerClass = (string) $this->details()->get('configuration.css.compiler', ScssCompiler::class);
 
-            if (!class_exists($compilerClass)) {
+            if (!\class_exists($compilerClass)) {
                 throw new \RuntimeException('CSS compiler used by the theme not found');
             }
 
@@ -663,7 +663,7 @@ trait ThemeTrait
             $columns = isset($child->attributes->columns['xs'])
                 ? (int) $child->attributes->columns['xs']
                 : 12;
-            $columns = max(1, min(12, $columns));
+            $columns = \max(1, \min(12, $columns));
             if (!empty($child->attributes->fixed)) {
                 $fixedColumns += $columns;
             } else {
@@ -676,7 +676,7 @@ trait ThemeTrait
             return;
         }
 
-        $available = max(count($blocks), 12 - $fixedColumns);
+        $available = \max(count($blocks), 12 - $fixedColumns);
         $multiplier = $available / ($dynamicColumns ?: count($blocks));
         $fraction = 0;
         foreach ($blocks as $child) {
@@ -684,7 +684,7 @@ trait ThemeTrait
                 ? (int) $child->attributes->columns['xs']
                 : 12;
             $value = ($columns * $multiplier) + $fraction;
-            $newValue = (int) max(1, min(12, round($value)));
+            $newValue = (int) \max(1, \min(12, round($value)));
             $fraction = $value - $newValue;
             $child->attributes->columns['xs'] = $newValue;
         }
@@ -711,7 +711,7 @@ trait ThemeTrait
 
         $html = $content->toString();
 
-        return false === strpos($html, '@@DEFERRED@@') ? $html : null;
+        return false === \strpos($html, '@@DEFERRED@@') ? $html : null;
     }
 
     /**
@@ -830,7 +830,7 @@ trait ThemeTrait
         /** @var Document $document */
         $document = $genesis['document'];
         $document::push();
-        $html = trim($this->render("@genesis-core/content/{$item->type}.html.twig", $context));
+        $html = \trim($this->render("@genesis-core/content/{$item->type}.html.twig", $context));
         $content = $document::pop()->setContent($html);
 
         if (isset($file)) {

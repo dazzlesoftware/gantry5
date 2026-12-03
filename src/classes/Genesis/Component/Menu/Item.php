@@ -256,7 +256,7 @@ class Item implements \ArrayAccess, \Iterator, \Serializable, \Countable, \JsonS
      */
     public function columnSpan(string|int $column): int
     {
-        return max(1, min(12, (int) round($this->columnWidth($column) / 100 * 12)));
+        return \max(1, \min(12, (int) round($this->columnWidth($column) / 100 * 12)));
     }
 
     /**
@@ -441,7 +441,7 @@ class Item implements \ArrayAccess, \Iterator, \Serializable, \Countable, \JsonS
             $ordered = [];
 
             // Create empty groups.
-            $this->groups = array_fill(0, max(1, count($this->items['columns'])), []);
+            $this->groups = array_fill(0, \max(1, count($this->items['columns'])), []);
 
             foreach ($groups as $i => $ordering) {
                 if (!is_array($ordering)) {

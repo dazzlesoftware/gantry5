@@ -43,21 +43,21 @@ class PathGuard
 
         foreach ($writeRoots as $root) {
             $real = is_string($root) && $root !== '' ? realpath($root) : false;
-            if ($real !== false && is_dir($real) && !in_array($real, $this->writeRoots, true)) {
+            if ($real !== false && is_dir($real) && !\in_array($real, $this->writeRoots, true)) {
                 $this->writeRoots[] = $real;
             }
         }
 
         foreach ($readRoots as $root) {
             $real = is_string($root) && $root !== '' ? realpath($root) : false;
-            if ($real !== false && is_dir($real) && !in_array($real, $this->readRoots, true)) {
+            if ($real !== false && is_dir($real) && !\in_array($real, $this->readRoots, true)) {
                 $this->readRoots[] = $real;
             }
         }
 
         // Write roots are always readable.
         foreach ($this->writeRoots as $root) {
-            if (!in_array($root, $this->readRoots, true)) {
+            if (!\in_array($root, $this->readRoots, true)) {
                 $this->readRoots[] = $root;
             }
         }
@@ -92,7 +92,7 @@ class PathGuard
             throw new \RuntimeException('Invalid path.', 400);
         }
 
-        if (str_contains($path, "\0")) {
+        if (\str_contains($path, "\0")) {
             throw new \RuntimeException('Access denied.', 403);
         }
 
@@ -113,18 +113,18 @@ class PathGuard
             }
             $decoded = $next;
 
-            if (str_contains($decoded, "\0")) {
+            if (\str_contains($decoded, "\0")) {
                 throw new \RuntimeException('Access denied.', 403);
             }
 
             self::assertNoDotDotSegments($decoded);
         }
 
-        $decoded = str_replace('\\', '/', $decoded);
+        $decoded = \str_replace('\\', '/', $decoded);
         self::assertNoDotDotSegments($decoded);
 
         // Absolute Windows paths: drive letters (C:/, C:foo) and UNC shares (//server/share).
-        if (preg_match('#^[a-zA-Z]:#', $decoded) || str_starts_with($decoded, '//')) {
+        if (\preg_match('#^[a-zA-Z]:#', $decoded) || \str_starts_with($decoded, '//')) {
             throw new \RuntimeException('Access denied.', 403);
         }
 
@@ -145,7 +145,7 @@ class PathGuard
         foreach ($segments as $segment) {
             // Reject '..' and other dot-only segments ('...', '....'), also with trailing spaces
             // or dots that Windows strips ('.. ', '.. .').
-            if (preg_match('/^\.{2,}[\s.]*$/', $segment)) {
+            if (\preg_match('/^\.{2,}[\s.]*$/', $segment)) {
                 throw new \RuntimeException('Access denied.', 403);
             }
         }
@@ -203,11 +203,11 @@ class PathGuard
     protected function isInsideRoots(string $path, array $roots): bool
     {
         $windows = DIRECTORY_SEPARATOR === '\\';
-        $path = $windows ? strtolower(str_replace('\\', '/', $path)) : $path;
+        $path = $windows ? \strtolower(\str_replace('\\', '/', $path)) : $path;
 
         foreach ($roots as $root) {
-            $root = $windows ? strtolower(str_replace('\\', '/', $root)) : $root;
-            if ($path === $root || str_starts_with($path, rtrim($root, '/') . '/')) {
+            $root = $windows ? \strtolower(\str_replace('\\', '/', $root)) : $root;
+            if ($path === $root || \str_starts_with($path, \rtrim($root, '/') . '/')) {
                 return true;
             }
         }
@@ -252,7 +252,7 @@ class PathGuard
             if ($real !== false) {
                 return is_dir($real) && $this->isInsideRoots($real, $this->writeRoots);
             }
-            $parent = dirname($current);
+            $parent = \dirname($current);
             if ($parent === $current) {
                 break;
             }
@@ -271,13 +271,13 @@ class PathGuard
      */
     public static function isForbiddenFile(string $path): bool
     {
-        $basename = basename(str_replace('\\', '/', $path));
+        $basename = basename(\str_replace('\\', '/', $path));
 
         if ($basename === '' || $basename[0] === '.') {
             return true;
         }
 
-        $lower = strtolower(rtrim($basename, ' .'));
+        $lower = \strtolower(\rtrim($basename, ' .'));
         $blockedNames = [
             'configuration.php',
             'wp-config.php',
@@ -288,11 +288,11 @@ class PathGuard
             'php.ini',
             'web.config',
         ];
-        if (in_array($lower, $blockedNames, true)) {
+        if (\in_array($lower, $blockedNames, true)) {
             return true;
         }
 
-        if (preg_match('/\.(php\d*|phtml|phar|pht|phps|inc|cgi|pl|py|sh|asp|aspx|jsp|shtml|htaccess)$/i', $lower)) {
+        if (\preg_match('/\.(php\d*|phtml|phar|pht|phps|inc|cgi|pl|py|sh|asp|aspx|jsp|shtml|htaccess)$/i', $lower)) {
             return true;
         }
 
@@ -300,7 +300,7 @@ class PathGuard
         $parts = explode('.', $lower);
         if (count($parts) > 2) {
             foreach (array_slice($parts, 1, -1) as $part) {
-                if (preg_match('/^(php\d*|phtml|phar|pht)$/i', $part)) {
+                if (\preg_match('/^(php\d*|phtml|phar|pht)$/i', $part)) {
                     return true;
                 }
             }
@@ -327,9 +327,9 @@ class PathGuard
             return false;
         }
 
-        $ext = strtolower(pathinfo(basename(str_replace('\\', '/', $path)), PATHINFO_EXTENSION));
+        $ext = \strtolower(pathinfo(basename(\str_replace('\\', '/', $path)), PATHINFO_EXTENSION));
 
-        return $ext !== '' && in_array($ext, self::imageExtensions(), true);
+        return $ext !== '' && \in_array($ext, self::imageExtensions(), true);
     }
 
     /**
@@ -342,11 +342,11 @@ class PathGuard
             throw new \RuntimeException('Invalid filename.', 400);
         }
 
-        if (str_contains($name, '/') || str_contains($name, '\\') || str_contains($name, "\0") || str_contains($name, ':')) {
+        if (\str_contains($name, '/') || \str_contains($name, '\\') || \str_contains($name, "\0") || \str_contains($name, ':')) {
             throw new \RuntimeException('Invalid filename.', 400);
         }
 
-        if (preg_match('/^\.+$/', $name) || preg_match('/[\x00-\x1f\x7f]/', $name)) {
+        if (\preg_match('/^\.+$/', $name) || \preg_match('/[\x00-\x1f\x7f]/', $name)) {
             throw new \RuntimeException('Invalid filename.', 400);
         }
 
@@ -409,7 +409,7 @@ class PathGuard
     {
         self::assertSafeFilename($filename);
 
-        $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+        $ext = \strtolower(pathinfo($filename, PATHINFO_EXTENSION));
         $allowed = self::allowedUploadTypes();
 
         if ($ext === '' || !isset($allowed[$ext])) {
@@ -417,10 +417,10 @@ class PathGuard
         }
 
         $isSvg = $ext === 'svg';
-        $isFont = in_array($ext, ['woff', 'woff2', 'ttf', 'otf', 'eot'], true);
+        $isFont = \in_array($ext, ['woff', 'woff2', 'ttf', 'otf', 'eot'], true);
 
         if ($extraAllowedExtensions !== null && !$isSvg && !$isFont) {
-            if (!in_array($ext, array_map('strtolower', $extraAllowedExtensions), true)) {
+            if (!\in_array($ext, array_map('strtolower', $extraAllowedExtensions), true)) {
                 throw new \RuntimeException('File type not allowed.', 400);
             }
         }
@@ -434,10 +434,10 @@ class PathGuard
         }
 
         if (is_string($detected) && $detected !== '') {
-            if (!in_array($detected, $allowed[$ext], true)) {
+            if (!\in_array($detected, $allowed[$ext], true)) {
                 throw new \RuntimeException('File type not allowed.', 400);
             }
-        } elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'bmp', 'ico'], true)) {
+        } elseif (\in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'bmp', 'ico'], true)) {
             // Fallback when fileinfo is unavailable.
             if (@getimagesize($tmpFile) === false) {
                 throw new \RuntimeException('File type not allowed.', 400);
@@ -450,7 +450,7 @@ class PathGuard
                 throw new \RuntimeException('File type not allowed.', 400);
             }
             $content = @file_get_contents($tmpFile);
-            if ($content === false || preg_match('/<\s*script|\bon[a-z]+\s*=|javascript\s*:|<\s*foreignObject|<!ENTITY|<\s*iframe|<\s*embed|<\s*object/i', $content)) {
+            if ($content === false || \preg_match('/<\s*script|\bon[a-z]+\s*=|javascript\s*:|<\s*foreignObject|<!ENTITY|<\s*iframe|<\s*embed|<\s*object/i', $content)) {
                 throw new \RuntimeException('File type not allowed.', 400);
             }
         }
@@ -465,15 +465,15 @@ class PathGuard
     public static function assertSafeArchiveEntry(string $entry): void
     {
         if ($entry === ''
-            || str_contains($entry, "\0")
+            || \str_contains($entry, "\0")
             || $entry[0] === '/' || $entry[0] === '\\'
-            || preg_match('/^[a-z]:/i', $entry)
+            || \preg_match('/^[a-z]:/i', $entry)
         ) {
             throw new \RuntimeException('Invalid export file.', 400);
         }
 
-        foreach (explode('/', str_replace('\\', '/', $entry)) as $segment) {
-            if (preg_match('/^\.{2,}[\s.]*$/', $segment)) {
+        foreach (explode('/', \str_replace('\\', '/', $entry)) as $segment) {
+            if (\preg_match('/^\.{2,}[\s.]*$/', $segment)) {
                 throw new \RuntimeException('Invalid export file.', 400);
             }
         }

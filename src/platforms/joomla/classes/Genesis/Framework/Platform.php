@@ -295,9 +295,9 @@ class Platform extends BasePlatform
 
             $renderer = $document->loadRenderer('module');
 
-            $html = trim($renderer->render($module, $attribs));
+            $html = \trim($renderer->render($module, $attribs));
         } else {
-            $html = trim($module->content);
+            $html = \trim($module->content);
         }
 
         // Add frontend editing feature as it has only been defined for module positions.
@@ -375,7 +375,7 @@ class Platform extends BasePlatform
 
         $renderer = $document->loadRenderer('component');
 
-        $html = trim($renderer->render(null, $params, $content ?: $document->getBuffer('component')));
+        $html = \trim($renderer->render(null, $params, $content ?: $document->getBuffer('component')));
 
         $isGenesis = \strpos($application->input->getCmd('option'), 'genesis') !== false;
 
@@ -507,7 +507,7 @@ class Platform extends BasePlatform
             },
             $styles));
 
-        $extension_ids = $extension_ids ? implode(',', $extension_ids) : '-1';
+        $extension_ids = $extension_ids ? \implode(',', $extension_ids) : '-1';
 
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
@@ -562,7 +562,7 @@ class Platform extends BasePlatform
         if (!$class) {
             return null;
         }
-        if (class_exists('J'. $class)) {
+        if (\class_exists('J'. $class)) {
             $class = 'J'. $class;
         }
         $method = [$class, 'getInstance'];

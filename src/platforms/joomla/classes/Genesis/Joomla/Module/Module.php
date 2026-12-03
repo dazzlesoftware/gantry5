@@ -148,7 +148,7 @@ class Module extends AbstractObject implements ExportInterface
         $out = $this->getCreateSql(['id', 'asset_id', 'checked_out', 'checked_out_time', 'publish_up', 'publish_down']) . ';';
         $out .= "\nSELECT @module_id := LAST_INSERT_ID();\n";
         $out .= 'INSERT INTO `#__modules_menu` (`moduleid`, `menuid`) VALUES' . "\n";
-        $out .= implode(",\n", $assignments) . ';';
+        $out .= \implode(",\n", $assignments) . ';';
 
         return $out;
     }

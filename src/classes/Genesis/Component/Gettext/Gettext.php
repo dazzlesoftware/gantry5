@@ -146,7 +146,7 @@ class Gettext
      */
     private function read(int $bytes): string|false
     {
-        $data = substr($this->str, $this->pos, $bytes);
+        $data = \substr($this->str, $this->pos, $bytes);
         $this->seek($this->pos + $bytes);
 
         return strlen($data) === $bytes ? $data : false;
@@ -158,7 +158,7 @@ class Gettext
      */
     private function seek(int $pos): int
     {
-        $this->pos = min($this->len, max(0, $pos));
+        $this->pos = \min($this->len, \max(0, $pos));
 
         return $this->pos;
     }

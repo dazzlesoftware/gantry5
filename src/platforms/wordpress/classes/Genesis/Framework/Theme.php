@@ -180,8 +180,8 @@ class Theme extends AbstractTheme
         global $wp_query;
 
         $config = Genesis::instance()['config'];
-        $include = trim((string) $config->get('content.blog.query.categories.include'));
-        $exclude = trim((string) $config->get('content.blog.query.categories.exclude'));
+        $include = \trim((string) $config->get('content.blog.query.categories.include'));
+        $exclude = \trim((string) $config->get('content.blog.query.categories.exclude'));
 
         if (!\is_home() || ($include === '' && $exclude === '')) {
             return Timber::get_posts($wp_query);
@@ -190,7 +190,7 @@ class Theme extends AbstractTheme
         $queryArgs = $wp_query->query_vars;
 
         if ($include !== '') {
-            $queryArgs['cat'] = preg_replace('/\s+/', ',', $include);
+            $queryArgs['cat'] = \preg_replace('/\s+/', ',', $include);
         } else {
             $categories = preg_split('/\s+/', $exclude, -1, PREG_SPLIT_NO_EMPTY);
             $queryArgs['category__not_in'] = array_map('intval', $categories);
@@ -305,7 +305,7 @@ class Theme extends AbstractTheme
         $styles = Genesis::instance()->styles();
         if ($styles) {
             // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Contains pre-built style tags.
-            echo implode("\n    ", $styles) . "\n";
+            echo \implode("\n    ", $styles) . "\n";
         }
     }
 
@@ -314,7 +314,7 @@ class Theme extends AbstractTheme
         $scripts = Genesis::instance()->scripts();
         if ($scripts) {
             // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Contains pre-built script tags.
-            echo implode("\n    ", $scripts) . "\n";
+            echo \implode("\n    ", $scripts) . "\n";
         }
     }
 
@@ -329,7 +329,7 @@ class Theme extends AbstractTheme
         $scripts = Genesis::instance()->scripts('footer');
         if ($scripts) {
             // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Contains pre-built script tags.
-            echo implode("\n    ", $scripts) . "\n";
+            echo \implode("\n    ", $scripts) . "\n";
         }
     }
 
@@ -485,7 +485,7 @@ class Theme extends AbstractTheme
     public function filterMenuObjects(array $menuItems, mixed $args): array
     {
         foreach ($menuItems as $k => $item) {
-            if (strpos($item->post_excerpt, 'genesis-particle-') === 0) {
+            if (\strpos($item->post_excerpt, 'genesis-particle-') === 0) {
                 unset($menuItems[$k]);
             }
         }
@@ -685,7 +685,7 @@ class Theme extends AbstractTheme
         $outline = !empty($_GET['outline']) ? \sanitize_key(\wp_unslash($_GET['outline'])) : 'default';
         $identifier = !empty($_GET['id']) ? \sanitize_key(\wp_unslash($_GET['id'])) : null;
 
-        if (!in_array($format, ['json', 'raw'], true)) {
+        if (!\in_array($format, ['json', 'raw'], true)) {
             $this->ajax_not_found($format);
         }
 
@@ -714,7 +714,7 @@ class Theme extends AbstractTheme
         if ($identifier === 'main-particle') {
             // Does not exist in WP.
             $this->ajax_not_found($format);
-        } elseif (preg_match('`^(.*?)-widget-(.*?)-([\d]+)$`', $identifier, $matches)) {
+        } elseif (\preg_match('`^(.*?)-widget-(.*?)-([\d]+)$`', $identifier, $matches)) {
             // Render widget.
             list(, $sidebar, $type) = $matches;
             $id = 'particle_widget-' . $matches[3];

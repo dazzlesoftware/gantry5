@@ -103,7 +103,7 @@ class Page extends Base\Page
             // Document has lower case language code, which causes issues with some JS scripts (Snipcart). Use tag instead.
             $code = explode('-', $document->getLanguage(), 2);
             $language =  array_shift($code);
-            $country = strtoupper(array_shift($code));
+            $country = \strtoupper(array_shift($code));
             $this->language = $language . ($country ? '-' . $country : '');
             $this->direction = (string) $document->direction;
         }

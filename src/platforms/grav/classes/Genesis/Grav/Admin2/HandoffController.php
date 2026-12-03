@@ -56,7 +56,7 @@ class HandoffController
             return $this->json(403, ['status' => 403, 'title' => 'Forbidden', 'detail' => 'You are not allowed to use the Genesis administration.']);
         }
 
-        $root = rtrim((string) $this->grav['base_url_relative'], '/');
+        $root = \rtrim((string) $this->grav['base_url_relative'], '/');
 
         return $this->json(200, ['data' => [
             'action' => $root . $standalone->base() . '/handoff',

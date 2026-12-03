@@ -128,7 +128,7 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
             if (!$isGroup) {
                 // PHP converts numeric-looking array keys to integers.
                 $tree[] = Genesis::basename((string) $path);
-                $name = implode('/', $tree);
+                $name = \implode('/', $tree);
                 $list[0][$name] = ++$i;
             }
             if (\is_array($children)) {
@@ -147,7 +147,7 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
      */
     protected static function embedOrderingRecurse(array &$items, array $ordering, array $parents = [], int $pos = 0): void
     {
-        $name = implode('/', $parents);
+        $name = \implode('/', $parents);
         $isGroup = isset($ordering[0]);
         if ($isGroup) {
             // Remove empty columns from the end of the list.
@@ -489,7 +489,7 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
             return false;
         }
 
-        return $active->path === $item->path || strpos($active->path, $item->path . '/') === 0;
+        return $active->path === $item->path || \strpos($active->path, $item->path . '/') === 0;
     }
 
     /**
@@ -533,9 +533,9 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
             if (isset($item->yaml_path)) {
                 $this->yaml_paths[$item->yaml_path] = $item->id;
 
-                $this->pathMap->set(preg_replace('|/|u', '/children/', $item->yaml_path) . '/id', $item->id, '/');
+                $this->pathMap->set(\preg_replace('|/|u', '/children/', $item->yaml_path) . '/id', $item->id, '/');
             } elseif ($item->path) {
-                $this->pathMap->set(preg_replace('|/|u', '/children/', $item->path) . '/id', $item->id, '/');
+                $this->pathMap->set(\preg_replace('|/|u', '/children/', $item->path) . '/id', $item->id, '/');
             }
         }
 
@@ -612,7 +612,7 @@ abstract class AbstractMenu implements \ArrayAccess, \Iterator, \Countable
                     // Enabled state should equal particle setting.
                     $item['enabled'] = !isset($item['options']['particle']['enabled']) || !empty($item['options']['particle']['enabled']);
                     $item['id'] = $route;
-                    $item['parent_id'] = implode('/', $parentTree);
+                    $item['parent_id'] = \implode('/', $parentTree);
                     $item['alias'] = Genesis::basename($route);
                     $item['level'] = $level;
 

@@ -123,7 +123,7 @@ class Importer
     {
         $installer = new ThemeInstaller(Genesis::instance()['theme.name']);
         // "%s" is the theme name (ThemeInstaller::getStyleName()); a "%" of the title stays a "%".
-        $style = $installer->addStyle('%s - ' . str_replace('%', '%%', $title));
+        $style = $installer->addStyle('%s - ' . \str_replace('%', '%%', $title));
 
         $id = (string) (int) ($style->id ?? 0);
         if ($id === '0') {
@@ -141,7 +141,7 @@ class Importer
      */
     protected static function isSystemOutline(string $name): bool
     {
-        return $name === 'default' || str_starts_with($name, '_');
+        return $name === 'default' || \str_starts_with($name, '_');
     }
 
     /**
@@ -149,12 +149,12 @@ class Importer
      */
     protected static function styleTitle(string $title): string
     {
-        $title = trim((string) preg_replace('/[\x00-\x1f\x7f]+/u', ' ', $title));
+        $title = \trim((string) \preg_replace('/[\x00-\x1f\x7f]+/u', ' ', $title));
         if ($title === '') {
             $title = 'Untitled';
         }
 
-        return function_exists('mb_substr') ? mb_substr($title, 0, 200) : substr($title, 0, 200);
+        return function_exists('mb_substr') ? mb_substr($title, 0, 200) : \substr($title, 0, 200);
     }
 
     /**
@@ -170,7 +170,7 @@ class Importer
             $preset = is_array($layout) ? ($layout['preset']['name'] ?? null) : null;
         }
 
-        return is_string($preset) && preg_match('/^[a-z0-9_-]+$/i', $preset) ? $preset : 'default';
+        return is_string($preset) && \preg_match('/^[a-z0-9_-]+$/i', $preset) ? $preset : 'default';
     }
 
     /**

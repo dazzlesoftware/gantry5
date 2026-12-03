@@ -143,7 +143,7 @@ class ThemeInstaller extends AbstractInstaller
      */
     public function getStyle(?string $name = null): object
     {
-        if (is_numeric($name)) {
+        if (\is_numeric($name)) {
             $field = 'id';
         } else {
             $field = 'title';
@@ -302,7 +302,7 @@ class ThemeInstaller extends AbstractInstaller
             'title' => null
         ];
 
-        $title = $params['title'] ?: ucwords(trim(strtr($folder, ['_' => ' '])));
+        $title = $params['title'] ?: ucwords(\trim(\strtr($folder, ['_' => ' '])));
         $preset = $params['preset'] ?: 'default';
 
         if ($folder[0] !== '_') {
@@ -634,7 +634,7 @@ class ThemeInstaller extends AbstractInstaller
         if (!$this->script) {
             $className = $this->extension->name . 'InstallerScript';
 
-            if (!class_exists($className)) {
+            if (!\class_exists($className)) {
                 $manifest = new Manifest($this->extension->name);
                 $file = $manifest->getScriptFile();
 
@@ -644,7 +644,7 @@ class ThemeInstaller extends AbstractInstaller
                 }
             }
 
-            if (class_exists($className)) {
+            if (\class_exists($className)) {
                 $this->script = new $className;
             }
         }
@@ -697,13 +697,13 @@ class ThemeInstaller extends AbstractInstaller
         }
 
         $server = $xml->updateservers->server[0];
-        $location = trim((string) $server);
+        $location = \trim((string) $server);
         if ($location === '' || !$this->extension->extension_id) {
             return;
         }
 
-        $name = trim((string) $server['name']) ?: $this->name;
-        $type = trim((string) $server['type']) ?: 'extension';
+        $name = \trim((string) $server['name']) ?: $this->name;
+        $type = \trim((string) $server['type']) ?: 'extension';
         $enabled = isset($server['enabled']) ? (int) $server['enabled'] : 1;
 
         $db = Factory::getContainer()->get(DatabaseInterface::class);

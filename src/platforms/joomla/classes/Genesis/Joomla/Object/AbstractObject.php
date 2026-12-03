@@ -331,7 +331,7 @@ abstract class AbstractObject extends \stdClass
 
         // Trigger the onContentBeforeSave event.
         $result = EventDispatcher::dispatch($application, 'onContentBeforeSave', ['com_genesis.' . static::class, $table, $isNew]);
-        if (in_array(false, $result, true)) {
+        if (\in_array(false, $result, true)) {
             $this->setError(Text::_('GENESIS_ERROR_OBJECT_UPDATE_REJECTED'));
             return false;
         }
@@ -384,7 +384,7 @@ abstract class AbstractObject extends \stdClass
 
         // Trigger the onContentBeforeDelete event.
         $result = EventDispatcher::dispatch($application, 'onContentBeforeDelete', ['com_genesis.' . static::class, $table]);
-        if (in_array(false, $result, true)) {
+        if (\in_array(false, $result, true)) {
             $this->setError(Text::_('GENESIS_ERROR_OBJECT_DELETE_REJECTED'));
             return false;
         }
@@ -420,7 +420,7 @@ abstract class AbstractObject extends \stdClass
         $query = $dbo->getQuery(true)
             ->insert($dbo->quoteName($table->getTableName()))
             ->columns(array_keys($values))
-            ->values(implode(',', array_values($values)));
+            ->values(\implode(',', array_values($values)));
 
         return $query;
     }
@@ -445,7 +445,7 @@ abstract class AbstractObject extends \stdClass
         // Iterate over the object variables to build the query fields and values.
         foreach (get_object_vars($this) as $k => $v) {
             // Ignore any internal or ignored fields.
-            if ($k[0] === '_' || in_array($k, $ignore, true) || $v === null) {
+            if ($k[0] === '_' || \in_array($k, $ignore, true) || $v === null) {
                 continue;
             }
 
@@ -455,7 +455,7 @@ abstract class AbstractObject extends \stdClass
             }
 
             $field = $tableColumns[$k];
-            if (strpos($field->Type, 'int(') === 0) {
+            if (\strpos($field->Type, 'int(') === 0) {
                 $v = (int)$v;
             }
 
@@ -525,7 +525,7 @@ abstract class AbstractObject extends \stdClass
 
         if ($list) {
             $query = static::getQuery();
-            $query->where('id IN (' . implode(',', $list) . ')');
+            $query->where('id IN (' . \implode(',', $list) . ')');
             static::loadInstances($query);
         }
 

@@ -39,7 +39,7 @@ class Page extends Base\Page
         $language = Runtime::service('language');
 
         $this->outline = (string) $container['configuration'];
-        $this->language = substr($language->get_used_language(), 0, 2) ?: 'en';
+        $this->language = \substr($language->get_used_language(), 0, 2) ?: 'en';
         $this->direction = $language->lang('DIRECTION') === 'rtl' ? 'rtl' : 'ltr';
     }
 

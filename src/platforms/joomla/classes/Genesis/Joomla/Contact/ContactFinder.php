@@ -76,7 +76,7 @@ class ContactFinder extends Finder
         if (!$language) {
             return $this;
         }
-        if ($language === true || is_numeric($language)) {
+        if ($language === true || \is_numeric($language)) {
             /** @var CMSApplication $application */
             $application = Factory::getApplication();
             $language = $application->getLanguage()->getTag();

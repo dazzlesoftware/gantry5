@@ -209,16 +209,16 @@ class Importer
             }
 
             // Page folders are made of the aliases: letters, digits, '_' and '-' only.
-            $segments = array_map([static::class, 'slug'], explode('/', trim((string) $path, '/')));
-            $path = implode('/', $segments);
+            $segments = array_map([static::class, 'slug'], explode('/', \trim((string) $path, '/')));
+            $path = \implode('/', $segments);
             $alias = (string) end($segments);
-            $location = str_replace('/', '/children/', $path);
+            $location = \str_replace('/', '/children/', $path);
             $pos = strrpos($location, '/');
-            $children = $pos === false ? '' : substr($location, 0, $pos);
+            $children = $pos === false ? '' : \substr($location, 0, $pos);
 
             $ordering = $config->count($children, '/') + 1;
             $pos = strrpos($children, '/');
-            $parent = $pos === false ? null : $config->get(substr($children, 0, $pos), null, '/');
+            $parent = $pos === false ? null : $config->get(\substr($children, 0, $pos), null, '/');
 
             $item['title'] = is_scalar($item['title'] ?? null) ? (string) $item['title'] : $alias;
             $item['link'] = is_string($item['link'] ?? null) ? $item['link'] : '';
@@ -234,7 +234,7 @@ class Importer
                     $item['page'] = $this->createAliasPage($item);
                     break;
                 case 'url':
-                    $item['alias'] = static::slug(strtolower($item['title']));
+                    $item['alias'] = static::slug(\strtolower($item['title']));
                     $item['page'] = $this->createUrlPage($item);
                     break;
                 case 'particle':
@@ -281,7 +281,7 @@ class Importer
                 $name = basename($file, '.yaml');
                 if ($name === 'categories') {
                     $this->categories = $this->readYaml($file);
-                } elseif (preg_match('/^(\d+)(?:-|$)/', $name, $match) && (int) $match[1] > 0) {
+                } elseif (\preg_match('/^(\d+)(?:-|$)/', $name, $match) && (int) $match[1] > 0) {
                     $this->articles[(int) $match[1]] = $file;
                 }
             }
@@ -321,7 +321,7 @@ class Importer
 
         $content = $this->readYaml($this->articles[$id]);
         $field = static fn (string $name): string => is_scalar($content[$name] ?? null) ? (string) $content[$name] : '';
-        $date = static fn (string $name): ?string => !in_array($field($name), ['', '0000-00-00 00:00:00'], true) ? $field($name) : null;
+        $date = static fn (string $name): ?string => !\in_array($field($name), ['', '0000-00-00 00:00:00'], true) ? $field($name) : null;
         $author = is_array($content['author'] ?? null) ? $content['author'] : [];
         $category = is_array($content['category'] ?? null) ? $content['category'] : [];
 
@@ -329,7 +329,7 @@ class Importer
         // Twig runs only for the url() calls of urlFilter(): an article with Twig syntax of its
         // own keeps its links as they are, without Twig.
         $twig = false;
-        if (!preg_match('/\{[{%#]/', $text)) {
+        if (!\preg_match('/\{[{%#]/', $text)) {
             $filtered = $this->urlFilter($text);
             $twig = $filtered !== $text;
             $text = $filtered;
@@ -578,7 +578,7 @@ class Importer
 
         $html = preg_replace_callback('^(\s)url\((.*?)\)^', [static::class, 'urlHandler'], $html) ?? $html;
         $html = preg_replace_callback('^(\s)(src|href)="(.*?)"^', [static::class, 'linkHandler'], $html) ?? $html;
-        $html = preg_replace(array_keys($tokens), array_values($tokens), $html) ?? $html; // restore tokens
+        $html = \preg_replace(array_keys($tokens), array_values($tokens), $html) ?? $html; // restore tokens
 
         return $html;
     }
@@ -590,7 +590,7 @@ class Importer
      */
     public static function linkHandler(array $matches): string
     {
-        $url = trim($matches[3]);
+        $url = \trim($matches[3]);
         if (!static::isTwigSafeUrl($url)) {
             return $matches[0];
         }
@@ -605,7 +605,7 @@ class Importer
      */
     public static function urlHandler(array $matches): string
     {
-        $url = trim($matches[2], '"\'');
+        $url = \trim($matches[2], '"\'');
         if (!static::isTwigSafeUrl($url)) {
             return $matches[0];
         }
@@ -618,7 +618,7 @@ class Importer
      */
     protected static function isTwigSafeUrl(string $url): bool
     {
-        return $url !== '' && (bool) preg_match('#^[A-Za-z0-9_./:?&=%~+,;@!$*()\[\]\#-]+$#', $url);
+        return $url !== '' && (bool) \preg_match('#^[A-Za-z0-9_./:?&=%~+,;@!$*()\[\]\#-]+$#', $url);
     }
 
     /**
@@ -626,7 +626,7 @@ class Importer
      */
     protected static function slug(string $name): string
     {
-        $slug = trim((string) preg_replace('/[^a-z0-9_-]+/i', '-', $name), '-');
+        $slug = \trim((string) \preg_replace('/[^a-z0-9_-]+/i', '-', $name), '-');
 
         return $slug !== '' ? $slug : 'item';
     }
@@ -645,7 +645,7 @@ class Importer
         $files = [];
         foreach ((array) scandir($folder) as $entry) {
             $path = "{$folder}/{$entry}";
-            if (is_string($entry) && preg_match('/^[A-Za-z0-9_-]+\.yaml$/', $entry) && is_file($path) && !is_link($path)) {
+            if (is_string($entry) && \preg_match('/^[A-Za-z0-9_-]+\.yaml$/', $entry) && is_file($path) && !is_link($path)) {
                 $files[] = $path;
             }
         }

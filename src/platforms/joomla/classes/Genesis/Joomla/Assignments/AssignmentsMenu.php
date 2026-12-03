@@ -78,7 +78,7 @@ class AssignmentsMenu implements AssignmentsInterface
                     'field' => ['id', 'link' . $link->value],
                     'value' => $link->template_style_id == $configuration,
                     'disabled' => $link->type !== 'component' || ($link->checked_out !== $checked_out_default && $link->checked_out != $userid),
-                    'label' => str_repeat('—', max(0, $link->level-1)) . ' ' . $link->text
+                    'label' => str_repeat('—', \max(0, $link->level-1)) . ' ' . $link->text
                 ];
             }
             $group = [

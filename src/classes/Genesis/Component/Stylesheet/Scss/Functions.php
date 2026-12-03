@@ -99,7 +99,7 @@ class Functions
         /** @var Document $document */
         $document = Genesis::instance()['document'];
 
-        $this->basePath = rtrim($document::rootUri(), '/') . '/' . Folder::getRelativePath($basePath);
+        $this->basePath = \rtrim($document::rootUri(), '/') . '/' . Folder::getRelativePath($basePath);
     }
 
     /**
@@ -135,8 +135,8 @@ class Functions
         $url = $this->valueToString($parsed);
 
         // Handle ../ inside CSS files (points to current theme).
-        if (strpos($url, '../') === 0 && strpos($url, '../', 3) === false) {
-            $url = 'genesis-theme://' . substr($url, 3);
+        if (\strpos($url, '../') === 0 && \strpos($url, '../', 3) === false) {
+            $url = 'genesis-theme://' . \substr($url, 3);
         }
 
         /** @var Document $document */
@@ -151,8 +151,8 @@ class Functions
         }
 
         // Make sure that all the URLs inside CSS are https compatible by replacing http:// protocol with //.
-        if (strpos($url, 'http://') === 0) {
-            $url = str_replace('http://', '//', $url);
+        if (\strpos($url, 'http://') === 0) {
+            $url = \str_replace('http://', '//', $url);
         }
 
         // Return valid CSS.
@@ -170,7 +170,7 @@ class Functions
         $value = $this->valueToString(reset($args));
 
         // It's a google font
-        if (0 === strpos($value, 'family=')) {
+        if (0 === \strpos($value, 'family=')) {
             $fonts = $this->decodeFonts($value);
             $font = reset($fonts);
 
@@ -252,7 +252,7 @@ class Functions
     {
         $args = array_map([$this, 'valueToString'], $args);
 
-        $name = isset($args[0]) ? trim($args[0], '\'"') : '';
+        $name = isset($args[0]) ? \trim($args[0], '\'"') : '';
         $weight = isset($args[1]) ? $args[1] : 400;
 
         // Only return url once per font.
@@ -276,7 +276,7 @@ class Functions
     {
         $list = [];
         foreach ($fonts as $family) {
-            $family = strtolower($family);
+            $family = \strtolower($family);
 
             if (isset($this->fonts[$family])) {
                 $list[$family] = $this->fonts[$family];
@@ -301,7 +301,7 @@ class Functions
             }
         });
 
-        return implode(', ', $fonts);
+        return \implode(', ', $fonts);
     }
 
     /**
@@ -313,21 +313,21 @@ class Functions
      */
     protected function decodeFonts(string $string, bool $localOnly = false): array
     {
-        if (0 === strpos($string, 'family=')) {
+        if (0 === \strpos($string, 'family=')) {
             if ($localOnly) {
                 // Do not return external fonts.
                 return [];
             }
 
             // Matches google font family name
-            preg_match('/^family=([^&:]+).*$/ui', $string, $matches);
+            \preg_match('/^family=([^&:]+).*$/ui', $string, $matches);
             return [urldecode($matches[1])];
         }
 
         // Filter list of fonts and quote them.
         $list = (array) explode(',', $string);
         array_walk($list, static function (mixed &$val): void {
-            $val = trim($val, "'\" \t\n\r\0\x0B");
+            $val = \trim($val, "'\" \t\n\r\0\x0B");
         });
         // Without the empty names of a trailing or double comma (the result was not used: they
         // became "" in the font list).
@@ -353,6 +353,6 @@ class Functions
             return $value->getText();
         }
 
-        return trim($value->toCssString(), '\'"');
+        return \trim($value->toCssString(), '\'"');
     }
 }

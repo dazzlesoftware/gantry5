@@ -112,7 +112,7 @@ class OutlineCollection extends Collection
     {
         if ($include !== null) {
             foreach ($this->items as $key => $item) {
-                if (!in_array($key, $include, true)) {
+                if (!\in_array($key, $include, true)) {
                     unset($this->items[$key]);
                 }
             }
@@ -161,7 +161,7 @@ class OutlineCollection extends Collection
             if (isset($index['sections'][$section])) {
                 if (!$includeInherited) {
                     foreach ($index['inherit'] as $outline => $items) {
-                        if (is_array($items) && in_array($section, $items, true)) {
+                        if (is_array($items) && \in_array($section, $items, true)) {
                             continue 2;
                         }
                     }
@@ -443,7 +443,7 @@ class OutlineCollection extends Collection
             if (!$info->isDir() || $name[0] === '.' || !is_file($info->getPathname() . '/index.yaml')) {
                 continue;
             }
-            $files[$name] = ucwords(trim(preg_replace(['|_|', '|/|'], [' ', ' / '], $name)));
+            $files[$name] = ucwords(\trim(\preg_replace(['|_|', '|/|'], [' ', ' / '], $name)));
         }
 
         unset($files['default'], $files['menu']);
@@ -465,7 +465,7 @@ class OutlineCollection extends Collection
     public function create(?string $id, ?string $title = null, string|array|null $preset = null): string
     {
         $title = $title ?: 'Untitled';
-        $name = ltrim(strtolower(preg_replace('|[^a-z\d_-]|ui', '_', $id ?: $title)), '_');
+        $name = \ltrim(\strtolower(\preg_replace('|[^a-z\d_-]|ui', '_', $id ?: $title)), '_');
 
         if (!$name) {
             throw new \RuntimeException('Outline needs a name', 400);
@@ -477,7 +477,7 @@ class OutlineCollection extends Collection
 
         $name = $this->findFreeName($name);
         if (!$id) {
-            $title = ucwords(trim(preg_replace(['|_|', '|/|'], [' ', ' / '], $name)));
+            $title = ucwords(\trim(\preg_replace(['|_|', '|/|'], [' ', ' / '], $name)));
         }
 
         if (!is_array($preset)) {
@@ -562,10 +562,10 @@ class OutlineCollection extends Collection
             throw new \RuntimeException('Outline not found', 404);
         }
 
-        $folder = strtolower(preg_replace('|[^a-z\d_-]|ui', '_', $title));
+        $folder = \strtolower(\preg_replace('|[^a-z\d_-]|ui', '_', $title));
 
         // An empty title or one without letters or digits ("", "!!!") gives no usable folder name.
-        if (trim($folder, '_-') === '') {
+        if (\trim($folder, '_-') === '') {
             throw new \RuntimeException('Outline needs a name', 400);
         }
         if ($folder === 'default' || $folder[0] === '_') {
@@ -692,12 +692,12 @@ class OutlineCollection extends Collection
 
         $name = $id;
         $count = 0;
-        if (preg_match('|^(?:_)?(.*?)(?:_(\d+))?$|u', $id, $matches)) {
+        if (\preg_match('|^(?:_)?(.*?)(?:_(\d+))?$|u', $id, $matches)) {
             $matches += ['', '', ''];
             list (, $name, $count) = $matches;
         }
 
-        $count = max(1, $count);
+        $count = \max(1, $count);
 
         do {
             $count++;

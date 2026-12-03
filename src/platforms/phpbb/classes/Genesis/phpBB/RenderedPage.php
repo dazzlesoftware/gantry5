@@ -36,8 +36,8 @@ final class RenderedPage
         }
 
         return [
-            'head' => substr($rendered, 0, $pos),
-            'body' => substr($rendered, $pos + \strlen(static::MARKER)),
+            'head' => \substr($rendered, 0, $pos),
+            'body' => \substr($rendered, $pos + \strlen(static::MARKER)),
         ];
     }
 }
