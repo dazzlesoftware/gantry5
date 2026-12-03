@@ -134,7 +134,17 @@ class ThemeInstaller extends AbstractInstaller
      */
     public function getStyleName(string $title): string
     {
-        return Text::sprintf($title, Text::_($this->extension->name));
+        // The theme name is a string of the template's .sys language file, which only the template
+        // manager loads: without it the name was the extension name ("tpl_genesis_argon - ...").
+        $name = (string) $this->extension->name;
+        $language = Factory::getApplication()->getLanguage();
+        if (!$language->hasKey($name)) {
+            $element = (string) ($this->extension->element ?? '');
+            $language->load($name . '.sys', JPATH_SITE, null, false, true)
+                || ($element !== '' && $language->load($name . '.sys', JPATH_SITE . '/templates/' . $element, null, false, true));
+        }
+
+        return Text::sprintf($title, Text::_($name));
     }
 
     /**

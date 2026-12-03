@@ -51,6 +51,26 @@ final class JoomlaImportTest extends IntegrationTestCase
         $this->adminTheme();
     }
 
+    /**
+     * Regression: Joomla exports the titles of the styles ("Argon - Blog"); the new style got the theme
+     * name before it again ("tpl_argon - Argon - Blog").
+     */
+    public function testTheThemeNameIsNotRepeatedInTheTitlesOfNewStyles(): void
+    {
+        $entries = $this->joomlaArchive();
+        $entries['export.yaml'] = Yaml::dump(['genesis' => ['version' => '1.0', 'format' => 1], 'platform' => ['name' => 'joomla', 'version' => '5.3'], 'theme' => ['name' => 'test', 'title' => 'Argon']]);
+        $entries['outlines/outlines.yaml'] = Yaml::dump([
+            'default' => ['title' => 'Default', 'preset' => 'default'],
+            'blog' => ['id' => 9, 'title' => 'Argon - Blog', 'preset' => 'default'],
+            'home_page' => ['id' => 12, 'title' => 'Argonaut - Home', 'preset' => 'home'],
+        ]);
+
+        $this->importPage($entries);
+
+        self::assertSame('Test - Blog', $GLOBALS['joomla_test_styles'][20]->title);
+        self::assertSame('Test - Argonaut - Home', $GLOBALS['joomla_test_styles'][21]->title, 'Only the theme name followed by " - " is removed.');
+    }
+
     public function testJoomlaArchivesBecomeNewTemplateStyles(): void
     {
         $this->siteFile('theme/config/default/old.yaml', "old: true\n");

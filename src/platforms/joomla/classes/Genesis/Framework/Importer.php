@@ -82,6 +82,8 @@ class Importer
         $manifest = $archive->validate($this->folder);
         $from = $manifest['platform']['name'] ?? '';
         $joomla = $from === 'joomla';
+        // Joomla exports the titles of the styles, which begin with the theme name ("Argon - Home").
+        $themeTitle = is_string($manifest['theme']['title'] ?? null) ? trim($manifest['theme']['title']) : '';
         $outlines = $archive->readOutlines($this->folder . '/outlines', false);
         $list = $archive->readOutlineList($this->folder . '/outlines');
         $messages = [];
@@ -133,7 +135,7 @@ class Importer
             }
 
             $item = $list[$name] ?? [];
-            $title = static::styleTitle(is_string($item['title'] ?? null) ? $item['title'] : OutlineArchive::title($name));
+            $title = static::styleTitle(is_string($item['title'] ?? null) ? $item['title'] : OutlineArchive::title($name), $themeTitle);
             $preset = static::presetName($item['preset'] ?? null, $files);
 
             $styles[$name] = $folders[$name] = $this->createStyle($title, $preset);
@@ -276,9 +278,13 @@ class Importer
     /**
      * The title of a new style: one line, at most 200 characters ("<theme> - " goes before it).
      */
-    protected static function styleTitle(string $title): string
+    protected static function styleTitle(string $title, string $themeTitle = ''): string
     {
         $title = trim((string) preg_replace('/[\x00-\x1f\x7f]+/u', ' ', $title));
+        // The theme name goes before the title (createStyle()): not twice.
+        if ($themeTitle !== '' && stripos($title, $themeTitle . ' - ') === 0) {
+            $title = trim(substr($title, strlen($themeTitle) + 3));
+        }
         if ($title === '') {
             $title = 'Untitled';
         }
