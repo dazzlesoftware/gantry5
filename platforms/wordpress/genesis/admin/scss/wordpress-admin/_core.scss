@@ -15,7 +15,7 @@ body.genesis {
         }
     }
 
-    color: $light-gray;
+    // No text colour: WordPress's own (notices, footer) is readable; #ddd was 1.4:1 on the notices.
     background-color: $body-bg;
 
     .g-tips {

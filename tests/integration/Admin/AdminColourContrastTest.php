@@ -99,8 +99,32 @@ final class AdminColourContrastTest extends TestCase
      */
     public static function wordpressSchemes(): iterable
     {
-        foreach (['fresh', 'light', 'blue', 'coffee', 'ectoplasm', 'midnight', 'ocean', 'sunrise'] as $scheme) {
+        // Every colour scheme of WordPress 6.8+ (wp-admin/css/colors).
+        foreach (['fresh', 'light', 'modern', 'blue', 'coffee', 'ectoplasm', 'midnight', 'ocean', 'sunrise'] as $scheme) {
             yield $scheme => [$scheme];
+        }
+    }
+
+    /**
+     * Each Genesis accent is its WordPress scheme's highlight colour, only darker (same hue): the scheme
+     * colours are in the comment of configuration/admin/_colors.scss.
+     *
+     * @dataProvider wordpressSchemes
+     */
+    public function testWordpressAccentsKeepTheSchemeHue(string $name): void
+    {
+        $highlights = ['fresh' => '#2271b1', 'light' => '#888888', 'modern' => '#3858e9', 'blue' => '#096484', 'coffee' => '#c7a589', 'ectoplasm' => '#a3b745', 'midnight' => '#e14d43', 'ocean' => '#9ebaa0', 'sunrise' => '#dd823b'];
+        $css = self::css('platforms/wordpress/genesis/admin/css-compiled/wordpress-g-admin.css');
+        $accent = self::value($css, "body.genesis.admin-color-{$name} [data-genesis-container] [data-mode-indicator=production]", 'background-color');
+        [$h1, $s1, $l1] = self::hsl($highlights[$name]);
+        [$h2, $s2, $l2] = self::hsl($accent);
+        self::assertEqualsWithDelta($h1, $h2, 1.5, "{$name}: hue of {$accent}");
+        self::assertEqualsWithDelta($s1, $s2, 1.5, "{$name}: saturation of {$accent}");
+        self::assertLessThanOrEqual($l1, $l2, "{$name}: {$accent} is not lighter than the scheme");
+        // The smallest whole-percent darkening of the scheme colour: one percent less is below 4.5:1 with white.
+        $steps = (int) round($l1 - $l2);
+        if ($steps > 0) {
+            self::assertLessThan(4.5, self::contrast('#fff', self::hslToHex($h1, $s1, $l1 - $steps + 1)), "{$name}: {$accent} is darker than needed");
         }
     }
 
@@ -116,6 +140,31 @@ final class AdminColourContrastTest extends TestCase
         self::assertContrast($accent, '#fff', 'The accent as text');
         foreach (["{$scheme} .button-primary", "{$scheme} #main-header .button-save"] as $button) {
             self::assertContrast(self::value($css, $button, 'color'), self::value($css, $button, 'background'), $button);
+        }
+
+        // Links in the accent on the grey footers (Genesis and WordPress).
+        $footer = self::value($css, "body.genesis.admin-color-{$name} #wpfooter", 'background-color');
+        self::assertContrast(self::value($css, "body.genesis.admin-color-{$name} #wpfooter a", 'color'), $footer, 'WordPress footer links');
+        self::assertContrast(self::value($css, "body.genesis.admin-color-{$name} #footer a", 'color'), $footer, 'Genesis footer links');
+
+        // Keyboard focus: an outline in the accent, 3:1 against the page backgrounds; white in the header.
+        $focus = "{$scheme} a:focus-visible";
+        self::assertSame('2px solid ' . $accent, self::value($css, $focus, 'outline'));
+        foreach (['#fff', '#f1f1f1'] as $background) {
+            self::assertGreaterThanOrEqual(3.0, self::contrast($accent, $background), "Focus outline on {$background}");
+        }
+        self::assertSame('#fff', self::value($css, "{$scheme} #main-header a:focus-visible", 'outline-color'));
+        self::assertGreaterThanOrEqual(3.0, self::contrast('#fff', $accent), 'Focus outline in the header');
+    }
+
+    public function testWordpressPagesKeepTheWordpressTextColour(): void
+    {
+        // body.genesis used to set #ddd: WordPress notices (update nag) inherited it, 1.35:1 on white.
+        $css = self::css('platforms/wordpress/genesis/admin/css-compiled/wordpress-g-admin.css');
+        preg_match_all('/(?:^|\})\s*body\.genesis\s*\{([^{}]*)\}/', $css, $rules);
+        self::assertNotEmpty($rules[1]);
+        foreach ($rules[1] as $body) {
+            self::assertDoesNotMatchRegularExpression('/(?<![-\w])color\s*:/', $body);
         }
     }
 
@@ -207,6 +256,43 @@ final class AdminColourContrastTest extends TestCase
         [$x, $y] = [self::luminance($a), self::luminance($b)];
 
         return (max($x, $y) + 0.05) / (min($x, $y) + 0.05);
+    }
+
+    /**
+     * @return array{float, float, float} Hue (degrees), saturation and lightness (percent) of a hex colour.
+     */
+    private static function hsl(string $hex): array
+    {
+        [$r, $g, $b] = array_map(static fn ($v) => hexdec($v) / 255, str_split(ltrim($hex, '#'), 2));
+        $max = max($r, $g, $b);
+        $min = min($r, $g, $b);
+        $l = ($max + $min) / 2;
+        $h = $s = 0.0;
+        if ($max !== $min) {
+            $d = $max - $min;
+            $s = $l > 0.5 ? $d / (2 - $max - $min) : $d / ($max + $min);
+            $h = match ($max) {
+                $r => ($g - $b) / $d + ($g < $b ? 6 : 0),
+                $g => ($b - $r) / $d + 2,
+                default => ($r - $g) / $d + 4,
+            } * 60;
+        }
+
+        return [$h, $s * 100, $l * 100];
+    }
+
+    private static function hslToHex(float $h, float $s, float $l): string
+    {
+        $s /= 100;
+        $l /= 100;
+        $a = $s * min($l, 1 - $l);
+        $f = static function (int $n) use ($h, $l, $a): string {
+            $k = fmod($n + $h / 30, 12);
+
+            return sprintf('%02x', (int) round(255 * ($l - $a * max(-1, min($k - 3, 9 - $k, 1)))));
+        };
+
+        return '#' . $f(0) . $f(8) . $f(4);
     }
 
     private static function luminance(string $colour): float

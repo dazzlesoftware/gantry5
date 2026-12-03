@@ -1,0 +1,25 @@
+// Keyboard focus (WCAG 2.4.7, 1.4.11). WordPress draws focus as a box-shadow in the scheme colour (its
+// "outline: 2px solid transparent" only shows in forced-colours mode); the Genesis administration removes
+// those box-shadows (core, buttons), which left links and buttons without a visible focus. An outline in
+// the scheme accent instead: 3:1 or more against the white and #f1f1f1 backgrounds (every accent reaches
+// 4.5:1 on white), and white in the accent-coloured header.
+body.genesis {
+    @each $preset, $core-accent in $wp-admin-presets {
+        &.admin-color-#{$preset} [data-genesis-container] {
+            a, button, .button, input, select, textarea, [tabindex] {
+                &:focus-visible {
+                    outline: 2px solid $core-accent;
+                    outline-offset: 2px;
+                }
+            }
+
+            #main-header {
+                a, button, .button, input, select, [tabindex] {
+                    &:focus-visible {
+                        outline-color: $white;
+                    }
+                }
+            }
+        }
+    }
+}

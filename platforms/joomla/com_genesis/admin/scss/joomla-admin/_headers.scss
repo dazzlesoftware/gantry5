@@ -20,7 +20,7 @@ body.com_genesis {
 	    	}
 
 	    	.button-save {
-	            @include button-color(darken($core-accent, 10%), $white); // lighter than the accent, white text was below 4.5:1
+	            @include button-color(darken($core-accent, 10%), $white); // darker than the accent: white text on a lighter one was below 4.5:1
 	        }
 
 	        ul {
