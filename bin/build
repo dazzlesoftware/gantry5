@@ -52,10 +52,11 @@ if (false === $hasVersion) {
     }
     $version = $matches[1];
 
-    if (false === $isProd && is_file("{$base}/.git/HEAD")) {
-        $head = preg_replace('!^ref: (\S+)\s+$!m', '\\1', file_get_contents("{$base}/.git/HEAD"));
+    [$gitDir, $gitCommonDir] = git_dirs($base);
+    if (false === $isProd && $gitDir !== null && is_file("{$gitDir}/HEAD")) {
+        $head = preg_replace('!^ref: (\S+)\s+$!m', '\\1', file_get_contents("{$gitDir}/HEAD"));
         $branch = basename($head);
-        $commit = is_file("{$base}/.git/{$head}") ? trim(file_get_contents("{$base}/.git/{$head}")) : '';
+        $commit = git_ref($gitDir, $gitCommonDir, $head);
         $commitShort = substr($commit, 0, 9);
         if ($branch !== 'develop') {
             $branch = 'dev-' . $branch;
@@ -123,4 +124,47 @@ $escapedArgs = array_map('escapeshellarg', $argv);
 $command = $phpCommand . ' vendor/bin/phing ' . implode(' ', $escapedArgs);
 if (false === system($command, $result) || $result) {
     throw new \RuntimeException('Failed to run build script');
+}
+
+/**
+ * Git directory of the checkout and its common directory. In a linked worktree (git worktree add) .git is a
+ * file ("gitdir: <path>") and the branches are in the main repository's directory (named in "commondir").
+ *
+ * @return array{0: string|null, 1: string|null}
+ */
+function git_dirs(string $base): array
+{
+    $gitDir = "{$base}/.git";
+    if (is_file($gitDir)) {
+        if (preg_match('/^gitdir:\s*(.+?)\s*$/m', (string) file_get_contents($gitDir), $matches) !== 1) {
+            return [null, null];
+        }
+        $gitDir = preg_match('#^([a-zA-Z]:)?[\\/]#', $matches[1]) ? $matches[1] : "{$base}/{$matches[1]}";
+    }
+    if (!is_dir($gitDir)) {
+        return [null, null];
+    }
+    $commonDir = $gitDir;
+    if (is_file("{$gitDir}/commondir")) {
+        $common = trim((string) file_get_contents("{$gitDir}/commondir"));
+        $commonDir = preg_match('#^([a-zA-Z]:)?[\\/]#', $common) ? $common : "{$gitDir}/{$common}";
+    }
+
+    return [$gitDir, $commonDir];
+}
+
+/** Commit of a ref (refs/heads/...): loose ref of the worktree or the repository, else packed-refs. */
+function git_ref(string $gitDir, ?string $commonDir, string $ref): string
+{
+    foreach (array_unique([$gitDir, $commonDir ?? $gitDir]) as $dir) {
+        if (is_file("{$dir}/{$ref}")) {
+            return trim((string) file_get_contents("{$dir}/{$ref}"));
+        }
+    }
+    $packed = ($commonDir ?? $gitDir) . '/packed-refs';
+    if (is_file($packed) && preg_match('/^([0-9a-f]{40}) ' . preg_quote($ref, '/') . '$/m', (string) file_get_contents($packed), $matches) === 1) {
+        return $matches[1];
+    }
+
+    return '';
 }

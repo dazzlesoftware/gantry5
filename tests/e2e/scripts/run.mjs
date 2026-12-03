@@ -39,6 +39,23 @@ const passthrough = dashDash === -1 ? [] : argv.slice(dashDash + 1);
 // Docker / Git Bash on Windows must not rewrite container paths such as /provision/joomla.sh.
 const env = { ...process.env, MSYS_NO_PATHCONV: '1', MSYS2_ARG_CONV_EXCL: '*' };
 
+// Package suffix and theme of the packages to install (bin/build: _develop on develop, _dev-<branch> elsewhere).
+const buildSuffix = process.env.GENESIS_BUILD_SUFFIX ?? 'develop';
+const e2eTheme = process.env.GENESIS_E2E_THEME ?? 'argon';
+// Published port of each environment (compose.yaml: E2E_<PLATFORM>_PORT). A moved port without its
+// E2E_<PLATFORM>_URL would leave the tests (support/platforms.ts) on the default port: the URL follows the port.
+const defaultPorts = { joomla: 18081, wordpress: 18082, grav: 18083, grav2: 18084, phpbb: 18085 };
+const platformUrl = (name) => {
+  const key = name.toUpperCase();
+  return env[`E2E_${key}_URL`] ?? `http://127.0.0.1:${env[`E2E_${key}_PORT`] ?? defaultPorts[name]}`;
+};
+for (const name of Object.keys(defaultPorts)) {
+  env[`E2E_${name.toUpperCase()}_URL`] = platformUrl(name);
+}
+// The provisioning scripts run inside the containers: docker compose exec/run does not pass the host's
+// environment on, so the package suffix, the theme and WordPress' site URL are passed explicitly.
+const provisionEnv = ['-e', `GENESIS_BUILD_SUFFIX=${buildSuffix}`, '-e', `GENESIS_E2E_THEME=${e2eTheme}`];
+
 function run(command, args, options = {}) {
   const label = `${command} ${args.join(' ')}`;
   console.log(`\n$ ${label}`);
@@ -71,10 +88,8 @@ const packageNames = {
 };
 
 function requirePackages() {
-  const suffix = process.env.GENESIS_BUILD_SUFFIX ?? 'develop';
-  const theme = process.env.GENESIS_E2E_THEME ?? 'argon';
-  const needed = [...new Set(selected.flatMap((platform) => packageNames[platform](theme)))]
-    .map((name) => path.join(repo, 'dist', `${name}_${suffix}.zip`));
+  const needed = [...new Set(selected.flatMap((platform) => packageNames[platform](e2eTheme)))]
+    .map((name) => path.join(repo, 'dist', `${name}_${buildSuffix}.zip`));
   const missing = needed.filter((file) => !fs.existsSync(file));
   if (missing.length) {
     throw new Error(`Missing packages (run with --build, or: composer build-dev):\n  ${missing.join('\n  ')}`);
@@ -110,16 +125,16 @@ function startEnvironments() {
   // The service of each platform has the platform's name; its database starts with it (depends_on).
   run('docker', compose('up', '-d', '--build', '--wait', ...selected));
   if (selected.includes('joomla')) {
-    run('docker', compose('exec', '-T', 'joomla', 'bash', '/provision/joomla.sh'), { capture: true, log: 'provision-joomla.log' });
+    run('docker', compose('exec', '-T', ...provisionEnv, 'joomla', 'bash', '/provision/joomla.sh'), { capture: true, log: 'provision-joomla.log' });
   }
   if (selected.includes('wordpress')) {
-    run('docker', compose('run', '--rm', '-T', 'wpcli'), { capture: true, log: 'provision-wordpress.log' });
+    run('docker', compose('run', '--rm', '-T', ...provisionEnv, '-e', `WP_E2E_URL=${platformUrl('wordpress')}`, 'wpcli'), { capture: true, log: 'provision-wordpress.log' });
   }
   for (const grav of ['grav', 'grav2'].filter((platform) => selected.includes(platform))) {
-    run('docker', compose('exec', '-T', grav, 'bash', '/provision/grav.sh'), { capture: true, log: `provision-${grav}.log` });
+    run('docker', compose('exec', '-T', ...provisionEnv, grav, 'bash', '/provision/grav.sh'), { capture: true, log: `provision-${grav}.log` });
   }
   if (selected.includes('phpbb')) {
-    run('docker', compose('exec', '-T', 'phpbb', 'bash', '/provision/phpbb.sh'), { capture: true, log: 'provision-phpbb.log' });
+    run('docker', compose('exec', '-T', ...provisionEnv, 'phpbb', 'bash', '/provision/phpbb.sh'), { capture: true, log: 'provision-phpbb.log' });
   }
 }
 
@@ -160,7 +175,7 @@ try {
     startEnvironments();
   }
   if (flags.has('--only-env')) {
-    console.log('\nEnvironments are up (default ports): Joomla http://127.0.0.1:18081  WordPress http://127.0.0.1:18082  Grav http://127.0.0.1:18083  Grav 2 http://127.0.0.1:18084  phpBB http://127.0.0.1:18085');
+    console.log(`\nEnvironments are up: ${selected.map((name) => `${name} ${platformUrl(name)}`).join('  ')}`);
     console.log(`Stop them with: docker compose -f ${path.relative(process.cwd(), composeFile)} down -v`);
     process.exit(0);
   }
