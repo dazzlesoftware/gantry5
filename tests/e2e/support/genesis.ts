@@ -90,3 +90,24 @@ export async function mouseDrag(page: Page, source: Locator, target: Locator, of
   await page.mouse.move(x + 2, y + 2, { steps: 5 });
   await page.mouse.up();
 }
+
+/**
+ * Waits until the page is visually stable: no finite animation runs and the Genesis content (and its
+ * ancestors) is opaque, twice in a row 300ms apart. Genesis fades in the content it loads (fadeIn of
+ * .genesis-content, about 450ms) once the AJAX answer is inserted, which can be just after the
+ * navigation helpers return; axe measures the colours of a fade blended with what is behind it.
+ */
+export async function waitForStable(page: Page): Promise<void> {
+  const still = () =>
+    page.evaluate(() => {
+      const running = document.getAnimations().some((animation) => animation.playState === 'running' && animation.effect?.getComputedTiming().iterations !== Infinity);
+      const content = document.querySelector('[data-genesis-content]') ?? document.querySelector('#genesis-container');
+      for (let node: Element | null = content; node; node = node.parentElement) {
+        if (getComputedStyle(node).opacity !== '1') return false;
+      }
+      return !running;
+    });
+  await expect
+    .poll(async () => (await still()) && (await page.waitForTimeout(300), await still()), { message: 'animations and fade-ins finished', timeout: 15_000 })
+    .toBe(true);
+}

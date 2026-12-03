@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { adminTest, expect } from '../support/fixtures';
-import { gotoHeader, gotoNav, openGenesis, waitForIdle } from '../support/genesis';
+import { gotoHeader, gotoNav, openGenesis, waitForIdle, waitForStable } from '../support/genesis';
 import type { Platform } from '../support/platforms';
 
 /**
@@ -26,21 +26,7 @@ async function settle(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle');
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).every((link) => link.sheet !== null));
-  // Genesis fades the content it loads in (a fadeIn animation of .genesis-content, about 450ms) once the AJAX
-  // answer is inserted, which can be just after the navigation helpers return: the page is settled when no
-  // finite animation runs and the content is opaque, twice in a row 300ms apart.
-  const still = () =>
-    page.evaluate(() => {
-      const running = document.getAnimations().some((animation) => animation.playState === 'running' && animation.effect?.getComputedTiming().iterations !== Infinity);
-      const content = document.querySelector('[data-genesis-content]') ?? document.querySelector('#genesis-container');
-      for (let node: Element | null = content; node; node = node.parentElement) {
-        if (getComputedStyle(node).opacity !== '1') return false;
-      }
-      return !running;
-    });
-  await expect
-    .poll(async () => (await still()) && (await page.waitForTimeout(300), await still()), { message: 'animations and fade-ins finished', timeout: 15_000 })
-    .toBe(true);
+  await waitForStable(page);
 }
 
 interface Screen {
