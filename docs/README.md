@@ -13,6 +13,7 @@ The package ZIP files are created in the repository's `dist` directory. Do not r
 
 - [Genesis Core architecture](architecture/genesis-core.md): the Bootstrap 5 based rendering engine that replaced Nucleus, breakpoints, the Genesis layout layer and migration notes.
 - [Platform isolation and dynamic particle content](architecture/content-providers.md): how shared code stays CMS independent, the content provider system (Joomla articles, Genesis Academy/Blog/Codex, WordPress post types), particle content sources, writing content particles and registering third-party providers.
+- [Outline export and import](architecture/outline-import-export.md): the archive format, what each platform imports, and the Joomla options (menus, assignments, the validated SQL subset).
 
 ## Testing
 

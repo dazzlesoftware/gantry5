@@ -59,7 +59,7 @@ class Platform extends BasePlatform
     /** @var string */
     protected string $name = 'joomla';
     /** @var array */
-    protected array $features = ['modules' => true, 'fontawesome' => false, 'outline_export' => true, 'outline_import' => true];
+    protected array $features = ['modules' => true, 'fontawesome' => false, 'outline_export' => true, 'outline_import' => true, 'outline_import_menus' => true, 'outline_import_assignments' => true, 'outline_import_sql' => true];
     /** @var string */
     protected string $settings_key = 'return';
     /** @var array|null */
@@ -762,6 +762,15 @@ class Platform extends BasePlatform
                 return $user->authorise('core.edit.state', 'com_templates') && $user->authorise('core.edit', 'com_menu');
             case 'outline.edit':
                 return true;
+            case 'import.menus':
+                // The outline import creates menus and menu items.
+                return $user->authorise('core.create', 'com_menus') && $user->authorise('core.edit', 'com_menus');
+            case 'import.assignments':
+                // The outline import assigns menu items to the imported styles.
+                return $user->authorise('core.edit', 'com_menus') && $user->authorise('core.edit.state', 'com_templates');
+            case 'import.sql':
+                // The SQL of an archive writes to the database: only Super Users (core.admin of the site).
+                return (bool) $user->authorise('core.admin');
         }
 
         return true;

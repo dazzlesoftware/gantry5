@@ -59,6 +59,9 @@ final class ImportControllerTest extends IntegrationTestCase
         self::assertStringContainsString('accept=".zip"', $html);
         self::assertStringNotContainsString('alert-success', $html);
         self::assertStringNotContainsString('name="pages"', $html, 'The page conversion is a Grav option.');
+        foreach (['menus', 'assignments', 'sql'] as $option) {
+            self::assertStringNotContainsString("name=\"{$option}\"", $html, 'The menus, assignments and SQL are Joomla options.');
+        }
     }
 
     public function testPlatformsThatConvertPagesOfferTheOption(): void

@@ -47,7 +47,7 @@ class Import extends HtmlController
             throw new \RuntimeException('Forbidden', 403);
         }
 
-        return $this->render('@genesis-admin/pages/import/import.html.twig', $this->params);
+        return $this->render('@genesis-admin/pages/import/import.html.twig', $this->params + $this->optionParams());
     }
 
     /**
@@ -83,6 +83,8 @@ class Import extends HtmlController
             default:
                 throw new \RuntimeException('Unknown upload error', 400);
         }
+
+        $options = $this->importOptions();
 
         if (empty($upload['tmp_name']) || !is_string($upload['tmp_name'])) {
             throw new \RuntimeException('No file sent', 400);
@@ -130,6 +132,7 @@ class Import extends HtmlController
         }
         if (is_dir($folder)) Folder::delete($folder);
         $extracted = $zip->extractTo($folder);
+        $result = [];
         $zip->close();
 
         try {
@@ -137,17 +140,64 @@ class Import extends HtmlController
                 throw new \RuntimeException('Invalid export file.', 400);
             }
 
-            // Grav: "pages" converts the menus and articles of a Joomla archive to pages.
-            $importer = new Importer($folder, ['pages' => (bool) $this->request->post->get('pages')]);
-            $importer->all();
+            $importer = new Importer($folder, $options);
+            $result = $importer->all();
         } finally {
             // Also after a failed import: nothing of the archive stays in the cache.
             if (is_dir($folder)) Folder::delete($folder);
         }
 
         $this->params['success'] = true;
+        // The report of the Joomla menus, assignments and SQL.
+        $this->params['messages'] = is_array($result['messages'] ?? null) ? $result['messages'] : [];
 
-        return $this->render('@genesis-admin/pages/import/import.html.twig', $this->params);
+        return $this->render('@genesis-admin/pages/import/import.html.twig', $this->params + $this->optionParams());
+    }
+
+    /**
+     * The options of the Import page:
+     *
+     * - pages (Grav): converts the menus and articles of a Joomla archive to pages (passed on
+     *   as posted; the other importers ignore it).
+     * - menus (Joomla): imports the menus and menu items (permission import.menus).
+     * - assignments (Joomla): assigns the menu items of each outline (import.assignments).
+     * - sql (Joomla): runs the SQL of the archive (import.sql: Super Users only). Off by
+     *   default; the request carries the security token of every POST of the administration.
+     *
+     * menus, assignments and sql are ignored where the platform does not have them (platform
+     * features outline_import_menus, _assignments, _sql); one the user may not use is refused
+     * (403) before the upload is read.
+     *
+     * @return array<string, bool>
+     */
+    protected function importOptions(): array
+    {
+        $platform = $this->container['platform'];
+        $options = ['pages' => (bool) $this->request->post->get('pages')];
+        foreach (['menus' => 'import.menus', 'assignments' => 'import.assignments', 'sql' => 'import.sql'] as $option => $permission) {
+            $options[$option] = $platform->has('outline_import_' . $option) && (bool) $this->request->post->get($option);
+            if ($options[$option] && !$this->authorize($permission)) {
+                throw new \RuntimeException('Forbidden', 403);
+            }
+        }
+
+        return $options;
+    }
+
+    /**
+     * The options that the Import page offers to the user (import_options: option => true).
+     *
+     * @return array{import_options: array<string, bool>}
+     */
+    protected function optionParams(): array
+    {
+        $platform = $this->container['platform'];
+        $available = [];
+        foreach (['menus' => 'import.menus', 'assignments' => 'import.assignments', 'sql' => 'import.sql'] as $option => $permission) {
+            $available[$option] = $platform->has('outline_import_' . $option) && $this->authorize($permission);
+        }
+
+        return ['import_options' => $available];
     }
 
     /**
