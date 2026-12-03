@@ -25,3 +25,12 @@ The package installs the Genesis component, library, plugins, particle module, a
 5. Clear Joomla's cache after changing templates.
 
 Install the Genesis framework package before installing or enabling a Genesis template.
+
+## Import outlines from another site
+
+The Outlines page of Genesis has **Export** and **Import**. On Joomla every imported outline becomes a
+new template style. The Import page can also create the menus of the archive, assign the menu items
+of each outline to its new style, and (Super Users only) run the archive's `custom.sql` when every
+statement is an allowed INSERT, REPLACE or UPDATE. All three are off by default; see
+[Outline export and import](../architecture/outline-import-export.md) for what each does and what
+the SQL may contain.
