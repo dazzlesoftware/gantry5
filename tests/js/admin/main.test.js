@@ -2,8 +2,8 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { adminContainer, click, finishModalAnimations, fire, flush, formBody, mockFetch } from '../helpers.js';
 
 // platforms/common/application/main.js is the administrator entry point: it
-// wires the save button, editable titles, quick AJAX actions and the admin
-// theme toggle, and publishes window.Genesis.
+// wires the save button, editable titles and quick AJAX actions, and publishes
+// window.Genesis.
 let Genesis, flags, modal;
 
 const translations = {
@@ -312,25 +312,6 @@ describe('page wiring', () => {
         expect(document.querySelector('#self')).toBeNull();
     });
 
-    it('switches and remembers the admin colour mode', () => {
-        adminContainer(`<div data-g-admin-theme><span class="enabler" aria-checked="false"><input type="hidden" name="admin_color_mode" value="0"></span><i class="fa fa-moon"></i></div>`);
-        const input = document.querySelector('[name="admin_color_mode"]');
-        input.value = '1';
-        fire(input, 'change');
-
-        expect(document.querySelector('[data-genesis-container]').classList.contains('genesis-dark-mode')).toBe(true);
-        expect(document.body.classList.contains('genesis-dark-mode')).toBe(true);
-        expect(document.documentElement.style.colorScheme).toBe('dark');
-        expect(document.querySelector('.enabler').getAttribute('aria-checked')).toBe('true');
-        expect(document.querySelector('[data-g-admin-theme] .fa').classList.contains('fa-sun')).toBe(true);
-        expect(window.localStorage.getItem('genesis-admin-color-mode')).toBe('dark');
-
-        input.value = '0';
-        fire(input, 'change');
-        expect(document.body.classList.contains('genesis-dark-mode')).toBe(false);
-        expect(window.localStorage.getItem('genesis-admin-color-mode')).toBe('light');
-    });
-
     it('opens a generic popover built from the hidden content', () => {
         adminContainer('<a href="#" data-g-popover data-g-popover-style="extras"><span data-popover-content hidden><li>One</li></span>Menu</a>');
         const trigger = document.querySelector('[data-g-popover]');
@@ -593,14 +574,5 @@ describe('page wiring edge cases', () => {
         expect(absolute.getAttribute('href').startsWith('https://example.test/wp-admin/options.php?x=1&ret=')).toBe(true);
         expect(atob(new URL(absolute.href).searchParams.get('ret'))).toBe('?page=genesis');
         expect(plain.getAttribute('href')).toBe('/plain');
-    });
-
-    it('does not re-apply the admin theme on extras clicks when the page has no theme toggle', async () => {
-        adminContainer('<button data-g-extras>Extras</button>');
-        document.body.classList.add('genesis-dark-mode');
-        click(document.querySelector('[data-g-extras]'));
-        await flush();
-        expect(document.body.classList.contains('genesis-dark-mode')).toBe(true);
-        document.body.classList.remove('genesis-dark-mode');
     });
 });
