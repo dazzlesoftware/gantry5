@@ -55,6 +55,9 @@ export default defineConfig({
   outputDir: `./artifacts/test-results${phase}`,
   // Rendering differs between operating systems: one set of baselines per OS (win32, linux).
   snapshotPathTemplate: '{testDir}/__screenshots__/{platform}/{projectName}/{arg}{ext}',
+  // A missing baseline fails without being written (Playwright's default writes it, and the next run
+  // compares against an unreviewed image). New baselines: bin/e2e --update-baselines, then review.
+  updateSnapshots: 'none',
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: 0,
