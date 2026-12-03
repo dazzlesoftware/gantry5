@@ -6191,9 +6191,16 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
   transform: none !important;
   opacity: 1;
   visibility: visible;
+  padding: 0;
+  list-style: none;
 }
 [data-genesis-container] #g-mobilemenu-container .collapse.g-dropdown .g-sublevel {
+  margin: 0;
   padding-left: 1rem;
+  list-style: none;
+}
+[data-genesis-container] #g-mobilemenu-container .collapse.g-dropdown .dropdown-item {
+  white-space: normal;
 }
 [data-genesis-container] #g-mobilemenu-container .collapsing.g-dropdown {
   height: 0;

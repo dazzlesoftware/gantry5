@@ -192,9 +192,19 @@
         transform: none !important;
         opacity: 1;
         visibility: visible;
+        // Without .dropdown-menu (desktop only) the submenu lists are plain lists: no list markers.
+        padding: 0;
+        list-style: none;
 
         .g-sublevel {
+            margin: 0;
             padding-left: 1rem;
+            list-style: none;
+        }
+
+        // Bootstrap's .dropdown-item does not wrap: long titles were cut off by the edge of the offcanvas.
+        .dropdown-item {
+            white-space: normal;
         }
     }
 
