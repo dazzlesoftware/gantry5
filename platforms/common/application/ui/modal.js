@@ -59,6 +59,23 @@ let stored = new WeakMap(),
         afterClose: null
     };
 
+const FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex], [contenteditable="true"]';
+
+// Names the dialog after its first heading (or the `label` option): role="dialog" needs a name.
+const labelDialog = function(content, options) {
+    let heading = content.querySelector('h1, h2, h3, h4, .g-modal-title, legend');
+    let description = content.querySelector('#g-modal-describedby');
+    if (description) { content.setAttribute('aria-describedby', description.id); }
+    if (heading && heading.textContent.trim()) {
+        if (!heading.id) { heading.id = 'genesis-dialog-title-' + options.id; }
+        content.setAttribute('aria-labelledby', heading.id);
+        content.removeAttribute('aria-label');
+    } else {
+        content.removeAttribute('aria-labelledby');
+        content.setAttribute('aria-label', options.label || 'Dialog');
+    }
+};
+
 class Modal {
     constructor(options) {
         this.options = Object.assign({}, defaults, options || {});
@@ -73,6 +90,9 @@ class Modal {
             dom(window).on('keydown', function(event) {
                 if (event.keyCode === 27) {
                     return self.closeByEscape();
+                }
+                if (event.key === 'Tab') {
+                    return self.trapFocus(event);
                 }
             });
         });
@@ -131,11 +151,7 @@ class Modal {
             .addClass(options.baseClassNames.container)
             .addClass(options.className)
             .style(options.css)
-            .attribute('tabindex', '0')
-            .attribute('role', 'dialog')
-            .attribute('aria-hidden', 'true')
-            .attribute('aria-labelledby', 'g-modal-labelledby')
-            .attribute('aria-describedby', 'g-modal-describedby');
+            .attribute('aria-hidden', 'true');
 
         storage.set(elements.container, { dialog: options });
 
@@ -159,9 +175,13 @@ class Modal {
             .addClass(options.baseClassNames.content)
             .addClass(options.contentClassName)
             .style(options.contentCSS)
-            .attribute('aria-live', 'assertive')
-            .attribute('tabindex', '0')
+            .attribute('role', 'dialog')
+            .attribute('aria-modal', 'true')
+            .attribute('tabindex', '-1')
             .html(options.content);
+
+        // Focus goes back where it was when the dialog closes.
+        options.returnFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
 
         storage.set(elements.content, { dialog: options });
         elements.container.appendChild(elements.content);
@@ -200,6 +220,7 @@ class Modal {
                 }
 
                 elements.container.attribute('aria-hidden', 'false');
+                labelDialog(elements.content[0], options);
                 setTimeout(function(){ elements.content[0].focus(); }, 0);
 
                 let selects = dom('[data-selectize]');
@@ -207,15 +228,17 @@ class Modal {
             }.bind(this));
         } else {
             elements.container.attribute('aria-hidden', 'false');
+            labelDialog(elements.content[0], options);
             setTimeout(function(){ elements.content[0].focus(); }, 0);
         }
 
         // close button
         if (options.showCloseButton) {
-            elements.closeButton = zen('div')
+            elements.closeButton = zen('button')
+                .attribute('type', 'button')
                 .addClass(options.baseClassNames.close)
                 .addClass(options.closeClassName)
-                .attribute('role', 'button').attribute('aria-label', 'Close')
+                .attribute('aria-label', 'Close')
                 .style(options.closeCSS);
 
             storage.set(elements.closeButton, { dialog: options });
@@ -264,7 +287,12 @@ class Modal {
 
     getAll() {
         let options = this.options;
-        return dom("." + options.baseClassNames.container + ":not(." + options.baseClassNames.closing + ") ." + options.baseClassNames.content);
+        // Direct children only: the admin markup loaded into a dialog has .genesis-content elements too.
+        let all = dom("." + options.baseClassNames.container + ":not(." + options.baseClassNames.closing + ") > ." + options.baseClassNames.content);
+        if (!all) { return all; }
+        // Only dialogs opened through this module (they carry its options).
+        let own = all.filter(function(element) { return !!storage.get(element); });
+        return own.length ? dom(own) : null;
     }
 
     getByID(id) {
@@ -349,6 +377,9 @@ class Modal {
                 content.emit('dialogClose', options);
                 container.remove();
                 this.emit('dialogAfterClose', options);
+                if (options.returnFocus && options.returnFocus.isConnected && typeof options.returnFocus.focus === 'function') {
+                    options.returnFocus.focus();
+                }
                 if (options.afterClose) {
                     return options.afterClose(content, options);
                 }
@@ -365,6 +396,40 @@ class Modal {
             close();
         }
 
+        return true;
+    }
+
+    // Keeps Tab and Shift+Tab inside the topmost dialog (aria-modal).
+    trapFocus(event) {
+        let id = this.getLast();
+        if (id === false) { return true; }
+        let content = this.getByID(id);
+        if (!content || !content[0]) { return true; }
+        let node = content[0],
+            focusable = Array.prototype.filter.call(node.querySelectorAll(FOCUSABLE), function(element) {
+                return !element.disabled && element.getAttribute('tabindex') !== '-1' && (element.offsetWidth || element.offsetHeight || element.getClientRects().length);
+            });
+        if (!focusable.length) {
+            event.preventDefault();
+            node.focus();
+            return false;
+        }
+        let first = focusable[0], last = focusable[focusable.length - 1], active = document.activeElement;
+        if (!node.contains(active)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+            return false;
+        }
+        if (event.shiftKey && (active === first || active === node)) {
+            event.preventDefault();
+            last.focus();
+            return false;
+        }
+        if (!event.shiftKey && active === last) {
+            event.preventDefault();
+            first.focus();
+            return false;
+        }
         return true;
     }
 

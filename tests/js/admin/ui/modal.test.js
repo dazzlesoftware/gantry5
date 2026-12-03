@@ -24,7 +24,12 @@ describe('ui/modal', () => {
         const dialog = document.querySelector('[data-genesis-container] > .genesis-dialog');
         expect(dialog).not.toBeNull();
         expect(dialog.classList.contains('genesis-dialog-theme-default')).toBe(true);
-        expect(dialog.getAttribute('role')).toBe('dialog');
+        // The dialog is the content box (it receives the focus); the container wraps it and the overlay.
+        expect(dialog.hasAttribute('role')).toBe(false);
+        expect(content[0].getAttribute('role')).toBe('dialog');
+        expect(content[0].getAttribute('aria-modal')).toBe('true');
+        expect(content[0].getAttribute('aria-label')).toBe('Dialog');
+        expect(content[0].querySelector('.genesis-dialog-close').tagName).toBe('BUTTON');
         expect(dialog.getAttribute('aria-hidden')).toBe('false');
         expect(dialog.querySelector('.genesis-overlay')).not.toBeNull();
         expect(content[0].querySelector('p.hello').textContent).toBe('Hello');
@@ -330,5 +335,71 @@ describe('ui/modal without CSS animations', () => {
         expect(dialogs()).toHaveLength(0);
         expect(beforeClose).toHaveBeenCalledTimes(1);
         expect(afterClose).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('ui/modal: dialog semantics and focus', () => {
+    beforeEach(() => {
+        modal.closeAll();
+        finishModalAnimations();
+        adminContainer();
+    });
+
+    it('is named after its first heading and described by #g-modal-describedby', () => {
+        const content = modal.open({ content: '<h4 id="g-modal-labelledby">Delete outline</h4><p id="g-modal-describedby">Sure?</p>' });
+        expect(content[0].getAttribute('aria-labelledby')).toBe('g-modal-labelledby');
+        expect(content[0].getAttribute('aria-describedby')).toBe('g-modal-describedby');
+        expect(content[0].hasAttribute('aria-label')).toBe(false);
+    });
+
+    it('gives a heading without an id a unique id; the label option names dialogs without a heading', () => {
+        const first = modal.open({ content: '<h3>Particle settings</h3>' });
+        const heading = first[0].querySelector('h3');
+        expect(heading.id).toMatch(/^genesis-dialog-title-\d+$/);
+        expect(first[0].getAttribute('aria-labelledby')).toBe(heading.id);
+        const second = modal.open({ content: '<p>Loading</p>', label: 'Settings' });
+        expect(second[0].getAttribute('aria-label')).toBe('Settings');
+    });
+
+    it('keeps Tab and Shift+Tab inside the topmost dialog', () => {
+        const outside = document.createElement('button');
+        document.body.appendChild(outside);
+        const content = modal.open({ content: '<h4>Title</h4><input id="first-field"><button id="apply">Apply</button>' });
+        // jsdom has no layout: make the controls count as visible.
+        for (const element of content[0].querySelectorAll('input, button')) {
+            Object.defineProperty(element, 'offsetWidth', { configurable: true, value: 10 });
+        }
+        const tab = (shiftKey = false) => {
+            const event = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true });
+            document.activeElement.dispatchEvent(event);
+            return event;
+        };
+        const close = content[0].querySelector('.genesis-dialog-close');
+
+        outside.focus();
+        expect(tab().defaultPrevented).toBe(true);
+        expect(document.activeElement.id).toBe('first-field');
+
+        close.focus(); // the close button is the last control
+        expect(tab().defaultPrevented).toBe(true);
+        expect(document.activeElement.id).toBe('first-field');
+
+        expect(tab(true).defaultPrevented).toBe(true);
+        expect(document.activeElement).toBe(close);
+
+        content[0].querySelector('#apply').focus();
+        expect(tab().defaultPrevented).toBe(false); // the browser moves to the next control
+        outside.remove();
+    });
+
+    it('returns the focus to the element that opened it', () => {
+        const opener = document.createElement('button');
+        document.body.appendChild(opener);
+        opener.focus();
+        modal.open({ content: '<h4>Title</h4>' });
+        modal.close();
+        finishModalAnimations();
+        expect(document.activeElement).toBe(opener);
+        opener.remove();
     });
 });

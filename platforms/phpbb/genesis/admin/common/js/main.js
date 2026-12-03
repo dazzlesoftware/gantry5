@@ -3401,6 +3401,24 @@
     afterOpen: null,
     afterClose: null
   };
+  var FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex], [contenteditable="true"]';
+  var labelDialog = function(content, options) {
+    let heading = content.querySelector("h1, h2, h3, h4, .g-modal-title, legend");
+    let description = content.querySelector("#g-modal-describedby");
+    if (description) {
+      content.setAttribute("aria-describedby", description.id);
+    }
+    if (heading && heading.textContent.trim()) {
+      if (!heading.id) {
+        heading.id = "genesis-dialog-title-" + options.id;
+      }
+      content.setAttribute("aria-labelledby", heading.id);
+      content.removeAttribute("aria-label");
+    } else {
+      content.removeAttribute("aria-labelledby");
+      content.setAttribute("aria-label", options.label || "Dialog");
+    }
+  };
   var Modal = class {
     constructor(options) {
       this.options = Object.assign({}, defaults2, options || {});
@@ -3414,6 +3432,9 @@
         dom5(window).on("keydown", function(event) {
           if (event.keyCode === 27) {
             return self2.closeByEscape();
+          }
+          if (event.key === "Tab") {
+            return self2.trapFocus(event);
           }
         });
       });
@@ -3456,7 +3477,7 @@
       options = Object.assign({}, this.options, options || {});
       options.id = this.globalID++;
       let elements = {};
-      elements.container = zen2("div").addClass(options.baseClassNames.container).addClass(options.className).style(options.css).attribute("tabindex", "0").attribute("role", "dialog").attribute("aria-hidden", "true").attribute("aria-labelledby", "g-modal-labelledby").attribute("aria-describedby", "g-modal-describedby");
+      elements.container = zen2("div").addClass(options.baseClassNames.container).addClass(options.className).style(options.css).attribute("aria-hidden", "true");
       storage.set(elements.container, { dialog: options });
       elements.overlay = zen2("div").addClass(options.baseClassNames.overlay).addClass(options.overlayClassName).style(options.overlayCSS);
       storage.set(elements.overlay, { dialog: options });
@@ -3465,7 +3486,8 @@
         elements.overlay.on("click", this._overlayClick.bind(this, elements.overlay[0]));
       }
       elements.container.appendChild(elements.overlay);
-      elements.content = zen2("div").addClass(options.baseClassNames.content).addClass(options.contentClassName).style(options.contentCSS).attribute("aria-live", "assertive").attribute("tabindex", "0").html(options.content);
+      elements.content = zen2("div").addClass(options.baseClassNames.content).addClass(options.contentClassName).style(options.contentCSS).attribute("role", "dialog").attribute("aria-modal", "true").attribute("tabindex", "-1").html(options.content);
+      options.returnFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
       storage.set(elements.content, { dialog: options });
       elements.container.appendChild(elements.content);
       if (options.overlayClickToClose) {
@@ -3498,6 +3520,7 @@
             options.remoteLoaded(response, options);
           }
           elements.container.attribute("aria-hidden", "false");
+          labelDialog(elements.content[0], options);
           setTimeout(function() {
             elements.content[0].focus();
           }, 0);
@@ -3508,12 +3531,13 @@
         }).bind(this));
       } else {
         elements.container.attribute("aria-hidden", "false");
+        labelDialog(elements.content[0], options);
         setTimeout(function() {
           elements.content[0].focus();
         }, 0);
       }
       if (options.showCloseButton) {
-        elements.closeButton = zen2("div").addClass(options.baseClassNames.close).addClass(options.closeClassName).attribute("role", "button").attribute("aria-label", "Close").style(options.closeCSS);
+        elements.closeButton = zen2("button").attribute("type", "button").addClass(options.baseClassNames.close).addClass(options.closeClassName).attribute("aria-label", "Close").style(options.closeCSS);
         storage.set(elements.closeButton, { dialog: options });
         elements.content.appendChild(elements.closeButton);
       }
@@ -3548,7 +3572,14 @@
     }
     getAll() {
       let options = this.options;
-      return dom5("." + options.baseClassNames.container + ":not(." + options.baseClassNames.closing + ") ." + options.baseClassNames.content);
+      let all = dom5("." + options.baseClassNames.container + ":not(." + options.baseClassNames.closing + ") > ." + options.baseClassNames.content);
+      if (!all) {
+        return all;
+      }
+      let own = all.filter(function(element) {
+        return !!storage.get(element);
+      });
+      return own.length ? dom5(own) : null;
     }
     getByID(id) {
       let all = this.getAll();
@@ -3616,6 +3647,9 @@
         content.emit("dialogClose", options);
         container.remove();
         this.emit("dialogAfterClose", options);
+        if (options.returnFocus && options.returnFocus.isConnected && typeof options.returnFocus.focus === "function") {
+          options.returnFocus.focus();
+        }
         if (options.afterClose) {
           return options.afterClose(content, options);
         }
@@ -3628,6 +3662,42 @@
       } else {
         beforeClose();
         close();
+      }
+      return true;
+    }
+    // Keeps Tab and Shift+Tab inside the topmost dialog (aria-modal).
+    trapFocus(event) {
+      let id = this.getLast();
+      if (id === false) {
+        return true;
+      }
+      let content = this.getByID(id);
+      if (!content || !content[0]) {
+        return true;
+      }
+      let node = content[0], focusable = Array.prototype.filter.call(node.querySelectorAll(FOCUSABLE), function(element) {
+        return !element.disabled && element.getAttribute("tabindex") !== "-1" && (element.offsetWidth || element.offsetHeight || element.getClientRects().length);
+      });
+      if (!focusable.length) {
+        event.preventDefault();
+        node.focus();
+        return false;
+      }
+      let first = focusable[0], last3 = focusable[focusable.length - 1], active = document.activeElement;
+      if (!node.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last3 : first).focus();
+        return false;
+      }
+      if (event.shiftKey && (active === first || active === node)) {
+        event.preventDefault();
+        last3.focus();
+        return false;
+      }
+      if (!event.shiftKey && active === last3) {
+        event.preventDefault();
+        first.focus();
+        return false;
       }
       return true;
     }

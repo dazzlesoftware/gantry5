@@ -18100,11 +18100,22 @@ html.genesis-dialog-open {
   color: inherit;
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-close {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  width: 36px;
+  height: 36px;
   border-radius: 5px;
   position: absolute;
   top: 0;
   right: 0;
   cursor: pointer;
+}
+[data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-close:before {
   border-radius: 3px;
@@ -18118,11 +18129,11 @@ html.genesis-dialog-open {
   text-align: center;
   top: 3px;
   right: 3px;
-  color: #bbbbbb;
+  color: #767676;
   background: transparent;
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-close:hover:before, [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .genesis-close:active:before {
-  color: #777777;
+  color: #4d4d4d;
   background: #e0e0e0;
 }
 [data-genesis-container] .genesis-dialog.genesis-dialog-theme-default .g-menuitem-path {

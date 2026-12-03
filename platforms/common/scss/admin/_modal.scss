@@ -82,11 +82,23 @@ html.genesis-dialog-open {
             }
         }
         .genesis-close {
+            // A <button>: no native button chrome; the cross is drawn by :before.
+            appearance: none;
+            border: 0;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            width: 36px;
+            height: 36px;
             border-radius: 5px;
             position: absolute;
             top: 0;
             right: 0;
             cursor: pointer;
+            &:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: -2px;
+            }
             &:before {
                 border-radius: 3px;
                 position: absolute;
@@ -99,11 +111,12 @@ html.genesis-dialog-open {
                 text-align: center;
                 top: 3px;
                 right: 3px;
-                color: #bbbbbb;
+                // 4.5:1 on the white dialog (#bbb was 1.9:1).
+                color: #767676;
                 background: transparent;
             }
             &:hover:before, &:active:before {
-                color: #777777;
+                color: #4d4d4d;
                 background: #e0e0e0;
             }
         }
