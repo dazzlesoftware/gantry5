@@ -15,6 +15,7 @@ use Genesis\Component\Config\BlueprintForm;
 use Genesis\Component\Config\ConfigFileFinder;
 use Genesis\Component\File\CompiledYamlFile;
 use Genesis\Framework\Genesis;
+use Genesis\Framework\ParticleStyles;
 use Genesis\Framework\Platform;
 use Genesis\Framework\Theme as SiteTheme;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
@@ -198,7 +199,31 @@ class Particles
      */
     public function getBlueprintForm(string $id): BlueprintForm
     {
-        return BlueprintForm::instance($id, 'genesis-blueprints://particles');
+        $blueprint = BlueprintForm::instance($id, 'genesis-blueprints://particles');
+
+        // The Style Source field has nothing to inherit when the active theme has no Particle
+        // Styles for this particle: it is not shown (it stays in the blueprint, so stored values
+        // remain valid).
+        $sourceFields = array_intersect(ParticleStyles::SOURCE_FIELDS, array_keys($blueprint->fields()));
+        if ($sourceFields && !$this->particleStyles()?->has($id)) {
+            foreach ($sourceFields as $field) {
+                $blueprint->set("form/fields/{$field}/skip", true, '/');
+            }
+        }
+
+        return $blueprint;
+    }
+
+    /**
+     * The Particle Styles of the current outline (null before an outline is selected).
+     */
+    protected function particleStyles(): ?ParticleStyles
+    {
+        try {
+            return ParticleStyles::forConfig($this->container['config']);
+        } catch (\LogicException) {
+            return null;
+        }
     }
 
     /**

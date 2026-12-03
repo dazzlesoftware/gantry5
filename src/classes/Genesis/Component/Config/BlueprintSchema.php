@@ -91,6 +91,34 @@ class BlueprintSchema extends BlueprintSchemaBase
     }
 
     /**
+     * Names of the fields directly below a path (e.g. "particles.button": the fields of the
+     * Button particle). Empty when nothing is defined there.
+     *
+     * @param string $name dot separated path
+     * @return string[]
+     */
+    public function getFieldNames(string $name): array
+    {
+        $nested = $this->nested;
+        foreach (explode('.', $name) as $part) {
+            if (!isset($nested[$part]) || !\is_array($nested[$part])) {
+                return [];
+            }
+            $nested = $nested[$part];
+        }
+
+        $names = [];
+        foreach (array_keys($nested) as $key) {
+            $key = (string) $key;
+            if ($key !== '' && $key !== '*') {
+                $names[] = $key;
+            }
+        }
+
+        return $names;
+    }
+
+    /**
      * Embed an array to the blueprint.
      *
      * @param string $name
