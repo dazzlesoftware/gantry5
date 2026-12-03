@@ -160,8 +160,29 @@ visual baselines per operating system.
 New visual baselines (72 Linux, 18 Windows Grav 2) are on `review/visual-baselines` for review;
 they are not on develop.
 
+## Fourth round (2026-12-02/03)
+
+Done: the open items of `KNOWN_ISSUES.md`: admin accessibility (ARIA tabs, named links, contrast
+on every admin page and WordPress colour scheme), legacy "Content Source: Joomla" particles shown
+as content sources, Kovana menus per instance, server-side validation of whole layout and menu
+saves, Joomla outline import and Grav Joomla-to-pages conversion, phpBB e2e environment
+(127.0.0.1:18085), context escaping of admin templates. Found and fixed on the way: Joomla outline
+export (HTTP 500 on Joomla 6), phpBB uploads (`$_FILES` disabled), PHP 8.5 `import@` blueprints,
+Joomla override checkboxes and dark mode, the WordPress deploy script deleting `custom`, Grav
+title contrast; the e2e accessibility scan ran during the admin fade-in; Playwright wrote missing
+visual baselines.
+
+| Run | Result |
+| --- | --- |
+| `php bin/test` (PHP 8.3/8.4/8.5), started before the 2026-12-03 fixes | 15/15 PASS: php83 138 (2 skipped), php84 5, php85 7, integration 2849 (16 skipped), themes 4473 tests in 49 themes |
+| After the fixes (PHP 8.5, filtered) | Joomla 18, admin/header/platform 1214, import/upload/request 259, WordPress/phpBB 47: all pass; `RequestOverridesTest` added |
+| `vendor/bin/phpstan analyse` (level 2) | no errors (2026-12-03) |
+| `npx vitest run` (before the 2026-12-03 changes; admin JS unchanged since) | 98 files, 1448 tests |
+| `bin/e2e`, all 5 platforms x 3 browsers x 3 viewports, run 1 | 605 passed, 25 failed: phpBB import (fixed), Joomla admin a11y (scan timing, fixed), 18 phpBB visual (no reviewed baselines), 1 Grav 2 WebKit flake |
+| `bin/e2e`, run 2 (rebuilt packages) | 627 passed, 3 failed: Grav 1.7 admin title contrast (fixed; grav + grav2 admin a11y 12/12 after the fix). The phpBB visual tests compared against images run 1 had written: not a valid result (moved out, `updateSnapshots: 'none'`) |
+
 ## Next task
 
-Review and merge `review/visual-baselines`. Remaining items are in `KNOWN_ISSUES.md` (admin colour
-contrast and accessible-name entries of the a11y baseline, modal tab ARIA, Kovana menus opening
-together, legacy Joomla-source particles to re-save, phpBB without an e2e environment).
+Review `review/visual-baselines` and `review/phpbb-baselines` (the phpBB visual tests fail until
+then). Decide on the Particle Styles of the other themes (`KNOWN_ISSUES.md`). Remaining items are
+in `KNOWN_ISSUES.md`.

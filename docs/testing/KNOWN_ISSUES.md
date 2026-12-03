@@ -13,6 +13,15 @@ settings, which `legacy()` maps when the page is rendered; `Layout::save` does n
 Category filter buttons and the Pelagia Category List show the categories of the displayed items.
 `BlueprintFieldTypesTest` fails for any shared blueprint with a platform field type.
 
+## Particle Styles exist in Argon only
+
+`bin/builder/generate-particle-styles.ps1` (commit eb31e5321, 2026-08-26) gave the 51 core particles
+a "Style Source" field (Inherit from Particle Styles / Override in This Particle) and wrote the
+matching `styles/particle-*.yaml` sections (Styles page, "Particle Styles") into Argon only. In the
+other 47 themes the field is shown but inherits nothing, so the particle's own values are always
+used. Open: generate the sections for every theme or hide the field where they are missing
+(decision pending).
+
 ## Test environments
 
 - Joomla, WordPress, Grav 1.7, Grav 2.2 (with Admin2) and phpBB 3.3 run in Docker for the
@@ -80,12 +89,12 @@ up every instance, and Kovana's menus open and close independently. Guard:
 
 - Joomla's REST endpoint `POST /api/index.php/v1/menus/site/items` returns 500 even with the Genesis
   plugin disabled (Joomla issue; provisioning uses the Menu table).
-- Accessibility baseline (`tests/e2e/support/a11y-baseline.ts`): the frontend entries and the Joomla
-  admin entries are fixed (`AdminColourContrastTest`, `AdminAccessibilityMarkupTest`). A local axe
-  scan of the layout manager and the Styles, Particle Defaults, Page, Assignments, Outlines, Menu
-  and About pages finds no violations for Joomla, WordPress (all admin colour schemes), Grav and
-  phpBB. Not covered: modal contents, the dark modes, and the layout-manager block icons (not
-  keyboard focusable).
+- Accessibility baseline (`tests/e2e/support/a11y-baseline.ts`): no admin entries are left. The
+  e2e scan of the layout manager passes on Joomla, WordPress, Grav 1.7, Grav 2 and phpBB
+  (2026-12-03; the scan waits for the admin fade-in). A local axe scan of the Styles, Particle
+  Defaults, Page, Assignments, Outlines, Menu and About pages finds no violations either. Not
+  covered: modal contents, the dark modes (Joomla's follows Atum; Grav keeps its switch), and the
+  layout-manager block icons (not keyboard focusable).
 - phpBB (Argon): the prosilver navbar markup kept by Argon's phpBB templates (menubar roles, list
   items, the Quick links toggle whose text is hidden at narrow widths) fails axe rules; it is
   baselined with its exact nodes.
@@ -95,7 +104,11 @@ up every instance, and Kovana's menus open and close independently. Guard:
 Baselines are kept per operating system (`tests/e2e/specs/__screenshots__/win32`, `.../linux`);
 `bin/e2e-linux-baselines` makes the Linux ones (CI) on Windows/macOS. New baselines are reviewed
 before they are committed: the Linux baselines and the phpBB baselines wait on the
-`review/visual-baselines` and `review/phpbb-baselines` branches.
+`review/visual-baselines` and `review/phpbb-baselines` branches. Until then the 18 phpBB visual
+tests fail ("snapshot doesn't exist"): a test run never writes a missing baseline
+(`updateSnapshots: 'none'`; `bin/e2e --update-baselines` does). The admin colour changes of
+2026-12-03 (checkboxes, badge) are not in any admin visual baseline (the visual tests cover the
+frontend).
 
 ## Escaping by context in theme templates
 
