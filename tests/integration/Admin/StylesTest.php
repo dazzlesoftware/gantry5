@@ -37,7 +37,8 @@ final class StylesTest extends IntegrationTestCase
 
         $groups = (new Styles($this->genesis))->group();
 
-        self::assertSame(['section', 'core', 'block'], array_keys($groups), 'The theme order, then the other types by name.');
+        // "particle": the Particle Styles sections of the engine (genesis-core/blueprints/styles).
+        self::assertSame(['section', 'core', 'block', 'particle'], array_keys($groups), 'The theme order, then the other types by name.');
         self::assertSame(['menu', 'footer'], array_keys($groups['section']), 'The theme order, then by name.');
         self::assertSame(['base', 'accent'], array_keys($groups['core']));
         self::assertSame(['extra'], array_keys($groups['block']), 'Blocks without a type.');
@@ -50,7 +51,7 @@ final class StylesTest extends IntegrationTestCase
 
         $groups = (new Styles($this->genesis))->group();
 
-        self::assertSame(['block', 'core', 'section'], array_keys($groups));
+        self::assertSame(['block', 'core', 'particle', 'section'], array_keys($groups));
         // Without an order for the type, the blocks stay in the order they were found.
         self::assertEqualsCanonicalizing(['accent', 'base'], array_keys($groups['core']));
     }
@@ -66,7 +67,9 @@ final class StylesTest extends IntegrationTestCase
 
         // After: from the loaded blocks.
         $all = $styles->all();
-        self::assertCount(5, $all);
+        $theme = array_filter($all, static fn (array $block): bool => ($block['type'] ?? null) !== 'particle');
+        self::assertCount(5, $theme, 'The blocks of the theme.');
+        self::assertCount(5 + 52, $all, 'With the 52 Particle Styles sections of the engine.');
         self::assertSame($all['menu'], $styles->get('menu'));
 
         $this->expectExceptionCode(404);

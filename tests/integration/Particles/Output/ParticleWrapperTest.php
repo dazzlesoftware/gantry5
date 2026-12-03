@@ -91,9 +91,21 @@ final class ParticleWrapperTest extends ParticleOutputTestCase
     {
         $this->siteFile('theme/config/default/styles.yaml', Yaml::dump(['particle-heading' => ['color' => '#ff0000', 'fontsize' => 40]]));
 
-        $inherit = $this->content(['type' => 'particle', 'subtype' => 'heading', 'id' => 'h', 'attributes' => ['color' => '#00ff00']]);
+        $default = $this->content(['type' => 'particle', 'subtype' => 'heading', 'id' => 'h', 'attributes' => []]);
+        $style = $default->attr('//div[contains(@class, "g-heading-wrap")]', 'style');
+        self::assertStringContainsString('--gheading-color:#ff0000;', $style, 'Particle Styles of the outline replace the particle defaults.');
+        self::assertStringContainsString('--gheading-size:40px;', $style);
+
+        // Style Source not stored on the particle (particles saved before the field existed):
+        // the values stored on it stay, the Particle Styles fill the rest.
+        $legacy = $this->content(['type' => 'particle', 'subtype' => 'heading', 'id' => 'h', 'attributes' => ['color' => '#00ff00']]);
+        $style = $legacy->attr('//div[contains(@class, "g-heading-wrap")]', 'style');
+        self::assertStringContainsString('--gheading-color:#00ff00;', $style, 'A value set on the particle is kept.');
+        self::assertStringContainsString('--gheading-size:40px;', $style);
+
+        $inherit = $this->content(['type' => 'particle', 'subtype' => 'heading', 'id' => 'h', 'attributes' => ['color' => '#00ff00', 'stylesource' => 'inherit']]);
         $style = $inherit->attr('//div[contains(@class, "g-heading-wrap")]', 'style');
-        self::assertStringContainsString('--gheading-color:#ff0000;', $style, 'Particle Styles of the outline win over the instance unless overridden.');
+        self::assertStringContainsString('--gheading-color:#ff0000;', $style, 'Inherit from Particle Styles chosen on the particle: the outline wins over the instance.');
         self::assertStringContainsString('--gheading-size:40px;', $style);
 
         $override = $this->content(['type' => 'particle', 'subtype' => 'heading', 'id' => 'h', 'attributes' => ['color' => '#00ff00', 'stylesource' => 'override']]);
