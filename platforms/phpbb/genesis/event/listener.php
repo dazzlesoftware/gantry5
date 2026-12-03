@@ -55,16 +55,56 @@ class listener implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
+            'core.user_setup' => 'onUserSetup',
+            'core.user_setup_after' => 'onUserSetupAfter',
             'core.page_header' => 'onPageHeader',
             'core.page_footer_after' => 'onPageFooterAfter',
         ];
     }
 
     /**
-     * Fires early in the request, well before phpBB compiles any Twig template. Registering
-     * Genesis's Twig extension here (via getTheme()->renderer()) is required -- Twig locks its
-     * extension set the first time it renders anything, and phpBB's own header/body/footer
-     * render happens before core.page_footer_after, so registering there is too late.
+     * Loads the language strings of the Genesis styles' board templates (language/<lang>/genesis_frontend.php).
+     *
+     * @param data $event
+     * @return void
+     */
+    public function onUserSetup(data $event): void
+    {
+        $langSetExt = $event['lang_set_ext'];
+        $langSetExt[] = ['ext_name' => 'dazzlesoftware/genesis', 'lang_set' => 'genesis_frontend'];
+        $event['lang_set_ext'] = $langSetExt;
+    }
+
+    /**
+     * Registers Genesis' Twig extension on phpBB's (shared) Twig environment (via getTheme()->renderer()) as soon
+     * as the user's style is known, before phpBB renders any template: Twig locks its extension set the first
+     * time it renders anything. Some pages render templates before page_header() -- the custom profile fields of
+     * UCP > Profile > Edit profile (profilefields/*.html, assign_display()) -- and failed with "Unable to register
+     * extension ... as extensions have already been initialized" when this ran on core.page_header only.
+     *
+     * Not in the ACP (its own style, and the Genesis module boots the administered theme) nor for AJAX requests
+     * (their responses are not Genesis pages).
+     *
+     * @return void
+     */
+    public function onUserSetupAfter(): void
+    {
+        if (\defined('ADMIN_START') || \defined('IN_ADMIN')) {
+            return;
+        }
+
+        /** @var \phpbb\request\request_interface $request */
+        $request = $this->container->get('request');
+        if ($request->is_ajax()) {
+            return;
+        }
+
+        $this->getTheme()?->renderer();
+    }
+
+    /**
+     * The same as onUserSetupAfter() for pages that did not set up the user's style before page_header()
+     * (renderer() runs once per request).
      *
      * @return void
      */

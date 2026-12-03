@@ -1,375 +1,635 @@
-body #g-navigation .container > .row:not(:has(.g-system-messages)) {
-  display: flex;
-  align-items: center;
-  min-height: 6.25rem;
+:where(#phpbb) dt {
+  font-weight: normal;
 }
 
-body #page-body {
-  font-family: Raleway", "Helvetica", "Tahoma", "Geneva", "Arial", "Apple Color Emoji", "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-  color: #424753;
-}
-body #page-body h1, body #page-body h2, body #page-body h3, body #page-body h4, body #page-body h5, body #page-body h6,
-body #page-body .forumtitle, body #page-body .topictitle, body #page-body .panel h2, body #page-body .panel h3 {
-  font-family: Lato", "Helvetica", "Tahoma", "Geneva", "Arial", "Apple Color Emoji", "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-  font-weight: 600;
-}
-body #page-body a {
-  color: #4db2b3;
-  transition: color 0.2s;
-}
-body #page-body a:hover {
-  color: #424753;
-}
-body #page-body .forumtitle a, body #page-body .topictitle a {
-  color: #424753;
-}
-body #page-body .forumtitle a:hover, body #page-body .topictitle a:hover {
-  color: #4db2b3;
-}
-body #page-body .postlink {
-  color: #4db2b3;
-  border-bottom-color: #4db2b3;
-}
-body #page-body .postlink:hover {
-  background: #eceff3;
-  color: #424753;
+:where(#phpbb) dd {
+  margin-bottom: 0;
 }
 
-body .headerbar {
-  background: #312f38;
-  background-image: none;
-  color: #ffffff;
-  border: none;
-}
-body .navbar {
-  background: #eceff3;
-  background-image: none;
-  border: none;
-  box-shadow: none;
-}
-body ul.navlinks {
-  border-top-color: transparent;
-}
-body .search-header {
-  box-shadow: none;
-}
-body .search-box .inputbox {
-  border-color: #e0e0e5;
-}
-body .search-box .inputbox:hover, body .search-box .inputbox:focus {
-  border-color: #4db2b3;
+:where(#phpbb) label {
+  display: inline;
 }
 
-body #page-body .forabg, body #page-body .forumbg, body #page-body .panel {
-  background: #ffffff;
-  border: 1px solid #e0e0e5;
-  border-radius: 0.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-}
-body #page-body .forabg, body #page-body .forumbg {
-  border: none;
-  box-shadow: none;
-  background: transparent;
-  background-image: none;
-}
-body #page-body .forabg > div, body #page-body .forumbg > div {
-  border: 1px solid #e0e0e5;
-  border-radius: 0.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  overflow: hidden;
-  background: #ffffff;
-}
-body #page-body .forabg .header, body #page-body .forumbg .header {
-  background: #312f38;
-  background-image: none;
-  color: #ffffff;
-  border: none;
-}
-body #page-body .forabg .header a, body #page-body .forabg .header li, body #page-body .forabg .header .responsive-show, body #page-body .forumbg .header a, body #page-body .forumbg .header li, body #page-body .forumbg .header .responsive-show {
-  color: #ffffff;
-}
-body #page-body .forabg .header a:hover, body #page-body .forumbg .header a:hover {
-  color: #4db2b3;
-}
-body #page-body ul.forums {
-  background: transparent;
-  background-image: none;
-}
-body #page-body .row {
-  background: transparent;
-  border-top-color: transparent;
-  border-bottom: 1px solid #e0e0e5;
-  transition: background 0.15s;
-}
-body #page-body .row:last-child {
-  border-bottom: none;
-}
-body #page-body .row:hover {
-  background: #eceff3;
-}
-body #page-body .row:hover dd {
-  border-left-color: #e0e0e5;
-}
-body #page-body ul.topiclist li {
-  color: #424753;
-}
-body #page-body ul.topiclist dd {
-  border-left-color: #e0e0e5;
-}
-body #page-body dd, body #page-body dt {
-  border-color: #e0e0e5;
-}
-body #page-body .jumpbox-cat-link {
-  background: #312f38;
-  border-top-color: #312f38;
-  color: #ffffff;
-}
-body #page-body .jumpbox-cat-link:hover {
-  background: #4db2b3;
-  border-top-color: #4db2b3;
-}
-body #page-body .jumpbox-forum-link {
-  background: #eceff3;
-}
-body #page-body .jumpbox-forum-link:hover {
-  background: rgba(77, 178, 179, 0.15);
-}
-body #page-body .jumpbox-sub-link {
-  background: #eceff3;
-}
-body #page-body .jumpbox-sub-link:hover {
-  background: rgba(77, 178, 179, 0.15);
-}
-body #page-body .tabs .tab > a {
-  background: #eceff3;
-  color: #424753;
-}
-body #page-body .tabs .tab > a:hover {
-  background: #dce2e9;
-  color: #4db2b3;
-}
-body #page-body .tabs .activetab > a,
-body #page-body .tabs .activetab > a:hover {
-  background: #ffffff;
-  background-image: none;
-  border-color: #e0e0e5;
-  box-shadow: none;
-  color: #424753;
-}
-body #page-body .minitabs .tab > a {
-  background: #eceff3;
-}
-body #page-body .minitabs .activetab > a,
-body #page-body .minitabs .activetab > a:hover {
-  background: #ffffff;
-  color: #424753;
-}
-body #page-body .navigation a {
-  background: #eceff3;
-  color: #424753;
-}
-body #page-body .navigation a:hover {
-  background: #dce2e9;
-  color: #4db2b3;
-}
-body #page-body .navigation .active-subsection a {
-  background: #ffffff;
-  color: #4db2b3;
-}
-body #page-body .navigation .active-subsection a:hover {
-  color: #4db2b3;
+:where(#phpbb) legend {
+  float: none;
+  width: auto;
+  margin-bottom: 0;
+  font-size: inherit;
+  line-height: normal;
 }
 
-body #page-body a.button1, body #page-body input.button1,
-body #page-body a.button2, body #page-body input.button2,
-body #page-body input.button3,
-body #page-body input[type=submit], body #page-body input[type=button], body #page-body input[type=reset] {
-  display: inline-block;
-  font-family: Lato", "Helvetica", "Tahoma", "Geneva", "Arial", "Apple Color Emoji", "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-  font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.05rem;
-  text-transform: uppercase;
-  background: #347a7a;
-  background-image: none;
-  color: #ffffff;
-  border: 1px solid transparent;
-  border-radius: 2.5rem;
-  padding: 0.6rem 1.75rem;
-  text-shadow: none;
-  transition: background 0.2s;
-}
-body #page-body a.button1:hover, body #page-body a.button1:focus, body #page-body a.button1:active, body #page-body input.button1:hover, body #page-body input.button1:focus, body #page-body input.button1:active,
-body #page-body a.button2:hover,
-body #page-body a.button2:focus,
-body #page-body a.button2:active, body #page-body input.button2:hover, body #page-body input.button2:focus, body #page-body input.button2:active,
-body #page-body input.button3:hover,
-body #page-body input.button3:focus,
-body #page-body input.button3:active,
-body #page-body input[type=submit]:hover,
-body #page-body input[type=submit]:focus,
-body #page-body input[type=submit]:active, body #page-body input[type=button]:hover, body #page-body input[type=button]:focus, body #page-body input[type=button]:active, body #page-body input[type=reset]:hover, body #page-body input[type=reset]:focus, body #page-body input[type=reset]:active {
-  background: #285d5e;
-  background-image: none;
-  border-color: transparent;
-  color: #ffffff;
-}
-body #page-body a.button2, body #page-body input.button2 {
-  background: #8f4dae;
-}
-body #page-body a.button2:hover, body #page-body a.button2:focus, body #page-body a.button2:active, body #page-body input.button2:hover, body #page-body input.button2:focus, body #page-body input.button2:active {
-  background: #723d8b;
-}
-body #page-body .button, body #page-body .button-secondary {
-  background: transparent;
-  background-image: none;
-  border-color: #e0e0e5;
-  box-shadow: none;
-  color: #424753;
-}
-body #page-body .button .icon, body #page-body .button-secondary .icon {
-  color: #424753;
-}
-body #page-body .button:hover, body #page-body .button:focus, body #page-body .button-secondary:hover, body #page-body .button-secondary:focus {
-  background: #ffffff;
-  border-color: #4db2b3;
-  color: #4db2b3;
-  text-shadow: none;
-}
-body #page-body .button:hover .icon, body #page-body .button:focus .icon, body #page-body .button-secondary:hover .icon, body #page-body .button-secondary:focus .icon {
-  color: #4db2b3;
-}
-body #page-body .pagination li a, body #page-body .pagination li span {
-  background: transparent;
-  border-color: #e0e0e5;
-  box-shadow: none;
-  color: #424753;
-}
-body #page-body .pagination a.button, body #page-body .pagination .button {
-  border-radius: 50%;
-}
-body #page-body .pagination li.active span {
-  background: #347a7a;
-  border-color: #347a7a;
-  color: #ffffff;
-  border-radius: 50%;
-}
-body #page-body .pagination li a:hover, body #page-body .pagination li a:hover .icon {
-  background: #285d5e;
-  border-color: #285d5e;
-  color: #ffffff;
+:where(#phpbb) legend+* {
+  clear: none;
 }
 
-body #page-body input[type=text], body #page-body input[type=password], body #page-body input[type=email],
-body #page-body input[type=number], body #page-body input[type=search], body #page-body input[type=url],
-body #page-body textarea, body #page-body select, body #page-body .inputbox {
-  background: #ffffff;
-  border: 1px solid #e0e0e5;
-  border-radius: 0.25rem;
-  color: #424753;
-  padding: 0.5rem 0.9rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-body #page-body input[type=text]:hover, body #page-body input[type=password]:hover, body #page-body input[type=email]:hover,
-body #page-body input[type=number]:hover, body #page-body input[type=search]:hover, body #page-body input[type=url]:hover,
-body #page-body textarea:hover, body #page-body select:hover, body #page-body .inputbox:hover {
-  border-color: #4db2b3;
-}
-body #page-body input[type=text]:focus, body #page-body input[type=password]:focus, body #page-body input[type=email]:focus,
-body #page-body input[type=number]:focus, body #page-body input[type=search]:focus, body #page-body input[type=url]:focus,
-body #page-body textarea:focus, body #page-body select:focus, body #page-body .inputbox:focus {
-  border-color: #4db2b3;
-  box-shadow: 0 0 4px rgba(77, 178, 179, 0.5);
-  outline: none;
+:where(#phpbb) h1, :where(#phpbb) h2, :where(#phpbb) h3, :where(#phpbb) h4, :where(#phpbb) h5, :where(#phpbb) h6 {
+  line-height: normal;
 }
 
-body #page-body .post {
-  border-color: #e0e0e5;
-  background: #ffffff;
+:where(#phpbb) hr {
+  opacity: 1;
 }
-body #page-body .bg1, body #page-body .bg2,
-body #page-body table.zebra-list tr:nth-child(odd) td, body #page-body ul.zebra-list li:nth-child(odd),
-body #page-body table.zebra-list tr:nth-child(even) td, body #page-body ul.zebra-list li:nth-child(even) {
-  background: #ffffff;
+
+:where(#phpbb) table {
+  border-collapse: separate;
 }
-body #page-body .bg2 {
-  background: #eceff3;
+
+:where(#phpbb) th {
+  text-align: center;
 }
-body #page-body .postprofile {
-  background: #eceff3;
-  border-radius: 0.25rem;
-  border-color: transparent;
-}
-body #page-body .avatar, body #page-body .no-avatar .avatar-container {
-  border-radius: 50%;
-}
-body #page-body .codebox {
-  background: #f6f6f6;
-  border: 1px solid #e0e0e5;
-  border-radius: 0.25rem;
-}
-body #page-body .codebox code {
-  color: #237794;
-}
-body #page-body blockquote {
-  border-left: 3px solid #4db2b3;
-  background: #eceff3;
-  border-radius: 0 0.25rem 0.25rem 0;
-}
-body #page-body .signature {
-  border-top: 1px solid #e0e0e5;
-}
-body #page-body .dropdown-extended .header {
-  background: #eceff3;
-  background-image: none;
-}
-body #page-body .dropdown-extended a.mark_read,
-body #page-body .dropdown-extended ul li:hover,
-body #page-body .search-results li:hover, body #page-body .search-results li.active {
-  background: rgba(77, 178, 179, 0.1);
-}
-body #page-body .action-bar .button:not(.button-icon-only) {
-  display: inline-block;
-  font-family: Lato", "Helvetica", "Tahoma", "Geneva", "Arial", "Apple Color Emoji", "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-  font-weight: 600;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05rem;
-  background: #347a7a;
-  border-radius: 2.5rem;
-  padding: 0.6rem 1.5rem;
-  color: #ffffff;
-  border-color: transparent;
-}
-body #page-body .action-bar .button:not(.button-icon-only):hover, body #page-body .action-bar .button:not(.button-icon-only):focus {
-  background: #285d5e;
-  color: #ffffff;
-  border-color: transparent;
-}
-body #page-body .action-bar .button:not(.button-icon-only) .icon {
+
+:where(#phpbb) .mark {
+  padding: 0;
   color: inherit;
-}
-body #page-body .icon.icon-blue, body #page-body a:hover .icon.icon-blue {
-  color: #4db2b3;
+  background-color: rgba(0,0,0,0);
 }
 
-body #page-body .error, body #page-body p.error {
-  color: #b94a48;
+:where(#phpbb) .dropdown-toggle::after {
+  content: none;
 }
-body #page-body .confirmbox, body #page-body .successbox {
-  border-radius: 0.25rem;
-  border: 1px solid #e0e0e5;
+
+:where(#phpbb) p:not(table) {
+  margin: 0 0 1.5em;
 }
-body #page-body .badge {
-  background: #4db2b3;
+
+:where(#phpbb) table, :where(#phpbb) td {
+  border: 0;
+}
+
+:where(#phpbb) td {
+  padding: 0;
+}
+
+:where(#phpbb) hr {
+  border-bottom: 0;
+}
+
+:where(#phpbb) input[type=color], :where(#phpbb) input[type=date], :where(#phpbb) input[type=datetime-local], :where(#phpbb) input[type=email], :where(#phpbb) input[type=month], :where(#phpbb) input[type=number], :where(#phpbb) input[type=password], :where(#phpbb) input[type=search], :where(#phpbb) input[type=tel], :where(#phpbb) input[type=text], :where(#phpbb) input[type=time], :where(#phpbb) input[type=url], :where(#phpbb) input[type=week], :where(#phpbb) input:not([type]), :where(#phpbb) textarea, :where(#phpbb) select {
+  display: inline-block;
+  width: auto;
+}
+
+:where(#phpbb) select {
+  appearance: auto;
+  background-image: none;
+}
+
+:where(#phpbb) input[type=checkbox], :where(#phpbb) input[type=radio] {
+  appearance: auto;
+  width: auto;
+  height: auto;
+  margin: 3px 3px 3px 4px;
+  vertical-align: middle;
+  background: none;
+  border: 0;
+}
+
+:where(#phpbb) .button {
+  margin: 0;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: none;
+}
+
+#g-navigation .g-phpbb-tagline {
+  text-align: right;
+}
+
+.dir-rtl #g-navigation .g-phpbb-tagline {
+  text-align: left;
+}
+
+@media only all and (max-width: 48rem) {
+  #g-navigation .g-phpbb-menu {
+    display: none;
+  }
+  #g-navigation .g-phpbb-logo {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 100%;
+    padding-left: 3rem;
+  }
+  .dir-rtl #g-navigation .g-phpbb-logo {
+    padding-left: 0;
+    padding-right: 3rem;
+  }
+  #g-navigation .g-phpbb-logo .g-logo {
+    max-width: 9rem;
+  }
+  #g-navigation .g-phpbb-tagline {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
 }
 
 .g-phpbb-genesis-tagline {
-  opacity: 0.8;
-  font-size: 0.9rem;
+  opacity: .8;
+  font-size: .9rem;
 }
 
 .g-phpbb-genesis-footer-note {
-  font-size: 0.85rem;
-  opacity: 0.7;
+  font-size: .85rem;
+  opacity: .7;
+}
+
+#phpbb {
+  --phpbb-font-family: "Raleway", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  --phpbb-font-family-title: "Lato", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  color: #424753;
+}
+
+#phpbb h1, #phpbb h2, #phpbb h3, #phpbb h4, #phpbb h5, #phpbb h6, #phpbb .forumtitle, #phpbb .topictitle, #phpbb .panel h2, #phpbb .panel h3 {
+  font-family: "Lato", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-weight: 600;
+}
+
+#phpbb a {
+  color: #337677;
+  transition: color .2s;
+}
+
+#phpbb a:hover {
+  color: #424753;
+}
+
+#phpbb .forumtitle, #phpbb .topictitle {
+  color: #424753;
+}
+
+#phpbb .forumtitle:hover, #phpbb .topictitle:hover {
+  color: #337677;
+}
+
+#phpbb .postlink {
+  color: #337677;
+  border-bottom-color: #337677;
+}
+
+#phpbb .postlink:hover {
+  background: #eceff3;
+  color: #424753;
+}
+
+#phpbb input[type=checkbox], #phpbb input[type=radio] {
+  accent-color: #347a7a;
+}
+
+#phpbb .phpbb-navbar {
+  background: #eceff3;
+  background-image: none;
+  border: 0;
+  border-radius: .25rem;
+  box-shadow: none;
+  margin-bottom: .75rem;
+  padding: .25rem .75rem;
+}
+
+#phpbb .phpbb-navbar ul.linklist {
+  padding: 0;
+}
+
+#phpbb .phpbb-navbar ul.navlinks {
+  border-top: 1px solid #e0e0e5;
+}
+
+#phpbb .page-footer .phpbb-navbar {
+  margin-top: .75rem;
+}
+
+#phpbb .navbar-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  border-top: 1px solid #e0e0e5;
+}
+
+#phpbb .navbar-secondary .nav-breadcrumbs-container {
+  flex: 1 1 15rem;
+  min-width: 0;
+}
+
+#phpbb .navbar-secondary ul.navlinks {
+  border-top: 0;
+}
+
+#phpbb .navbar-secondary .search-header {
+  flex: 0 1 auto;
+  float: none;
+  margin: .375rem 0;
+}
+
+@media(max-width: 29.98rem) {
+  #phpbb .navbar-secondary .search-header {
+    flex: 1 1 100%;
+  }
+  #phpbb .navbar-secondary .search-header fieldset {
+    display: flex;
+  }
+  #phpbb .navbar-secondary .search-header .inputbox {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
+#phpbb .search-header {
+  border-radius: .25rem;
+  box-shadow: none;
+}
+
+#phpbb .search-header .inputbox {
+  border: 1px solid #e0e0e5;
+}
+
+#phpbb .breadcrumbs .crumb {
+  font-weight: 600;
+}
+
+#phpbb .dropdown-trigger:focus-visible, #phpbb .phpbb-navbar a:focus-visible {
+  outline: 2px solid #337677;
+  outline-offset: 2px;
+}
+
+#phpbb .panel {
+  background: #fff;
+  border: 1px solid #e0e0e5;
+  border-radius: .25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+#phpbb .panel.bg2, #phpbb .panel.bg3 {
+  background: #eceff3;
+}
+
+#phpbb .forabg, #phpbb .forumbg {
+  border: 1px solid #e0e0e5;
+  border-radius: .25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  background: #fff;
+  background-image: none;
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: .75rem;
+}
+
+#phpbb .forabg .header, #phpbb .forumbg .header {
+  background: #312f38;
+  background-image: none;
+  color: #fff;
+  border: 0;
+}
+
+#phpbb .forabg .header a, #phpbb .forabg .header li, #phpbb .forabg .header .responsive-show, #phpbb .forumbg .header a, #phpbb .forumbg .header li, #phpbb .forumbg .header .responsive-show {
+  color: #fff;
+}
+
+#phpbb .forabg .header a:hover, #phpbb .forumbg .header a:hover {
+  color: #4db2b3;
+}
+
+#phpbb .forabg .header dt, #phpbb .forabg .header dd, #phpbb .forumbg .header dt, #phpbb .forumbg .header dd {
+  padding-top: .375rem;
+  padding-bottom: .375rem;
+}
+
+#phpbb .forabg .header dt .list-inner, #phpbb .forumbg .header dt .list-inner {
+  padding-left: .625rem;
+}
+
+#phpbb ul.forums, #phpbb ul.topics {
+  background: rgba(0,0,0,0);
+  background-image: none;
+}
+
+#phpbb li.row {
+  background: rgba(0,0,0,0);
+  border-top-color: rgba(0,0,0,0);
+  border-bottom: 1px solid #e0e0e5;
+  transition: background .15s;
+}
+
+#phpbb li.row:last-child {
+  border-bottom: 0;
+}
+
+#phpbb li.row:hover {
+  background: #eceff3;
+}
+
+#phpbb ul.topiclist li {
+  color: #424753;
+}
+
+#phpbb ul.topiclist dd, #phpbb ul.topiclist li.row dd {
+  border-left-color: #e0e0e5;
+}
+
+#phpbb .jumpbox-cat-link {
+  background: #312f38;
+  border-top-color: #312f38;
+  color: #fff;
+}
+
+#phpbb .jumpbox-cat-link:hover {
+  background-color: #347a7a;
+  border-top-color: #347a7a;
+  color: #fff;
+}
+
+#phpbb .jumpbox-forum-link, #phpbb .jumpbox-sub-link {
+  background: #eceff3;
+}
+
+#phpbb .jumpbox-forum-link:hover, #phpbb .jumpbox-sub-link:hover {
+  background: rgba(77,178,179,.15);
+}
+
+#phpbb .tabs .tab>a {
+  background: #eceff3;
+  color: #424753;
+}
+
+#phpbb .tabs .tab>a:hover {
+  background: #dce2e9;
+  color: #337677;
+}
+
+#phpbb .tabs .activetab>a, #phpbb .tabs .activetab>a:hover {
+  background: #fff;
+  background-image: none;
+  border-color: #e0e0e5;
+  box-shadow: none;
+  color: #424753;
+}
+
+#phpbb .minitabs .tab>a {
+  background: #eceff3;
+}
+
+#phpbb .minitabs .activetab>a, #phpbb .minitabs .activetab>a:hover {
+  background: #fff;
+  color: #424753;
+}
+
+#phpbb .navigation a {
+  background: #eceff3;
+  color: #424753;
+}
+
+#phpbb .navigation a:hover {
+  background: #dce2e9;
+  color: #337677;
+}
+
+#phpbb .navigation .active-subsection a {
+  background: #fff;
+  color: #337677;
+}
+
+#phpbb .navigation .active-subsection a:hover {
+  color: #337677;
+}
+
+#phpbb a.button1, #phpbb input.button1, #phpbb a.button2, #phpbb input.button2, #phpbb input.button3, #phpbb input[type=submit], #phpbb input[type=button], #phpbb input[type=reset] {
+  display: inline-block;
+  font-family: "Lato", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-weight: 600;
+  font-size: .8125rem;
+  line-height: 1.4;
+  letter-spacing: .05rem;
+  text-transform: uppercase;
+  background: #347a7a;
+  background-image: none;
+  color: #fff;
+  border: 1px solid rgba(0,0,0,0);
+  border-radius: 2.5rem;
+  padding: .45rem 1.5rem;
+  text-shadow: none;
+  transition: background .2s;
+}
+
+#phpbb a.button1:hover, #phpbb a.button1:focus, #phpbb a.button1:active, #phpbb input.button1:hover, #phpbb input.button1:focus, #phpbb input.button1:active, #phpbb a.button2:hover, #phpbb a.button2:focus, #phpbb a.button2:active, #phpbb input.button2:hover, #phpbb input.button2:focus, #phpbb input.button2:active, #phpbb input.button3:hover, #phpbb input.button3:focus, #phpbb input.button3:active, #phpbb input[type=submit]:hover, #phpbb input[type=submit]:focus, #phpbb input[type=submit]:active, #phpbb input[type=button]:hover, #phpbb input[type=button]:focus, #phpbb input[type=button]:active, #phpbb input[type=reset]:hover, #phpbb input[type=reset]:focus, #phpbb input[type=reset]:active {
+  background: #285d5e;
+  background-image: none;
+  border-color: rgba(0,0,0,0);
+  color: #fff;
+}
+
+#phpbb a.button2, #phpbb input.button2 {
+  background: #8f4dae;
+}
+
+#phpbb a.button2:hover, #phpbb a.button2:focus, #phpbb a.button2:active, #phpbb input.button2:hover, #phpbb input.button2:focus, #phpbb input.button2:active {
+  background: #723d8b;
+}
+
+#phpbb .button {
+  font-family: "Lato", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: .3rem .75rem;
+  background: #fff;
+  background-image: none;
+  border: 1px solid #e0e0e5;
+  border-radius: 2.5rem;
+  box-shadow: none;
+  color: #424753;
+  text-shadow: none;
+}
+
+#phpbb .button .icon {
+  color: inherit;
+}
+
+#phpbb .button:hover, #phpbb .button:focus {
+  background: #fff;
+  border-color: #337677;
+  color: #337677;
+  text-shadow: none;
+}
+
+#phpbb .button:focus-visible {
+  outline: 2px solid #337677;
+  outline-offset: 2px;
+}
+
+#phpbb .button-icon-only {
+  padding-left: .5rem;
+  padding-right: .5rem;
+}
+
+#phpbb .caret {
+  border-left-color: #e0e0e5;
+}
+
+#phpbb .action-bar a.button:not(.button-icon-only):not(.button-search-end) {
+  text-transform: uppercase;
+  letter-spacing: .05rem;
+  background: #347a7a;
+  border-color: rgba(0,0,0,0);
+  color: #fff;
+}
+
+#phpbb .action-bar a.button:not(.button-icon-only):not(.button-search-end):hover, #phpbb .action-bar a.button:not(.button-icon-only):not(.button-search-end):focus {
+  background: #285d5e;
+  border-color: rgba(0,0,0,0);
+  color: #fff;
+}
+
+#phpbb .search-box .inputbox {
+  height: auto;
+  border-radius: 2.5rem 0 0 2.5rem;
+}
+
+#phpbb .search-box .button-search, #phpbb .search-box .button-search-end {
+  border-radius: 0;
+  padding-left: .625rem;
+  padding-right: .625rem;
+}
+
+#phpbb .search-box .button-search {
+  border-left-width: 0;
+}
+
+#phpbb .search-box .button-search-end {
+  border-left-width: 0;
+  border-radius: 0 2.5rem 2.5rem 0;
+}
+
+@media(max-width: 29.98rem) {
+  #phpbb .action-bar .search-box {
+    float: none;
+    clear: both;
+    margin: .375rem 0;
+  }
+  #phpbb .action-bar .search-box fieldset {
+    display: flex;
+  }
+  #phpbb .action-bar .search-box .inputbox {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
+#phpbb .pagination li a, #phpbb .pagination li span {
+  background: rgba(0,0,0,0);
+  border-color: #e0e0e5;
+  box-shadow: none;
+  color: #424753;
+}
+
+#phpbb .pagination .button {
+  padding: .125rem .5rem;
+  font-size: 1em;
+}
+
+#phpbb .pagination li.active span {
+  background: #347a7a;
+  border-color: #347a7a;
+  color: #fff;
+}
+
+#phpbb .pagination li a:hover, #phpbb .pagination li a:hover .icon {
+  background: #285d5e;
+  border-color: #285d5e;
+  color: #fff;
+}
+
+#phpbb input[type=text], #phpbb input[type=password], #phpbb input[type=email], #phpbb input[type=number], #phpbb input[type=search], #phpbb input[type=url], #phpbb textarea, #phpbb select, #phpbb .inputbox {
+  background-color: #fff;
+  border: 1px solid #e0e0e5;
+  border-radius: .25rem;
+  color: #424753;
+  font-size: .8125rem;
+  line-height: 1.4;
+  padding: .3rem .625rem;
+  transition: border-color .2s,box-shadow .2s;
+}
+
+#phpbb input[type=text]:hover, #phpbb input[type=password]:hover, #phpbb input[type=email]:hover, #phpbb input[type=number]:hover, #phpbb input[type=search]:hover, #phpbb input[type=url]:hover, #phpbb textarea:hover, #phpbb select:hover, #phpbb .inputbox:hover {
+  border-color: #4db2b3;
+  box-shadow: none;
+}
+
+#phpbb input[type=text]:focus, #phpbb input[type=password]:focus, #phpbb input[type=email]:focus, #phpbb input[type=number]:focus, #phpbb input[type=search]:focus, #phpbb input[type=url]:focus, #phpbb textarea:focus, #phpbb select:focus, #phpbb .inputbox:focus {
+  border-color: #4db2b3;
+  box-shadow: 0 0 4px rgba(77,178,179,.5);
+  outline: none;
+}
+
+#phpbb select[multiple], #phpbb select[size] {
+  padding: .25rem;
+}
+
+#phpbb textarea {
+  line-height: 1.5;
+}
+
+#phpbb .post {
+  border-color: #e0e0e5;
+  background: #fff;
+}
+
+#phpbb .bg1, #phpbb table.zebra-list tr:nth-child(odd) td, #phpbb ul.zebra-list li:nth-child(odd), #phpbb table.zebra-list tr:nth-child(even) td, #phpbb ul.zebra-list li:nth-child(even) {
+  background: #fff;
+}
+
+#phpbb .bg2 {
+  background: #eceff3;
+}
+
+#phpbb .postprofile {
+  border-color: #e0e0e5;
+}
+
+#phpbb .avatar, #phpbb .no-avatar .avatar-container {
+  border-radius: 50%;
+}
+
+#phpbb .codebox {
+  background: #f6f6f6;
+  border: 1px solid #e0e0e5;
+  border-radius: .25rem;
+}
+
+#phpbb .codebox code {
+  color: #237794;
+}
+
+#phpbb blockquote {
+  border-left: 3px solid #4db2b3;
+  background: #eceff3;
+  border-radius: 0 .25rem .25rem 0;
+}
+
+#phpbb .signature {
+  border-top: 1px solid #e0e0e5;
+}
+
+#phpbb .dropdown-extended .header {
+  background: #eceff3;
+  background-image: none;
+}
+
+#phpbb .dropdown-extended a.mark_read, #phpbb .dropdown-extended ul li:hover, #phpbb .search-results li:hover, #phpbb .search-results li.active {
+  background: rgba(77,178,179,.1);
+}
+
+#phpbb .icon.icon-blue, #phpbb a:hover .icon.icon-blue {
+  color: #337677;
+}
+
+#phpbb .error, #phpbb p.error {
+  color: #b94a48;
+}
+
+#phpbb .confirmbox, #phpbb .successbox {
+  border-radius: .25rem;
+  border: 1px solid #e0e0e5;
+}
+
+#phpbb .badge {
+  background-color: #347a7a;
 }

@@ -1,0 +1,127 @@
+// phpBB's page inside a Genesis page: the base layers of both, reconciled.
+//
+// A Genesis page loads Genesis Core (Bootstrap 5: its Reboot element defaults and its components) and Argon's
+// own element and class styles (argon.css), written for Genesis particles. phpBB's page body (#phpbb, see
+// overall_header.html) is laid out by the style's prosilver stylesheets, loaded after them, which rely on the
+// browser defaults for what they do not set themselves. Where Bootstrap or Argon set something else, phpBB's
+// markup came out wrong: bold form labels (Reboot's dt), wrapped "Remember me" labels (inline-block labels),
+// Bootstrap carets added to phpBB's own dropdown toggles (phpBB's core.js gives them the class dropdown-toggle),
+// Argon's large uppercase pill buttons on every phpBB .button, cell borders on phpBB's tables, ...
+//
+// This file puts back, for phpBB's markup only, the values prosilver was written against. Every selector is
+// wrapped in :where(#phpbb): it matches inside phpBB's page only, but adds no specificity, so the stylesheets
+// of the style (prosilver's rules, loaded later) and the Argon styling of _phpbb.scss still win over it.
+
+:where(#phpbb) {
+    // Bootstrap Reboot.
+    dt {
+        font-weight: normal;
+    }
+
+    dd {
+        margin-bottom: 0;
+    }
+
+    label {
+        display: inline;
+    }
+
+    legend {
+        float: none;
+        width: auto;
+        margin-bottom: 0;
+        font-size: inherit;
+        line-height: normal;
+    }
+
+    legend + * {
+        clear: none;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        line-height: normal;
+    }
+
+    hr {
+        opacity: 1;
+    }
+
+    table {
+        border-collapse: separate;
+    }
+
+    th {
+        text-align: center;
+    }
+
+    // Reboot's highlight of <mark> and .mark: phpBB's .mark is the column of the moderator's checkboxes.
+    .mark {
+        padding: 0;
+        color: inherit;
+        background-color: transparent;
+    }
+
+    // Bootstrap's caret after .dropdown-toggle: phpBB's toggles draw their own (.caret), or none.
+    .dropdown-toggle::after {
+        content: none;
+    }
+
+    // Argon's paragraph margins (body p, one type selector more than prosilver's p): prosilver's margins again,
+    // with the same specificity as Argon's (p:not(table) counts as two type selectors), so that prosilver's
+    // class rules (.content p, ...) still win.
+    p:not(table) {
+        margin: 0 0 1.5em;
+    }
+
+    // Argon's table and cell borders and cell padding.
+
+    table, td {
+        border: 0;
+    }
+
+    td {
+        padding: 0;
+    }
+
+    hr {
+        border-bottom: 0;
+    }
+
+    // Genesis Core makes every text field, text area and select a Bootstrap .form-control / .form-select: a block
+    // as wide as its container, a select without the browser's arrow (its arrow is a background image). phpBB's
+    // fields sit in lines of text (the quick login of the board index: label, field, label, field, button) and
+    // get their widths from prosilver (input.inputbox, input.tiny, ...).
+    input[type=color], input[type=date], input[type=datetime-local], input[type=email], input[type=month],
+    input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text],
+    input[type=time], input[type=url], input[type=week], input:not([type]), textarea, select {
+        display: inline-block;
+        width: auto;
+    }
+
+    select {
+        appearance: auto;
+        background-image: none;
+    }
+
+    // Genesis Core draws every checkbox and radio button as Bootstrap's .form-check-input, 1em wide: 11px boxes
+    // with a border of 1.3:1 in phpBB's 10px forms, which have no .form-check markup. phpBB's are the browser's
+    // own controls again, in Argon's colour (_phpbb.scss sets accent-color).
+    input[type=checkbox], input[type=radio] {
+        appearance: auto;
+        width: auto;
+        height: auto;
+        margin: 3px 3px 3px 4px;
+        vertical-align: middle;
+        background: none;
+        border: 0;
+    }
+
+    // Argon's .button (a large uppercase pill, for Genesis particles): phpBB's .button keeps prosilver's size and
+    // shape; _phpbb.scss gives phpBB's buttons Argon's look at the size of phpBB's toolbars.
+    .button {
+        margin: 0;
+        letter-spacing: normal;
+        text-transform: none;
+        transition: none;
+    }
+}

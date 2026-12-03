@@ -6,8 +6,9 @@ preset:
 layout:
   /navigation/:
     -
-      - 'logo-1001 3'
-      - 'custom-1004 9'
+      - 'logo-1001 2'
+      - 'menu-1006 8'
+      - 'custom-1004 2'
   /container-main/:
     -
       -
@@ -18,6 +19,9 @@ layout:
     -
       - 'copyright-1003 7'
       - 'custom-1005 5'
+  /offcanvas/:
+    -
+      - mobile-menu-1007
 structure:
   navigation:
     type: section
@@ -34,16 +38,29 @@ structure:
     subtype: footer
     attributes:
       boxed: ''
+  offcanvas:
+    attributes:
+      boxed: ''
 content:
   logo-1001:
     title: 'Logo / Image'
     attributes:
       text: 'Genesis / Argon'
       link: true
+    block:
+      class: g-phpbb-logo
+  menu-1006:
+    title: Menu
+    block:
+      class: g-phpbb-menu
   custom-1004:
     title: 'Tagline'
     attributes:
       html: '<div class="g-phpbb-genesis-tagline">phpBB Edition</div>'
+    block:
+      class: g-phpbb-tagline
+  mobile-menu-1007:
+    title: 'Mobile Menu'
   copyright-1003:
     title: Copyright
   custom-1005:
