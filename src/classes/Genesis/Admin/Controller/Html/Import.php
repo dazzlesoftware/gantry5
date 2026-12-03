@@ -155,27 +155,28 @@ class Import extends HtmlController
     }
 
     /**
-     * The options of the Import page, each only where the platform has it (platform features
-     * outline_import_pages, _menus, _assignments, _sql) and the user may use it:
+     * The options of the Import page:
      *
-     * - pages (Grav): converts the menus and articles of a Joomla archive to pages.
+     * - pages (Grav): converts the menus and articles of a Joomla archive to pages (passed on
+     *   as posted; the other importers ignore it).
      * - menus (Joomla): imports the menus and menu items (permission import.menus).
      * - assignments (Joomla): assigns the menu items of each outline (import.assignments).
      * - sql (Joomla): runs the SQL of the archive (import.sql: Super Users only). Off by
      *   default; the request carries the security token of every POST of the administration.
      *
-     * An option the platform does not have is ignored; an option the user may not use is
-     * refused (403) before the upload is read.
+     * menus, assignments and sql are ignored where the platform does not have them (platform
+     * features outline_import_menus, _assignments, _sql); one the user may not use is refused
+     * (403) before the upload is read.
      *
      * @return array<string, bool>
      */
     protected function importOptions(): array
     {
         $platform = $this->container['platform'];
-        $options = [];
-        foreach (['pages' => null, 'menus' => 'import.menus', 'assignments' => 'import.assignments', 'sql' => 'import.sql'] as $option => $permission) {
+        $options = ['pages' => (bool) $this->request->post->get('pages')];
+        foreach (['menus' => 'import.menus', 'assignments' => 'import.assignments', 'sql' => 'import.sql'] as $option => $permission) {
             $options[$option] = $platform->has('outline_import_' . $option) && (bool) $this->request->post->get($option);
-            if ($options[$option] && $permission !== null && !$this->authorize($permission)) {
+            if ($options[$option] && !$this->authorize($permission)) {
                 throw new \RuntimeException('Forbidden', 403);
             }
         }
