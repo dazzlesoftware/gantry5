@@ -12,6 +12,16 @@
         <div class="card settings-block">
             {% if success %}
                 <div class="alert alert-success">{{  'GENESIS_PLATFORM_SAVED'|trans }}</div>
+                {% if messages is defined and messages %}
+                <div class="g-import-report" data-genesis-import-report>
+                    <p id="genesis-import-report-title"><strong>{{ 'GENESIS_PLATFORM_IMPORT_REPORT'|trans }}</strong></p>
+                    <ul aria-labelledby="genesis-import-report-title">
+                    {% for message in messages %}
+                        <li class="alert {{ message.type == 'warning' ? 'alert-warning' : 'alert-info' }}" data-genesis-import-message="{{ message.type }}">{{ message.text }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
             {% endif %}
             <h2 class="page-title">
                 {{ 'GENESIS_PLATFORM_IMPORT'|trans }}
@@ -27,6 +37,17 @@
                     </div>
                 </div>
                 {% endif %}
+                {% for option in ['menus', 'assignments', 'sql'] %}
+                {% if import_options[option] ?? false %}
+                <div class="settings-param input-checkbox">
+                    <span class="settings-param-title float-start"><label for="genesis-import-{{ option }}">{{ ('GENESIS_PLATFORM_IMPORT_' ~ option|upper)|trans }}</label></span>
+                    <div class="settings-param-field">
+                        <input type="checkbox" id="genesis-import-{{ option }}" name="{{ option }}" value="1" aria-describedby="genesis-import-{{ option }}-desc" data-genesis-import-{{ option }}>
+                        <p id="genesis-import-{{ option }}-desc" class="settings-param-desc">{{ ('GENESIS_PLATFORM_IMPORT_' ~ option|upper ~ '_DESC')|trans }}</p>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
             </div>
             <div class="g-modal-actions">
                 <button class="button button-primary" type="submit">{{ 'GENESIS_PLATFORM_APPLY'|trans }}</button>
