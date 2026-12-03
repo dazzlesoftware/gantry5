@@ -97,14 +97,20 @@ final class ThemePageTest extends IntegrationTestCase
         }
         foreach ($xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' row ')]" . $outsideParticles) as $row) {
             $widths = [];
+            $stacked = [];
             foreach ($row->childNodes as $column) {
                 if ($column instanceof \DOMElement && str_starts_with(trim($column->getAttribute('class')), 'col col-') && preg_match_all('/(?:^|\s)col-(?:(sm|md|lg|xl)-)?(\d+)(?=\s|$)/', $column->getAttribute('class'), $m, PREG_SET_ORDER)) {
                     foreach ($m as [, $breakpoint, $size]) {
                         $widths[$breakpoint ?: 'xs'] = ($widths[$breakpoint ?: 'xs'] ?? 0) + (int) $size;
+                        $stacked[$breakpoint ?: 'xs'] = ($stacked[$breakpoint ?: 'xs'] ?? true) && (int) $size === 12;
                     }
                 }
             }
             foreach ($widths as $breakpoint => $sum) {
+                // Blocks below the tablet breakpoint are full width (col-12) and stack by design.
+                if ($stacked[$breakpoint]) {
+                    continue;
+                }
                 $classes = [];
                 foreach ($row->childNodes as $column) {
                     if ($column instanceof \DOMElement) {
