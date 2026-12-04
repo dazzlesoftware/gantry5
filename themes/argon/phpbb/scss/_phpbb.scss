@@ -351,7 +351,8 @@ $phpbb-button-background-hover: phpbb-readable-background($accent-color-1, 24%);
 
         &:hover {
             background: darken($off-white, 5%);
-            color: $link-regular;
+            // The link colour is 4.0:1 on this darker background: 8% darker (5.3:1).
+            color: darken($link-regular, 8%);
         }
     }
 
@@ -380,7 +381,8 @@ $phpbb-button-background-hover: phpbb-readable-background($accent-color-1, 24%);
 
         &:hover {
             background: darken($off-white, 5%);
-            color: $link-regular;
+            // The link colour is 4.0:1 on this darker background: 8% darker (5.3:1).
+            color: darken($link-regular, 8%);
         }
     }
 
