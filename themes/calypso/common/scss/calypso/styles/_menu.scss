@@ -95,7 +95,8 @@
                     margin-top: -0.65rem;
                     &:after {
                         content: "\f105";
-                        opacity: 0.5;
+                        // Not dimmed: at 50 % opacity the caret was 2.1:1 on Calypso's dropdown (WCAG non-text contrast: 3:1).
+                        opacity: 1;
                         position: relative;
                         top: 0.8rem;
                         font-size: 1rem;

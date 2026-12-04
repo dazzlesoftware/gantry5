@@ -115,7 +115,8 @@
 
                     &:after {
                         content: "\f105";
-                        opacity: 0.5;
+                        // Not dimmed: at 50 % opacity the caret was 2.6:1 on Citrine's dropdown (WCAG non-text contrast: 3:1).
+                        opacity: 1;
                         position: relative;
                         top: 0.7rem;
                     }

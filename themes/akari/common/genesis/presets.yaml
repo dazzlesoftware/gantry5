@@ -22,7 +22,7 @@ preset1:
       text-color-alt: '#ffffff'
       text-color-active: '#ffffff'
       background-active: 'rgba(255,255,255, 0)'
-      sublevel-text-color: '#888888'
+      sublevel-text-color: '#767676'
       sublevel-text-color-active: '#030303'
       sublevel-background: '#ffffff'
       sublevel-background-active: 'rgba(255,255,255, 0)'

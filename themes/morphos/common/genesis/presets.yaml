@@ -18,7 +18,7 @@ preset1:
       active-background: '#f9632d'
       sublevel-text-color: 'rgba(255, 255, 255, 0.8)'
       sublevel-text-color-active: '#ffffff'
-      sublevel-background: 'rgba(0, 0, 0, 0.5)'
+      sublevel-background: '#11616a'
     font:
       family-default: 'rubik, Helvetica, Tahoma, Geneva, Arial, sans-serif'
       family-title:   'rubik, Helvetica, Tahoma, Geneva, Arial, sans-serif'

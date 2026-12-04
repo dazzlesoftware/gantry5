@@ -71,7 +71,7 @@
 		}
 
 		.g-dropdown {
-			background: $accent-color-1;
+			background: readable-background($accent-color-1, fade-out($white, 0.25));
 			border: 1px solid transparent;
 			border-radius: 0;
 			> .g-dropdown-column {
@@ -112,7 +112,17 @@
 					}
 				}
 
+				// The submenu toggle of a parent item is the link's sibling (Genesis' menu markup): it has the link's
+				// colour, not the dropdown's (Bootstrap's dark text, 1.5:1 on Altairis's dark dropdown).
+				> .g-menu-parent-indicator.dropdown-toggle {
+					color: fade-out($white, 0.25);
+				}
+
 				&:hover, &.active {
+					> .g-menu-parent-indicator.dropdown-toggle {
+						color: $white;
+					}
+
 					> .g-menu-item-container {
 						color: $white;
 						border-bottom: 1px solid darken($accent-color-1, 15%);

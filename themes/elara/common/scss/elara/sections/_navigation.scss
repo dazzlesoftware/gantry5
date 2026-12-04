@@ -79,7 +79,7 @@
 			> li {
 				border-bottom: 1px solid fade-out($navigation-text-color, 0.75);
 				> .g-menu-item-container {
-					color: $navigation-text-color;
+					color: readable-color($navigation-text-color, $white);
 					border-radius: $border-radius;
 					> .g-selected {
 						background: darken($navigation-background, 10%);
@@ -88,10 +88,10 @@
 
 				&:hover, &.active {
 					> .g-menu-item-container {
-						color: $white;
+						color: readable-color($white, darken($accent-color-1, 10%));
 						background: darken($accent-color-1, 10%);
 						> .g-selected {
-							color: $white;
+							color: readable-color($white, darken($accent-color-1, 10%));
 							background: darken($accent-color-1, 10%);
 						}
 					}

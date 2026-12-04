@@ -173,7 +173,17 @@
 					}	
 				}
 
+				// The submenu toggle of a parent item is the link's sibling (Genesis' menu markup): it has the link's
+				// colour, not the dropdown's (Bootstrap's dark text, 1.3:1 on Mythara's dark dropdown).
+				> .g-menu-parent-indicator.dropdown-toggle {
+					color: fade-out($white, 0.25);
+				}
+
 				&:hover, &.active {
+					> .g-menu-parent-indicator.dropdown-toggle {
+						color: $white;
+					}
+
 					> .g-menu-item-container {
 						color: $white;
 						> .g-selected {

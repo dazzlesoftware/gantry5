@@ -12,7 +12,7 @@ form:
     text-color:
       type: input.colorpicker
       label: Text
-      default: "#df392e"
+      default: "#cf2b20"
     width:
       type: input.text
       label: Panel Width

@@ -138,7 +138,7 @@
                     }
 
                     &:hover {
-                        background: darken($accent-color-1, 5%);
+                        background: darken(readable-background($accent-color-1, $offcanvas-text-color), 5%);
                     }
                 }
 

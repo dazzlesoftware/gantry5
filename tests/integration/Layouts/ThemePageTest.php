@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Genesis\Tests\Integration\Layouts;
 
 use Genesis\Component\Layout\LayoutReader;
-use Genesis\Framework\Platform;
 use Genesis\Tests\Integration\Support\IntegrationTestCase;
+use Genesis\Tests\Integration\Support\RendersThemePages;
 use Symfony\Component\Yaml\Yaml;
 
 /**
@@ -23,6 +23,8 @@ use Symfony\Component\Yaml\Yaml;
  */
 final class ThemePageTest extends IntegrationTestCase
 {
+    use RendersThemePages;
+
     private const CONTENT = '<p id="test-page-content">Page content</p>';
 
     public static function presets(): iterable
@@ -54,7 +56,7 @@ final class ThemePageTest extends IntegrationTestCase
             $this->markTestSkipped("The preset has a {$cms[1]} particle, which needs its CMS (tests/e2e).");
         }
 
-        $html = $this->renderPage($theme, $preset);
+        $html = $this->renderPage($theme, $preset, self::CONTENT);
 
         self::assertMatchesRegularExpression('/^\s*<!DOCTYPE html>/i', $html);
         foreach (['Error</strong> while rendering', '{{', '{%'] as $error) {
@@ -270,54 +272,6 @@ final class ThemePageTest extends IntegrationTestCase
         $platform = array_map(static fn (string $f): string => basename($f, '.yaml'), glob(GENESIS_ROOT . '/engines/{joomla,wordpress,grav,phpbb}/genesis-core/particles/*.yaml', GLOB_BRACE) ?: []);
 
         return array_values(array_diff(array_unique($platform), $common));
-    }
-
-    private function renderPage(string $theme, string $preset): string
-    {
-        $details = self::platformDetails($theme);
-        // Compiled CSS goes to the shared media folder, never into the theme.
-        $details['configuration']['css']['target'] = 'genesis-media://css-compiled';
-        $this->siteFile('themes/test/genesis/theme.yaml', Yaml::dump($details, 10));
-
-        // The preset as the outline's layout.
-        copy(GENESIS_ROOT . "/themes/{$theme}/common/layouts/{$preset}.yaml", $this->siteFile('theme/config/default/layout.yaml', ''));
-
-        Platform::$media = "tests/.sites/.cache/{$theme}/media";
-        if (!is_dir(GENESIS_ROOT . '/' . Platform::$media)) {
-            mkdir(GENESIS_ROOT . '/' . Platform::$media, 0777, true);
-        }
-        $this->bootTheme('default', $theme)->setLayout('default', true);
-
-        return $this->genesis['theme']->render('index.html.twig', ['page_content' => self::CONTENT]);
-    }
-
-    /**
-     * The theme details of a platform variant of the theme (Joomla, else WordPress, else Grav),
-     * with only the stylesheets the shared folders have: platform stylesheets
-     * (themes/<theme>/<platform>/scss) need that platform's theme folder.
-     */
-    private static function platformDetails(string $theme): ?array
-    {
-        foreach (['joomla', 'wordpress', 'grav'] as $platform) {
-            $file = GENESIS_ROOT . "/themes/{$theme}/{$platform}/genesis/theme.yaml";
-            if (!is_file($file)) {
-                continue;
-            }
-            $details = Yaml::parseFile($file);
-            foreach (['files', 'persistent', 'overrides'] as $list) {
-                if (isset($details['configuration']['css'][$list])) {
-                    $details['configuration']['css'][$list] = array_values(array_filter(
-                        (array) $details['configuration']['css'][$list],
-                        static fn (string $name): bool => is_file(GENESIS_ROOT . "/themes/{$theme}/common/scss/{$name}.scss")
-                            || is_file(GENESIS_ROOT . "/engines/common/genesis-core/scss/{$name}.scss")
-                    ));
-                }
-            }
-
-            return $details;
-        }
-
-        return null;
     }
 
     private function xpath(string $html): \DOMXPath

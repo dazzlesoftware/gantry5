@@ -94,7 +94,8 @@
 	    			margin-top: -0.65rem;
 					&:after {
 						content: "\f0da";
-						opacity: 0.5;
+						// Not dimmed: at 50 % opacity the caret was 1.5:1 on Altairis's dropdown (WCAG non-text contrast: 3:1).
+						opacity: 1;
 						position: relative;
 						top: 0.75rem;
 					}

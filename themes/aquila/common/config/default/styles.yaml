@@ -20,7 +20,7 @@ preset1:
       sublevel-text-color: '#0069e3'
       sublevel-text-color-active: '#0069e3'
       sublevel-background: '#ffffff'
-      sublevel-background-active: '#d9e9fb'
+      sublevel-background-active: '#ebf4fd'
     font:
       family-title: 'heebo, Helvetica, Tahoma, Geneva, Arial, sans-serif'
       family-default: 'heebo, Helvetica, Tahoma, Geneva, Arial, sans-serif'

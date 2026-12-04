@@ -210,7 +210,8 @@
 
                     &:after {
                         content: "\f054";
-                        opacity: 0.5;
+                        // Not dimmed: at 50 % opacity the caret was 2.8:1 on Meridian's dropdown (WCAG non-text contrast: 3:1).
+                        opacity: 1;
                         position: relative;
                     }
                 }

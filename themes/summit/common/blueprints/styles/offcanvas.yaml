@@ -12,7 +12,7 @@ form:
     text-color:
       type: input.colorpicker
       label: Text
-      default: "#ffffff"
+      default: "#0f0f0f"
     toggle-color:
       type: input.colorpicker
       label: Toggle Color

@@ -72,7 +72,7 @@ preset1:
       background: '#ffffff'
       text-color: '#4f4e53'
     offcanvas:
-      background: '#ef0015'
+      background: '#ec0015'
       text-color: '#ffffff'
       toggle-color: '#ffffff'
     breakpoints:

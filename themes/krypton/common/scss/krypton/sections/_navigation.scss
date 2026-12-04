@@ -97,10 +97,10 @@
 		.g-sublevel {
 			> li {
 				> .g-menu-item-container {
-					color: darken($navigation-text-color, 50%);
+					color: readable-color(darken($navigation-text-color, 50%), $navigation-text-color);
 					border-bottom: 1px solid darken($navigation-text-color, 5%);
 					> .g-selected {
-						color: darken($navigation-text-color, 50%);
+						color: readable-color(darken($navigation-text-color, 50%), $navigation-text-color);
 						border-bottom: 1px solid darken($navigation-text-color, 5%);
 					}
 				}

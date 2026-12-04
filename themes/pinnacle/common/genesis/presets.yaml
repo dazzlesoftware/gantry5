@@ -67,7 +67,7 @@ preset1:
       background: '#ffffff'
       text-color: '#686868'
     offcanvas:
-      background: '#ec4345'
+      background: '#e8191c'
       text-color: '#ffffff'
       toggle-color: '#ec4345'
 

@@ -8,7 +8,7 @@ form:
     background:
       type: input.colorpicker
       label: Background
-      default: "#ff4b64"
+      default: "#ee0021"
     text-color:
       type: input.colorpicker
       label: Text

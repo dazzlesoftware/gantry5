@@ -6912,6 +6912,7 @@ td {
 }
 .g-main-nav .dropdown-menu.g-dropdown {
   position: absolute !important;
+  --bs-dropdown-link-hover-bg: transparent;
 }
 .g-main-nav .dropdown-menu.g-dropdown:not(.show) {
   display: none;
@@ -6966,6 +6967,7 @@ td {
   padding: 0;
   border: 0;
   background: transparent;
+  color: inherit;
 }
 #g-mobilemenu-container .collapse.g-dropdown {
   position: static !important;

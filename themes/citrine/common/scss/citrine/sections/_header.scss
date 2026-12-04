@@ -360,8 +360,10 @@
                 > .g-menu-item-container {
                     font-size: $core-font-size;
                     padding: $content-margin - 0.2;
+                    // The header's link colour (white) is not readable on the dropdown's accent colour.
+                    color: readable-color($header-text-color, $accent-color-2);
                     &:hover {
-                        color: darken($accent-color-2, 40%);
+                        color: readable-color(darken($accent-color-2, 40%), $accent-color-2);
                     }
                 }
             }

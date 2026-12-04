@@ -81,7 +81,7 @@
                             padding-left: $content-padding;
                             padding-right: 2rem;
                         }
-                        color: $accent-color-4;
+                        color: readable-color($accent-color-4, $offcanvas-background);
                         word-break: normal;
                     }
 

@@ -32,11 +32,11 @@ form:
             sublevel-text-color:
               type: input.colorpicker
               label: Text
-              default: "#ffffff"
+              default: "#505050"
             sublevel-text-color-active:
               type: input.colorpicker
               label: Hover & Active Text
-              default: "#ffffff"
+              default: "#505050"
             sublevel-background:
               type: input.colorpicker
               label: Background

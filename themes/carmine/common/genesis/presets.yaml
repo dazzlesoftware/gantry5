@@ -21,7 +21,7 @@ preset1:
       family-promo-alt: 'lato-light-italic, Verdana, Helvetica, Arial, sans-serif'
     navigation:
       background: '#2d3945'
-      text-color: '#6f849b'
+      text-color: '#8799ac'
     top:
       background: 'rgba(255, 255, 255, 0)'
       text-color: '#ffffff' 
@@ -65,7 +65,7 @@ preset1:
       text-color: '#6f849b'
     offcanvas:
       background: '#efefef'
-      text-color: '#df392e'
+      text-color: '#cf2b20'
       toggle-color: '#df392e'
 
 preset2:

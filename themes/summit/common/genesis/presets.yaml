@@ -70,7 +70,7 @@ preset1:
       text-color: 'rgba(153, 153, 153, 0.4)'
     offcanvas:
       background: '#ffb120'
-      text-color: '#ffffff'
+      text-color: '#0f0f0f'
       toggle-color: '#ffb120'
     breakpoints:
       large-desktop-container: 88rem

@@ -108,7 +108,9 @@
 		}
 
 		.g-dropdown {
-			background: fade-out(darken($navigation-background, 50%), 0.10);
+			// Opaque: the dropdown is over the page content, which showed through (the contrast of its links
+			// depended on the page).
+			background: darken($navigation-background, 50%);
 			border: 2px solid lighten($navigation-background, 10%);
 			border-radius: $base-border-radius;
 			margin-top: 6px;
@@ -129,9 +131,11 @@
 				padding: 0 5px;
 
 				// The submenu toggle of a parent item is the link's sibling (Genesis' menu markup; Gantry had the
-				// indicator inside the link): it has the link's colour, not the dropdown's (Bootstrap's dark text).
+				// indicator inside the link): it has a colour of its own, not the dropdown's (Bootstrap's dark
+				// text). Its caret is drawn at 50 % opacity (the top-level rule): the navigation text colour, as the
+				// top-level carets (the link colour gave 2.5:1).
 				> .g-menu-parent-indicator {
-					color: textcolor-tint($navigation-background, 50%);
+					color: $navigation-text-color;
 				}
 
 				> .g-menu-item-container {

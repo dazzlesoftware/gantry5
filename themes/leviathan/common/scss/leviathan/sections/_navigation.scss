@@ -104,7 +104,7 @@
 		}
 
 		.g-dropdown {
-			background: $accent-color-1;
+			background: readable-background($accent-color-1, $white);
 			border: 1px solid darken($accent-color-1, 15%);
 			border-radius: 0;
 			> .g-dropdown-column {
@@ -131,14 +131,24 @@
 					}
 				}
 
+				// The submenu toggle of a parent item is the link's sibling (Genesis' menu markup): it has the link's
+				// colour, not the dropdown's (Bootstrap's dark text, 2.5:1 on Leviathan's dark dropdown).
+				> .g-menu-parent-indicator.dropdown-toggle {
+					color: $white;
+				}
+
 				&:hover, &.active {
+					> .g-menu-parent-indicator.dropdown-toggle {
+						color: $white;
+					}
+
 					> .g-menu-item-container {
-						background: darken($accent-color-1, 10%);
+						background: darken(readable-background($accent-color-1, $white), 10%);
 						color: $white;
 						border: 1px solid darken($accent-color-1, 12%);
 						border-radius: 2px;
 						> .g-selected {
-							background: darken($accent-color-1, 10%);
+							background: darken(readable-background($accent-color-1, $white), 10%);
 							color: $white;
 							border: 1px solid darken($accent-color-1, 12%);
 							border-radius: 2px;
