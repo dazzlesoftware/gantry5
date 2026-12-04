@@ -13,7 +13,7 @@ preset1:
       color-1: '#4e58cb'
       color-2: '#f2435b'
     menustyle:
-      text-color: '#7f7f7f'
+      text-color: '#565656'
       text-color-active: '#232529'
       sublevel-text-color: 'rgba(255, 255, 255, 0.8)'
       sublevel-text-color-active: '#ffffff'

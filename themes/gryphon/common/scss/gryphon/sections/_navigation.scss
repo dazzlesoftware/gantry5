@@ -3,7 +3,8 @@
     background: $navigation-background;
 
     @if $navigation-background-image {
-        background-image: url($navigation-background-image);
+        // A veil of the navigation colour over the picture: the menu's text stays readable on its light areas.
+        background-image: linear-gradient(fade-out($navigation-background, 0.6), fade-out($navigation-background, 0.6)), url($navigation-background-image);
         background-size: cover;
         background-position: center;
     }

@@ -79,7 +79,7 @@
 			> li {
 				margin: 0 0.5rem;
 				> .g-menu-item-container {
-					color: $navigation-text-color;
+					color: readable-color($navigation-text-color, $navigation-background);
 					padding: $content-padding/4 0;
 					.g-menu-item-title {
 						padding-bottom: 5px;
@@ -115,23 +115,23 @@
 				}
 				&:hover {
 					> .g-menu-item-container {
-						color: $accent-color-1;
+						color: readable-color($accent-color-1, $navigation-background);
 						.g-menu-item-title {
 							border-bottom: 1px solid;
 						}						
 						> .g-selected {
-							color: $accent-color-1;
+							color: readable-color($accent-color-1, $navigation-background);
 						}
 					}
 				}
 				&.active {
 					> .g-menu-item-container {
-						color: $accent-color-1;		
+						color: readable-color($accent-color-1, $navigation-background);		
 						.g-menu-item-title {
 							border-bottom: 1px solid;
 						}					
 						> .g-selected {
-							color: $accent-color-1;
+							color: readable-color($accent-color-1, $navigation-background);
 
 							&:after {
 							    background: $accent-color-1;

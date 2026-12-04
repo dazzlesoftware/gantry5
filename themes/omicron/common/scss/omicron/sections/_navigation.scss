@@ -99,7 +99,7 @@
 				}
 				&:hover, &:focus {
 					> .g-menu-item-container {
-						color: $accent-color-1;
+						color: readable-color($accent-color-1, $navigation-background);
 						-webkit-animation-name: menuBar;
 					    -moz-animation-name: menuBar;
 					    -o-animation-name: menuBar;
@@ -116,7 +116,7 @@
 				}
 				&.active {
 					> .g-menu-item-container {
-						color: $accent-color-1;	
+						color: readable-color($accent-color-1, $navigation-background);	
 						box-shadow: 0 5px 0 $accent-color-1 inset;
 						-webkit-animation:none;
 						-moz-animation:none;

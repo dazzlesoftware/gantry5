@@ -32,7 +32,7 @@
 				> .g-menu-item-container {
 					height: 44px;
 					line-height: 21px;
-					color: fade-out($navigation-text-color, 0.50);
+					color: readable-color(mix($navigation-text-color, $navigation-background, 50%), $navigation-background);
 					padding: 0 20px;
 					display: table-cell;
 					vertical-align: middle;	

@@ -96,11 +96,11 @@
                 &:hover, &.active {
                     > .g-menu-item-container {
                         color: darken($offsidebar-text-color, 25%);
-                        background: darken($offsidebar-background-1, 10%);
+                        background: readable-background(darken($offsidebar-background-1, 10%), $offsidebar-text-color);
                         border-radius: 2px;
                         > .g-selected {
                             color: darken($offsidebar-text-color, 25%);
-                            background: darken($offsidebar-background-1, 10%);
+                            background: readable-background(darken($offsidebar-background-1, 10%), $offsidebar-text-color);
                             border-radius: 2px;
                         }
                     }

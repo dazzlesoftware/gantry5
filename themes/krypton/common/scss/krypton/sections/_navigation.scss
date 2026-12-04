@@ -70,9 +70,9 @@
 				}
 				&:hover, &.active {
 					> .g-menu-item-container {
-						color: fade-out($navigation-text-color, 0.35);
+						color: fade-out($navigation-text-color, 0.2);
 						> .g-selected {
-							color: fade-out($navigation-text-color, 0.35);
+							color: fade-out($navigation-text-color, 0.2);
 						}
 					}
 				}

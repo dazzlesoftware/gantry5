@@ -13,7 +13,7 @@ form:
             text-color:
               type: input.colorpicker
               label: Text
-              default: "#7f7f7f"
+              default: "#565656"
             text-color-active:
               type: input.colorpicker
               label: Hover & Active Text

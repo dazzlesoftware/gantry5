@@ -6,8 +6,11 @@
 	}
 }
 
+// The navigation colour, darker where its text needs it (WCAG AA).
+$nuclide-navigation-background: readable-background($navigation-background, $navigation-text-color);
+
 #g-navigation {
-    background: $navigation-background;
+    background: $nuclide-navigation-background;
     color: $navigation-text-color;
     position: relative;
     z-index: 999;
@@ -59,9 +62,9 @@
 				}
 				&:hover, &.active {
 					> .g-menu-item-container {
-						color: fade-out($navigation-text-color, 0.25);
+						color: readable-color(mix($navigation-text-color, $nuclide-navigation-background, 75%), $nuclide-navigation-background);
 						> .g-selected {
-							color: fade-out($navigation-text-color, 0.25);
+							color: readable-color(mix($navigation-text-color, $nuclide-navigation-background, 75%), $nuclide-navigation-background);
 						}
 					}
 				}

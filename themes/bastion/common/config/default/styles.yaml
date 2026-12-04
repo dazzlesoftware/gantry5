@@ -23,7 +23,7 @@ preset1:
       background: '#f9b234'
       text-color: '#ffffff'
     navigation:
-      background: 'rgba(0,0,0, 0.5)'
+      background: 'rgba(0,0,0, 0.6)'
       text-color: '#ffffff'
     slideshow:
       background: '#ffffff'
