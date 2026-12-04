@@ -144,7 +144,58 @@ class ThemeInstaller extends AbstractInstaller
                 || ($element !== '' && $language->load($name . '.sys', JPATH_SITE . '/templates/' . $element, null, false, true));
         }
 
-        return Text::sprintf($title, Text::_($name));
+        return Text::sprintf($title, $this->getThemeTitle());
+    }
+
+    /**
+     * The name of the theme in style titles ("Argon" in "Argon - Default"): the translation of the
+     * extension name, else the name in the theme's theme.yaml (details.name). The language files of
+     * the themes define TPL_GENESIS_<THEME>, not the TPL_<THEME> key of their extension name
+     * (tpl_<theme>), so the name was not translated and new styles were titled "tpl_argon - ...".
+     */
+    public function getThemeTitle(): string
+    {
+        $name = (string) $this->extension->name;
+        $translated = Text::_($name);
+        if (\strcasecmp($translated, $name) !== 0) {
+            return $translated;
+        }
+
+        foreach (['/custom/genesis/theme.yaml', '/genesis/theme.yaml'] as $file) {
+            $file = $this->getPath() . $file;
+            if (!\is_file($file)) {
+                continue;
+            }
+            try {
+                $details = \Symfony\Component\Yaml\Yaml::parse((string) \file_get_contents($file));
+            } catch (\Exception) {
+                break;
+            }
+            $title = \is_array($details) ? ($details['details']['name'] ?? null) : null;
+            if (\is_string($title) && \trim($title) !== '') {
+                return \trim($title);
+            }
+            break;
+        }
+
+        return $name;
+    }
+
+    /**
+     * The title of an outline: the title of its style without the theme name ("Argon - Home" ->
+     * "Home"), also for the styles titled with the extension name before getThemeTitle()
+     * ("tpl_argon - Home").
+     */
+    public function outlineTitle(string $styleTitle): string
+    {
+        foreach (\array_unique([$this->getThemeTitle(), (string) $this->extension->name]) as $prefix) {
+            $prefix .= ' - ';
+            if ($prefix !== ' - ' && \stripos($styleTitle, $prefix) === 0) {
+                return \substr($styleTitle, \strlen($prefix));
+            }
+        }
+
+        return $styleTitle;
     }
 
     /**
