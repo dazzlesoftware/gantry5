@@ -164,8 +164,11 @@ test.describe('@mutating Joomla import of menus, assignments and SQL', () => {
     await page.goto('/administrator/index.php?option=com_menus&view=items&menutype=mainmenu&list[limit]=100&filter[search]=');
     const articleOne = await page.locator('#menuitemList tbody tr').filter({ hasText: 'Article One' }).locator('input[name="cid[]"]').first().getAttribute('value');
     expect(articleOne, 'id of the Article One menu item').toMatch(/^\d+$/);
+    // A note of its own per run: the browsers share the site, and an UPDATE that sets the value a
+    // previous browser set changes 0 rows.
+    const sqlNote = `e2e-sql-${testInfo.project.name}-${Date.now()}`;
     const good = testInfo.outputPath('import-good.zip');
-    fs.writeFileSync(good, writeZip(archive(`# Accepted: one UPDATE of a site item, by its id\nUPDATE \`#__menu\` SET \`note\` = 'e2e-sql' WHERE \`id\` = ${articleOne};\n`)));
+    fs.writeFileSync(good, writeZip(archive(`# Accepted: one UPDATE of a site item, by its id\nUPDATE \`#__menu\` SET \`note\` = '${sqlNote}' WHERE \`id\` = ${articleOne};\n`)));
     const evil = testInfo.outputPath('import-evil.zip');
     fs.writeFileSync(evil, writeZip(archive(`UPDATE \`#__menu\` SET \`note\` = 'x' WHERE \`id\` = 2;\nDROP TABLE \`#__users\`;\nSELECT LOAD_FILE('/etc/passwd') INTO OUTFILE '/tmp/x';\n`)));
 
@@ -217,7 +220,7 @@ test.describe('@mutating Joomla import of menus, assignments and SQL', () => {
       expect(items.join('\n')).not.toContain('E2E Missing');
       expect(items, items.join('\n')).toHaveLength(4);
       const mainBefore = await menuItems(page, 'mainmenu', 'Main Menu');
-      expect(mainBefore.join('\n'), 'the SQL changed the note of Article One').toContain('e2e-sql');
+      expect(mainBefore.join('\n'), 'the SQL changed the note of Article One').toContain(sqlNote);
 
       // The new style of the outline has the imported items assigned.
       const sourceTitle = before.find((card) => card.id !== 'default' && !card.id.startsWith('_') && card.title && afterFirst.filter((c) => c.title === card.title).length > 1);
@@ -269,7 +272,9 @@ test.describe('@mutating Joomla import of menus, assignments and SQL', () => {
         page.once('dialog', (dialog) => dialog.accept());
         await page.locator('#toolbar-delete button').click();
         const ok = page.locator('joomla-dialog button[data-button-ok]');
-        if (await ok.isVisible({ timeout: 2_000 }).catch(() => false)) await ok.click();
+        // isVisible() does not wait (its timeout is ignored): a dialog that opened a moment later was never
+        // confirmed, and the menu was left for the next browser's run.
+        if (await ok.waitFor({ state: 'visible', timeout: 5_000 }).then(() => true, () => false)) await ok.click();
         await expect(page.locator('#menuList tbody tr').filter({ hasText: 'E2E Import' })).toHaveCount(0, { timeout: 30_000 });
       }
       expect(await menuItems(page, MENU, MENU_TITLE), 'the imported menu items are deleted').toEqual([]);

@@ -43,7 +43,7 @@ export interface Platform {
    * Title of the outline that renders the frontend pages, when it is not the Base Outline
    * (Joomla: the default template style, with its own layout).
    */
-  frontendOutlineTitle?: string;
+  frontendOutlineTitle?: string | RegExp;
   /**
    * Parts of the frontend pages that show the current time (masked in the visual comparison; the server's
    * clock cannot be frozen from the browser).
@@ -116,7 +116,9 @@ export const platforms: Record<PlatformName, Platform> = {
     ],
     themeId: 'tpl_argon',
     hasContentNav: false,
-    frontendOutlineTitle: 'Argon - Default',
+    // The outline of the default style "Argon - Default": outline titles leave out the theme name. A
+    // RegExp: a string would also match the base outline's "(id default)" and copies made by other tests.
+    frontendOutlineTitle: /^\s*Default\b(?! Copy)/,
   },
   wordpress: {
     name: 'wordpress',

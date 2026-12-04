@@ -48,9 +48,9 @@ async function openTheme(page: Page, platform: Platform): Promise<void> {
 }
 
 /** Opens an outline other than the base outline (only those have assignments) from the Outlines page. */
-async function openOutline(page: Page, platform: Platform, title: string): Promise<void> {
+async function openOutline(page: Page, platform: Platform, title: string | RegExp): Promise<void> {
   await gotoHeader(page, platform, 'Outlines');
-  const card = page.locator('#configurations .card').filter({ hasText: title }).first();
+  const card = page.locator('#configurations .card').filter({ has: page.locator('h4', { hasText: title }) }).first();
   await card.locator('.outline-actions a.button-primary').click();
   await expect(page.locator('.lm-blocks[data-lm-root]')).toBeVisible({ timeout: 30_000 });
   await waitForIdle(page);
