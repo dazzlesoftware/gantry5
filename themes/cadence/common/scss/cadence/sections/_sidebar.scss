@@ -15,9 +15,19 @@
             justify-content: space-evenly;
         }
 
+        // The icons sit on the page's background picture (frosted by the section's white veil, which the
+        // picture may still show through): a light scrim of their own, and the accents readable on it over
+        // any picture (the scrim over black), keep them at 3:1 (the accent was 1.2:1 on the grey sample).
         a {
             display: block;
             margin-bottom: $content-padding * 2;
+            padding: 0.25rem 0.5rem;
+            background-color: rgba($white, 0.85);
+            color: readable-color($accent-color-1, mix($white, $black, 85%), 3.2);
+
+            &:hover {
+                color: readable-color(if($accent-color-1 == $accent-color-2, lighten($accent-color-2, 30%), $accent-color-2), mix($white, $black, 85%), 3.2);
+            }
 
             @include media-breakpoint-down(md) {
                 margin-bottom: 0;

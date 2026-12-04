@@ -95,6 +95,14 @@
         box-shadow: 20px 10px 30px rgba(0, 0, 0, 0.05);
     }
 
+    @if $header-background-image {
+        // The same veil behind the social icons: on the light picture their accent was 1.2:1 (white on hover
+        // 1.1:1). On the default header it is the header colour over the header colour.
+        .g-social {
+            background-color: fade-out($header-background, 0.15);
+        }
+    }
+
     .align-left {
         .dir-rtl & {
             text-align: right !important;

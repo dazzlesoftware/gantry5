@@ -209,8 +209,9 @@
       line-height: 1.4rem;
       font-size: 0.9rem;
       vertical-align: bottom;
+      // The accent, lightened where the icon (the navigation colour) would be below 3:1 on it (2.9:1).
       &:hover {
-        background: $accent-color-2;
+        background: readable-background($accent-color-2, $navigation-background, 3.2);
       }
     }
     @include media-breakpoint-down(md) {

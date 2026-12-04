@@ -116,7 +116,7 @@ $fixedside-position: 		left !default;
 			color: $fixedside-text-color;
 			padding: 0.1rem 0.25rem !important;
 			&:hover {
-				color: $accent-color-1;
+				color: social-hover-color($fixedside-background);
 			}
 		}
 	}

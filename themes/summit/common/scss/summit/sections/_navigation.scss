@@ -21,6 +21,11 @@
             margin-bottom: $content-margin;
             padding-bottom: $content-padding;
         }
+
+        // The accent on hover, deepened to 3:1 on the navigation (#ffb120 was 1.8:1 on white).
+        a:hover {
+            color: readable-color($accent-color-1, $navigation-background, 3.2);
+        }
     }
 }
 
