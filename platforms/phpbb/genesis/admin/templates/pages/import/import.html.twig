@@ -22,6 +22,15 @@
                     </ul>
                 </div>
                 {% endif %}
+                {% if widget_report %}
+                <div class="alert alert-info" data-genesis-import-widgets>
+                    <ul>
+                    {% for action, count in widget_report %}
+                        <li data-action="{{ action }}">{{ ('GENESIS_PLATFORM_IMPORT_WIDGETS_' ~ action|upper)|trans(count) }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
             {% endif %}
             <h2 class="page-title">
                 {{ 'GENESIS_PLATFORM_IMPORT'|trans }}
@@ -48,6 +57,15 @@
                 </div>
                 {% endif %}
                 {% endfor %}
+                {% if genesis.platform.has('outline_import_widgets') %}
+                <div class="settings-param input-checkbox">
+                    <span class="settings-param-title float-start"><label for="genesis-import-widget-copies">{{ 'GENESIS_PLATFORM_IMPORT_WIDGET_COPIES'|trans }}</label></span>
+                    <div class="settings-param-field">
+                        <input type="checkbox" id="genesis-import-widget-copies" name="widget_copies" value="1" aria-describedby="genesis-import-widget-copies-desc" data-genesis-import-widget-copies>
+                        <p id="genesis-import-widget-copies-desc" class="settings-param-desc">{{ 'GENESIS_PLATFORM_IMPORT_WIDGET_COPIES_DESC'|trans }}</p>
+                    </div>
+                </div>
+                {% endif %}
             </div>
             <div class="g-modal-actions">
                 <button class="button button-primary" type="submit">{{ 'GENESIS_PLATFORM_APPLY'|trans }}</button>

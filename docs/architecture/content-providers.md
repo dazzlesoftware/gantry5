@@ -291,7 +291,11 @@ show "Joomla: Articles" with the old categories, limit and ordering, and
 saving the form stores them as a content source without choosing them again.
 `ThemeContentSourceTest` checks that `legacy_content` matches each template
 and that the upgraded settings render the same. Particles that are never
-opened in a form keep their legacy settings (still mapped at render). Where no
+opened in a form are stored the same way when their layout is saved or their
+outline imported (`LegacyContentMigration`, see
+[Particle settings migrations](particle-migrations.md)); until then, and for
+settings stored elsewhere (menu items, module positions, particle defaults
+never saved), `legacy()` still maps them at render. Where no
 `joomla.articles` provider exists (WordPress, Grav, phpBB), a legacy particle
 shows its manual items. Legacy Joomla particles are not served from the static
 particle cache (`ThemeTrait`); the 14 blueprints that cached only

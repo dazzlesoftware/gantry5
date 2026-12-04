@@ -40,6 +40,7 @@ final class WordpressImportExportTest extends IntegrationTestCase
 
         require_once __DIR__ . '/fixtures/wordpress-functions.php';
         require_once GENESIS_ROOT . self::CLASSES . '/WordPress/Widgets.php';
+        require_once GENESIS_ROOT . self::CLASSES . '/WordPress/WidgetImporter.php';
         require_once GENESIS_ROOT . self::CLASSES . '/Framework/Exporter.php';
         require_once GENESIS_ROOT . self::CLASSES . '/Framework/Importer.php';
         self::assertStringContainsString('platforms/wordpress', str_replace('\\', '/', (string) (new \ReflectionClass(Importer::class))->getFileName()));
@@ -57,6 +58,7 @@ final class WordpressImportExportTest extends IntegrationTestCase
             'widget_text' => [2 => ['title' => 'Hello', 'text' => 'World'], '_multiwidget' => 1],
             'widget_particle_widget' => [3 => ['type' => 'logo', 'particle' => ['image' => 'genesis-media://images/logo.png'], 'genesis_classes' => 'box'], '_multiwidget' => 1],
             'sidebars_widgets' => ['wp_inactive_widgets' => [], 'sidebar-1' => ['text-2', 'particle_widget-3'], 'footer' => []],
+            'genesis_site_id' => 'site-a',
         ];
 
         $this->bootTheme();
@@ -74,9 +76,12 @@ final class WordpressImportExportTest extends IntegrationTestCase
         $manifest = Yaml::parse($entries['export.yaml']);
         self::assertSame(['name' => 'wordpress', 'version' => '6.8'], $manifest['platform']);
         self::assertSame(['title' => 'Sidebar', 'ordering' => ['01-wordpress-text', '02-genesis-particle']], Yaml::parse($entries['positions/sidebar-1.yaml']));
-        self::assertSame(['type' => 'wordpress.text', 'wordpress' => ['title' => 'Hello', 'text' => 'World']], Yaml::parse($entries['positions/sidebar-1/01-wordpress-text.yaml']));
         self::assertSame(
-            ['type' => 'genesis.particle', 'particle' => ['type' => 'logo', 'particle' => ['image' => 'genesis-media://images/logo.png']], 'wordpress' => ['genesis_classes' => 'box']],
+            ['type' => 'wordpress.text', 'wordpress' => ['title' => 'Hello', 'text' => 'World'], 'source' => ['site' => 'site-a', 'widget' => 'text-2']],
+            Yaml::parse($entries['positions/sidebar-1/01-wordpress-text.yaml'])
+        );
+        self::assertSame(
+            ['type' => 'genesis.particle', 'particle' => ['type' => 'logo', 'particle' => ['image' => 'genesis-media://images/logo.png']], 'wordpress' => ['genesis_classes' => 'box'], 'source' => ['site' => 'site-a', 'widget' => 'particle_widget-3']],
             Yaml::parse($entries['positions/sidebar-1/02-genesis-particle.yaml'])
         );
         self::assertArrayNotHasKey('positions/footer.yaml', $entries, 'Sidebars without widgets.');
@@ -88,8 +93,11 @@ final class WordpressImportExportTest extends IntegrationTestCase
         $this->removeSitePath('theme/config/blog');
         $this->siteFile('theme/config/menu/mainmenu.yaml', Yaml::dump(['settings' => ['title' => 'Changed']]));
         $GLOBALS['wp_test_options']['widget_text'][5] = ['title' => 'New', 'text' => 'Widget'];
+        $GLOBALS['wp_test_options']['widget_text'][7] = ['title' => 'Footer', 'text' => 'Widget'];
         $GLOBALS['wp_test_options']['sidebars_widgets']['sidebar-1'] = ['text-5'];
-        $GLOBALS['wp_test_options']['sidebars_widgets']['footer'] = ['text-2'];
+        $GLOBALS['wp_test_options']['sidebars_widgets']['footer'] = ['text-7'];
+        $GLOBALS['wp_test_options']['sidebars_widgets']['wp_inactive_widgets'] = ['text-2'];
+        $widgetsBefore = [$GLOBALS['wp_test_options']['widget_text'], $GLOBALS['wp_test_options']['widget_particle_widget']];
 
         $_FILES = ['file' => ['name' => 'export.zip', 'tmp_name' => $archive, 'error' => UPLOAD_ERR_OK]];
         unset($this->genesis['request']);
@@ -105,14 +113,12 @@ final class WordpressImportExportTest extends IntegrationTestCase
         }
 
         $sidebars = $GLOBALS['wp_test_options']['sidebars_widgets'];
-        self::assertSame(['text-5'], $sidebars['wp_inactive_widgets'], 'The widgets of the imported sidebars become inactive.');
-        self::assertSame(['text-2'], $sidebars['footer'], 'Sidebars that are not in the archive keep their widgets.');
-        self::assertSame(['text-6', 'particle_widget-4'], $sidebars['sidebar-1'], 'The widgets of the archive, as new widgets.');
-        self::assertSame(['title' => 'Hello', 'text' => 'World'], $GLOBALS['wp_test_options']['widget_text'][6]);
-        self::assertSame(
-            ['type' => 'logo', 'particle' => ['image' => 'genesis-media://images/logo.png'], 'genesis_classes' => 'box'],
-            $GLOBALS['wp_test_options']['widget_particle_widget'][4]
-        );
+        self::assertSame(['text-5'], $sidebars['wp_inactive_widgets'], 'The other widgets of the imported sidebars become inactive.');
+        self::assertSame(['text-7'], $sidebars['footer'], 'Sidebars that are not in the archive keep their widgets.');
+        self::assertSame(['text-2', 'particle_widget-3'], $sidebars['sidebar-1'], 'The widgets of this site that the archive has are put back, not added again.');
+        self::assertSame($widgetsBefore, [$GLOBALS['wp_test_options']['widget_text'], $GLOBALS['wp_test_options']['widget_particle_widget']], 'No widget was added or changed.');
+        self::assertStringContainsString('data-genesis-import-widgets', $html);
+        self::assertStringContainsString('<li data-action="unchanged">Widgets already up to date: 2</li>', $html);
     }
 
     public function testArchivesOfOtherPlatformsKeepTheWidgetsAndMenus(): void
@@ -129,7 +135,7 @@ final class WordpressImportExportTest extends IntegrationTestCase
 
         $result = (new Importer($this->extract($_FILES['file']['tmp_name'])))->all();
 
-        self::assertSame(['platform' => 'grav', 'outlines' => ['blog'], 'menus' => [], 'files' => 0], $result);
+        self::assertSame(['platform' => 'grav', 'outlines' => ['blog'], 'menus' => [], 'files' => 0, 'widgets' => []], $result);
         self::assertSame($before, $GLOBALS['wp_test_options'], 'No widgets of another platform.');
         self::assertFileExists($this->site . '/theme/config/blog/index.yaml');
         self::assertFileDoesNotExist($this->site . '/theme/config/blog/assignments.yaml');

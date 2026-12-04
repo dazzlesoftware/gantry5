@@ -116,6 +116,9 @@ services:
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_TABLE_PREFIX: e2e_
       HOME: /tmp
+      # The site URL WordPress redirects to: the published port (a second set of environments moves it).
+      WP_E2E_URL: "http://127.0.0.1:${E2E_WORDPRESS_PORT:-18082}"
+      GENESIS_BUILD_SUFFIX: "${GENESIS_BUILD_SUFFIX:-develop}"
     volumes:
       - wordpress-html:/var/www/html
       - ../../dist:/packages:ro

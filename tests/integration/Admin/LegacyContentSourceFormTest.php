@@ -128,6 +128,32 @@ final class LegacyContentSourceFormTest extends IntegrationTestCase
         self::assertEquals($this->query(self::LEGACY), $this->query($saved));
     }
 
+    /**
+     * The layout manager posts the stored settings of particles whose dialog was never opened:
+     * saving the layout stores them as the content source too (ParticleMigrator).
+     */
+    public function testSavingTheLayoutWithoutOpeningTheParticleStoresTheContentSource(): void
+    {
+        $particle = ['id' => 'swiper-1234', 'type' => 'particle', 'subtype' => 'swiper', 'title' => 'Swiper', 'attributes' => self::LEGACY + ['enabled' => 1, 'class' => 'my-swiper']];
+        $layout = [['id' => 'mainbar', 'type' => 'section', 'subtype' => 'mainbar', 'title' => 'Mainbar', 'attributes' => ['boxed' => ''], 'children' => [
+            ['id' => 'grid-1', 'type' => 'grid', 'subtype' => 'grid', 'attributes' => [], 'children' => [
+                ['id' => 'block-1', 'type' => 'block', 'subtype' => 'block', 'attributes' => ['size' => 100], 'children' => [$particle]],
+            ]],
+        ]]];
+
+        $this->nextRequest();
+        $response = $this->adminRequest('POST', 'configurations/default/layout', ['layout' => json_encode($layout), 'preset' => json_encode(['name' => 'default'])], 'json');
+        self::assertSame(200, $response->getStatusCode());
+
+        $saved = Yaml::parseFile($this->site . '/theme/config/default/layout.yaml');
+        $attributes = $saved['content']['swiper-1234']['attributes'] ?? [];
+        self::assertArrayNotHasKey('source', $attributes);
+        self::assertSame('my-swiper', $attributes['class'] ?? null);
+        self::assertContent(['source' => 'joomla.articles', 'categories' => '3,5'], $attributes);
+        self::assertEquals($this->query(self::LEGACY), $this->query($attributes), 'The saved settings select the same articles.');
+        self::assertSame(['genesis.legacy_content' => 1], $saved['migrations'] ?? null);
+    }
+
     public function testAnOutlineInheritingTheLegacySourceShowsItInItsOwnSettings(): void
     {
         $this->siteFile('theme/config/default/particles/swiper.yaml', Yaml::dump(self::LEGACY, 10));

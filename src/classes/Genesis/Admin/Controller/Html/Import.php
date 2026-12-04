@@ -150,6 +150,8 @@ class Import extends HtmlController
         $this->params['success'] = true;
         // The report of the Joomla menus, assignments and SQL.
         $this->params['messages'] = is_array($result['messages'] ?? null) ? $result['messages'] : [];
+        // What was done with the widgets of the archive (WordPress).
+        $this->params['widget_report'] = static::widgetReport(is_array($result['widgets'] ?? null) ? $result['widgets'] : []);
 
         return $this->render('@genesis-admin/pages/import/import.html.twig', $this->params + $this->optionParams());
     }
@@ -159,6 +161,8 @@ class Import extends HtmlController
      *
      * - pages (Grav): converts the menus and articles of a Joomla archive to pages (passed on
      *   as posted; the other importers ignore it).
+     * - widget_copies (WordPress): adds the widgets of the archive as new widgets instead of
+     *   updating the ones an earlier import created.
      * - menus (Joomla): imports the menus and menu items (permission import.menus).
      * - assignments (Joomla): assigns the menu items of each outline (import.assignments).
      * - sql (Joomla): runs the SQL of the archive (import.sql: Super Users only). Off by
@@ -174,6 +178,8 @@ class Import extends HtmlController
     {
         $platform = $this->container['platform'];
         $options = ['pages' => (bool) $this->request->post->get('pages')];
+        // WordPress: adds the widgets of the archive as new widgets (outline_import_widgets).
+        $options['widget_copies'] = $platform->has('outline_import_widgets') && (bool) $this->request->post->get('widget_copies');
         foreach (['menus' => 'import.menus', 'assignments' => 'import.assignments', 'sql' => 'import.sql'] as $option => $permission) {
             $options[$option] = $platform->has('outline_import_' . $option) && (bool) $this->request->post->get($option);
             if ($options[$option] && !$this->authorize($permission)) {
@@ -209,6 +215,26 @@ class Import extends HtmlController
         if (!$this->container['platform']->has('outline_import') || !method_exists(Importer::class, 'all')) {
             throw new \RuntimeException('Outline import is not available on this platform.', 403);
         }
+    }
+
+    /**
+     * The number of imported widgets per action (created, updated, unchanged, modified, conflict,
+     * copied), for the summary of the Import page.
+     *
+     * @param array<mixed> $widgets
+     * @return array<string, int>
+     */
+    protected static function widgetReport(array $widgets): array
+    {
+        $report = [];
+        foreach ($widgets as $widget) {
+            $action = is_array($widget) && is_string($widget['action'] ?? null) ? $widget['action'] : null;
+            if ($action !== null && \preg_match('/^[a-z]+$/', $action)) {
+                $report[$action] = ($report[$action] ?? 0) + 1;
+            }
+        }
+
+        return $report;
     }
 
     /**

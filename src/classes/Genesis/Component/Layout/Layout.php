@@ -46,6 +46,13 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
     public int $timestamp = 0;
     /** @var array */
     public array $preset = [];
+    /**
+     * Particle settings migrations applied to the particles of this layout: migration id => version
+     * (the `migrations` key of layout.yaml; see ParticleMigrator).
+     *
+     * @var array<string, int>
+     */
+    public array $migrations = [];
     /** @var array */
     /** @var array */
     protected array $layout = ['wrapper', 'container', 'section', 'grid', 'block', 'div', 'offcanvas'];
@@ -186,6 +193,11 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
 
         unset($this->items['preset']);
 
+        if (isset($this->items['migrations'])) {
+            $this->migrations = is_array($this->items['migrations']) ? array_map('intval', $this->items['migrations']) : [];
+            unset($this->items['migrations']);
+        }
+
         $this->preset += [
             'name' => '',
             'timestamp' => 0,
@@ -312,6 +324,12 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
 
         $genesis = Genesis::instance();
 
+        // Particle settings saved in an older format are stored in the current one, whether or not
+        // their settings forms were opened (skipped when the layout's migration marker is current).
+        if (isset($genesis['particle_migrations'])) {
+            $genesis['particle_migrations']->migrateLayout($this);
+        }
+
         /** @var UniformResourceLocator $locator */
         $locator = $genesis['locator'];
 
@@ -343,7 +361,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
         $filename = $locator->findResource("genesis-config://{$name}/layout.yaml", true, true);
         $file = CompiledYamlFile::instance($filename);
         $file->settings(['inline' => 20]);
-        $file->save(LayoutReader::store($this->preset, $this->items));
+        $file->save($this->export());
         $file->free();
 
         $this->timestamp = (int) $file->modified();
@@ -359,7 +377,40 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
      */
     public function export(): array
     {
-        return LayoutReader::store($this->preset, $this->items);
+        $data = LayoutReader::store($this->preset, $this->items);
+        if ($this->migrations) {
+            $data['migrations'] = $this->migrations;
+        }
+
+        return $data;
+    }
+
+    /**
+     * The particles, positions and other non-structural items of the layout (also those of the
+     * atoms section and of offcanvas), as the objects of the layout: changes apply to the layout.
+     *
+     * @return list<object>
+     */
+    public function particleItems(): array
+    {
+        $result = [];
+        $walk = function (array $items) use (&$walk, &$result): void {
+            foreach ($items as $item) {
+                if (!is_object($item)) {
+                    continue;
+                }
+                $type = $item->type ?? null;
+                if (is_string($type) && $type !== 'atoms' && !$this->isLayoutType($type)) {
+                    $result[] = $item;
+                }
+                if (!empty($item->children) && is_array($item->children)) {
+                    $walk($item->children);
+                }
+            }
+        };
+        $walk($this->items);
+
+        return $result;
     }
 
     /**

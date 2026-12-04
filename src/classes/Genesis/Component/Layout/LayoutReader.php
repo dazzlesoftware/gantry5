@@ -52,6 +52,11 @@ class LayoutReader
             'image' => 'genesis-admin://images/layouts/default.png'
         ];
 
+        // Particle settings migrations applied to the layout (Layout::$migrations).
+        if (isset($data['migrations']) && is_array($data['migrations'])) {
+            $result['migrations'] = $data['migrations'];
+        }
+
         return $result;
     }
 

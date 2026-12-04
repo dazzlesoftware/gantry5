@@ -175,6 +175,8 @@ class Importer
         clearstatcache();
 
         $written = array_map('strval', array_values($folders));
+        // Particle settings of older formats in the imported layouts and particle defaults.
+        $genesis['particle_migrations']->migrateOutlines($written);
         OutlineArchive::updateCss($genesis['theme'], $written);
 
         if ($statements) {
