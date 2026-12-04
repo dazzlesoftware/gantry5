@@ -7123,6 +7123,26 @@ textarea {
   right: 0.7rem;
 }
 
+#g-offcanvas .offcanvas-header .btn-close {
+  --bs-btn-close-opacity: 0.85;
+  --bs-btn-close-hover-opacity: 1;
+  color: inherit;
+  background: none;
+  filter: none;
+  position: relative;
+}
+#g-offcanvas .offcanvas-header .btn-close::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--bs-btn-close-bg) center/1em auto no-repeat;
+  mask: var(--bs-btn-close-bg) center/1em auto no-repeat;
+}
+#g-offcanvas .offcanvas-header .btn-close:hover {
+  color: inherit;
+}
+
 .g-audioplayer .g-audioplayer-info {
   display: flex;
   flex-wrap: wrap;

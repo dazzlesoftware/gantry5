@@ -30,3 +30,29 @@ body .g-offcanvas-hide {
 	left: auto;
 	right: 0.7rem;
 }
+
+// The close button draws its cross in the panel's text colour: Bootstrap's
+// dark cross at 50% opacity is near invisible on the dark offcanvas panels of
+// many themes (and the white variant on the light ones). The cross is a mask
+// over a currentColor background, so it follows the colour each theme (or
+// outline) gives #g-offcanvas; opacity stays high enough for the 3:1 of
+// WCAG 1.4.11 (non-text contrast).
+#g-offcanvas .offcanvas-header .btn-close {
+	--#{$prefix}btn-close-opacity: 0.85;
+	--#{$prefix}btn-close-hover-opacity: 1;
+	color: inherit;
+	background: none;
+	filter: none;
+	position: relative;
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-color: currentColor;
+		-webkit-mask: var(--#{$prefix}btn-close-bg) center / 1em auto no-repeat;
+		mask: var(--#{$prefix}btn-close-bg) center / 1em auto no-repeat;
+	}
+	&:hover {
+		color: inherit;
+	}
+}
