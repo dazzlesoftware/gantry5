@@ -80,6 +80,99 @@ final class PhpbbArgonStyleMarkupTest extends TestCase
         self::assertMatchesRegularExpression('#</div>\{\# \#phpbb \(overall_header\.html\) \#\}#', $this->template('overall_footer.html'));
     }
 
+    /**
+     * Posting form (axe on posting.php): prosilver's option tabs had role="tablist" on a <div> around a plain <ul> and
+     * role="tab" on links whose list items were list items; the topic icon radio buttons were named by an image
+     * without alternative text (phpBB's default icons have none); the message field had no name.
+     */
+    public function testThePostingFormIsAccessible(): void
+    {
+        foreach (['posting_editor.html', 'mcp_topic.html'] as $name) {
+            $markup = $this->markup($name);
+            self::assertStringNotContainsString('role="tablist"', $markup, "{$name}: the script makes the tabs");
+            self::assertStringNotContainsString('role="tab"', $markup, $name);
+            self::assertMatchesRegularExpression('/<a href="#[a-z]+" data-subpanel="[a-z-]+" aria-controls="[a-z-]+">/', $markup, $name);
+        }
+
+        $editor = $this->markup('posting_editor.html');
+        self::assertStringContainsString("{% set icon_name = topic_icon.ICON_ALT ?: topic_icon.ICON_IMG|split('/')|last|split('.')|first", $editor);
+        self::assertStringContainsString('alt="{{ icon_name }}" title="{{ icon_name }}"', $editor);
+        self::assertStringContainsString('aria-label="<!-- IF S_UCP_ACTION and not S_PRIVMSGS and not S_EDIT_DRAFT -->{L_SIGNATURE}<!-- ELSE -->{L_MESSAGE_BODY}<!-- ENDIF -->"', $editor);
+        // Template events for extensions stay.
+        foreach (['posting_editor_topic_icons_prepend', 'posting_editor_topic_icons_append', 'posting_editor_add_panel_tab', 'posting_editor_message_before'] as $event) {
+            self::assertMatchesRegularExpression('/(<!-- EVENT|\{% EVENT) ' . $event . '\b/', $editor, $event);
+        }
+        self::assertStringContainsString('aria-label="{L_MESSAGE}"', $this->markup('quickreply_editor.html'));
+
+        $script = $this->template('forum_fn.js');
+        self::assertStringContainsString('subPanelTabs($childNodes);', $script);
+        self::assertStringContainsString(".attr('role', 'presentation').parent('ul, ol').attr('role', 'tablist');", $script);
+        self::assertStringContainsString("this.setAttribute('role', 'tab');", $script);
+        self::assertStringContainsString("\$panel.attr({ role: 'tabpanel', 'aria-labelledby': this.id });", $script);
+        self::assertStringContainsString("attr('aria-selected', panels[i] === showPanel ? 'true' : 'false')", $script);
+        self::assertStringContainsString("'a[role=\"button\"], a[role=\"tab\"]'", $script);
+    }
+
+    /** The post links of the topic and post reviews (MCP, PM history) were named by MINI_POST, which only viewtopic.php sets. */
+    public function testThePostLinksOfTheReviewsHaveAName(): void
+    {
+        $files = [
+            'posting_topic_review.html' => 'topic_review_row',
+            'posting_review.html' => 'post_review_row',
+            'mcp_topic.html' => 'postrow',
+            'ucp_pm_history.html' => 'history_row',
+        ];
+        foreach ($files as $name => $row) {
+            $markup = $this->markup($name);
+            self::assertStringNotContainsString("{{$row}.MINI_POST}", $markup, $name);
+            self::assertStringContainsString("{{ {$row}.MINI_POST ?: lang('POST') }}", $markup, $name);
+        }
+    }
+
+    /** Selects, checkboxes and radio buttons of the member list and UCP pages without a name (axe). */
+    public function testTheMemberAndUcpFormControlsHaveNames(): void
+    {
+        $expected = [
+            'memberlist_view.html' => ['<label for="memberlist-view-groups">', '<select name="g" id="memberlist-view-groups">'],
+            'memberlist_search.html' => [
+                '<select name="sd" aria-label="{L_SORT_DIRECTION}">',
+                '<select name="joined_select" aria-label="{{ lang(\'GENESIS_PHPBB_COMPARISON\', lang(\'JOINED\')) }}">',
+                '<select name="count_select" aria-label="{{ lang(\'GENESIS_PHPBB_COMPARISON\', lang(\'POSTS\')) }}">',
+            ],
+            'ucp_avatar_options.html' => ['<label for="avatar_driver">'],
+            'ucp_prefs_personal.html' => ['<select name="dateoptions" id="dateoptions" aria-label="{L_BOARD_DATE_FORMAT}"'],
+            'timezone_option.html' => ['aria-label="{L_SELECT_CURRENT_TIME}"'],
+            'ucp_prefs_view.html' => ['<label id="view-topics-days">', "{{ S_POST_SORT_DIR|replace({'<select ': '<select aria-labelledby=\"view-posts-dir\" '}) }}"],
+            'ucp_notifications.html' => ['aria-label="{{ notification_types.NAME|striptags }}{L_COLON} {notification_types.notification_methods.NAME}"'],
+            'ucp_groups_membership.html' => ['aria-label="{leader.GROUP_NAME}"', 'aria-label="{nonmember.GROUP_NAME}"'],
+            'ucp_pm_options.html' => ['<select name="full_move_to" aria-label="{L_MOVE_TO_FOLDER}">'],
+            'ucp_main_subscribed.html' => ['<dl class="row-item" role="presentation">'],
+        ];
+        foreach ($expected as $name => $snippets) {
+            foreach ($snippets as $snippet) {
+                self::assertStringContainsString($snippet, $this->markup($name), $name);
+            }
+        }
+        self::assertSame(6, substr_count($this->markup('ucp_prefs_view.html'), '|replace({\'<select \': \'<select aria-labelledby="view-'));
+
+        $lang = (string) file_get_contents(__DIR__ . '/../../platforms/phpbb/genesis/language/en/genesis_frontend.php');
+        self::assertStringContainsString("'GENESIS_PHPBB_COMPARISON' => '%s (comparison)'", $lang);
+    }
+
+    /**
+     * Member list and team page: prosilver's white table header text (for its coloured list background) on Argon's
+     * light table header was 1.15:1; prosilver's table text on its .bg3 rows (UCP notification groups) 4.25:1.
+     */
+    public function testTableHeadersAndSetApartRowsAreReadable(): void
+    {
+        $scss = (string) file_get_contents(self::STYLE . '/scss/_phpbb.scss');
+        self::assertMatchesRegularExpression('/\.forumbg table\.table1 thead th \{\s*background: \$navigation-background;\s*color: \$navigation-text-color;/', $scss);
+        self::assertMatchesRegularExpression('/table\.table1 tr\.bg3 td \{\s*color: \$base-text-color;/', $scss);
+        $css = (string) file_get_contents(self::STYLE . '/css-compiled/argon-phpbb.css');
+        self::assertStringContainsString('#phpbb .forumbg table.table1 thead th {', $css);
+        self::assertStringContainsString('#phpbb table.table1 tr.bg3 td {', $css);
+    }
+
     public function testTheThemeStylesheetsApplyToPhpbbsPageOnly(): void
     {
         foreach (glob(self::STYLE . '/theme/*.css') as $file) {

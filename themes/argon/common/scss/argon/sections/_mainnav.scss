@@ -92,7 +92,10 @@
                 }
             }
 
-            &.g-parent .g-menu-parent-indicator:after {
+            // The top level's own indicator only (a descendant selector also drew this chevron box around the
+            // caret of the parent items in its dropdown).
+            &.g-parent > .g-menu-parent-indicator:after,
+            &.g-parent > .g-menu-item-container > .g-menu-parent-indicator:after {
                 content: "";
                 display: inline-block;
                 width: 0.4rem;

@@ -104,6 +104,12 @@
 				margin: 3px 0;
 				padding: 0 5px;
 
+				// The submenu toggle of a parent item is the link's sibling (Genesis' menu markup; Gantry had the
+				// indicator inside the link): it has the link's colour, not the dropdown's (Bootstrap's dark text).
+				> .g-menu-parent-indicator {
+					color: $navigation-text-color;
+				}
+
 				> .g-menu-item-container {
 					color: $navigation-text-color;
 					border-radius: 3px;	
@@ -132,11 +138,17 @@
 						color: $white;
 						background-color: mix(#000000, $navigation-background, 30%);	
 					}
+					> .g-menu-parent-indicator {
+						color: $white;
+					}
 				}
 				&.active {
 					> .g-menu-item-container {
 						color: $white;
 						background-color: mix(#000000, $navigation-background, 50%);	
+					}
+					> .g-menu-parent-indicator {
+						color: $white;
 					}
 				}
 

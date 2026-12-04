@@ -297,6 +297,21 @@
   padding-left: .625rem;
 }
 
+#phpbb .forumbg table.table1 thead th {
+  background: #312f38;
+  color: #fff;
+  padding-top: .375rem;
+  padding-bottom: .375rem;
+}
+
+#phpbb .forumbg table.table1 thead th a {
+  color: #fff;
+}
+
+#phpbb .forumbg table.table1 thead th a:hover {
+  color: #4db2b3;
+}
+
 #phpbb ul.forums, #phpbb ul.topics {
   background: rgba(0,0,0,0);
   background-image: none;
@@ -578,6 +593,10 @@
 
 #phpbb .bg2 {
   background: #eceff3;
+}
+
+#phpbb table.table1 tr.bg3 td {
+  color: #424753;
 }
 
 #phpbb .postprofile {

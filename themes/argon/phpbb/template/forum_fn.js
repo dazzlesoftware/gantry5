@@ -109,6 +109,7 @@ jQuery(function($) {
 			showPanel = this.getAttribute('data-show-panel');
 
 		if (panels.length) {
+			subPanelTabs($childNodes);
 			activateSubPanel(showPanel, panels);
 			$childNodes.click(function () {
 				activateSubPanel(this.getAttribute('data-subpanel'), panels);
@@ -140,7 +141,36 @@ function activateSubPanel(p, panels) {
 	for (i = 0; i < panels.length; i++) {
 		jQuery('#' + panels[i]).css('display', panels[i] === showPanel ? 'block' : 'none');
 		jQuery('#' + panels[i] + '-tab').toggleClass('activetab', panels[i] === showPanel);
+		jQuery('a[data-subpanel="' + panels[i] + '"][role="tab"]').attr('aria-selected', panels[i] === showPanel ? 'true' : 'false');
 	}
+}
+
+/**
+* Argon: the sub-panel links (posting options, attachments, poll; MCP topic panels) are tabs once the script
+* switches the panels: their list is the tablist (its items are only containers), each link is a tab that
+* controls its panel and says whether it is selected (activateSubPanel), each panel is a tabpanel. Without the
+* script they stay links to panels that are all shown. Also applies to tabs added by extensions
+* (posting_editor_add_panel_tab).
+*/
+function subPanelTabs($links) {
+	'use strict';
+
+	$links.each(function() {
+		var panel = this.getAttribute('data-subpanel'),
+			$item = jQuery(this).parent('li'),
+			$panel = jQuery('#' + panel);
+
+		$item.attr('role', 'presentation').parent('ul, ol').attr('role', 'tablist');
+		this.setAttribute('role', 'tab');
+		this.setAttribute('aria-controls', panel);
+		this.setAttribute('aria-selected', 'false');
+		if (!this.id) {
+			this.id = panel + '-tab-link';
+		}
+		if ($panel.length) {
+			$panel.attr({ role: 'tabpanel', 'aria-labelledby': this.id });
+		}
+	});
 }
 
 function selectCode(a) {
@@ -810,7 +840,16 @@ function parseDocument($container) {
 			$menu = $item.find('.dropdown-contents'),
 			maxHeight = 0,
 			lastWidth = false,
-			responsive = false;
+			responsive = false,
+			tablist = $ul.attr('role') === 'tablist';
+
+		// Argon: in a tablist (sub-panel tabs, subPanelTabs()) everything is a tab or only a container: the
+		// "more" toggle is a tab that opens the list of the tabs that do not fit.
+		if (tablist) {
+			$item.attr('role', 'presentation');
+			$item.find('a.responsive-tab-link').attr({ role: 'tab', 'aria-haspopup': 'true' });
+			$menu.attr('role', 'presentation');
+		}
 
 		$links.each(function() {
 			var $this = $(this);
@@ -847,7 +886,8 @@ function parseDocument($container) {
 
 			for (i = total - 1; i >= 0; i--) {
 				$tab = $availableTabs.eq(i);
-				$menu.prepend($tab.clone(true).removeClass('tab'));
+				// Argon: the copy has no ids (they stay unique).
+				$menu.prepend($tab.clone(true).removeClass('tab').removeAttr('id').find('[id]').removeAttr('id').end());
 				$tab.hide();
 				if ($this.height() <= maxHeight) {
 					$menu.find('a').click(function() {
@@ -955,8 +995,8 @@ jQuery(function($) {
 		return result;
 	};
 
-	// Links acting as buttons (role="button") are activated by Space too, like buttons.
-	$(document).on('keydown', 'a[role="button"]', function(e) {
+	// Links acting as buttons (role="button") or tabs are activated by Space too, like buttons.
+	$(document).on('keydown', 'a[role="button"], a[role="tab"]', function(e) {
 		if (e.key === ' ' || e.keyCode === 32) {
 			e.preventDefault();
 			$(this).trigger('click');

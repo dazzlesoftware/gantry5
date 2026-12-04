@@ -25,4 +25,7 @@ $lang = array_merge($lang, [
     'GENESIS_PHPBB_NAV_FOOTER' => 'Board footer links',
     // The menu phpBB's script makes of the links that do not fit on one line (forum_fn.js).
     'GENESIS_PHPBB_MORE_LINKS' => 'More links',
+    // The name of the comparison select next to a field of the member search (memberlist_search.html):
+    // "Joined (comparison)" next to the date field named "Joined".
+    'GENESIS_PHPBB_COMPARISON' => '%s (comparison)',
 ]);

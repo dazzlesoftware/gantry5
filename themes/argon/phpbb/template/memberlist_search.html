@@ -43,24 +43,24 @@
 	<!-- EVENT memberlist_search_sorting_options_before -->
 	<dl>
 		<dt><label for="sk" class="label3">{L_SORT_BY}{L_COLON}</label></dt>
-		<dd><select name="sk" id="sk">{S_SORT_OPTIONS}</select> <select name="sd">{S_ORDER_SELECT}</select></dd>
+		<dd><select name="sk" id="sk">{S_SORT_OPTIONS}</select> <select name="sd" aria-label="{L_SORT_DIRECTION}">{S_ORDER_SELECT}</select></dd>
 	</dl>
 	</fieldset>
 
 	<fieldset class="fields1 column2">
 	<dl>
 		<dt><label for="joined">{L_JOINED}{L_COLON}</label></dt>
-		<dd><select name="joined_select">{S_JOINED_TIME_OPTIONS}</select> <input class="inputbox medium" type="text" name="joined" id="joined" value="{JOINED}" /></dd>
+		<dd><select name="joined_select" aria-label="{{ lang('GENESIS_PHPBB_COMPARISON', lang('JOINED')) }}">{S_JOINED_TIME_OPTIONS}</select> <input class="inputbox medium" type="text" name="joined" id="joined" value="{JOINED}" /></dd>
 	</dl>
 <!-- IF S_VIEWONLINE -->
 	<dl>
 		<dt><label for="active">{L_LAST_ACTIVE}{L_COLON}</label></dt>
-		<dd><select name="active_select">{S_ACTIVE_TIME_OPTIONS}</select> <input class="inputbox medium" type="text" name="active" id="active" value="{ACTIVE}" /></dd>
+		<dd><select name="active_select" aria-label="{{ lang('GENESIS_PHPBB_COMPARISON', lang('LAST_ACTIVE')) }}">{S_ACTIVE_TIME_OPTIONS}</select> <input class="inputbox medium" type="text" name="active" id="active" value="{ACTIVE}" /></dd>
 	</dl>
 <!-- ENDIF -->
 	<dl>
 		<dt><label for="count">{L_POSTS}{L_COLON}</label></dt>
-		<dd><select name="count_select">{S_COUNT_OPTIONS}</select> <input class="inputbox medium" type="number" min="0" name="count" id="count" value="{COUNT}" /></dd>
+		<dd><select name="count_select" aria-label="{{ lang('GENESIS_PHPBB_COMPARISON', lang('POSTS')) }}">{S_COUNT_OPTIONS}</select> <input class="inputbox medium" type="number" min="0" name="count" id="count" value="{COUNT}" /></dd>
 	</dl>
 <!-- IF S_IP_SEARCH_ALLOWED -->
 	<dl>

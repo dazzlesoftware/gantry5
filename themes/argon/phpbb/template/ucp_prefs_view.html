@@ -58,29 +58,29 @@
 		<hr />
 		<!-- EVENT ucp_prefs_view_select_menu_prepend -->
 		<dl>
-			<dt><label>{L_VIEW_TOPICS_DAYS}{L_COLON}</label></dt>
-			<dd>{S_TOPIC_SORT_DAYS}</dd>
+			<dt><label id="view-topics-days">{L_VIEW_TOPICS_DAYS}{L_COLON}</label></dt>
+			<dd>{{ S_TOPIC_SORT_DAYS|replace({'<select ': '<select aria-labelledby="view-topics-days" '}) }}</dd>
 		</dl>
 		<dl>
-			<dt><label>{L_VIEW_TOPICS_KEY}{L_COLON}</label></dt>
-			<dd>{S_TOPIC_SORT_KEY}</dd>
+			<dt><label id="view-topics-key">{L_VIEW_TOPICS_KEY}{L_COLON}</label></dt>
+			<dd>{{ S_TOPIC_SORT_KEY|replace({'<select ': '<select aria-labelledby="view-topics-key" '}) }}</dd>
 		</dl>
 		<dl>
-			<dt><label>{L_VIEW_TOPICS_DIR}{L_COLON}</label></dt>
-			<dd>{S_TOPIC_SORT_DIR}</dd>
+			<dt><label id="view-topics-dir">{L_VIEW_TOPICS_DIR}{L_COLON}</label></dt>
+			<dd>{{ S_TOPIC_SORT_DIR|replace({'<select ': '<select aria-labelledby="view-topics-dir" '}) }}</dd>
 		</dl>
 		<hr />
 		<dl>
-			<dt><label>{L_VIEW_POSTS_DAYS}{L_COLON}</label></dt>
-			<dd>{S_POST_SORT_DAYS}</dd>
+			<dt><label id="view-posts-days">{L_VIEW_POSTS_DAYS}{L_COLON}</label></dt>
+			<dd>{{ S_POST_SORT_DAYS|replace({'<select ': '<select aria-labelledby="view-posts-days" '}) }}</dd>
 		</dl>
 		<dl>
-			<dt><label>{L_VIEW_POSTS_KEY}{L_COLON}</label></dt>
-			<dd>{S_POST_SORT_KEY}</dd>
+			<dt><label id="view-posts-key">{L_VIEW_POSTS_KEY}{L_COLON}</label></dt>
+			<dd>{{ S_POST_SORT_KEY|replace({'<select ': '<select aria-labelledby="view-posts-key" '}) }}</dd>
 		</dl>
 		<dl>
-			<dt><label>{L_VIEW_POSTS_DIR}{L_COLON}</label></dt>
-			<dd>{S_POST_SORT_DIR}</dd>
+			<dt><label id="view-posts-dir">{L_VIEW_POSTS_DIR}{L_COLON}</label></dt>
+			<dd>{{ S_POST_SORT_DIR|replace({'<select ': '<select aria-labelledby="view-posts-dir" '}) }}</dd>
 		</dl>
 		<!-- EVENT ucp_prefs_view_select_menu_append -->
 		</fieldset>

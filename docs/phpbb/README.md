@@ -53,6 +53,26 @@ are scoped with `:where(#phpbb)`, which adds no specificity. Bootstrap's and the
 reconciled with prosilver's in `scss/_phpbb-compat.scss`. phpBB's navigation bar has the class `phpbb-navbar`
 (Bootstrap's `.navbar` is Genesis' menu).
 
+## Accessibility of the board pages (Argon)
+
+Beyond prosilver, Argon's templates and `forum_fn.js` (all template events kept):
+
+- **Option tabs** of the posting form (options, attachments, poll, and tabs added through
+  `posting_editor_add_panel_tab`) and of the MCP topic page: once `forum_fn.js` switches the panels, their list is a
+  `tablist`, its items are containers only, each link is a `tab` with `aria-selected` and `aria-controls`, each
+  panel a `tabpanel`; Space activates a tab. Without the script they stay links to panels that are all shown, so the
+  templates have no tab roles.
+- **Names:** topic icon radio buttons (the icon's alternative text, else its file name: `misc/fire.gif` is "fire"),
+  the message and signature fields, the post links of the topic and post reviews (phpBB sets their text only on
+  viewtopic.php: "Post" otherwise), the selects of the member search (the comparison selects are named
+  `GENESIS_PHPBB_COMPARISON` in the extension's `genesis_frontend` language file), the UCP display, date, time
+  zone, avatar, notification and group controls, the folder selects of the private message settings.
+- **Colours:** the header row of the member list and team tables is the list cards' dark header bar (prosilver's
+  white header text was on Argon's light table header); UCP rows set apart with `.bg3` use Argon's text colour.
+
+Not changed: the colour of a group name is the group's colour set in the ACP (phpBB's default for Global moderators,
+`#00AA00`, is 3.1:1 on white; choose a darker colour for AA).
+
 ## Build only phpBB packages
 
 From `bin/builder`, run:
