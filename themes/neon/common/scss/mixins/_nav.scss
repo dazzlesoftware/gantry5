@@ -48,6 +48,12 @@
 				color: $section-text-color;
 			}
 
+			// The submenu toggle of a parent item is the link's sibling: the link's colour, not Bootstrap's dark
+			// button text.
+			> .g-menu-parent-indicator.dropdown-toggle {
+				color: $section-text-color;
+			}
+
 			&:not(.g-menu-item-type-particle):not(.g-menu-item-type-module) {
 				&:hover, &.active {
 					background: darken($section-background, 10%);

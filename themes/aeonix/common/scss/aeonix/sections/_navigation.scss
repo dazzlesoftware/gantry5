@@ -80,7 +80,7 @@
 				margin-right: 5px;
 
 				> .g-menu-item-container {
-					color: lighten($navigation-text-color, 30%);
+					color: readable-color(lighten($navigation-text-color, 30%), $navigation-background);
 					font-family: get-font-family($font-family-bold);
 					padding: 0 15px;
 					height: 40px;
@@ -93,12 +93,12 @@
 				}
 				&:hover {
 					> .g-menu-item-container {
-						color: $accent-color-1;
+						color: readable-color($accent-color-1, $navigation-background);
 						.g-menu-item-title {
 							border-bottom: 0;
 						}						
 						> .g-selected {
-							color: $accent-color-1;
+							color: readable-color($accent-color-1, $navigation-background);
 						}
 					}
 				}
@@ -109,10 +109,10 @@
 							border-bottom: 0;
 						}					
 						> .g-selected {
-							color: $accent-color-1;							
+							color: readable-color($accent-color-1, $navigation-background);							
 						}
 						&:hover { 
-							color: $accent-color-1;
+							color: readable-color($accent-color-1, $navigation-background);
 						}	
 					}
 					&:after {

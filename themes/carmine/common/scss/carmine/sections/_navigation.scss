@@ -39,7 +39,7 @@
 
 				> .g-menu-item-container {
 					overflow: hidden;
-					color: $navigation-text-color;
+					color: readable-color($navigation-text-color, $navigation-background);
 					font-family: get-font-family($font-family-default);
 					text-transform: uppercase;
 					padding: 0 15px;

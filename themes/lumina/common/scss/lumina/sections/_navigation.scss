@@ -81,7 +81,7 @@
           @include media-breakpoint-only(md) {
             font-size: $core-font-size - 0.25;
           }
-          & { color: fade-out($navigation-text-color, 0.55); }
+          & { color: fade-out($navigation-text-color, 0.45); }
           & { padding: 0; }
           .g-menu-parent-indicator {
             &:after {

@@ -1,5 +1,8 @@
+// The navigation colour, darker where its text needs it (WCAG AA).
+$neon-navigation-background: readable-background($navigation-background, $navigation-text-color);
+
 #g-navigation {
-    background: $navigation-background;
+    background: $neon-navigation-background;
     color: $navigation-text-color;
     text-align: center;
     position: relative;
@@ -10,7 +13,7 @@
     }
 
     a {
-        color: lighten($navigation-background, 40%);
+        color: lighten($neon-navigation-background, 40%);
 
         &:hover {
             color: $navigation-text-color;
@@ -19,21 +22,21 @@
 
     .g-social {
         a {
-            background: darken($navigation-background, 6%);
+            background: darken($neon-navigation-background, 6%);
             border: none;
             text-decoration: none;
             color: $navigation-text-color;
             transition: background 0.2s;
 
             &:hover {
-                background: lighten($navigation-background, 6%);
+                background: lighten($neon-navigation-background, 6%);
             }
         }
     }
 
     .g-main-nav {
         margin: (-1 * ($content-padding + $content-margin));
-        @include main-nav-colors($navigation-background, $navigation-text-color, $main-background, $main-text-color);
+        @include main-nav-colors($neon-navigation-background, $navigation-text-color, $main-background, $main-text-color);
 
         .g-toplevel {
             display: flex;
@@ -43,7 +46,7 @@
         }
     }
 
-    @include main-nav-indicators($navigation-background, $navigation-text-color);
+    @include main-nav-indicators($neon-navigation-background, $navigation-text-color);
 
     .search {
         input {

@@ -38,6 +38,19 @@
         color: $navigation-text-color;
     }
 
+    // The main menu in the sliding menu panel keeps the menu colours (the navigation link colour above is
+    // for the navigation's own background, not the panel's).
+    .slidingmenu .g-main-nav .g-toplevel > li {
+        > .g-menu-item-container {
+            color: $menustyle-text-color;
+        }
+        &:hover, &.active {
+            > .g-menu-item-container {
+                color: $menustyle-text-color-active;
+            }
+        }
+    }
+
     // Social
     .g-social {
         a {

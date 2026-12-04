@@ -16,7 +16,7 @@ top:
   background: 'rgba(0, 0, 0, 0)'
   text-color: '#888888'
 navigation:
-  background: 'rgba(0, 0, 0, 0)'
+  background: 'rgba(0, 0, 0, 0.65)'
   text-color: '#ffffff'
 header:
   background: '#017494'

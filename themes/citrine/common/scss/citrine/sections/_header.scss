@@ -83,6 +83,11 @@
                 width: 100%;
             }
         }
+        @if $header-background-image {
+            // A veil of the header colour over the pictures behind the menu: its text stays readable on their
+            // light areas.
+            background-color: fade-out($header-background, 0.15);
+        }
         background-image: linear-gradient(to left, transparent, transparentize($white, 0.97));
         .dir-rtl & {
             background-image: linear-gradient(to right, transparent, transparentize($white, 0.97));
@@ -320,7 +325,8 @@
 
                 > .g-menu-item-container {
                     > .g-menu-item-content {
-                        color: $accent-color-4;
+                        // Readable on the header colour and on its veil over a white picture (with room for its highlight).
+                        color: readable-color(readable-color($accent-color-4, mix($header-background, $white, 80%)), $header-background);
                     }
                     .g-menu-parent-indicator {
                         &:after {

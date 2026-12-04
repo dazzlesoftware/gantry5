@@ -21,7 +21,7 @@ form:
             text-color-active:
               type: input.colorpicker
               label: Hover & Active Text
-              default: "#3b83db"
+              default: "#2673d1"
             background-active:
               type: input.colorpicker
               label: Active Background

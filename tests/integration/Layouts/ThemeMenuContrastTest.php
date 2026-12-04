@@ -9,9 +9,10 @@ use Genesis\Tests\Integration\Support\MenuContrast;
 use Genesis\Tests\Integration\Support\RendersThemePages;
 
 /**
- * The main menu of every theme meets WCAG 2.1 AA contrast with the theme's default style: the links of its first
- * dropdown (normal, hover and active item) and the submenu indicator of a parent item in it, on a desktop; the
- * offcanvas panel's text, top-level and dropdown links and indicators of the mobile menu.
+ * The main menu of every theme meets WCAG 2.1 AA contrast with the theme's default style: its top-level links
+ * (normal, hover, active item and the parent item whose dropdown is open), the links of its first dropdown (normal,
+ * hover and active item) and the submenu indicator of a parent item in it, on a desktop; the offcanvas panel's
+ * text, top-level and dropdown links and indicators of the mobile menu.
  * Text needs 4.5:1, an indicator glyph 3:1 (non-text contrast).
  *
  * The default layout preset is rendered as a full page with the theme's stylesheets compiled by the SCSS compiler
@@ -25,7 +26,10 @@ use Genesis\Tests\Integration\Support\RendersThemePages;
  * cannot be decided from colours alone and fail the test with an explanation: a background image showing through
  * (no opaque background colour above it), and a dropdown that is not opaque (it is positioned over the page
  * content under the menu, whose colour depends on the page). Every theme's dropdown and offcanvas panel paints an
- * opaque background, so neither applies today.
+ * opaque background, so neither applies today. The top-level items are often over a background image (a header
+ * picture): its colours are read (BackgroundImages: gradient stops, SVG paints, the lightest and darkest pixels
+ * of a raster image) and the text needs the minimum contrast on each of them; only an image that cannot be read
+ * fails as above.
  *
  * Group theme-particles: `php bin/test --suite=themes` runs it once per theme (data sets "<theme>/...").
  *
@@ -56,8 +60,14 @@ final class ThemeMenuContrastTest extends IntegrationTestCase
             $yaml
         ));
 
-        $results = MenuContrast::measure($html, $this->stylesheets($html));
-        if ($results === ['desktop' => 'no menu', 'mobile' => 'no menu']) {
+        // Background images: url()s are relative to the compiled CSS (shared media folder); theme images are in
+        // the theme's images folder.
+        $results = MenuContrast::measure($html, $this->stylesheets($html), [
+            GENESIS_ROOT . "/tests/.sites/.cache/{$theme}/media/css-compiled",
+            GENESIS_ROOT . "/themes/{$theme}/common/images",
+            GENESIS_ROOT . "/themes/{$theme}/common",
+        ]);
+        if ($results === ['desktop' => 'no menu', 'desktop top-level' => 'no menu', 'mobile' => 'no menu']) {
             self::assertStringNotContainsString('id="g-offcanvas"', $html, 'A page without a main menu: its offcanvas panel is checked.');
 
             return;
@@ -82,7 +92,7 @@ final class ThemeMenuContrastTest extends IntegrationTestCase
                 continue;
             }
             if ($result['ratio'] < $result['minimum']) {
-                $failures[] = sprintf('%s: %s on %s is %.2f:1 (minimum %.1f:1)', $check, $result['text'], $result['background'], $result['ratio'], $result['minimum']);
+                $failures[] = sprintf('%s: %s on %s is %.2f:1 (minimum %.1f:1) [%s]', $check, $result['text'], $result['background'], $result['ratio'], $result['minimum'], $result['rules']);
             }
         }
 

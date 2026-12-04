@@ -41,25 +41,25 @@
 			> li {
 				margin: 0 0.05rem;
 				> .g-menu-item-container {
-					color: $navigation-text-color;
+					color: readable-color($navigation-text-color, $navigation-background);
 					border-radius: $border-radius;
 				}
 				&:hover {
 					> .g-menu-item-container {
-						color: $navigation-text-color;
+						color: readable-color($navigation-text-color, lighten($navigation-text-color, 50%));
 						background: lighten($navigation-text-color, 50%);
 						> .g-selected {
-							color: $navigation-text-color;
+							color: readable-color($navigation-text-color, lighten($navigation-text-color, 50%));
 							background: lighten($navigation-text-color, 50%);
 						}
 					}
 				}
 				&.active {
 					> .g-menu-item-container {
-						color: $white;
+						color: readable-color($white, darken($accent-color-1, 10%));
 						background: darken($accent-color-1, 10%);
 						> .g-selected {
-							color: $white;
+							color: readable-color($white, darken($accent-color-1, 10%));
 							background: darken($accent-color-1, 10%);
 						}
 					}

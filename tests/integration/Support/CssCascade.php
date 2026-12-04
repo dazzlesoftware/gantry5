@@ -249,6 +249,76 @@ final class CssCascade
     }
 
     /**
+     * The backgrounds that can show behind the element, background images included: the background colours of
+     * its ancestors and itself composited over white (the canvas) as background(), where a background image
+     * replaces each backdrop below it by the colours it paints over it. $layer gives the colours of one image
+     * layer (url() or gradient) and whether it covers the whole box (else what is under it shows beside it);
+     * null if they are unknown.
+     *
+     * @param callable(string): ?array{colours: list<array{float, float, float, float}>, covers: bool} $layer
+     * @return array{0: list<array{float, float, float, float}>, 1: ?\DOMElement} the opaque backdrops, and the
+     *         element whose background image has unknown colours (null if none)
+     */
+    public function backdrops(\DOMElement $element, callable $layer): array
+    {
+        $chain = [];
+        for ($node = $element; $node instanceof \DOMElement; $node = $node->parentNode) {
+            $chain[] = $node;
+        }
+        $backdrops = [[255.0, 255.0, 255.0, 1.0]];
+        $unknown = null;
+        foreach (array_reverse($chain) as $node) {
+            $style = $this->style($node);
+            $color = $style['background-color'];
+            if ($color[3] >= 1.0) {
+                $backdrops = [$color];
+                $unknown = null;
+            } else {
+                $backdrops = array_map(static fn (array $b): array => self::over($color, $b), $backdrops);
+            }
+            $image = $style['background-image'];
+            if ($image === null || $image === 'none') {
+                continue;
+            }
+            // The first layer is painted on top.
+            foreach (array_reverse(self::splitTopLevel($image, ',')) as $value) {
+                $value = trim($value);
+                if ($value === 'none') {
+                    continue;
+                }
+                $paint = $layer($value);
+                if ($paint === null) {
+                    $unknown = $node;
+                    continue;
+                }
+                $next = $paint['covers'] ? [] : $backdrops;
+                foreach ($backdrops as $backdrop) {
+                    foreach ($paint['colours'] as $colour) {
+                        $next[] = self::over($colour, $backdrop);
+                    }
+                }
+                $backdrops = self::distinct($next);
+            }
+        }
+
+        return [$backdrops, $unknown];
+    }
+
+    /**
+     * @param list<array{float, float, float, float}> $colours
+     * @return list<array{float, float, float, float}>
+     */
+    private static function distinct(array $colours): array
+    {
+        $unique = [];
+        foreach ($colours as $colour) {
+            $unique[self::hex($colour)] = $colour;
+        }
+
+        return array_values($unique);
+    }
+
+    /**
      * Whether the background colours of $element and its ancestors up to $ancestor (both included) cover what is
      * under $ancestor (their combined opacity is 1).
      */
@@ -443,7 +513,13 @@ final class CssCascade
             $background === 'currentcolor' => $style['color'],
             default => self::parseColor($background) ?? [0.0, 0.0, 0.0, 0.0],
         };
-        $style['background-image'] = $value('background-image');
+        $image = $value('background-image');
+        $style['background-image'] = match (true) {
+            // "background: inherit" (Elara's containers) takes the parent's image as well as its colour.
+            $image === 'inherit' => $this->style($element->parentNode instanceof \DOMElement ? $element->parentNode : $element)['background-image'],
+            in_array($image, ['initial', 'unset', 'revert', 'revert-layer'], true) => null,
+            default => $image,
+        };
 
         $border = $value('border-top-color');
         $style['border-top-color'] = $border === null || in_array($border, ['currentcolor', 'initial', 'unset', 'inherit'], true)
@@ -492,7 +568,18 @@ final class CssCascade
                     $color = $token;
                 }
             }
-            $image = preg_match('/\b(url|[a-z-]*gradient|image-set|image)\(/i', $value) ? 'image' : 'none';
+            // The image of each layer (url() or a gradient), as background-image lists them.
+            $images = [];
+            foreach ($layers as $layer) {
+                $image = 'none';
+                foreach (self::splitTopLevel($layer, ' ') as $token) {
+                    if (preg_match('/^(url|[a-z-]*gradient|image-set|image)\(/i', $token)) {
+                        $image = $token;
+                    }
+                }
+                $images[] = $image;
+            }
+            $image = array_filter($images, static fn (string $i): bool => $i !== 'none') ? implode(', ', $images) : 'none';
 
             return ['background-color' => $color, 'background-image' => $image];
         }
