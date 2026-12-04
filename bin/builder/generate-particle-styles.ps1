@@ -1,7 +1,11 @@
 param(
     [string]$ParticlesPath = (Join-Path $PSScriptRoot '..\..\engines\common\genesis-core\particles'),
-    [string]$StylesPath = (Join-Path $PSScriptRoot '..\..\themes\argon\common\blueprints\styles')
+    [string]$StylesPath = (Join-Path $PSScriptRoot '..\..\engines\common\genesis-core\blueprints\styles')
 )
+
+# Writes the shared Particle Styles sections (the fields, with the particle's defaults) into the
+# engine, used by every theme. The default values of each theme are written by
+# bin/builder/generate-theme-particle-styles.php. See docs/architecture/particle-styles.md.
 
 $styleTypes = @('input.colorpicker', 'input.fonts')
 $styleLabels = '(?i)(color|background|font|size|width|height|padding|margin|gap|space|spacing|border|radius|align|element|opacity|shadow|shape|style|weight|line height|marker|layout|column|drop cap|position|quote|rating|arrow|indicator|icon)'

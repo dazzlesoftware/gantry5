@@ -29,6 +29,7 @@ use Genesis\Framework\Document;
 use Genesis\Framework\Genesis;
 use Genesis\Framework\Markdown\Parsedown;
 use Genesis\Framework\Markdown\ParsedownExtra;
+use Genesis\Framework\ParticleStyles;
 use Genesis\Framework\Platform;
 use Genesis\Framework\Request;
 use DazzleSoftware\Toolbox\ArrayTraits\NestedArrayAccess;
@@ -115,6 +116,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
             new TwigFunction('nested', [$this, 'nestedFunc']),
             new TwigFunction('parse_assets', [$this, 'parseAssetsFunc']),
             new TwigFunction('colorContrast', [$this, 'colorContrastFunc']),
+            new TwigFunction('particle_styles', [$this, 'particleStylesFunc']),
             new TwigFunction('get_cookie', [$this, 'getCookie']),
             new TwigFunction('preg_match', [$this, 'pregMatch']),
             new TwigFunction('imagesize', [$this, 'imageSize'], ['is_safe' => ['html']]),
@@ -829,6 +831,23 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
         }
 
         return \implode("\n", $raw);
+    }
+
+    /**
+     * The settings of a particle with the Particle Styles of the outline
+     * (Genesis\Framework\ParticleStyles::apply()).
+     *
+     * @param string $particle the particle type
+     * @param mixed $values the settings of the particle (defaults joined with its attributes)
+     * @param mixed $attributes the attributes stored on the particle
+     * @return array
+     */
+    public function particleStylesFunc(string $particle, mixed $values, mixed $attributes = []): array
+    {
+        $values = is_array($values) || is_object($values) ? $values : [];
+        $attributes = is_array($attributes) || is_object($attributes) ? $attributes : [];
+
+        return ParticleStyles::forConfig(Genesis::instance()['config'])->apply($particle, $values, $attributes);
     }
 
     /**

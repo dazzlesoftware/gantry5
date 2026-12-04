@@ -15,6 +15,7 @@ use Genesis\Component\Config\BlueprintForm;
 use Genesis\Component\Config\ConfigFileFinder;
 use Genesis\Component\File\CompiledYamlFile;
 use Genesis\Framework\Genesis;
+use Genesis\Framework\ParticleStyles;
 use Genesis\Framework\Theme as SiteTheme;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 
@@ -49,10 +50,13 @@ class Styles
 
             $this->blocks = [];
             foreach ($files as $key => $fileArray) {
-                $filename = key($fileArray);
-                $file = CompiledYamlFile::instance(GENESIS_ROOT . '/' . $filename);
-                $this->blocks[$key] = (array) $file->content();
-                $file->free();
+                $block = $this->load((string) $key, (string) key($fileArray));
+                // Particle Styles of a particle the theme does not have, or replaced by its own
+                // particle without a Style Source field, would change nothing: not a block.
+                if (($block['type'] ?? null) === 'particle' && !$this->isParticleStyleActive((string) $key)) {
+                    continue;
+                }
+                $this->blocks[$key] = $block;
             }
         }
 
@@ -91,12 +95,49 @@ class Styles
             throw new \RuntimeException('Settings not found.', 404);
         }
 
-        $filename = key($files[$id]);
+        $block = $this->load($id, (string) key($files[$id]));
+        if (($block['type'] ?? null) === 'particle' && !$this->isParticleStyleActive($id)) {
+            throw new \RuntimeException('Settings not found.', 404);
+        }
+
+        return $block;
+    }
+
+    /**
+     * A style block as its file defines it. A theme file extending the block of the engine
+     * (`extends@`, e.g. Particle Styles with the theme's default values) is read with it.
+     *
+     * @param string $id
+     * @param string $filename the file of the theme (the first one found)
+     * @return array
+     */
+    protected function load(string $id, string $filename): array
+    {
         $file = CompiledYamlFile::instance(GENESIS_ROOT . '/' . $filename);
-        $particle = (array) $file->content();
+        $block = (array) $file->content();
         $file->free();
 
-        return $particle;
+        if (isset($block['extends@']) || isset($block['@extends']) || isset($block['@extends@'])) {
+            $block = $this->getBlueprintForm($id)->toArray();
+        }
+
+        return $block;
+    }
+
+    /**
+     * True when a Particle Styles block (particle-<name>) applies to a particle of the theme:
+     * the particle exists and has a Style Source field (Genesis\Framework\ParticleStyles).
+     *
+     * @param string $id
+     * @return bool
+     */
+    protected function isParticleStyleActive(string $id): bool
+    {
+        if (!\str_starts_with($id, 'particle-')) {
+            return true;
+        }
+
+        return ParticleStyles::fieldsOf($this->container['blueprints'], \substr($id, \strlen('particle-'))) !== [];
     }
 
     /**

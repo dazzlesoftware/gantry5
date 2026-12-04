@@ -63,7 +63,7 @@ final class TwigExtensionTest extends IntegrationTestCase
         ], $filters);
         self::assertEqualsCanonicalizing([
             'nested', 'parse_assets', 'colorContrast', 'get_cookie', 'preg_match', 'imagesize', 'is_selected', 'url',
-            'instagram_feed', 'array', 'json_decode', 'preg_split',
+            'instagram_feed', 'array', 'json_decode', 'preg_split', 'particle_styles',
         ], $functions, 'taxonomy_categories is only registered on Grav.');
 
         self::assertCount(8, $extension->getTokenParsers());
@@ -353,6 +353,21 @@ final class TwigExtensionTest extends IntegrationTestCase
         // Objects with their own nested access (configuration).
         $config = new \Genesis\Component\Config\Config(['x' => ['y' => 'from config']]);
         self::assertSame('from config', $this->render('{{ nested(config, "x.y") }}', ['config' => $config]));
+    }
+
+    public function testParticleStylesFunction(): void
+    {
+        // ParticleStylesTest covers the precedence; here: the values the templates pass.
+        $template = '{{ particle_styles(type, particle, attributes)|json_encode|raw }}';
+        $render = fn (array $context): array => json_decode($this->render($template, $context), true);
+
+        $particle = ['background' => '#3366ff', 'stylesource' => 'inherit'];
+        self::assertSame('#3366ff', $render(['type' => 'button', 'particle' => $particle, 'attributes' => []])['background'], 'The engine Particle Styles default.');
+        self::assertSame('#010203', $render(['type' => 'button', 'particle' => ['background' => '#010203'], 'attributes' => (object) ['background' => '#010203']])['background'], 'Attributes may be objects.');
+        self::assertSame(['a' => 1], $render(['type' => 'date', 'particle' => ['a' => 1], 'attributes' => null]), 'Particles without Particle Styles are unchanged.');
+        $values = $render(['type' => 'button', 'particle' => null, 'attributes' => 'x']);
+        self::assertSame('#3366ff', $values['background'], 'Not an array: no settings, the Particle Styles only.');
+        self::assertArrayNotHasKey('stylesource', $values);
     }
 
     public function testColorContrast(): void

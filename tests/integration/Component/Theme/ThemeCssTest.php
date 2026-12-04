@@ -55,7 +55,11 @@ final class ThemeCssTest extends IntegrationTestCase
 
         self::assertSame(['default', 'other', 'third'], FakeCssCompiler::$compiled);
         // The style settings of the outline.
-        self::assertSame(['base-color'], array_keys(FakeCssCompiler::$variablesUsed[1]));
+        $variables = array_keys(FakeCssCompiler::$variablesUsed[1]);
+        $particleStyles = array_filter($variables, static fn (string $name): bool => str_starts_with($name, 'particle-'));
+        self::assertSame(['base-color'], array_values(array_diff($variables, $particleStyles)));
+        // And the defaults of the Particle Styles of the engine (genesis-core/blueprints/styles).
+        self::assertContains('particle-button-background', $particleStyles);
         self::assertSame([
             'default' => ['main' => ['one', 'two']],
             'other' => ['extra' => ['three']],
