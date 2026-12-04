@@ -169,7 +169,17 @@
                 }
             }
 
+            // The submenu toggle of a parent item is the link's sibling (Genesis' menu markup): it has the link's
+            // colour, not the dropdown's (Bootstrap's dark text, 1:1 on Virelia's dark dropdown).
+            > .g-menu-parent-indicator.dropdown-toggle {
+                color: $menustyle-sublevel-text-color;
+            }
+
             &:hover, &.active {
+                > .g-menu-parent-indicator.dropdown-toggle {
+                    color: $menustyle-sublevel-text-color-active;
+                }
+
                 > .g-menu-item-container {
                     color: $menustyle-sublevel-text-color-active;
                 }

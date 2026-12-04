@@ -85,10 +85,10 @@
 						}
 					}
 					&.active {
-						background: darken($accent-color-1, 8%);
+						background: darken(readable-background($accent-color-1, $offcanvas-text-color), 8%);
 					}
 					&:hover {
-						background: darken($accent-color-1, 5%);
+						background: darken(readable-background($accent-color-1, $offcanvas-text-color), 5%);
 					}
 				}
 				&.g-menu-item-link-parent {

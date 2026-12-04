@@ -131,7 +131,7 @@
 		}
 
 		.g-dropdown {
-			background: lighten($navigation-background, 18%);
+			background: readable-background(lighten($navigation-background, 18%), darken($navigation-text-color, 45%));
 			border-radius: 3px;
 			border: 1px solid transparent;
 			padding: 0 5px;

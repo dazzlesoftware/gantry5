@@ -40,4 +40,4 @@ form:
             sublevel-background-active:
               type: input.colorpicker
               label: Hover & Active Bg
-              default: "#2276e3"
+              default: "#1d73e2"

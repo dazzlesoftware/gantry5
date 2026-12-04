@@ -86,7 +86,7 @@
                     }
 
                     &:hover {
-                        color: $accent-color-1;
+                        color: readable-color($accent-color-1, mix($black, $base-background, 5%));
                     }
                 }
                 &:hover {

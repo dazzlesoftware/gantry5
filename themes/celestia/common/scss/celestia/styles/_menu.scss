@@ -106,7 +106,8 @@
                     margin-top: -0.65rem;
                     &:after {
                         content: "\f105";
-                        opacity: 0.5;
+                        // Not dimmed: at 50 % opacity the caret was 2.8:1 on Celestia's dropdown (WCAG non-text contrast: 3:1).
+                        opacity: 1;
                         position: relative;
                         top: 0.7rem;
                     }

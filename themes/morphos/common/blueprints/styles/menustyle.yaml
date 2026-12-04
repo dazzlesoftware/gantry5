@@ -36,4 +36,4 @@ form:
             sublevel-background:
               type: input.colorpicker
               label: Background
-              default: "rgba(0, 0, 0, 0.5)"
+              default: "#11616a"

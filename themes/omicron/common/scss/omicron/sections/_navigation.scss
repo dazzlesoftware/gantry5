@@ -144,7 +144,7 @@
 		}
 
 		.g-dropdown {
-			background: $accent-color-1;
+			background: readable-background($accent-color-1, $white);
 			margin-top: 3px;
 
 			> .g-dropdown-column {
@@ -207,12 +207,12 @@
 
 				&:hover, &:focus {
 					> .g-menu-item-container {
-						color: $accent-color-2;	
+						color: readable-color($accent-color-2, readable-background($accent-color-1, $white));	
 					}
 				}
 				&.active {
 					> .g-menu-item-container {
-						color: $accent-color-2;		
+						color: readable-color($accent-color-2, readable-background($accent-color-1, $white));		
 					}
 				}
 

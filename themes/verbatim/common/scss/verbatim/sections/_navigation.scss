@@ -67,7 +67,7 @@
 					> .g-menu-item-container {
 						color: $white;
 						.g-menu-item-content {
-							background: darken($navigation-background, 40%);
+							background: readable-background(darken($navigation-background, 40%), $white);
 						}					
 					}
 				}
@@ -160,7 +160,7 @@
 				&.active {
 					> .g-menu-item-container {
 						color: $white;
-						background: darken($navigation-background, 40%);		
+						background: readable-background(darken($navigation-background, 40%), $white);		
 					}
 				}
 

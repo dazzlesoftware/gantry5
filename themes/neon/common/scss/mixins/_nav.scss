@@ -39,7 +39,7 @@
 	}
 
 	.g-dropdown {
-		background: darken($section-background, 6%);
+		background: readable-background(darken($section-background, 6%), $section-text-color);
 	}
 
 	.g-sublevel {

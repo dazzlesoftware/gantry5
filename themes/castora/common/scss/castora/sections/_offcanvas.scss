@@ -102,15 +102,15 @@
 
                 &:hover, &.active {
                     > .g-menu-item-container {
-                        color: $accent-color-1;
+                        color: readable-color($accent-color-1, $offcanvas-background);
 
                         > .g-selected {
-                            color: $accent-color-1;
+                            color: readable-color($accent-color-1, $offcanvas-background);
                         }
 
                         > .g-menu-item-content {
                             opacity: 1;
-                            color: $accent-color-1;
+                            color: readable-color($accent-color-1, $offcanvas-background);
                         }
                     }
 
@@ -138,7 +138,7 @@
                 &:not(.g-menu-item-type-particle):not(.g-menu-item-type-module) {
                     &.active, &:hover {
                         > .g-menu-item-container {
-                            color: $accent-color-1;
+                            color: readable-color($accent-color-1, $offcanvas-background);
                         }
                     }
 

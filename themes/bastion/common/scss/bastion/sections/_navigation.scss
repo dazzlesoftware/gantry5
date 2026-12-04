@@ -103,7 +103,7 @@
                 &:hover, &.active {
                     > .g-menu-item-container {
                         background: $accent-color-1;
-                        color: $navigation-text-color;
+                        color: readable-color($navigation-text-color, $accent-color-1);
                     }
                 }
             }

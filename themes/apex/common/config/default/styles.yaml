@@ -19,7 +19,7 @@ preset1:
       sublevel-text-color: '#ffffff'
       sublevel-text-color-active: '#ffffff'
       sublevel-background: '#000000'
-      sublevel-background-active: '#2276e3'
+      sublevel-background-active: '#1d73e2'
     font:
       family-default: 'nunito, Helvetica, Tahoma, Geneva, Arial, sans-serif'
     top:
@@ -68,7 +68,7 @@ preset1:
       background: '#000000'
       text-color: '#82817c'
     offcanvas:
-      background: '#2276e3'
+      background: '#1d73e2'
       text-color: '#ffffff'
       toggle-color: '#000000'
     breakpoints:

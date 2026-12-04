@@ -72,7 +72,7 @@ preset1:
       text-color: '#888888'
     offcanvas:
       background: '#5fdede'
-      text-color: '#ffffff'
+      text-color: '#444444'
       toggle-color: '#5fdede'
     breakpoints:
       large-desktop-container: 88rem

@@ -19,7 +19,7 @@ preset1:
       text-color-active: '#ffffff'
       background-active: 'rgba(255,255,255, 0)'
       sublevel-text-color: '#000000'
-      sublevel-text-color-active: '#31a594'
+      sublevel-text-color-active: '#257c6f'
       sublevel-background: '#ffffff'
       sublevel-background-active: '#31a594'
     font:
@@ -68,7 +68,7 @@ preset1:
       background: '#eaf6f4'
       text-color: '#50818b'
     offcanvas:
-      background: '#ff4b64'
+      background: '#ee0021'
       text-color: '#ffffff'
       toggle-color: '#ffffff'
     breakpoints:

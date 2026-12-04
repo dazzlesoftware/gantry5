@@ -49,7 +49,7 @@ preset1:
       background: '#312f38'
       text-color: '#ffffff'
     offcanvas:
-      background: '#4db2b3'
+      background: '#337677'
       text-color: '#eceeef'
       toggle-color: '#4db2b3'
 

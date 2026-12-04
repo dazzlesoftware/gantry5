@@ -129,7 +129,7 @@
 
                         >.g-menu-item-content {
                             opacity: 1; //color: $offcanvas-text-color;
-                            color: transparentize($white,0.4);
+                            color: readable-color(mix($offcanvas-text-color, $offcanvas-background, 60%), $offcanvas-background);
                         }
                     }
 
@@ -159,7 +159,7 @@
                     &.active,
                     &:hover {
                         >.g-menu-item-container {
-                            color: transparentize($white,0.4);
+                            color: readable-color(mix($offcanvas-text-color, $offcanvas-background, 60%), $offcanvas-background);
                         }
                     }
 

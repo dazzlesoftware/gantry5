@@ -19,7 +19,7 @@ preset1:
       family-italic: 'merriweather-italic, Verdana, Helvetica, Arial, sans-serif'
     navigation:
       background: '#ffffff'
-      text-color: '#808080'
+      text-color: '#6e6e6e'
     top:
       background: '#ffffff'
       text-color: '#333333'
@@ -70,6 +70,6 @@ preset1:
       text-color: '#808080'
     offcanvas:
       background: '#efefef'
-      text-color: '#f6d653'
+      text-color: '#806907'
       toggle-color: '#f6d653'
 

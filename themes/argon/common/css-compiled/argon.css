@@ -1593,7 +1593,7 @@ input[type=color]:focus, input[type=date]:focus, input[type=datetime]:focus, inp
   }
 }
 #g-offcanvas {
-  background: #4db2b3;
+  background: #337677;
   width: 17rem;
   color: #eceeef;
 }
@@ -1648,7 +1648,7 @@ input[type=color]:focus, input[type=date]:focus, input[type=datetime]:focus, inp
 }
 
 #g-offcanvas #g-mobilemenu-container ul {
-  background: #4db2b3;
+  background: #337677;
 }
 #g-offcanvas #g-mobilemenu-container ul > li > .g-menu-item-container {
   color: #eceeef;
@@ -1658,10 +1658,10 @@ input[type=color]:focus, input[type=date]:focus, input[type=datetime]:focus, inp
   color: #eceeef;
 }
 #g-offcanvas #g-mobilemenu-container ul > li:not(.g-menu-item-type-particle):not(.g-menu-item-type-module).active {
-  background: rgb(64.3905511811, 149.9622047244, 150.8094488189);
+  background: #255656;
 }
 #g-offcanvas #g-mobilemenu-container ul > li:not(.g-menu-item-type-particle):not(.g-menu-item-type-module):hover {
-  background: rgb(68.968503937, 160.624015748, 161.531496063);
+  background: #2a6161;
 }
 #g-offcanvas #g-mobilemenu-container ul > li.g-menu-item-link-parent > .g-menu-item-container > .g-menu-parent-indicator {
   border: 1px solid rgb(98.4440944882, 187.2763779528, 188.1559055118);

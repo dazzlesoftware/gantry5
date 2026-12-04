@@ -173,7 +173,7 @@
 
 				> .g-menu-item-container {
 					font-family: get-font-family($font-family-bold);
-					color: lighten($navigation-text-color, 30%);	
+					color: readable-color(lighten($navigation-text-color, 30%), $white);	
 					padding-left: 25px;				
 				}
 

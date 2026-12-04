@@ -151,9 +151,9 @@
 
 				&:hover, &.active {
 					> .g-menu-item-container {
-						color: $accent-color-1;
+						color: readable-color($accent-color-1, $white);
 						> .g-selected {
-							color: $accent-color-1;
+							color: readable-color($accent-color-1, $white);
 						}
 					}
 				}
