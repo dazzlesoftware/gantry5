@@ -129,9 +129,9 @@ final class JoomlaImportTest extends IntegrationTestCase
             'outlines/outlines.yaml' => Yaml::dump(['default' => ['title' => 'Default', 'preset' => null], 'blog' => ['title' => 'Blog', 'preset' => '../evil']]),
             'outlines/default/styles.yaml' => "base: {}\n",
             'outlines/blog/index.yaml' => "name: blog\n",
-            'outlines/blog/layout.yaml' => Yaml::dump(['version' => 2, 'preset' => ['name' => 'evil preset']]),
+            'outlines/blog/layout.yaml' => Yaml::dump(['version' => 3, 'preset' => ['name' => 'evil preset'], 'layout' => []]),
             'outlines/blog/assignments.yaml' => Yaml::dump(['page' => [['blog' => true]]]),
-            'outlines/landing_page/layout.yaml' => Yaml::dump(['version' => 2, 'preset' => ['name' => 'landing']]),
+            'outlines/landing_page/layout.yaml' => Yaml::dump(['version' => 3, 'preset' => ['name' => 'landing'], 'layout' => []]),
             'menus/mainmenu.yaml' => Yaml::dump(['config' => ['settings' => ['title' => 'Main']]]),
             'positions/header.yaml' => Yaml::dump(['title' => 'Header', 'ordering' => ['logo']]),
         ])))->all();
@@ -438,11 +438,11 @@ final class JoomlaImportTest extends IntegrationTestCase
             ]),
             'outlines/default/styles.yaml' => Yaml::dump(['base' => ['background' => '#000000']]),
             'outlines/_error/index.yaml' => Yaml::dump(['name' => '_error']),
-            'outlines/blog/layout.yaml' => Yaml::dump(['version' => 2, 'preset' => ['name' => 'default'], 'structure' => ['header' => ['attributes' => ['boxed' => '']]]], 10, 2),
+            'outlines/blog/layout.yaml' => Yaml::dump(['version' => 3, 'preset' => ['name' => 'default'], 'layout' => ['/header/' => []], 'structure' => ['header' => ['attributes' => ['boxed' => '']]]], 10, 2),
             'outlines/blog/particles/logo.yaml' => "# Kept as it is.\nimage: 'genesis-media://images/logo.png'\n",
             'outlines/blog/assignments.yaml' => Yaml::dump(['menu' => ['/blog' => 1]]),
             'outlines/home_page/index.yaml' => Yaml::dump(['name' => 'home_page', 'inherit' => ['blog' => ['header' => 'header'], 'default' => ['footer' => 'footer']]], 10, 2),
-            'outlines/home_page/layout.yaml' => Yaml::dump(['version' => 2, 'preset' => ['name' => 'home'], 'structure' => [
+            'outlines/home_page/layout.yaml' => Yaml::dump(['version' => 3, 'preset' => ['name' => 'home'], 'layout' => ['/header/' => [], '/footer/' => [], '/aside/' => []], 'structure' => [
                 'header' => ['inherit' => ['outline' => 'blog', 'include' => ['attributes', 'children']]],
                 'footer' => ['inherit' => ['outline' => 'default', 'include' => ['attributes']]],
                 'aside' => ['inherit' => ['outline' => 'elsewhere']],
