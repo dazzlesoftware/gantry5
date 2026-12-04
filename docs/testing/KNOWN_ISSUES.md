@@ -102,8 +102,18 @@ up every instance, and Kovana's menus open and close independently. Guard:
   (`tests/e2e/support/a11y-baseline.ts`) has no admin entries.
 - phpBB (Argon): the navbar, posting form, member list and UCP pages pass axe; there is no phpBB
   accessibility baseline. The Global moderators colour (`#00AA00`) is board data.
+- Fixed: Social particle icons of every theme reach 3:1 on what is behind them (background
+  colours and pictures, normal and hover, 1440 and 375 px; `ThemeSocialIconContrastTest`). Argon's
+  header icons were 2.5:1 (seen in the phone screenshots); 13 other themes were fixed on
+  2026-12-04, some with visible changes: Cadence puts white chips behind its icons on the
+  picture, Celestia's navigation icons are accent blue, Elara's stay dark on the yellow hover,
+  Leviathan's hover is pale blue on dark bars and dark blue on the white footer. The test counts
+  Leviathan's hexagon frame picture as the icon's backdrop although the glyph sits in its
+  transparent middle; measuring that would need layout geometry the helpers do not compute.
 - Not fixed: some theme menus use Font Awesome carets without loading the icon font (empty glyph
   boxes); this predates the current work.
+- Not fixed (cosmetic): in the layout manager, the block action icons overlap a narrow block's
+  title (for example "Logo / Image" in a small column).
 
 ## Visual baselines
 
@@ -112,7 +122,9 @@ Baselines are kept per operating system (`tests/e2e/specs/__screenshots__/win32`
 missing baseline (`updateSnapshots: 'none'`; `bin/e2e --update-baselines` does), and new baselines
 are reviewed before they are committed. The `review/visual-baselines` and `review/phpbb-baselines`
 branches were superseded by the 2026-12-04 baselines, made after the fixes for the truncated phpBB
-breadcrumbs, the empty bar above the search and the stacked phone layouts.
+breadcrumbs, the empty bar above the search and the stacked phone layouts. Windows and
+Linux (264 each, the same screenshots; fonts differ) were committed on 2026-12-04 after review. On
+phones prosilver shortens the middle breadcrumb with an ellipsis by design.
 
 ## Escaping by context in theme templates
 
@@ -145,7 +157,10 @@ PHP branch coverage of `src/classes` is 97.09 % on PHP 8.4 (2026-12-03). Every u
 baseline is classified in docs/testing/coverage/BRANCH_AUDIT.md; the frameless-call fallbacks are
 gone because `src/` calls those functions fully qualified (`tests/php84` checks it; run
 `php tests/coverage-branches/qualify-frameless.php src` after changes). Several test runs started at
-the same time share `tests/.sites/.cache` and can collide when they create it.
+the same time share `tests/.sites/.cache` and can collide when they create it. The command-line
+PHP of the WAMP install uses its `php.ini`, so test runs on that machine write expected warnings
+("Genesis particle migration: ...", "Database unavailable") to `C:/wamp64/logs/php_error.log`;
+they are not site errors.
 
 ## Theme files
 

@@ -159,6 +159,7 @@
       - Layout blocks stack on phones again (`col-12 col-md-N`) unless the block has its own small or medium widths.
       - Menus: themes style their dropdowns again (Core no longer extends Bootstrap's `.dropdown-menu`); nested dropdowns open beside their parent item; dropdowns and offcanvas menus of every theme reach WCAG AA, with readable offcanvas carets; the offcanvas close button is drawn in the panel's text colour. New SCSS helpers `wcag-contrast()`, `readable-color()` and `readable-background()`.
       - Mobile menu: no list markers and wrapped titles in offcanvas submenus.
+      - Social icons of every theme reach 3:1 on their background colour or picture, also on hover (visible in Argon's header, Cadence, Celestia, Elara, Leviathan and Summit).
       - Particle settings migrations: legacy particles are upgraded when a layout is saved or imported (docs/architecture/particle-migrations.md).
       - Joomla: outline import can bring the menus, assignments and validated `custom.sql` of Joomla archives (each option off by default and permission checked). SQL is checked before anything is written: only INSERT and UPDATE of allowed tables, one row per UPDATE by its key, no nested-set columns, existing parents, safe menu links, tree rebuild inside the transaction.
       - Joomla: style titles use the theme's name ("Argon - Default", not "tpl_argon - Default"), also for imported outlines, and outline titles strip both forms.

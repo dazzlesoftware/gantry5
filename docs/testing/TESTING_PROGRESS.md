@@ -181,8 +181,32 @@ visual baselines.
 | `bin/e2e`, all 5 platforms x 3 browsers x 3 viewports, run 1 | 605 passed, 25 failed: phpBB import (fixed), Joomla admin a11y (scan timing, fixed), 18 phpBB visual (no reviewed baselines), 1 Grav 2 WebKit flake |
 | `bin/e2e`, run 2 (rebuilt packages) | 627 passed, 3 failed: Grav 1.7 admin title contrast (fixed; grav + grav2 admin a11y 12/12 after the fix). The phpBB visual tests compared against images run 1 had written: not a valid result (moved out, `updateSnapshots: 'none'`) |
 
+## Fifth round (2026-12-03/04)
+
+Done (`G:\GenesisTask.txt`): Particle Styles for all 48 themes (shared engine sections, theme
+values, hidden Style Source), admin colour modes with semantic tokens following Joomla's Atum and
+Grav 2's Admin2 (Grav's own dark mode switch removed), WCAG contrast of colour fields (translucent,
+named, `hsl()`), WordPress colour schemes, phpBB (Argon) navigation, posting, member list and UCP
+accessibility, Joomla import of menus, assignments and validated SQL, the Joomla REST 500, WordPress
+widget duplication, legacy particle migrations, the PHP branch coverage audit (97.09 %), layout
+blocks stacking on phones, menu dropdown, offcanvas and top-level menu contrast of every theme, and
+the visual baselines. Found and fixed on the way: Joomla style titles ("tpl_argon - ..."), the
+offcanvas close button on dark panels, "Override" labels without a Style Source, Argon's header
+social icons (2.5:1, from the phone screenshots), e2e tests that depended on the browser order on
+a shared site, and a source scan that read the build's ignored copy of `src`.
+
+| Run | Result |
+| --- | --- |
+| `vendor/bin/phpstan analyse` | no errors (2026-12-04) |
+| `php bin/test --php=8.5` after the Particle Styles merge | 5/5 PASS: php83 149 (2 skipped), php84 6, php85 7, integration 3266 (16 skipped), themes 4569 tests in 49 themes |
+| `php bin/test --php=8.5` after the theme contrast merge | php83, php84, php85, themes (4698 tests, 50 themes) PASS; integration 1 failure while files were edited and a second PHPUnit run shared `tests/.sites/.cache`; rerun alone: 3266 PASS (16 skipped) |
+| `npx vitest run tests/js` (clean worktree of `develop`) | 101 files, 1520 tests |
+| `bin/e2e`, 5 platforms x 3 browsers x 3 viewports, packages from 9a81f8e3d | 984 + 94 passed; 186 missing baselines, 24 phone screenshots changed (blocks stack), 18 real failures: Joomla outline title in the tests (15), Joomla import per browser (2), WordPress login timeout in Firefox (1); fixed in 0fb476fe1, reruns pass |
+| `bin/e2e -- --update-snapshots=changed`, packages from 303ee2e93 | 1206 read-only and 99 mutating passed, 0 failed; 192 new and 24 changed Windows baselines, reviewed (12271724f) |
+| Social icons of 13 more themes (`ThemeSocialIconContrastTest`, fixture now empty), then `phpstan` and `php bin/test --php=8.5` on `develop` | phpstan no errors; 5/5 PASS: php83 149 (2 skipped with `GENESIS_NOTES_DIR`, 6 without the maintainer notes), php84 6, php85 7, integration 3266 (16 skipped), themes 4665 tests in 49 themes |
+| `bin/e2e-linux-baselines` | 264 Linux baselines, the reviewed Windows set (ff1c88c6a) |
+| Local sites (WAMP, packages from 9a81f8e3d) | Joomla 48 templates, WordPress 48 themes, Grav 48 themes, phpBB extension and Argon style deployed; all four return 200, no new errors in the CMS logs |
+
 ## Next task
 
-Review `review/visual-baselines` and `review/phpbb-baselines` (the phpBB visual tests fail until
-then). Decide on the Particle Styles of the other themes (`KNOWN_ISSUES.md`). Remaining items are
-in `KNOWN_ISSUES.md`.
+The remaining items are in `KNOWN_ISSUES.md`.
