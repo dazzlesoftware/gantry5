@@ -5,13 +5,18 @@ declare(strict_types=1);
 namespace Genesis\Tests\Integration\Support;
 
 /**
- * Text and indicator contrast of the main menu of a rendered page: its first dropdown on a desktop (1440 px)
- * and the mobile menu in the offcanvas panel (375 px), computed with CssCascade from the page's stylesheets.
+ * Text and indicator contrast of the main menu of a rendered page: its top-level items and its first dropdown on a
+ * desktop (1440 px) and the mobile menu in the offcanvas panel (375 px), computed with CssCascade from the page's
+ * stylesheets.
  *
  * The page is prepared as the browser shows it: the first dropdown open (Bootstrap's .show), and below the
  * mobile menu breakpoint the menu list moved into #g-mobilemenu-container with its dropdowns as open
  * collapses and the offcanvas shown (assets/common/application/menu/index.js). An active item and a parent
  * item with its submenu indicator are added to the dropdown, so every theme is checked with the same items.
+ *
+ * The top-level items on a desktop are checked on the page with every dropdown closed: an item (normal and under
+ * the pointer), an active item (the menu's own, else one added) and the parent item whose dropdown is open (the
+ * "selected" item: Bootstrap's .show and aria-expanded on its toggle and its dropdown, the pointer elsewhere).
  */
 final class MenuContrast
 {
@@ -22,22 +27,23 @@ final class MenuContrast
     /**
      * @param string $html the rendered page
      * @param list<string> $stylesheets its CSS texts in document order
+     * @param list<string> $imageFolders folders that the url()s of background images are resolved against
      * @return array<string, array{text: string, background: string, ratio: float, minimum: float, image: ?string, translucent: bool, rules: string}|string>
      *         check name => measured colours, or a string when the element is missing or not rendered
      */
-    public static function measure(string $html, array $stylesheets): array
+    public static function measure(string $html, array $stylesheets, array $imageFolders = []): array
     {
         $results = [];
-        foreach (['desktop' => 1440.0, 'mobile' => 375.0] as $mode => $width) {
+        foreach (['desktop' => 1440.0, 'top-level' => 1440.0, 'mobile' => 375.0] as $mode => $width) {
             $document = new \DOMDocument();
             libxml_use_internal_errors(true);
             $document->loadHTML($html, LIBXML_NOERROR);
             libxml_clear_errors();
             $xpath = new \DOMXPath($document);
 
-            $items = self::prepare($document, $xpath, $mode);
+            $items = $mode === 'top-level' ? self::prepareTopLevel($xpath) : self::prepare($document, $xpath, $mode);
             if (is_string($items)) {
-                $results[$mode] = $items;
+                $results[$mode === 'top-level' ? 'desktop top-level' : $mode] = $items;
                 continue;
             }
             $css = new CssCascade(array_merge([self::USER_AGENT], $stylesheets), $width);
@@ -55,7 +61,17 @@ final class MenuContrast
                     'dropdown submenu indicator' => [$items['nested indicator'], true, null],
                 ];
             }
-            if (isset($items['top'])) {
+            if ($mode === 'top-level') {
+                $checks = [
+                    'link' => [$title($items['top']), false, null],
+                    // The pointer over the item's title (the title, its link and their ancestors are hovered).
+                    'link hover' => [$title($items['top']), false, $title($items['top'])],
+                    'active link' => [$title($items['top active']), false, null],
+                ];
+                if (isset($items['selected'])) {
+                    $checks['selected link'] = [$title($items['selected']), false, null];
+                }
+            } elseif (isset($items['top'])) {
                 $checks += [
                     'top-level link' => [$title($items['top']), false, null],
                     'top-level link hover' => [$title($items['top']), false, $items['top']->getElementsByTagName('a')->item(0)],
@@ -67,23 +83,38 @@ final class MenuContrast
                 $results["{$mode} menu"] = $items['missing'];
             }
             foreach ($checks as $name => [$element, $glyph, $hover]) {
+                $key = $mode === 'top-level' ? "desktop top-level {$name}" : "{$mode} {$name}";
                 // Hidden menus are checked too (Calypso's menu is in a sidebar panel that its toggle shows).
                 $css->setHover($hover ? [$hover] : []);
                 $color = $glyph ? $css->glyphColor($element) : $css->color($element);
                 if ($color === null) {
-                    $results["{$mode} {$name}"] = 'no glyph';
+                    $results[$key] = 'no glyph';
                     continue;
                 }
                 [$background, $image] = $css->background($element);
-                $results["{$mode} {$name}"] = [
+                $ratio = CssCascade::contrast($color, $background);
+                if ($mode === 'top-level') {
+                    // A top-level item may be over a background image (a header picture): every colour it paints
+                    // counts, the lowest contrast is the result.
+                    [$backdrops, $image] = $css->backdrops($element, static fn (string $layer): ?array => BackgroundImages::paint($layer, $imageFolders));
+                    $ratio = INF;
+                    foreach ($backdrops as $backdrop) {
+                        if (CssCascade::contrast($color, $backdrop) < $ratio) {
+                            [$ratio, $background] = [CssCascade::contrast($color, $backdrop), $backdrop];
+                        }
+                    }
+                }
+                $results[$key] = [
                     'text' => CssCascade::hex($color),
                     'background' => CssCascade::hex($background),
-                    'ratio' => round(CssCascade::contrast($color, $background), 2),
+                    'ratio' => round($ratio, 2),
                     'minimum' => $glyph ? 3.0 : 4.5,
                     'image' => $image ? self::describe($image) : null,
                     // The dropdown and the offcanvas panel are positioned over the page: what shows through a
                     // translucent background depends on the page under them.
-                    'translucent' => !$css->isOpaqueUpTo($element, $mode === 'desktop' ? $items['dropdown'] : $items['panel']),
+                    // Top-level items: the backgrounds of their ancestors are what is behind them (a header that a
+                    // theme positions over the page content shows that content; the page's colour stands for it).
+                    'translucent' => $mode !== 'top-level' && !$css->isOpaqueUpTo($element, $mode === 'desktop' ? $items['dropdown'] : $items['panel']),
                     'rules' => self::origins($css, $element, $glyph),
                 ];
             }
@@ -177,6 +208,54 @@ final class MenuContrast
         $items['top'] = self::first($xpath, "./li[not({$class('active')})]", $top) ?? $parent;
         $items['top active'] = self::first($xpath, "./li[{$class('active')}]", $top) ?? $parent;
         $items['top indicator'] = self::first($xpath, "./*[{$class('g-menu-parent-indicator')}]", $parent) ?? $indicator;
+
+        return $items;
+    }
+
+    /**
+     * The top-level items of the main menu on a desktop, every dropdown closed: an item that is neither active nor
+     * a parent if there is one, an active item (a copy of that item made active if the menu has none) and the first
+     * parent item with its dropdown open (absent if no item has a dropdown).
+     *
+     * @return array<string, \DOMElement>|string the items to check, or why there are none
+     */
+    private static function prepareTopLevel(\DOMXPath $xpath): array|string
+    {
+        $class = static fn (string $name): string => "contains(concat(' ', normalize-space(@class), ' '), ' {$name} ')";
+        $menus = "//*[{$class('g-main-nav')}][not(ancestor::*[@id='g-offcanvas'])][.//*[{$class('g-toplevel')}]]";
+        $nav = self::first($xpath, "{$menus}[@data-g-mobile-target]") ?? self::first($xpath, $menus);
+        $top = $nav ? self::first($xpath, ".//ul[{$class('g-toplevel')}]", $nav) : null;
+        $first = $top ? self::first($xpath, './li', $top) : null;
+        if ($top === null || $first === null) {
+            return 'no menu';
+        }
+        $item = self::first($xpath, "./li[not({$class('active')})][not({$class('g-parent')})]", $top)
+            ?? self::first($xpath, "./li[not({$class('active')})]", $top) ?? $first;
+        $active = self::first($xpath, "./li[{$class('active')}]", $top);
+        if ($active === null) {
+            $active = $item->cloneNode(true);
+            assert($active instanceof \DOMElement);
+            self::addClass($active, 'active');
+            $top->appendChild($active);
+        }
+        $items = ['top' => $item, 'top active' => $active];
+
+        $parent = self::first($xpath, "./li[{$class('g-parent')}][./*[{$class('g-dropdown')}]]", $top);
+        if ($parent !== null) {
+            // Bootstrap's Dropdown marks its toggle (the item's container, or the indicator button next to its link)
+            // and the dropdown as shown.
+            foreach ($xpath->query('./*[@data-bs-toggle] | ./*/*[@data-bs-toggle]', $parent) ?: [] as $toggle) {
+                if ($toggle instanceof \DOMElement) {
+                    $toggle->setAttribute('class', trim(str_replace(' collapsed ', ' ', ' ' . $toggle->getAttribute('class') . ' ')) . ' show');
+                    $toggle->setAttribute('aria-expanded', 'true');
+                }
+            }
+            $dropdown = self::first($xpath, "./*[{$class('g-dropdown')}]", $parent);
+            if ($dropdown !== null) {
+                self::addClass($dropdown, 'show');
+            }
+            $items['selected'] = $parent;
+        }
 
         return $items;
     }
