@@ -1,13 +1,13 @@
 [data-genesis-container] {
     .settings-block {
         input, textarea, select {
-            background-color: $white;
+            background-color: var(--g-admin-input-bg);
             &:focus {
                 border-color: rgba($core-accent, .5);
             }
             &[disabled], &[readonly] {
                 cursor: not-allowed;
-                background-color: #eee;    
+                background-color: var(--g-admin-grav-input-readonly-bg);
             }
             &[type="radio"], &[type="checkbox"] {
                 &[disabled], &[readonly] {

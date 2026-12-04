@@ -1,0 +1,63 @@
+// Grav's colour modes.
+//
+// Grav 2 (Admin2): the standalone Genesis page (templates/genesis_admin2.html.twig) is rendered with the user's
+// Admin2 appearance (light, dark, or the operating system's): data-bs-theme on <html>, set on the server or, for
+// the operating system's appearance, by admin/js/admin2-color-mode.js. Grav 1.7's Admin has no dark appearance:
+// no data-bs-theme, the light values apply.
+//
+// The shared tokens of g-admin.css (platforms/common/scss/admin/_color-modes.scss) cover the Genesis pages; this
+// file adds the tokens of the colours only Grav's stylesheet uses, with the same selectors. Light values are the
+// historical Grav colours, unchanged. Dark values are checked in tests/integration/Admin/AdminColourContrastTest.php.
+
+// name: (light, dark)
+$grav-color-tokens: (
+    // Grav's link colour, on the pages and in the footer.
+    'grav-link':                ($grav-link-color, #6cbfe6),
+    'grav-link-hover':          ($grav-link-hover, #a4d8f0),
+    // The accent as text: the theme title.
+    'brand-text':               ($core-accent, #8cc0ec),
+    // Text of the Genesis header and the page titles (Grav's admin text colour, darkened for WCAG AA).
+    'grav-header-text':         (#3d424e, #e2e8ee),
+    // Footer of the Grav admin themes (ga-theme-17x).
+    'grav-footer-bg':           (#f0f0f0, #12171d),
+    // Grav 2: the page around the Genesis administration (Admin2 has no layout of its own to host it).
+    'grav-page-bg':             (#f7f7f7, #11161c),
+    'grav-page-border':         (#e5e7eb, #303c47),
+    // Light buttons: "simple" (collection add / edit all), add-on buttons of input groups, disabled buttons.
+    'grav-button-simple-bg':    (#eee, #28323c),
+    'grav-button-simple-hover': (darken(#eee, 6%), #323e4a),
+    'grav-button-simple-text':  (#a2a2a2, #b9c5cf),
+    'grav-button-light-bg':     (#f6f6f6, #28323c),
+    'grav-button-light-hover':  (darken(#f6f6f6, 6%), #323e4a),
+    'grav-button-light-text':   ($core-text, #e2e8ee),
+    'grav-button-disabled-bg':  (darken(#f0f0f0, 10%), #2d3843),
+    'grav-button-disabled-text': ($white, #7f8d99),
+    // Settings fields.
+    'grav-input-readonly-bg':   (#eee, #1c232a),
+    // Alerts (genesis-core/theme/alerts): background, border, text.
+    'alert-bg':                 (#fcf8e3, #2a2516),
+    'alert-border':             (#fbeed5, #5a4b22),
+    'alert-text':               (#8a6a32, #ecd28c),
+    'alert-success-bg':         (#dff0d8, #172a1b),
+    'alert-success-border':     (#d6e9c6, #2e5434),
+    'alert-success-text':       (#3c743c, #a3d9a4),
+    'alert-danger-bg':          (#f2dede, #2e1a1c),
+    'alert-danger-border':      (#eed3d7, #683438),
+    'alert-danger-text':        (#a74240, #f3aaa8),
+    'alert-info-bg':            (#d9edf7, #14262f),
+    'alert-info-border':        (#bce8f1, #2a5467),
+    'alert-info-text':          (#2e6c8b, #94cde9),
+);
+
+:root,
+[data-bs-theme="light"] {
+    @each $name, $values in $grav-color-tokens {
+        --g-admin-#{$name}: #{nth($values, 1)};
+    }
+}
+
+[data-bs-theme="dark"] {
+    @each $name, $values in $grav-color-tokens {
+        --g-admin-#{$name}: #{nth($values, 2)};
+    }
+}

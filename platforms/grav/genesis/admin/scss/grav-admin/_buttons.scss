@@ -1,8 +1,9 @@
-@mixin button-color($color, $text: $white) {
+// $hover: the background on hover and focus (default: $color darkened; required when $color is a colour token).
+@mixin button-color($color, $text: $white, $hover: null) {
     background: $color;
     color: $text;
     &:not(.disabled):not([disabled]):hover, &:focus {
-        background: darken($color, 6%);
+        background: if($hover, $hover, darken($color, 6%));
         color: $text;
     }
 }
@@ -14,8 +15,8 @@
 
     button.disabled, .button[disabled],
     button.disabled:focus, .button[disabled]:focus {
-        background: darken(#f0f0f0, 10%);
-        color: $white;
+        background: var(--g-admin-grav-button-disabled-bg);
+        color: var(--g-admin-grav-button-disabled-text);
         cursor: default;
         &:active {
             margin: 0;
@@ -23,7 +24,7 @@
     }
 
     .button-simple {
-        @include button-color(#eee, #a2a2a2);
+        @include button-color(var(--g-admin-grav-button-simple-bg), var(--g-admin-grav-button-simple-text), var(--g-admin-grav-button-simple-hover));
 
         &.collection-addnew, &.collection-editall {
             padding: 0 8px 6px;
@@ -48,7 +49,7 @@
 
     .input-group-btn {
         .button {
-            @include button-color(#f6f6f6, $core-text);
+            @include button-color(var(--g-admin-grav-button-light-bg), var(--g-admin-grav-button-light-text), var(--g-admin-grav-button-light-hover));
         }
     }
 

@@ -22,10 +22,10 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 329,
+    "totalFiles": 331,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 303,
+      "first_party_source": 305,
       "generated_bundle": 4,
       "platform_owned_integration": 3,
       "third_party_vendored": 14
@@ -34,15 +34,15 @@
       "administration": 91,
       "build": 7,
       "frontend_core": 5,
-      "platform_integration": 3,
+      "platform_integration": 4,
       "recovered_theme": 33,
       "shared_browser_asset": 84,
-      "test": 106
+      "test": 107
     },
-    "activeReferencedFiles": 235,
-    "unreferencedFiles": 94,
+    "activeReferencedFiles": 236,
+    "unreferencedFiles": 95,
     "commonjsFiles": 10,
-    "esModuleFiles": 204,
+    "esModuleFiles": 205,
     "varFiles": 18,
     "legacyBrowserApiFiles": 5,
     "inlineCodeGenerationFiles": 0,
@@ -9455,6 +9455,38 @@
       }
     },
     {
+      "path": "platforms/grav/genesis/admin/js/admin2-color-mode.js",
+      "area": "platform_integration",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 3,
+      "consumers": [
+        "platforms/grav/genesis/templates/genesis_admin2.html.twig",
+        "tests/e2e/README.md",
+        "tests/js/grav/admin2-color-mode.test.js"
+      ],
+      "bytes": 1191,
+      "lines": 25,
+      "sha256": "1bfc8eda1dd7228a331d2f3a5f7ba9d0775da0ac9e74329402a3af8a678d8308",
+      "signals": {
+        "commonjs": false,
+        "esModule": false,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [],
+        "dataAttributes": [
+          "bs-theme",
+          "genesis-color-mode"
+        ],
+        "storageKeys": []
+      }
+    },
+    {
       "path": "platforms/phpbb/genesis/admin/common/js/main.js",
       "area": "platform_integration",
       "classification": "generated_bundle",
@@ -13084,6 +13116,34 @@
           "DOMContentLoaded"
         ],
         "dataAttributes": [],
+        "storageKeys": []
+      }
+    },
+    {
+      "path": "tests/js/grav/admin2-color-mode.test.js",
+      "area": "test",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 0,
+      "consumers": [],
+      "bytes": 2703,
+      "lines": 71,
+      "sha256": "b7dc64f93fd1132cb8902e0aaac221ac93796ab790346a032bd8f67205e4f46a",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [],
+        "dataAttributes": [
+          "bs-theme",
+          "genesis-color-mode"
+        ],
         "storageKeys": []
       }
     },

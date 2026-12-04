@@ -6,16 +6,25 @@ import type { Platform } from '../support/platforms';
 /**
  * The Genesis administration in the light and the dark appearance of the host administration.
  *
- * Joomla's administrator template (Atum) follows the operating system's appearance by default (its
- * "colorScheme" parameter is "os"): it sets data-bs-theme="light|dark" on <html> from prefers-color-scheme,
- * which the tests emulate (colorScheme). Genesis follows data-bs-theme (platforms/common/scss/admin/_color-modes.scss)
- * and has no appearance switch of its own. The other administrations (WordPress, Grav 1.7 Admin, Grav 2 Admin2,
- * phpBB ACP) have no dark appearance Genesis could follow: Genesis is light there (admin.spec.ts).
+ * Genesis follows data-bs-theme (platforms/common/scss/admin/_color-modes.scss) and has no appearance switch of
+ * its own. Two administrations have a dark appearance, both following the operating system's by default, which
+ * the tests emulate (colorScheme):
+ *  - Joomla's administrator template (Atum, "colorScheme" parameter "os") sets data-bs-theme="light|dark" on
+ *    <html> from prefers-color-scheme;
+ *  - Grav 2's Admin2 ("Follow the operating system" until the user picks light or dark): the standalone Genesis
+ *    page is rendered with the user's Admin2 setting, and with the operating system's appearance
+ *    admin/js/admin2-color-mode.js sets data-bs-theme from prefers-color-scheme. The explicit light and dark
+ *    settings are checked by the @mutating tests at the end (they change the user's Admin2 preferences).
+ * The other administrations (WordPress, Grav 1.7 Admin, phpBB ACP) have no dark appearance Genesis could
+ * follow: Genesis stays light there, also with a dark operating system.
  *
  * Every major screen is scanned with axe-core (WCAG 2.1 A/AA, colour contrast included) and compared with a
  * screenshot, in both modes. Screenshots are taken once fonts, stylesheets, AJAX content and the fade-ins have
  * settled (settle()).
  */
+
+/** Administrations with a dark appearance that Genesis follows. */
+const FOLLOWS_HOST = ['joomla', 'grav2'];
 
 const MODES = ['light', 'dark'] as const;
 type Mode = (typeof MODES)[number];
@@ -118,6 +127,7 @@ const SCREENS: Screen[] = [
   {
     name: 'assignments',
     async open(page, platform) {
+      adminTest.skip(!platform.frontendOutlineTitle, 'Only outlines other than the base outline have assignments, and this site has none');
       await openTheme(page, platform);
       await openOutline(page, platform, platform.frontendOutlineTitle!);
       await gotoNav(page, platform, 'assignments');
@@ -164,7 +174,13 @@ const SCREENS: Screen[] = [
     name: 'import',
     async open(page, platform) {
       await openTheme(page, platform);
-      await page.goto(`${platform.genesisPath}&view=import`);
+      if (platform.name === 'joomla') {
+        await page.goto(`${platform.genesisPath}&view=import`);
+      } else {
+        // The Outlines page links to the Import page.
+        await gotoHeader(page, platform, 'Outlines');
+        await page.locator('[data-genesis-outline-import]').first().click();
+      }
       await expect(page.locator('#genesis-container input[type="file"]').first()).toBeAttached();
     },
   },
@@ -172,7 +188,7 @@ const SCREENS: Screen[] = [
 
 adminTest.describe('Genesis admin colour modes', () => {
   // A condition on the platform only: the other platforms do not even sign in.
-  adminTest.skip(({ platform }) => platform.name !== 'joomla', "Only Joomla's administration (Atum) has a dark appearance for Genesis to follow");
+  adminTest.skip(({ platform }) => !FOLLOWS_HOST.includes(platform.name), 'Only Joomla (Atum) and Grav 2 (Admin2) have a dark appearance for Genesis to follow');
 
   for (const mode of MODES) {
     adminTest.describe(`${mode} appearance`, () => {
@@ -224,6 +240,86 @@ adminTest.describe('Genesis admin colour modes', () => {
     await expect.poll(() => luminance(dialog), { message: 'modal background back in the light appearance' }).toBeGreaterThan(0.8);
   });
 });
+
+adminTest.describe('Genesis admin without a dark appearance of the host', () => {
+  adminTest.skip(({ platform }) => FOLLOWS_HOST.includes(platform.name), 'The host administration has a dark appearance (tested above)');
+  adminTest.use({ colorScheme: 'dark' });
+
+  adminTest('stays light with a dark operating system', async ({ page, platform }) => {
+    await openTheme(page, platform);
+    await gotoNav(page, platform, 'layout');
+    await settle(page);
+    await expect(page.locator('html')).not.toHaveAttribute('data-bs-theme', 'dark');
+    await expectMode(page, 'light');
+  });
+});
+
+/**
+ * Grav 2: the user's appearance setting in Admin2 (light or dark) wins over the operating system's. Admin2 keeps
+ * it on the server (API: PATCH /admin-next/preferences/user, what Admin2's settings page sends), so the Genesis
+ * page is rendered in that mode (data-bs-theme in the HTML, before any script). @mutating: the setting belongs to
+ * the shared test user; it is put back to "follow the operating system" (no user value) at the end.
+ */
+adminTest.describe('@mutating Grav 2: the Admin2 appearance setting', () => {
+  adminTest.skip(({ platform }) => platform.name !== 'grav2', "Only Grav 2's Admin2 has an appearance setting of the user");
+
+  for (const [setting, system] of [
+    ['dark', 'light'],
+    ['light', 'dark'],
+  ] as const) {
+    adminTest(`${setting} in Admin2 wins over a ${system} operating system, also when it changes`, async ({ page, platform, axe }) => {
+      await page.emulateMedia({ colorScheme: system });
+      await openTheme(page, platform);
+      try {
+        await setAdmin2ColorMode(page, setting);
+
+        // Rendered on the server in the Admin2 mode.
+        const html = await (await page.request.get(page.url())).text();
+        expect(html.match(/<html[^>]*>/)?.[0], 'the <html> tag of the Genesis page').toContain(`data-bs-theme="${setting}"`);
+
+        await page.reload();
+        await expect(page.locator('#navbar')).toBeAttached({ timeout: 30_000 });
+        await gotoNav(page, platform, 'layout');
+        await settle(page);
+        await expect(page.locator('html')).toHaveAttribute('data-genesis-color-mode', setting);
+        await expect(page.locator('html')).toHaveAttribute('data-bs-theme', setting);
+        await expectMode(page, setting);
+        await axe(page, { include: '#genesis-container' });
+
+        // A change of the operating system's appearance does not override the setting.
+        await page.emulateMedia({ colorScheme: setting });
+        await page.emulateMedia({ colorScheme: system });
+        await expect(page.locator('html')).toHaveAttribute('data-bs-theme', setting);
+      } finally {
+        await setAdmin2ColorMode(page, null);
+      }
+
+      // Back to following the operating system.
+      await page.reload();
+      await expect(page.locator('html')).toHaveAttribute('data-genesis-color-mode', 'system');
+      await expect(page.locator('html')).toHaveAttribute('data-bs-theme', system);
+    });
+  }
+});
+
+/**
+ * Sets (or with null removes) the Admin2 appearance of the signed-in user through the Grav API, as Admin2's
+ * settings page does, with Admin2's access token (kept in the browser by the sign-in, platforms.ts).
+ */
+async function setAdmin2ColorMode(page: Page, mode: 'light' | 'dark' | '' | null): Promise<void> {
+  const status = await page.evaluate(async (colorMode) => {
+    const key = Object.keys(localStorage).find((name) => name.startsWith('grav_admin_auth::'));
+    const auth = key ? (JSON.parse(localStorage.getItem(key) ?? '{}') as { serverUrl?: string; apiPrefix?: string; accessToken?: string }) : {};
+    if (!auth.accessToken) return 'no Admin2 access token in the browser';
+    const response = await fetch(`${auth.serverUrl ?? ''}${auth.apiPrefix ?? '/api/v1'}/admin-next/preferences/user`, {
+      method: 'PATCH',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json', Authorization: `Bearer ${auth.accessToken}` },
+      body: JSON.stringify({ colorMode }),
+    });
+    return response.status;
+  }, mode);
+  expect(status, `Admin2 preference colorMode=${String(mode)}`).toBe(200);
+}
 
 /** Relative luminance (0 black .. 1 white) of the background an element is shown on (its own, or the first opaque one of its ancestors). */
 async function luminance(locator: import('@playwright/test').Locator): Promise<number> {
