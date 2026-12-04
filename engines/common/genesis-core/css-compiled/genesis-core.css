@@ -6919,6 +6919,20 @@ td {
 .g-main-nav .dropdown-menu.g-dropdown.show {
   display: block;
 }
+.g-main-nav .g-standard .g-dropdown .g-parent {
+  position: relative;
+}
+.g-main-nav .g-standard .g-dropdown .g-dropdown {
+  top: 0;
+}
+.g-main-nav .g-standard .g-dropdown .g-dropdown.g-dropdown-right, .g-main-nav .g-standard .g-dropdown .g-dropdown.g-dropdown-center {
+  left: 100%;
+  right: auto;
+}
+.g-main-nav .g-standard .g-dropdown .g-dropdown.g-dropdown-left {
+  right: 100%;
+  left: auto;
+}
 .g-main-nav .g-fullwidth {
   position: static;
 }

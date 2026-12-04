@@ -142,6 +142,29 @@
         }
     }
 
+    // A dropdown inside a dropdown opens beside its parent item (Gantry 5), in the item's dropdown direction;
+    // the Bootstrap migration dropped this, so nested dropdowns opened over their parent dropdown.
+    .g-standard .g-dropdown {
+        .g-parent {
+            position: relative;
+        }
+
+        .g-dropdown {
+            top: 0;
+
+            &.g-dropdown-right,
+            &.g-dropdown-center {
+                left: 100%;
+                right: auto;
+            }
+
+            &.g-dropdown-left {
+                right: 100%;
+                left: auto;
+            }
+        }
+    }
+
     .g-fullwidth {
         position: static;
 
