@@ -7,6 +7,7 @@
 # 127.0.0.1:18081-18085 to the CMS containers, so the sites' configured URLs work unchanged.
 # Nothing is published on the host; the container is removed when it ends (--rm).
 #
+# The frontend visual tests and the admin colour mode screenshots (admin-color-modes.spec.ts).
 # Only *missing* baselines are written (--update-snapshots=missing): review the new images before
 # committing them (tests/e2e/README.md, "Visual baselines").
 set -euo pipefail
@@ -27,7 +28,7 @@ MSYS_NO_PATHCONV=1 docker run --rm --network "$network" --ipc=host \
     done
     mkdir -p /work && cd /src && tar --exclude=node_modules --exclude=artifacts -cf - . | (cd /work && tar -xf -)
     cd /work && npm ci --silent
-    npx playwright test --grep "visual regression" --update-snapshots=missing --workers=4 "$@" || true
+    npx playwright test --grep "visual regression|: (light|dark) screenshot" --update-snapshots=missing --workers=4 "$@" || true
     mkdir -p /src/specs/__screenshots__/linux
     cp -rn specs/__screenshots__/linux/. /src/specs/__screenshots__/linux/ 2>/dev/null || true
     echo "Linux baselines: $(find /src/specs/__screenshots__/linux -name "*.png" | wc -l) files in tests/e2e/specs/__screenshots__/linux"
