@@ -1,0 +1,81 @@
+name: Notifications
+description: 'The notification button and panel of the header. This is a presentation container: items are entered here, and future components can fill the panel (data-pulse-notifications) without changing the theme.'
+type: particle
+category: pulse
+icon: fa-bell
+
+configuration:
+  caching:
+    type: none
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    visibility:
+      type: select.select
+      label: Show To
+      default: registered
+      options:
+        all: Everyone
+        registered: Signed-in users only
+
+    title:
+      type: input.text
+      label: Panel Title
+      default: 'Notifications'
+
+    count:
+      type: input.text
+      label: Unread Count
+      description: Number shown on the button. Leave empty to count the unread items below.
+      default: ''
+
+    empty:
+      type: input.text
+      label: Empty Message
+      default: "You're all caught up."
+
+    morelabel:
+      type: input.text
+      label: '"View All" Label'
+      default: 'View all'
+
+    morelink:
+      type: input.text
+      label: '"View All" Link'
+      default: ''
+
+    items:
+      type: collection.list
+      array: true
+      label: Notifications
+      value: text
+      ajax: true
+      fields:
+        .text:
+          type: input.text
+          label: Text
+        .link:
+          type: input.text
+          label: Link
+        .time:
+          type: input.text
+          label: Time (e.g. "2 hours ago")
+        .avatar:
+          type: input.imagepicker
+          label: Avatar
+        .name:
+          type: input.text
+          label: Avatar Name (initials when there is no image)
+        .unread:
+          type: input.checkbox
+          label: Unread
+          default: 1
+
+    class:
+      type: input.selectize
+      label: CSS Classes

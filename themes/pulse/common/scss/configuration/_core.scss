@@ -1,0 +1,55 @@
+// Content Block Spacing (the Genesis Core zero-gutter contract)
+$content-margin:                0 !default;
+$content-padding:               0.5rem !default;
+
+// Appearance
+$appearance-mode:               dark !default;
+$appearance-remember:           1 !default;
+$appearance-transitions:        1 !default;
+
+// Shape and spacing
+$shape-radius:                  0.75rem !default;
+$shape-radius-small:            0.375rem !default;
+$shape-radius-media:            0.75rem !default;
+$shape-shadow:                  soft !default;
+$shape-spacing:                 1rem !default;
+$shape-grid-gap:                1.25rem !default;
+
+// Genesis Core expects these two
+$core-border-radius:            $shape-radius-small;
+$border-radius:                 $shape-radius-small;
+
+// Header
+$header-height:                 3.75rem !default;
+$header-sticky:                 1 !default;
+$header-border:                 1 !default;
+$header-blur:                   0 !default;
+
+// Sidebars
+$sidebar-width:                 15rem !default;
+$sidebar-collapsed-width:       4.5rem !default;
+$sidebar-default-state:         expanded !default;
+$sidebar-right-width:           21rem !default;
+$sidebar-border:                0 !default;
+
+// Content
+$content-max-width:             120rem !default;
+$content-narrow-width:          48rem !default;
+$content-gutter:                1.5rem !default;
+
+// Footer
+$footer-background:             page !default;
+$footer-border:                 1 !default;
+
+// Buttons
+$buttons-radius:                999px !default;
+$buttons-weight:                600 !default;
+$buttons-transform:             none !default;
+$buttons-padding-y:             0.5rem !default;
+$buttons-padding-x:             1rem !default;
+
+// Navigation
+$navigation-item-height:        2.5rem !default;
+$navigation-item-radius:        0.625rem !default;
+$navigation-font-size:          0.875rem !default;
+$navigation-active-style:       fill !default;

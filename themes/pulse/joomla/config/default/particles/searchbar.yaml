@@ -1,0 +1,5 @@
+# Joomla: search with Smart Search (com_finder), the search component of Joomla 4 and later.
+enabled: '1'
+action: 'index.php?option=com_finder&view=search'
+field: q
+method: get

@@ -1,0 +1,513 @@
+version: 3
+preset:
+  image: 'genesis-admin://images/layouts/default.png'
+  name: demo_channel
+  timestamp: 1767225600
+layout:
+  /header/:
+    -
+      - 'sidebartoggle-1001 1'
+      - 'logo-1002 2'
+      - 'searchbar-1003 4'
+      - 'actionbuttons-1004 1'
+      - 'notifications-1005 1'
+      - 'appearance-1006 1'
+      - 'accountmenu-1007 2'
+  /container-main/:
+    -
+      -
+        'navsidebar 2':
+          -
+            - sidebarnav-3001
+          -
+            - sidebarnav-3010
+          -
+            - sidebarnav-3002
+          -
+            - position-position-3003
+      -
+        'mainbar 10':
+          -
+            - profilecards-7301
+          -
+            - categorynav-7302
+          -
+            - mediacarousel-7303
+          -
+            - mediagrid-7304
+          -
+            - system-messages-2002
+          -
+            - system-content-2003
+  /footer/:
+    -
+      - footerlinks-4001
+  /overlay/:
+    -
+      - position-position-5001
+structure:
+  header:
+    type: section
+    subtype: header
+    attributes:
+      boxed: '3'
+      class: pulse-header
+  navsidebar:
+    type: section
+    subtype: aside
+    attributes:
+      class: pulse-sidebar
+      variations: ''
+    block:
+      class: pulse-col-navsidebar
+  mainbar:
+    type: section
+    subtype: main
+    attributes:
+      class: pulse-main
+    block:
+      class: pulse-col-main
+  container-main:
+    attributes:
+      boxed: '3'
+      class: pulse-shell
+  footer:
+    type: section
+    subtype: footer
+    attributes:
+      boxed: '3'
+      class: pulse-footer
+  overlay:
+    type: section
+    attributes:
+      boxed: '3'
+      class: pulse-overlay-region
+content:
+  sidebartoggle-1001:
+    title: 'Sidebar Toggle'
+  logo-1002:
+    title: Logo
+    block:
+      class: pulse-block-logo
+  searchbar-1003:
+    title: 'Search Bar'
+    block:
+      variations: pulse-grow
+  actionbuttons-1004:
+    title: 'Action Buttons'
+    block:
+      variations: pulse-push-end
+    attributes:
+      items:
+        -
+          text: Create
+          link: '#'
+          icon: 'fa-solid fa-plus'
+          style: secondary
+          icononly: '0'
+          hidemobile: '1'
+          visibility: registered
+          target: _self
+  notifications-1005:
+    title: Notifications
+  appearance-1006:
+    title: 'Appearance Switcher'
+  accountmenu-1007:
+    title: 'Account Menu'
+  sidebarnav-3001:
+    title: 'Main Navigation'
+    attributes:
+      source: menu
+      menu: ''
+      label: Main
+      defaulticon: 'fa-solid fa-circle'
+  sidebarnav-3002:
+    title: Explore
+    attributes:
+      source: manual
+      title: Explore
+      separator: '1'
+      items:
+        -
+          text: Trending
+          link: '#'
+          icon: 'fa-solid fa-fire'
+        -
+          text: 'Live now'
+          link: '#'
+          icon: 'fa-solid fa-tower-broadcast'
+        -
+          text: Music
+          link: '#'
+          icon: 'fa-solid fa-music'
+        -
+          text: Gaming
+          link: '#'
+          icon: 'fa-solid fa-gamepad'
+  position-position-3003:
+    title: 'Sidebar Modules'
+    attributes:
+      key: navsidebar
+  position-position-2001:
+    title: 'Content Header'
+    attributes:
+      key: content-header
+  position-position-2004:
+    title: 'Content Footer'
+    attributes:
+      key: content-footer
+  footerlinks-4001:
+    title: 'Footer Links'
+    attributes:
+      items:
+        -
+          text: About
+          link: '#'
+          target: _self
+        -
+          text: Terms
+          link: '#'
+          target: _self
+        -
+          text: Privacy
+          link: '#'
+          target: _self
+        -
+          text: Help
+          link: '#'
+          target: _self
+      note: '© {year}'
+  position-position-5001:
+    title: 'Overlay (modals)'
+    attributes:
+      key: overlay
+  sidebarnav-3010:
+    title: Following
+    attributes:
+      source: manual
+      title: Following
+      separator: '1'
+      visible: 4
+      items:
+        -
+          text: 'Nova Rivers'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-01.svg'
+          status: live
+          badge: 12.4K
+          subtitle: Music
+        -
+          text: 'Kai Mercer'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-02.svg'
+          status: live
+          badge: '842'
+          subtitle: 'Art & Design'
+        -
+          text: 'Juniper Vale'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-03.svg'
+          status: live
+          badge: 3.1K
+          subtitle: Strategy
+        -
+          text: 'Orion Pike'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-04.svg'
+          status: ''
+          badge: ''
+          subtitle: ''
+        -
+          text: 'Mira Chen'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-05.svg'
+          status: ''
+          badge: ''
+          subtitle: ''
+        -
+          text: 'Leo Hart'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-06.svg'
+          status: ''
+          badge: ''
+          subtitle: ''
+  profilecards-7301:
+    title: 'Channel header'
+    attributes:
+      layout: header
+      items:
+        -
+          name: 'Juniper Vale'
+          handle: '@junipervale'
+          link: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          banner: 'genesis-theme://images/demo/banner-01.svg'
+          description: 'Painting landscapes, one sky at a time. New videos every Thursday, live sessions on weekends.'
+          followers: '312K followers · 214 videos'
+          status: live
+          verified: '1'
+          buttontext: Follow
+          buttonlink: '#'
+  categorynav-7302:
+    title: 'Channel tabs'
+    attributes:
+      label: 'Channel sections'
+      items:
+        -
+          text: Home
+          link: '#'
+          active: '1'
+        -
+          text: Videos
+          link: '#'
+        -
+          text: Live
+          link: '#'
+        -
+          text: Shorts
+          link: '#'
+        -
+          text: Playlists
+          link: '#'
+        -
+          text: About
+          link: '#'
+  mediacarousel-7303:
+    title: Popular
+    attributes:
+      title: 'Popular uploads'
+      show_avatar: '0'
+      show_channel: '0'
+      items:
+        -
+          title: 'Generative painting timelapse: autumn sky'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-05.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-05.mp4'
+          status: new
+          duration: '15:00'
+          views: '9.8K views'
+          meta: Yesterday
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Arena tactics: positioning explained'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-06.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-06.mp4'
+          status: ''
+          duration: '6:44'
+          views: '230K views'
+          meta: '4 days ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Speedrun route explained in ten minutes'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-07.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '19:27'
+          views: '61K views'
+          meta: '2 months ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '1'
+        -
+          title: 'Building a retro racing game in a weekend'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-08.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '1:02:10'
+          views: '3.4K views'
+          meta: '6 days ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Mapping a solar system from scratch'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-09.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '9:58'
+          views: '118K views'
+          meta: '3 days ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Watercolour skies for absolute beginners'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-10.jpg'
+          alt: ''
+          video: ''
+          status: members
+          duration: '13:36'
+          views: '27K views'
+          meta: '10 hours ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '1'
+        -
+          title: 'Mixing lo-fi beats on a laptop'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-11.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '7:21'
+          views: '845K views'
+          meta: '1 month ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Top ten plays of the season'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-12.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '28:03'
+          views: '5.1K views'
+          meta: '2 weeks ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+  mediagrid-7304:
+    title: Videos
+    attributes:
+      title: 'Latest videos'
+      show_avatar: '0'
+      show_channel: '0'
+      maxcolumns: 4
+      items:
+        -
+          title: 'Pixel platformer devlog #7: wall jumps'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-02.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-02.mp4'
+          status: ''
+          duration: '24:05'
+          views: '1.2M views'
+          meta: '5 hours ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Synth jam session #14: modular basics'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-03.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-03.mp4'
+          status: ''
+          duration: '8:31'
+          views: '12K views'
+          meta: '1 week ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Warp drive ambience for deep focus'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-04.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-04.mp4'
+          status: ''
+          duration: '41:12'
+          views: '402K views'
+          meta: '3 weeks ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '1'
+        -
+          title: 'Generative painting timelapse: autumn sky'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-05.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-05.mp4'
+          status: new
+          duration: '15:00'
+          views: '9.8K views'
+          meta: Yesterday
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Arena tactics: positioning explained'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-06.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-06.mp4'
+          status: ''
+          duration: '6:44'
+          views: '230K views'
+          meta: '4 days ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Speedrun route explained in ten minutes'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-07.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '19:27'
+          views: '61K views'
+          meta: '2 months ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '1'
+        -
+          title: 'Building a retro racing game in a weekend'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-08.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '1:02:10'
+          views: '3.4K views'
+          meta: '6 days ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Mapping a solar system from scratch'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-09.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '9:58'
+          views: '118K views'
+          meta: '3 days ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'

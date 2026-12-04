@@ -1,0 +1,185 @@
+{#
+    Pulse presentation macros, shared by the Pulse particles.
+
+    Items come either from a particle's manual list (plain text: escaped here) or from a
+    Genesis content provider such as Joomla articles (`item.content_item` is set; titles are
+    already HTML-safe and printed raw, as docs/architecture/content-providers.md describes).
+    Nothing in this file depends on video playback, streaming or any future component.
+#}
+
+{# A title: raw when it comes from a content provider (already escaped), escaped otherwise. #}
+{% macro title(item) -%}
+    {%- if item.content_item is defined and item.content_item -%}{{ item.title|raw }}{%- else -%}{{ item.title }}{%- endif -%}
+{%- endmacro %}
+
+{# Plain text of an item: content providers give HTML excerpts, which are stripped. #}
+{% macro text(item, length) -%}
+    {%- set value = item.content_item is defined and item.content_item ? item.text|striptags|trim : item.text -%}
+    {%- if length and value|length > length -%}{{ value|slice(0, length)|trim }}…{%- else -%}{{ value }}{%- endif -%}
+{%- endmacro %}
+
+{# Initials for avatar placeholders ("Nova Rivers" -> "NR"). #}
+{% macro initials(name) -%}
+    {%- set words = name|default('?')|trim|split(' ') -%}
+    {%- for word in words|slice(0, 2) -%}{{ word|slice(0, 1)|upper }}{%- endfor -%}
+{%- endmacro %}
+
+{#
+    Avatar. size: xs, sm, md, lg, xl. status: '' | live | online | away.
+    A decorative avatar (next to a visible name) has an empty alt.
+#}
+{% macro avatar(image, name, size, status, decorative) %}
+    {% import _self as pulse %}
+    <span class="pulse-avatar pulse-avatar-{{ size|default('md')|e }}{{ status ? ' has-status' }}">
+        {%- if image -%}
+            <img src="{{ url(image)|e }}" alt="{{ decorative ? '' : name|default('') }}" loading="lazy" decoding="async" width="64" height="64">
+        {%- else -%}
+            <span class="pulse-avatar-initials" aria-hidden="true">{{ pulse.initials(name) }}</span>
+            {%- if not decorative and name %}<span class="visually-hidden">{{ name }}</span>{% endif -%}
+        {%- endif -%}
+        {%- if status -%}
+            <span class="pulse-status-dot pulse-status-{{ status|e }}" aria-hidden="true"></span>
+        {%- endif -%}
+    </span>
+{% endmacro %}
+
+{# Status badge: live, new, premiere, upcoming, members, or any text. #}
+{% macro status(status, label) %}
+    {%- if status -%}
+        {%- set labels = {live: 'Live', new: 'New', premiere: 'Premiere', upcoming: 'Upcoming', members: 'Members', replay: 'Replay'} -%}
+        <span class="pulse-badge pulse-badge-{{ status|e }}">
+            {%- if status == 'live' %}<span class="pulse-live-dot" aria-hidden="true"></span>{% endif -%}
+            {{ label|default(labels[status] ?? status) }}
+        </span>
+    {%- endif -%}
+{% endmacro %}
+
+{#
+    Media thumbnail with its overlays (status badge, duration, viewers, progress).
+    ratio: 16x9, 9x16, 4x3, 1x1, 21x9. eager: load immediately (above the fold).
+#}
+{% macro thumbnail(item, ratio, eager, sizes) %}
+    {% import _self as pulse %}
+    {%- set ratio = ratio|default('16x9') -%}
+    {%- set dims = {'16x9': [640, 360], '9x16': [360, 640], '4x3': [640, 480], '1x1': [480, 480], '21x9': [840, 360]} -%}
+    {%- set dim = dims[ratio] ?? [640, 360] -%}
+    {#- A video becomes a silent hover preview (pulse.js; never with reduced motion or data saving). -#}
+    <div class="pulse-thumb ratio ratio-{{ ratio|e }}"{% if item.video is defined and item.video %} data-pulse-preview="{{ url(item.video)|e }}"{% endif %}>
+        {%- if item.image -%}
+            <img src="{{ url(item.image)|e }}" alt="{{ item.alt|default('') }}" width="{{ dim[0] }}" height="{{ dim[1] }}"
+                 {%- if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async"
+                 {%- if item.srcset is defined and item.srcset %} srcset="{{ item.srcset|e }}" sizes="{{ sizes|default('(min-width: 62rem) 25vw, (min-width: 36rem) 50vw, 100vw')|e }}"{% endif %}>
+        {%- else -%}
+            <span class="pulse-thumb-placeholder" aria-hidden="true"><i class="fa-solid fa-photo-film"></i></span>
+        {%- endif -%}
+        <span class="pulse-thumb-overlays">
+            {%- if item.status is defined and item.status %}<span class="pulse-thumb-tl">{{ pulse.status(item.status, item.statuslabel ?? '') }}</span>{% endif -%}
+            {%- if item.badge is defined and item.badge %}<span class="pulse-thumb-tr"><span class="pulse-badge pulse-badge-glass">{{ item.badge }}</span></span>{% endif -%}
+            {%- if item.duration is defined and item.duration %}<span class="pulse-thumb-br"><span class="pulse-duration">{{ item.duration }}</span></span>{% endif -%}
+            {%- if item.viewers is defined and item.viewers and item.status == 'live' %}<span class="pulse-thumb-bl"><span class="pulse-badge pulse-badge-glass"><i class="fa-solid fa-user" aria-hidden="true"></i> {{ item.viewers }}</span></span>{% endif -%}
+        </span>
+        {%- if item.progress is defined and item.progress -%}
+            <span class="pulse-thumb-progress" role="progressbar" aria-label="Watched" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ item.progress|number_format(0) }}"><span style="width: {{ min(100, max(0, item.progress))|number_format(0) }}%"></span></span>
+        {%- endif -%}
+    </div>
+{% endmacro %}
+
+{# The action menu ("more" button with a Bootstrap dropdown). #}
+{% macro actions(actions, id, label) %}
+    {%- if actions|length -%}
+        <div class="dropdown pulse-card-actions">
+            <button class="btn btn-icon btn-sm btn-ghost" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="{{ id|e }}-actions" aria-label="{{ ('More actions for ' ~ label|default('this item'))|striptags }}">
+                <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="{{ id|e }}-actions">
+                {%- for action in actions -%}
+                    {%- if action.divider|default(false) -%}
+                        <li><hr class="dropdown-divider"></li>
+                    {%- else -%}
+                        <li><a class="dropdown-item" href="{{ action.link|default('#')|e }}">{% if action.icon %}<i class="{{ action.icon|e }} fa-fw" aria-hidden="true"></i> {% endif %}{{ action.text }}</a></li>
+                    {%- endif -%}
+                {%- endfor -%}
+            </ul>
+        </div>
+    {%- endif -%}
+{% endmacro %}
+
+{#
+    Media card. layout: vertical (default), horizontal, overlay, compact.
+    options: ratio, show_avatar, show_channel, show_meta, show_text, text_length, actions, eager, heading.
+#}
+{% macro card(item, options, index, id) %}
+    {% import _self as pulse %}
+    {%- set layout = options.layout|default('vertical') -%}
+    {%- set heading = options.heading|default('h3') -%}
+    {%- set link = item.link|default('') -%}
+    {%- set cardid = id ~ '-' ~ index -%}
+    <article class="pulse-media-card pulse-media-card-{{ layout|e }}{{ item.status|default('') == 'live' ? ' is-live' }}" aria-labelledby="{{ cardid|e }}-title">
+        <div class="pulse-media-card-media">
+            {%- if link -%}<a class="pulse-media-card-thumblink" href="{{ link|e }}" tabindex="-1" aria-hidden="true">{%- endif -%}
+            {{ pulse.thumbnail(item, options.ratio, options.eager and index <= 2, options.sizes) }}
+            {%- if link -%}</a>{%- endif -%}
+        </div>
+        <div class="pulse-media-card-body">
+            {%- if options.show_avatar|default(true) and layout != 'compact' and (item.avatar|default('') or item.channel|default('')) -%}
+                {%- if item.channellink|default('') -%}<a class="pulse-media-card-avatar" href="{{ item.channellink|e }}" tabindex="-1" aria-hidden="true">{%- else -%}<span class="pulse-media-card-avatar">{%- endif -%}
+                    {{ pulse.avatar(item.avatar|default(''), item.channel|default(''), 'sm', item.status|default('') == 'live' ? 'live' : '', true) }}
+                {%- if item.channellink|default('') -%}</a>{%- else -%}</span>{%- endif -%}
+            {%- endif -%}
+            <div class="pulse-media-card-text">
+                <{{ heading }} class="pulse-media-card-title" id="{{ cardid|e }}-title">
+                    {%- if link -%}<a href="{{ link|e }}" class="stretched-link-title">{{ pulse.title(item) }}</a>{%- else -%}{{ pulse.title(item) }}{%- endif -%}
+                </{{ heading }}>
+                {%- if options.show_channel|default(true) and item.channel|default('') -%}
+                    <p class="pulse-media-card-channel">
+                        {%- if item.channellink|default('') -%}<a href="{{ item.channellink|e }}">{{ item.channel }}</a>{%- else -%}{{ item.channel }}{%- endif -%}
+                        {%- if item.verified|default(false) %} <i class="fa-solid fa-circle-check pulse-verified" aria-hidden="true"></i><span class="visually-hidden"> (verified)</span>{% endif -%}
+                    </p>
+                {%- endif -%}
+                {%- if options.show_meta|default(true) -%}
+                    {%- set meta = [] -%}
+                    {%- if item.views|default('') %}{% set meta = meta|merge([item.views]) %}{% endif -%}
+                    {%- if item.meta|default('') %}{% set meta = meta|merge([item.meta]) %}{% endif -%}
+                    {%- if item.date|default('') %}{% set meta = meta|merge([item.date|date('M j, Y')]) %}{% endif -%}
+                    {%- if meta|length -%}
+                        <p class="pulse-media-card-meta">{% for part in meta %}<span>{{ part }}</span>{% endfor %}</p>
+                    {%- endif -%}
+                {%- endif -%}
+                {%- if options.show_text|default(false) and item.text|default('') -%}
+                    <p class="pulse-media-card-excerpt">{{ pulse.text(item, options.text_length|default(140)) }}</p>
+                {%- endif -%}
+                {%- if item.tags is defined and item.tags is iterable and item.tags|length -%}
+                    <ul class="pulse-tag-list" aria-label="Tags">{% for tag in item.tags %}<li class="pulse-chip pulse-chip-sm">{{ tag.text ?? tag }}</li>{% endfor %}</ul>
+                {%- endif -%}
+            </div>
+            {{ pulse.actions(options.actions|default([]), cardid, item.title|default('')|striptags) }}
+        </div>
+    </article>
+{% endmacro %}
+
+{# Loading skeleton of a media card (aria-hidden; the container announces "Loading"). #}
+{% macro skeleton(options) %}
+    <div class="pulse-media-card pulse-media-card-{{ options.layout|default('vertical')|e }} is-skeleton" aria-hidden="true">
+        <div class="pulse-media-card-media"><div class="pulse-thumb ratio ratio-{{ options.ratio|default('16x9')|e }} pulse-skeleton"></div></div>
+        <div class="pulse-media-card-body">
+            {% if options.show_avatar|default(true) %}<span class="pulse-avatar pulse-avatar-sm pulse-skeleton"></span>{% endif %}
+            <div class="pulse-media-card-text">
+                <span class="pulse-skeleton pulse-skeleton-text" style="width: 92%"></span>
+                <span class="pulse-skeleton pulse-skeleton-text" style="width: 64%"></span>
+                <span class="pulse-skeleton pulse-skeleton-text pulse-skeleton-sm" style="width: 40%"></span>
+            </div>
+        </div>
+    </div>
+{% endmacro %}
+
+{# Empty state. #}
+{% macro empty(icon, title, text, button, link, heading) %}
+    <div class="pulse-empty" role="status">
+        {%- if icon %}<span class="pulse-empty-icon" aria-hidden="true"><i class="{{ icon|e }}"></i></span>{% endif -%}
+        {%- if title %}<{{ heading|default('h3') }} class="pulse-empty-title">{{ title }}</{{ heading|default('h3') }}>{% endif -%}
+        {%- if text %}<p class="pulse-empty-text">{{ text }}</p>{% endif -%}
+        {%- if button and link %}<a class="btn btn-primary" href="{{ link|e }}">{{ button }}</a>{% endif -%}
+    </div>
+{% endmacro %}
+
+{# Converts a "<min> rem" card width into the grid's CSS variable. #}

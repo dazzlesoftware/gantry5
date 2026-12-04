@@ -1,0 +1,50 @@
+# Sample data (Extensions > Templates > Pulse > Install Sample Data). The demonstration pages
+# are Genesis custom pages whose outlines use the demo_* presets: static fixtures only, no
+# Joomla content is created. Nothing here becomes the site's home page.
+pulse-demo:
+  title: 'Pulse Demo'
+  description: 'Demonstration pages for the Pulse template (static fixtures).'
+
+  items:
+    pulse-demo-home:
+      title: 'Demo: Home'
+      outline: demo_home
+      preset: demo_home
+      style: 'Demo - Home'
+      home: 0
+    pulse-demo-browse:
+      title: 'Demo: Browse'
+      outline: demo_browse
+      preset: demo_browse
+      style: 'Demo - Browse'
+      home: 0
+    pulse-demo-watch:
+      title: 'Demo: Watch page'
+      outline: demo_watch
+      preset: demo_watch
+      style: 'Demo - Watch'
+      home: 0
+    pulse-demo-channel:
+      title: 'Demo: Channel'
+      outline: demo_channel
+      preset: demo_channel
+      style: 'Demo - Channel'
+      home: 0
+    pulse-demo-dashboard:
+      title: 'Demo: Dashboard'
+      outline: demo_dashboard
+      preset: demo_dashboard
+      style: 'Demo - Dashboard'
+      home: 0
+    pulse-demo-states:
+      title: 'Demo: Empty and loading states'
+      outline: demo_states
+      preset: demo_states
+      style: 'Demo - States'
+      home: 0
+    pulse-demo-components:
+      title: 'Demo: Components'
+      outline: demo_components
+      preset: demo_components
+      style: 'Demo - Components'
+      home: 0

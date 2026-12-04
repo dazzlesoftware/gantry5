@@ -1,0 +1,75 @@
+// Pulse helpers.
+
+// "r, g, b" of a colour, for rgba(var(--x-rgb), alpha).
+@function pulse-rgb($color) {
+    @return red($color) + ", " + green($color) + ", " + blue($color);
+}
+
+// Visually hidden but available to assistive technology (as Bootstrap's .visually-hidden).
+@mixin pulse-visually-hidden() {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+// Line clamp.
+@mixin pulse-clamp($lines) {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+// The offcanvas panel (Bootstrap Offcanvas classes .showing/.show/.hiding drive it).
+@mixin pulse-offcanvas-panel() {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1045;
+    width: var(--pulse-offcanvas-w);
+    max-width: 86vw;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0.5rem 0.5rem 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform var(--pulse-offcanvas-speed) ease-in-out, visibility var(--pulse-offcanvas-speed);
+    background: var(--pulse-sidebar-bg);
+    color: var(--pulse-text);
+    border-right: 1px solid var(--pulse-border);
+    box-shadow: var(--pulse-shadow-lg);
+    outline: 0;
+
+    [dir="rtl"] & {
+        left: auto;
+        right: 0;
+        transform: translateX(100%);
+        border-right: 0;
+        border-left: 1px solid var(--pulse-border);
+    }
+
+    &.showing,
+    &.show:not(.hiding) {
+        transform: none;
+    }
+
+    &.showing,
+    &.hiding,
+    &.show {
+        visibility: visible;
+    }
+
+    .pulse-sidebar-close {
+        display: flex;
+    }
+}

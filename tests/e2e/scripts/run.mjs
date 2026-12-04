@@ -182,9 +182,10 @@ try {
 
   const update = flags.has('--update-baselines') ? ['--update-snapshots=missing'] : [];
   env.E2E_PHASE = 'readonly';
-  const readonly = run('npx', ['playwright', 'test', '--grep-invert', '@mutating', ...update, ...passthrough], { cwd: e2eDir, allowFailure: true });
+  // --pass-with-no-tests: a spec filter (for example one theme's spec) may select tests of one phase only.
+  const readonly = run('npx', ['playwright', 'test', '--pass-with-no-tests', '--grep-invert', '@mutating', ...update, ...passthrough], { cwd: e2eDir, allowFailure: true });
   env.E2E_PHASE = 'mutating';
-  const mutating = run('npx', ['playwright', 'test', '--grep', '@mutating', '--workers=1', ...passthrough], { cwd: e2eDir, allowFailure: true });
+  const mutating = run('npx', ['playwright', 'test', '--pass-with-no-tests', '--grep', '@mutating', '--workers=1', ...passthrough], { cwd: e2eDir, allowFailure: true });
   delete env.E2E_PHASE;
   exitCode = readonly || mutating ? 1 : 0;
 } catch (error) {

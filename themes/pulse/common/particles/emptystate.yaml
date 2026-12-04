@@ -1,0 +1,52 @@
+name: Empty State
+description: A message for pages or sections that have nothing to show yet, with an icon and an optional button.
+type: particle
+category: pulse
+icon: fa-inbox
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+    icon:
+      type: input.icon
+      label: Icon
+      default: 'fa-regular fa-folder-open'
+    title:
+      type: input.text
+      label: Title
+      default: 'Nothing here yet'
+    heading:
+      type: select.select
+      label: Heading Level
+      default: h2
+      options:
+        h2: H2
+        h3: H3
+    text:
+      type: textarea.textarea
+      label: Text
+      default: 'When there is something to show, it will appear here.'
+    buttontext:
+      type: input.text
+      label: Button Text
+    buttonlink:
+      type: input.text
+      label: Button Link
+    variant:
+      type: select.select
+      label: Variant
+      default: default
+      options:
+        default: Default
+        panel: In a panel
+        compact: Compact
+    class:
+      type: input.selectize
+      label: CSS Classes

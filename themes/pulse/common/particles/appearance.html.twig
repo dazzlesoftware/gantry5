@@ -1,0 +1,40 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-theme://js/pulse.js'), 20, 'footer') %}
+{% endblock %}
+
+{% block particle %}
+    {% set modes = [
+        {value: 'dark', label: particle.dark|default('Dark'), icon: 'fa-solid fa-moon'},
+        {value: 'light', label: particle.light|default('Light'), icon: 'fa-solid fa-sun'},
+        {value: 'auto', label: particle.auto|default('Device default'), icon: 'fa-solid fa-circle-half-stroke'}
+    ] %}
+    {% if particle.display|default('dropdown') == 'segmented' %}
+        <div class="btn-group pulse-appearance pulse-appearance-segmented {{ particle.class|e }}" role="group" aria-label="{{ particle.label|default('Appearance') }}" data-pulse-appearance>
+            {% for mode in modes %}
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-pulse-appearance-value="{{ mode.value }}" aria-pressed="false">
+                    <i class="{{ mode.icon }}" aria-hidden="true"></i><span class="pulse-appearance-text">{{ mode.label }}</span>
+                </button>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="dropdown pulse-appearance {{ particle.class|e }}" data-pulse-appearance>
+            <button type="button" class="btn btn-icon btn-ghost" data-bs-toggle="dropdown" aria-expanded="false" id="{{ id|e }}-button">
+                <span class="pulse-appearance-icon" aria-hidden="true"><i class="fa-solid fa-moon pulse-icon-dark"></i><i class="fa-solid fa-sun pulse-icon-light"></i></span>
+                <span class="visually-hidden">{{ particle.label|default('Appearance') }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="{{ id|e }}-button">
+                <li><h2 class="dropdown-header">{{ particle.label|default('Appearance') }}</h2></li>
+                {% for mode in modes %}
+                    <li>
+                        <button type="button" class="dropdown-item" data-pulse-appearance-value="{{ mode.value }}" aria-pressed="false">
+                            <i class="{{ mode.icon }} fa-fw" aria-hidden="true"></i> {{ mode.label }}
+                            <i class="fa-solid fa-check pulse-appearance-check" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+{% endblock %}

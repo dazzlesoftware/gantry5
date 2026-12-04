@@ -45,6 +45,41 @@ final class ParticleStylesTest extends IntegrationTestCase
         return $sections;
     }
 
+    /**
+     * A theme that ships its own particle may define that particle's Particle Styles section
+     * itself: a complete section (not an extension), only for a particle of the theme that has a
+     * Style Source field, sharing fields with it (same type), with hex or empty colour defaults.
+     *
+     * @param array<string, mixed> $data
+     */
+    private static function assertThemeParticleSection(string $file, string $particle, array $data): void
+    {
+        $name = substr($file, \strlen(GENESIS_ROOT) + 1);
+        $themeDir = \dirname($file, 4);
+        $blueprint = null;
+        foreach (glob($themeDir . "/*/particles/{$particle}.yaml") ?: [] as $candidate) {
+            $blueprint = Yaml::parseFile($candidate);
+            break;
+        }
+
+        self::assertIsArray($blueprint, "{$name}: no engine section, so the theme must ship the particle {$particle}");
+        $particleFields = (array) ($blueprint['form']['fields'] ?? []);
+        self::assertTrue(isset($particleFields['stylesource']) || isset($particleFields['colorsource']), "{$name}: the theme particle has a Style Source field");
+        self::assertArrayNotHasKey('extends@', $data, "{$name}: a theme particle section is complete");
+        self::assertSame('particle', $data['type'] ?? null, $name);
+        self::assertNotEmpty($data['name'] ?? null, $name);
+        self::assertNotEmpty($data['form']['fields'] ?? [], $name);
+
+        foreach ($data['form']['fields'] as $field => $definition) {
+            self::assertArrayHasKey($field, $particleFields, "{$name}: {$field} is a field of the particle");
+            self::assertSame($particleFields[$field]['type'] ?? null, $definition['type'] ?? null, "{$name}: {$field} has the particle's field type");
+            self::assertSame((string) ($particleFields[$field]['default'] ?? ''), (string) ($definition['default'] ?? ''), "{$name}: {$field} default is the particle default");
+            if (($definition['type'] ?? '') === 'input.colorpicker') {
+                self::assertMatchesRegularExpression('/^(#[0-9a-f]{6})?$/', (string) ($definition['default'] ?? ''), "{$name}: {$field}");
+            }
+        }
+    }
+
     public function testTheEngineSectionsMirrorTheFieldsAndDefaultsOfTheirParticle(): void
     {
         $sections = self::engineSections();
@@ -86,6 +121,12 @@ final class ParticleStylesTest extends IntegrationTestCase
             $name = substr($file, \strlen(GENESIS_ROOT) + 1);
             $particle = substr(basename($file, '.yaml'), \strlen('particle-'));
             $data = Yaml::parseFile($file);
+
+            if (!isset($sections[$particle])) {
+                // A section of the theme's own particle (no engine section to extend).
+                self::assertThemeParticleSection($file, $particle, $data);
+                continue;
+            }
 
             self::assertArrayHasKey($particle, $sections, "{$name}: extends an engine section");
             self::assertSame('parent@', $data['extends@'] ?? null, "{$name}: extends the engine section (no copied definitions)");

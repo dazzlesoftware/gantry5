@@ -1,0 +1,33 @@
+// Reduced motion: no animation or transition (WCAG 2.3.3), and print styles.
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --pulse-transition: 0s;
+        --pulse-offcanvas-speed: 0s;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    .pulse-header,
+    .pulse-sidebar,
+    .pulse-rightbar,
+    .pulse-footer,
+    .pulse-carousel-btn,
+    .pulse-card-actions,
+    .pulse-overlay-region {
+        display: none !important;
+    }
+
+    .pulse-shell > .row > .pulse-col-main {
+        width: 100% !important;
+    }
+}

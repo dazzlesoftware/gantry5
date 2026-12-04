@@ -1,0 +1,36 @@
+// The main content area (mainbar section): content header, messages, component output,
+// content footer.
+
+.pulse-main {
+    padding: calc(var(--pulse-gutter) * 0.75) calc(var(--pulse-gutter) * 0.6);
+
+    @include media-breakpoint-up(md) {
+        padding: var(--pulse-gutter);
+    }
+
+    > .row {
+        margin: 0 auto var(--pulse-section-gap);
+        max-width: var(--pulse-content-max);
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    // Rows whose particle is sticky (category bar) stick below the header.
+    > .row:has(.pulse-chipbar.is-sticky) {
+        position: sticky;
+        top: var(--pulse-header-offset);
+        z-index: 20;
+        background: var(--pulse-page-bg);
+        margin-bottom: calc(var(--pulse-section-gap) * 0.5);
+        padding: 0.25rem 0;
+    }
+}
+
+// Joomla's component output and Genesis' system messages.
+.pulse-main .g-content,
+.pulse-main .platform-content {
+    margin: 0;
+    padding: 0;
+}

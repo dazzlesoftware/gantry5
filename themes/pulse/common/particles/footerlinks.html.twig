@@ -1,0 +1,16 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+    <div class="pulse-footerlinks {{ particle.class|e }}">
+        {% if particle.items|default([])|length %}
+            <nav aria-label="{{ particle.label|default('Footer') }}">
+                <ul class="list-unstyled pulse-footerlinks-list">
+                    {% for item in particle.items %}
+                        <li><a href="{{ item.link|default('#')|e }}"{% if item.target|default('_self') == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.text }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        {% endif %}
+        {% if particle.note %}<p class="pulse-footer-note">{{ particle.note|replace({'{year}': 'now'|date('Y')}) }}</p>{% endif %}
+    </div>
+{% endblock %}

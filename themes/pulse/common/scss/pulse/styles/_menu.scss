@@ -1,0 +1,39 @@
+// The Genesis Core menu particle (horizontal menus in the header or anywhere else).
+// Dropdown width: Styles > Menu > Simple Dropdown Width ($menu-col-width).
+
+.g-main-nav {
+    --bs-nav-link-color: var(--pulse-text);
+    --bs-nav-link-hover-color: var(--pulse-text);
+    --bs-navbar-color: var(--pulse-text);
+    --bs-navbar-hover-color: var(--pulse-text);
+    --bs-navbar-active-color: var(--pulse-text);
+    padding: 0;
+
+    .g-toplevel > .g-menu-item > .g-menu-item-container {
+        border-radius: var(--pulse-nav-radius);
+        padding: 0.5rem 0.875rem;
+        font-weight: 600;
+        font-size: var(--pulse-nav-font-size);
+
+        &:hover {
+            background: var(--pulse-hover-bg);
+        }
+    }
+
+    .g-toplevel > .g-menu-item.active > .g-menu-item-container {
+        background: var(--pulse-nav-active-bg);
+        color: var(--pulse-nav-active-color);
+    }
+
+    .g-dropdown {
+        min-width: $menu-col-width;
+    }
+
+    .g-sublevel .g-menu-item-container {
+        color: var(--pulse-text);
+    }
+
+    .g-menu-parent-indicator {
+        color: currentColor;
+    }
+}

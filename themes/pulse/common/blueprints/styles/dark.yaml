@@ -1,0 +1,75 @@
+name: Dark Appearance
+description: Colours of the dark appearance. Each colour becomes a CSS custom property and the matching Bootstrap colour-mode variable.
+type: core
+
+form:
+  fields:
+
+    page-background:
+      type: input.colorpicker
+      label: Page Background
+      default: "#0f1014"
+    header-background:
+      type: input.colorpicker
+      label: Header Background
+      default: "#15161c"
+    sidebar-background:
+      type: input.colorpicker
+      label: Sidebar Background
+      default: "#15161c"
+    surface-background:
+      type: input.colorpicker
+      label: Content Surface
+      description: Panels, dropdowns, modals, the right sidebar and form surfaces.
+      default: "#1b1c23"
+    card-background:
+      type: input.colorpicker
+      label: Card Background
+      default: "#20212a"
+    hover-background:
+      type: input.colorpicker
+      label: Hover Background
+      description: Hovered navigation items, chips and list rows.
+      default: "#2a2b36"
+    input-background:
+      type: input.colorpicker
+      label: Form Field Background
+      default: "#121318"
+    text-color:
+      type: input.colorpicker
+      label: Text
+      default: "#eef0f6"
+    muted-color:
+      type: input.colorpicker
+      label: Muted Text
+      description: Metadata, captions and secondary labels. Keep 4.5:1 or more against the page, card and surface backgrounds.
+      default: "#a6abbb"
+    border-color:
+      type: input.colorpicker
+      label: Borders and Separators
+      default: "#2e303c"
+    link-color:
+      type: input.colorpicker
+      label: Links
+      default: "#b3a2ff"
+    link-hover-color:
+      type: input.colorpicker
+      label: Links (Hover)
+      default: "#d6ccff"
+    nav-active-background:
+      type: input.colorpicker
+      label: Active Navigation Background
+      default: "#2c2552"
+    nav-active-color:
+      type: input.colorpicker
+      label: Active Navigation Text
+      default: "#ffffff"
+    overlay-color:
+      type: input.colorpicker
+      label: Overlay
+      description: Backdrops of offcanvas panels and modals, and the shade behind text on media.
+      default: "rgba(8, 8, 12, 0.72)"
+    shadow-color:
+      type: input.colorpicker
+      label: Shadow Colour
+      default: "rgba(0, 0, 0, 0.45)"

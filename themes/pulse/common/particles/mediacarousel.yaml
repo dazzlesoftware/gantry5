@@ -1,0 +1,270 @@
+name: Media Carousel
+description: A horizontally scrolling row of media cards with previous and next buttons (scroll snapping, no carousel library). Items are entered manually or come from a content source such as Joomla articles.
+type: particle
+category: pulse
+icon: fa-film
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    title:
+      type: input.text
+      label: Section Title
+    subtitle:
+      type: input.text
+      label: Section Subtitle
+    titleicon:
+      type: input.icon
+      label: Section Icon
+    titlelevel:
+      type: select.select
+      label: Section Heading Level
+      default: h2
+      options:
+        h2: H2
+        h3: H3
+    linktext:
+      type: input.text
+      label: "\"View All\" Text"
+    link:
+      type: input.text
+      label: "\"View All\" Link"
+
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
+    items:
+      type: collection.list
+      show_when: {field: content.source, value: manual}
+      array: true
+      label: Items
+      value: title
+      ajax: true
+      fields:
+        .title:
+          type: input.text
+          label: Title
+        .link:
+          type: input.text
+          label: Link
+        .image:
+          type: input.imagepicker
+          label: Thumbnail
+        .alt:
+          type: input.text
+          label: Thumbnail Alternative Text
+          description: Leave empty when the thumbnail only repeats the title.
+        .video:
+          type: input.videopicker
+          label: Video
+          description: "A short, silent preview played over the thumbnail while the pointer rests on the card (not with reduced motion or data saving). MP4 (H.264) plays in every browser."
+        .status:
+          type: select.select
+          label: Status
+          default: ""
+          options:
+            "": None
+            live: Live
+            new: New
+            premiere: Premiere
+            upcoming: Upcoming
+            members: Members only
+            replay: Replay
+        .duration:
+          type: input.text
+          label: Duration Overlay
+          description: For example 12:48. Not shown for live items.
+        .viewers:
+          type: input.text
+          label: Live Viewers
+          description: For example 12.4K (shown on live thumbnails).
+        .views:
+          type: input.text
+          label: Views
+          description: For example "84K views".
+        .meta:
+          type: input.text
+          label: Metadata
+          description: For example "3 days ago" or a category.
+        .channel:
+          type: input.text
+          label: Creator / Channel Name
+        .channellink:
+          type: input.text
+          label: Creator Link
+        .avatar:
+          type: input.imagepicker
+          label: Creator Avatar
+        .verified:
+          type: input.checkbox
+          label: Verified Creator
+          default: 0
+        .badge:
+          type: input.text
+          label: Corner Badge
+          description: Short text in the top corner (for example "4K" or "Clip").
+        .progress:
+          type: input.number
+          label: Watched (%)
+          min: 0
+          max: 100
+        .text:
+          type: textarea.textarea
+          label: Description
+
+    layout:
+      type: select.select
+      label: Card Layout
+      default: vertical
+      options:
+        vertical: Vertical (thumbnail above)
+        horizontal: Horizontal (thumbnail beside)
+        overlay: Overlay (text on the thumbnail)
+        compact: Compact list
+    ratio:
+      type: select.select
+      label: Thumbnail Aspect Ratio
+      default: 16x9
+      options:
+        16x9: "16:9 (video)"
+        9x16: "9:16 (short-form)"
+        4x3: "4:3"
+        3x4: "3:4 (box art)"
+        1x1: "1:1 (square)"
+        21x9: "21:9 (cinematic)"
+    heading:
+      type: select.select
+      label: Card Heading Level
+      default: h3
+      options:
+        h2: H2
+        h3: H3
+        h4: H4
+    show_avatar:
+      type: input.checkbox
+      label: Show Creator Avatar
+      default: 1
+    show_channel:
+      type: input.checkbox
+      label: Show Creator Name
+      default: 1
+    show_meta:
+      type: input.checkbox
+      label: Show Metadata
+      default: 1
+    show_text:
+      type: input.checkbox
+      label: Show Description
+      default: 0
+    text_length:
+      type: input.number
+      label: Description Length
+      default: 140
+      min: 0
+    actions:
+      type: collection.list
+      array: true
+      label: Card Action Menu
+      description: Items of the "more" menu of every card (presentation only; links are used as entered).
+      value: text
+      ajax: true
+      fields:
+        .text:
+          type: input.text
+          label: Text
+        .icon:
+          type: input.icon
+          label: Icon
+        .link:
+          type: input.text
+          label: Link
+        .divider:
+          type: input.checkbox
+          label: Separator
+          default: 0
+
+    minwidth:
+      type: input.text
+      label: Card Width
+      default: "17rem"
+    peek:
+      type: input.checkbox
+      label: Phones Show the Next Card
+      description: On phones each card is 82% of the width, so the next card peeks in.
+      default: 1
+
+    state:
+      type: select.select
+      label: State
+      description: Loading shows skeleton cards (for pages that load their items later); Empty always shows the empty state. Items shows the items, or the empty state when there are none.
+      default: items
+      options:
+        items: Items
+        loading: Loading (skeleton cards)
+        empty: Empty
+    skeletons:
+      type: input.number
+      label: Skeleton Cards
+      default: 8
+      min: 1
+      max: 24
+    emptyicon:
+      type: input.icon
+      label: Empty State Icon
+      default: "fa-regular fa-folder-open"
+    emptytitle:
+      type: input.text
+      label: Empty State Title
+      default: "Nothing here yet"
+    emptytext:
+      type: input.text
+      label: Empty State Text
+      default: "When there is something to show, it will appear here."
+
+    stylesource:
+      type: select.select
+      label: Style Source
+      default: inherit
+      description: Inherit the outline defaults from Particle Styles or use the values below.
+      options:
+        inherit: Inherit from Particle Styles
+        override: Override in This Particle
+    gap:
+      type: input.text
+      label: Gap
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+    radius:
+      type: input.text
+      label: Thumbnail Radius
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+    cardbackground:
+      type: input.colorpicker
+      label: Card Background
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+    titlecolor:
+      type: input.colorpicker
+      label: Title Colour
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+    metacolor:
+      type: input.colorpicker
+      label: Metadata Colour
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+
+    class:
+      type: input.selectize
+      label: CSS Classes

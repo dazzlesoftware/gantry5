@@ -1,0 +1,53 @@
+// Pulse: application-style base theme for media and streaming platforms.
+// Bootstrap 5 (Genesis Core) is the foundation; Pulse only adds design tokens,
+// the application shell and presentation components. Bootstrap grid only.
+
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+@import "dependencies";
+
+//-------------------------------------------
+// FOUNDATION
+@import "genesis-core/theme/base";
+@import "genesis-core/theme/menu-visibility";
+@import "pulse/styles/mixins";
+@import "pulse/styles/tokens";
+@import "pulse/styles/base";
+@import "pulse/styles/buttons";
+@import "pulse/styles/forms";
+@import "pulse/styles/bootstrap-components";
+@import "pulse/styles/bootstrap";
+@import "pulse/styles/menu";
+
+//-------------------------------------------
+// APPLICATION SHELL
+@import "pulse/shell/shell";
+@import "pulse/shell/header";
+@import "pulse/shell/sidebar";
+@import "pulse/shell/main";
+@import "pulse/shell/footer";
+@import "pulse/shell/layouts";
+
+//-------------------------------------------
+// PRESENTATION COMPONENTS
+@import "pulse/components/media";
+@import "pulse/components/grid";
+@import "pulse/components/carousel";
+@import "pulse/components/badges";
+@import "pulse/components/avatars";
+@import "pulse/components/chips";
+@import "pulse/components/sections";
+@import "pulse/components/featured";
+@import "pulse/components/cards";
+@import "pulse/components/states";
+@import "pulse/components/panels";
+
+//-------------------------------------------
+// PARTICLES
+@import "pulse/particles/header";
+@import "pulse/particles/sidebarnav";
+@import "pulse/particles/footer";
+@import "pulse/particles/showcase";
+
+//-------------------------------------------
+// MOTION AND PRINT
+@import "pulse/styles/motion";

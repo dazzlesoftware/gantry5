@@ -1,0 +1,19 @@
+name: Footer
+description: The application footer (footer section).
+type: section
+
+form:
+  fields:
+
+    background:
+      type: select.select
+      label: Background
+      default: page
+      options:
+        page: Page Background
+        surface: Content Surface
+        sidebar: Sidebar Background
+    border:
+      type: input.checkbox
+      label: Top Border
+      default: 1

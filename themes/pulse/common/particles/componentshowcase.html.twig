@@ -1,0 +1,245 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+
+{% block javascript_footer %}
+    {% do genesis.load('bootstrap.5') %}
+    {% do genesis.document.addScript(url('genesis-theme://js/pulse.js'), 20, 'footer') %}
+{% endblock %}
+
+{% block particle %}
+    {% set sections = particle.sections|default(['buttons', 'badges', 'avatars', 'ratios', 'navigation', 'forms', 'tables', 'feedback', 'overlays', 'skeletons']) %}
+    {% if sections is not iterable %}{% set sections = sections|split(',')|map(s => s|trim) %}{% endif %}
+    {% set img = 'genesis-theme://images/demo/' %}
+    <div class="pulse-showcase {{ particle.class|e }}">
+
+    {% if 'buttons' in sections %}
+    <section class="pulse-panel pulse-showcase-section" aria-labelledby="{{ id }}-buttons">
+        <h2 class="pulse-showcase-title" id="{{ id }}-buttons">Buttons and button groups</h2>
+        <div class="pulse-showcase-row">
+            <button type="button" class="btn btn-primary">Primary</button>
+            <button type="button" class="btn btn-secondary">Secondary</button>
+            <button type="button" class="btn btn-outline-primary">Outline</button>
+            <button type="button" class="btn btn-ghost">Ghost</button>
+            <button type="button" class="btn btn-live"><span class="pulse-live-dot" aria-hidden="true"></span> Go live</button>
+            <button type="button" class="btn btn-primary" disabled>Disabled</button>
+            <button type="button" class="btn btn-icon btn-secondary" title="Like" data-bs-toggle="tooltip"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i><span class="visually-hidden">Like</span></button>
+        </div>
+        <div class="pulse-showcase-row">
+            <button type="button" class="btn btn-sm btn-primary">Small</button>
+            <button type="button" class="btn btn-primary">Default</button>
+            <button type="button" class="btn btn-lg btn-primary">Large</button>
+            <div class="btn-group" role="group" aria-label="Reactions">
+                <button type="button" class="btn btn-secondary"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> 12K</button>
+                <button type="button" class="btn btn-secondary"><i class="fa-solid fa-thumbs-down" aria-hidden="true"></i><span class="visually-hidden">Dislike</span></button>
+            </div>
+            <div class="btn-group" role="group" aria-label="Sort order">
+                <input type="radio" class="btn-check" name="{{ id }}-sort" id="{{ id }}-sort1" autocomplete="off" checked><label class="btn btn-outline-secondary" for="{{ id }}-sort1">Latest</label>
+                <input type="radio" class="btn-check" name="{{ id }}-sort" id="{{ id }}-sort2" autocomplete="off"><label class="btn btn-outline-secondary" for="{{ id }}-sort2">Popular</label>
+                <input type="radio" class="btn-check" name="{{ id }}-sort" id="{{ id }}-sort3" autocomplete="off"><label class="btn btn-outline-secondary" for="{{ id }}-sort3">Oldest</label>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if 'badges' in sections %}
+    <section class="pulse-panel pulse-showcase-section" aria-labelledby="{{ id }}-badges">
+        <h2 class="pulse-showcase-title" id="{{ id }}-badges">Labels, badges, status and duration overlays</h2>
+        <div class="pulse-showcase-row">
+            {{ pulse.status('live') }} {{ pulse.status('new') }} {{ pulse.status('premiere') }} {{ pulse.status('upcoming') }} {{ pulse.status('members') }} {{ pulse.status('replay') }}
+            <span class="pulse-duration">12:48</span>
+            <span class="pulse-chip">Chip</span>
+            <span class="pulse-chip active">Selected chip</span>
+            <span class="badge text-bg-primary">Primary badge</span>
+            <span class="pulse-count-badge pulse-count-badge-inline">9+</span>
+        </div>
+        <div class="pulse-showcase-row">
+            <span class="pulse-status-inline"><span class="pulse-status-dot pulse-status-live" aria-hidden="true"></span> Live</span>
+            <span class="pulse-status-inline"><span class="pulse-status-dot pulse-status-online" aria-hidden="true"></span> Online</span>
+            <span class="pulse-status-inline"><span class="pulse-status-dot pulse-status-away" aria-hidden="true"></span> Away</span>
+            <span class="pulse-status-inline"><span class="pulse-status-dot pulse-status-offline" aria-hidden="true"></span> Offline</span>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if 'avatars' in sections %}
+    <section class="pulse-panel pulse-showcase-section" aria-labelledby="{{ id }}-avatars">
+        <h2 class="pulse-showcase-title" id="{{ id }}-avatars">Avatars</h2>
+        <div class="pulse-showcase-row">
+            {{ pulse.avatar(img ~ 'avatar-01.svg', 'Nova Rivers', 'xs', '', false) }}
+            {{ pulse.avatar(img ~ 'avatar-02.svg', 'Kai Mercer', 'sm', 'online', false) }}
+            {{ pulse.avatar(img ~ 'avatar-03.svg', 'Juniper Vale', 'md', 'live', false) }}
+            {{ pulse.avatar(img ~ 'avatar-04.svg', 'Orion Pike', 'lg', 'away', false) }}
+            {{ pulse.avatar('', 'Sam Okafor', 'xl', '', false) }}
+            <span class="pulse-avatar-stack">
+                {{ pulse.avatar(img ~ 'avatar-05.svg', 'Mira Chen', 'sm', '', false) }}
+                {{ pulse.avatar(img ~ 'avatar-06.svg', 'Leo Hart', 'sm', '', false) }}
+                {{ pulse.avatar('', 'Ada Brooks', 'sm', '', false) }}
+            </span>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if 'ratios' in sections %}
+    <section class="pulse-panel pulse-showcase-section" aria-labelledby="{{ id }}-ratios">
+        <h2 class="pulse-showcase-title" id="{{ id }}-ratios">Media aspect ratios</h2>
+        <div class="pulse-ratio-demo">
+            {% for r in [['16x9', '16:9', 'media/thumb-01.jpg'], ['4x3', '4:3', 'media/thumb-03.jpg'], ['1x1', '1:1', 'media/thumb-05.jpg'], ['9x16', '9:16', 'media/short-01.jpg']] %}
+                <figure class="pulse-ratio-demo-item pulse-ratio-demo-{{ r[0] }}">
+                    {{ pulse.thumbnail({image: img ~ r[2], alt: '', duration: r[0] == '9x16' ? '0:42' : '8:15'}, r[0], false, '20vw') }}
+                    <figcaption>{{ r[1] }}</figcaption>
+                </figure>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if 'navigation' in sections %}
+    <section class="pulse-panel pulse-showcase-section" aria-labelledby="{{ id }}-nav">
+        <h2 class="pulse-showcase-title" id="{{ id }}-nav">Tabs, breadcrumbs and pagination</h2>
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#">Home</a></li><li class="breadcrumb-item"><a href="#">Gaming</a></li><li class="breadcrumb-item active" aria-current="page">Speedruns</li></ol></nav>
+        <ul class="nav pulse-tabs" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="{{ id }}-t1" data-bs-toggle="tab" data-bs-target="#{{ id }}-p1" type="button" role="tab" aria-controls="{{ id }}-p1" aria-selected="true">Videos</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="{{ id }}-t2" data-bs-toggle="tab" data-bs-target="#{{ id }}-p2" type="button" role="tab" aria-controls="{{ id }}-p2" aria-selected="false" tabindex="-1">Shorts</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="{{ id }}-t3" data-bs-toggle="tab" data-bs-target="#{{ id }}-p3" type="button" role="tab" aria-controls="{{ id }}-p3" aria-selected="false" tabindex="-1">Playlists</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="{{ id }}-t4" data-bs-toggle="tab" data-bs-target="#{{ id }}-p4" type="button" role="tab" aria-controls="{{ id }}-p4" aria-selected="false" tabindex="-1">About</button></li>
+        </ul>
+        <div class="tab-content pulse-tab-content">
+            <div class="tab-pane fade show active" id="{{ id }}-p1" role="tabpanel" aria-labelledby="{{ id }}-t1" tabindex="0"><p>Uploaded videos would be listed here.</p></div>
+            <div class="tab-pane fade" id="{{ id }}-p2" role="tabpanel" aria-labelledby="{{ id }}-t2" tabindex="0"><p>Short-form videos would be listed here.</p></div>
+            <div class="tab-pane fade" id="{{ id }}-p3" role="tabpanel" aria-labelledby="{{ id }}-t3" tabindex="0"><p>Playlists would be listed here.</p></div>
+            <div class="tab-pane fade" id="{{ id }}-p4" role="tabpanel" aria-labelledby="{{ id }}-t4" tabindex="0"><p>Channel description and links.</p></div>
+        </div>
+        <ul class="nav nav-pills pulse-showcase-row" aria-label="Pill navigation example">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">All</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Live</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Recorded</a></li>
+        </ul>
+        <nav aria-label="Pagination example">
+            <ul class="pagination">
+                <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+        </nav>
+    </section>
+    {% endif %}
+
+    {% if 'forms' in sections %}
+    <section class="pulse-panel pulse-showcase-section" aria-labelledby="{{ id }}-forms">
+        <h2 class="pulse-showcase-title" id="{{ id }}-forms">Forms and search filters</h2>
+        <div class="pulse-filterbar" role="group" aria-label="Search filters">
+            <div class="dropdown">
+                <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Upload date</button>
+                <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">Today</a></li><li><a class="dropdown-item" href="#">This week</a></li><li><a class="dropdown-item" href="#">This month</a></li></ul>
+            </div>
+            <div class="dropdown">
+                <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Duration</button>
+                <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">Under 4 minutes</a></li><li><a class="dropdown-item" href="#">4–20 minutes</a></li><li><a class="dropdown-item" href="#">Over 20 minutes</a></li></ul>
+            </div>
+            <span class="pulse-chip active">Live <i class="fa-solid fa-xmark" aria-hidden="true"></i></span>
+            <span class="pulse-chip">4K</span>
+            <span class="pulse-chip">Subtitles</span>
+        </div>
+        <form class="row g-3 pulse-showcase-form" data-pulse-demo-form action="#" aria-label="Example form">
+            <div class="col-md-6"><label class="form-label" for="{{ id }}-name">Display name</label><input class="form-control" id="{{ id }}-name" type="text" value="Nova Rivers" autocomplete="off"></div>
+            <div class="col-md-6"><label class="form-label" for="{{ id }}-cat">Category</label><select class="form-select" id="{{ id }}-cat"><option>Gaming</option><option>Music</option><option>Talk shows</option></select></div>
+            <div class="col-12"><label class="form-label" for="{{ id }}-desc">Description</label><textarea class="form-control" id="{{ id }}-desc" rows="3" aria-describedby="{{ id }}-deschelp"></textarea><div class="form-text" id="{{ id }}-deschelp">Up to 5,000 characters.</div></div>
+            <div class="col-md-6"><label class="form-label" for="{{ id }}-err">Channel handle</label><input class="form-control is-invalid" id="{{ id }}-err" type="text" value="nova rivers" aria-describedby="{{ id }}-errmsg" aria-invalid="true"><div class="invalid-feedback" id="{{ id }}-errmsg">Handles cannot contain spaces.</div></div>
+            <div class="col-md-6"><label class="form-label" for="{{ id }}-range">Volume</label><input type="range" class="form-range" id="{{ id }}-range" value="60"></div>
+            <div class="col-md-6">
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="{{ id }}-c1" checked><label class="form-check-label" for="{{ id }}-c1">Notify followers</label></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="{{ id }}-s1" checked><label class="form-check-label" for="{{ id }}-s1">Allow comments</label></div>
+            </div>
+            <div class="col-md-6"><fieldset><legend class="form-label fs-6">Visibility</legend>
+                <div class="form-check"><input class="form-check-input" type="radio" name="{{ id }}-vis" id="{{ id }}-r1" checked><label class="form-check-label" for="{{ id }}-r1">Public</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="{{ id }}-vis" id="{{ id }}-r2"><label class="form-check-label" for="{{ id }}-r2">Unlisted</label></div>
+            </fieldset></div>
+            <div class="col-12"><button type="submit" class="btn btn-primary">Save changes</button> <button type="reset" class="btn btn-ghost">Cancel</button></div>
+        </form>
+    </section>
+    {% endif %}
+
+    {% if 'tables' in sections %}
+    <section class="pulse-panel pulse-showcase-section" aria-labelledby="{{ id }}-tables">
+        <h2 class="pulse-showcase-title" id="{{ id }}-tables">Tables</h2>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle pulse-table">
+                <caption class="visually-hidden">Example content table</caption>
+                <thead><tr><th scope="col">Title</th><th scope="col">Visibility</th><th scope="col">Date</th><th scope="col" class="text-end">Views</th></tr></thead>
+                <tbody>
+                    <tr><td>Building a cosy reading nook</td><td>{{ pulse.status('new', 'Public') }}</td><td>Jan 4, 2026</td><td class="text-end">12,480</td></tr>
+                    <tr><td>Night market street food tour</td><td><span class="pulse-chip pulse-chip-sm">Unlisted</span></td><td>Dec 28, 2025</td><td class="text-end">3,102</td></tr>
+                    <tr><td>Synth jam session #14</td><td>{{ pulse.status('members') }}</td><td>Dec 21, 2025</td><td class="text-end">982</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if 'feedback' in sections %}
+    <section class="pulse-panel pulse-showcase-section" aria-labelledby="{{ id }}-feedback">
+        <h2 class="pulse-showcase-title" id="{{ id }}-feedback">Progress, alerts and toasts</h2>
+        <div class="progress mb-2" role="progressbar" aria-label="Upload progress" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 64%">64%</div></div>
+        <div class="progress mb-3 pulse-progress-thin" role="progressbar" aria-label="Watched" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 35%"></div></div>
+        <div class="d-flex align-items-center gap-2 mb-3"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span><span role="status">Processing…</span></div>
+        <div class="alert alert-info" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Scheduled streams appear on your channel 24 hours ahead.</div>
+        <div class="alert alert-success" role="alert"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Your changes have been saved.</div>
+        <div class="alert alert-warning" role="alert"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Your storage is almost full.</div>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> The file could not be read.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+        <button type="button" class="btn btn-secondary" data-pulse-toast="#{{ id }}-toast">Show a toast</button>
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div class="toast" id="{{ id }}-toast" role="status" aria-live="polite" aria-atomic="true">
+                <div class="toast-header"><i class="fa-solid fa-bell me-2" aria-hidden="true"></i><strong class="me-auto">Pulse</strong><small>just now</small><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>
+                <div class="toast-body">Nova Rivers is live: "Late night synth session".</div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if 'overlays' in sections %}
+    <section class="pulse-panel pulse-showcase-section" aria-labelledby="{{ id }}-overlays">
+        <h2 class="pulse-showcase-title" id="{{ id }}-overlays">Modals, dropdowns, tooltips and popovers</h2>
+        <div class="pulse-showcase-row">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#{{ id }}-modal">Open modal</button>
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dropdown</button>
+                <ul class="dropdown-menu">
+                    <li><h3 class="dropdown-header">Save to</h3></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa-regular fa-clock fa-fw" aria-hidden="true"></i> Watch later</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-list fa-fw" aria-hidden="true"></i> Playlist</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#"><i class="fa-solid fa-flag fa-fw" aria-hidden="true"></i> Report</a></li>
+                </ul>
+            </div>
+            <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-title="Share this page">Tooltip</button>
+            <button type="button" class="btn btn-secondary" data-bs-toggle="popover" data-bs-title="Popover" data-bs-content="Popovers hold short, non-essential details.">Popover</button>
+        </div>
+        <div class="modal fade" id="{{ id }}-modal" tabindex="-1" aria-labelledby="{{ id }}-modal-title">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header"><h2 class="modal-title fs-5" id="{{ id }}-modal-title">Share</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                    <div class="modal-body">
+                        <label class="form-label" for="{{ id }}-share">Link</label>
+                        <div class="input-group"><input class="form-control" id="{{ id }}-share" type="text" value="https://example.test/watch/demo" readonly><button class="btn btn-primary" type="button">Copy</button></div>
+                    </div>
+                    <div class="modal-footer"><button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Close</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if 'skeletons' in sections %}
+    <section class="pulse-panel pulse-showcase-section" aria-labelledby="{{ id }}-skeletons">
+        <h2 class="pulse-showcase-title" id="{{ id }}-skeletons">Loading skeletons</h2>
+        <div class="pulse-grid" style="--pulse-card-min: 14rem; --pulse-grid-max: 4;" role="status" aria-busy="true">
+            <span class="visually-hidden">Loading…</span>
+            {% for i in 1..4 %}{{ pulse.skeleton({layout: 'vertical', ratio: '16x9'}) }}{% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    </div>
+{% endblock %}

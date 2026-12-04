@@ -1,0 +1,220 @@
+// com_content: single article, blog and featured (card grids), category list and archive.
+
+.com-content-article,
+.item-page {
+    max-width: var(--pulse-content-narrow);
+    margin: 0 auto;
+    overflow-wrap: break-word;
+
+    .item-image,
+    .full-image,
+    figure.item-image {
+        margin: 0 0 1.5rem;
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--pulse-radius-media);
+        }
+
+        figcaption {
+            margin-top: 0.5rem;
+            font-size: var(--pulse-small);
+            color: var(--pulse-muted);
+        }
+    }
+
+    .com-content-article__body,
+    [itemprop="articleBody"] {
+        font-size: 1.0625rem;
+        line-height: 1.7;
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--pulse-radius-sm);
+        }
+    }
+}
+
+// Pulse wide layouts (watch, dashboard) do not narrow articles.
+.pulse-main.pulse-wide .com-content-article,
+.pulse-main.pulse-wide .item-page {
+    max-width: none;
+}
+
+.article-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.5rem 0 1.25rem;
+    font-size: var(--pulse-small);
+    color: var(--pulse-muted);
+
+    dt {
+        @include pulse-visually-hidden();
+    }
+
+    dd {
+        margin: 0;
+    }
+
+    a {
+        color: inherit;
+    }
+
+    .icon-fw,
+    [class^="icon-"],
+    [class*=" icon-"] {
+        margin-right: 0.25rem;
+    }
+}
+
+.article-info-term {
+    @include pulse-visually-hidden();
+}
+
+.readmore {
+    margin: 0.75rem 0 0;
+
+    .btn {
+        --bs-btn-padding-y: 0.375rem;
+        --bs-btn-padding-x: 0.9rem;
+    }
+}
+
+// Blog and featured: items become cards in a responsive grid.
+.blog-items,
+.com-content-category-blog__items,
+.com-content-featured__items {
+    display: grid;
+    gap: var(--pulse-grid-gap);
+    grid-template-columns: #{"repeat(auto-fill, minmax(min(100%, 18rem), 1fr))"};
+    margin-bottom: var(--pulse-grid-gap);
+
+    // Joomla column classes (columns-2, masonry-3...) only cap the number of columns.
+    &.columns-1 { grid-template-columns: minmax(0, 1fr); }
+}
+
+.items-leading {
+    margin-bottom: var(--pulse-grid-gap);
+
+    .blog-item {
+        @include media-breakpoint-up(md) {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+    }
+}
+
+.blog-item,
+.com-content-category-blog__item,
+.com-content-featured__item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--pulse-border);
+    border-radius: var(--pulse-radius);
+    background: var(--pulse-card-bg);
+
+    .item-image {
+        margin: 0;
+        float: none !important;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+    }
+
+    .item-content {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        padding: 1rem 1.125rem 1.25rem;
+        min-width: 0;
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .page-header {
+        margin-bottom: 0.5rem;
+
+        h2 {
+            font-size: 1.125rem;
+            line-height: 1.35;
+            @include pulse-clamp(3);
+
+            a {
+                color: var(--pulse-text);
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+
+    .article-info {
+        margin: 0 0 0.75rem;
+    }
+
+    .readmore {
+        margin-top: auto;
+        padding-top: 0.75rem;
+    }
+}
+
+.items-more {
+    margin-top: var(--pulse-grid-gap);
+
+    ol,
+    ul {
+        padding-left: 1.25rem;
+    }
+}
+
+.com-content-category-blog__children,
+.cat-children {
+    margin-top: 2rem;
+}
+
+.category-desc,
+.com-content-category-blog__description {
+    margin-bottom: 1.5rem;
+    color: var(--pulse-muted);
+
+    img {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--pulse-radius-sm);
+    }
+}
+
+// Archive and categories list
+.com-content-archive__items,
+.com-content-categories__items {
+    padding: 0;
+    list-style: none;
+
+    > li,
+    > div {
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--pulse-border);
+    }
+}
+
+// Article edit form
+.edit.item-page,
+.com-content-form {
+    max-width: 60rem;
+}

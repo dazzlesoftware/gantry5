@@ -1,0 +1,40 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+
+{% block particle %}
+    {% set layout = particle.layout|default('card') %}
+    {% set titleid = id ~ '-title' %}
+    {% set nametag = particle.title ? 'h3' : 'h2' %}
+    <section class="pulse-media-section {{ particle.class|e }}"{% if particle.title %} aria-labelledby="{{ titleid|e }}"{% else %} aria-label="Profiles"{% endif %}>
+        {% include '@particles/pulse/sectionheader-markup.html.twig' with {
+            heading: particle.titlelevel|default('h2'), title: particle.title, subtitle: '', icon: '', status: '',
+            linktext: particle.linktext, link: particle.link, size: 'default', class: '', hid: titleid
+        } only %}
+        <ul class="list-unstyled {{ layout == 'header' ? 'pulse-stack' : 'pulse-grid' }} pulse-profile-grid pulse-profile-{{ layout|e }}" style="--pulse-card-min: {{ particle.minwidth|default('16rem')|css_value }};{% if particle.gap|default('') %} --pulse-grid-gap: {{ particle.gap|css_value }};{% endif %}{% if particle.radius|default('') %} --pulse-radius-media: {{ particle.radius|css_value }};{% endif %}{% if particle.cardbackground|default('') %} --pulse-media-card-bg: {{ particle.cardbackground|css_value }};{% endif %}{% if particle.titlecolor|default('') %} --pulse-media-card-title: {{ particle.titlecolor|css_value }};{% endif %}{% if particle.metacolor|default('') %} --pulse-media-card-meta: {{ particle.metacolor|css_value }};{% endif %} --pulse-grid-max: 8;">
+            {% for item in particle.items|default([]) %}
+                <li class="pulse-profile-card">
+                    {% if layout != 'compact' %}
+                        <div class="pulse-profile-banner"{% if item.banner %} style="--pulse-banner: url('{{ url(item.banner)|css_url }}')"{% endif %}></div>
+                    {% endif %}
+                    <div class="pulse-profile-body">
+                        {{ pulse.avatar(item.avatar|default(''), item.name, layout == 'compact' ? 'md' : 'xl', item.status|default(''), true) }}
+                        <div class="pulse-profile-text">
+                            <{{ nametag }} class="pulse-profile-name">
+                                {% if item.link %}<a href="{{ item.link|e }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}
+                                {% if item.verified|default(0) %}<i class="fa-solid fa-circle-check pulse-verified" aria-hidden="true"></i><span class="visually-hidden"> (verified)</span>{% endif %}
+                                {% if item.status|default('') == 'live' %} {{ pulse.status('live') }}{% endif %}
+                            </{{ nametag }}>
+                            {% if item.handle or item.followers %}
+                                <p class="pulse-profile-meta">{{ [item.handle|default(''), item.followers|default('')]|filter(v => v)|join(' · ') }}</p>
+                            {% endif %}
+                            {% if item.description and layout != 'compact' %}<p class="pulse-profile-description">{{ item.description }}</p>{% endif %}
+                        </div>
+                        {% if item.buttontext and item.buttonlink %}
+                            <a class="btn btn-sm btn-primary pulse-profile-button" href="{{ item.buttonlink|e }}">{{ item.buttontext }}<span class="visually-hidden"> {{ item.name }}</span></a>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

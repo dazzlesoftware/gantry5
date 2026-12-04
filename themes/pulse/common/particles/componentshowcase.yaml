@@ -1,0 +1,36 @@
+name: Component Showcase (Demo)
+description: Demonstration only. Shows the Pulse presentation components (buttons, badges, status indicators, avatars, aspect ratios, tabs, breadcrumbs, pagination, forms, search filters, tables, progress, alerts, toasts, modals, dropdowns, tooltips, popovers and loading skeletons) with static sample content.
+type: particle
+category: pulse-demo
+icon: fa-swatchbook
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+    sections:
+      type: input.multicheckbox
+      validate:
+        type: input.commalist
+      label: Sections
+      default: [buttons, badges, avatars, ratios, navigation, forms, tables, feedback, overlays, skeletons]
+      options:
+        buttons: Buttons and button groups
+        badges: Badges, status and duration overlays
+        avatars: Avatars
+        ratios: Media aspect ratios
+        navigation: Tabs, breadcrumbs and pagination
+        forms: Forms and search filters
+        tables: Tables
+        feedback: Progress, alerts and toasts
+        overlays: Modals, dropdowns, tooltips and popovers
+        skeletons: Loading skeletons
+    class:
+      type: input.selectize
+      label: CSS Classes

@@ -1,0 +1,412 @@
+version: 3
+preset:
+  image: 'genesis-admin://images/layouts/two-sidebars.png'
+  name: demo_dashboard
+  timestamp: 1767225600
+layout:
+  /header/:
+    -
+      - 'sidebartoggle-1001 1'
+      - 'logo-1002 2'
+      - 'searchbar-1003 4'
+      - 'actionbuttons-1004 1'
+      - 'notifications-1005 1'
+      - 'appearance-1006 1'
+      - 'accountmenu-1007 2'
+  /container-main/:
+    -
+      -
+        'navsidebar 2':
+          -
+            - sidebarnav-3001
+          -
+            - sidebarnav-3010
+          -
+            - sidebarnav-3002
+          -
+            - position-position-3003
+      -
+        'mainbar 7':
+          -
+            - sectionheader-7401
+          -
+            - statcards-7402
+          -
+            - mediagrid-7403
+          -
+            - componentshowcase-7404
+          -
+            - system-messages-2002
+          -
+            - system-content-2003
+      -
+        'sidebar 3':
+          -
+            - notifications-7405
+          -
+            - emptystate-7406
+          -
+            - position-position-6001
+  /footer/:
+    -
+      - footerlinks-4001
+  /overlay/:
+    -
+      - position-position-5001
+structure:
+  header:
+    type: section
+    subtype: header
+    attributes:
+      boxed: '3'
+      class: pulse-header
+  navsidebar:
+    type: section
+    subtype: aside
+    attributes:
+      class: pulse-sidebar
+      variations: ''
+    block:
+      class: pulse-col-navsidebar
+  mainbar:
+    type: section
+    subtype: main
+    attributes:
+      class: 'pulse-main pulse-dense'
+    block:
+      class: pulse-col-main
+  sidebar:
+    type: section
+    subtype: aside
+    attributes:
+      class: pulse-rightbar
+    block:
+      class: pulse-col-rightbar
+  container-main:
+    attributes:
+      boxed: '3'
+      class: 'pulse-shell pulse-dashboard'
+  footer:
+    type: section
+    subtype: footer
+    attributes:
+      boxed: '3'
+      class: pulse-footer
+  overlay:
+    type: section
+    attributes:
+      boxed: '3'
+      class: pulse-overlay-region
+content:
+  sidebartoggle-1001:
+    title: 'Sidebar Toggle'
+  logo-1002:
+    title: Logo
+    block:
+      class: pulse-block-logo
+  searchbar-1003:
+    title: 'Search Bar'
+    block:
+      variations: pulse-grow
+  actionbuttons-1004:
+    title: 'Action Buttons'
+    block:
+      variations: pulse-push-end
+    attributes:
+      items:
+        -
+          text: Create
+          link: '#'
+          icon: 'fa-solid fa-plus'
+          style: secondary
+          icononly: '0'
+          hidemobile: '1'
+          visibility: registered
+          target: _self
+  notifications-1005:
+    title: Notifications
+  appearance-1006:
+    title: 'Appearance Switcher'
+  accountmenu-1007:
+    title: 'Account Menu'
+  sidebarnav-3001:
+    title: 'Main Navigation'
+    attributes:
+      source: menu
+      menu: ''
+      label: Main
+      defaulticon: 'fa-solid fa-circle'
+  sidebarnav-3002:
+    title: Explore
+    attributes:
+      source: manual
+      title: Explore
+      separator: '1'
+      items:
+        -
+          text: Trending
+          link: '#'
+          icon: 'fa-solid fa-fire'
+        -
+          text: 'Live now'
+          link: '#'
+          icon: 'fa-solid fa-tower-broadcast'
+        -
+          text: Music
+          link: '#'
+          icon: 'fa-solid fa-music'
+        -
+          text: Gaming
+          link: '#'
+          icon: 'fa-solid fa-gamepad'
+  position-position-3003:
+    title: 'Sidebar Modules'
+    attributes:
+      key: navsidebar
+  position-position-2001:
+    title: 'Content Header'
+    attributes:
+      key: content-header
+  position-position-2004:
+    title: 'Content Footer'
+    attributes:
+      key: content-footer
+  position-position-6001:
+    title: 'Right Sidebar'
+    attributes:
+      key: sidebar
+  footerlinks-4001:
+    title: 'Footer Links'
+    attributes:
+      items:
+        -
+          text: About
+          link: '#'
+          target: _self
+        -
+          text: Terms
+          link: '#'
+          target: _self
+        -
+          text: Privacy
+          link: '#'
+          target: _self
+        -
+          text: Help
+          link: '#'
+          target: _self
+      note: '© {year}'
+  position-position-5001:
+    title: 'Overlay (modals)'
+    attributes:
+      key: overlay
+  sidebarnav-3010:
+    title: Following
+    attributes:
+      source: manual
+      title: Following
+      separator: '1'
+      visible: 4
+      items:
+        -
+          text: 'Nova Rivers'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-01.svg'
+          status: live
+          badge: 12.4K
+          subtitle: Music
+        -
+          text: 'Kai Mercer'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-02.svg'
+          status: live
+          badge: '842'
+          subtitle: 'Art & Design'
+        -
+          text: 'Juniper Vale'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-03.svg'
+          status: live
+          badge: 3.1K
+          subtitle: Strategy
+        -
+          text: 'Orion Pike'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-04.svg'
+          status: ''
+          badge: ''
+          subtitle: ''
+        -
+          text: 'Mira Chen'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-05.svg'
+          status: ''
+          badge: ''
+          subtitle: ''
+        -
+          text: 'Leo Hart'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-06.svg'
+          status: ''
+          badge: ''
+          subtitle: ''
+  sectionheader-7401:
+    title: Dashboard
+    attributes:
+      title: 'Channel dashboard'
+      heading: h1
+      size: large
+      subtitle: 'Demonstration figures — no analytics are collected.'
+      linktext: Create
+      link: '#'
+  statcards-7402:
+    title: 'Key figures'
+    attributes:
+      items:
+        -
+          label: Followers
+          value: '312,480'
+          change: +2.4%
+          trend: up
+          note: 'last 28 days'
+          icon: 'fa-solid fa-user-group'
+        -
+          label: Views
+          value: 1.84M
+          change: +12.1%
+          trend: up
+          note: 'last 28 days'
+          icon: 'fa-solid fa-eye'
+        -
+          label: 'Watch time (hours)'
+          value: 96.2K
+          change: '-3.0%'
+          trend: down
+          note: 'last 28 days'
+          icon: 'fa-solid fa-clock'
+        -
+          label: 'Storage used'
+          value: 64%
+          note: '640 GB of 1 TB'
+          icon: 'fa-solid fa-hard-drive'
+          progress: 64
+  mediagrid-7403:
+    title: 'Recent uploads'
+    attributes:
+      title: 'Recent uploads'
+      layout: horizontal
+      show_avatar: '0'
+      show_channel: '0'
+      minwidth: 24rem
+      maxcolumns: 2
+      actions:
+        -
+          text: 'Edit details'
+          icon: 'fa-solid fa-pen'
+          link: '#'
+        -
+          text: 'View analytics'
+          icon: 'fa-solid fa-chart-line'
+          link: '#'
+        -
+          divider: '1'
+        -
+          text: Delete
+          icon: 'fa-solid fa-trash'
+          link: '#'
+      items:
+        -
+          title: 'Synth jam session #14: modular basics'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-03.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-03.mp4'
+          status: ''
+          duration: '8:31'
+          views: '12K views'
+          meta: '1 week ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Warp drive ambience for deep focus'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-04.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-04.mp4'
+          status: ''
+          duration: '41:12'
+          views: '402K views'
+          meta: '3 weeks ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '1'
+        -
+          title: 'Generative painting timelapse: autumn sky'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-05.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-05.mp4'
+          status: new
+          duration: '15:00'
+          views: '9.8K views'
+          meta: Yesterday
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Arena tactics: positioning explained'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-06.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-06.mp4'
+          status: ''
+          duration: '6:44'
+          views: '230K views'
+          meta: '4 days ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+  componentshowcase-7404:
+    title: 'Content table'
+    attributes:
+      sections:
+        - tables
+  notifications-7405:
+    title: Notifications
+    attributes:
+      visibility: all
+      class: pulse-notifications-inline
+      items:
+        -
+          text: 'Nova Rivers started following you'
+          link: '#'
+          time: '2 min ago'
+          avatar: 'genesis-theme://images/demo/avatar-01.svg'
+          name: 'Nova Rivers'
+          unread: '1'
+        -
+          text: 'Your video "Watercolour skies" passed 10K views'
+          link: '#'
+          time: '1 hour ago'
+          name: Pulse
+          unread: '1'
+        -
+          text: 'Kai Mercer is live: "Ranked climb to diamond"'
+          link: '#'
+          time: Yesterday
+          avatar: 'genesis-theme://images/demo/avatar-02.svg'
+          name: 'Kai Mercer'
+          unread: '0'
+  emptystate-7406:
+    title: 'No comments'
+    attributes:
+      variant: panel
+      icon: 'fa-regular fa-comments'
+      title: 'No comments to review'
+      heading: h2
+      text: 'New comments that need your attention will be listed here.'

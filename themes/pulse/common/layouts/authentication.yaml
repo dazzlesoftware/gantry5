@@ -1,0 +1,74 @@
+version: 3
+preset:
+  image: 'genesis-admin://images/layouts/body-only.png'
+  name: authentication
+  timestamp: 1767225600
+layout:
+  /header/:
+    -
+      - 'logo-1101 3'
+      - 'spacer-1102 7'
+      - 'appearance-1103 2'
+  /container-main/:
+    -
+      -
+        'mainbar 12':
+          -
+            - system-messages-2002
+          -
+            - system-content-2003
+  /footer/:
+    -
+      - footerlinks-4001
+  /overlay/:
+    -
+      - position-position-5001
+structure:
+  header:
+    type: section
+    subtype: header
+    attributes:
+      boxed: '3'
+      class: pulse-header
+  mainbar:
+    type: section
+    subtype: main
+    attributes:
+      class: 'pulse-main pulse-auth'
+    block:
+      class: pulse-col-main
+  container-main:
+    attributes:
+      boxed: '3'
+      class: pulse-shell
+  footer:
+    type: section
+    subtype: footer
+    attributes:
+      boxed: '3'
+      class: pulse-footer
+  overlay:
+    type: section
+    attributes:
+      boxed: '3'
+      class: pulse-overlay-region
+content:
+  logo-1101:
+    title: Logo
+    block:
+      class: pulse-block-logo
+  spacer-1102:
+    title: Spacer
+    block:
+      variations: pulse-grow
+  appearance-1103:
+    title: 'Appearance Switcher'
+  footerlinks-4001:
+    title: 'Footer Links'
+    attributes:
+      items: {  }
+      note: '© {year}'
+  position-position-5001:
+    title: 'Overlay (modals)'
+    attributes:
+      key: overlay

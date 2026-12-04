@@ -1,0 +1,48 @@
+name: Footer Links
+description: The application footer's link list and a short note (for example the copyright).
+type: particle
+category: pulse
+icon: fa-link
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+    label:
+      type: input.text
+      label: Accessible Name
+      default: 'Footer'
+    items:
+      type: collection.list
+      array: true
+      label: Links
+      value: text
+      ajax: true
+      fields:
+        .text:
+          type: input.text
+          label: Text
+        .link:
+          type: input.text
+          label: Link
+        .target:
+          type: select.select
+          label: Target
+          default: _self
+          options:
+            _self: Same Window
+            _blank: New Window
+    note:
+      type: input.text
+      label: Note
+      description: Shown after the links. {year} is replaced with the current year.
+      default: '© {year} Pulse'
+    class:
+      type: input.selectize
+      label: CSS Classes

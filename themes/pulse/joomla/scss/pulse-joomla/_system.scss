@@ -1,0 +1,221 @@
+// System messages, pagination, page headings, tags, icons and the edit buttons.
+
+#system-message-container:empty {
+    display: none;
+}
+
+joomla-alert {
+    display: block;
+    margin-bottom: 1rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--pulse-border);
+    border-left: 4px solid var(--pulse-accent);
+    border-radius: var(--pulse-radius-sm);
+    background: var(--pulse-surface-bg);
+    color: var(--pulse-text);
+
+    &[type="success"] { border-left-color: #22c55e; }
+    &[type="warning"] { border-left-color: #f59e0b; }
+    &[type="danger"],
+    &[type="error"] { border-left-color: var(--pulse-live); }
+
+    .alert-heading {
+        margin: 0 0 0.25rem;
+        font-size: 1rem;
+    }
+
+    .alert-message {
+        margin: 0;
+    }
+
+    .joomla-alert--close,
+    .joomla-alert-button--close {
+        float: right;
+        margin: -0.25rem -0.25rem 0 0.5rem;
+        border: 0;
+        background: transparent;
+        color: var(--pulse-muted);
+        font-size: 1.5rem;
+        line-height: 1;
+
+        &:hover {
+            color: var(--pulse-text);
+        }
+    }
+}
+
+.page-header {
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+
+    h1,
+    h2 {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+.com-content-category-blog__pagination,
+.com-content-category__pagination,
+.com-finder__pagination,
+.com-tags__pagination,
+.pagination-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 2rem;
+
+    .counter {
+        margin: 0;
+        color: var(--pulse-muted);
+        font-size: var(--pulse-small);
+    }
+}
+
+.pagination {
+    flex-wrap: wrap;
+}
+
+.pagenavigation {
+    margin-top: 2rem;
+
+    .pagination {
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    .list-inline-item {
+        margin: 0;
+    }
+}
+
+.tags a,
+.tags .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding: 0.2rem 0.7rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--pulse-chip-bg);
+    color: var(--pulse-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+        background: var(--pulse-hover-bg);
+        color: var(--pulse-text);
+    }
+}
+
+// Frontend editing buttons
+.icons {
+    float: right;
+    margin-left: 0.5rem;
+
+    .dropdown-toggle {
+        --bs-btn-padding-y: 0.25rem;
+        --bs-btn-padding-x: 0.6rem;
+    }
+}
+
+// Visually hidden helper classes Joomla uses (Bootstrap ships .visually-hidden).
+.element-invisible {
+    @include pulse-visually-hidden();
+}
+
+// Generic Joomla list tables (category list, contacts, tags, newsfeeds).
+.com-content-category__table,
+.com-contact-category__items,
+.category.table,
+table.category {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--pulse-border);
+        text-align: start;
+        vertical-align: middle;
+    }
+
+    th {
+        font-size: var(--pulse-small);
+        font-weight: 600;
+        color: var(--pulse-muted);
+    }
+
+    tbody tr:hover {
+        background: var(--pulse-hover-bg);
+    }
+}
+
+// Wide tables scroll instead of widening the page.
+.pulse-main {
+    table:not(.table) {
+        max-width: 100%;
+    }
+
+    .table-responsive,
+    .com-content-category__table,
+    table.category {
+        display: block;
+        overflow-x: auto;
+
+        @include media-breakpoint-up(md) {
+            display: table;
+        }
+    }
+}
+
+// Filters above lists
+.com-content-category__filter,
+.filters,
+.com-contact-category__filter,
+.com-tags__filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+    .form-control,
+    .form-select,
+    .inputbox {
+        width: auto;
+        max-width: 100%;
+    }
+}
+
+// Error page
+.pulse-error-code {
+    margin: 0;
+    font-size: clamp(4rem, 14vw, 8rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--pulse-accent);
+    letter-spacing: -0.04em;
+}
+
+[data-bs-theme="dark"] .pulse-error-code {
+    color: var(--pulse-link);
+}
+
+.pulse-error-message {
+    color: var(--pulse-muted);
+}

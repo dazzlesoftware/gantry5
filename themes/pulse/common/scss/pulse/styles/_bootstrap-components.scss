@@ -1,0 +1,26 @@
+// Bootstrap 5 components that Genesis Core does not compile (it ships reboot, type, images, tables,
+// forms, buttons, dropdowns, button groups, navs, navbars, close, offcanvas, helpers and utilities).
+// Pulse uses the rest of the component library, so it compiles them here, before
+// pulse/styles/bootstrap, whose --bs-* custom properties on the same selectors then take precedence.
+// Only CSS for components: functions, variables, maps and mixins produce no output.
+
+@import "vendor/bootstrap5/functions";
+@import "vendor/bootstrap5/variables";
+@import "vendor/bootstrap5/variables-dark";
+@import "vendor/bootstrap5/maps";
+@import "vendor/bootstrap5/mixins";
+
+@import "vendor/bootstrap5/card";
+@import "vendor/bootstrap5/accordion";
+@import "vendor/bootstrap5/breadcrumb";
+@import "vendor/bootstrap5/pagination";
+@import "vendor/bootstrap5/badge";
+@import "vendor/bootstrap5/alert";
+@import "vendor/bootstrap5/progress";
+@import "vendor/bootstrap5/list-group";
+@import "vendor/bootstrap5/toasts";
+@import "vendor/bootstrap5/modal";
+@import "vendor/bootstrap5/tooltip";
+@import "vendor/bootstrap5/popover";
+@import "vendor/bootstrap5/spinners";
+@import "vendor/bootstrap5/placeholders";

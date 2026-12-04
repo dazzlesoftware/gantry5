@@ -1,0 +1,75 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-theme://js/pulse.js'), 20, 'footer') %}
+{% endblock %}
+
+{% block particle %}
+    {# pulse_account: the platform account service (Joomla: includes/theme.php, com_users). #}
+    {% if pulse_account is defined %}
+        {% set account = pulse_account %}
+        {% if account.guest %}
+            <div class="pulse-account pulse-account-guest {{ particle.class|e }}">
+                <a class="btn btn-secondary pulse-account-login" href="{{ account.loginUrl|e }}"><i class="fa-regular fa-circle-user" aria-hidden="true"></i><span class="pulse-btn-text">{{ particle.loginlabel|default('Sign in') }}</span></a>
+                {% if particle.showregister|default(1) and account.registerUrl %}
+                    <a class="btn btn-primary pulse-account-register" href="{{ account.registerUrl|e }}">{{ particle.registerlabel|default('Sign up') }}</a>
+                {% endif %}
+            </div>
+        {% else %}
+            {% set links = [] %}
+            {% if particle.menu|default('-none-') != '-none-' and particle.menu %}
+                {% try %}
+                    {% set menu = genesis.menu.instance({menu: particle.menu, base: '/', startLevel: 1, maxLevels: 1}) %}
+                    {% for item in menu.root %}
+                        {% if item.visible and item.enabled and item.url %}
+                            {% set links = links|merge([{text: item.title, link: item.url, icon: item.icon}]) %}
+                        {% elseif item.visible and item.type == 'separator' %}
+                            {% set links = links|merge([{divider: true}]) %}
+                        {% endif %}
+                    {% endfor %}
+                {% catch %}{% endtry %}
+            {% endif %}
+            <div class="dropdown pulse-account {{ particle.class|e }}">
+                <button type="button" class="btn btn-icon btn-ghost pulse-account-button" data-bs-toggle="dropdown" aria-expanded="false" id="{{ id|e }}-button">
+                    {{ pulse.avatar('', account.name, 'sm', '', true) }}
+                    <span class="visually-hidden">Account menu: {{ account.name }}</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end pulse-account-menu" aria-labelledby="{{ id|e }}-button">
+                    <li class="pulse-account-summary">
+                        {{ pulse.avatar('', account.name, 'md', '', true) }}
+                        <span><strong>{{ account.name }}</strong><span class="pulse-account-username">{{ account.username }}</span></span>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    {% if particle.showprofile|default(1) %}
+                        <li><a class="dropdown-item" href="{{ account.profileUrl|e }}"><i class="fa-regular fa-user fa-fw" aria-hidden="true"></i> Your profile</a></li>
+                        <li><a class="dropdown-item" href="{{ account.editProfileUrl|e }}"><i class="fa-solid fa-user-pen fa-fw" aria-hidden="true"></i> Edit profile</a></li>
+                    {% endif %}
+                    {% for link in links %}
+                        {% if link.divider|default(false) %}<li><hr class="dropdown-divider"></li>
+                        {% else %}<li><a class="dropdown-item" href="{{ link.link }}">{% if link.icon %}<i class="{{ link.icon|e }} fa-fw" aria-hidden="true"></i> {% endif %}{{ link.text }}</a></li>{% endif %}
+                    {% endfor %}
+                    {% if particle.showappearance|default(0) %}
+                        <li><hr class="dropdown-divider"></li>
+                        <li><h2 class="dropdown-header">Appearance</h2></li>
+                        <li data-pulse-appearance>
+                            {% for mode in [{v: 'dark', l: 'Dark', i: 'fa-moon'}, {v: 'light', l: 'Light', i: 'fa-sun'}, {v: 'auto', l: 'Device default', i: 'fa-circle-half-stroke'}] %}
+                                <button type="button" class="dropdown-item" data-pulse-appearance-value="{{ mode.v }}" aria-pressed="false"><i class="fa-solid {{ mode.i }} fa-fw" aria-hidden="true"></i> {{ mode.l }}<i class="fa-solid fa-check pulse-appearance-check" aria-hidden="true"></i></button>
+                            {% endfor %}
+                        </li>
+                    {% endif %}
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="{{ account.logoutUrl|e }}"><i class="fa-solid fa-arrow-right-from-bracket fa-fw" aria-hidden="true"></i> {{ particle.logoutlabel|default('Sign out') }}</a></li>
+                </ul>
+            </div>
+        {% endif %}
+    {% elseif particle.loginlink|default('') %}
+        {# No account service on this platform: guest links entered in the particle. #}
+        <div class="pulse-account pulse-account-guest {{ particle.class|e }}">
+            <a class="btn btn-secondary pulse-account-login" href="{{ particle.loginlink|e }}"><i class="fa-regular fa-circle-user" aria-hidden="true"></i><span class="pulse-btn-text">{{ particle.loginlabel|default('Sign in') }}</span></a>
+            {% if particle.showregister|default(1) and particle.registerlink|default('') %}
+                <a class="btn btn-primary pulse-account-register" href="{{ particle.registerlink|e }}">{{ particle.registerlabel|default('Sign up') }}</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

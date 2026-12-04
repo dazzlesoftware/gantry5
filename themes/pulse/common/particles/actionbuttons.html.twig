@@ -1,0 +1,31 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+    {# pulse_account is provided by the platform theme class (Joomla: templates/<theme>/includes/theme.php). #}
+    {% set guest = pulse_account is defined ? pulse_account.guest : true %}
+    {% set styles = {primary: 'btn-primary', secondary: 'btn-secondary', outline: 'btn-outline-secondary', ghost: 'btn-ghost', live: 'btn-live'} %}
+    {% set visible = [] %}
+    {% for item in particle.items|default([]) %}
+        {% set visibility = item.visibility|default('all') %}
+        {% if item.text|default('') and (visibility == 'all' or (visibility == 'guest' and guest) or (visibility == 'registered' and not guest)) %}
+            {% set visible = visible|merge([item]) %}
+        {% endif %}
+    {% endfor %}
+    {% if visible|length %}
+        <div class="pulse-actions {{ particle.class|e }}" role="group" aria-label="{{ particle.label|default('Actions') }}">
+            {% for item in visible %}
+                {% set icononly = item.icononly|default(0) and item.icon|default('') %}
+                <a class="btn {{ styles[item.style|default('ghost')] ?? 'btn-ghost' }}{{ icononly ? ' btn-icon' }}{{ item.hidemobile|default(0) ? ' pulse-hide-mobile' }}" href="{{ item.link|default('#')|e }}"
+                   {%- if item.target|default('_self') == '_blank' %} target="_blank" rel="noopener noreferrer"{% endif %}
+                   {%- if icononly %} title="{{ item.text }}" data-bs-toggle="tooltip"{% endif %}>
+                    {%- if item.icon|default('') %}<i class="{{ item.icon|e }}" aria-hidden="true"></i>{% endif -%}
+                    {%- if icononly %}<span class="visually-hidden">{{ item.text }}</span>{% else %}<span class="pulse-btn-text">{{ item.text }}</span>{% endif -%}
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-theme://js/pulse.js'), 20, 'footer') %}
+{% endblock %}

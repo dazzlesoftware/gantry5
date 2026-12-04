@@ -1,0 +1,60 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+
+{% block particle %}
+    {#- Items: manual, or from the content source mapped to the media card properties. Resolved here, not in
+        an include: variables set in an included template do not reach the including one. -#}
+    {% set items = [] %}
+    {% for item in genesis.content.items(particle.content|default({}), particle.items|default([]), {
+        title: 'title', link: 'url', image: 'image.src', alt: 'image.alt', text: 'text',
+        channel: 'author.name', meta: 'category.title', date: 'date', views: 'meta.hits'
+    }) %}
+        {% if item.content_item is defined and item.content_item %}
+            {% set item = item|merge({views: item.views ? item.views|number_format ~ ' views' : '', channellink: item.content_item.author.url ?? ''}) %}
+        {% endif %}
+        {% set items = items|merge([item]) %}
+    {% endfor %}
+    {% set state = particle.state|default('items') %}
+    {% set options = {
+        layout: particle.layout|default('vertical'), ratio: particle.ratio|default('16x9'), heading: particle.heading|default('h3'),
+        show_avatar: particle.show_avatar|default(1), show_channel: particle.show_channel|default(1), show_meta: particle.show_meta|default(1),
+        show_text: particle.show_text|default(0), text_length: particle.text_length|default(140), actions: particle.actions|default([]), eager: false
+    } %}
+    {% set titleid = id ~ '-title' %}
+    {% set trackid = id ~ '-track' %}
+    <section class="pulse-media-section {{ particle.class|e }}"{% if particle.title %} aria-labelledby="{{ titleid|e }}"{% else %} aria-label="Carousel"{% endif %}>
+        {% include '@particles/pulse/sectionheader-markup.html.twig' with {
+            heading: particle.titlelevel|default('h2'), title: particle.title, subtitle: particle.subtitle, icon: particle.titleicon,
+            status: '', linktext: particle.linktext, link: particle.link, size: 'default', class: '', hid: titleid
+        } only %}
+        {% if state == 'empty' or (state == 'items' and not items|length) %}
+            {{ pulse.empty(particle.emptyicon|default('fa-regular fa-folder-open'), particle.emptytitle|default('Nothing here yet'), particle.emptytext|default(''), '', '', particle.title ? 'h3' : 'h2') }}
+        {% else %}
+            <div class="pulse-carousel{{ particle.peek|default(1) ? ' has-peek' }}" data-pulse-carousel style="--pulse-card-min: {{ particle.minwidth|default('16rem')|css_value }};{% if particle.gap|default('') %} --pulse-grid-gap: {{ particle.gap|css_value }};{% endif %}{% if particle.radius|default('') %} --pulse-radius-media: {{ particle.radius|css_value }};{% endif %}{% if particle.cardbackground|default('') %} --pulse-media-card-bg: {{ particle.cardbackground|css_value }};{% endif %}{% if particle.titlecolor|default('') %} --pulse-media-card-title: {{ particle.titlecolor|css_value }};{% endif %}{% if particle.metacolor|default('') %} --pulse-media-card-meta: {{ particle.metacolor|css_value }};{% endif %}">
+                <div class="pulse-carousel-track" id="{{ trackid|e }}" tabindex="0"
+                     {%- if particle.title %} aria-labelledby="{{ titleid|e }}"{% else %} aria-label="Carousel items"{% endif %}
+                     {%- if state == 'loading' %} role="status" aria-busy="true"{% else %} role="list"{% endif %}>
+                    {% if state == 'loading' %}
+                        <span class="visually-hidden">Loading…</span>
+                        {% for i in 1..max(1, particle.skeletons|default(8)) %}<div class="pulse-carousel-item">{{ pulse.skeleton(options) }}</div>{% endfor %}
+                    {% else %}
+                        {% for item in items %}
+                            <div class="pulse-carousel-item" role="listitem">{{ pulse.card(item, options, loop.index, id) }}</div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+                <button type="button" class="btn btn-icon pulse-carousel-btn pulse-carousel-prev" data-pulse-carousel-prev aria-controls="{{ trackid|e }}" disabled>
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Previous items</span>
+                </button>
+                <button type="button" class="btn btn-icon pulse-carousel-btn pulse-carousel-next" data-pulse-carousel-next aria-controls="{{ trackid|e }}">
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Next items</span>
+                </button>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.load('bootstrap.5') %}
+    {% do genesis.document.addScript(url('genesis-theme://js/pulse.js'), 20, 'footer') %}
+{% endblock %}

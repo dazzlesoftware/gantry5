@@ -1,0 +1,28 @@
+name: Appearance
+description: Colour mode of the site (Bootstrap colour modes). Visitors can change it with the Appearance Switcher particle; their choice is kept in their browser.
+type: core
+
+form:
+  fields:
+
+    mode:
+      type: select.select
+      label: Default Appearance
+      description: Appearance used until the visitor chooses one. Automatic follows the operating system setting (prefers-color-scheme).
+      default: dark
+      options:
+        dark: Dark
+        light: Light
+        auto: Automatic (system preference)
+
+    remember:
+      type: input.checkbox
+      label: Remember Visitor Choice
+      description: Keep the appearance chosen with the Appearance Switcher (and the collapsed or expanded sidebar) in the visitor's browser (localStorage). Nothing is sent to the server.
+      default: 1
+
+    transitions:
+      type: input.checkbox
+      label: Interface Transitions
+      description: Short transitions for the sidebar, menus and cards. They are always turned off when the visitor asks for reduced motion.
+      default: 1

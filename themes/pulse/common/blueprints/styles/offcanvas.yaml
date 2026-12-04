@@ -1,0 +1,12 @@
+name: Offcanvas
+description: The mobile navigation panel (the left sidebar below the desktop breakpoint, and the offcanvas section).
+type: section
+
+form:
+  fields:
+
+    width:
+      type: input.text
+      label: Panel Width
+      default: "17rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px|%|vw)'

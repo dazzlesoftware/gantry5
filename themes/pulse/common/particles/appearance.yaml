@@ -1,0 +1,48 @@
+name: Appearance Switcher
+description: Lets visitors choose the dark, light or automatic (system) appearance. The choice is kept in their browser when Styles > Appearance > Remember Visitor Choice is on.
+type: particle
+category: pulse
+icon: fa-circle-half-stroke
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    display:
+      type: select.select
+      label: Display
+      default: dropdown
+      options:
+        dropdown: Icon button with a menu
+        segmented: Three buttons (segmented control)
+
+    label:
+      type: input.text
+      label: Label
+      default: 'Appearance'
+
+    dark:
+      type: input.text
+      label: Dark Label
+      default: 'Dark'
+
+    light:
+      type: input.text
+      label: Light Label
+      default: 'Light'
+
+    auto:
+      type: input.text
+      label: Automatic Label
+      default: 'Device default'
+
+    class:
+      type: input.selectize
+      label: CSS Classes

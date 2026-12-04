@@ -1,0 +1,121 @@
+// The application header (header section).
+
+.pulse-header {
+    position: relative;
+    z-index: 1030;
+    height: var(--pulse-header-h);
+    background: var(--pulse-header-bg);
+    color: var(--pulse-text);
+    @if $header-border == 1 {
+        border-bottom: 1px solid var(--pulse-border);
+    }
+    @if $header-sticky == 1 {
+        position: sticky;
+        top: 0;
+    }
+    @if $header-blur == 1 {
+        @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+            background: rgba(var(--bs-body-bg-rgb), 0.82);
+            -webkit-backdrop-filter: saturate(160%) blur(14px);
+            backdrop-filter: saturate(160%) blur(14px);
+        }
+    }
+
+    > .row {
+        height: 100%;
+        margin: 0;
+        padding: 0 0.5rem;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.125rem;
+
+        @include media-breakpoint-up(md) {
+            padding: 0 1rem;
+            gap: 0.25rem;
+        }
+
+        > .col {
+            flex: 0 0 auto;
+            width: auto;
+            max-width: none;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        > .col.pulse-grow,
+        > .col:has(.pulse-search) {
+            flex: 1 1 auto;
+            justify-content: center;
+
+            @include media-breakpoint-down(md) {
+                justify-content: flex-end;
+            }
+        }
+
+        > .col.pulse-push-end {
+            margin-left: auto;
+        }
+    }
+
+    .genesis-content {
+        padding: 0.25rem;
+    }
+
+    .g-particle {
+        width: 100%;
+    }
+
+    // Logo
+    .g-logo,
+    .pulse-logo {
+        display: inline-flex;
+        align-items: center;
+        height: 2rem;
+        width: 7rem;
+        color: var(--pulse-text);
+        text-decoration: none;
+
+        svg,
+        img {
+            height: 100%;
+            width: auto;
+            max-width: 100%;
+        }
+
+        @include media-breakpoint-down(sm) {
+            width: 5.75rem;
+        }
+    }
+
+    // A search opened on phones covers the header row.
+    &.pulse-search-active > .row > .col:not(:has(.pulse-search)) {
+        visibility: hidden;
+    }
+}
+
+// Header without the sidebar toggle's target: hide the toggle space.
+.pulse-no-sidebar .pulse-header .col:has(.pulse-sidebar-toggle) {
+    display: none;
+}
+
+// Very narrow phones (320-399px): five icon buttons and the logo must fit without overflow.
+@media (max-width: 24.99rem) {
+    .pulse-header {
+        > .row {
+            padding: 0 0.25rem;
+            gap: 0;
+        }
+
+        .genesis-content,
+        .g-content {
+            padding: 0;
+        }
+
+        .g-logo,
+        .pulse-logo {
+            width: 4.75rem;
+            margin: 0 0.25rem;
+        }
+    }
+}

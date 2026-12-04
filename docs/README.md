@@ -15,6 +15,10 @@ The package ZIP files are created in the repository's `dist` directory. Do not r
 - [Platform isolation and dynamic particle content](architecture/content-providers.md): how shared code stays CMS independent, the content provider system (Joomla articles, Genesis Academy/Blog/Codex, WordPress post types), particle content sources, writing content particles and registering third-party providers.
 - [Outline export and import](architecture/outline-import-export.md): the archive format, what each platform imports, and the Joomla options (menus, assignments, the validated SQL subset).
 
+## Themes
+
+- [Genesis Pulse](themes/pulse/README.md): the Bootstrap application-shell theme for video sharing and live-streaming sites (Joomla), with its [implementation checklist](themes/pulse/CHECKLIST.md).
+
 ## Testing
 
 - [Running and writing tests](../tests/README.md): `php bin/test` runs the static and integration suites on PHP 8.3, 8.4 and 8.5.

@@ -1,0 +1,121 @@
+name: Profile Cards
+description: Creator or member profile cards (banner, avatar, name, handle, description, follower count and a button). Presentation only; the button links where you enter.
+type: particle
+category: pulse
+icon: fa-id-badge
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    title:
+      type: input.text
+      label: Section Title
+    titlelevel:
+      type: select.select
+      label: Section Heading Level
+      default: h2
+      options:
+        h2: H2
+        h3: H3
+    linktext:
+      type: input.text
+      label: '"View All" Text'
+    link:
+      type: input.text
+      label: '"View All" Link'
+
+    layout:
+      type: select.select
+      label: Layout
+      default: card
+      options:
+        card: Card with banner
+        compact: Compact (avatar and name)
+        header: Profile header (one wide card)
+
+    items:
+      type: collection.list
+      array: true
+      label: Profiles
+      value: name
+      ajax: true
+      fields:
+        .name:
+          type: input.text
+          label: Name
+        .handle:
+          type: input.text
+          label: Handle
+          description: For example @novarivers.
+        .link:
+          type: input.text
+          label: Profile Link
+        .avatar:
+          type: input.imagepicker
+          label: Avatar
+        .banner:
+          type: input.imagepicker
+          label: Banner
+        .description:
+          type: textarea.textarea
+          label: Description
+        .followers:
+          type: input.text
+          label: Followers
+          description: For example "128K followers".
+        .status:
+          type: select.select
+          label: Status
+          default: ''
+          options:
+            '': None
+            live: Live
+            online: Online
+            away: Away
+        .verified:
+          type: input.checkbox
+          label: Verified
+          default: 0
+        .buttontext:
+          type: input.text
+          label: Button Text
+          default: 'Follow'
+        .buttonlink:
+          type: input.text
+          label: Button Link
+
+    minwidth:
+      type: input.text
+      label: Minimum Card Width
+      default: "15rem"
+
+    stylesource:
+      type: select.select
+      label: Style Source
+      default: inherit
+      description: Inherit the outline defaults from Particle Styles or use the values below.
+      options:
+        inherit: Inherit from Particle Styles
+        override: Override in This Particle
+    gap:
+      type: input.text
+      label: Gap
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+    cardbackground:
+      type: input.colorpicker
+      label: Card Background
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+
+    class:
+      type: input.selectize
+      label: CSS Classes

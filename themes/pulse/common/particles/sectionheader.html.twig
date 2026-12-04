@@ -1,0 +1,9 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+
+{% block particle %}
+    {% include '@particles/pulse/sectionheader-markup.html.twig' with {
+        heading: particle.heading|default('h2'), title: particle.title, subtitle: particle.subtitle, icon: particle.icon,
+        status: particle.status, linktext: particle.linktext, link: particle.link, size: particle.size, class: particle.class, hid: id ~ '-title'
+    } only %}
+{% endblock %}

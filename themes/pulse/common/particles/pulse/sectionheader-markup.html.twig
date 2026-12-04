@@ -1,0 +1,17 @@
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+{% if title %}
+<div class="pulse-section-header pulse-section-header-{{ size|default('default')|e }} {{ class|default('')|e }}">
+    <div class="pulse-section-header-text">
+        {% set tag = heading in ['h1', 'h2', 'h3', 'h4'] ? heading : 'h2' %}
+        <{{ tag }} class="pulse-section-title"{% if hid is defined and hid %} id="{{ hid|e }}"{% endif %}>
+            {%- if icon %}<i class="{{ icon|e }} pulse-section-icon" aria-hidden="true"></i> {% endif -%}
+            {{ title }}
+            {%- if status %} {{ pulse.status(status) }}{% endif -%}
+        </{{ tag }}>
+        {% if subtitle %}<p class="pulse-section-subtitle">{{ subtitle }}</p>{% endif %}
+    </div>
+    {% if link and linktext %}
+        <a class="btn btn-sm btn-ghost pulse-section-link" href="{{ link|e }}">{{ linktext }}<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+    {% endif %}
+</div>
+{% endif %}

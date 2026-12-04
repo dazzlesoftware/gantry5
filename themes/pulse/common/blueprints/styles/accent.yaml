@@ -1,0 +1,36 @@
+name: Accent Colours
+description: Brand accents used in both appearances (buttons, active navigation, focus rings, live indicators).
+type: core
+
+form:
+  fields:
+
+    primary:
+      type: input.colorpicker
+      label: Primary Accent
+      description: Primary buttons, active navigation, progress bars and selected states.
+      default: "#6d4aff"
+    primary-text:
+      type: input.colorpicker
+      label: Text on Primary
+      description: Text and icons drawn on the primary accent. Keep a contrast of 4.5:1 or more.
+      default: "#ffffff"
+    secondary:
+      type: input.colorpicker
+      label: Secondary Accent
+      description: Secondary highlights, badges and the "new" status.
+      default: "#00a3a3"
+    secondary-text:
+      type: input.colorpicker
+      label: Text on Secondary
+      description: Text on the secondary accent (dark on the default teal for a 4.5:1 contrast).
+      default: "#04181c"
+    live:
+      type: input.colorpicker
+      label: Live Status
+      description: Live badges and the live indicator dot.
+      default: "#e0234e"
+    live-text:
+      type: input.colorpicker
+      label: Text on Live Status
+      default: "#ffffff"

@@ -1,0 +1,77 @@
+// Layout variations (Layout Manager > section or block settings > Variations / CSS classes).
+
+// Centred column (articles, forms).
+.pulse-centered > .row,
+.pulse-narrow > .row {
+    max-width: var(--pulse-content-narrow);
+}
+
+// Dense spacing (dashboards).
+.pulse-dense {
+    --pulse-section-gap: calc(var(--pulse-space) * 1.25);
+    --pulse-grid-gap: calc(var(--pulse-space) * 0.875);
+}
+
+.pulse-flush {
+    padding: 0 !important;
+}
+
+.pulse-surface {
+    background: var(--pulse-surface-bg);
+}
+
+// Focused (theatre-like) layout: wide content, no footer.
+.pulse-focused .pulse-main > .row {
+    max-width: min(var(--pulse-content-max), 100rem);
+}
+
+// Content detail with "up next" in the right sidebar.
+.pulse-watch .pulse-main > .row {
+    max-width: 82rem;
+}
+
+// Authentication: a centred card.
+.pulse-auth {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100dvh - var(--pulse-header-h) - 5rem);
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+
+    > .row {
+        width: 100%;
+        max-width: 28rem;
+        margin-bottom: 1rem;
+    }
+
+    > .row:has(.g-content),
+    > .row:has(.platform-content),
+    > .row:last-child {
+        background: var(--pulse-surface-bg);
+        border: 1px solid var(--pulse-border);
+        border-radius: var(--pulse-radius);
+        box-shadow: var(--pulse-shadow);
+        padding: 1.5rem;
+
+        @include media-breakpoint-up(sm) {
+            padding: 2rem;
+        }
+    }
+
+    .btn[type="submit"],
+    button[type="submit"] {
+        width: 100%;
+    }
+}
+
+// Error page.
+.pulse-error {
+    text-align: center;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.pulse-body-only {
+    padding: 1rem;
+}

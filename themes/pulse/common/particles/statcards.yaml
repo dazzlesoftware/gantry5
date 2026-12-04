@@ -1,0 +1,63 @@
+name: Stat Cards
+description: Key figures for dashboards (label, value, change and icon). Presentation only; the values are entered here.
+type: particle
+category: pulse
+icon: fa-chart-simple
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+    title:
+      type: input.text
+      label: Section Title
+    items:
+      type: collection.list
+      array: true
+      label: Figures
+      value: label
+      ajax: true
+      fields:
+        .label:
+          type: input.text
+          label: Label
+        .value:
+          type: input.text
+          label: Value
+        .change:
+          type: input.text
+          label: Change
+          description: For example +12.4%.
+        .trend:
+          type: select.select
+          label: Trend
+          default: neutral
+          options:
+            up: Up
+            down: Down
+            neutral: Neutral
+        .note:
+          type: input.text
+          label: Note
+          description: For example "vs. last 28 days".
+        .icon:
+          type: input.icon
+          label: Icon
+        .progress:
+          type: input.number
+          label: Progress (%)
+          min: 0
+          max: 100
+    minwidth:
+      type: input.text
+      label: Minimum Card Width
+      default: "13rem"
+    class:
+      type: input.selectize
+      label: CSS Classes

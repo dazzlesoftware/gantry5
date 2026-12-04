@@ -1,0 +1,153 @@
+name: Sidebar Navigation
+description: A navigation group for the collapsible sidebar. Its items come from a site menu (Joomla menus with their access levels, active item, headings, separators and nested items) or are entered manually (for example channels with avatars and a live status). Place several groups in the navsidebar section.
+type: particle
+category: pulse
+icon: fa-bars-staggered
+
+configuration:
+  caching:
+    type: menu
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    title:
+      type: input.text
+      label: Group Heading
+      description: Section heading shown above the group (hidden in the icon-only sidebar). Leave empty for none.
+      default: ''
+
+    label:
+      type: input.text
+      label: Accessible Name
+      description: Name of the navigation landmark when the group has no heading.
+      default: 'Main'
+
+    separator:
+      type: input.checkbox
+      label: Separator Above
+      description: Draws a separator line above the group.
+      default: 0
+
+    source:
+      type: select.select
+      label: Items
+      default: menu
+      options:
+        menu: From a site menu
+        manual: Entered manually
+
+    menu:
+      type: menu.list
+      label: Menu
+      description: Menu to show.
+      default: ''
+      show_when: {field: source, value: menu}
+      selectize:
+          allowEmptyOption: true
+      options:
+        '': Use Default Menu
+
+    base:
+      type: menu.item
+      label: Base Item
+      default: '/'
+      show_when: {field: source, value: menu}
+      options:
+        '/': Active
+
+    startLevel:
+      type: input.text
+      label: Start Level
+      default: 1
+      show_when: {field: source, value: menu}
+
+    maxLevels:
+      type: input.text
+      label: Max Levels
+      description: 0 for every level. Nested items open and close below their parent.
+      default: 0
+      show_when: {field: source, value: menu}
+
+    defaulticon:
+      type: input.icon
+      label: Default Icon
+      description: Icon of items that have none (menu items get theirs from the menu editor). The icon-only sidebar shows an initial when there is no icon.
+      default: ''
+
+    items:
+      type: collection.list
+      array: true
+      label: Manual Items
+      value: text
+      ajax: true
+      show_when: {field: source, value: manual}
+      fields:
+        .text:
+          type: input.text
+          label: Text
+        .link:
+          type: input.text
+          label: Link
+        .icon:
+          type: input.icon
+          label: Icon
+        .image:
+          type: input.imagepicker
+          label: Avatar Image
+          description: Shown instead of the icon (for example a channel avatar).
+        .badge:
+          type: input.text
+          label: Badge
+          description: Short text or number at the end of the item (for example a viewer count or "New").
+        .status:
+          type: select.select
+          label: Status
+          default: ''
+          options:
+            '': None
+            live: Live
+            online: Online
+            away: Away
+        .subtitle:
+          type: input.text
+          label: Subtitle
+        .active:
+          type: input.checkbox
+          label: Current Page
+          default: 0
+        .heading:
+          type: input.checkbox
+          label: Sub-heading
+          description: Shows the text as a sub-heading instead of a link.
+          default: 0
+        .divider:
+          type: input.checkbox
+          label: Separator
+          description: Draws a separator instead of an item.
+          default: 0
+
+    visible:
+      type: input.number
+      label: Visible Items
+      description: Items after this number are behind a "Show more" button. 0 shows every item.
+      default: 0
+      min: 0
+
+    morelabel:
+      type: input.text
+      label: '"Show more" Label'
+      default: 'Show more'
+
+    lesslabel:
+      type: input.text
+      label: '"Show less" Label'
+      default: 'Show less'
+
+    class:
+      type: input.selectize
+      label: CSS Classes

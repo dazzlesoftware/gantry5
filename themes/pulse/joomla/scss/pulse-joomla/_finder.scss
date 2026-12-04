@@ -1,0 +1,109 @@
+// com_finder (Smart Search) and the Smart Search module.
+
+.com-finder {
+    max-width: 60rem;
+}
+
+#search-form,
+.com-finder__form {
+    margin-bottom: 1.5rem;
+
+    fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .input-group {
+        max-width: 40rem;
+    }
+
+    .form-control {
+        background: var(--pulse-input-bg);
+    }
+}
+
+.com-finder__explained,
+#search-query-explained {
+    margin-bottom: 1rem;
+    color: var(--pulse-muted);
+    font-size: var(--pulse-small);
+}
+
+.com-finder__results-list,
+#search-result-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--pulse-border);
+    }
+}
+
+.result__title,
+.result-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.0625rem;
+
+    a {
+        color: var(--pulse-text);
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.result__description,
+.result-text {
+    margin: 0;
+    color: var(--pulse-muted);
+}
+
+.result__taxonomy,
+.result__date,
+.result__url,
+.result-url,
+.result-date {
+    font-size: var(--pulse-small);
+    color: var(--pulse-muted);
+    overflow-wrap: anywhere;
+}
+
+.result__taxonomy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin: 0.375rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mod-finder {
+    .awesomplete,
+    .input-group {
+        width: 100%;
+    }
+}
+
+// Smart Search autocompletion list (awesomplete).
+.awesomplete > ul {
+    border: 1px solid var(--pulse-border) !important;
+    border-radius: var(--pulse-radius-sm);
+    background: var(--pulse-surface-bg) !important;
+    color: var(--pulse-text);
+    box-shadow: var(--pulse-shadow-lg) !important;
+
+    > li[aria-selected="true"],
+    > li:hover {
+        background: var(--pulse-hover-bg) !important;
+        color: var(--pulse-text) !important;
+    }
+
+    &::before {
+        display: none;
+    }
+}

@@ -1,0 +1,66 @@
+// Section headers above grids, carousels and panels.
+
+.pulse-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.pulse-section-header-text {
+    min-width: 0;
+}
+
+.pulse-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: var(--pulse-text);
+
+    a {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.pulse-section-icon {
+    color: var(--pulse-accent);
+    font-size: 0.9em;
+}
+
+.pulse-section-subtitle {
+    margin: 0.25rem 0 0;
+    font-size: var(--pulse-small);
+    color: var(--pulse-muted);
+}
+
+.pulse-section-link {
+    flex: 0 0 auto;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.pulse-section-header-large .pulse-section-title {
+    font-size: var(--pulse-h2);
+}
+
+.pulse-section-header-small {
+    margin-bottom: 0.75rem;
+
+    .pulse-section-title {
+        font-size: 1rem;
+    }
+}
+
+.pulse-media-section + .pulse-media-section {
+    margin-top: var(--pulse-section-gap);
+}

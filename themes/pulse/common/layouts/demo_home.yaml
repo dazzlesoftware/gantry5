@@ -1,0 +1,848 @@
+version: 3
+preset:
+  image: 'genesis-admin://images/layouts/default.png'
+  name: demo_home
+  timestamp: 1767225600
+layout:
+  /header/:
+    -
+      - 'sidebartoggle-1001 1'
+      - 'logo-1002 2'
+      - 'searchbar-1003 4'
+      - 'actionbuttons-1004 1'
+      - 'notifications-1005 1'
+      - 'appearance-1006 1'
+      - 'accountmenu-1007 2'
+  /container-main/:
+    -
+      -
+        'navsidebar 2':
+          -
+            - sidebarnav-3001
+          -
+            - sidebarnav-3010
+          -
+            - sidebarnav-3002
+          -
+            - position-position-3003
+      -
+        'mainbar 10':
+          -
+            - categorynav-7001
+          -
+            - mediafeatured-7002
+          -
+            - mediacarousel-7003
+          -
+            - mediagrid-7004
+          -
+            - mediacarousel-7005
+          -
+            - categorycards-7006
+          -
+            - profilecards-7007
+          -
+            - system-messages-2002
+          -
+            - system-content-2003
+  /footer/:
+    -
+      - footerlinks-4001
+  /overlay/:
+    -
+      - position-position-5001
+structure:
+  header:
+    type: section
+    subtype: header
+    attributes:
+      boxed: '3'
+      class: pulse-header
+  navsidebar:
+    type: section
+    subtype: aside
+    attributes:
+      class: pulse-sidebar
+      variations: ''
+    block:
+      class: pulse-col-navsidebar
+  mainbar:
+    type: section
+    subtype: main
+    attributes:
+      class: pulse-main
+    block:
+      class: pulse-col-main
+  container-main:
+    attributes:
+      boxed: '3'
+      class: pulse-shell
+  footer:
+    type: section
+    subtype: footer
+    attributes:
+      boxed: '3'
+      class: pulse-footer
+  overlay:
+    type: section
+    attributes:
+      boxed: '3'
+      class: pulse-overlay-region
+content:
+  sidebartoggle-1001:
+    title: 'Sidebar Toggle'
+  logo-1002:
+    title: Logo
+    block:
+      class: pulse-block-logo
+  searchbar-1003:
+    title: 'Search Bar'
+    block:
+      variations: pulse-grow
+  actionbuttons-1004:
+    title: 'Action Buttons'
+    block:
+      variations: pulse-push-end
+    attributes:
+      items:
+        -
+          text: Create
+          link: '#'
+          icon: 'fa-solid fa-plus'
+          style: secondary
+          icononly: '0'
+          hidemobile: '1'
+          visibility: registered
+          target: _self
+  notifications-1005:
+    title: Notifications
+  appearance-1006:
+    title: 'Appearance Switcher'
+  accountmenu-1007:
+    title: 'Account Menu'
+  sidebarnav-3001:
+    title: 'Main Navigation'
+    attributes:
+      source: menu
+      menu: ''
+      label: Main
+      defaulticon: 'fa-solid fa-circle'
+  sidebarnav-3002:
+    title: Explore
+    attributes:
+      source: manual
+      title: Explore
+      separator: '1'
+      items:
+        -
+          text: Trending
+          link: '#'
+          icon: 'fa-solid fa-fire'
+        -
+          text: 'Live now'
+          link: '#'
+          icon: 'fa-solid fa-tower-broadcast'
+        -
+          text: Music
+          link: '#'
+          icon: 'fa-solid fa-music'
+        -
+          text: Gaming
+          link: '#'
+          icon: 'fa-solid fa-gamepad'
+  position-position-3003:
+    title: 'Sidebar Modules'
+    attributes:
+      key: navsidebar
+  position-position-2001:
+    title: 'Content Header'
+    attributes:
+      key: content-header
+  position-position-2004:
+    title: 'Content Footer'
+    attributes:
+      key: content-footer
+  footerlinks-4001:
+    title: 'Footer Links'
+    attributes:
+      items:
+        -
+          text: About
+          link: '#'
+          target: _self
+        -
+          text: Terms
+          link: '#'
+          target: _self
+        -
+          text: Privacy
+          link: '#'
+          target: _self
+        -
+          text: Help
+          link: '#'
+          target: _self
+      note: '© {year}'
+  position-position-5001:
+    title: 'Overlay (modals)'
+    attributes:
+      key: overlay
+  sidebarnav-3010:
+    title: Following
+    attributes:
+      source: manual
+      title: Following
+      separator: '1'
+      visible: 4
+      items:
+        -
+          text: 'Nova Rivers'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-01.svg'
+          status: live
+          badge: 12.4K
+          subtitle: Music
+        -
+          text: 'Kai Mercer'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-02.svg'
+          status: live
+          badge: '842'
+          subtitle: 'Art & Design'
+        -
+          text: 'Juniper Vale'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-03.svg'
+          status: live
+          badge: 3.1K
+          subtitle: Strategy
+        -
+          text: 'Orion Pike'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-04.svg'
+          status: ''
+          badge: ''
+          subtitle: ''
+        -
+          text: 'Mira Chen'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-05.svg'
+          status: ''
+          badge: ''
+          subtitle: ''
+        -
+          text: 'Leo Hart'
+          link: '#'
+          image: 'genesis-theme://images/demo/avatar-06.svg'
+          status: ''
+          badge: ''
+          subtitle: ''
+  categorynav-7001:
+    title: 'Category Navigation'
+    attributes:
+      label: 'Filter by topic'
+      items:
+        -
+          text: All
+          link: '#'
+          active: '1'
+        -
+          text: Live
+          link: '#'
+          active: '0'
+        -
+          text: Music
+          link: '#'
+          active: '0'
+        -
+          text: Gaming
+          link: '#'
+          active: '0'
+        -
+          text: Podcasts
+          link: '#'
+          active: '0'
+        -
+          text: Esports
+          link: '#'
+          active: '0'
+        -
+          text: 'Art & Design'
+          link: '#'
+          active: '0'
+        -
+          text: Learning
+          link: '#'
+          active: '0'
+        -
+          text: Travel
+          link: '#'
+          active: '0'
+        -
+          text: Cooking
+          link: '#'
+          active: '0'
+        -
+          text: 'Science & Tech'
+          link: '#'
+          active: '0'
+        -
+          text: Fitness
+          link: '#'
+          active: '0'
+        -
+          text: Comedy
+          link: '#'
+          active: '0'
+        -
+          text: 'Recently uploaded'
+          link: '#'
+          active: '0'
+  mediafeatured-7002:
+    title: Featured
+    attributes:
+      eyebrow: 'Featured live stream'
+      player: '1'
+      autoplay: '1'
+      primarytext: 'Open stream'
+      secondarytext: 'Browse live'
+      secondarylink: '#'
+      upnext: 3
+      upnexttitle: 'Also live'
+      items:
+        -
+          title: 'Late night synth session — taking requests'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/featured.jpg'
+          video: 'genesis-theme://images/demo/media/featured.mp4'
+          alt: ''
+          status: live
+          viewers: 12.4K
+          views: '12.4K watching'
+          meta: Music
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '1'
+          text: 'Patching a modular synth from scratch and turning your requests into loops. Headphones recommended.'
+        -
+          title: 'Ranked climb to diamond, chill vibes'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/live-02.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/live-02.mp4'
+          status: live
+          viewers: 3.1K
+          meta: Strategy
+          channel: 'Orion Pike'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-04.svg'
+          verified: '1'
+        -
+          title: 'Painting a forest at dusk (live)'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/live-03.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/live-03.mp4'
+          status: live
+          viewers: '842'
+          meta: 'Art & Design'
+          channel: 'Mira Chen'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-05.svg'
+          verified: '0'
+        -
+          title: 'Deep space ambience & community Q&A'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/live-04.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/live-04.mp4'
+          status: live
+          viewers: 27.9K
+          meta: 'Just Chatting'
+          channel: 'Leo Hart'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-06.svg'
+          verified: '1'
+  mediacarousel-7003:
+    title: 'Live now'
+    attributes:
+      title: 'Live now'
+      titleicon: 'fa-solid fa-tower-broadcast'
+      linktext: 'View all'
+      link: '#'
+      items:
+        -
+          title: 'Late night synth session — taking requests'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/live-01.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/live-01.mp4'
+          status: live
+          viewers: 12.4K
+          meta: Music
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Ranked climb to diamond, chill vibes'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/live-02.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/live-02.mp4'
+          status: live
+          viewers: 3.1K
+          meta: Strategy
+          channel: 'Orion Pike'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-04.svg'
+          verified: '1'
+        -
+          title: 'Painting a forest at dusk (live)'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/live-03.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/live-03.mp4'
+          status: live
+          viewers: '842'
+          meta: 'Art & Design'
+          channel: 'Mira Chen'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-05.svg'
+          verified: '0'
+        -
+          title: 'Deep space ambience & community Q&A'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/live-04.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/live-04.mp4'
+          status: live
+          viewers: 27.9K
+          meta: 'Just Chatting'
+          channel: 'Leo Hart'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-06.svg'
+          verified: '1'
+        -
+          title: 'Indie game marathon: day 3'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/live-05.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/live-05.mp4'
+          status: live
+          viewers: 1.6K
+          meta: 'Retro Games'
+          channel: 'Sam Okafor'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-07.svg'
+          verified: '0'
+        -
+          title: 'Night drive radio: synthwave 24/7'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/live-06.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/live-06.mp4'
+          status: live
+          viewers: '560'
+          meta: Makers
+          channel: 'Ada Brooks'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-08.svg'
+          verified: '1'
+      minwidth: 18rem
+      actions:
+        -
+          text: 'Save to Watch later'
+          icon: 'fa-regular fa-clock'
+          link: '#'
+        -
+          text: 'Add to playlist'
+          icon: 'fa-solid fa-list'
+          link: '#'
+        -
+          text: Share
+          icon: 'fa-solid fa-share'
+          link: '#'
+        -
+          divider: '1'
+        -
+          text: 'Not interested'
+          icon: 'fa-solid fa-ban'
+          link: '#'
+  mediagrid-7004:
+    title: Recommended
+    attributes:
+      title: 'Recommended for you'
+      items:
+        -
+          title: 'Neon highway: one hour of synthwave driving'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-01.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-01.mp4'
+          status: ''
+          duration: '12:48'
+          views: '84K views'
+          meta: '2 days ago'
+          channel: 'Nova Rivers'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-01.svg'
+          verified: '1'
+        -
+          title: 'Pixel platformer devlog #7: wall jumps'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-02.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-02.mp4'
+          status: ''
+          duration: '24:05'
+          views: '1.2M views'
+          meta: '5 hours ago'
+          channel: 'Kai Mercer'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-02.svg'
+          verified: '0'
+          progress: 42
+        -
+          title: 'Synth jam session #14: modular basics'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-03.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-03.mp4'
+          status: ''
+          duration: '8:31'
+          views: '12K views'
+          meta: '1 week ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+        -
+          title: 'Warp drive ambience for deep focus'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-04.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-04.mp4'
+          status: ''
+          duration: '41:12'
+          views: '402K views'
+          meta: '3 weeks ago'
+          channel: 'Orion Pike'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-04.svg'
+          verified: '1'
+        -
+          title: 'Generative painting timelapse: autumn sky'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-05.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-05.mp4'
+          status: new
+          duration: '15:00'
+          views: '9.8K views'
+          meta: Yesterday
+          channel: 'Mira Chen'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-05.svg'
+          verified: '0'
+          progress: 63
+        -
+          title: 'Arena tactics: positioning explained'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-06.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/video-06.mp4'
+          status: ''
+          duration: '6:44'
+          views: '230K views'
+          meta: '4 days ago'
+          channel: 'Leo Hart'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-06.svg'
+          verified: '0'
+        -
+          title: 'Speedrun route explained in ten minutes'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-07.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '19:27'
+          views: '61K views'
+          meta: '2 months ago'
+          channel: 'Sam Okafor'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-07.svg'
+          verified: '1'
+        -
+          title: 'Building a retro racing game in a weekend'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-08.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '1:02:10'
+          views: '3.4K views'
+          meta: '6 days ago'
+          channel: 'Ada Brooks'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-08.svg'
+          verified: '0'
+          progress: 84
+        -
+          title: 'Mapping a solar system from scratch'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-09.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '9:58'
+          views: '118K views'
+          meta: '3 days ago'
+          channel: 'Nova Rivers'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-01.svg'
+          verified: '0'
+        -
+          title: 'Watercolour skies for absolute beginners'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-10.jpg'
+          alt: ''
+          video: ''
+          status: members
+          duration: '13:36'
+          views: '27K views'
+          meta: '10 hours ago'
+          channel: 'Kai Mercer'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-02.svg'
+          verified: '1'
+        -
+          title: 'Mixing lo-fi beats on a laptop'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-11.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '7:21'
+          views: '845K views'
+          meta: '1 month ago'
+          channel: 'Juniper Vale'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          verified: '0'
+          progress: 45
+        -
+          title: 'Top ten plays of the season'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/thumb-12.jpg'
+          alt: ''
+          video: ''
+          status: ''
+          duration: '28:03'
+          views: '5.1K views'
+          meta: '2 weeks ago'
+          channel: 'Orion Pike'
+          channellink: '#'
+          avatar: 'genesis-theme://images/demo/avatar-04.svg'
+          verified: '0'
+      rows: 2
+      maxcolumns: 4
+      actions:
+        -
+          text: 'Save to Watch later'
+          icon: 'fa-regular fa-clock'
+          link: '#'
+        -
+          text: 'Add to playlist'
+          icon: 'fa-solid fa-list'
+          link: '#'
+        -
+          text: Share
+          icon: 'fa-solid fa-share'
+          link: '#'
+        -
+          divider: '1'
+        -
+          text: 'Not interested'
+          icon: 'fa-solid fa-ban'
+          link: '#'
+  mediacarousel-7005:
+    title: Shorts
+    attributes:
+      title: Shorts
+      titleicon: 'fa-solid fa-bolt'
+      ratio: 9x16
+      layout: overlay
+      show_avatar: '0'
+      show_channel: '0'
+      minwidth: 11rem
+      items:
+        -
+          title: 'One-take latte art'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/short-01.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/short-01.mp4'
+          views: '2.1M views'
+        -
+          title: 'The perfect bounce loop'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/short-02.jpg'
+          alt: ''
+          video: 'genesis-theme://images/demo/media/short-02.mp4'
+          views: '880K views'
+        -
+          title: 'Hypnotic colour swirl'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/short-03.jpg'
+          alt: ''
+          video: ''
+          views: '64K views'
+        -
+          title: 'Sunset in 30 seconds'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/short-04.jpg'
+          alt: ''
+          video: ''
+          views: '1.4M views'
+        -
+          title: 'Espresso spiral, slowed down'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/short-05.jpg'
+          alt: ''
+          video: ''
+          views: '312K views'
+        -
+          title: 'Ball physics at dusk'
+          link: '#'
+          image: 'genesis-theme://images/demo/media/short-06.jpg'
+          alt: ''
+          video: ''
+          views: '97K views'
+  categorycards-7006:
+    title: 'Top categories'
+    attributes:
+      title: 'Top categories'
+      linktext: 'Browse all'
+      link: '#'
+      items:
+        -
+          title: 'Just Chatting'
+          link: '#'
+          image: 'genesis-theme://images/demo/category-01.svg'
+          alt: ''
+          meta: '312K viewers'
+          tags: IRL
+          status: live
+        -
+          title: Music
+          link: '#'
+          image: 'genesis-theme://images/demo/category-02.svg'
+          alt: ''
+          meta: '84.1K viewers'
+          tags: Creative
+          status: ''
+        -
+          title: 'Retro Games'
+          link: '#'
+          image: 'genesis-theme://images/demo/category-03.svg'
+          alt: ''
+          meta: '41.7K viewers'
+          tags: Gaming
+          status: ''
+        -
+          title: 'Art & Design'
+          link: '#'
+          image: 'genesis-theme://images/demo/category-04.svg'
+          alt: ''
+          meta: '28.9K viewers'
+          tags: Creative
+          status: ''
+        -
+          title: Cooking
+          link: '#'
+          image: 'genesis-theme://images/demo/category-05.svg'
+          alt: ''
+          meta: '19.2K viewers'
+          tags: Food
+          status: ''
+        -
+          title: 'Science & Tech'
+          link: '#'
+          image: 'genesis-theme://images/demo/category-06.svg'
+          alt: ''
+          meta: '16.5K viewers'
+          tags: Learning
+          status: ''
+        -
+          title: Strategy
+          link: '#'
+          image: 'genesis-theme://images/demo/category-07.svg'
+          alt: ''
+          meta: '15.8K viewers'
+          tags: Gaming
+          status: ''
+        -
+          title: Travel
+          link: '#'
+          image: 'genesis-theme://images/demo/category-08.svg'
+          alt: ''
+          meta: '12.3K viewers'
+          tags: IRL
+          status: ''
+      maxcolumns: 8
+  profilecards-7007:
+    title: 'Creators to follow'
+    attributes:
+      title: 'Creators to follow'
+      items:
+        -
+          name: 'Juniper Vale'
+          handle: '@junipervale'
+          link: '#'
+          avatar: 'genesis-theme://images/demo/avatar-03.svg'
+          banner: 'genesis-theme://images/demo/banner-01.svg'
+          description: 'Modular synths and late-night jams.'
+          followers: '128K followers'
+          status: live
+          verified: '1'
+          buttontext: Follow
+          buttonlink: '#'
+        -
+          name: 'Orion Pike'
+          handle: '@orionpike'
+          link: '#'
+          avatar: 'genesis-theme://images/demo/avatar-04.svg'
+          banner: 'genesis-theme://images/demo/banner-02.svg'
+          description: 'Speedruns, routing and retro games.'
+          followers: '54K followers'
+          status: ''
+          verified: '0'
+          buttontext: Follow
+          buttonlink: '#'
+        -
+          name: 'Mira Chen'
+          handle: '@mirachen'
+          link: '#'
+          avatar: 'genesis-theme://images/demo/avatar-05.svg'
+          banner: 'genesis-theme://images/demo/banner-03.svg'
+          description: 'Painting landscapes, one sky at a time.'
+          followers: '312K followers'
+          status: ''
+          verified: '1'
+          buttontext: Follow
+          buttonlink: '#'
+        -
+          name: 'Leo Hart'
+          handle: '@leohart'
+          link: '#'
+          avatar: 'genesis-theme://images/demo/avatar-06.svg'
+          banner: 'genesis-theme://images/demo/banner-04.svg'
+          description: 'Small builds and big repairs.'
+          followers: '9.4K followers'
+          status: ''
+          verified: '0'
+          buttontext: Follow
+          buttonlink: '#'

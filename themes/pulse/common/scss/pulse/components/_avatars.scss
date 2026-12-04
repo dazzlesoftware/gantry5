@@ -1,0 +1,58 @@
+// Avatars: images or initials, round, five sizes, with an optional presence dot.
+
+.pulse-avatar {
+    --pulse-avatar-size: 2.25rem;
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--pulse-avatar-size);
+    height: var(--pulse-avatar-size);
+    border-radius: 50%;
+    background: var(--pulse-accent-soft);
+    color: var(--pulse-text);
+    font-size: calc(var(--pulse-avatar-size) * 0.4);
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: middle;
+
+    > img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    > .pulse-status-dot {
+        position: absolute;
+        right: -0.0625rem;
+        bottom: -0.0625rem;
+        width: max(0.5rem, calc(var(--pulse-avatar-size) * 0.28));
+        height: max(0.5rem, calc(var(--pulse-avatar-size) * 0.28));
+    }
+}
+
+.pulse-avatar-xs { --pulse-avatar-size: 1.5rem; }
+.pulse-avatar-sm { --pulse-avatar-size: 1.75rem; }
+.pulse-avatar-md { --pulse-avatar-size: 2.25rem; }
+.pulse-avatar-lg { --pulse-avatar-size: 3.5rem; }
+.pulse-avatar-xl { --pulse-avatar-size: 5.5rem; }
+
+.pulse-avatar-initials {
+    text-transform: uppercase;
+}
+
+.pulse-avatar.is-live {
+    box-shadow: 0 0 0 2px var(--pulse-page-bg), 0 0 0 4px var(--pulse-live);
+}
+
+.pulse-avatar-stack {
+    display: inline-flex;
+    padding-left: 0.5rem;
+
+    > .pulse-avatar {
+        margin-left: -0.5rem;
+        box-shadow: 0 0 0 2px var(--pulse-page-bg);
+    }
+}

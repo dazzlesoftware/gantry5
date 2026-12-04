@@ -1,0 +1,18 @@
+// Pulse configuration. Every value below is a default: the outline's Styles
+// (Genesis administration > Styles) are injected as $<section>-<field> variables
+// before this file is compiled and win over these defaults.
+
+// Core
+@import "core";
+
+// Colours (dark and light appearance)
+@import "colors";
+
+// Typography
+@import "typography";
+
+// Nav
+@import "nav";
+
+// Off Canvas
+@import "offcanvas";

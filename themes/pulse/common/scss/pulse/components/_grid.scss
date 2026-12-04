@@ -1,0 +1,71 @@
+// Responsive content grids: as many columns as fit cards of at least --pulse-card-min,
+// up to --pulse-grid-max columns (wider screens make cards bigger instead). Never wider
+// than the container, so 320px phones get a single column without overflow.
+
+.pulse-grid {
+    --pulse-card-min: 17rem;
+    --pulse-grid-max: 6;
+    display: grid;
+    gap: var(--pulse-grid-gap) calc(var(--pulse-grid-gap) * 0.8);
+    grid-template-columns: #{"repeat(auto-fill, minmax(min(100%, max(var(--pulse-card-min), calc((100% - (var(--pulse-grid-max) - 1) * var(--pulse-grid-gap) * 0.8) / var(--pulse-grid-max)))), 1fr))"};
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &:not(.is-expanded) > .pulse-grid-more {
+        display: none;
+    }
+}
+
+.pulse-grid-item {
+    min-width: 0;
+}
+
+.pulse-grid-horizontal,
+.pulse-grid-compact {
+    row-gap: 1rem;
+}
+
+.pulse-grid-morebar {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.25rem;
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        border-top: 1px solid var(--pulse-border);
+        z-index: 0;
+    }
+
+    .btn {
+        position: relative;
+        z-index: 1;
+        background: var(--pulse-page-bg);
+    }
+}
+
+[aria-expanded="true"] > .pulse-more-label,
+[aria-expanded="false"] > .pulse-less-label,
+.pulse-nav-more[aria-expanded="true"] .pulse-more-label,
+.pulse-nav-more[aria-expanded="false"] .pulse-less-label {
+    display: none;
+}
+
+[data-pulse-grid-more][aria-expanded="true"] .fa-chevron-down,
+.pulse-nav-more[aria-expanded="true"] .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+.pulse-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}

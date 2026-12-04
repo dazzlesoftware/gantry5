@@ -1,0 +1,39 @@
+name: Buttons
+description: Appearance of Bootstrap buttons (.btn) and button groups.
+type: configuration
+
+form:
+  fields:
+
+    radius:
+      type: input.text
+      label: Border Radius
+      description: Use a large value (for example 999px) for pill buttons.
+      default: "999px"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    weight:
+      type: select.select
+      label: Font Weight
+      default: "600"
+      options:
+        "400": Regular
+        "500": Medium
+        "600": Semibold
+        "700": Bold
+    transform:
+      type: select.select
+      label: Text Transform
+      default: none
+      options:
+        none: None
+        uppercase: Uppercase
+    padding-y:
+      type: input.text
+      label: Vertical Padding
+      default: "0.5rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    padding-x:
+      type: input.text
+      label: Horizontal Padding
+      default: "1rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'

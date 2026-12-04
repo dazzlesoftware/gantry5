@@ -1,0 +1,77 @@
+name: Action Buttons
+description: A group of configurable buttons or icon buttons (for example "Go live", "Upload" or "Get the app"). Each button can be shown to everyone, to guests only or to signed-in users only.
+type: particle
+category: pulse
+icon: fa-hand-pointer
+
+configuration:
+  caching:
+    type: none
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    label:
+      type: input.text
+      label: Group Label
+      description: Accessible name of the button group.
+      default: 'Actions'
+
+    items:
+      type: collection.list
+      array: true
+      label: Buttons
+      value: text
+      ajax: true
+      fields:
+        .text:
+          type: input.text
+          label: Text
+        .link:
+          type: input.text
+          label: Link
+        .icon:
+          type: input.icon
+          label: Icon
+        .style:
+          type: select.select
+          label: Style
+          default: ghost
+          options:
+            primary: Primary
+            secondary: Secondary
+            outline: Outline
+            ghost: Ghost (transparent)
+            live: Live
+        .icononly:
+          type: input.checkbox
+          label: Icon Only
+          description: Shows only the icon; the text stays as the accessible name and tooltip.
+          default: 0
+        .hidemobile:
+          type: input.checkbox
+          label: Hide on Phones
+          default: 0
+        .visibility:
+          type: select.select
+          label: Show To
+          default: all
+          options:
+            all: Everyone
+            guest: Guests only
+            registered: Signed-in users only
+        .target:
+          type: select.select
+          label: Target
+          default: _self
+          options:
+            _self: Same Window
+            _blank: New Window
+
+    class:
+      type: input.selectize
+      label: CSS Classes

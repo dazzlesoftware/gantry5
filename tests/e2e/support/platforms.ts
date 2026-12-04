@@ -6,6 +6,9 @@ import type { Page } from '@playwright/test';
  */
 export const ADMIN_USER = 'e2eadmin';
 export const ADMIN_PASSWORD = 'Genesis-E2E-Test-2026';
+/** The theme installed on the sites (GENESIS_E2E_THEME, as scripts/run.mjs and the provisioning). */
+export const E2E_THEME = process.env.GENESIS_E2E_THEME ?? 'argon';
+const E2E_THEME_TITLE = E2E_THEME.charAt(0).toUpperCase() + E2E_THEME.slice(1);
 
 export type PlatformName = 'joomla' | 'wordpress' | 'grav' | 'grav2' | 'phpbb';
 
@@ -114,9 +117,9 @@ export const platforms: Record<PlatformName, Platform> = {
       { name: 'home', path: '/', expectText: 'Genesis Test Article One' },
       { name: 'article', path: '/index.php/article-two', expectText: 'Second article' },
     ],
-    themeId: 'tpl_argon',
+    themeId: `tpl_${E2E_THEME}`,
     hasContentNav: false,
-    frontendOutlineTitle: 'Argon - Default',
+    frontendOutlineTitle: `${E2E_THEME_TITLE} - Default`,
   },
   wordpress: {
     name: 'wordpress',

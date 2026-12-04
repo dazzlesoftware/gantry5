@@ -1,0 +1,35 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+
+{% block particle %}
+    {% set items = genesis.content.items(particle.content|default({}), particle.items|default([]), {
+        title: 'title', link: 'url', image: 'image.src', alt: 'image.alt', meta: 'category.title'
+    }) %}
+    {% set titleid = id ~ '-title' %}
+    <section class="pulse-media-section {{ particle.class|e }}"{% if particle.title %} aria-labelledby="{{ titleid|e }}"{% endif %}>
+        {% include '@particles/pulse/sectionheader-markup.html.twig' with {
+            heading: particle.titlelevel|default('h2'), title: particle.title, subtitle: '', icon: '', status: '',
+            linktext: particle.linktext, link: particle.link, size: 'default', class: '', hid: titleid
+        } only %}
+        {% if items|length %}
+            <ul class="pulse-grid pulse-category-grid list-unstyled" style="--pulse-card-min: {{ particle.minwidth|default('16rem')|css_value }};{% if particle.gap|default('') %} --pulse-grid-gap: {{ particle.gap|css_value }};{% endif %}{% if particle.radius|default('') %} --pulse-radius-media: {{ particle.radius|css_value }};{% endif %}{% if particle.cardbackground|default('') %} --pulse-media-card-bg: {{ particle.cardbackground|css_value }};{% endif %}{% if particle.titlecolor|default('') %} --pulse-media-card-title: {{ particle.titlecolor|css_value }};{% endif %}{% if particle.metacolor|default('') %} --pulse-media-card-meta: {{ particle.metacolor|css_value }};{% endif %} --pulse-grid-max: {{ max(1, particle.maxcolumns|default(10) + 0)|int }};">
+                {% for item in items %}
+                    <li class="pulse-category-card">
+                        <a class="pulse-category-link" href="{{ item.link|default('#')|e }}">
+                            {{ pulse.thumbnail({image: item.image, alt: item.alt|default(''), status: item.status|default('')}, particle.ratio|default('3x4'), false, '(min-width: 62rem) 12vw, 33vw') }}
+                            <span class="pulse-category-title">{{ pulse.title(item) }}</span>
+                        </a>
+                        {% if item.meta|default('') %}<p class="pulse-category-meta">{{ item.meta }}</p>{% endif %}
+                        {% if item.tags is defined and item.tags is not iterable and item.tags|trim %}
+                            <ul class="pulse-tag-list" aria-label="Tags">
+                                {% for tag in item.tags|split(',') %}{% if tag|trim %}<li class="pulse-chip pulse-chip-sm">{{ tag|trim }}</li>{% endif %}{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            {{ pulse.empty('fa-solid fa-shapes', 'No categories yet', '', '', '', 'h3') }}
+        {% endif %}
+    </section>
+{% endblock %}

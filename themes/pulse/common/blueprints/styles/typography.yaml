@@ -1,0 +1,43 @@
+name: Typography
+description: Font sizes and weights.
+type: core
+
+form:
+  fields:
+
+    base-size:
+      type: input.text
+      label: Base Font Size
+      description: Body text size, in rem or px.
+      default: "0.9375rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    line-height:
+      type: input.text
+      label: Line Height
+      default: "1.55"
+      pattern: '\d+(\.\d+){0,1}'
+    heading-scale:
+      type: select.select
+      label: Heading Scale
+      description: Ratio between heading levels.
+      default: "1.2"
+      options:
+        "1.125": Compact (1.125)
+        "1.2": Standard (1.2)
+        "1.25": Large (1.25)
+        "1.333": Display (1.333)
+    heading-weight:
+      type: select.select
+      label: Heading Weight
+      default: "700"
+      options:
+        "500": Medium
+        "600": Semibold
+        "700": Bold
+        "800": Extra Bold
+    small-size:
+      type: input.text
+      label: Small Text Size
+      description: Card metadata, badges and captions.
+      default: "0.8125rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'

@@ -1,0 +1,34 @@
+name: Sidebars
+description: The left navigation sidebar (navsidebar section) and the optional right sidebar (sidebar section).
+type: section
+
+form:
+  fields:
+
+    width:
+      type: input.text
+      label: Left Sidebar Width
+      default: "15rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    collapsed-width:
+      type: input.text
+      label: Collapsed (Icon-only) Width
+      default: "4.5rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    default-state:
+      type: select.select
+      label: Default State on Desktop
+      description: State of the left sidebar until the visitor toggles it.
+      default: expanded
+      options:
+        expanded: Expanded
+        collapsed: Collapsed (icons only)
+    right-width:
+      type: input.text
+      label: Right Sidebar Width
+      default: "21rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    border:
+      type: input.checkbox
+      label: Separator Border
+      default: 0

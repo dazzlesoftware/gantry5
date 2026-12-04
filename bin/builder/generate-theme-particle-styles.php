@@ -183,11 +183,14 @@ exit($check && $problems ? 1 : 0);
  */
 function palette(string $stylesDir): ?array
 {
-    $accent = hex(fieldDefault($stylesDir . '/accent.yaml', 'color-1'));
+    // accent.color-1; themes with a primary/secondary palette (Pulse) name it accent.primary.
+    $accent = hex(fieldDefault($stylesDir . '/accent.yaml', 'color-1') ?? fieldDefault($stylesDir . '/accent.yaml', 'primary'));
     if ($accent === null) {
         return null;
     }
-    $text = hex(fieldDefault($stylesDir . '/base.yaml', 'text-color'));
+    // base.text-color; themes with light and dark palettes (Pulse) use the light one, as the
+    // particles' own surfaces are light.
+    $text = hex(fieldDefault($stylesDir . '/base.yaml', 'text-color') ?? fieldDefault($stylesDir . '/light.yaml', 'text-color'));
     $buttonText = hex(fieldDefault($stylesDir . '/button.yaml', 'text-color'));
 
     $hover = mix($accent, '#000000', 0.15);
