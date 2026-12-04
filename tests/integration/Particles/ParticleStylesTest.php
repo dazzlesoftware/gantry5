@@ -155,6 +155,8 @@ final class ParticleStylesTest extends IntegrationTestCase
         $particles = new Particles($this->genesis);
         self::assertTrue($particles->getBlueprintForm('fancy')->get('form/fields/stylesource/skip'), 'Hidden: nothing to inherit.');
         self::assertNull($particles->getBlueprintForm('button')->get('form/fields/stylesource/skip'), 'Shown: the particle has Particle Styles.');
+        self::assertSame('Color', $particles->getBlueprintForm('fancy')->get('form/fields/color/label'), 'Nothing to override: no "Override" in the labels.');
+        self::assertSame('Override Font', $particles->getBlueprintForm('button')->get('form/fields/font/label'), 'Shown: the labels say what the field overrides.');
 
         // The forms of the administration.
         $this->nextRequest();
@@ -182,6 +184,7 @@ final class ParticleStylesTest extends IntegrationTestCase
         $this->nextRequest();
         self::assertTrue(ParticleStyles::forConfig($this->genesis['config'])->has('fancy'));
         self::assertNull((new Particles($this->genesis))->getBlueprintForm('fancy')->get('form/fields/stylesource/skip'));
+        self::assertSame('Override Color', (new Particles($this->genesis))->getBlueprintForm('fancy')->get('form/fields/color/label'));
         self::assertArrayHasKey('particle-fancy', (new Styles($this->genesis))->group()['particle']);
     }
 

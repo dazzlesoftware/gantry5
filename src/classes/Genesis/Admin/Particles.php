@@ -211,9 +211,38 @@ class Particles
             foreach ($sourceFields as $field) {
                 $blueprint->set("form/fields/{$field}/skip", true, '/');
             }
+            // Without the field there is nothing to override: "Override Font" reads "Font".
+            $fields = $blueprint->get('form/fields', null, '/');
+            if (\is_array($fields)) {
+                $blueprint->set('form/fields', self::withoutOverrideLabels($fields), '/');
+            }
         }
 
         return $blueprint;
+    }
+
+    /**
+     * The fields with the "Override " prefix removed from their labels (also in containers).
+     *
+     * @param array<array-key, mixed> $fields
+     * @return array<array-key, mixed>
+     */
+    private static function withoutOverrideLabels(array $fields): array
+    {
+        foreach ($fields as $name => $field) {
+            if (!\is_array($field)) {
+                continue;
+            }
+            if (isset($field['label']) && \is_string($field['label'])) {
+                $field['label'] = (string) \preg_replace('/^Override\s+(?=\S)/', '', $field['label']);
+            }
+            if (isset($field['fields']) && \is_array($field['fields'])) {
+                $field['fields'] = self::withoutOverrideLabels($field['fields']);
+            }
+            $fields[$name] = $field;
+        }
+
+        return $fields;
     }
 
     /**
