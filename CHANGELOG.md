@@ -151,6 +151,22 @@
       - Grav: the layout manager title reaches WCAG AA contrast (it took Grav 1.7's admin text colour). The Genesis administration now passes the axe-core WCAG 2.1 AA scan on Joomla, WordPress, Grav 1.7, Grav 2 and phpBB with no admin baseline entries.
       - Tests: phpBB 3.3 end-to-end environment (`E2E_PLATFORMS=phpbb`, 127.0.0.1:18085); outline export and import end-to-end tests; `bin/e2e` with `E2E_PLATFORMS` removes only the selected environments; accessibility scans wait for the admin fade-in; a test run never writes a missing visual baseline (only `--update-baselines` does); theme presets and shipped particle defaults are validated item by item, and every layout preset of every theme is saved through the layout manager.
       - Documented the architecture in `docs/architecture/content-providers.md`.
+      - Particle Styles for all 48 themes: the sections are shared by the engine (`blueprints/styles/particle-*.yaml`) and each theme keeps only its own default values. Saved particles keep their values. The Style Source field is hidden where a theme has no Particle Styles for a particle; its labels then lose the "Override" prefix. Save, load, export and import are tested for every theme (docs/architecture/particle-styles.md).
+      - Admin colour modes: the Genesis administration uses semantic `--g-admin-*` colour tokens with light and dark values keyed on Bootstrap's `data-bs-theme`, so it follows Joomla's Atum and Grav 2's Admin2 appearance (light, dark, system) with no `!important` overrides (docs/architecture/admin-color-modes.md). Removed Genesis's own dark mode switch from the Grav administration; no administration has a competing appearance control.
+      - Admin accessibility: dialogs have dialog semantics, a focus trap, focus return and a real close button; the layout-manager block actions work from the keyboard; links, invalid fields, Grav's text and simple buttons reach WCAG AA; the About page's author link is named.
+      - Colour fields: the text colour of a swatch follows the WCAG contrast formula, also for translucent (blended over the background), named and `hsl()` colours.
+      - WordPress administration: every built-in colour scheme with minimal accents, visible focus and readable notices.
+      - Layout blocks stack on phones again (`col-12 col-md-N`) unless the block has its own small or medium widths.
+      - Menus: themes style their dropdowns again (Core no longer extends Bootstrap's `.dropdown-menu`); nested dropdowns open beside their parent item; dropdowns and offcanvas menus of every theme reach WCAG AA, with readable offcanvas carets; the offcanvas close button is drawn in the panel's text colour. New SCSS helpers `wcag-contrast()`, `readable-color()` and `readable-background()`.
+      - Mobile menu: no list markers and wrapped titles in offcanvas submenus.
+      - Particle settings migrations: legacy particles are upgraded when a layout is saved or imported (docs/architecture/particle-migrations.md).
+      - Joomla: outline import can bring the menus, assignments and validated `custom.sql` of Joomla archives (each option off by default and permission checked). SQL is checked before anything is written: only INSERT and UPDATE of allowed tables, one row per UPDATE by its key, no nested-set columns, existing parents, safe menu links, tree rebuild inside the transaction.
+      - Joomla: style titles use the theme's name ("Argon - Default", not "tpl_argon - Default"), also for imported outlines, and outline titles strip both forms.
+      - Joomla: menu items created through the Web Services API without an alias no longer fail with HTTP 500.
+      - WordPress: re-imported widgets update the widgets they created instead of adding duplicates; the import reports them.
+      - phpBB (Argon): the Genesis menu with items from the board; prosilver's styles scoped to the board; accessible navbar, posting form, member list and UCP pages; button text readable for any accent colour; one `symfony/yaml` per request (first page after a cache purge).
+      - Branch coverage audit of `src/classes` (docs/testing/coverage/BRANCH_AUDIT.md): frameless function calls fully qualified, unreachable code removed, tests for the reachable branches; branches 91.95 % -> 97.09 % on PHP 8.4.
+      - Tests: e2e accessibility of every admin page and the keyboard, admin colour modes of Joomla and Grav 2, phpBB board pages, Joomla import on Firefox and WebKit; the e2e runner passes the package suffix, theme and real ports to the provisioning.
 
 ## Genesis Core (unreleased)
 
