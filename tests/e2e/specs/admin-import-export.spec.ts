@@ -128,11 +128,13 @@ test.describe('@mutating Genesis outline export and import', () => {
     expect((await answer).status(), 'import answer').toBe(200);
     await expect(page.locator('.alert-success')).toBeVisible({ timeout: 60_000 });
 
-    // WordPress: the site's own export brings back its own widgets, no new ones (WidgetImporter).
+    // WordPress: the site's own export brings back its own widgets, no new ones (WidgetImporter). The test
+    // site has the default block widgets of WordPress in its sidebar, so the report always lists them.
     const widgetReport = page.locator('[data-genesis-import-widgets] li');
-    if (platform.name === 'wordpress' && (await widgetReport.count()) > 0) {
-      const actions = await widgetReport.evaluateAll((items) => items.map((item) => item.getAttribute('data-action')));
-      expect(actions, 'widget import actions').toEqual(['unchanged']);
+    if (platform.name === 'wordpress') {
+      await expect(widgetReport, 'the widget report of the import').toHaveCount(1);
+      expect(await widgetReport.getAttribute('data-action'), 'widget import action').toBe('unchanged');
+      await expect(widgetReport).toContainText(/: [1-9]\d*$/);
     } else {
       await expect(widgetReport).toHaveCount(0);
     }
