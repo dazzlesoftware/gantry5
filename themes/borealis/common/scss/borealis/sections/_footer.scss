@@ -37,7 +37,8 @@
 
         &:hover {
             text-decoration: none;
-            color: $accent-color-1;
+            // The accent, at least 3:1 on the light footer (#ff4b64 was 2.95:1).
+            color: readable-color($accent-color-1, $footer-background, 3.2);
         }
 
         .fa {

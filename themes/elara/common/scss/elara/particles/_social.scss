@@ -10,8 +10,9 @@
         span {
             vertical-align: middle;
         }
+        // On the accent the icon keeps the page colour (white was 1.8:1 on the yellow accent).
         &:hover {
-            color: $white;
+            color: readable-color($base-background, $accent-color-1, 3.2);
             background: $accent-color-1;
         }
 	}

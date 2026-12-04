@@ -7,8 +7,9 @@
     a {
         color: $navigation-text-color;
 
+        // Faded on hover, but not below 3:1 on a light page (the social icons; half was 2.85:1).
         &:hover {
-            color: transparentize($navigation-text-color, 0.5);
+            color: transparentize($navigation-text-color, 0.4);
         }
     }
 

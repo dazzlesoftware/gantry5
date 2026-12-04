@@ -241,7 +241,8 @@
     // Social
     .g-social {
         a {
-            color: $navigation-text-color;
+            // The accent on its pale tint: the white navigation text was 1.5:1 on it. White on hover.
+            color: readable-color($accent-color-1, mix($accent-color-1, $navigation-background, 25%), 3.2);
             background: fade-out($accent-color-1, 0.75);
             padding: 0.1rem 0.2rem;
             width: auto;
@@ -253,6 +254,7 @@
                 vertical-align: middle;
             }
             &:hover {
+                color: readable-color($navigation-text-color, $accent-color-2, 3.2);
                 background: $accent-color-2;
             }
         }
