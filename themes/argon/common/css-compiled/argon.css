@@ -1071,6 +1071,12 @@ input[type=color]:focus, input[type=date]:focus, input[type=datetime]:focus, inp
   text-align: right;
   line-height: 3.125;
 }
+#g-navigation .g-social a {
+  color: #4db2b3;
+}
+#g-navigation .g-social a:hover, #g-navigation .g-social a:focus-visible {
+  color: #ffffff;
+}
 @media only all and (max-width: 47.99rem) {
   #g-navigation .g-social {
     display: flex;

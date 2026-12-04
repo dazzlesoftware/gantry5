@@ -45,6 +45,18 @@
         text-align: right;
         line-height: 3.125;
 
+        // The icons sit on the navigation background: the link colour is darkened for light
+        // backgrounds (#337677: 2.5:1 here), so they take the accent colour, readable on this
+        // background (also for outline colours), and the navigation text colour on hover.
+        a {
+            color: readable-color($accent-color-1, $navigation-background);
+
+            &:hover,
+            &:focus-visible {
+                color: readable-color($navigation-text-color, $navigation-background);
+            }
+        }
+
         @include media-breakpoint-down(md) {
             display: flex;
             flex-direction: row;
