@@ -41,6 +41,11 @@ final class WordPressApiCompatibilityTest extends TestCase
                 if (!$file->isFile() || $file->getExtension() !== 'php' || str_contains($path, '/vendor/')) {
                     continue;
                 }
+                // platforms/<platform>/<package>/src is a git-ignored copy of src/ made by the build (all
+                // platforms' classes, Joomla's included); the source is checked in src/platforms/wordpress.
+                if (preg_match('#^platforms/[^/]+/[^/]+/src/#', substr($path, strlen(str_replace('\\', '/', $root)) + 1))) {
+                    continue;
+                }
 
                 $source = file_get_contents($path);
                 self::assertIsString($source);
