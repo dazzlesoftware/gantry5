@@ -41,7 +41,7 @@ style_id=$(SQL "SELECT id FROM #__template_styles WHERE client_id=0 AND template
 [[ -n $style_id ]] || { echo "Template style for ${THEME} was not created" >&2; SQL "SELECT id, template, title FROM #__template_styles"; exit 1; }
 log "template style ${THEME} = #${style_id}; making it the default site template"
 SQL "UPDATE #__template_styles SET home='0' WHERE client_id=0"
-SQL "UPDATE #__template_styles SET home='1', title='Argon - Default' WHERE id=${style_id}"
+SQL "UPDATE #__template_styles SET home='1', title='${THEME^} - Default' WHERE id=${style_id}"
 
 # Deterministic site configuration: no SEF suffix, no gzip, errors shown in the log only.
 CLI config:set sef=1 sef_rewrite=0 sef_suffix=0 gzip=0 error_reporting=maximum debug=0 caching=0 offset=UTC
@@ -85,6 +85,12 @@ menuitem 'Article Three' 'article-three' "$a3"
 # The Home menu item uses the Argon style explicitly (menu item -> template assignment).
 SQL "UPDATE #__menu SET template_style_id=${style_id} WHERE menutype='mainmenu' AND client_id=0"
 log "menu items: $(SQL "SELECT GROUP_CONCAT(CONCAT(id,':',alias)) FROM #__menu WHERE menutype='mainmenu'" --scalar)"
+
+# Theme-specific fixtures (e.g. joomla-theme-pulse.sh), while the API is still enabled.
+if [[ -f /provision/joomla-theme-${THEME}.sh ]]; then
+  # shellcheck source=/dev/null
+  source "/provision/joomla-theme-${THEME}.sh"
+fi
 
 # Basic API auth is not needed any more.
 SQL "UPDATE #__extensions SET enabled=0 WHERE type='plugin' AND folder='api-authentication' AND element='basic'"

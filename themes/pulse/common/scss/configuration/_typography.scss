@@ -1,0 +1,32 @@
+// Font families
+$font-family-default:           system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$font-family-title:             system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$font-family-mono:              ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !default;
+$font-family-serif:             Georgia, "Times New Roman", serif;
+
+// Font weights
+$font-weight-light:             300;
+$font-weight-regular:           400;
+$font-weight-medium:            500;
+$font-weight-semibold:          600;
+$font-weight-bold:              700;
+
+// Sizes (Styles > Typography)
+$typography-base-size:          0.9375rem !default;
+$typography-line-height:        1.55 !default;
+$typography-heading-scale:      1.2 !default;
+$typography-heading-weight:     700 !default;
+$typography-small-size:         0.8125rem !default;
+
+// Genesis Core typography expects these
+$core-font-size:                1rem !default;
+$core-line-height:              $typography-line-height !default;
+$responsive-font-size:          1vw !default;
+$navigation-line-height:        1.4 !default;
+
+$h1-font-size:                  2rem !default;
+$h2-font-size:                  1.625rem !default;
+$h3-font-size:                  1.3125rem !default;
+$h4-font-size:                  1.125rem !default;
+$h5-font-size:                  1rem !default;
+$h6-font-size:                  0.875rem !default;

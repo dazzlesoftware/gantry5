@@ -1,0 +1,32 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+
+{% block particle %}
+    {% set titleid = id ~ '-title' %}
+    <section class="pulse-media-section {{ particle.class|e }}"{% if particle.title %} aria-labelledby="{{ titleid|e }}"{% else %} aria-label="Statistics"{% endif %}>
+        {% include '@particles/pulse/sectionheader-markup.html.twig' with {heading: 'h2', title: particle.title, hid: titleid} only %}
+        <ul class="pulse-grid pulse-stat-grid list-unstyled" style="--pulse-card-min: {{ particle.minwidth|default('16rem')|css_value }};{% if particle.gap|default('') %} --pulse-grid-gap: {{ particle.gap|css_value }};{% endif %}{% if particle.radius|default('') %} --pulse-radius-media: {{ particle.radius|css_value }};{% endif %}{% if particle.cardbackground|default('') %} --pulse-media-card-bg: {{ particle.cardbackground|css_value }};{% endif %}{% if particle.titlecolor|default('') %} --pulse-media-card-title: {{ particle.titlecolor|css_value }};{% endif %}{% if particle.metacolor|default('') %} --pulse-media-card-meta: {{ particle.metacolor|css_value }};{% endif %} --pulse-grid-max: 6;">
+            {% for item in particle.items|default([]) %}
+                {% set trend = item.trend|default('neutral') %}
+                <li class="pulse-stat-card">
+                    <div class="pulse-stat-top">
+                        <span class="pulse-stat-label">{{ item.label }}</span>
+                        {% if item.icon %}<span class="pulse-stat-icon" aria-hidden="true"><i class="{{ item.icon|e }}"></i></span>{% endif %}
+                    </div>
+                    <p class="pulse-stat-value">{{ item.value }}</p>
+                    {% if item.change or item.note %}
+                        <p class="pulse-stat-change pulse-trend-{{ trend|e }}">
+                            {% if item.change %}
+                                <span class="pulse-stat-delta">{% if trend == 'up' %}<i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i><span class="visually-hidden">Up </span>{% elseif trend == 'down' %}<i class="fa-solid fa-arrow-trend-down" aria-hidden="true"></i><span class="visually-hidden">Down </span>{% endif %}{{ item.change }}</span>
+                            {% endif %}
+                            {% if item.note %}<span class="pulse-stat-note">{{ item.note }}</span>{% endif %}
+                        </p>
+                    {% endif %}
+                    {% if item.progress is not same as(null) and item.progress != '' %}
+                        <div class="progress" role="progressbar" aria-label="{{ item.label }}" aria-valuenow="{{ item.progress|number_format(0) }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: {{ min(100, max(0, item.progress))|number_format(0) }}%"></div></div>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

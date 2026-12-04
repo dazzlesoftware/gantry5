@@ -1,0 +1,173 @@
+name: Featured Media
+description: A large featured item (hero) with its details and buttons, and an optional "up next" list of the following items. Items are entered manually or come from a content source such as Joomla articles.
+type: particle
+category: pulse
+icon: fa-star
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
+    items:
+      type: collection.list
+      show_when: {field: content.source, value: manual}
+      array: true
+      label: Items
+      description: The first item is featured; the next ones form the "up next" list.
+      value: title
+      ajax: true
+      fields:
+        .title:
+          type: input.text
+          label: Title
+        .link:
+          type: input.text
+          label: Link
+        .image:
+          type: input.imagepicker
+          label: Thumbnail
+        .alt:
+          type: input.text
+          label: Thumbnail Alternative Text
+          description: Leave empty when the thumbnail only repeats the title.
+        .video:
+          type: input.videopicker
+          label: Video
+          description: 'A video file for the featured item: played in place (muted, with controls) when "Video Player" is on, and as a hover preview in the "up next" list. MP4 (H.264) plays in every browser.'
+        .status:
+          type: select.select
+          label: Status
+          default: ""
+          options:
+            "": None
+            live: Live
+            new: New
+            premiere: Premiere
+            upcoming: Upcoming
+            members: Members only
+            replay: Replay
+        .duration:
+          type: input.text
+          label: Duration Overlay
+          description: For example 12:48. Not shown for live items.
+        .viewers:
+          type: input.text
+          label: Live Viewers
+          description: For example 12.4K (shown on live thumbnails).
+        .views:
+          type: input.text
+          label: Views
+          description: For example "84K views".
+        .meta:
+          type: input.text
+          label: Metadata
+          description: For example "3 days ago" or a category.
+        .channel:
+          type: input.text
+          label: Creator / Channel Name
+        .channellink:
+          type: input.text
+          label: Creator Link
+        .avatar:
+          type: input.imagepicker
+          label: Creator Avatar
+        .verified:
+          type: input.checkbox
+          label: Verified Creator
+          default: 0
+        .badge:
+          type: input.text
+          label: Corner Badge
+          description: Short text in the top corner (for example "4K" or "Clip").
+        .progress:
+          type: input.number
+          label: Watched (%)
+          min: 0
+          max: 100
+        .text:
+          type: textarea.textarea
+          label: Description
+
+    heading:
+      type: select.select
+      label: Title Heading Level
+      default: h2
+      options:
+        h1: H1
+        h2: H2
+
+    eyebrow:
+      type: input.text
+      label: Eyebrow Text
+      description: Small text above the title (for example "Featured").
+      default: 'Featured'
+
+    primarytext:
+      type: input.text
+      label: Primary Button Text
+      default: 'Watch now'
+
+    primaryicon:
+      type: input.icon
+      label: Primary Button Icon
+      default: 'fa-solid fa-play'
+
+    secondarytext:
+      type: input.text
+      label: Secondary Button Text
+      default: ''
+
+    secondarylink:
+      type: input.text
+      label: Secondary Button Link
+      default: ''
+
+    ratio:
+      type: select.select
+      label: Aspect Ratio
+      default: 16x9
+      options:
+        16x9: "16:9"
+        21x9: "21:9"
+        4x3: "4:3"
+
+    player:
+      type: input.checkbox
+      label: Video Player
+      description: Play the featured item's video in place (muted, with the browser's controls) instead of linking its thumbnail.
+      default: true
+
+    autoplay:
+      type: input.checkbox
+      label: Autoplay
+      description: Start the muted video when the page loads. Never with the reduced motion or data saving preferences; viewers can always pause it.
+      default: false
+
+    upnext:
+      type: input.number
+      label: '"Up Next" Items'
+      description: Number of following items listed beside the featured item (0 for none).
+      default: 3
+      min: 0
+      max: 8
+
+    upnexttitle:
+      type: input.text
+      label: '"Up Next" Heading'
+      default: 'Up next'
+
+    class:
+      type: input.selectize
+      label: CSS Classes

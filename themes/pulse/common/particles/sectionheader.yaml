@@ -1,0 +1,69 @@
+name: Section Header
+description: A heading for a content section, with an optional icon, subtitle and "view all" link.
+type: particle
+category: pulse
+icon: fa-heading
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    title:
+      type: input.text
+      label: Title
+      default: 'Section'
+
+    heading:
+      type: select.select
+      label: Heading Level
+      default: h2
+      options:
+        h1: H1
+        h2: H2
+        h3: H3
+
+    subtitle:
+      type: input.text
+      label: Subtitle
+
+    icon:
+      type: input.icon
+      label: Icon
+
+    status:
+      type: select.select
+      label: Status Badge
+      default: ''
+      options:
+        '': None
+        live: Live
+        new: New
+
+    linktext:
+      type: input.text
+      label: Link Text
+      default: ''
+
+    link:
+      type: input.text
+      label: Link
+
+    size:
+      type: select.select
+      label: Size
+      default: default
+      options:
+        default: Default
+        large: Large (page title)
+        small: Small
+
+    class:
+      type: input.selectize
+      label: CSS Classes

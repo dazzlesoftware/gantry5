@@ -50,7 +50,7 @@ trait OutlineSite
             ],
             'theme/config/default/styles.yaml' => ['base' => ['background' => '#ffffff', 'image' => 'genesis-theme://images/bg.jpg']],
             'theme/config/blog/index.yaml' => ['name' => 'blog', 'preset' => ['name' => 'default'], 'positions' => ['header' => 'Header']],
-            'theme/config/blog/layout.yaml' => ['version' => 2, 'preset' => ['name' => 'default'], 'layout' => ['/header/' => []]],
+            'theme/config/blog/layout.yaml' => ['version' => 3, 'preset' => ['name' => 'default'], 'layout' => ['/header/' => []]],
             'theme/config/blog/assignments.yaml' => ['page' => [['blog' => true]]],
             'theme/config/blog/particles/menu.yaml' => ['menu' => 'mainmenu'],
             'theme/config/menu/mainmenu.yaml' => ['settings' => ['title' => 'Main Menu'], 'items' => ['home' => ['title' => 'Home']]],

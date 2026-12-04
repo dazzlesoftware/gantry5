@@ -1,0 +1,158 @@
+// Buttons. Genesis Core ships Bootstrap's .btn without colour variants: Pulse defines them
+// with Bootstrap's own --bs-btn-* variables, so they follow the appearance.
+
+.btn {
+    --bs-btn-padding-y: var(--pulse-btn-py);
+    --bs-btn-padding-x: var(--pulse-btn-px);
+    --bs-btn-font-weight: var(--pulse-btn-weight);
+    --bs-btn-font-size: 0.875rem;
+    --bs-btn-border-radius: var(--pulse-btn-radius);
+    --bs-btn-line-height: 1.4;
+    --bs-btn-focus-box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-transform: var(--pulse-btn-transform);
+    white-space: nowrap;
+    transition: background-color var(--pulse-transition), color var(--pulse-transition), border-color var(--pulse-transition);
+}
+
+.btn-sm {
+    --bs-btn-padding-y: 0.3rem;
+    --bs-btn-padding-x: 0.75rem;
+    --bs-btn-font-size: 0.8125rem;
+}
+
+.btn-lg {
+    --bs-btn-padding-y: 0.7rem;
+    --bs-btn-padding-x: 1.4rem;
+    --bs-btn-font-size: 1rem;
+}
+
+@mixin pulse-button($bg, $color, $hover-bg, $hover-color, $border: $bg, $hover-border: $hover-bg) {
+    --bs-btn-color: #{$color};
+    --bs-btn-bg: #{$bg};
+    --bs-btn-border-color: #{$border};
+    --bs-btn-hover-color: #{$hover-color};
+    --bs-btn-hover-bg: #{$hover-bg};
+    --bs-btn-hover-border-color: #{$hover-border};
+    --bs-btn-active-color: #{$hover-color};
+    --bs-btn-active-bg: #{$hover-bg};
+    --bs-btn-active-border-color: #{$hover-border};
+    --bs-btn-disabled-color: #{$color};
+    --bs-btn-disabled-bg: #{$bg};
+    --bs-btn-disabled-border-color: #{$border};
+    --bs-btn-disabled-opacity: 0.55;
+}
+
+.btn-primary {
+    @include pulse-button(var(--pulse-accent), var(--pulse-on-accent), var(--pulse-accent-hover), var(--pulse-on-accent));
+}
+
+.btn-secondary {
+    @include pulse-button(var(--pulse-hover-bg), var(--pulse-text), var(--pulse-border), var(--pulse-text));
+}
+
+.btn-secondary-soft {
+    @include pulse-button(var(--pulse-hover-bg), var(--pulse-text), var(--pulse-border), var(--pulse-text), var(--pulse-border), var(--pulse-border));
+}
+
+.btn-ghost {
+    @include pulse-button(transparent, var(--pulse-text), var(--pulse-hover-bg), var(--pulse-text), transparent, transparent);
+}
+
+.btn-live,
+.btn-danger {
+    @include pulse-button(var(--pulse-live), var(--pulse-on-live), #{mix(#000000, $accent-live, 15%)}, var(--pulse-on-live));
+}
+
+.btn-success {
+    @include pulse-button(#157347, #ffffff, #105c39, #ffffff);
+}
+
+.btn-warning {
+    @include pulse-button(#ffc83d, #1b1500, #e6b12a, #1b1500);
+}
+
+.btn-info {
+    @include pulse-button(#145da0, #ffffff, #104b82, #ffffff);
+}
+
+.btn-light {
+    @include pulse-button(#f3f4f8, #15161c, #e2e4ec, #15161c);
+}
+
+.btn-dark {
+    @include pulse-button(#15161c, #ffffff, #2a2b36, #ffffff);
+}
+
+.btn-outline-primary {
+    @include pulse-button(transparent, var(--pulse-link), var(--pulse-accent), var(--pulse-on-accent), var(--pulse-link), var(--pulse-accent));
+}
+
+.btn-outline-secondary {
+    @include pulse-button(transparent, var(--pulse-text), var(--pulse-hover-bg), var(--pulse-text), var(--pulse-border), var(--pulse-border));
+}
+
+.btn-check:checked + .btn-outline-secondary,
+.btn-check:checked + .btn-outline-primary,
+.btn-outline-secondary.active,
+.btn-outline-secondary[aria-pressed="true"] {
+    --bs-btn-active-bg: var(--pulse-chip-active-bg);
+    --bs-btn-active-color: var(--pulse-chip-active-color);
+    --bs-btn-active-border-color: var(--pulse-chip-active-bg);
+}
+
+.btn-link {
+    --bs-btn-color: var(--pulse-link);
+    --bs-btn-hover-color: var(--pulse-link-hover);
+    --bs-btn-active-color: var(--pulse-link-hover);
+    --bs-btn-disabled-color: var(--pulse-muted);
+}
+
+// Round icon-only buttons (header actions, card menus, carousel arrows).
+.btn-icon {
+    --bs-btn-padding-x: 0;
+    --bs-btn-padding-y: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    font-size: 1.05rem;
+    flex: 0 0 auto;
+
+    &.btn-sm {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.875rem;
+    }
+}
+
+.btn-group > .btn {
+    border-radius: 0;
+}
+
+.btn-group > .btn:first-child,
+.btn-group > .btn-check:first-child + .btn {
+    border-top-left-radius: var(--pulse-btn-radius);
+    border-bottom-left-radius: var(--pulse-btn-radius);
+}
+
+.btn-group > .btn:last-child {
+    border-top-right-radius: var(--pulse-btn-radius);
+    border-bottom-right-radius: var(--pulse-btn-radius);
+}
+
+.btn-group > .btn + .btn,
+.btn-group > .btn + .btn-check + .btn,
+.btn-group > .btn-check + .btn + .btn-check + .btn {
+    border-left: 1px solid var(--pulse-border);
+}
+
+.btn-close {
+    filter: none;
+
+    [data-bs-theme="dark"] & {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+}

@@ -1,0 +1,138 @@
+// Application shell: header / [left sidebar | main | right sidebar] / footer.
+//
+// The Layout Manager renders the container-main container as
+//   section.pulse-shell > .row > .col(.pulse-col-*) > section#g-<name>
+// Blocks get fixed widths here instead of their column spans, so a disabled or empty
+// sidebar renders nothing and takes no space (Genesis drops empty sections and blocks).
+
+.pulse-shell {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.pulse-shell > .row {
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+    margin: 0;
+    align-items: stretch;
+}
+
+// Every block of the shell, whatever its Layout Manager span.
+.pulse-shell > .row > .col {
+    min-width: 0;
+    padding: 0;
+}
+
+.pulse-shell > .row > .pulse-col-main,
+.pulse-shell > .row > .col:has(> .pulse-main) {
+    flex: 1 1 0%;
+    width: auto;
+    max-width: 100%;
+}
+
+// Left sidebar column: no width below the desktop breakpoint (the section is then an
+// offcanvas panel, fixed to the viewport), the sidebar width from it up.
+.pulse-shell > .row > .pulse-col-navsidebar,
+.pulse-shell > .row > .col:has(> .pulse-sidebar) {
+    flex: 0 0 0%;
+    width: 0;
+    max-width: 0;
+}
+
+// Right sidebar: stacked under the content until the large desktop breakpoint.
+.pulse-shell > .row > .pulse-col-rightbar,
+.pulse-shell > .row > .col:has(> .pulse-rightbar) {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+}
+
+@include media-breakpoint-down(lg) {
+    .pulse-shell > .row {
+        flex-wrap: wrap;
+    }
+
+    .pulse-shell > .row > .pulse-col-main,
+    .pulse-shell > .row > .col:has(> .pulse-main) {
+        flex: 1 0 100%;
+        max-width: 100%;
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .pulse-shell > .row {
+        flex-wrap: nowrap;
+    }
+
+    .pulse-shell > .row > .pulse-col-navsidebar,
+    .pulse-shell > .row > .col:has(> .pulse-sidebar) {
+        flex: 0 0 var(--pulse-sidebar-w);
+        width: var(--pulse-sidebar-w);
+        max-width: var(--pulse-sidebar-w);
+        transition: flex-basis var(--pulse-transition), width var(--pulse-transition), max-width var(--pulse-transition);
+    }
+
+    :root[data-pulse-sidebar="collapsed"] .pulse-shell > .row > .pulse-col-navsidebar,
+    :root[data-pulse-sidebar="collapsed"] .pulse-shell > .row > .col:has(> .pulse-sidebar) {
+        flex-basis: var(--pulse-sidebar-collapsed-w);
+        width: var(--pulse-sidebar-collapsed-w);
+        max-width: var(--pulse-sidebar-collapsed-w);
+    }
+
+    // Overlay sidebars never take room.
+    .pulse-shell > .row > .col:has(> .pulse-sidebar-overlay),
+    :root[data-pulse-sidebar="collapsed"] .pulse-shell > .row > .col:has(> .pulse-sidebar-overlay) {
+        flex: 0 0 0%;
+        width: 0;
+        max-width: 0;
+    }
+}
+
+@include media-breakpoint-up(xl) {
+    .pulse-shell > .row {
+        flex-wrap: nowrap;
+    }
+
+    .pulse-shell > .row > .pulse-col-rightbar,
+    .pulse-shell > .row > .col:has(> .pulse-rightbar) {
+        flex: 0 0 var(--pulse-rightbar-w);
+        width: var(--pulse-rightbar-w);
+        max-width: var(--pulse-rightbar-w);
+    }
+}
+
+// Between lg and xl a layout with both sidebars wraps the right sidebar under the content.
+@include media-breakpoint-only(lg) {
+    .pulse-shell > .row:has(> .pulse-col-rightbar),
+    .pulse-shell > .row:has(> .col > .pulse-rightbar) {
+        flex-wrap: wrap;
+    }
+
+    .pulse-shell > .row:has(> .pulse-col-rightbar) > .pulse-col-main,
+    .pulse-shell > .row:has(> .col > .pulse-rightbar) > .col:has(> .pulse-main) {
+        // A real basis (not 0): the right sidebar then no longer fits on the first line and
+        // wraps, instead of squeezing the main column to nothing.
+        flex: 1 1 calc(100% - var(--pulse-sidebar-w));
+    }
+
+    .pulse-shell > .row > .pulse-col-rightbar,
+    .pulse-shell > .row > .col:has(> .pulse-rightbar) {
+        margin-left: var(--pulse-sidebar-w);
+        flex: 1 0 calc(100% - var(--pulse-sidebar-w));
+        max-width: calc(100% - var(--pulse-sidebar-w));
+    }
+
+    :root[data-pulse-sidebar="collapsed"] .pulse-shell > .row > .pulse-col-rightbar,
+    :root[data-pulse-sidebar="collapsed"] .pulse-shell > .row > .col:has(> .pulse-rightbar) {
+        margin-left: var(--pulse-sidebar-collapsed-w);
+        flex-basis: calc(100% - var(--pulse-sidebar-collapsed-w));
+        max-width: calc(100% - var(--pulse-sidebar-collapsed-w));
+    }
+
+    .pulse-shell > .row:not(:has(> .col > .pulse-sidebar)) > .pulse-col-rightbar,
+    .pulse-shell > .row:has(> .col > .pulse-sidebar-overlay) > .pulse-col-rightbar {
+        margin-left: 0;
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,30 @@
+name: Navigation
+description: Sidebar navigation, header menus and category navigation.
+type: configuration
+
+form:
+  fields:
+
+    item-height:
+      type: input.text
+      label: Item Height
+      default: "2.5rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    item-radius:
+      type: input.text
+      label: Item Border Radius
+      default: "0.625rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    font-size:
+      type: input.text
+      label: Font Size
+      default: "0.875rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    active-style:
+      type: select.select
+      label: Active Item Style
+      default: fill
+      options:
+        fill: Filled background
+        bar: Accent bar
+        both: Filled background and accent bar

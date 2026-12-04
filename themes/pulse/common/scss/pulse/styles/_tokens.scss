@@ -1,0 +1,176 @@
+// Design tokens: every Styles value becomes a CSS custom property, and the matching
+// Bootstrap colour-mode variables point at them. Components only use the variables,
+// so dark, light and automatic appearance need no component-specific colours.
+
+$pulse-scale: $typography-heading-scale;
+$pulse-shadow-sm: 0 1px 2px var(--pulse-shadow-color);
+$pulse-shadow: 0 4px 16px var(--pulse-shadow-color);
+$pulse-shadow-lg: 0 12px 40px var(--pulse-shadow-color);
+@if $shape-shadow == none {
+    $pulse-shadow-sm: none;
+    $pulse-shadow: none;
+    $pulse-shadow-lg: 0 0 0 1px var(--pulse-border);
+} @else if $shape-shadow == strong {
+    $pulse-shadow-sm: 0 2px 4px var(--pulse-shadow-color);
+    $pulse-shadow: 0 8px 24px var(--pulse-shadow-color);
+    $pulse-shadow-lg: 0 18px 56px var(--pulse-shadow-color);
+}
+
+@mixin pulse-mode($page, $header, $sidebar, $surface, $card, $hover, $input, $text, $muted, $border, $link, $link-hover, $nav-bg, $nav-color, $overlay, $shadow, $scheme) {
+    color-scheme: $scheme;
+
+    --pulse-page-bg: #{$page};
+    --pulse-header-bg: #{$header};
+    --pulse-sidebar-bg: #{$sidebar};
+    --pulse-surface-bg: #{$surface};
+    --pulse-card-bg: #{$card};
+    --pulse-hover-bg: #{$hover};
+    --pulse-input-bg: #{$input};
+    --pulse-text: #{$text};
+    --pulse-text-rgb: #{pulse-rgb($text)};
+    --pulse-muted: #{$muted};
+    --pulse-border: #{$border};
+    --pulse-link: #{$link};
+    --pulse-link-hover: #{$link-hover};
+    --pulse-nav-active-bg: #{$nav-bg};
+    --pulse-nav-active-color: #{$nav-color};
+    --pulse-overlay: #{$overlay};
+    --pulse-shadow-color: #{$shadow};
+    --pulse-focus: #{$link};
+    --pulse-skeleton: #{$hover};
+    --pulse-skeleton-hi: #{$surface};
+    --pulse-chip-bg: #{$hover};
+    --pulse-chip-active-bg: #{$text};
+    --pulse-chip-active-color: #{$page};
+
+    // Bootstrap colour mode variables
+    --bs-body-bg: #{$page};
+    --bs-body-bg-rgb: #{pulse-rgb($page)};
+    --bs-body-color: #{$text};
+    --bs-body-color-rgb: #{pulse-rgb($text)};
+    --bs-emphasis-color: #{$text};
+    --bs-emphasis-color-rgb: #{pulse-rgb($text)};
+    --bs-heading-color: #{$text};
+    --bs-secondary-color: #{$muted};
+    --bs-secondary-color-rgb: #{pulse-rgb($muted)};
+    --bs-secondary-bg: #{$surface};
+    --bs-secondary-bg-rgb: #{pulse-rgb($surface)};
+    --bs-tertiary-color: #{$muted};
+    --bs-tertiary-bg: #{$hover};
+    --bs-tertiary-bg-rgb: #{pulse-rgb($hover)};
+    --bs-border-color: #{$border};
+    --bs-border-color-translucent: #{$border};
+    --bs-link-color: #{$link};
+    --bs-link-color-rgb: #{pulse-rgb($link)};
+    --bs-link-hover-color: #{$link-hover};
+    --bs-link-hover-color-rgb: #{pulse-rgb($link-hover)};
+    --bs-code-color: #{$link};
+    --bs-highlight-bg: #{rgba($accent-primary, 0.25)};
+    --bs-highlight-color: #{$text};
+    --bs-form-valid-color: #{if($scheme == dark, #4cd895, #157347)};
+    --bs-form-valid-border-color: #{if($scheme == dark, #4cd895, #157347)};
+    --bs-form-invalid-color: #{if($scheme == dark, #ff8a9b, #b42335)};
+    --bs-form-invalid-border-color: #{if($scheme == dark, #ff8a9b, #b42335)};
+
+    // Readable status colours for text on the page background
+    --pulse-success-text: #{if($scheme == dark, #4cd895, #157347)};
+    --pulse-danger-text: #{if($scheme == dark, #ff8a9b, #b42335)};
+    --pulse-warning-text: #{if($scheme == dark, #ffcf5c, #7a4d00)};
+    --pulse-info-text: #{if($scheme == dark, #7cc4ff, #145da0)};
+}
+
+:root {
+    // Accents
+    --pulse-accent: #{$accent-primary};
+    --pulse-accent-rgb: #{pulse-rgb($accent-primary)};
+    --pulse-accent-hover: #{mix(#000000, $accent-primary, 15%)};
+    --pulse-on-accent: #{$accent-primary-text};
+    --pulse-accent-soft: #{rgba($accent-primary, 0.16)};
+    --pulse-secondary: #{$accent-secondary};
+    --pulse-secondary-hover: #{mix(#000000, $accent-secondary, 15%)};
+    --pulse-on-secondary: #{$accent-secondary-text};
+    --pulse-live: #{$accent-live};
+    --pulse-on-live: #{$accent-live-text};
+    --bs-primary: #{$accent-primary};
+    --bs-primary-rgb: #{pulse-rgb($accent-primary)};
+
+    // Shape and spacing
+    --pulse-radius: #{$shape-radius};
+    --pulse-radius-sm: #{$shape-radius-small};
+    --pulse-radius-media: #{$shape-radius-media};
+    --pulse-space: #{$shape-spacing};
+    --pulse-grid-gap: #{$shape-grid-gap};
+    --pulse-section-gap: calc(var(--pulse-space) * 2.25);
+    --pulse-shadow-sm: #{$pulse-shadow-sm};
+    --pulse-shadow: #{$pulse-shadow};
+    --pulse-shadow-lg: #{$pulse-shadow-lg};
+    --bs-border-radius: #{$shape-radius-small};
+    --bs-border-radius-sm: #{$shape-radius-small};
+    --bs-border-radius-lg: #{$shape-radius};
+    --bs-border-radius-xl: #{$shape-radius};
+    --bs-box-shadow: #{$pulse-shadow};
+    --bs-box-shadow-sm: #{$pulse-shadow-sm};
+    --bs-box-shadow-lg: #{$pulse-shadow-lg};
+
+    // Shell
+    --pulse-header-h: #{$header-height};
+    --pulse-header-offset: #{if($header-sticky == 1, $header-height, 0px)};
+    --pulse-sidebar-w: #{$sidebar-width};
+    --pulse-sidebar-collapsed-w: #{$sidebar-collapsed-width};
+    --pulse-rightbar-w: #{$sidebar-right-width};
+    --pulse-content-max: #{$content-max-width};
+    --pulse-content-narrow: #{$content-narrow-width};
+    --pulse-gutter: #{$content-gutter};
+    --pulse-offcanvas-w: #{$offcanvas-width};
+    --pulse-offcanvas-speed: 0.25s;
+
+    // Typography
+    --pulse-font-body: #{get-font-family($font-family-default)};
+    --pulse-font-title: #{get-font-family($font-family-title)};
+    --pulse-font-mono: #{get-font-family($font-family-mono)};
+    --pulse-font-size: #{$typography-base-size};
+    --pulse-line-height: #{$typography-line-height};
+    --pulse-small: #{$typography-small-size};
+    --pulse-heading-weight: #{$typography-heading-weight};
+    --pulse-h6: 0.875rem;
+    --pulse-h5: 1rem;
+    --pulse-h4: #{1rem * $pulse-scale};
+    --pulse-h3: #{1rem * $pulse-scale * $pulse-scale};
+    --pulse-h2: #{1rem * $pulse-scale * $pulse-scale * $pulse-scale};
+    --pulse-h1: #{1rem * $pulse-scale * $pulse-scale * $pulse-scale * $pulse-scale};
+    --bs-body-font-family: var(--pulse-font-body);
+    --bs-body-font-size: var(--pulse-font-size);
+    --bs-body-line-height: var(--pulse-line-height);
+    --bs-font-monospace: var(--pulse-font-mono);
+
+    // Buttons
+    --pulse-btn-radius: #{$buttons-radius};
+    --pulse-btn-weight: #{$buttons-weight};
+    --pulse-btn-transform: #{$buttons-transform};
+    --pulse-btn-py: #{$buttons-padding-y};
+    --pulse-btn-px: #{$buttons-padding-x};
+
+    // Navigation
+    --pulse-nav-item-h: #{$navigation-item-height};
+    --pulse-nav-radius: #{$navigation-item-radius};
+    --pulse-nav-font-size: #{$navigation-font-size};
+
+    // Motion
+    --pulse-transition: #{if($appearance-transitions == 1, 0.16s, 0s)};
+}
+
+// Light appearance first so dark wins when both selectors apply to the same element.
+:root,
+[data-bs-theme="light"] {
+    @include pulse-mode($light-page-background, $light-header-background, $light-sidebar-background, $light-surface-background,
+        $light-card-background, $light-hover-background, $light-input-background, $light-text-color, $light-muted-color,
+        $light-border-color, $light-link-color, $light-link-hover-color, $light-nav-active-background, $light-nav-active-color,
+        $light-overlay-color, $light-shadow-color, light);
+}
+
+[data-bs-theme="dark"] {
+    @include pulse-mode($dark-page-background, $dark-header-background, $dark-sidebar-background, $dark-surface-background,
+        $dark-card-background, $dark-hover-background, $dark-input-background, $dark-text-color, $dark-muted-color,
+        $dark-border-color, $dark-link-color, $dark-link-hover-color, $dark-nav-active-background, $dark-nav-active-color,
+        $dark-overlay-color, $dark-shadow-color, dark);
+}

@@ -1,0 +1,46 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-theme://js/pulse.js'), 20, 'footer') %}
+{% endblock %}
+
+{% block particle %}
+    {% set fieldid = id ~ '-q' %}
+    {# Without an action, the platform's site search (Platform::searchForm()). #}
+    {% set platform = particle.action ? null : genesis.platform.searchForm() %}
+    {% set field = platform ? platform.field : particle.field|default('q') %}
+    {% set action = (platform ? platform.action : particle.action)|default('') %}
+    {# The query string of the action becomes hidden fields: a GET form replaces the action's query. #}
+    {% set parts = action|split('?', 2) %}
+    {% set query = {} %}
+    {% if parts|length > 1 %}
+        {% for pair in parts[1]|split('&') %}
+            {% set kv = pair|split('=', 2) %}
+            {% if kv[0] and kv[0] != field %}{% set query = query|merge({(kv[0]): kv[1] ?? ''}) %}{% endif %}
+        {% endfor %}
+    {% endif %}
+    {% set method = (platform ? platform.method : particle.method)|default('get') == 'post' ? 'post' : 'get' %}
+    <div class="pulse-search {{ particle.class|e }}" data-pulse-search{% if particle.shortcut|default(1) %} data-pulse-search-shortcut{% endif %}>
+        <button type="button" class="btn btn-icon btn-ghost pulse-search-open" aria-expanded="false" aria-controls="{{ id|e }}-form">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="visually-hidden">{{ particle.label|default('Search') }}</span>
+        </button>
+        <form class="pulse-search-form" id="{{ id|e }}-form" role="search" action="{{ url(method == 'get' ? parts[0] : action)|e }}" method="{{ method }}">
+            <button type="button" class="btn btn-icon btn-ghost pulse-search-close" aria-label="Close search">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+            <label class="visually-hidden" for="{{ fieldid|e }}">{{ particle.label|default('Search') }}</label>
+            <div class="pulse-search-field">
+                <i class="fa-solid fa-magnifying-glass pulse-search-icon" aria-hidden="true"></i>
+                <input class="form-control" type="search" id="{{ fieldid|e }}" name="{{ field|e }}" placeholder="{{ particle.placeholder|default('Search') }}" autocomplete="off" enterkeyhint="search">
+                {% if particle.shortcut|default(1) %}<kbd class="pulse-search-kbd" aria-hidden="true">/</kbd>{% endif %}
+            </div>
+            {% if method == 'get' %}
+                {% for name, value in query %}<input type="hidden" name="{{ name|e }}" value="{{ value|e }}">{% endfor %}
+            {% endif %}
+            {% for name, value in (platform ? platform.hidden : particle.hidden)|default({}) %}<input type="hidden" name="{{ name|e }}" value="{{ value|e }}">{% endfor %}
+            <button type="submit" class="btn btn-secondary-soft pulse-search-submit">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="visually-hidden">Submit search</span>
+            </button>
+        </form>
+    </div>
+{% endblock %}

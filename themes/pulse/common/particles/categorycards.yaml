@@ -1,0 +1,131 @@
+name: Category Cards
+description: Category or topic tiles (box art with a title, viewer count and tags). Items are entered manually or come from a content source such as Joomla articles.
+type: particle
+category: pulse
+icon: fa-shapes
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    title:
+      type: input.text
+      label: Section Title
+    titlelevel:
+      type: select.select
+      label: Section Heading Level
+      default: h2
+      options:
+        h2: H2
+        h3: H3
+    linktext:
+      type: input.text
+      label: '"View All" Text'
+    link:
+      type: input.text
+      label: '"View All" Link'
+
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
+    items:
+      type: collection.list
+      show_when: {field: content.source, value: manual}
+      array: true
+      label: Categories
+      value: title
+      ajax: true
+      fields:
+        .title:
+          type: input.text
+          label: Title
+        .link:
+          type: input.text
+          label: Link
+        .image:
+          type: input.imagepicker
+          label: Image
+        .alt:
+          type: input.text
+          label: Image Alternative Text
+        .meta:
+          type: input.text
+          label: Metadata
+          description: For example "48.2K viewers".
+        .status:
+          type: select.select
+          label: Status
+          default: ''
+          options:
+            '': None
+            live: Live
+            new: New
+        .tags:
+          type: input.text
+          label: Tags
+          description: Comma-separated.
+
+    ratio:
+      type: select.select
+      label: Image Aspect Ratio
+      default: 3x4
+      options:
+        3x4: "3:4 (box art)"
+        9x16: "9:16"
+        1x1: "1:1"
+        16x9: "16:9"
+        4x3: "4:3"
+
+    minwidth:
+      type: input.text
+      label: Minimum Card Width
+      default: "9.5rem"
+
+    maxcolumns:
+      type: input.number
+      label: Maximum Columns
+      default: 10
+      min: 1
+      max: 16
+
+    stylesource:
+      type: select.select
+      label: Style Source
+      default: inherit
+      description: Inherit the outline defaults from Particle Styles or use the values below.
+      options:
+        inherit: Inherit from Particle Styles
+        override: Override in This Particle
+    gap:
+      type: input.text
+      label: Gap
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+    radius:
+      type: input.text
+      label: Image Radius
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+    titlecolor:
+      type: input.colorpicker
+      label: Title Colour
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+    metacolor:
+      type: input.colorpicker
+      label: Metadata Colour
+      default: ""
+      description: Empty follows the theme Styles (and the dark or light mode).
+
+    class:
+      type: input.selectize
+      label: CSS Classes

@@ -1,0 +1,110 @@
+// Badges, live indicators, counters and presence dots.
+
+.pulse-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.2em 0.5em;
+    border-radius: 0.3rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: var(--pulse-hover-bg);
+    color: var(--pulse-text);
+}
+
+.pulse-badge-live {
+    background: var(--pulse-live);
+    color: var(--pulse-on-live);
+}
+
+.pulse-badge-new {
+    background: var(--pulse-accent);
+    color: var(--pulse-on-accent);
+}
+
+.pulse-badge-premiere,
+.pulse-badge-members {
+    background: var(--pulse-secondary);
+    color: var(--pulse-on-secondary);
+}
+
+.pulse-badge-upcoming,
+.pulse-badge-replay,
+.pulse-badge-glass {
+    background: rgba(0, 0, 0, 0.72);
+    color: #ffffff;
+}
+
+.pulse-badge-glass {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.pulse-live-dot {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse-live-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-live-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.pulse-count-badge {
+    position: absolute;
+    top: 0.125rem;
+    right: 0.125rem;
+    min-width: 1.125rem;
+    height: 1.125rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--pulse-live);
+    color: var(--pulse-on-live);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.125rem;
+    text-align: center;
+    box-shadow: 0 0 0 2px var(--pulse-header-bg);
+}
+
+.pulse-count-badge-inline {
+    position: static;
+    box-shadow: none;
+}
+
+.pulse-status-dot {
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--pulse-muted);
+    box-shadow: 0 0 0 2px var(--pulse-status-ring, var(--pulse-sidebar-bg));
+}
+
+.pulse-status-live { background: var(--pulse-live); }
+.pulse-status-online { background: #22c55e; }
+.pulse-status-away { background: #f59e0b; }
+.pulse-status-offline { background: var(--pulse-muted); }
+
+.pulse-status-inline {
+    box-shadow: none;
+    vertical-align: middle;
+}
+
+.pulse-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}

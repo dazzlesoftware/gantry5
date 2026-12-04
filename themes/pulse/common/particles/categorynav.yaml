@@ -1,0 +1,84 @@
+name: Category Navigation
+description: A horizontally scrolling row of category chips (filter bar). Items come from a site menu or are entered manually.
+type: particle
+category: pulse
+icon: fa-tags
+
+configuration:
+  caching:
+    type: menu
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    label:
+      type: input.text
+      label: Accessible Name
+      default: 'Categories'
+
+    source:
+      type: select.select
+      label: Items
+      default: manual
+      options:
+        manual: Entered manually
+        menu: From a site menu
+
+    menu:
+      type: menu.list
+      label: Menu
+      default: ''
+      show_when: {field: source, value: menu}
+      selectize:
+          allowEmptyOption: true
+      options:
+        '': Use Default Menu
+
+    base:
+      type: menu.item
+      label: Base Item
+      default: '/'
+      show_when: {field: source, value: menu}
+      options:
+        '/': Active
+
+    startLevel:
+      type: input.text
+      label: Level
+      default: 1
+      show_when: {field: source, value: menu}
+
+    items:
+      type: collection.list
+      array: true
+      label: Chips
+      value: text
+      ajax: true
+      show_when: {field: source, value: manual}
+      fields:
+        .text:
+          type: input.text
+          label: Text
+        .link:
+          type: input.text
+          label: Link
+        .icon:
+          type: input.icon
+          label: Icon
+        .active:
+          type: input.checkbox
+          label: Current
+          default: 0
+
+    sticky:
+      type: input.checkbox
+      label: Sticky Below the Header
+      default: 0
+
+    class:
+      type: input.selectize
+      label: CSS Classes

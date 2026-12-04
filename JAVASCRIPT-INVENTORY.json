@@ -22,10 +22,10 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 331,
+    "totalFiles": 332,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 305,
+      "first_party_source": 306,
       "generated_bundle": 4,
       "platform_owned_integration": 3,
       "third_party_vendored": 14
@@ -35,11 +35,11 @@
       "build": 7,
       "frontend_core": 5,
       "platform_integration": 4,
-      "recovered_theme": 33,
+      "recovered_theme": 34,
       "shared_browser_asset": 84,
       "test": 107
     },
-    "activeReferencedFiles": 236,
+    "activeReferencedFiles": 237,
     "unreferencedFiles": 95,
     "commonjsFiles": 10,
     "esModuleFiles": 205,
@@ -109,9 +109,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 1762,
-      "lines": 51,
-      "sha256": "e5905b04b2028aa6d8239cfff7993a438f0832abe79a56a22504eaf2e45c36b6",
+      "bytes": 1965,
+      "lines": 53,
+      "sha256": "d5bc6d5a3c21d87cfb42631bc9f428db45b849130be0565b5323730c46eb2f53",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -135,7 +135,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -168,6 +168,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -236,7 +237,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/js/main.js",
@@ -268,6 +269,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -417,7 +419,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -450,6 +452,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -2390,9 +2393,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 197825,
+      "bytes": 197864,
       "lines": 5440,
-      "sha256": "be6ecfd96decae6c20855f8d1b87edc4efd9162ac83385e6d90f114c3164f58c",
+      "sha256": "826d20eae4ff2a417493d4b20e5cf29e50778cc30c3fd7f62e8ce7c55cd6cc03",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -4212,7 +4215,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -4245,6 +4248,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -4318,7 +4322,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -4350,6 +4354,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -4449,7 +4454,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -4481,6 +4486,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -4601,7 +4607,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -4634,6 +4640,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -5073,7 +5080,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -5106,6 +5113,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -5517,7 +5525,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -5549,6 +5557,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -5653,7 +5662,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -5685,6 +5694,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -6028,7 +6038,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6060,6 +6070,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -6186,7 +6197,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6218,6 +6229,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -6289,7 +6301,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6321,6 +6333,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -6399,7 +6412,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6432,6 +6445,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -6499,7 +6513,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6531,6 +6545,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -6609,7 +6624,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6641,6 +6656,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -6713,7 +6729,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6745,6 +6761,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -6818,7 +6835,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6850,6 +6867,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -6913,7 +6931,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -6945,6 +6963,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -7019,7 +7038,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -7052,6 +7071,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -7131,7 +7151,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -7164,6 +7184,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -7269,7 +7290,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -7301,6 +7322,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -7383,7 +7405,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 69,
+      "activeReferenceCount": 70,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -7415,6 +7437,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -7626,7 +7649,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 70,
+      "activeReferenceCount": 71,
       "consumers": [
         "assets/common/application/main.js",
         "assets/common/application/offcanvas/index.js",
@@ -7659,6 +7682,7 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js",
         "tests/integration/Fields/Support/FormSubmission.php",
+        "tests/integration/Support/MenuContrast.php",
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
         "tests/js/admin/changelog/index.test.js",
@@ -9776,9 +9800,9 @@
         "tests/e2e/README.md",
         "tests/e2e/package.json"
       ],
-      "bytes": 11236,
-      "lines": 209,
-      "sha256": "a27998c46bbe81fddb6f67a0a667f71ef5d875a765f6f01dbbbda5911aa755ae",
+      "bytes": 11392,
+      "lines": 210,
+      "sha256": "39204630437608a0a6465c36701ce68cf796c61cee0f825c9257f43d19ed7b66",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -13301,9 +13325,9 @@
       "consumers": [
         "themes/alchemy/common/particles/latestblogs.html.twig"
       ],
-      "bytes": 1615,
+      "bytes": 1586,
       "lines": 30,
-      "sha256": "60deaa1dbda5ac775bea0700226c9730333935dbecca02d1461c266524f2a503",
+      "sha256": "ab0ed4d111b7265766d6950259170d3c7b0bdd290912b8be080c244b570b3b03",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13331,9 +13355,9 @@
       "consumers": [
         "themes/alchemy/common/particles/quickmenu.html.twig"
       ],
-      "bytes": 769,
+      "bytes": 748,
       "lines": 22,
-      "sha256": "4c8623f2d9a243d2005c3bd65fa153d67967c63b27247baa6aff13f1dab86cf3",
+      "sha256": "fbf5e138100a30da7eca50a5d4f69d8ebc590d08ec025d7153f7190fa070c323",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13360,9 +13384,9 @@
       "consumers": [
         "themes/alchemy/common/particles/slideshow.html.twig"
       ],
-      "bytes": 1541,
+      "bytes": 1500,
       "lines": 42,
-      "sha256": "0c55ee5efd5a697a68183932bc6ea980552d2f7f1ea4001f8494ecda67196da8",
+      "sha256": "103e528ecf166d57b79ffa57bf920eb00aadcff60b0e5bf348e7588b49f5e131",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13396,9 +13420,9 @@
       "consumers": [
         "themes/apogee/common/particles/slideshow.html.twig"
       ],
-      "bytes": 1559,
+      "bytes": 1518,
       "lines": 42,
-      "sha256": "17339d73c6accb338b2d25863856f4d307a179d4d2914b7a3c5413e4fbcac124",
+      "sha256": "56a0828a7d9265a8e23ce9fcee2c78edaf44f4148ac676eb8f264c2c0c6d00ca",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13432,9 +13456,9 @@
       "consumers": [
         "themes/aquila/common/particles/slider.html.twig"
       ],
-      "bytes": 3881,
+      "bytes": 3785,
       "lines": 97,
-      "sha256": "c037755d72445f5587ed96da1be5c89e608acb2258bd5bcd8d773efa312189ce",
+      "sha256": "d031b19bb70fde37f00078ed373de0dd0adf0ddd79c98c828a31ffa3a80bbebe",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13595,9 +13619,9 @@
       "consumers": [
         "themes/atelier/common/particles/comments.html.twig"
       ],
-      "bytes": 4019,
+      "bytes": 3915,
       "lines": 105,
-      "sha256": "d16482e6fac69af757d43e581a720b2d25b5d27867bfbc52039354560be66911",
+      "sha256": "9766cdfdf4a56c2107fbc131d4540bbb1ed9c925476c7ec0b434ae94c84ffe3f",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13646,9 +13670,9 @@
       "consumers": [
         "themes/atelier/common/particles/news.html.twig"
       ],
-      "bytes": 3180,
+      "bytes": 3106,
       "lines": 75,
-      "sha256": "87aab6dc59b6e315500194fff446cf2788c331b51142c48b32c9d8242259e9c2",
+      "sha256": "b44380c68cc3d3a59e516253b071983a202876b81b713f0c6b37c0517c063630",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13697,9 +13721,9 @@
       "consumers": [
         "themes/atelier/common/particles/slider.html.twig"
       ],
-      "bytes": 3679,
+      "bytes": 3588,
       "lines": 92,
-      "sha256": "1f5853acf043473fb6770d66698e5be79f54f700169646a6a95eee354120ca15",
+      "sha256": "febeb72487f45643331e3af2a6745b8755ef4a3bd5cfbff7b7d956d1a5e3826e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13748,9 +13772,9 @@
       "consumers": [
         "themes/bastion/common/particles/simpleform.html.twig"
       ],
-      "bytes": 1452,
+      "bytes": 1423,
       "lines": 30,
-      "sha256": "bd7bcf597db6af65d14abb28bc40fab5715051b07fd82b33a2623ac05c18fdfc",
+      "sha256": "94719bb44874a30a5984eb023da6fc2de7b7d343859b7bd1603bf411c11f5a93",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13841,9 +13865,9 @@
       "consumers": [
         "themes/firecrest/common/particles/slider.html.twig"
       ],
-      "bytes": 3346,
+      "bytes": 3269,
       "lines": 78,
-      "sha256": "0eeea310a2ea1fb94dbcbe8cdb2ece0c0a918cbd8c51da03bd53717bf0457586",
+      "sha256": "f711309974d2da566ada5aa4b4b5ae691eee03f61ffd20a76d0cff253d12162e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -13926,9 +13950,9 @@
       "consumers": [
         "themes/gryphon/common/particles/recentreviews.html.twig"
       ],
-      "bytes": 1629,
+      "bytes": 1600,
       "lines": 30,
-      "sha256": "0f23231a3bfd71d27569c9d1eff663e576a4978175cb78a77975f9252bd3d982",
+      "sha256": "746055c279735f741ed701c0abbc2c1104b55ff4d266364ccd31ed70e0ccbcd4",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14111,9 +14135,9 @@
       "consumers": [
         "themes/lucida/common/particles/slideshow.html.twig"
       ],
-      "bytes": 1605,
+      "bytes": 1563,
       "lines": 43,
-      "sha256": "77a5e6e2dad8c659c69052199a6b293d1eb5047a3597a0739c3871ae7bdab91f",
+      "sha256": "fd70c015780f4f14956d43344143eb4160b5b4478160da9aeac33155a310a9c7",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14148,9 +14172,9 @@
       "consumers": [
         "themes/lucida/common/particles/verticalslideshow.html.twig"
       ],
-      "bytes": 1152,
+      "bytes": 1126,
       "lines": 27,
-      "sha256": "51307cb254bdad42527515cf0dbbc9079933103aacd4e4f286bdcfb69d08d1a0",
+      "sha256": "8df12a250dc39c4060c3471cd7e120b3c254aff1f9647945646391d52920350e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14182,9 +14206,9 @@
       "consumers": [
         "themes/meridian/common/particles/featureslider.html.twig"
       ],
-      "bytes": 1576,
+      "bytes": 1530,
       "lines": 47,
-      "sha256": "872d7ed36057d07c580a2c111184fae1eb09db23d8517a27a37acc6c2a43c234",
+      "sha256": "495559ad3e38fdbbb8efa79075e041b762b7542d266280545befe82d525ea560",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14217,9 +14241,9 @@
       "consumers": [
         "themes/meridian/common/particles/slider.html.twig"
       ],
-      "bytes": 1252,
+      "bytes": 1214,
       "lines": 39,
-      "sha256": "1dcc6d358ec9719318e3653c3a6aca610449318c2f6b43a4e20c508e644ac780",
+      "sha256": "b7c104be35a9fbbce081b3942ccaeff390688d1e45a5e8276a2b7148d60d450e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14283,9 +14307,9 @@
       "consumers": [
         "themes/pelagia/common/particles/latestnews.html.twig"
       ],
-      "bytes": 3166,
+      "bytes": 3109,
       "lines": 61,
-      "sha256": "07bfd971b7067ed53ec4850984a105ffaf2a7d28167ccc8db8b9b7acaa60869b",
+      "sha256": "9e0bed48a62001c56e9269b644fbd79bde17c1d41d7e9e6e917c97f3f760615a",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14316,9 +14340,9 @@
       "consumers": [
         "themes/pelagia/common/particles/slideshow.html.twig"
       ],
-      "bytes": 1471,
+      "bytes": 1432,
       "lines": 40,
-      "sha256": "79acf3d7ec8b86079fbbf7757b3a24f173d239842844eb7ae54a0a1f0430ffc6",
+      "sha256": "8280a5a82b1b5cc8e08818897e15c13473c8993e18ffe8222469562cb7dec260",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14351,9 +14375,9 @@
       "consumers": [
         "themes/pelagia/common/particles/team.html.twig"
       ],
-      "bytes": 2272,
+      "bytes": 2234,
       "lines": 42,
-      "sha256": "8fabde637a1b0e81494393760ebdaf2f28677233d500e4f5b94f88e2746ce3b3",
+      "sha256": "b34b81041319bb355c06c03c72f7cdd2b1f7eb1088841f41e441e9d0ed594e58",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14372,6 +14396,70 @@
       }
     },
     {
+      "path": "themes/pulse/common/js/pulse.js",
+      "area": "recovered_theme",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 12,
+      "consumers": [
+        "themes/pulse/common/particles/accountmenu.html.twig",
+        "themes/pulse/common/particles/actionbuttons.html.twig",
+        "themes/pulse/common/particles/appearance.html.twig",
+        "themes/pulse/common/particles/categorynav.html.twig",
+        "themes/pulse/common/particles/componentshowcase.html.twig",
+        "themes/pulse/common/particles/mediacarousel.html.twig",
+        "themes/pulse/common/particles/mediafeatured.html.twig",
+        "themes/pulse/common/particles/mediagrid.html.twig",
+        "themes/pulse/common/particles/pulse/macros.html.twig",
+        "themes/pulse/common/particles/searchbar.html.twig",
+        "themes/pulse/common/particles/sidebarnav.html.twig",
+        "themes/pulse/common/particles/sidebartoggle.html.twig"
+      ],
+      "bytes": 22437,
+      "lines": 528,
+      "sha256": "3adc56908270c9105cf4e7dad69b93140c61b802dc11bd8e21593a16e80c1a76",
+      "signals": {
+        "commonjs": false,
+        "esModule": false,
+        "var": false,
+        "prototype": true,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [
+          "Pulse"
+        ],
+        "customEvents": [
+          "pulse:appearance",
+          "pulse:sidebar"
+        ],
+        "dataAttributes": [
+          "bs-dismiss",
+          "bs-target",
+          "bs-theme",
+          "bs-toggle",
+          "pulse-appearance",
+          "pulse-appearance-value",
+          "pulse-autoplay",
+          "pulse-carousel",
+          "pulse-carousel-next",
+          "pulse-carousel-prev",
+          "pulse-demo-form",
+          "pulse-grid-more",
+          "pulse-preview",
+          "pulse-remember",
+          "pulse-search",
+          "pulse-search-shortcut",
+          "pulse-sidebar",
+          "pulse-sidebar-toggle",
+          "pulse-toast",
+          "pulse-tooltip"
+        ],
+        "storageKeys": []
+      }
+    },
+    {
       "path": "themes/relic/common/js/miniplayer.init.js",
       "area": "recovered_theme",
       "classification": "first_party_source",
@@ -14382,9 +14470,9 @@
       "consumers": [
         "themes/relic/common/particles/miniplayer.html.twig"
       ],
-      "bytes": 1656,
+      "bytes": 1620,
       "lines": 37,
-      "sha256": "242a82385d552efec4c8d0c21fa769b884af0fd68834073c55e25696b0d05f11",
+      "sha256": "7475d4873bfccc7940c75e368820fb5b4876fab22f1c3fe300dabcbf776cb177",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14416,9 +14504,9 @@
       "consumers": [
         "themes/umber/common/particles/bookingform.html.twig"
       ],
-      "bytes": 2182,
+      "bytes": 2138,
       "lines": 45,
-      "sha256": "8a3c9d20c67226dbdf155c78b4e8b8b39a900421ee445c51ca983827b7a7a448",
+      "sha256": "112a8da9f5d02a5d63a944c8a95e2ea91dfdf00024ae47ced064786d5989615e",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14446,9 +14534,9 @@
       "consumers": [
         "themes/umber/common/particles/simplebooking.html.twig"
       ],
-      "bytes": 4753,
+      "bytes": 4673,
       "lines": 81,
-      "sha256": "6a11c6e786a5f73ddfee89d46d1870f925d36885b106b9c95cf50698ac1fee9d",
+      "sha256": "3596d5877ddd567142491e189e5ed3cdd34332d93ad65a454c7be259313347f3",
       "signals": {
         "commonjs": false,
         "esModule": false,

@@ -1,0 +1,87 @@
+// Horizontal carousels and chip bars: native scrolling with scroll snapping, buttons from pulse.js.
+
+.pulse-carousel,
+.pulse-chipbar {
+    position: relative;
+    --pulse-card-min: 17rem;
+}
+
+.pulse-carousel-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--pulse-card-min);
+    gap: calc(var(--pulse-grid-gap) * 0.8);
+    margin: 0;
+    padding: 0 0 0.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    > * {
+        scroll-snap-align: start;
+        min-width: 0;
+    }
+
+    @include media-breakpoint-down(sm) {
+        .has-peek > & {
+            grid-auto-columns: min(82%, calc(var(--pulse-card-min) * 1.2));
+        }
+    }
+}
+
+.pulse-carousel-btn {
+    --bs-btn-bg: var(--pulse-surface-bg);
+    --bs-btn-color: var(--pulse-text);
+    --bs-btn-border-color: var(--pulse-border);
+    --bs-btn-hover-bg: var(--pulse-hover-bg);
+    --bs-btn-hover-color: var(--pulse-text);
+    --bs-btn-hover-border-color: var(--pulse-border);
+    --bs-btn-disabled-bg: var(--pulse-surface-bg);
+    --bs-btn-disabled-border-color: var(--pulse-border);
+    position: absolute;
+    z-index: 2;
+    top: 32%;
+    transform: translateY(-50%);
+    box-shadow: var(--pulse-shadow);
+    transition: opacity var(--pulse-transition);
+
+    &:disabled {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .pulse-carousel:not(.is-scrollable) > &,
+    .pulse-chipbar:not(.is-scrollable) > & {
+        display: none;
+    }
+
+    @media (hover: none) {
+        display: none;
+    }
+}
+
+.pulse-carousel-prev {
+    left: 0.25rem;
+}
+
+.pulse-carousel-next {
+    right: 0.25rem;
+}
+
+[dir="rtl"] {
+    .pulse-carousel-prev { left: auto; right: 0.25rem; }
+    .pulse-carousel-next { right: auto; left: 0.25rem; }
+    .pulse-carousel-btn i { transform: scaleX(-1); }
+}
+
+// Fading edges show there is more to scroll.
+.pulse-carousel.is-scrollable:not(.at-end) > .pulse-carousel-track,
+.pulse-chipbar.is-scrollable:not(.at-end) > .pulse-carousel-track {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+}

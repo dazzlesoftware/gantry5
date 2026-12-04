@@ -1,0 +1,43 @@
+// Footer links particle.
+
+.pulse-footerlinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+}
+
+.pulse-footerlinks-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+}
+
+.pulse-footer-note {
+    margin: 0;
+}
+
+// In the sidebar the footer links are small print under the navigation.
+.pulse-sidebar .pulse-footerlinks {
+    display: block;
+    padding: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--pulse-muted);
+
+    .pulse-footerlinks-list {
+        gap: 0.25rem 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    a {
+        color: var(--pulse-muted);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--pulse-text);
+        }
+    }
+}

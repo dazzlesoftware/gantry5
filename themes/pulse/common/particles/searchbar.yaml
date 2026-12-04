@@ -1,0 +1,65 @@
+name: Search Bar
+description: Global search field. By default it searches with Joomla Smart Search (com_finder); the action, method and field name can point to any search page.
+type: particle
+category: pulse
+icon: fa-magnifying-glass
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    label:
+      type: input.text
+      label: Label
+      description: Accessible label of the search field (visually hidden).
+      default: 'Search'
+
+    placeholder:
+      type: input.text
+      label: Placeholder
+      default: 'Search'
+
+    action:
+      type: input.text
+      label: Search Page URL
+      description: The page the form is sent to (the site search of the platform when empty; on Joomla the theme sets Smart Search). Relative URLs are resolved against the site root.
+      default: ''
+
+    field:
+      type: input.text
+      label: Query Parameter
+      description: Name of the query parameter (Smart Search uses q).
+      default: q
+
+    method:
+      type: select.select
+      label: Method
+      default: get
+      options:
+        get: GET
+        post: POST
+
+    hidden:
+      type: collection.keyvalue
+      label: Extra Parameters
+      description: Extra hidden fields sent with the query (name and value).
+      key_placeholder: 'Name'
+      value_placeholder: 'Value'
+      default: {  }
+
+    shortcut:
+      type: input.checkbox
+      label: Slash Shortcut
+      description: Pressing "/" outside a form field moves the focus to the search field.
+      default: 1
+
+    class:
+      type: input.selectize
+      label: CSS Classes

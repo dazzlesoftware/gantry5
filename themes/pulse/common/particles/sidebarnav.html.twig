@@ -1,0 +1,131 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block javascript_footer %}
+    {% do genesis.load('bootstrap.5') %}
+    {% do genesis.document.addScript(url('genesis-theme://js/pulse.js'), 20, 'footer') %}
+{% endblock %}
+
+{% macro icon(icon, image, text, status, fallback) %}
+    {% import '@particles/pulse/macros.html.twig' as pulse %}
+    <span class="pulse-nav-icon" aria-hidden="true">
+        {%- if image -%}
+            {{ pulse.avatar(image, text, 'xs', status, true) }}
+        {%- elseif icon or fallback -%}
+            <i class="{{ (icon ?: fallback)|e }} fa-fw"></i>
+        {%- else -%}
+            <span class="pulse-nav-initial">{{ text|default('?')|trim|slice(0, 1)|upper }}</span>
+        {%- endif -%}
+    </span>
+{% endmacro %}
+
+{% macro menuitem(item, menu, ctx) %}
+    {% import _self as nav %}
+    {% if item.visible and item.enabled and item.type != 'particle' and item.type != 'module' %}
+        {% if item.type == 'separator' %}
+            <li class="pulse-nav-divider" aria-hidden="true"></li>
+        {% else %}
+            {% set current = menu.isCurrent(item) %}
+            {% set active = menu.isActive(item) %}
+            {% set children = item.hasChildren() and (ctx.maxLevels == 0 or item.level < ctx.startLevel + ctx.maxLevels - 1) %}
+            {% set subid = ctx.id ~ '-sub-' ~ item.id %}
+            {% set rel = item.target == '_blank' ? ' rel="noopener noreferrer"' : '' %}
+            {% if item.type == 'heading' %}
+                <li class="pulse-nav-item pulse-nav-subheading-item">
+                    <span class="pulse-nav-subheading">{{ item.title }}</span>
+                    {% if item.hasChildren() %}
+                        <ul class="pulse-nav pulse-nav-static">
+                            {% for child in item.children() %}{{ nav.menuitem(child, menu, ctx) }}{% endfor %}
+                        </ul>
+                    {% endif %}
+                </li>
+            {% else %}
+                <li class="pulse-nav-item{{ active ? ' is-active' }}{{ current ? ' is-current' }}{{ children ? ' has-children' }}">
+                    {% if item.url %}
+                        <a class="pulse-nav-link" href="{{ item.url }}{{ item.hash }}"{% if current %} aria-current="page"{% endif %}{% if item.target != '_self' %} target="{{ item.target|e }}"{% endif %}{{ rel|raw }} data-pulse-tooltip="{{ item.title }}">
+                    {% else %}
+                        <span class="pulse-nav-link" data-pulse-tooltip="{{ item.title }}">
+                    {% endif %}
+                        {{ nav.icon(item.icon, item.image, item.title, '', ctx.defaulticon) }}
+                        <span class="pulse-nav-label">{{ item.title }}{% if item.subtitle %}<span class="pulse-nav-subtitle">{{ item.subtitle }}</span>{% endif %}</span>
+                    {% if item.url %}</a>{% else %}</span>{% endif %}
+                    {% if children %}
+                        <button type="button" class="pulse-nav-toggle{{ active ? '' : ' collapsed' }}" data-bs-toggle="collapse" data-bs-target="#{{ subid|e }}" aria-controls="{{ subid|e }}" aria-expanded="{{ active ? 'true' : 'false' }}">
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span class="visually-hidden">{{ item.title }} submenu</span>
+                        </button>
+                        <ul class="pulse-nav pulse-nav-sub collapse{{ active ? ' show' }}" id="{{ subid|e }}">
+                            {% for child in item.children() %}{{ nav.menuitem(child, menu, ctx) }}{% endfor %}
+                        </ul>
+                    {% endif %}
+                </li>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+{% endmacro %}
+
+{% macro manualitem(item, ctx) %}
+    {% import _self as nav %}
+    {% if item.divider|default(0) %}
+        <li class="pulse-nav-divider" aria-hidden="true"></li>
+    {% elseif item.heading|default(0) %}
+        <li class="pulse-nav-item pulse-nav-subheading-item"><span class="pulse-nav-subheading">{{ item.text }}</span></li>
+    {% else %}
+        <li class="pulse-nav-item{{ item.active|default(0) ? ' is-active is-current' }}">
+            <a class="pulse-nav-link" href="{{ item.link|default('#')|e }}"{% if item.active|default(0) %} aria-current="page"{% endif %} data-pulse-tooltip="{{ item.text }}">
+                {{ nav.icon(item.icon|default(''), item.image|default(''), item.text, item.status|default(''), ctx.defaulticon) }}
+                <span class="pulse-nav-label">{{ item.text }}{% if item.subtitle|default('') %}<span class="pulse-nav-subtitle">{{ item.subtitle }}</span>{% endif %}</span>
+                {% if item.status|default('') == 'live' %}
+                    <span class="pulse-nav-badge pulse-nav-badge-live"><span class="pulse-live-dot" aria-hidden="true"></span>{% if item.badge|default('') %}{{ item.badge }}{% else %}Live{% endif %}</span>
+                {% elseif item.badge|default('') %}
+                    <span class="pulse-nav-badge">{{ item.badge }}</span>
+                {% endif %}
+            </a>
+        </li>
+    {% endif %}
+{% endmacro %}
+
+{% block particle %}
+    {% import _self as nav %}
+    {% set headingid = id ~ '-heading' %}
+    {% set ctx = {
+        id: id,
+        defaulticon: particle.defaulticon|default(''),
+        startLevel: particle.startLevel|default(1) + 0,
+        maxLevels: particle.maxLevels|default(0) + 0
+    } %}
+    {% set rendered = [] %}
+    {% if particle.source|default('menu') == 'manual' %}
+        {% for item in particle.items|default([]) %}
+            {% set rendered = rendered|merge([nav.manualitem(item, ctx)]) %}
+        {% endfor %}
+    {% else %}
+        {% try %}
+            {% set menu = genesis.menu.instance(particle) %}
+            {% for item in menu.root %}
+                {% set html = nav.menuitem(item, menu, ctx)|trim %}
+                {% if html %}{% set rendered = rendered|merge([html]) %}{% endif %}
+            {% endfor %}
+        {% catch %}
+            {% set rendered = [] %}
+        {% endtry %}
+    {% endif %}
+
+    {% if rendered|length %}
+        {% set visible = particle.visible|default(0) + 0 %}
+        <nav class="pulse-sidebarnav{{ particle.separator|default(0) ? ' has-separator' }} {{ particle.class|e }}"
+             {%- if particle.title %} aria-labelledby="{{ headingid|e }}"{% else %} aria-label="{{ particle.label|default('Main') }}"{% endif %}>
+            {% if particle.title %}<h2 class="pulse-nav-heading" id="{{ headingid|e }}">{{ particle.title }}</h2>{% endif %}
+            <ul class="pulse-nav">
+                {% for html in (visible > 0 ? rendered|slice(0, visible) : rendered) %}{{ html|raw }}{% endfor %}
+            </ul>
+            {% if visible > 0 and rendered|length > visible %}
+                <ul class="pulse-nav collapse" id="{{ id|e }}-more">
+                    {% for html in rendered|slice(visible) %}{{ html|raw }}{% endfor %}
+                </ul>
+                <button type="button" class="pulse-nav-link pulse-nav-more collapsed" data-bs-toggle="collapse" data-bs-target="#{{ id|e }}-more" aria-controls="{{ id|e }}-more" aria-expanded="false" data-pulse-tooltip="{{ particle.morelabel|default('Show more') }}">
+                    <span class="pulse-nav-icon" aria-hidden="true"><i class="fa-solid fa-chevron-down fa-fw"></i></span>
+                    <span class="pulse-nav-label"><span class="pulse-more-label">{{ particle.morelabel|default('Show more') }}</span><span class="pulse-less-label">{{ particle.lesslabel|default('Show less') }}</span></span>
+                </button>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}

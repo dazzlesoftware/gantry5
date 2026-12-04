@@ -1,0 +1,46 @@
+// Panels: surface boxes for widgets, sidebars and dashboards. Also block variations
+// (.pulse-panel on a Layout Manager block) so any particle or module can sit in one.
+
+.pulse-panel,
+.pulse-panel-outline,
+.pulse-panel-accent {
+    min-width: 0;
+    padding: 1.25rem;
+    border-radius: var(--pulse-radius);
+}
+
+.pulse-panel {
+    background: var(--pulse-surface-bg);
+    border: 1px solid var(--pulse-border);
+}
+
+.pulse-panel-outline {
+    border: 1px solid var(--pulse-border);
+}
+
+.pulse-panel-accent {
+    background: var(--pulse-accent-soft);
+    border: 1px solid transparent;
+    border-left: 4px solid var(--pulse-accent);
+}
+
+.pulse-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: -0.25rem 0 1rem;
+}
+
+.pulse-panel-title {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.pulse-panel-footer {
+    margin: 1rem -1.25rem -1.25rem;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--pulse-border);
+    font-size: var(--pulse-small);
+    color: var(--pulse-muted);
+}

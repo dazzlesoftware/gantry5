@@ -1,0 +1,59 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+
+{% block particle %}
+    {#- Items: manual, or from the content source mapped to the media card properties. Resolved here, not in
+        an include: variables set in an included template do not reach the including one. -#}
+    {% set items = [] %}
+    {% for item in genesis.content.items(particle.content|default({}), particle.items|default([]), {
+        title: 'title', link: 'url', image: 'image.src', alt: 'image.alt', text: 'text',
+        channel: 'author.name', meta: 'category.title', date: 'date', views: 'meta.hits'
+    }) %}
+        {% if item.content_item is defined and item.content_item %}
+            {% set item = item|merge({views: item.views ? item.views|number_format ~ ' views' : '', channellink: item.content_item.author.url ?? ''}) %}
+        {% endif %}
+        {% set items = items|merge([item]) %}
+    {% endfor %}
+    {% set state = particle.state|default('items') %}
+    {% set options = {
+        layout: particle.layout|default('vertical'), ratio: particle.ratio|default('16x9'), heading: particle.heading|default('h3'),
+        show_avatar: particle.show_avatar|default(1), show_channel: particle.show_channel|default(1), show_meta: particle.show_meta|default(1),
+        show_text: particle.show_text|default(0), text_length: particle.text_length|default(140), actions: particle.actions|default([]), eager: false
+    } %}
+    {% set maxcols = max(1, particle.maxcolumns|default(6) + 0) %}
+    {% set titleid = id ~ '-title' %}
+    <section class="pulse-media-section {{ particle.class|e }}"{% if particle.title %} aria-labelledby="{{ titleid|e }}"{% endif %}>
+        {% include '@particles/pulse/sectionheader-markup.html.twig' with {
+            heading: particle.titlelevel|default('h2'), title: particle.title, subtitle: particle.subtitle, icon: particle.titleicon,
+            status: '', linktext: particle.linktext, link: particle.link, size: 'default', class: '', hid: titleid
+        } only %}
+        {% if state == 'loading' %}
+            <div class="pulse-grid pulse-grid-{{ options.layout|e }}" style="--pulse-card-min: {{ particle.minwidth|default('16rem')|css_value }};{% if particle.gap|default('') %} --pulse-grid-gap: {{ particle.gap|css_value }};{% endif %}{% if particle.radius|default('') %} --pulse-radius-media: {{ particle.radius|css_value }};{% endif %}{% if particle.cardbackground|default('') %} --pulse-media-card-bg: {{ particle.cardbackground|css_value }};{% endif %}{% if particle.titlecolor|default('') %} --pulse-media-card-title: {{ particle.titlecolor|css_value }};{% endif %}{% if particle.metacolor|default('') %} --pulse-media-card-meta: {{ particle.metacolor|css_value }};{% endif %} --pulse-grid-max: {{ maxcols|int }};" role="status" aria-live="polite" aria-busy="true">
+                <span class="visually-hidden">Loading…</span>
+                {% for i in 1..max(1, particle.skeletons|default(8)) %}{{ pulse.skeleton(options) }}{% endfor %}
+            </div>
+        {% elseif state == 'empty' or not items|length %}
+            {{ pulse.empty(particle.emptyicon|default('fa-regular fa-folder-open'), particle.emptytitle|default('Nothing here yet'), particle.emptytext|default(''), '', '', particle.title ? 'h3' : 'h2') }}
+        {% else %}
+            {% set rows = particle.rows|default(0) + 0 %}
+            {% set limit = rows > 0 ? rows * maxcols : 0 %}
+            <div class="pulse-grid pulse-grid-{{ options.layout|e }}" style="--pulse-card-min: {{ particle.minwidth|default('16rem')|css_value }};{% if particle.gap|default('') %} --pulse-grid-gap: {{ particle.gap|css_value }};{% endif %}{% if particle.radius|default('') %} --pulse-radius-media: {{ particle.radius|css_value }};{% endif %}{% if particle.cardbackground|default('') %} --pulse-media-card-bg: {{ particle.cardbackground|css_value }};{% endif %}{% if particle.titlecolor|default('') %} --pulse-media-card-title: {{ particle.titlecolor|css_value }};{% endif %}{% if particle.metacolor|default('') %} --pulse-media-card-meta: {{ particle.metacolor|css_value }};{% endif %} --pulse-grid-max: {{ maxcols|int }};" id="{{ id|e }}-grid">
+                {% for item in items %}
+                    <div class="pulse-grid-item{{ limit and loop.index > limit ? ' pulse-grid-more' }}">{{ pulse.card(item, options, loop.index, id) }}</div>
+                {% endfor %}
+            </div>
+            {% if limit and items|length > limit %}
+                <div class="pulse-grid-morebar">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-pulse-grid-more="{{ id|e }}-grid" aria-controls="{{ id|e }}-grid" aria-expanded="false">
+                        <span class="pulse-more-label">Show more</span><span class="pulse-less-label">Show less</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                </div>
+            {% endif %}
+        {% endif %}
+    </section>
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.load('bootstrap.5') %}
+    {% do genesis.document.addScript(url('genesis-theme://js/pulse.js'), 20, 'footer') %}
+{% endblock %}

@@ -1,0 +1,26 @@
+name: Header
+description: The application header (header section).
+type: section
+
+form:
+  fields:
+
+    height:
+      type: input.text
+      label: Header Height
+      default: "3.75rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    sticky:
+      type: input.checkbox
+      label: Sticky Header
+      description: Keep the header at the top of the window while scrolling.
+      default: 1
+    border:
+      type: input.checkbox
+      label: Bottom Border
+      default: 1
+    blur:
+      type: input.checkbox
+      label: Translucent Background
+      description: A slightly translucent, blurred header background (ignored when the browser does not support it).
+      default: 0

@@ -5412,7 +5412,7 @@
   };
   var instances = { ready, query, queryAll, delegate };
   window.Genesis = instances;
-  window.bootstrap = bootstrap_esm_exports;
+  window.bootstrap = Object.assign(window.bootstrap || {}, bootstrap_esm_exports);
   ready(() => {
     try {
       instances.offcanvas = new offcanvas_default();

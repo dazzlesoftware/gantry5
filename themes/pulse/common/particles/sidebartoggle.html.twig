@@ -1,0 +1,14 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-theme://js/pulse.js'), 20, 'footer') %}
+{% endblock %}
+
+{% block particle %}
+    {% set target = particle.target|default('g-navsidebar') %}
+    <button type="button" class="btn btn-icon btn-ghost pulse-sidebar-toggle {{ particle.class|e }}"
+            data-pulse-sidebar-toggle="{{ target|e }}" aria-controls="{{ target|e }}" aria-expanded="true">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        <span class="visually-hidden">{{ particle.label|default('Main navigation') }}</span>
+    </button>
+{% endblock %}

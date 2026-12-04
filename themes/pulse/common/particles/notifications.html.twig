@@ -1,0 +1,44 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+
+{% block particle %}
+    {% set guest = pulse_account is defined ? pulse_account.guest : true %}
+    {% if particle.visibility|default('registered') == 'all' or not guest %}
+        {% set items = particle.items|default([]) %}
+        {% set unread = items|filter(i => i.unread|default(1))|length %}
+        {% set count = particle.count|default('') is same as('') ? unread : particle.count %}
+        <div class="dropdown pulse-notifications {{ particle.class|e }}" data-pulse-notifications>
+            <button type="button" class="btn btn-icon btn-ghost" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" id="{{ id|e }}-button">
+                <i class="fa-solid fa-bell" aria-hidden="true"></i>
+                <span class="visually-hidden">{{ particle.title|default('Notifications') }}{% if count %} ({{ count }} unread){% endif %}</span>
+                {% if count %}<span class="pulse-count-badge" aria-hidden="true">{{ count }}</span>{% endif %}
+            </button>
+            <div class="dropdown-menu dropdown-menu-end pulse-notifications-panel" aria-labelledby="{{ id|e }}-button">
+                <div class="pulse-panel-header">
+                    <h2 class="pulse-panel-title">{{ particle.title|default('Notifications') }}</h2>
+                </div>
+                <div class="pulse-notifications-list" data-pulse-notifications-list>
+                    {% if items|length %}
+                        <ul class="list-unstyled m-0">
+                            {% for item in items %}
+                                <li class="pulse-notification{{ item.unread|default(1) ? ' is-unread' }}">
+                                    {{ pulse.avatar(item.avatar|default(''), item.name|default(''), 'sm', '', true) }}
+                                    <div class="pulse-notification-text">
+                                        {% if item.link %}<a href="{{ item.link|e }}">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}
+                                        {% if item.time %}<span class="pulse-notification-time">{{ item.time }}</span>{% endif %}
+                                        {% if item.unread|default(1) %}<span class="visually-hidden"> (unread)</span>{% endif %}
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        {{ pulse.empty('fa-regular fa-bell', '', particle.empty|default("You're all caught up."), '', '', 'h3') }}
+                    {% endif %}
+                </div>
+                {% if particle.morelink %}
+                    <div class="pulse-panel-footer"><a href="{{ particle.morelink|e }}">{{ particle.morelabel|default('View all') }}</a></div>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+# Pulse Particle Styles section for the theme particle "mediacarousel" (themes/pulse/common/particles/mediacarousel.yaml).
+# Hand-made: the particle belongs to this theme, so the section is defined here rather than in the
+# engine. Empty values follow the theme Styles and the dark or light mode (docs/themes/pulse/particles.md).
+name: 'Media Carousel'
+description: Shared visual defaults for Media Carousel particles in this outline
+type: particle
+
+form:
+  fields:
+    gap: { type: input.text, label: Gap, default: '', description: 'Empty follows the theme Styles (and the dark or light mode).' }
+    radius: { type: input.text, label: 'Thumbnail Radius', default: '', description: 'Empty follows the theme Styles (and the dark or light mode).' }
+    cardbackground: { type: input.colorpicker, label: 'Card Background', default: '', description: 'Empty follows the theme Styles (and the dark or light mode).' }
+    titlecolor: { type: input.colorpicker, label: 'Title Colour', default: '', description: 'Empty follows the theme Styles (and the dark or light mode).' }
+    metacolor: { type: input.colorpicker, label: 'Metadata Colour', default: '', description: 'Empty follows the theme Styles (and the dark or light mode).' }

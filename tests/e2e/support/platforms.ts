@@ -6,6 +6,8 @@ import type { Page } from '@playwright/test';
  */
 export const ADMIN_USER = 'e2eadmin';
 export const ADMIN_PASSWORD = 'Genesis-E2E-Test-2026';
+/** The theme installed on the sites (GENESIS_E2E_THEME, as scripts/run.mjs and the provisioning). */
+export const E2E_THEME = process.env.GENESIS_E2E_THEME ?? 'argon';
 
 export type PlatformName = 'joomla' | 'wordpress' | 'grav' | 'grav2' | 'phpbb';
 
@@ -114,10 +116,10 @@ export const platforms: Record<PlatformName, Platform> = {
       { name: 'home', path: '/', expectText: 'Genesis Test Article One' },
       { name: 'article', path: '/index.php/article-two', expectText: 'Second article' },
     ],
-    themeId: 'tpl_argon',
+    themeId: `tpl_${E2E_THEME}`,
     hasContentNav: false,
-    // The outline of the default style "Argon - Default": outline titles leave out the theme name. A
-    // RegExp: a string would also match the base outline's "(id default)" and copies made by other tests.
+    // The outline of the theme's default style ("<Theme> - Default"): outline titles leave out the theme
+    // name. A RegExp: a string would also match the base outline's "(id default)" and copies made by other tests.
     frontendOutlineTitle: /^\s*Default\b(?! Copy)/,
   },
   wordpress: {

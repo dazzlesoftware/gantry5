@@ -1,0 +1,32 @@
+name: Sidebar Toggle
+description: Shows or hides the left navigation sidebar. On desktop it switches the sidebar between expanded and icon-only; below the desktop breakpoint it opens the sidebar as an offcanvas panel.
+type: particle
+category: pulse
+icon: fa-bars
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    label:
+      type: input.text
+      label: Accessible Label
+      description: Name of the button for screen readers.
+      default: 'Main navigation'
+
+    target:
+      type: input.text
+      label: Sidebar Section ID
+      description: Id of the section used as the sidebar (the navsidebar section renders as g-navsidebar).
+      default: g-navsidebar
+
+    class:
+      type: input.selectize
+      label: CSS Classes

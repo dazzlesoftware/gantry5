@@ -1,0 +1,61 @@
+// Accents (shared by both appearances)
+$accent-primary:                #6d4aff !default;
+$accent-primary-text:           #ffffff !default;
+$accent-secondary:              #00a3a3 !default;
+$accent-secondary-text:         #04181c !default;
+$accent-live:                   #e0234e !default;
+$accent-live-text:              #ffffff !default;
+
+// Dark appearance
+$dark-page-background:                  #0f1014 !default;
+$dark-header-background:                #15161c !default;
+$dark-sidebar-background:               #15161c !default;
+$dark-surface-background:               #1b1c23 !default;
+$dark-card-background:                  #20212a !default;
+$dark-hover-background:                 #2a2b36 !default;
+$dark-input-background:                 #121318 !default;
+$dark-text-color:                       #eef0f6 !default;
+$dark-muted-color:                      #a6abbb !default;
+$dark-border-color:                     #2e303c !default;
+$dark-link-color:                       #b3a2ff !default;
+$dark-link-hover-color:                 #d6ccff !default;
+$dark-nav-active-background:            #2c2552 !default;
+$dark-nav-active-color:                 #ffffff !default;
+$dark-overlay-color:                    rgba(8, 8, 12, 0.72) !default;
+$dark-shadow-color:                     rgba(0, 0, 0, 0.45) !default;
+
+// Light appearance
+$light-page-background:                 #f5f6fa !default;
+$light-header-background:               #ffffff !default;
+$light-sidebar-background:              #ffffff !default;
+$light-surface-background:              #ffffff !default;
+$light-card-background:                 #ffffff !default;
+$light-hover-background:                #eceef5 !default;
+$light-input-background:                #ffffff !default;
+$light-text-color:                      #15161c !default;
+$light-muted-color:                     #575c6b !default;
+$light-border-color:                    #dfe2ea !default;
+$light-link-color:                      #5232e0 !default;
+$light-link-hover-color:                #2d1a8f !default;
+$light-nav-active-background:           #ebe6ff !default;
+$light-nav-active-color:                #2d1a8f !default;
+$light-overlay-color:                   rgba(15, 16, 20, 0.5) !default;
+$light-shadow-color:                    rgba(20, 22, 35, 0.12) !default;
+
+// System messages and alerts (Genesis Core alerts)
+$warning-color:                 #b7791f;
+$error-color:                   #d6334c;
+$info-color:                    #2f7fd1;
+$success-color:                 #1f9d63;
+
+// Variables some Genesis Core and Joomla engine partials read
+$base-background:               $light-page-background !default;
+$base-text-color:               $light-text-color !default;
+$base-border-color:             $light-border-color !default;
+$rule-color:                    $light-border-color;
+$accent-color-1:                $accent-primary;
+$accent-color-2:                $accent-secondary;
+$link-regular:                  $light-link-color;
+$link-hover:                    $light-link-hover-color;
+$border-color-hover:            $accent-primary;
+$border-color-focus:            $accent-primary;

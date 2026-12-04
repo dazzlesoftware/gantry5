@@ -29,8 +29,10 @@ const instances = { ready, query, queryAll, delegate };
 // compatibility with existing themes and third-party integrations.
 window.Genesis = instances;
 // One local Bootstrap runtime is shared by every engine and particle. Keep
-// the conventional global for Bootstrap's programmatic component API.
-window.bootstrap = bootstrap;
+// the conventional global for Bootstrap's programmatic component API. A plain,
+// extensible object (not the read-only module namespace): CMS scripts such as
+// Joomla's own Bootstrap modules add their components to window.bootstrap.
+window.bootstrap = Object.assign(window.bootstrap || {}, bootstrap);
 
 ready(() => {
     try {

@@ -1,0 +1,13 @@
+# Pulse Particle Styles section for the theme particle "categorycards" (themes/pulse/common/particles/categorycards.yaml).
+# Hand-made: the particle belongs to this theme, so the section is defined here rather than in the
+# engine. Empty values follow the theme Styles and the dark or light mode (docs/themes/pulse/particles.md).
+name: 'Category Cards'
+description: Shared visual defaults for Category Cards particles in this outline
+type: particle
+
+form:
+  fields:
+    gap: { type: input.text, label: Gap, default: '', description: 'Empty follows the theme Styles (and the dark or light mode).' }
+    radius: { type: input.text, label: 'Image Radius', default: '', description: 'Empty follows the theme Styles (and the dark or light mode).' }
+    titlecolor: { type: input.colorpicker, label: 'Title Colour', default: '', description: 'Empty follows the theme Styles (and the dark or light mode).' }
+    metacolor: { type: input.colorpicker, label: 'Metadata Colour', default: '', description: 'Empty follows the theme Styles (and the dark or light mode).' }

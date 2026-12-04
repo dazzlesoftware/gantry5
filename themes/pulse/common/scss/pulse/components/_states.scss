@@ -1,0 +1,107 @@
+// Empty states and loading skeletons.
+
+.pulse-empty-wrap {
+    min-width: 0;
+}
+
+.pulse-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: 2.5rem 1rem;
+    text-align: center;
+
+    .btn {
+        margin-top: 0.5rem;
+    }
+}
+
+.pulse-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 0.25rem;
+    border-radius: 50%;
+    background: var(--pulse-hover-bg);
+    color: var(--pulse-muted);
+    font-size: 1.5rem;
+}
+
+.pulse-empty-title {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.pulse-empty-text {
+    margin: 0;
+    color: var(--pulse-muted);
+}
+
+.pulse-empty-panel .pulse-empty {
+    max-width: none;
+    border: 1px dashed var(--pulse-border);
+    border-radius: var(--pulse-radius);
+    background: var(--pulse-surface-bg);
+}
+
+.pulse-empty-compact .pulse-empty {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 1rem;
+    max-width: none;
+
+    .pulse-empty-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1rem;
+        margin: 0;
+    }
+}
+
+.pulse-skeleton {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: var(--pulse-skeleton);
+    border-radius: var(--pulse-radius-sm);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(90deg, transparent, var(--pulse-skeleton-hi), transparent);
+        animation: pulse-shimmer 1.4s ease-in-out infinite;
+    }
+
+    &.pulse-thumb {
+        border-radius: var(--pulse-radius-media);
+    }
+
+    &.pulse-avatar {
+        border-radius: 50%;
+    }
+}
+
+.pulse-skeleton-text {
+    height: 0.875rem;
+    max-width: 100%;
+}
+
+.pulse-skeleton-sm {
+    height: 0.6875rem;
+}
+
+@keyframes pulse-shimmer {
+    100% { transform: translateX(100%); }
+}
+
+[aria-busy="true"] {
+    cursor: progress;
+}

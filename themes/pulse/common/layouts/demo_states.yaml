@@ -1,0 +1,222 @@
+version: 3
+preset:
+  image: 'genesis-admin://images/layouts/default.png'
+  name: demo_states
+  timestamp: 1767225600
+layout:
+  /header/:
+    -
+      - 'sidebartoggle-1001 1'
+      - 'logo-1002 2'
+      - 'searchbar-1003 4'
+      - 'actionbuttons-1004 1'
+      - 'notifications-1005 1'
+      - 'appearance-1006 1'
+      - 'accountmenu-1007 2'
+  /container-main/:
+    -
+      -
+        'navsidebar 2':
+          -
+            - sidebarnav-3001
+          -
+            - sidebarnav-3002
+          -
+            - position-position-3003
+      -
+        'mainbar 10':
+          -
+            - sectionheader-7501
+          -
+            - mediagrid-7502
+          -
+            - mediacarousel-7503
+          -
+            - emptystate-7504
+          -
+            - mediagrid-7505
+          -
+            - system-messages-2002
+          -
+            - system-content-2003
+  /footer/:
+    -
+      - footerlinks-4001
+  /overlay/:
+    -
+      - position-position-5001
+structure:
+  header:
+    type: section
+    subtype: header
+    attributes:
+      boxed: '3'
+      class: pulse-header
+  navsidebar:
+    type: section
+    subtype: aside
+    attributes:
+      class: pulse-sidebar
+      variations: ''
+    block:
+      class: pulse-col-navsidebar
+  mainbar:
+    type: section
+    subtype: main
+    attributes:
+      class: pulse-main
+    block:
+      class: pulse-col-main
+  container-main:
+    attributes:
+      boxed: '3'
+      class: pulse-shell
+  footer:
+    type: section
+    subtype: footer
+    attributes:
+      boxed: '3'
+      class: pulse-footer
+  overlay:
+    type: section
+    attributes:
+      boxed: '3'
+      class: pulse-overlay-region
+content:
+  sidebartoggle-1001:
+    title: 'Sidebar Toggle'
+  logo-1002:
+    title: Logo
+    block:
+      class: pulse-block-logo
+  searchbar-1003:
+    title: 'Search Bar'
+    block:
+      variations: pulse-grow
+  actionbuttons-1004:
+    title: 'Action Buttons'
+    block:
+      variations: pulse-push-end
+    attributes:
+      items:
+        -
+          text: Create
+          link: '#'
+          icon: 'fa-solid fa-plus'
+          style: secondary
+          icononly: '0'
+          hidemobile: '1'
+          visibility: registered
+          target: _self
+  notifications-1005:
+    title: Notifications
+  appearance-1006:
+    title: 'Appearance Switcher'
+  accountmenu-1007:
+    title: 'Account Menu'
+  sidebarnav-3001:
+    title: 'Main Navigation'
+    attributes:
+      source: menu
+      menu: ''
+      label: Main
+      defaulticon: 'fa-solid fa-circle'
+  sidebarnav-3002:
+    title: Explore
+    attributes:
+      source: manual
+      title: Explore
+      separator: '1'
+      items:
+        -
+          text: Trending
+          link: '#'
+          icon: 'fa-solid fa-fire'
+        -
+          text: 'Live now'
+          link: '#'
+          icon: 'fa-solid fa-tower-broadcast'
+        -
+          text: Music
+          link: '#'
+          icon: 'fa-solid fa-music'
+        -
+          text: Gaming
+          link: '#'
+          icon: 'fa-solid fa-gamepad'
+  position-position-3003:
+    title: 'Sidebar Modules'
+    attributes:
+      key: navsidebar
+  position-position-2001:
+    title: 'Content Header'
+    attributes:
+      key: content-header
+  position-position-2004:
+    title: 'Content Footer'
+    attributes:
+      key: content-footer
+  footerlinks-4001:
+    title: 'Footer Links'
+    attributes:
+      items:
+        -
+          text: About
+          link: '#'
+          target: _self
+        -
+          text: Terms
+          link: '#'
+          target: _self
+        -
+          text: Privacy
+          link: '#'
+          target: _self
+        -
+          text: Help
+          link: '#'
+          target: _self
+      note: '© {year}'
+  position-position-5001:
+    title: 'Overlay (modals)'
+    attributes:
+      key: overlay
+  sectionheader-7501:
+    title: States
+    attributes:
+      title: 'Empty and loading states'
+      heading: h1
+      size: large
+  mediagrid-7502:
+    title: 'Loading grid'
+    attributes:
+      title: 'Loading grid'
+      state: loading
+      skeletons: 8
+      maxcolumns: 4
+  mediacarousel-7503:
+    title: 'Loading carousel'
+    attributes:
+      title: 'Loading carousel'
+      state: loading
+      skeletons: 6
+      ratio: 9x16
+      layout: overlay
+      minwidth: 11rem
+  emptystate-7504:
+    title: 'Empty state'
+    attributes:
+      variant: panel
+      icon: 'fa-solid fa-magnifying-glass'
+      title: 'No results for “aurora timelapse”'
+      text: 'Check the spelling or try a broader search.'
+      buttontext: 'Clear search'
+      buttonlink: '#'
+  mediagrid-7505:
+    title: 'Empty grid'
+    attributes:
+      title: 'Your playlists'
+      state: empty
+      emptyicon: 'fa-solid fa-list'
+      emptytitle: 'No playlists yet'
+      emptytext: 'Playlists you create will appear here.'

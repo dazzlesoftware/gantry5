@@ -1,0 +1,24 @@
+name: Content Area
+description: The main content area (mainbar section).
+type: section
+
+form:
+  fields:
+
+    max-width:
+      type: input.text
+      label: Maximum Content Width
+      description: Wider screens centre the content. Use 100% for no limit.
+      default: "120rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px|%)'
+    narrow-width:
+      type: input.text
+      label: Narrow / Centred Width
+      description: Width of centred and narrow layouts (articles, forms, authentication).
+      default: "48rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px|%)'
+    gutter:
+      type: input.text
+      label: Content Gutter
+      default: "1.5rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'

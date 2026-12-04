@@ -1,0 +1,44 @@
+name: Shape and Spacing
+description: Border radius, shadows and the spacing scale shared by every component.
+type: core
+
+form:
+  fields:
+
+    radius:
+      type: input.text
+      label: Border Radius
+      description: Cards, panels, dropdowns and form fields.
+      default: "0.75rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    radius-small:
+      type: input.text
+      label: Small Border Radius
+      description: Badges, chips and thumbnails inside lists.
+      default: "0.375rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    radius-media:
+      type: input.text
+      label: Media Border Radius
+      description: Thumbnails of media cards.
+      default: "0.75rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    shadow:
+      type: select.select
+      label: Shadows
+      default: soft
+      options:
+        none: None
+        soft: Soft
+        strong: Strong
+    spacing:
+      type: input.text
+      label: Spacing Unit
+      description: Base unit of gaps and paddings (grids, panels, sections).
+      default: "1rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'
+    grid-gap:
+      type: input.text
+      label: Media Grid Gap
+      default: "1.25rem"
+      pattern: '\d+(\.\d+){0,1}(rem|em|px)'

@@ -1,0 +1,175 @@
+// Page base: body, typography, links, focus, selection, skip link.
+
+html {
+    scroll-padding-top: calc(var(--pulse-header-offset) + 0.5rem);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--pulse-font-body);
+    font-size: var(--pulse-font-size);
+    line-height: var(--pulse-line-height);
+    color: var(--pulse-text);
+    background: var(--pulse-page-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+#g-page-surround {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--pulse-page-bg);
+    // Never clip: fixed offcanvas panels and sticky elements must keep working.
+    overflow: visible;
+}
+
+// Genesis Core particle wrapper (the zero-gutter contract).
+.genesis-content {
+    margin: $content-margin;
+    padding: $content-padding;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--pulse-font-title);
+    font-weight: var(--pulse-heading-weight);
+    line-height: 1.25;
+    color: var(--pulse-text);
+    margin: 0 0 0.5em;
+    letter-spacing: -0.01em;
+}
+
+h1, .h1 { font-size: var(--pulse-h1); }
+h2, .h2 { font-size: var(--pulse-h2); }
+h3, .h3 { font-size: var(--pulse-h3); }
+h4, .h4 { font-size: var(--pulse-h4); }
+h5, .h5 { font-size: var(--pulse-h5); }
+h6, .h6 { font-size: var(--pulse-h6); }
+
+p {
+    margin: 0 0 1rem;
+}
+
+small, .small {
+    font-size: var(--pulse-small);
+}
+
+.text-muted,
+.text-body-secondary {
+    color: var(--pulse-muted) !important;
+}
+
+a {
+    color: var(--pulse-link);
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.18em;
+    transition: color var(--pulse-transition);
+
+    &:hover {
+        color: var(--pulse-link-hover);
+    }
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--pulse-border);
+    opacity: 1;
+}
+
+code, kbd, pre, samp {
+    font-family: var(--pulse-font-mono);
+}
+
+pre {
+    background: var(--pulse-surface-bg);
+    border: 1px solid var(--pulse-border);
+    border-radius: var(--pulse-radius-sm);
+    padding: 1rem;
+}
+
+kbd {
+    background: var(--pulse-hover-bg);
+    color: var(--pulse-text);
+    border: 1px solid var(--pulse-border);
+    border-radius: 0.3rem;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.75rem;
+}
+
+blockquote {
+    border-left: 3px solid var(--pulse-accent);
+    padding: 0.25rem 0 0.25rem 1rem;
+    margin: 0 0 1rem;
+    color: var(--pulse-muted);
+}
+
+img, svg, video {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+::selection {
+    color: var(--pulse-on-accent);
+    background: var(--pulse-accent);
+}
+
+// Visible focus indicator (WCAG 2.4.7 / 2.4.11): drawn for keyboard focus only.
+:focus-visible {
+    outline: 2px solid var(--pulse-focus);
+    outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+    outline: 0;
+}
+
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible,
+.nav-link:focus-visible,
+.page-link:focus-visible,
+.dropdown-item:focus-visible {
+    outline: 2px solid var(--pulse-focus);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.pulse-skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2000;
+
+    &:focus,
+    &:focus-visible {
+        padding: 0.625rem 1rem;
+        background: var(--pulse-accent);
+        color: var(--pulse-on-accent);
+        border-radius: var(--pulse-radius-sm);
+        font-weight: 600;
+        text-decoration: none;
+    }
+}
+
+.pulse-hide-mobile {
+    @include media-breakpoint-down(sm) {
+        display: none !important;
+    }
+}
+
+// Thin, theme-coloured scrollbars where the browser supports them.
+.pulse-sidebar,
+.pulse-carousel-track,
+.dropdown-menu,
+.table-responsive {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pulse-border) transparent;
+}

@@ -1,0 +1,113 @@
+// The left navigation sidebar (navsidebar section) and the right sidebar (sidebar section).
+
+.pulse-sidebar {
+    background: var(--pulse-sidebar-bg);
+    color: var(--pulse-text);
+
+    > .row {
+        margin: 0;
+    }
+
+    .genesis-content {
+        padding: 0 0.25rem;
+    }
+
+    .pulse-sidebar-close {
+        display: none;
+        justify-content: flex-end;
+        padding: 0.25rem 0.25rem 0.5rem;
+    }
+}
+
+// Offcanvas panel: below the desktop breakpoint, and at every width for overlay sidebars.
+@include media-breakpoint-down(lg) {
+    .pulse-sidebar {
+        @include pulse-offcanvas-panel();
+    }
+}
+
+.pulse-sidebar-overlay {
+    @include pulse-offcanvas-panel();
+}
+
+@include media-breakpoint-up(lg) {
+    .pulse-sidebar:not(.pulse-sidebar-overlay) {
+        position: sticky;
+        top: var(--pulse-header-offset);
+        height: calc(100vh - var(--pulse-header-offset));
+        height: calc(100dvh - var(--pulse-header-offset));
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        padding: 0.75rem 0.5rem 1.5rem;
+        @if $sidebar-border == 1 {
+            border-right: 1px solid var(--pulse-border);
+        }
+
+        // Keep the scrollbar out of the way until it is needed.
+        scrollbar-gutter: stable;
+    }
+
+    // Icon-only (collapsed) rail.
+    :root[data-pulse-sidebar="collapsed"] .pulse-sidebar:not(.pulse-sidebar-overlay) {
+        padding-left: 0.375rem;
+        padding-right: 0.375rem;
+        scrollbar-width: none;
+
+        // Other particles and modules of the sidebar need room: hidden in the rail.
+        .g-particle:not(:has(.pulse-sidebarnav)),
+        .moduletable,
+        .pulse-nav-heading,
+        .pulse-nav-subheading,
+        .pulse-nav-toggle,
+        .pulse-nav-sub,
+        .pulse-nav-badge,
+        .pulse-nav-more,
+        .pulse-nav.collapse {
+            display: none !important;
+        }
+
+        .pulse-sidebarnav.has-separator {
+            margin-top: 0.25rem;
+            padding-top: 0.25rem;
+        }
+
+        .pulse-nav-label {
+            @include pulse-visually-hidden();
+        }
+
+        .pulse-nav-link {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .pulse-nav-item.has-children > .pulse-nav-link {
+            padding-right: 0;
+        }
+    }
+}
+
+// Right sidebar.
+.pulse-rightbar {
+    padding: 0 var(--pulse-gutter) var(--pulse-gutter);
+
+    > .row {
+        margin: 0;
+    }
+
+    > .row + .row {
+        margin-top: 1rem;
+    }
+
+    @include media-breakpoint-up(xl) {
+        padding: var(--pulse-gutter) var(--pulse-gutter) var(--pulse-gutter) 0;
+    }
+
+    .moduletable {
+        background: var(--pulse-surface-bg);
+        border: 1px solid var(--pulse-border);
+        border-radius: var(--pulse-radius);
+        padding: 1rem;
+    }
+}

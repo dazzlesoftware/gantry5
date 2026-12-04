@@ -1,0 +1,19 @@
+name: Font Families
+description: Font families. The defaults are system fonts, so no web font is downloaded.
+type: core
+
+form:
+  fields:
+
+    family-default:
+      type: input.fonts
+      label: Body Font
+      default: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+    family-title:
+      type: input.fonts
+      label: Heading Font
+      default: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+    family-mono:
+      type: input.fonts
+      label: Monospace Font
+      default: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'

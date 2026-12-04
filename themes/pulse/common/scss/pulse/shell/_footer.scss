@@ -1,0 +1,48 @@
+// The application footer (footer section).
+
+.pulse-footer {
+    padding: 1.25rem var(--pulse-gutter) 1.5rem;
+    color: var(--pulse-muted);
+    font-size: var(--pulse-small);
+    @if $footer-background == surface {
+        background: var(--pulse-surface-bg);
+    } @else if $footer-background == sidebar {
+        background: var(--pulse-sidebar-bg);
+    } @else {
+        background: var(--pulse-page-bg);
+    }
+    @if $footer-border == 1 {
+        border-top: 1px solid var(--pulse-border);
+    }
+
+    > .row {
+        margin: 0 auto;
+        max-width: var(--pulse-content-max);
+        align-items: center;
+    }
+
+    a {
+        color: var(--pulse-muted);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--pulse-text);
+            text-decoration: underline;
+        }
+    }
+}
+
+// Desktop with a left sidebar: the footer lines up with the content.
+@include media-breakpoint-up(lg) {
+    #g-page-surround:has(.pulse-sidebar:not(.pulse-sidebar-overlay)) .pulse-footer {
+        padding-left: calc(var(--pulse-sidebar-w) + var(--pulse-gutter));
+    }
+
+    :root[data-pulse-sidebar="collapsed"] #g-page-surround:has(.pulse-sidebar:not(.pulse-sidebar-overlay)) .pulse-footer {
+        padding-left: calc(var(--pulse-sidebar-collapsed-w) + var(--pulse-gutter));
+    }
+}
+
+.pulse-overlay-region:empty {
+    display: none;
+}

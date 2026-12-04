@@ -1,0 +1,80 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+{% import '@particles/pulse/macros.html.twig' as pulse %}
+
+{% block particle %}
+    {#- Items: manual, or from the content source mapped to the media card properties. Resolved here, not in
+        an include: variables set in an included template do not reach the including one. -#}
+    {% set items = [] %}
+    {% for item in genesis.content.items(particle.content|default({}), particle.items|default([]), {
+        title: 'title', link: 'url', image: 'image.src', alt: 'image.alt', text: 'text',
+        channel: 'author.name', meta: 'category.title', date: 'date', views: 'meta.hits'
+    }) %}
+        {% if item.content_item is defined and item.content_item %}
+            {% set item = item|merge({views: item.views ? item.views|number_format ~ ' views' : '', channellink: item.content_item.author.url ?? ''}) %}
+        {% endif %}
+        {% set items = items|merge([item]) %}
+    {% endfor %}
+    {% if items|length %}
+        {% set item = items|first %}
+        {% set next = particle.upnext|default(3) + 0 > 0 ? items|slice(1, particle.upnext|default(3) + 0) : [] %}
+        {% set tag = particle.heading|default('h2') == 'h1' ? 'h1' : 'h2' %}
+        <section class="pulse-featured{{ next|length ? ' has-upnext' }} {{ particle.class|e }}" aria-labelledby="{{ id|e }}-title">
+            <div class="pulse-featured-main">
+                <div class="pulse-featured-media">
+                    {% if item.video|default('') and particle.player|default(1) %}
+                        {# Muted, with the browser's controls (pause, full screen); autoplay is decided by pulse.js. #}
+                        <div class="pulse-thumb pulse-player ratio ratio-{{ particle.ratio|default('16x9')|e }}">
+                            <video class="pulse-player-video" controls muted loop playsinline preload="metadata"
+                                   {%- if item.image %} poster="{{ url(item.image)|e }}"{% endif %}
+                                   {%- if particle.autoplay|default(0) %} data-pulse-autoplay{% endif %}
+                                   aria-label="{{ ('Video: ' ~ item.title|default(''))|striptags }}">
+                                <source src="{{ url(item.video)|e }}" type="video/mp4">
+                            </video>
+                            {% if item.status|default('') %}<span class="pulse-thumb-overlays"><span class="pulse-thumb-tl">{{ pulse.status(item.status, item.statuslabel ?? '') }}</span></span>{% endif %}
+                        </div>
+                    {% else %}
+                        {% if item.link %}<a href="{{ item.link|e }}" tabindex="-1" aria-hidden="true">{% endif %}
+                        {{ pulse.thumbnail(item, particle.ratio|default('16x9'), true, '(min-width: 62rem) 60vw, 100vw') }}
+                        {% if item.link %}</a>{% endif %}
+                    {% endif %}
+                </div>
+                <div class="pulse-featured-body">
+                    {% if particle.eyebrow %}<p class="pulse-eyebrow">{{ particle.eyebrow }}</p>{% endif %}
+                    <{{ tag }} class="pulse-featured-title" id="{{ id|e }}-title">{{ pulse.title(item) }}</{{ tag }}>
+                    {% if item.channel|default('') %}
+                        <div class="pulse-featured-creator">
+                            {{ pulse.avatar(item.avatar|default(''), item.channel, 'md', item.status|default('') == 'live' ? 'live' : '', true) }}
+                            <div>
+                                <p class="pulse-featured-channel">{% if item.channellink|default('') %}<a href="{{ item.channellink|e }}">{{ item.channel }}</a>{% else %}{{ item.channel }}{% endif %}{% if item.verified|default(false) %} <i class="fa-solid fa-circle-check pulse-verified" aria-hidden="true"></i><span class="visually-hidden"> (verified)</span>{% endif %}</p>
+                                <p class="pulse-featured-meta">{{ [item.views|default(''), item.meta|default('')]|filter(v => v)|join(' · ') }}</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                    {% if item.text|default('') %}<p class="pulse-featured-text">{{ pulse.text(item, 220) }}</p>{% endif %}
+                    <div class="pulse-featured-actions">
+                        {% if item.link and particle.primarytext %}
+                            <a class="btn btn-primary" href="{{ item.link|e }}">{% if particle.primaryicon %}<i class="{{ particle.primaryicon|e }}" aria-hidden="true"></i> {% endif %}{{ particle.primarytext }}<span class="visually-hidden">: {{ item.title|striptags }}</span></a>
+                        {% endif %}
+                        {% if particle.secondarytext and particle.secondarylink %}
+                            <a class="btn btn-secondary" href="{{ particle.secondarylink|e }}">{{ particle.secondarytext }}</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% if next|length %}
+                <div class="pulse-featured-upnext">
+                    <h3 class="pulse-upnext-title">{{ particle.upnexttitle|default('Up next') }}</h3>
+                    <div class="pulse-stack">
+                        {% for n in next %}
+                            {{ pulse.card(n, {layout: 'horizontal', ratio: '16x9', heading: 'h4', show_avatar: 0, show_channel: 1, show_meta: 1}, loop.index, id ~ '-next') }}
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-theme://js/pulse.js'), 20, 'footer') %}
+{% endblock %}
