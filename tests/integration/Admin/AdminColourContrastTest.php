@@ -353,13 +353,14 @@ final class AdminColourContrastTest extends TestCase
     }
 
     /**
-     * Grav's text and background tokens used together, in the dark mode (Grav 2 with Admin2's dark appearance).
+     * Grav's text and background tokens used together, in the light mode (Grav 1.7, Grav 2 light) and the dark
+     * mode (Grav 2 with Admin2's dark appearance).
      *
      * @return iterable<string, array{string, string, 2?: float}>
      */
     public static function gravDarkTokenPairs(): iterable
     {
-        foreach (['grav-link', 'grav-link-hover', 'grav-header-text', 'brand-text'] as $text) {
+        foreach (['grav-text', 'grav-link', 'grav-link-hover', 'grav-header-text', 'brand-text'] as $text) {
             foreach (['surface', 'main-bg', 'grav-footer-bg', 'grav-page-bg'] as $surface) {
                 yield "{$text} on {$surface}" => [$text, $surface];
             }
@@ -380,6 +381,20 @@ final class AdminColourContrastTest extends TestCase
     public function testGravDarkModeTokenContrast(string $foreground, string $background, float $minimum = 4.5): void
     {
         self::$mode = 'dark';
+        $css = self::css(self::COMMON) . self::css(self::GRAV);
+        $ratio = self::contrast(self::token($css, $foreground), self::token($css, $background));
+        self::assertGreaterThanOrEqual($minimum, $ratio, "{$foreground} on {$background}");
+    }
+
+    /**
+     * Regression: Genesis text on Grav 1.7 inherited the Admin's #6f7b8a (4.3:1), the "simple" buttons were #a2a2a2
+     * on #eee (2.2:1).
+     *
+     * @dataProvider gravDarkTokenPairs
+     */
+    public function testGravLightModeTokenContrast(string $foreground, string $background, float $minimum = 4.5): void
+    {
+        self::$mode = 'light';
         $css = self::css(self::COMMON) . self::css(self::GRAV);
         $ratio = self::contrast(self::token($css, $foreground), self::token($css, $background));
         self::assertGreaterThanOrEqual($minimum, $ratio, "{$foreground} on {$background}");

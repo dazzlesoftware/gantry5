@@ -2,14 +2,15 @@
 [data-bs-theme=light] {
   --g-admin-grav-link: #0070a1;
   --g-admin-grav-link-hover: #003b54;
-  --g-admin-brand-text: #2D75B2;
+  --g-admin-brand-text: rgb(39.8542600897, 103.6210762332, 157.6457399103);
+  --g-admin-grav-text: #626d7b;
   --g-admin-grav-header-text: #3d424e;
   --g-admin-grav-footer-bg: #f0f0f0;
   --g-admin-grav-page-bg: #f7f7f7;
   --g-admin-grav-page-border: #e5e7eb;
   --g-admin-grav-button-simple-bg: #eee;
   --g-admin-grav-button-simple-hover: rgb(222.7, 222.7, 222.7);
-  --g-admin-grav-button-simple-text: #a2a2a2;
+  --g-admin-grav-button-simple-text: #5e5e5e;
   --g-admin-grav-button-light-bg: #f6f6f6;
   --g-admin-grav-button-light-hover: rgb(230.7, 230.7, 230.7);
   --g-admin-grav-button-light-text: #111;
@@ -34,6 +35,7 @@
   --g-admin-grav-link: #6cbfe6;
   --g-admin-grav-link-hover: #a4d8f0;
   --g-admin-brand-text: #8cc0ec;
+  --g-admin-grav-text: #e2e8ee;
   --g-admin-grav-header-text: #e2e8ee;
   --g-admin-grav-footer-bg: #12171d;
   --g-admin-grav-page-bg: #11161c;
@@ -400,6 +402,9 @@ body #admin-main .admin-block {
   color: var(--g-admin-brand-text);
 }
 
+[data-genesis-container] {
+  color: var(--g-admin-grav-text);
+}
 [data-genesis-container] h1, [data-genesis-container] h2, [data-genesis-container] h3, [data-genesis-container] h4, [data-genesis-container] h5, [data-genesis-container] h6 {
   font-size: inherit;
   line-height: inherit;

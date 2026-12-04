@@ -1,4 +1,7 @@
 [data-genesis-container] {
+	// Grav 1.7's admin text colour (#6f7b8a) is under 4.5:1 on the Genesis pages.
+	color: var(--g-admin-grav-text);
+
 	h1, h2, h3, h4, h5, h6 {
 		font-size: inherit;
 		line-height: inherit;

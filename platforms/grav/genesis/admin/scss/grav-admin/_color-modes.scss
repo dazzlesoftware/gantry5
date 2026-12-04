@@ -15,7 +15,10 @@ $grav-color-tokens: (
     'grav-link':                ($grav-link-color, #6cbfe6),
     'grav-link-hover':          ($grav-link-hover, #a4d8f0),
     // The accent as text: the theme title.
-    'brand-text':               ($core-accent, #8cc0ec),
+    'brand-text':               (darken($core-accent, 5%), #8cc0ec), // 4.5:1 or more on the main background too
+    // Text of the Genesis pages: Grav's admin text colour (#6f7b8a, 4.3:1 on white, 3.8:1 on the main background)
+    // darkened to 4.6:1 on the main background (#f0f0f0), same hue.
+    'grav-text':                (#626d7b, #e2e8ee),
     // Text of the Genesis header and the page titles (Grav's admin text colour, darkened for WCAG AA).
     'grav-header-text':         (#3d424e, #e2e8ee),
     // Footer of the Grav admin themes (ga-theme-17x).
@@ -26,7 +29,7 @@ $grav-color-tokens: (
     // Light buttons: "simple" (collection add / edit all), add-on buttons of input groups, disabled buttons.
     'grav-button-simple-bg':    (#eee, #28323c),
     'grav-button-simple-hover': (darken(#eee, 6%), #323e4a),
-    'grav-button-simple-text':  (#a2a2a2, #b9c5cf),
+    'grav-button-simple-text':  (#5e5e5e, #b9c5cf), // #a2a2a2 was 2.2:1; 4.9:1 on the hover background
     'grav-button-light-bg':     (#f6f6f6, #28323c),
     'grav-button-light-hover':  (darken(#f6f6f6, 6%), #323e4a),
     'grav-button-light-text':   ($core-text, #e2e8ee),
