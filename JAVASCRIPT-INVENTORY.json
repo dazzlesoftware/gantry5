@@ -9744,9 +9744,9 @@
         "tests/e2e/README.md",
         "tests/e2e/package.json"
       ],
-      "bytes": 10190,
-      "lines": 194,
-      "sha256": "b4c06842151461af571b53de31105e937ed4e7994d35e1ebc146f9cc87cd4845",
+      "bytes": 11236,
+      "lines": 209,
+      "sha256": "a27998c46bbe81fddb6f67a0a667f71ef5d875a765f6f01dbbbda5911aa755ae",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -13457,17 +13457,18 @@
       "owner": "phpBB platform integration",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 5,
+      "activeReferenceCount": 6,
       "consumers": [
         "platforms/phpbb/genesis/language/en/genesis_frontend.php",
+        "tests/php83/PhpbbArgonStyleMarkupTest.php",
         "themes/argon/phpbb/template/navbar_header.html",
         "themes/argon/phpbb/template/overall_footer.html",
         "themes/argon/phpbb/template/overall_header.html",
         "themes/argon/phpbb/template/simple_footer.html"
       ],
-      "bytes": 24973,
-      "lines": 979,
-      "sha256": "965f0017c498652e4ec689a01ab005caf9001b3ed3ece3cbe2bbff491121b5d0",
+      "bytes": 26696,
+      "lines": 1019,
+      "sha256": "1037c60f41b098933704f25f8f4288fd89cb170caeff82a0d93aae978dd8c3f0",
       "signals": {
         "commonjs": false,
         "esModule": false,
