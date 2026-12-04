@@ -116,7 +116,10 @@
     }
 
     .dropdown-menu.g-dropdown {
-        @extend .dropdown-menu;
+        // The element has Bootstrap's .dropdown-menu class itself. An @extend .dropdown-menu here copied
+        // ".g-main-nav .dropdown-menu.g-dropdown" (0,3,0) into every Bootstrap dropdown rule, which then
+        // beat the themes' own dropdown backgrounds and colours (".g-main-nav .g-dropdown", 0,2,0): white
+        // dropdowns in Morphos, Relic and Virelia.
 
         // Bootstrap 5 ships `.navbar-nav .dropdown-menu { position: static }`
         // by default and only restores `position: absolute` via
