@@ -23,7 +23,7 @@ final class ThemeSubmenuIndicatorColourTest extends TestCase
         'argon' => ['sections/_navigation.scss', '$navigation-text-color', '$accent-color-1'],
         'carmine' => ['sections/_navigation.scss', '$navigation-text-color', '$white'],
         'mosaic' => ['sections/_navigation.scss', '$white', 'lighten($accent-color-1, 25%)'],
-        'quark' => ['sections/_navigation.scss', 'textcolor-tint($navigation-background, 50%)', '$accent-color-2'],
+        'quark' => ['sections/_navigation.scss', '$navigation-text-color', '$accent-color-2'],
         'valora' => ['sections/_navigation.scss', 'darken($navigation-text-color, 45%)', '$white'],
         'celestia' => ['sections/_navigation.scss', '$navigation-text-color', null],
         'apex' => ['styles/_menu.scss', '$menustyle-sublevel-text-color', '$menustyle-sublevel-text-color-active'],
