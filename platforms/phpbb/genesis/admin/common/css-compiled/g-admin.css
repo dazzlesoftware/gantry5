@@ -17796,6 +17796,9 @@ body.g-prime {
 [data-genesis-container] [data-lm-blocktype=grid] {
   container-type: inline-size;
 }
+[data-genesis-container] .lm-blocks [data-lm-blocktype=grid]:has(> .grid-row-header) {
+  padding-top: 36px !important;
+}
 [data-genesis-container] .grid-row-header {
   position: absolute;
   top: 5px;
@@ -17841,10 +17844,44 @@ body.g-prime {
   align-items: center;
   gap: 2px;
 }
+[data-genesis-container] .lm-blocks .particle, [data-genesis-container] .lm-blocks .position, [data-genesis-container] .lm-blocks .spacer, [data-genesis-container] .lm-blocks .system {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+[data-genesis-container] .lm-blocks .particle > .float-end.lm-particle-toolbar, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .particle > .lm-particle-toolbar.container-actions, [data-genesis-container] .lm-blocks .position > .float-end.lm-particle-toolbar, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .position > .lm-particle-toolbar.container-actions, [data-genesis-container] .lm-blocks .spacer > .float-end.lm-particle-toolbar, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .spacer > .lm-particle-toolbar.container-actions, [data-genesis-container] .lm-blocks .system > .float-end.lm-particle-toolbar, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .system > .lm-particle-toolbar.container-actions {
+  flex: 1 0 100%;
+  align-self: auto;
+  justify-content: flex-end;
+  margin: 0 -7px -3px 0;
+}
+[data-genesis-container] .lm-blocks .particle > .float-end.lm-particle-toolbar .particle-actions, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .particle > .lm-particle-toolbar.container-actions .particle-actions, [data-genesis-container] .lm-blocks .position > .float-end.lm-particle-toolbar .particle-actions, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .position > .lm-particle-toolbar.container-actions .particle-actions, [data-genesis-container] .lm-blocks .spacer > .float-end.lm-particle-toolbar .particle-actions, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .spacer > .lm-particle-toolbar.container-actions .particle-actions, [data-genesis-container] .lm-blocks .system > .float-end.lm-particle-toolbar .particle-actions, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .system > .lm-particle-toolbar.container-actions .particle-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100%;
+  height: auto;
+  min-height: 24px;
+  gap: 2px;
+  padding: 0 2px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.16);
+}
+[data-genesis-container] .lm-blocks .particle > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings], [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .particle > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings], [data-genesis-container] .lm-blocks .position > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings], [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .position > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings], [data-genesis-container] .lm-blocks .spacer > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings], [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .spacer > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings], [data-genesis-container] .lm-blocks .system > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings], [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .system > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings] {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border-radius: 3px;
+}
+[data-genesis-container] .lm-blocks .particle > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings]:hover, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .particle > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings]:hover, [data-genesis-container] .lm-blocks .particle > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings]:focus-visible, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .particle > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings]:focus-visible, [data-genesis-container] .lm-blocks .position > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings]:hover, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .position > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings]:hover, [data-genesis-container] .lm-blocks .position > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings]:focus-visible, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .position > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings]:focus-visible, [data-genesis-container] .lm-blocks .spacer > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings]:hover, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .spacer > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings]:hover, [data-genesis-container] .lm-blocks .spacer > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings]:focus-visible, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .spacer > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings]:focus-visible, [data-genesis-container] .lm-blocks .system > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings]:hover, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .system > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings]:hover, [data-genesis-container] .lm-blocks .system > .float-end.lm-particle-toolbar .particle-actions > i[data-lm-settings]:focus-visible, [data-genesis-container] .lm-blocks [data-lm-blocktype=container] .container-wrapper .system > .lm-particle-toolbar.container-actions .particle-actions > i[data-lm-settings]:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+}
+[data-genesis-container] .particle-step,
 [data-genesis-container] .particle-menu {
   display: inline-flex;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   align-items: center;
   justify-content: center;
   padding: 0;
@@ -17854,9 +17891,16 @@ body.g-prime {
   color: inherit;
   cursor: pointer;
 }
-[data-genesis-container] .particle-menu:hover, [data-genesis-container] .particle-menu:focus-visible {
+[data-genesis-container] .particle-step[hidden],
+[data-genesis-container] .particle-menu[hidden] {
+  display: none;
+}
+[data-genesis-container] .particle-step:hover, [data-genesis-container] .particle-step:focus-visible,
+[data-genesis-container] .particle-menu:hover,
+[data-genesis-container] .particle-menu:focus-visible {
   background: rgba(255, 255, 255, 0.2);
 }
+[data-genesis-container] .particle-step:focus-visible,
 [data-genesis-container] .particle-menu:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 1px;

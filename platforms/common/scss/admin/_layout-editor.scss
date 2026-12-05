@@ -411,6 +411,11 @@ $lm-accent-strong: #1D5F87;
     // Rows are size containers, so the header can drop its buttons on narrow rows (below).
     [data-lm-blocktype="grid"] { container-type: inline-size; }
 
+    // The row header is a bar of its own above the columns (as the former title and menu were).
+    .lm-blocks [data-lm-blocktype="grid"]:has(> .grid-row-header) {
+        padding-top: 36px !important;
+    }
+
     // Row header: title on the left, the row's own controls on the right.
     .grid-row-header {
         position: absolute;
@@ -458,10 +463,52 @@ $lm-accent-strong: #1D5F87;
         gap: 2px;
     }
 
+    // Particle cards: the name and key use the full width; the controls (moves, settings, menu)
+    // are a small bar under them instead of covering the name in narrow columns.
+    .lm-blocks {
+        .particle, .position, .spacer, .system {
+            flex-wrap: wrap;
+            row-gap: 2px;
+
+            > .float-end.lm-particle-toolbar {
+                flex: 1 0 100%;
+                align-self: auto;
+                justify-content: flex-end;
+                margin: 0 -7px -3px 0;
+
+                .particle-actions {
+                    // Very narrow columns: the buttons wrap instead of running out of the card.
+                    flex-wrap: wrap;
+                    justify-content: flex-end;
+                    max-width: 100%;
+                    height: auto;
+                    min-height: 24px;
+                    gap: 2px;
+                    padding: 0 2px;
+                    border-radius: 4px;
+                    background: rgba(0, 0, 0, 0.16);
+
+                    > i[data-lm-settings] {
+                        display: inline-flex;
+                        width: 24px;
+                        height: 24px;
+                        align-items: center;
+                        justify-content: center;
+                        line-height: 1;
+                        border-radius: 3px;
+
+                        &:hover, &:focus-visible { background: rgba(255, 255, 255, 0.2); }
+                    }
+                }
+            }
+        }
+    }
+
+    .particle-step,
     .particle-menu {
         display: inline-flex;
-        width: 22px;
-        height: 22px;
+        width: 24px;
+        height: 24px;
         align-items: center;
         justify-content: center;
         padding: 0;
@@ -471,6 +518,7 @@ $lm-accent-strong: #1D5F87;
         color: inherit;
         cursor: pointer;
 
+        &[hidden] { display: none; }
         &:hover, &:focus-visible { background: rgba(255, 255, 255, 0.2); }
         &:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
     }

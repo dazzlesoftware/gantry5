@@ -4709,7 +4709,7 @@
     layout() {
       let isPreset = this.getAttribute("layoutPreset") === "bootstrap", preset = isPreset ? ' data-lm-preset-grid="bootstrap"' : "";
       let row = translate2("GENESIS_PLATFORM_JS_LM_ROW"), button = (attribute, icon, label) => '<button type="button" class="lm-icon-button" data-lm-nodrag ' + attribute + ' aria-label="' + label + '" data-tip="' + label + '" data-tip-place="top"><i class="fa fa-fw ' + icon + '" aria-hidden="true"></i></button>';
-      return '<div class="row nowrap no-gear" data-lm-id="' + this.getId() + '" ' + this.dropzone() + ' data-lm-blocktype="grid"' + preset + '><div class="grid-row-header" data-lm-nodrag><span class="grid-row-title" data-lm-nodrag><i class="fa fa-columns" aria-hidden="true"></i><span>' + row + '</span></span><span class="grid-row-actions" data-lm-nodrag>' + button('data-lm-step="up"', "fa-arrow-up", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE_UP")) + button('data-lm-step="down"', "fa-arrow-down", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE_DOWN")) + button("data-lm-move-start", "fa-arrows-alt", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE")) + // The accessible name starts with the visible text ("Row"), as speech input users say it.
+      return '<div class="row nowrap no-gear" data-lm-id="' + this.getId() + '" ' + this.dropzone() + ' data-lm-blocktype="grid"' + preset + '><div class="grid-row-header" data-lm-nodrag><span class="grid-row-title" data-lm-nodrag><i class="fa fa-columns" aria-hidden="true"></i><span>' + row + '</span></span><span class="grid-row-actions" data-lm-nodrag>' + button('data-lm-step="up"', "fa-arrow-up", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE_UP")) + button('data-lm-step="down"', "fa-arrow-down", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE_DOWN")) + // The accessible name starts with the visible text ("Row"), as speech input users say it.
       '<button type="button" class="grid-structure-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + row + ": " + translate2("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><span>' + row + '</span><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
     }
     onRendered() {
@@ -5117,6 +5117,7 @@
   };
   var Particle = class extends Atom2 {
     layout() {
+      let step = (direction, icon, key) => '<button type="button" class="particle-step" data-lm-nodrag data-lm-step="' + direction + '" hidden aria-label="' + translate6(key) + '" title="' + translate6(key) + '"><i class="fa ' + icon + '" aria-hidden="true"></i></button>';
       let settingsUri = getAjaxURL9(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), subtype = this.getSubType() ? 'data-lm-blocksubtype="' + this.getSubType() + '"' : "", klass = this.getCategoryClass();
       if (this.hasInheritance()) {
         klass = " g-inheriting";
@@ -5124,7 +5125,7 @@
           klass += " g-inheriting-" + this.inherit.include.join(" g-inheriting-");
         }
       }
-      return '<div class="' + this.getType() + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="icon" ' + this.addInheritanceTip(true) + '><i class="fa ' + this.getIcon() + '" aria-hidden="true"></i></span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getKey() || this.getSubType() || this.getType()) + '</span></span><div class="float-end"><span class="particle-actions"><i role="button" tabindex="0" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Particle") + '" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '"></i><button type="button" class="particle-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getTitle()) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>';
+      return '<div class="' + this.getType() + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="icon" ' + this.addInheritanceTip(true) + '><i class="fa ' + this.getIcon() + '" aria-hidden="true"></i></span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getKey() || this.getSubType() || this.getType()) + '</span></span><div class="float-end lm-particle-toolbar"><span class="particle-actions">' + step("left", "fa-arrow-left", "GENESIS_PLATFORM_JS_LM_MOVE_LEFT") + step("right", "fa-arrow-right", "GENESIS_PLATFORM_JS_LM_MOVE_RIGHT") + step("up", "fa-arrow-up", "GENESIS_PLATFORM_JS_LM_MOVE_UP") + step("down", "fa-arrow-down", "GENESIS_PLATFORM_JS_LM_MOVE_DOWN") + '<i role="button" tabindex="0" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Particle") + '" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '"></i><button type="button" class="particle-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getTitle()) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>';
     }
     enableInheritance() {
       let block = this.block[0];
@@ -9123,7 +9124,8 @@
             title = escapeHTML5(item.title.slice(0, at)) + "<mark>" + escapeHTML5(item.title.slice(at, at + this.query.length)) + "</mark>" + escapeHTML5(item.title.slice(at + this.query.length));
           }
         }
-        return '<li role="treeitem" tabindex="-1" data-lm-tree-id="' + escapeHTML5(item.id) + '" data-lm-tree-kind="' + escapeHTML5(item.kind) + '" aria-level="' + depth + '" aria-setsize="' + list2.length + '" aria-posinset="' + (index + 1) + '" aria-selected="' + (this.selected.has(item.id) ? "true" : "false") + '"' + (expandable ? ' aria-expanded="' + (expanded ? "true" : "false") + '"' : "") + ' aria-label="' + escapeHTML5(label) + '"' + (locked ? " data-lm-tree-locked" : "") + '><div class="lm-tree-row" style="--lm-tree-depth: ' + (depth - 1) + '">' + (expandable ? '<span class="lm-tree-toggle" data-lm-tree-toggle aria-hidden="true"><i class="fa fa-fw ' + (expanded ? "fa-caret-down" : "fa-caret-right") + '"></i></span>' : '<span class="lm-tree-toggle lm-tree-toggle-empty" aria-hidden="true"></span>') + '<i class="fa fa-fw ' + (ICONS[item.kind] || "fa-cube") + ' lm-tree-icon" aria-hidden="true"></i><span class="lm-tree-title">' + title + '</span><span class="lm-tree-kind" aria-hidden="true">' + escapeHTML5(t5("KIND_" + item.kind.toUpperCase())) + (span ? " \xB7 " + span : "") + "</span>" + flags10.map((flag) => '<span class="lm-tree-flag lm-tree-flag-' + flag[0] + '" aria-hidden="true" title="' + escapeHTML5(flag[2]) + '"><i class="fa fa-fw ' + flag[1] + '"></i><span>' + escapeHTML5(flag[2]) + "</span></span>").join("") + (locked ? "" : this.renderActions(item)) + "</div>" + (expandable && expanded ? '<ul role="group">' + this.renderItems(item.children, depth + 1) + "</ul>" : "") + "</li>";
+        return '<li role="treeitem" tabindex="-1" data-lm-tree-id="' + escapeHTML5(item.id) + '" data-lm-tree-kind="' + escapeHTML5(item.kind) + '" aria-level="' + depth + '" aria-setsize="' + list2.length + '" aria-posinset="' + (index + 1) + '" aria-selected="' + (this.selected.has(item.id) ? "true" : "false") + '"' + (expandable ? ' aria-expanded="' + (expanded ? "true" : "false") + '"' : "") + ' aria-label="' + escapeHTML5(label) + '"' + (locked ? " data-lm-tree-locked" : "") + '><div class="lm-tree-row" style="--lm-tree-depth: ' + (depth - 1) + '">' + (expandable ? '<span class="lm-tree-toggle" data-lm-tree-toggle aria-hidden="true"><i class="fa fa-fw ' + (expanded ? "fa-caret-down" : "fa-caret-right") + '"></i></span>' : '<span class="lm-tree-toggle lm-tree-toggle-empty" aria-hidden="true"></span>') + '<i class="fa fa-fw ' + (ICONS[item.kind] || "fa-cube") + ' lm-tree-icon" aria-hidden="true"></i><span class="lm-tree-title">' + title + "</span>" + // The icon and the title show the kind (screen readers get it from the item's label); columns show their width.
+        (span ? '<span class="lm-tree-kind" aria-hidden="true">' + escapeHTML5(span) + "</span>" : "") + flags10.map((flag) => '<span class="lm-tree-flag lm-tree-flag-' + flag[0] + '" aria-hidden="true" title="' + escapeHTML5(flag[2]) + '"><i class="fa fa-fw ' + flag[1] + '"></i><span>' + escapeHTML5(flag[2]) + "</span></span>").join("") + (locked ? "" : this.renderActions(item)) + "</div>" + (expandable && expanded ? '<ul role="group">' + this.renderItems(item.children, depth + 1) + "</ul>" : "") + "</li>";
       }).join("");
     }
     /** Earlier / later (up/down or left/right, as the item moves), move to, more actions. */
@@ -9542,7 +9544,7 @@
 
   // platforms/common/application/lm/editor.js
   var t6 = (key, value) => translate_default("GENESIS_PLATFORM_JS_LM_" + key, value);
-  var DRAG_KEY = "genesis:lm:dragdrop";
+  var DRAG_KEY = "genesis:lm:dragdrop:v2";
   var isMac = () => /Mac|iPhone|iPad/.test(navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || "");
   var isTextField = (element) => !!element && (element.isContentEditable || element.tagName === "INPUT" && !["button", "submit", "checkbox", "radio", "reset"].includes(element.type) || element.tagName === "TEXTAREA" || element.tagName === "SELECT");
   var storage3 = {
@@ -9826,7 +9828,7 @@
     }
     // ---------------------------------------------------------------- toolbar
     dragEnabled() {
-      return storage3.get(DRAG_KEY, "1") !== "0";
+      return storage3.get(DRAG_KEY, "0") === "1";
     }
     setDragEnabled(enabled, persist = true) {
       if (persist) {
@@ -9889,9 +9891,19 @@
       if (!root) {
         return;
       }
+      let steps = /* @__PURE__ */ new Map(), stepsOf = (node) => {
+        if (!steps.has(node)) {
+          steps.set(node, this.operations.steps(node));
+        }
+        return steps.get(node);
+      };
       root.querySelectorAll("[data-lm-step]").forEach((button) => {
-        let node = button.closest("[data-lm-id]"), possible = !!this.operations.steps(node)[button.getAttribute("data-lm-step")];
+        let node = button.closest("[data-lm-id]"), direction = button.getAttribute("data-lm-step"), possible = !!stepsOf(node)[direction];
         button.setAttribute("aria-disabled", possible ? "false" : "true");
+        if (button.classList.contains("particle-step")) {
+          let sideBySide = typeOf(unitOf(node, root)) === "block", axis = direction === "left" || direction === "right" ? sideBySide : !sideBySide;
+          button.hidden = !(possible && axis);
+        }
       });
       root.querySelectorAll("[data-lm-move-start]").forEach((button) => {
         let node = button.closest("[data-lm-id]");

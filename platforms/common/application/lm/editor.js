@@ -19,7 +19,8 @@ import { openMenu, closeMenu, isMenuOpen } from './action-menu.js';
 
 const t = (key, value) => translate('GENESIS_PLATFORM_JS_LM_' + key, value);
 
-const DRAG_KEY = 'genesis:lm:dragdrop';
+// Drag and drop is off unless turned on with the toolbar toggle (v2: the default changed from on to off).
+const DRAG_KEY = 'genesis:lm:dragdrop:v2';
 const isMac = () => /Mac|iPhone|iPad/.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '');
 
 const isTextField = (element) => !!element && (element.isContentEditable
@@ -255,7 +256,7 @@ class LayoutEditor extends EventEmitter {
 
     // ---------------------------------------------------------------- toolbar
 
-    dragEnabled() { return storage.get(DRAG_KEY, '1') !== '0'; }
+    dragEnabled() { return storage.get(DRAG_KEY, '0') === '1'; }
 
     setDragEnabled(enabled, persist = true) {
         if (persist) { storage.set(DRAG_KEY, enabled ? '1' : '0'); }
@@ -300,10 +301,20 @@ class LayoutEditor extends EventEmitter {
     updateControls() {
         let root = S.getRoot();
         if (!root) { return; }
+        let steps = new Map(),
+            stepsOf = (node) => { if (!steps.has(node)) { steps.set(node, this.operations.steps(node)); } return steps.get(node); };
         root.querySelectorAll('[data-lm-step]').forEach((button) => {
             let node = button.closest('[data-lm-id]'),
-                possible = !!this.operations.steps(node)[button.getAttribute('data-lm-step')];
+                direction = button.getAttribute('data-lm-step'),
+                possible = !!stepsOf(node)[direction];
             button.setAttribute('aria-disabled', possible ? 'false' : 'true');
+            // Particle toolbars only show the moves that are possible, along the way the
+            // particle is laid out: side by side (its own column) or stacked in a column.
+            if (button.classList.contains('particle-step')) {
+                let sideBySide = S.typeOf(S.unitOf(node, root)) === 'block',
+                    axis = direction === 'left' || direction === 'right' ? sideBySide : !sideBySide;
+                button.hidden = !(possible && axis);
+            }
         });
         root.querySelectorAll('[data-lm-move-start]').forEach((button) => {
             let node = button.closest('[data-lm-id]');

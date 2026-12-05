@@ -26,7 +26,6 @@ class Grid extends Base {
                 '<span class="grid-row-actions" data-lm-nodrag>' +
                     button('data-lm-step="up"', 'fa-arrow-up', translate('GENESIS_PLATFORM_JS_LM_ROW_MOVE_UP')) +
                     button('data-lm-step="down"', 'fa-arrow-down', translate('GENESIS_PLATFORM_JS_LM_ROW_MOVE_DOWN')) +
-                    button('data-lm-move-start', 'fa-arrows-alt', translate('GENESIS_PLATFORM_JS_LM_ROW_MOVE')) +
                     // The accessible name starts with the visible text ("Row"), as speech input users say it.
                     '<button type="button" class="grid-structure-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' +
                         row + ': ' + translate('GENESIS_PLATFORM_JS_LM_MORE_ACTIONS') + '"><span>' + row +

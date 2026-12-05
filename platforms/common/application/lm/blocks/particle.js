@@ -18,6 +18,10 @@ let forOwn = function(object, callback) {
 
 class Particle extends Atom {
     layout() {
+        // Step buttons: lm/editor.js shows the ones that are possible (left / right for a particle alone
+        // in its column, up / down for particles stacked in a column).
+        let step = (direction, icon, key) => '<button type="button" class="particle-step" data-lm-nodrag data-lm-step="' + direction + '" hidden aria-label="' +
+            translate(key) + '" title="' + translate(key) + '"><i class="fa ' + icon + '" aria-hidden="true"></i></button>';
         let settingsUri = getAjaxURL(this.getPageId() + '/layout/' + this.getType() + '/' + this.getId()),
             subtype = this.getSubType() ? 'data-lm-blocksubtype="' + this.getSubType() + '"' : '',
             klass = this.getCategoryClass();
@@ -29,7 +33,7 @@ class Particle extends Atom {
             }
         }
 
-        return '<div class="' + this.getType() + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="icon" ' + this.addInheritanceTip(true) + '><i class="fa ' + this.getIcon() + '" aria-hidden="true"></i></span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getKey() || this.getSubType() || this.getType()) + '</span></span><div class="float-end"><span class="particle-actions"><i role="button" tabindex="0" aria-label="' + translate('GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS', 'Particle') + '" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '"></i><button type="button" class="particle-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate('GENESIS_PLATFORM_JS_LM_ACTIONS_FOR', this.getTitle()) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>';
+        return '<div class="' + this.getType() + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="icon" ' + this.addInheritanceTip(true) + '><i class="fa ' + this.getIcon() + '" aria-hidden="true"></i></span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getKey() || this.getSubType() || this.getType()) + '</span></span><div class="float-end lm-particle-toolbar"><span class="particle-actions">' + step('left', 'fa-arrow-left', 'GENESIS_PLATFORM_JS_LM_MOVE_LEFT') + step('right', 'fa-arrow-right', 'GENESIS_PLATFORM_JS_LM_MOVE_RIGHT') + step('up', 'fa-arrow-up', 'GENESIS_PLATFORM_JS_LM_MOVE_UP') + step('down', 'fa-arrow-down', 'GENESIS_PLATFORM_JS_LM_MOVE_DOWN') + '<i role="button" tabindex="0" aria-label="' + translate('GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS', 'Particle') + '" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '"></i><button type="button" class="particle-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate('GENESIS_PLATFORM_JS_LM_ACTIONS_FOR', this.getTitle()) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>';
     }
 
     enableInheritance() {

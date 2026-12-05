@@ -191,7 +191,8 @@ class ReorderTree {
                         : '<span class="lm-tree-toggle lm-tree-toggle-empty" aria-hidden="true"></span>') +
                     '<i class="fa fa-fw ' + (ICONS[item.kind] || 'fa-cube') + ' lm-tree-icon" aria-hidden="true"></i>' +
                     '<span class="lm-tree-title">' + title + '</span>' +
-                    '<span class="lm-tree-kind" aria-hidden="true">' + escapeHTML(t('KIND_' + item.kind.toUpperCase())) + (span ? ' · ' + span : '') + '</span>' +
+                    // The icon and the title show the kind (screen readers get it from the item's label); columns show their width.
+                    (span ? '<span class="lm-tree-kind" aria-hidden="true">' + escapeHTML(span) + '</span>' : '') +
                     flags.map((flag) => '<span class="lm-tree-flag lm-tree-flag-' + flag[0] + '" aria-hidden="true" title="' + escapeHTML(flag[2]) + '"><i class="fa fa-fw ' + flag[1] + '"></i><span>' + escapeHTML(flag[2]) + '</span></span>').join('') +
                     (locked ? '' : this.renderActions(item)) +
                 '</div>' +

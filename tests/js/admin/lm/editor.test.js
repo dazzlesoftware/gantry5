@@ -218,8 +218,8 @@ describe('lm/editor: click-to-move', () => {
         expect(lm.history.index).toBe(0);
     });
 
-    it('a row is moved with its header button', () => {
-        click(node('g2').querySelector('[data-lm-move-start]'));
+    it('a row is moved from its menu', () => {
+        runAction('g2', 'MOVE');
         const slot = Array.from(document.querySelectorAll('[data-lm-drop-slot]'))
             .find((candidate) => candidate.destination.target === node('g3') && candidate.destination.position === 'before');
         click(slot);
@@ -360,14 +360,26 @@ describe('lm/editor: shortcuts and toolbar', () => {
         expect(childIds('s1')).toEqual(['g2', 'g1']);
     });
 
-    it('the drag and drop toggle is remembered and marks the layout', () => {
+    it('drag and drop is off until turned on, and the toggle is remembered', () => {
         const toggle = document.querySelector('[data-lm-dragdrop]');
-        click(toggle);
         expect(toggle.getAttribute('aria-pressed')).toBe('false');
         expect(document.querySelector('[data-lm-root]').classList.contains('lm-dragdrop-off')).toBe(true);
-        expect(localStorage.getItem('genesis:lm:dragdrop')).toBe('0');
         click(toggle);
+        expect(toggle.getAttribute('aria-pressed')).toBe('true');
         expect(document.querySelector('[data-lm-root]').classList.contains('lm-dragdrop-off')).toBe(false);
+        expect(localStorage.getItem('genesis:lm:dragdrop:v2')).toBe('1');
+        click(toggle);
+        expect(document.querySelector('[data-lm-root]').classList.contains('lm-dragdrop-off')).toBe(true);
+    });
+
+    it('particle toolbars show only the possible moves along the particle axis', () => {
+        const visible = (id) => Array.from(node(id).querySelectorAll('.particle-step:not([hidden])'), (b) => b.getAttribute('data-lm-step'));
+        expect(visible('logo-1')).toEqual(['right']);
+        expect(visible('menu-1')).toEqual(['left']);
+        expect(visible('custom-1')).toEqual([]);
+        click(node('logo-1').querySelector('[data-lm-step="right"]'));
+        expect(childIds('g1')).toEqual(['b2', 'b1']);
+        expect(visible('logo-1')).toEqual(['left']);
     });
 
     it('shows the unsaved indicator after a change', () => {
