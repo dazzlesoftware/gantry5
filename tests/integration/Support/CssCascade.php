@@ -57,7 +57,10 @@ final class CssCascade
     ];
 
     /** Properties whose cascaded value is kept (custom properties are always kept). */
-    private const PROPERTIES = ['color', 'background-color', 'background-image', 'border-top-color', 'border-top-style', 'border-top-width', 'content', 'display', 'visibility', 'opacity'];
+    private const PROPERTIES = ['color', 'background-color', 'background-image', 'border-top-color', 'border-top-style', 'border-top-width', 'content', 'display', 'visibility', 'opacity',
+        // Where a frame image sits around a glyph (backdrops()).
+        'background-position', 'background-size', 'background-repeat', 'width', 'height', 'box-sizing', 'text-align',
+        'padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
 
     /** @var list<array{parts: list<array{0: string, 1: array<string, mixed>}>, specificity: int, pseudo: ?string, decls: list<array{0: string, 1: string, 2: bool}>, order: int}> */
     private array $selectors = [];
@@ -261,11 +264,22 @@ final class CssCascade
      * layer (url() or gradient) and whether it covers the whole box (else what is under it shows beside it);
      * null if they are unknown.
      *
-     * @param callable(string): ?array{colours: list<array{float, float, float, float}>, covers: bool} $layer
+     * $glyphBox is the element a glyph is centred in (a social icon link), when $element draws a glyph (its icon).
+     * A layer of that element's background that $layer reports as a frame (BackgroundImages: an outline whose
+     * middle is transparent) is not behind the glyph when it is placed around it, and is skipped: the glyph shows
+     * on what is behind the element. Placed around it means (frames()): the layer does not repeat, the element
+     * centres its inline content (text-align: center), and the centre of the element's padding box, where the
+     * glyph is, falls within the middle half of the frame's hollow as the image is sized and positioned in that
+     * box (background-size, background-position; width, height, padding and box-sizing in px or rem). Vertical
+     * centring of the glyph is taken from the box (line boxes are layout, not computed), and the box is the
+     * padding box (background-origin and borders are not computed). Anything this cannot compute (a size in em,
+     * auto width with an image not centred, four-value positions) keeps the frame's colours as backdrops.
+     *
+     * @param callable(string): ?array{colours: list<array{float, float, float, float}>, covers: bool, frame?: array{width: int, height: int, hollow: float}} $layer
      * @return array{0: list<array{float, float, float, float}>, 1: ?\DOMElement} the opaque backdrops, and the
      *         element whose background image has unknown colours (null if none)
      */
-    public function backdrops(\DOMElement $element, callable $layer): array
+    public function backdrops(\DOMElement $element, callable $layer, ?\DOMElement $glyphBox = null): array
     {
         $chain = [];
         for ($node = $element; $node instanceof \DOMElement; $node = $node->parentNode) {
@@ -287,7 +301,7 @@ final class CssCascade
                 continue;
             }
             // The first layer is painted on top.
-            foreach (array_reverse(self::splitTopLevel($image, ',')) as $value) {
+            foreach (array_reverse(self::splitTopLevel($image, ','), true) as $index => $value) {
                 $value = trim($value);
                 if ($value === 'none') {
                     continue;
@@ -295,6 +309,9 @@ final class CssCascade
                 $paint = $layer($value);
                 if ($paint === null) {
                     $unknown = $node;
+                    continue;
+                }
+                if ($node === $glyphBox && isset($paint['frame']) && $this->frames($style, $index, $paint['frame'])) {
                     continue;
                 }
                 $next = $paint['covers'] ? [] : $backdrops;
@@ -308,6 +325,117 @@ final class CssCascade
         }
 
         return [$backdrops, $unknown];
+    }
+
+    /**
+     * Whether a frame image (layer $index of the element's background) sits around a glyph centred in the element
+     * (see backdrops()).
+     *
+     * @param array<string, mixed> $style the element's style
+     * @param array{width: int, height: int, hollow: float} $frame
+     */
+    private function frames(array $style, int $index, array $frame): bool
+    {
+        $pick = static function (string $list) use ($index): string {
+            $values = self::splitTopLevel($list, ',');
+
+            return trim($values[$index % max(1, count($values))] ?? '');
+        };
+        $repeat = preg_split('/\s+/', $pick((string) $style['background-repeat'])) ?: [];
+        if (array_diff($repeat, ['no-repeat']) !== [] || $style['text-align'] !== 'center') {
+            return false;
+        }
+        $px = static function (string $length): ?float {
+            return match (true) {
+                (bool) preg_match('/^(-?[\d.]+)px$/', $length, $m) => (float) $m[1],
+                (bool) preg_match('/^(-?[\d.]+)rem$/', $length, $m) => (float) $m[1] * 16,
+                (bool) preg_match('/^-?(0+(\.0*)?|\.0+)$/', $length) => 0.0,
+                default => null,
+            };
+        };
+
+        // The padding box (null when its size is not known).
+        $box = [];
+        foreach (['width' => ['padding-left', 'padding-right'], 'height' => ['padding-top', 'padding-bottom']] as $axis => $paddings) {
+            $size = $px((string) $style[$axis]);
+            $padding = array_map(static fn (string $p): ?float => $px((string) $style[$p]), $paddings);
+            $box[] = $size === null || in_array(null, $padding, true) ? null
+                : ($style['box-sizing'] === 'border-box' ? $size : $size + array_sum($padding));
+        }
+
+        // The image's size in the box.
+        $intrinsic = [(float) $frame['width'], (float) $frame['height']];
+        $sizeValue = $pick((string) $style['background-size']);
+        if ($sizeValue === 'cover' || $sizeValue === 'contain') {
+            if (in_array(null, $box, true)) {
+                return false;
+            }
+            $scale = ($sizeValue === 'cover' ? 'max' : 'min')($box[0] / $intrinsic[0], $box[1] / $intrinsic[1]);
+            $image = [$intrinsic[0] * $scale, $intrinsic[1] * $scale];
+        } else {
+            $sizes = array_pad(preg_split('/\s+/', $sizeValue) ?: [], 2, 'auto');
+            if (count($sizes) > 2) {
+                return false;
+            }
+            $image = [null, null];
+            foreach ([0, 1] as $axis) {
+                if ($sizes[$axis] === 'auto') {
+                    continue;
+                }
+                if (preg_match('/^([\d.]+)%$/', $sizes[$axis], $m)) {
+                    if ($box[$axis] === null) {
+                        return false;
+                    }
+                    $image[$axis] = $box[$axis] * (float) $m[1] / 100;
+                } elseif (($length = $px($sizes[$axis])) !== null) {
+                    $image[$axis] = $length;
+                } else {
+                    return false;
+                }
+            }
+            // An auto dimension keeps the image's proportions (the intrinsic size when both are auto).
+            $image = match (true) {
+                $image[0] === null && $image[1] === null => $intrinsic,
+                $image[0] === null => [$image[1] * $intrinsic[0] / $intrinsic[1], $image[1]],
+                $image[1] === null => [$image[0], $image[0] * $intrinsic[1] / $intrinsic[0]],
+                default => $image,
+            };
+        }
+
+        // The image's offset in the box: one or two values (keywords, percentages, lengths).
+        $tokens = preg_split('/\s+/', $pick((string) $style['background-position'])) ?: [];
+        if (count($tokens) === 1) {
+            // One value: the other is "center".
+            $tokens = in_array($tokens[0], ['top', 'bottom'], true) ? ['center', $tokens[0]] : [$tokens[0], 'center'];
+        }
+        if (count($tokens) !== 2) {
+            return false;
+        }
+        if (in_array($tokens[0], ['top', 'bottom'], true) || in_array($tokens[1], ['left', 'right'], true)) {
+            $tokens = [$tokens[1], $tokens[0]];
+        }
+        $keywords = ['left' => '0%', 'top' => '0%', 'center' => '50%', 'right' => '100%', 'bottom' => '100%'];
+        foreach ([0, 1] as $axis) {
+            $token = $keywords[$tokens[$axis]] ?? $tokens[$axis];
+            if (preg_match('/^(-?[\d.]+)%$/', $token, $m)) {
+                $percent = (float) $m[1] / 100;
+                if ($percent === 0.5) {
+                    continue; // Centred, whatever the box's size.
+                }
+                if ($box[$axis] === null) {
+                    return false;
+                }
+                $offset = ($box[$axis] - $image[$axis]) * $percent;
+            } elseif (($offset = $px($token)) === null || $box[$axis] === null) {
+                return false;
+            }
+            // The glyph (the centre of the box) within the middle half of the hollow.
+            if (abs($offset + $image[$axis] / 2 - $box[$axis] / 2) > $frame['hollow'] * $image[$axis] / 4) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -542,6 +670,22 @@ final class CssCascade
         $visibility = $value('visibility');
         $style['visibility'] = $visibility === null || in_array($visibility, ['inherit', 'unset'], true) ? $parent['visibility'] : $visibility;
 
+        // The geometry of a frame image around a glyph (backdrops()); not inherited, but text-align.
+        $initial = ['background-position' => '0% 0%', 'background-size' => 'auto', 'background-repeat' => 'repeat', 'width' => 'auto', 'height' => 'auto',
+            'box-sizing' => 'content-box', 'padding-top' => '0', 'padding-right' => '0', 'padding-bottom' => '0', 'padding-left' => '0'];
+        foreach ($initial as $property => $default) {
+            $declaredValue = $value($property);
+            $style[$property] = match (true) {
+                $declaredValue === null, in_array($declaredValue, ['initial', 'unset', 'revert', 'revert-layer'], true) => $default,
+                $declaredValue === 'inherit' => $element->parentNode instanceof \DOMElement ? $this->style($element->parentNode)[$property] : $default,
+                default => strtolower(trim($declaredValue)),
+            };
+        }
+        $textAlign = $value('text-align');
+        $style['text-align'] = $textAlign === null || in_array($textAlign, ['inherit', 'unset'], true)
+            ? ($parent['text-align'] ?? 'start')
+            : ($textAlign === 'initial' ? 'start' : strtolower(trim($textAlign)));
+
         // The element is kept with its style (its object id stays its own, see $hover).
         $style['element'] = $element;
 
@@ -563,7 +707,7 @@ final class CssCascade
 
         if ($property === 'background') {
             if ($global) {
-                return ['background-color' => $v, 'background-image' => $v];
+                return ['background-color' => $v, 'background-image' => $v, 'background-position' => $v, 'background-size' => $v, 'background-repeat' => $v];
             }
             // The colour is in the last layer; images are url() or gradients.
             $layers = self::splitTopLevel($value, ',');
@@ -574,20 +718,64 @@ final class CssCascade
                     $color = $token;
                 }
             }
-            // The image of each layer (url() or a gradient), as background-image lists them.
+            // The image of each layer (url() or a gradient), as background-image lists them, and its position,
+            // size ("position / size") and repeat (initial values when the layer leaves them out).
             $images = [];
+            $positions = [];
+            $sizes = [];
+            $repeats = [];
             foreach ($layers as $layer) {
                 $image = 'none';
-                foreach (self::splitTopLevel($layer, ' ') as $token) {
+                $position = [];
+                $size = [];
+                $repeat = [];
+                [$before, $after] = array_pad(self::splitTopLevel($layer, '/', 2), 2, null);
+                foreach (self::splitTopLevel($before, ' ') as $token) {
                     if (preg_match('/^(url|[a-z-]*gradient|image-set|image)\(/i', $token)) {
                         $image = $token;
+                    } elseif (preg_match('/^(repeat|no-repeat|repeat-x|repeat-y|space|round)$/i', $token)) {
+                        $repeat[] = strtolower($token);
+                    } elseif (preg_match('/^(left|right|top|bottom|center|-?[\d.]+[a-z%]*|calc\(.*\))$/is', $token)) {
+                        $position[] = strtolower($token);
+                    }
+                }
+                foreach ($after !== null ? self::splitTopLevel($after, ' ') : [] as $token) {
+                    if (count($size) < 2 && preg_match('/^(auto|cover|contain|-?[\d.]+[a-z%]*|calc\(.*\))$/is', $token)) {
+                        $size[] = strtolower($token);
+                    } elseif (preg_match('/^(url|[a-z-]*gradient|image-set|image)\(/i', $token)) {
+                        $image = $token;
+                    } elseif (preg_match('/^(repeat|no-repeat|repeat-x|repeat-y|space|round)$/i', $token)) {
+                        $repeat[] = strtolower($token);
                     }
                 }
                 $images[] = $image;
+                $positions[] = $position ? implode(' ', $position) : '0% 0%';
+                $sizes[] = $size ? implode(' ', $size) : 'auto';
+                $repeats[] = $repeat ? implode(' ', $repeat) : 'repeat';
             }
             $image = array_filter($images, static fn (string $i): bool => $i !== 'none') ? implode(', ', $images) : 'none';
 
-            return ['background-color' => $color, 'background-image' => $image];
+            return [
+                'background-color' => $color,
+                'background-image' => $image,
+                'background-position' => implode(', ', $positions),
+                'background-size' => implode(', ', $sizes),
+                'background-repeat' => implode(', ', $repeats),
+            ];
+        }
+        if ($property === 'padding') {
+            $values = $global ? [$v] : self::splitTopLevel($value, ' ');
+            if ($values === []) {
+                return [];
+            }
+            [$top, $right, $bottom, $left] = match (count($values)) {
+                1 => [$values[0], $values[0], $values[0], $values[0]],
+                2 => [$values[0], $values[1], $values[0], $values[1]],
+                3 => [$values[0], $values[1], $values[2], $values[1]],
+                default => [$values[0], $values[1], $values[2], $values[3]],
+            };
+
+            return ['padding-top' => $top, 'padding-right' => $right, 'padding-bottom' => $bottom, 'padding-left' => $left];
         }
         if (in_array($property, ['border', 'border-top'], true)) {
             if ($global) {
