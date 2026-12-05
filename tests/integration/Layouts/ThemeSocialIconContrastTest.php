@@ -17,6 +17,8 @@ use Genesis\Tests\Integration\Support\RendersThemePages;
  * social icons in its dark navigation took it (2.5:1). Colours are computed as in ThemeMenuContrastTest
  * (CssCascade over the stylesheets compiled from the theme's defaults; background images read by
  * BackgroundImages). The icon colour is the colour of the icon element in the link (the glyph is drawn with it).
+ * A frame image on the link (an outline with a transparent middle placed around the glyph, as Leviathan's
+ * hexagons) is not behind the glyph: what is behind the link is (CssCascade::backdrops()).
  *
  * @group theme-particles
  */
@@ -79,7 +81,8 @@ final class ThemeSocialIconContrastTest extends IntegrationTestCase
                 foreach (['' => [], ' hover' => [$link]] as $state => $hover) {
                     $css->setHover($hover);
                     $color = $css->color($icon);
-                    [$backdrops] = $css->backdrops($icon, static fn (string $layer): ?array => BackgroundImages::paint($layer, $folders));
+                    // The glyph is centred in the link: a frame image around it is not its backdrop.
+                    [$backdrops] = $css->backdrops($icon, static fn (string $layer): ?array => BackgroundImages::paint($layer, $folders), $link);
                     foreach ($backdrops as $backdrop) {
                         $ratio = CssCascade::contrast($color, $backdrop);
                         if ($ratio < 3.0) {
