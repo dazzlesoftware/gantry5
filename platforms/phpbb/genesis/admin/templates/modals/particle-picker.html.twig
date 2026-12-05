@@ -16,7 +16,6 @@
                             {% for type, particle in list %}
                                 {% for item_key, item in particle %}
                                     <li class="genesis-lm-particle-{{ type }} particle-category-{{ item._genesis_category_slug|default('general') }}"
-                                        data-lm-nodrag
                                         data-mm-type="particle"
                                         data-lm-blocktype="{{ type }}"
                                         {% if item._genesis_source|default(null) == 'theme' %}data-lm-source="theme"{% endif %}

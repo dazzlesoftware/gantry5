@@ -20,7 +20,7 @@ import { openAddContent } from './add-content.js';
 
 const t = (key, value) => translate('GENESIS_PLATFORM_JS_LM_' + key, value);
 
-const isMac = () => /Mac|iPhone|iPad/.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '');
+// No platform sniffing (FinalJavaScriptEs6CleanupTest): Ctrl and Cmd both work, and both are announced.
 
 const isTextField = (element) => !!element && (element.isContentEditable
     || (element.tagName === 'INPUT' && !['button', 'submit', 'checkbox', 'radio', 'reset'].includes(element.type))
@@ -182,7 +182,7 @@ class LayoutEditor extends EventEmitter {
             locked = ops.isLocked(node),
             horizontal = !!column,
             items = [],
-            mod = isMac() ? 'Option' : 'Alt',
+            mod = 'Alt',
             stepItem = (direction, label, icon, key) => steps[direction] ? {
                 label: label, icon: icon, hint: key ? mod + '+' + key : '', shortcut: key ? 'Alt+' + key : '',
                 run: () => { ops.step(node, direction); this.focusElement(node); }
@@ -325,8 +325,8 @@ class LayoutEditor extends EventEmitter {
             button.setAttribute('aria-disabled', this.operations.canMove(node) ? 'false' : 'true');
         });
         let undo = document.querySelector('[data-lm-back]'), redo = document.querySelector('[data-lm-forward]');
-        if (undo) { undo.setAttribute('aria-keyshortcuts', isMac() ? 'Meta+Z' : 'Control+Z'); }
-        if (redo) { redo.setAttribute('aria-keyshortcuts', isMac() ? 'Meta+Shift+Z' : 'Control+Shift+Z Control+Y'); }
+        if (undo) { undo.setAttribute('aria-keyshortcuts', 'Control+Z Meta+Z'); }
+        if (redo) { redo.setAttribute('aria-keyshortcuts', 'Control+Shift+Z Control+Y Meta+Shift+Z'); }
     }
 
     // ---------------------------------------------------------------- events
@@ -378,12 +378,12 @@ class LayoutEditor extends EventEmitter {
         if (!S.getRoot() || event.defaultPrevented) { return; }
         let target = event.target,
             modalOpen = document.querySelector('.genesis-dialog:not(.genesis-closing)'),
-            ctrl = isMac() ? event.metaKey : event.ctrlKey;
+            ctrl = event.ctrlKey || event.metaKey;
 
         // Undo / redo, except while typing or in a dialog.
         if (ctrl && !event.altKey && !modalOpen && !isTextField(target) && !this.moveMode.active) {
             let key = event.key.toLowerCase();
-            if (key === 'z' || (key === 'y' && !isMac())) {
+            if (key === 'z' || key === 'y') {
                 let redo = key === 'y' || event.shiftKey,
                     button = document.querySelector(redo ? '[data-lm-forward]' : '[data-lm-back]');
                 event.preventDefault();

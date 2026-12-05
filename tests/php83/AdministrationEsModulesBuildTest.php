@@ -24,8 +24,10 @@ final class AdministrationEsModulesBuildTest extends TestCase
         $files = $this->administrationJavaScriptFiles();
         // 87 + fields/show-when.js and utils/remote-options.js (content sources)
         // + fields/checkboxes.js (field type checkboxes.checkboxes)
-        // + utils/color-contrast.js (WCAG text colour of the colour fields).
-        self::assertCount(91, $files);
+        // + utils/color-contrast.js (WCAG text colour of the colour fields)
+        // + the nine layout manager editor modules (lm/action-menu, add-content, editor, layout-settings,
+        //   move-dialog, move-mode, operations, reorder-tree, structure).
+        self::assertCount(100, $files);
 
         foreach ($files as $file) {
             $source = file_get_contents($file);

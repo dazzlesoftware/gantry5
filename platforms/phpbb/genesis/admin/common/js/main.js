@@ -8937,7 +8937,6 @@
 
   // platforms/common/application/lm/editor.js
   var t7 = (key, value) => translate_default("GENESIS_PLATFORM_JS_LM_" + key, value);
-  var isMac = () => /Mac|iPhone|iPad/.test(navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || "");
   var isTextField = (element) => !!element && (element.isContentEditable || element.tagName === "INPUT" && !["button", "submit", "checkbox", "radio", "reset"].includes(element.type) || element.tagName === "TEXTAREA" || element.tagName === "SELECT");
   var storage3 = {
     get(key, fallback) {
@@ -9129,7 +9128,7 @@
     }
     /** The menu entries valid for an element. */
     itemsFor(node) {
-      let ops = this.operations, type = typeOf(node), kind = kindOf(node), unit = unitOf(node), column = typeOf(unit) === "block" ? unit : null, steps = ops.steps(node), locked = ops.isLocked(node), horizontal = !!column, items = [], mod = isMac() ? "Option" : "Alt", stepItem = (direction, label, icon, key) => steps[direction] ? {
+      let ops = this.operations, type = typeOf(node), kind = kindOf(node), unit = unitOf(node), column = typeOf(unit) === "block" ? unit : null, steps = ops.steps(node), locked = ops.isLocked(node), horizontal = !!column, items = [], mod = "Alt", stepItem = (direction, label, icon, key) => steps[direction] ? {
         label,
         icon,
         hint: key ? mod + "+" + key : "",
@@ -9314,10 +9313,10 @@
       });
       let undo = document.querySelector("[data-lm-back]"), redo = document.querySelector("[data-lm-forward]");
       if (undo) {
-        undo.setAttribute("aria-keyshortcuts", isMac() ? "Meta+Z" : "Control+Z");
+        undo.setAttribute("aria-keyshortcuts", "Control+Z Meta+Z");
       }
       if (redo) {
-        redo.setAttribute("aria-keyshortcuts", isMac() ? "Meta+Shift+Z" : "Control+Shift+Z Control+Y");
+        redo.setAttribute("aria-keyshortcuts", "Control+Shift+Z Control+Y Meta+Shift+Z");
       }
     }
     // ---------------------------------------------------------------- events
@@ -9373,10 +9372,10 @@
       if (!getRoot() || event.defaultPrevented) {
         return;
       }
-      let target = event.target, modalOpen = document.querySelector(".genesis-dialog:not(.genesis-closing)"), ctrl = isMac() ? event.metaKey : event.ctrlKey;
+      let target = event.target, modalOpen = document.querySelector(".genesis-dialog:not(.genesis-closing)"), ctrl = event.ctrlKey || event.metaKey;
       if (ctrl && !event.altKey && !modalOpen && !isTextField(target) && !this.moveMode.active) {
         let key = event.key.toLowerCase();
-        if (key === "z" || key === "y" && !isMac()) {
+        if (key === "z" || key === "y") {
           let redo = key === "y" || event.shiftKey, button = document.querySelector(redo ? "[data-lm-forward]" : "[data-lm-back]");
           event.preventDefault();
           if (button && !button.classList.contains("disabled")) {
