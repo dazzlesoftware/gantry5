@@ -53,6 +53,10 @@ test.describe('@mutating Genesis admin changes', () => {
 
       const moved = row.locator(`[data-lm-blocksubtype="${source}"]`).first();
       const anchor = row.locator(`[data-lm-blocksubtype="${target}"]`).first();
+      // Drag and drop is off by default (layout manager toolbar toggle).
+      const dragToggle = page.locator('[data-lm-dragdrop]').first();
+      if ((await dragToggle.getAttribute('aria-pressed')) !== 'true') await dragToggle.click();
+      await expect(dragToggle).toHaveAttribute('aria-pressed', 'true');
       await mouseDrag(page, moved.locator('.title').first(), anchor, { x: 4 });
       await expect.poll(order, { message: 'particle order after the drop' }).not.toEqual(before);
       const after = await order();
