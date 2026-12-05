@@ -40,6 +40,39 @@ trait RendersThemePages
     }
 
     /**
+     * The CSS of a rendered page's stylesheets (local files) and style elements, in document order.
+     *
+     * @return list<string>
+     */
+    private function pageStylesheets(string $html): array
+    {
+        $document = new \DOMDocument();
+        libxml_use_internal_errors(true);
+        $document->loadHTML($html, LIBXML_NOERROR);
+        libxml_clear_errors();
+
+        $sheets = [];
+        foreach ((new \DOMXPath($document))->query('//link[@rel="stylesheet"] | //style') ?: [] as $node) {
+            if (!$node instanceof \DOMElement) {
+                continue;
+            }
+            if ($node->tagName === 'style') {
+                $sheets[] = $node->textContent;
+                continue;
+            }
+            $href = $node->getAttribute('href');
+            $path = parse_url($href, PHP_URL_PATH);
+            if (preg_match('#^(https?:)?//#', $href) || !is_string($path)) {
+                continue;
+            }
+            self::assertFileExists(GENESIS_ROOT . $path, "Stylesheet {$href}");
+            $sheets[] = (string) file_get_contents(GENESIS_ROOT . $path);
+        }
+
+        return $sheets;
+    }
+
+    /**
      * The theme details of a platform variant of the theme (Joomla, else WordPress, else Grav),
      * with only the stylesheets the shared folders have: platform stylesheets
      * (themes/<theme>/<platform>/scss) need that platform's theme folder.

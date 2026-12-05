@@ -124,6 +124,33 @@ final class MenuContrast
     }
 
     /**
+     * The page prepared as the contrast checks see it, for each width: the first dropdown open with an added active
+     * item and nested parent item (desktop, 1440 px), the menu in the shown offcanvas panel (mobile, 375 px).
+     *
+     * @return array<string, array{0: \DOMDocument, 1: float}> mode => prepared document, viewport width
+     */
+    public static function openMenus(string $html): array
+    {
+        $documents = [];
+        foreach (['desktop' => 1440.0, 'mobile' => 375.0] as $mode => $width) {
+            $document = new \DOMDocument();
+            libxml_use_internal_errors(true);
+            $document->loadHTML($html, LIBXML_NOERROR);
+            libxml_clear_errors();
+            self::prepare($document, new \DOMXPath($document), $mode);
+            $documents[$mode] = [$document, $width];
+        }
+
+        return $documents;
+    }
+
+    /** The minimal user agent stylesheet that the checks put before the page's stylesheets. */
+    public static function userAgent(): string
+    {
+        return self::USER_AGENT;
+    }
+
+    /**
      * @return array<string, \DOMElement|string>|string the items to check (with "missing": why there is no menu to
      *         check), or why the page has nothing to check
      */

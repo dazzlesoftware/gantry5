@@ -12,7 +12,8 @@ namespace Genesis\Tests\Integration\Support;
  * (the background colours of the element and its ancestors, composited). It implements what the colour checks
  * need: selectors (type, id, class, attribute, :not/:is/:where/:has, structural and state pseudo-classes, the
  * four combinators, pseudo-elements), specificity, !important, source order, inheritance, custom properties
- * with var() fallbacks, the background and border shorthands, opacity, and @media for one viewport width. A state
+ * with var() fallbacks, the background, border and font shorthands, opacity, the font family and weight of the
+ * text of ::before/::after (pseudoTexts, for the icon font checks), and @media for one viewport width. A state
  * (:hover) is given as a set of elements. Layout is not computed: the background of an element is the one of
  * its ancestors in the document, which is what a dropdown or an offcanvas panel shows when it paints its own
  * background (the checks require that, see ThemeMenuContrastTest).
@@ -57,7 +58,7 @@ final class CssCascade
     ];
 
     /** Properties whose cascaded value is kept (custom properties are always kept). */
-    private const PROPERTIES = ['color', 'background-color', 'background-image', 'border-top-color', 'border-top-style', 'border-top-width', 'content', 'display', 'visibility', 'opacity',
+    private const PROPERTIES = ['color', 'background-color', 'background-image', 'border-top-color', 'border-top-style', 'border-top-width', 'content', 'display', 'visibility', 'opacity', 'font-family', 'font-weight',
         // Where a frame image sits around a glyph (backdrops()).
         'background-position', 'background-size', 'background-repeat', 'width', 'height', 'box-sizing', 'text-align',
         'padding-top', 'padding-right', 'padding-bottom', 'padding-left'];
@@ -183,6 +184,63 @@ final class CssCascade
         }
 
         return null;
+    }
+
+    /**
+     * The text that the ::before and ::after pseudo-elements of an element draw (the strings of their content,
+     * CSS escapes decoded; not alternative text after "/"), with the font that draws it.
+     *
+     * @return list<array{pseudo: string, text: string, family: list<string>, weight: int, rules: string}>
+     */
+    public function pseudoTexts(\DOMElement $element): array
+    {
+        $texts = [];
+        foreach (['before', 'after'] as $pseudo) {
+            $style = $this->style($element, $pseudo);
+            $content = trim((string) $style['content']);
+            if ($style['display'] === 'none' || !preg_match_all('/"((?:[^"\\\\]|\\\\.)*)"|\'((?:[^\'\\\\]|\\\\.)*)\'|(\/)/s', $content, $matches, PREG_SET_ORDER)) {
+                continue;
+            }
+            $text = '';
+            foreach ($matches as $match) {
+                if (($match[3] ?? '') === '/') {
+                    break;
+                }
+                $text .= self::unescape($match[1] !== '' ? $match[1] : ($match[2] ?? ''));
+            }
+            if ($text === '') {
+                continue;
+            }
+            $family = [];
+            foreach (self::splitTopLevel((string) $style['font-family'], ',') as $name) {
+                $family[] = strtolower(trim(trim($name), '"\''));
+            }
+            $texts[] = [
+                'pseudo' => $pseudo,
+                'text' => $text,
+                'family' => $family,
+                'weight' => (int) $style['font-weight'],
+                'rules' => implode('; ', array_filter([
+                    $style['origin']['content'] ?? null,
+                    $style['origin']['font-family'] ?? null,
+                    $style['origin']['font-weight'] ?? null,
+                ])),
+            ];
+        }
+
+        return $texts;
+    }
+
+    /** A CSS string's text with its escapes decoded (UTF-8). */
+    private static function unescape(string $string): string
+    {
+        return (string) preg_replace_callback('/\\\\(?:([0-9a-fA-F]{1,6})[ \t\n\r\f]?|(\R)|(.))/su', static function (array $m): string {
+            if (($m[1] ?? '') !== '') {
+                return (string) mb_chr((int) hexdec($m[1]), 'UTF-8');
+            }
+
+            return ($m[2] ?? '') !== '' ? '' : ($m[3] ?? '');
+        }, $string);
     }
 
     /**
@@ -686,6 +744,26 @@ final class CssCascade
             ? ($parent['text-align'] ?? 'start')
             : ($textAlign === 'initial' ? 'start' : strtolower(trim($textAlign)));
 
+        // Fonts inherit (the user agent's default is a serif font of weight 400).
+        $family = $value('font-family');
+        $style['font-family'] = match (true) {
+            // An empty value (Bootstrap's "--bs-btn-font-family: ;") is invalid at computed-value time: inherited.
+            $family === null, trim($family) === '', in_array(strtolower($family), ['inherit', 'unset', 'revert', 'revert-layer'], true) => $parent['font-family'] ?? 'serif',
+            strtolower($family) === 'initial' => 'serif',
+            default => $family,
+        };
+        $parentWeight = $parent['font-weight'] ?? 400;
+        $weight = strtolower((string) $value('font-weight'));
+        $style['font-weight'] = match (true) {
+            $weight === 'normal', $weight === 'initial' => 400,
+            $weight === 'bold' => 700,
+            // The relative weights of CSS Fonts 4 (bolder/lighter of the inherited weight).
+            $weight === 'bolder' => $parentWeight < 350 ? 400 : ($parentWeight < 550 ? 700 : 900),
+            $weight === 'lighter' => $parentWeight < 550 ? 100 : ($parentWeight < 750 ? 400 : 700),
+            is_numeric($weight) => (int) $weight,
+            default => $parentWeight,
+        };
+
         // The element is kept with its style (its object id stays its own, see $hover).
         $style['element'] = $element;
 
@@ -794,6 +872,27 @@ final class CssCascade
             }
 
             return $result;
+        }
+        if ($property === 'font') {
+            if ($global) {
+                return ['font-family' => $v, 'font-weight' => $v];
+            }
+            // [style] [variant] [weight] [stretch] size[/line-height] family; a system font (caption, menu...)
+            // sets neither longhand that the checks read to anything they know.
+            $tokens = self::splitTopLevel($value, ' ');
+            $weight = 'normal';
+            foreach ($tokens as $n => $token) {
+                $t = strtolower($token);
+                if (preg_match('/^(bold|bolder|lighter|[1-9]00)$/', $t) || str_starts_with($t, 'var(')) {
+                    $weight = $t;
+                } elseif (preg_match('/^(-?[\d.]+[a-z%]*|xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)(\/.*)?$/', $t) || str_starts_with($t, 'calc(')) {
+                    $family = trim(implode(' ', array_slice($tokens, $n + 1)));
+
+                    return $family !== '' ? ['font-family' => $family, 'font-weight' => $weight] : [];
+                }
+            }
+
+            return [];
         }
         if (in_array($property, ['border-color', 'border-style', 'border-width'], true)) {
             $first = self::splitTopLevel($value, ' ')[0] ?? $value;
@@ -951,7 +1050,7 @@ final class CssCascade
     private function addRule(string $selectorText, string $block, int $order, array $media): void
     {
         // Rules without a property the checks read (most icon font rules have only "content").
-        if (!preg_match('/(?:^|[;\s])(--|color|background|border|content|display|visibility)/i', $block)) {
+        if (!preg_match('/(?:^|[;\s])(--|color|background|border|content|display|visibility|font)/i', $block)) {
             return;
         }
         $decls = [];
@@ -970,7 +1069,7 @@ final class CssCascade
                 $important = true;
                 $value = trim(substr($value, 0, -strlen($m[0])));
             }
-            if (str_starts_with($property, '--') || in_array($property, self::PROPERTIES, true) || in_array($property, ['background', 'border', 'border-top', 'border-color', 'border-style', 'border-width'], true)) {
+            if (str_starts_with($property, '--') || in_array($property, self::PROPERTIES, true) || in_array($property, ['background', 'border', 'border-top', 'border-color', 'border-style', 'border-width', 'font'], true)) {
                 $decls[] = [$property, $value, $important];
             }
         }

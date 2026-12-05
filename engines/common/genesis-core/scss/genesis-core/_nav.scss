@@ -253,6 +253,15 @@
     }
 }
 
+// The submenu indicator of a parent item, in the main menu, the mobile menu and a theme's own menu. Bootstrap draws
+// a border caret (empty content); the themes replace it with a Font Awesome glyph (content: "\f107"), which
+// Gantry's menu drew in the FontAwesome font. The font is given here, for every theme: without it the glyph had the
+// text font of the button and showed as an empty box. An empty content (the border caret) draws no text.
+.g-menu-parent-indicator::after {
+    font-family: $fa-font-family;
+    font-weight: $fa-font-weight;
+}
+
 [dir="rtl"] {
     .g-main-nav .g-menu-parent-indicator.dropdown-toggle,
     #g-mobilemenu-container .g-menu-parent-indicator.dropdown-toggle {

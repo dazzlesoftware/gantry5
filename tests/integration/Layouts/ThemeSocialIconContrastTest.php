@@ -62,7 +62,7 @@ final class ThemeSocialIconContrastTest extends IntegrationTestCase
             GENESIS_ROOT . "/themes/{$theme}/common/images",
             GENESIS_ROOT . "/themes/{$theme}/common",
         ];
-        $sheets = array_merge([self::USER_AGENT], $this->stylesheets($xpath));
+        $sheets = array_merge([self::USER_AGENT], $this->pageStylesheets($html));
         $failures = [];
         foreach (['desktop' => 1440.0, 'phone' => 375.0] as $mode => $width) {
             $css = new CssCascade($sheets, $width);
@@ -100,31 +100,5 @@ final class ThemeSocialIconContrastTest extends IntegrationTestCase
             $this->markTestIncomplete("{$theme}: known issue (fixtures/social-icons-below-contrast.txt): " . \implode('; ', \array_slice($failures, 0, 3)));
         }
         self::assertSame([], $failures, "{$theme}: social icons below the 3:1 non-text contrast");
-    }
-
-    /**
-     * @return list<string> the CSS of the page's local stylesheets and style elements, in document order
-     */
-    private function stylesheets(\DOMXPath $xpath): array
-    {
-        $sheets = [];
-        foreach ($xpath->query('//link[@rel="stylesheet"] | //style') ?: [] as $node) {
-            if (!$node instanceof \DOMElement) {
-                continue;
-            }
-            if ($node->tagName === 'style') {
-                $sheets[] = $node->textContent;
-                continue;
-            }
-            $href = $node->getAttribute('href');
-            $path = parse_url($href, PHP_URL_PATH);
-            if (preg_match('#^(https?:)?//#', $href) || !is_string($path)) {
-                continue;
-            }
-            self::assertFileExists(GENESIS_ROOT . $path, "Stylesheet {$href}");
-            $sheets[] = (string) file_get_contents(GENESIS_ROOT . $path);
-        }
-
-        return $sheets;
     }
 }

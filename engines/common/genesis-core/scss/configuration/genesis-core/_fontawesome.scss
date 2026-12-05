@@ -11,3 +11,9 @@ $fa-angle-down: '\f107';
 $fa-times: '\f00d';
 $fa-bars: '\f0c9';
 $fa-folder-open: '\f07c';
+
+// The font of a Font Awesome glyph that a stylesheet draws (content: $fa-angle-down): the solid face of the
+// version the outline loads (page.fontawesome.version: 7, 6 or 5), else the version 4 family of 6 and 7
+// ("FontAwesome", with the old codepoints). Without it the glyph is drawn in the text font: an empty box.
+$fa-font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free", FontAwesome !default;
+$fa-font-weight: 900 !default;

@@ -96,6 +96,7 @@ abstract class IntegrationTestCase extends TestCase
         // Caches of the test helpers, shared by the tests of a class (the same stylesheets at every width).
         CssCascade::clearCache();
         BackgroundImages::clearCache();
+        IconFonts::clearCache();
 
         parent::tearDownAfterClass();
     }

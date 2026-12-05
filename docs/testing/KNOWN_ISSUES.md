@@ -110,8 +110,11 @@ up every instance, and Kovana's menus open and close independently. Guard:
   Leviathan's hover is pale blue on dark bars and dark blue on the white footer. The test counts
   Leviathan's hexagon frame picture as the icon's backdrop although the glyph sits in its
   transparent middle; measuring that would need layout geometry the helpers do not compute.
-- Not fixed: some theme menus use Font Awesome carets without loading the icon font (empty glyph
-  boxes); this predates the current work.
+- Fixed: 34 themes drew their Font Awesome menu carets (mostly the indicator of a nested dropdown
+  item, Leviathan's and Kovana's in the mobile menu) in the text font, as empty boxes: Gantry's menu
+  gave the indicator the FontAwesome font, Genesis's Bootstrap toggle did not. Core now gives
+  `.g-menu-parent-indicator::after` the solid Font Awesome face (`$fa-font-family`);
+  `ThemeIconFontTest` checks that every icon glyph of a theme's page has a loaded font that draws it.
 - Fixed: in the layout manager, the block action icons no longer overlap a narrow block's title
   (for example "Logo / Image" in a small column): the title ends with an ellipsis and keeps its
   full text in a tooltip, also right to left (`block-title.test.js`, `admin.spec.ts`).
