@@ -201,7 +201,7 @@
 			color: $fixedside-text-color;
 			padding: 0.1rem 0.25rem !important;
 			&:hover {
-				color: social-hover-color($offcanvas-background);
+				color: $accent-color-1;
 			}
 		}
 	}

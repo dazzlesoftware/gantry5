@@ -91,6 +91,16 @@ abstract class IntegrationTestCase extends TestCase
         unset($this->genesis);
     }
 
+    public static function tearDownAfterClass(): void
+    {
+        // Caches of the test helpers, shared by the tests of a class (the same stylesheets at every width).
+        CssCascade::clearCache();
+        BackgroundImages::clearCache();
+        IconFonts::clearCache();
+
+        parent::tearDownAfterClass();
+    }
+
     /**
      * Boots the test theme (theme folder of the temporary site, shared genesis-core
      * engine) with the given outline as the current configuration.

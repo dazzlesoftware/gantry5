@@ -6995,6 +6995,11 @@ td {
   height: 0;
   overflow: hidden;
 }
+.g-menu-parent-indicator::after {
+  font-family: "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free", FontAwesome;
+  font-weight: 900;
+}
+
 [dir=rtl] .g-main-nav .g-menu-parent-indicator.dropdown-toggle,
 [dir=rtl] #g-mobilemenu-container .g-menu-parent-indicator.dropdown-toggle {
   right: auto;

@@ -17,6 +17,8 @@ use Genesis\Tests\Integration\Support\RendersThemePages;
  * social icons in its dark navigation took it (2.5:1). Colours are computed as in ThemeMenuContrastTest
  * (CssCascade over the stylesheets compiled from the theme's defaults; background images read by
  * BackgroundImages). The icon colour is the colour of the icon element in the link (the glyph is drawn with it).
+ * A frame image on the link (an outline with a transparent middle placed around the glyph, as Leviathan's
+ * hexagons) is not behind the glyph: what is behind the link is (CssCascade::backdrops()).
  *
  * @group theme-particles
  */
@@ -60,7 +62,7 @@ final class ThemeSocialIconContrastTest extends IntegrationTestCase
             GENESIS_ROOT . "/themes/{$theme}/common/images",
             GENESIS_ROOT . "/themes/{$theme}/common",
         ];
-        $sheets = array_merge([self::USER_AGENT], $this->stylesheets($xpath));
+        $sheets = array_merge([self::USER_AGENT], $this->pageStylesheets($html));
         $failures = [];
         foreach (['desktop' => 1440.0, 'phone' => 375.0] as $mode => $width) {
             $css = new CssCascade($sheets, $width);
@@ -79,7 +81,8 @@ final class ThemeSocialIconContrastTest extends IntegrationTestCase
                 foreach (['' => [], ' hover' => [$link]] as $state => $hover) {
                     $css->setHover($hover);
                     $color = $css->color($icon);
-                    [$backdrops] = $css->backdrops($icon, static fn (string $layer): ?array => BackgroundImages::paint($layer, $folders));
+                    // The glyph is centred in the link: a frame image around it is not its backdrop.
+                    [$backdrops] = $css->backdrops($icon, static fn (string $layer): ?array => BackgroundImages::paint($layer, $folders), $link);
                     foreach ($backdrops as $backdrop) {
                         $ratio = CssCascade::contrast($color, $backdrop);
                         if ($ratio < 3.0) {
@@ -97,31 +100,5 @@ final class ThemeSocialIconContrastTest extends IntegrationTestCase
             $this->markTestIncomplete("{$theme}: known issue (fixtures/social-icons-below-contrast.txt): " . \implode('; ', \array_slice($failures, 0, 3)));
         }
         self::assertSame([], $failures, "{$theme}: social icons below the 3:1 non-text contrast");
-    }
-
-    /**
-     * @return list<string> the CSS of the page's local stylesheets and style elements, in document order
-     */
-    private function stylesheets(\DOMXPath $xpath): array
-    {
-        $sheets = [];
-        foreach ($xpath->query('//link[@rel="stylesheet"] | //style') ?: [] as $node) {
-            if (!$node instanceof \DOMElement) {
-                continue;
-            }
-            if ($node->tagName === 'style') {
-                $sheets[] = $node->textContent;
-                continue;
-            }
-            $href = $node->getAttribute('href');
-            $path = parse_url($href, PHP_URL_PATH);
-            if (preg_match('#^(https?:)?//#', $href) || !is_string($path)) {
-                continue;
-            }
-            self::assertFileExists(GENESIS_ROOT . $path, "Stylesheet {$href}");
-            $sheets[] = (string) file_get_contents(GENESIS_ROOT . $path);
-        }
-
-        return $sheets;
     }
 }

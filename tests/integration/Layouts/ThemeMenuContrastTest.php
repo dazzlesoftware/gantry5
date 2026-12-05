@@ -62,7 +62,7 @@ final class ThemeMenuContrastTest extends IntegrationTestCase
 
         // Background images: url()s are relative to the compiled CSS (shared media folder); theme images are in
         // the theme's images folder.
-        $results = MenuContrast::measure($html, $this->stylesheets($html), [
+        $results = MenuContrast::measure($html, $this->pageStylesheets($html), [
             GENESIS_ROOT . "/tests/.sites/.cache/{$theme}/media/css-compiled",
             GENESIS_ROOT . "/themes/{$theme}/common/images",
             GENESIS_ROOT . "/themes/{$theme}/common",
@@ -98,38 +98,5 @@ final class ThemeMenuContrastTest extends IntegrationTestCase
 
         self::assertGreaterThan(0, $checked, 'Something was checked.');
         self::assertSame([], $failures, "{$theme}: menu colours below WCAG AA contrast");
-    }
-
-    /**
-     * The CSS of the page's stylesheets (local files) and style elements, in document order.
-     *
-     * @return list<string>
-     */
-    private function stylesheets(string $html): array
-    {
-        $document = new \DOMDocument();
-        libxml_use_internal_errors(true);
-        $document->loadHTML($html, LIBXML_NOERROR);
-        libxml_clear_errors();
-
-        $sheets = [];
-        foreach ((new \DOMXPath($document))->query('//link[@rel="stylesheet"] | //style') ?: [] as $node) {
-            if (!$node instanceof \DOMElement) {
-                continue;
-            }
-            if ($node->tagName === 'style') {
-                $sheets[] = $node->textContent;
-                continue;
-            }
-            $href = $node->getAttribute('href');
-            $path = parse_url($href, PHP_URL_PATH);
-            if (preg_match('#^(https?:)?//#', $href) || !is_string($path)) {
-                continue;
-            }
-            self::assertFileExists(GENESIS_ROOT . $path, "Stylesheet {$href}");
-            $sheets[] = (string) file_get_contents(GENESIS_ROOT . $path);
-        }
-
-        return $sheets;
     }
 }

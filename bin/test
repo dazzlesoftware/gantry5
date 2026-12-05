@@ -30,6 +30,17 @@
  */
 
 const SUPPORTED_VERSIONS = ['8.3', '8.4', '8.5'];
+// OPcache for the command line (off by default; a php.ini setting, so passed with -d). The integration tests
+// include thousands of compiled configuration, blueprint and Twig files (every theme): without OPcache, PHP keeps
+// the strings of every included file until the process ends, and a full integration run exhausted the 1 GB
+// memory limit (10 themes of ThemeSettingsValidationTest: 114 MB without, 35 MB with). Ignored where OPcache
+// is not installed.
+const OPCACHE = [
+    '-d', 'opcache.enable_cli=1',
+    '-d', 'opcache.memory_consumption=512',
+    '-d', 'opcache.interned_strings_buffer=64',
+    '-d', 'opcache.max_accelerated_files=100000',
+];
 // Suite => [PHPUnit configuration, test suite name in it (null: all)].
 const SUITES = [
     'php83' => ['phpunit.xml.dist', 'php83'],
@@ -105,7 +116,7 @@ foreach ($binaries as $version => $binary) {
         echo "\n=== PHP {$version} - {$suite} ===\n";
         [$configuration, $testsuite] = SUITES[$suite];
         $extra = SUITES[$suite][2] ?? [];
-        $base = array_merge([$binary, $phpunit, '--configuration', $configuration], $testsuite ? ['--testsuite', $testsuite] : [], $extra);
+        $base = array_merge([$binary], OPCACHE, [$phpunit, '--configuration', $configuration], $testsuite ? ['--testsuite', $testsuite] : [], $extra);
 
         if ($suite === 'themes') {
             // One process per theme: compiled templates of all themes do not fit in one process.
