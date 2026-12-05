@@ -25,14 +25,13 @@
                                 data-lm-category="{{ item._genesis_category_slug|default('general') }}"
                                 {% if isDisabled %}
                                 data-lm-disabled=""
-                                data-lm-nodrag=""
                                 title="{{ 'GENESIS_PLATFORM_PARTICLE_DISABLED'|trans }}"
                                 {% endif %}
                             >
-                                <span class="particle-icon" {{ isDisabled ? 'data-lm-disabled data-lm-nodrag' : '' }}>
-                                    <i class="fa fa-fw {{ item.icon|default('fa-cube') }}" aria-hidden="true" {{ isDisabled ? 'data-lm-disabled data-lm-nodrag' : '' }}></i>
+                                <span class="particle-icon" {{ isDisabled ? 'data-lm-disabled' : '' }}>
+                                    <i class="fa fa-fw {{ item.icon|default('fa-cube') }}" aria-hidden="true" {{ isDisabled ? 'data-lm-disabled' : '' }}></i>
                                 </span>
-                                <span class="particle-title" {{ isDisabled ? 'data-lm-disabled data-lm-nodrag' : '' }}>{{ item.name }}</span>
+                                <span class="particle-title" {{ isDisabled ? 'data-lm-disabled' : '' }}>{{ item.name }}</span>
                             </div>
                         {%  endfor %}
                     {% endfor %}
@@ -89,10 +88,6 @@
                 {# Reorder mode: the layout as an outline next to the visual layout (lm/reorder-tree.js). #}
                 <button type="button" class="button" data-lm-reorder aria-pressed="false" aria-controls="lm-reorder-panel">
                     <i class="fa fa-fw fa-sitemap" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LM_REORDER'|trans }}</span>
-                </button>
-                {# Drag and drop is optional: every rearrangement is also available from the element menus. #}
-                <button type="button" class="button" data-lm-dragdrop aria-pressed="false">
-                    <i class="fa fa-fw fa-hand-paper" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LM_DRAGDROP'|trans }}</span>
                 </button>
                 <details class="lm-shortcuts">
                     <summary class="button"><i class="fa fa-fw fa-keyboard" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LM_SHORTCUTS'|trans }}</span></summary>
@@ -165,8 +160,6 @@
             </div>
         </div>
     </div>
-
-    <div id="trash" data-lm-eraseblock=""><div class="trash-zone">&times;</div><span>{{ 'GENESIS_PLATFORM_DROP_DELETE'|trans }}</span></div>
 </div>
 {% endif %}
 {% endblock %}

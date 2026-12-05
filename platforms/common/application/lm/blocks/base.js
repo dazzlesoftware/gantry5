@@ -188,18 +188,6 @@ Object.assign(Base.prototype, {
         return this.fresh;
     },
 
-    dropzone: function() {
-        return 'data-lm-dropzone';
-    },
-
-    addDropzone: function() {
-        this.block.data('lm-dropzone', true);
-    },
-
-    removeDropzone: function() {
-        this.block.data('lm-dropzone', null);
-    },
-
     layout: function() {},
     onRendered: function() {},
 

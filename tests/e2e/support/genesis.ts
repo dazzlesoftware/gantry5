@@ -72,25 +72,6 @@ export async function saveAndWait(page: Page, platform: Platform, button: Locato
   return answer;
 }
 
-/** Drag with real mouse events (the Genesis layout manager uses its own mouse/pointer drag & drop). */
-export async function mouseDrag(page: Page, source: Locator, target: Locator, offset: { x?: number; y?: number } = {}): Promise<void> {
-  await source.scrollIntoViewIfNeeded();
-  const from = await source.boundingBox();
-  if (!from) throw new Error('drag source is not visible');
-  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
-  await page.mouse.down();
-  // Move a little first so the drag starts, then travel to the target.
-  await page.mouse.move(from.x + from.width / 2 + 10, from.y + from.height / 2 + 10, { steps: 5 });
-  await target.scrollIntoViewIfNeeded();
-  const to = await target.boundingBox();
-  if (!to) throw new Error('drop target is not visible');
-  const x = to.x + (offset.x ?? to.width / 2);
-  const y = to.y + (offset.y ?? to.height / 2);
-  await page.mouse.move(x, y, { steps: 25 });
-  await page.mouse.move(x + 2, y + 2, { steps: 5 });
-  await page.mouse.up();
-}
-
 /**
  * Waits until the page is visually stable: no finite animation runs and the Genesis content (and its
  * ancestors) is opaque, twice in a row 300ms apart. Genesis fades in the content it loads (fadeIn of

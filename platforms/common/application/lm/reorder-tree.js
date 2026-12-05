@@ -112,7 +112,7 @@ class ReorderTree {
             type = S.typeOf(element),
             kind = S.kindOf(element),
             children = ['grid', 'block', 'section', 'offcanvas', 'container', 'div'].includes(type) ? this.model(element) : [];
-        return { element: element, id: S.idOf(element), kind: kind, title: ops.title(element), children: children };
+        return { element: element, id: S.idOf(element), kind: kind, title: ops.title(element), subtype: element.getAttribute('data-lm-blocksubtype') || '', children: children };
     }
 
     allIds() { return Array.from(S.getRoot().querySelectorAll('[data-lm-id]')).map((element) => S.idOf(element)); }
@@ -127,7 +127,8 @@ class ReorderTree {
 
     matches(item) {
         if (!this.query) { return true; }
-        let text = (item.title + ' ' + t('KIND_' + item.kind.toUpperCase())).toLowerCase();
+        // The title, the kind and the particle type ("custom" finds a custom HTML particle whatever its title).
+        let text = (item.title + ' ' + t('KIND_' + item.kind.toUpperCase()) + ' ' + item.subtype).toLowerCase();
         return text.indexOf(this.query) !== -1 || item.children.some((child) => this.matches(child));
     }
 

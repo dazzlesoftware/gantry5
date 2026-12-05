@@ -1,3 +1,5 @@
+// lm/layoutmanager.js: the layout page's state (builder, history, saved state), Clear Layout and
+// the unsaved changes indicator. The layout manager has no drag and drop.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import dom from '@admin/utils/dom-effects.js';
 import '@admin/ui/popover.js'; // provides dom().position(), loaded by lm/index.js in the app
@@ -22,12 +24,11 @@ const structure = () => [{
 
 let builder, history, savestate, lm;
 
-const node = (id) => document.querySelector('[data-lm-root] [data-lm-id="' + id + '"]:not(.original-placeholder)');
+const node = (id) => document.querySelector('[data-lm-root] [data-lm-id="' + id + '"]');
 const ids = (container) => Array.from(container.children).map((child) => child.getAttribute('data-lm-id')).filter(Boolean);
 
 const mount = (data = structure()) => {
     document.body.innerHTML = '<div data-genesis-container>' +
-        '<div data-lm-eraseblock><div class="trash-zone"></div></div>' +
         '<button data-save="Layout"><span>Save</span></button>' +
         '<div data-lm-container><div data-lm-root=\'{"layout":[]}\' data-lm-page="default"></div></div>' +
         '</div>';
@@ -35,185 +36,21 @@ const mount = (data = structure()) => {
     builder.load();
     history = new LMHistory(builder.serialize(), { name: 'default' });
     savestate = new SaveState(builder.serialize(null, true));
-    lm = new LayoutManager('[data-lm-container]', {
-        delegate: '[data-lm-blocktype]',
-        droppables: '[data-lm-dropzone]',
-        builder, history, savestate
-    });
+    lm = new LayoutManager('[data-lm-container]', { builder, history, savestate });
 };
 
 describe('lm/layoutmanager', () => {
     beforeEach(() => mount());
 
-    it('wires drag & drop, eraser, builder and history on init', () => {
+    it('holds the builder, history, saved state and the layout operations, and no drag and drop', () => {
         expect(lm.builder).toBe(builder);
         expect(lm.history).toBe(history);
         expect(lm.savestate).toBe(savestate);
-        expect(lm.eraser.element).toBe(document.querySelector('[data-lm-eraseblock]'));
-        expect(lm.dragdrop.attached).toBe(true);
-        // Grids stop showing hover affordances until a drag starts.
-        expect(document.querySelector('[data-lm-blocktype="grid"]').classList.contains('no-hover')).toBe(false);
-        const previous = lm.dragdrop;
-        lm.refresh();
-        expect(lm.dragdrop).not.toBe(previous);
-        expect(previous.attached).toBe(false);
-    });
-
-    it('does nothing without a container element', () => {
-        document.body.innerHTML = '';
-        const empty = new LayoutManager('[data-lm-container]', {});
-        expect(empty.dragdrop).toBeUndefined();
-        expect(empty.refresh()).toBeUndefined();
-    });
-
-    it('start() keeps a placeholder copy and fixes the dragged block', () => {
-        const element = dom(node('b1'));
-        lm.start({}, element);
-        expect(document.querySelector('[data-lm-root]').classList.contains('moving')).toBe(true);
-        expect(lm.block).toBe(builder.get('b1'));
-        expect(lm.originalType).toBe('block');
-        const clone = lm.original[0];
-        expect(clone.classList.contains('original-placeholder')).toBe(true);
-        expect(clone.previousElementSibling).toBe(element[0]);
-        expect(element[0].style.position).toBe('fixed');
-        expect(lm.placeholder[0].nextElementSibling).toBe(element[0]);
-        expect(document.querySelector('[data-lm-blocktype="grid"]').classList.contains('no-hover')).toBe(true);
-    });
-
-    it('location() shows the placeholder beside a block for a sideways move', () => {
-        lm.start({}, dom(node('b1')));
-        lm.location({}, { x: 'before', y: 'above' }, node('bA'));
-        expect(lm.placeholder[0].nextElementSibling).toBe(node('bA'));
-        expect(lm.placeholder[0].style.display).toBe('block');
-        expect(lm.placeholder[0].classList.contains('in-between')).toBe(true);
-    });
-
-    // Regression: the "same position" short-circuit compared freshly created
-    // dom-collection wrappers (always different objects) and took the
-    // farthest instead of the nearest previous sibling, so a placeholder was
-    // drawn where the block already is.
-    it('location() ignores dropping a block right after its own previous sibling', () => {
-        lm.start({}, dom(node('b1')));
-        lm.location({}, { x: 'after', y: 'above' }, node('b0'));
-        expect(lm.placeholder[0].style.display).toBe('none');
-        expect(lm.placeholder[0].nextElementSibling).toBe(node('b1'));
-    });
-
-    it('location() ignores dropping a block right before its own next sibling', () => {
-        lm.start({}, dom(node('b0')));
-        lm.location({}, { x: 'before', y: 'above' }, node('b1'));
-        expect(lm.placeholder[0].style.display).toBe('none');
-    });
-
-    it('location() refuses new particles on occupied preset columns', () => {
-        const picker = document.createElement('div');
-        picker.className = 'particles-container';
-        picker.innerHTML = '<div data-lm-blocktype="particle" data-lm-subtype="logo">Logo</div>';
-        document.body.appendChild(picker);
-        const element = dom(picker.firstElementChild);
-        lm.dragdrop.element = element; // DragDrop sets this before emitting start
-        lm.start({}, element);
-        expect(lm.block.isNew()).toBe(true);
-        lm.dragdrop.matched = node('b0');
-        lm.location({}, { x: 'before', y: 'above' }, node('b0'));
-        expect(lm.dragdrop.matched).toBe(false);
-        expect(lm.placeholder[0].isConnected).toBe(false);
-    });
-
-    it('stop() moves a block to the placeholder position and records history', () => {
-        const element = dom(node('b1'));
-        lm.start({}, element);
-        lm.location({}, { x: 'before', y: 'above' }, node('bA'));
-        lm.dragdrop.matched = node('bA');
-        lm.stop({}, node('bA'), element);
-
-        expect(ids(node('g1'))).toEqual(['b1', 'bA', 'b0']);
-        expect(document.querySelector('.original-placeholder')).toBeNull();
-        expect(lm.placeholder[0].isConnected).toBe(false);
-        expect(history.index).toBe(1);
-        expect(history.get().data[0].children[0].children.map((block) => block.id)).toEqual(['b1', 'bA', 'b0']);
-    });
-
-    // Regression: stop() read `siblings`, a `let` scoped to an earlier
-    // if-block, so dropping a row (grid) threw a ReferenceError.
-    it('stop() moves a row (grid) above another row', () => {
-        const element = dom(node('g2'));
-        lm.start({}, element);
-        expect(lm.originalType).toBe('grid');
-        lm.location({}, { x: 'before', y: 'above' }, node('g1'));
-        lm.dragdrop.matched = node('g1');
-        expect(() => lm.stop({}, node('g1'), element)).not.toThrow();
-        expect(ids(node('s1'))).toEqual(['g2', 'g1']);
-        expect(history.get().data[0].children.map((grid) => grid.id)).toEqual(['g2', 'g1']);
-    });
-
-    it('stop() without a match only drops the placeholder', () => {
-        const element = dom(node('b1'));
-        lm.start({}, element);
-        lm.location({}, { x: 'before', y: 'above' }, node('bA'));
-        lm.dragdrop.matched = false;
-        lm.stop({}, node('bA'), element);
-        expect(lm.placeholder[0].isConnected).toBe(false);
-        expect(history.index).toBe(0);
-    });
-
-    it('stop() over the trash zone leaves the layout untouched', () => {
-        const element = dom(node('b1'));
-        lm.start({}, element);
-        lm.dragdrop.lastOvered = document.querySelector('.trash-zone');
-        lm.dragdrop.matched = node('bA');
-        lm.stop({}, node('bA'), element);
-        const blocks = Array.from(node('g1').querySelectorAll(':scope > [data-lm-id]:not(.original-placeholder)'), (child) => child.dataset.lmId);
-        expect(blocks).toEqual(['bA', 'b0', 'b1']);
-        expect(history.index).toBe(0);
-        expect(builder.map.b1).toBeDefined();
-    });
-
-    it('stop() drops a particle into an empty row inside a new full-width column', () => {
-        builder.insert('g3', { type: 'grid', attributes: {} }, 's1');
-        const element = dom(node('p1'));
-        lm.start({}, element);
-        lm.location({}, { x: 'before', y: 'above' }, node('g3'));
-        expect(lm.placeholder[0].parentElement).toBe(node('g3'));
-        lm.dragdrop.matched = node('g3');
-        lm.stop({}, node('g3'), element);
-
-        const block = node('g3').querySelector(':scope > [data-lm-blocktype="block"]');
-        expect(block).not.toBeNull();
-        expect(block.classList.contains('col-12')).toBe(true);
-        expect(block.querySelector('[data-lm-id="p1"]')).not.toBeNull();
-        const serialGrid = history.get().data[0].children.find((grid) => grid.id === 'g3');
-        expect(serialGrid.children[0].children[0]).toMatchObject({ id: 'p1' });
-    });
-
-    it('removeElement() erases the dragged block and its children and rebalances spans', () => {
-        const element = dom(node('b1'));
-        lm.start({}, element);
-        lm.removeElement({}, element);
-        expect(node('b1')).toBeNull();
-        expect(builder.map.b1).toBeUndefined();
-        expect(builder.map.p1).toBeUndefined();
-        expect(builder.get('bA').getColumnSpan()).toBe(6);
-        expect(builder.get('b0').getColumnSpan()).toBe(6);
-        expect(history.get().data[0].children[0].children.map((block) => block.id)).toEqual(['bA', 'b0']);
-        expect(document.querySelector('[data-lm-root]').classList.contains('moving')).toBe(false);
-    });
-
-    it('nolocation() toggles erase mode when hovering the trash', () => {
-        lm.start({}, dom(node('b1')));
-        lm.nolocation({ type: 'mousemove', target: document.querySelector('.trash-zone') });
-        expect(lm.dragdrop.removeElement).toBe(true);
-        lm.nolocation({ type: 'mousemove', target: node('bA') });
-        expect(lm.dragdrop.removeElement).toBe(false);
-    });
-
-    it('stopAnimation() restores the root and column classes', () => {
-        const element = dom(node('b1'));
-        lm.start({}, element);
-        lm.stopAnimation(element);
-        expect(document.querySelector('[data-lm-root]').classList.contains('moving')).toBe(false);
-        expect(document.querySelector('.original-placeholder')).toBeNull();
-        expect(node('b1').classList.contains('col-4')).toBe(true);
+        expect(typeof lm.operations.move).toBe('function');
+        expect(lm.dragdrop).toBeUndefined();
+        expect(lm.eraser).toBeUndefined();
+        // The rendered layout has no drop zones.
+        expect(document.querySelector('[data-lm-dropzone]')).toBeNull();
     });
 
     it('clear() removes particle blocks, keeps sections and records history', () => {
@@ -237,6 +74,48 @@ describe('lm/layoutmanager', () => {
         expect(builder.map.p1).toBeDefined();
     });
 
+    it('clear() limited to a row only empties that row', () => {
+        lm.clear(dom(node('g1')), { save: true, dropLastGrid: true, emptyInherits: true });
+        expect(builder.map.b1).toBeUndefined();
+        expect(node('p1')).toBeNull();
+        expect(builder.map.b2).toBeDefined();
+        expect(node('p2')).not.toBeNull();
+        expect(history.index).toBe(1);
+    });
+
+    it('clear() with default options keeps inheriting sections', () => {
+        node('s1').classList.add('g-inheriting');
+        const before = history.get().data;
+        lm.clear();
+        expect(builder.map.b1).toBeDefined();
+        expect(node('p1')).not.toBeNull();
+        expect(history.get().data).toEqual(before);
+    });
+
+    it('clear() leaves sections without inheritance alone (regression: hasInheritance was not called)', () => {
+        const section = builder.get('s1');
+        const disable = vi.spyOn(section, 'disableInheritance');
+        lm.clear(null, { save: false, dropLastGrid: false, emptyInherits: true });
+        expect(disable).not.toHaveBeenCalled();
+    });
+
+    it('clear() resets inheritance on sections it empties', () => {
+        builder.get('s1').setInheritance({ outline: 'home', include: ['children'] });
+        builder.get('s1').enableInheritance();
+        lm.clear(null, { save: false, dropLastGrid: false, emptyInherits: true });
+        expect(builder.get('s1').inherit).toEqual({});
+        expect(node('s1').classList.contains('g-inheriting')).toBe(false);
+    });
+
+    it('removeEmptyRows() keeps the last empty row unless asked', () => {
+        builder.insert('g3', { type: 'grid', attributes: {} }, 's1');
+        builder.insert('g4', { type: 'grid', attributes: {} }, 's1');
+        lm.removeEmptyRows(false);
+        expect(ids(node('s1'))).toEqual(['g1', 'g2', 'g4']);
+        lm.removeEmptyRows(true);
+        expect(ids(node('s1'))).toEqual(['g1', 'g2']);
+    });
+
     it('updatePendingChanges() flags pending changes and marks changed particles', () => {
         builder.get('p1').setAttribute('enabled', 0);
         lm.updatePendingChanges();
@@ -252,20 +131,19 @@ describe('lm/layoutmanager', () => {
         expect(save.querySelector('.changes-indicator')).toBeNull();
     });
 
-    it('singles() enables and disables grid hover', () => {
-        lm.singles('enable');
-        expect(node('g1').classList.contains('no-hover')).toBe(true);
-        lm.singles('disable');
-        expect(node('g1').classList.contains('no-hover')).toBe(false);
+    it('updatePendingChanges() treats a missing saved state as a change', () => {
+        lm.savestate = new SaveState();
+        lm.updatePendingChanges();
+        expect(flags.get('pending')).toBe(true);
+        lm.updatePendingChanges();
+        expect(document.querySelectorAll('[data-save="Layout"] .changes-indicator')).toHaveLength(1);
     });
 
-    it('reacts to drag & drop events emitted by DragDrop', () => {
-        const element = dom(node('b1'));
-        lm.dragdrop.emit('dragdrop:start', {}, element);
-        expect(lm.block).toBe(builder.get('b1'));
-        lm.dragdrop.emit('dragdrop:location', {}, { x: 'before', y: 'above' }, node('bA'), element);
-        expect(lm.placeholder[0].nextElementSibling).toBe(node('bA'));
-        lm.dragdrop.emit('dragdrop:stop:animation', element);
-        expect(document.querySelector('[data-lm-root]').classList.contains('moving')).toBe(false);
+    it('works without a save state and without any rows', () => {
+        document.body.innerHTML = '<div data-lm-container><div data-lm-root></div></div>';
+        const bare = new LayoutManager('[data-lm-container]', { builder: new Builder([]), history: new LMHistory([], {}) });
+        expect(bare.savestate).toBeNull();
+        bare.removeEmptyRows(true);
+        expect(document.querySelector('[data-lm-root]').children).toHaveLength(0);
     });
 });

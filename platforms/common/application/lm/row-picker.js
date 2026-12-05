@@ -56,12 +56,12 @@ let buildContent = (responsive) => {
             '</div>' +
             '<div class="lm-row-picker-custom">' +
                 '<span class="lm-row-picker-custom-label">' + translate('GENESIS_PLATFORM_JS_LM_ROW_PICKER_CUSTOM') + '</span>' +
-                '<input type="text" class="lm-row-picker-custom-input" data-lm-nodrag placeholder="' +
+                '<input type="text" class="lm-row-picker-custom-input" placeholder="' +
                     translate('GENESIS_PLATFORM_JS_LM_ROW_PICKER_CUSTOM_PLACEHOLDER') + '" />' +
-                '<button type="button" class="button lm-row-picker-generate" data-lm-nodrag data-lm-row-generate>' +
+                '<button type="button" class="button lm-row-picker-generate" data-lm-row-generate>' +
                     translate('GENESIS_PLATFORM_JS_LM_ROW_PICKER_GENERATE') +
                 '</button>' +
-                (responsive ? '<button type="button" class="button lm-row-picker-inherit" data-lm-nodrag data-lm-row-inherit hidden>' + translate('GENESIS_PLATFORM_JS_LM_ROW_INHERIT') + '</button>' : '') +
+                (responsive ? '<button type="button" class="button lm-row-picker-inherit" data-lm-row-inherit hidden>' + translate('GENESIS_PLATFORM_JS_LM_ROW_INHERIT') + '</button>' : '') +
             '</div>' +
             '<p class="lm-row-picker-error" hidden></p>' +
         '</div>';

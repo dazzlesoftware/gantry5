@@ -47,7 +47,7 @@ class Container extends Base {
         wrapper.className = 'container-wrapper clearfix';
         wrapper.innerHTML = '<div class="container-title"><span class="title">' + this.getType() + '</span></div>' +
             '<div class="container-actions"><span data-tip="' + translate('GENESIS_PLATFORM_JS_LM_SETTINGS', 'Container') + '" data-tip-place="top-left"><i role="button" tabindex="0" aria-label="' + translate('GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS', 'Container') + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span>' +
-            '<button type="button" class="lm-icon-button" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate('GENESIS_PLATFORM_JS_LM_ACTIONS_FOR', translate('GENESIS_PLATFORM_JS_LM_CONTAINER')) + '" data-tip="' + translate('GENESIS_PLATFORM_JS_LM_MORE_ACTIONS') + '" data-tip-place="top-left"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></div>';
+            '<button type="button" class="lm-icon-button" data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate('GENESIS_PLATFORM_JS_LM_ACTIONS_FOR', translate('GENESIS_PLATFORM_JS_LM_CONTAINER')) + '" data-tip="' + translate('GENESIS_PLATFORM_JS_LM_MORE_ACTIONS') + '" data-tip-place="top-left"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></div>';
         block.insertBefore(wrapper, block.firstChild);
     }
 }

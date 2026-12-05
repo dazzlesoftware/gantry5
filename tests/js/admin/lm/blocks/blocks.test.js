@@ -36,7 +36,7 @@ describe('lm/blocks/base', () => {
         expect(base.getAttributes()).toEqual({ a: { b: 1, c: { d: 2 } } });
         expect(base.getKey()).toBe('');
         expect(base.getLimits()).toBe(false);
-        expect(base.dropzone()).toBe('data-lm-dropzone');
+        expect(base.dropzone).toBeUndefined();
         expect(base.getPageId()).toBe('default');
     });
 
@@ -71,12 +71,11 @@ describe('lm/blocks/base', () => {
         expect(base.getInheritance()).toEqual({});
     });
 
-    it('drop zone and enable/disable toggle markup', () => {
+    it('enable/disable toggle markup, without drop zone or drag attributes', () => {
         const atom = new Blocks.atom({ subtype: 'analytics' });
-        atom.addDropzone();
-        expect(atom.block[0].getAttribute('data-lm-dropzone')).toBe('true');
-        atom.removeDropzone();
+        expect(atom.addDropzone).toBeUndefined();
         expect(atom.block[0].hasAttribute('data-lm-dropzone')).toBe(false);
+        expect(atom.block[0].querySelector('[data-lm-nodrag]')).toBeNull();
         atom.disable();
         expect(atom.block[0].classList.contains('particle-disabled')).toBe(true);
         expect(atom.block[0].title).toBe('GENESIS_PLATFORM_JS_LM_DISABLED_PARTICLE');
@@ -130,12 +129,12 @@ describe('lm/blocks/block', () => {
         expect(block.getColumnSpan()).toBe(5);
     });
 
-    it('drops its dropzone when it contains a nested section', () => {
+    it('renders no drop zone or drag attributes, with or without a nested section', () => {
         const block = new Blocks.block({});
-        block.addDropzone();
         block.block[0].insertAdjacentHTML('beforeend', '<div data-lm-blocktype="section"></div>');
         block.emit('rendered', block, null);
         expect(block.block[0].hasAttribute('data-lm-dropzone')).toBe(false);
+        expect(block.block[0].outerHTML).not.toMatch(/data-lm-(dropzone|nodrag)|draggable/);
     });
 
     it('forwards changed state to its direct particle', () => {
@@ -364,13 +363,12 @@ describe('lm/blocks/section family', () => {
         expect(button.getAttribute('aria-label').startsWith(visible)).toBe(true);
     });
 
-    it('grid renders preset attribute and loses dropzone/nowrap depending on parent', () => {
+    it('grid renders preset attribute, no drop zone, and loses nowrap depending on parent', () => {
         const grid = new Blocks.grid({ attributes: { layoutPreset: 'bootstrap' } });
         expect(grid.block[0].getAttribute('data-lm-preset-grid')).toBe('bootstrap');
         const root = document.querySelector('[data-lm-root]');
         root.setAttribute('data-lm-root', '{}');
         root.appendChild(grid.block[0]);
-        grid.addDropzone();
         grid.emit('rendered');
         expect(grid.block[0].hasAttribute('data-lm-dropzone')).toBe(false);
 

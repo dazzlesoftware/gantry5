@@ -18,7 +18,6 @@ export const page = (data = layout(), preset = { name: 'default' }) => {
         '<a href="#" data-lm-back class="disabled">Undo</a><a href="#" data-lm-forward class="disabled">Redo</a>' +
         '<div class="layout-title"><span class="title"><small></small></span></div><div id="lm-no-layout"></div>' +
         '<button data-save="Layout" class="button-save"><span>Save</span></button>' +
-        '<div data-lm-eraseblock><div class="trash-zone"></div></div>' +
         '<div class="genesis-lm-particles-picker"><div class="particles-container">' +
             '<div data-lm-blocktype="particle" data-lm-subtype="logo" data-lm-icon="fa-image" data-lm-category="branding" data-lm-category-label="Branding"><span class="particle-title">Logo</span></div>' +
             '<div data-lm-blocktype="particle" data-lm-subtype="menu" data-lm-icon="fa-bars" data-lm-category="navigation" data-lm-category-label="Navigation"><span class="particle-title">Menu</span></div>' +

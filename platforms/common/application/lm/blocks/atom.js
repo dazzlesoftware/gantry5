@@ -35,7 +35,7 @@ class Atom extends Base {
         let settingsUri = getAjaxURL(this.getPageId() + '/layout/' + this.getType() + '/' + this.getId()),
             subtype = this.getSubType() ? 'data-lm-blocksubtype="' + this.getSubType() + '"' : '';
 
-        return '<div class="' + this.getType() + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getSubType() || this.getKey() || this.getType()) + '</span></span><div class="float-end"><i role="button" tabindex="0" aria-label="Configure Atom Settings" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '"></i></div></div>';
+        return '<div class="' + this.getType() + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getSubType() || this.getKey() || this.getType()) + '</span></span><div class="float-end"><i role="button" tabindex="0" aria-label="Configure Atom Settings" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></div></div>';
     }
 
     hasChanged(state, parent) {

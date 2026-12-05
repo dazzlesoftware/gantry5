@@ -116,6 +116,7 @@ describe('lm/index (layout manager page)', () => {
         expect(dialog.querySelector('.lm-particle-picker-empty').hidden).toBe(false);
 
         click(Array.from(dialog.querySelectorAll('[data-lm-particle-index]')).find((b) => b.textContent === 'Menu'));
+        await flush();
         const added = node('b2').querySelector(':scope > [data-lm-blocktype="particle"]');
         expect(added).not.toBeNull();
         const particle = lm.builder.get(added.dataset.lmId);

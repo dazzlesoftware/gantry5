@@ -1,5 +1,5 @@
 import { adminTest as test, expect } from '../support/fixtures';
-import { gotoNav, mouseDrag, openGenesis, saveAndWait, waitForGenesisAjax } from '../support/genesis';
+import { gotoNav, openGenesis, saveAndWait, waitForGenesisAjax } from '../support/genesis';
 import { createOutline, deleteOutline, openOutlineLayout, openOutlines, titleMatch, uniq } from '../support/outlines';
 
 /**
@@ -37,11 +37,10 @@ test.describe('@mutating Genesis admin changes', () => {
     await deleteOutline(page, platform, id);
   });
 
-  test('layout manager: drag a particle to another position, save, persisted after reload', async ({ page, platform }, testInfo) => {
-    // New particles are added through the "+" column picker (a click dialog) in this Genesis version;
-    // drag & drop moves existing particles. Move "Social" (phpBB: the Tagline, see platform.layoutDrag) in
-    // front of "Logo" in the Navigation row.
-    const { source, target } = platform.layoutDrag ?? { source: 'social', target: 'logo' };
+  test('layout manager: move a particle left with its button, save, persisted after reload', async ({ page, platform }, testInfo) => {
+    // The layout manager has no drag and drop. Move "Social" (phpBB: the Tagline, a custom particle, see platform.layoutMove)
+    // in front of "Logo" in the Navigation row with the left button under its name.
+    const { source, target } = platform.layoutMove ?? { source: 'social', target: 'logo' };
     const id = await createOutline(page, platform, `E2E Layout ${uniq(testInfo)}`);
     try {
       await openOutlineLayout(page, platform, id);
@@ -52,15 +51,13 @@ test.describe('@mutating Genesis admin changes', () => {
       expect(before.indexOf(source)).toBeGreaterThan(before.indexOf(target));
 
       const moved = row.locator(`[data-lm-blocksubtype="${source}"]`).first();
-      const anchor = row.locator(`[data-lm-blocksubtype="${target}"]`).first();
-      // Drag and drop is off by default (layout manager toolbar toggle).
-      const dragToggle = page.locator('[data-lm-dragdrop]').first();
-      if ((await dragToggle.getAttribute('aria-pressed')) !== 'true') await dragToggle.click();
-      await expect(dragToggle).toHaveAttribute('aria-pressed', 'true');
-      await mouseDrag(page, moved.locator('.title').first(), anchor, { x: 4 });
-      await expect.poll(order, { message: 'particle order after the drop' }).not.toEqual(before);
+      for (let steps = before.indexOf(source) - before.indexOf(target); steps > 0; steps--) {
+        const current = await order();
+        await moved.locator('[data-lm-step="left"]').click();
+        await expect.poll(order, { message: 'particle order after a step' }).not.toEqual(current);
+      }
       const after = await order();
-      expect(after.indexOf(source), `order after drop: ${after.join(', ')}`).toBeLessThan(after.indexOf(target));
+      expect(after.indexOf(source), `order after the moves: ${after.join(', ')}`).toBeLessThan(after.indexOf(target));
       expect([...after].sort()).toEqual([...before].sort());
 
       await saveAndWait(page, platform, page.locator('[data-save="Layout"]').first(), `configurations/${id}/layout`);

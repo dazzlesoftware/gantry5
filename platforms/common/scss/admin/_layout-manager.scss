@@ -47,31 +47,6 @@ $atom: #9055AF;
             position: relative;
         }
 
-        // resizers
-        .row > .col {
-            &:after {
-                content: "";
-                position: absolute;
-                top: 0;
-                right: -8px;
-                bottom: 0;
-                width: 8px;
-                background: red;
-                z-index: 3;
-                cursor: col-resize;
-                display: none;
-            }
-
-            &:last-child:after {
-                display: none;
-            }
-        }
-
-        &.moving .row > .col:after, &.moving .row > .col > [data-lm-blocktype]:after,
-        &.moving .row:hover > .col [data-lm-blocktype]:not(:empty):after {
-            display: none;
-        }
-
         [data-lm-blocktype="container"] {
             position: relative;
             padding: 8px;
@@ -233,65 +208,16 @@ $atom: #9055AF;
                 background-color: var(--g-admin-surface-muted);
                 min-height: 58px;
 
-                &.original-placeholder {
-                    margin-top: 0;
-                }
-
-                // handles
-                &:not(:empty):not(.no-hover):before, &:not(:empty):not(.no-hover):not(.no-gear):after {
-                    display: block;
-                    position: absolute;
-                    background: var(--g-admin-surface-muted);
-                    top: -1px;
-                    bottom: -1px;
-                    width: 25px;
-                    vertical-align: middle;
-                    line-height: 58px;
-                    text-align: center;
-                    z-index: 5;
-                    color: var(--g-admin-text-faint);
-                    border: 1px solid var(--g-admin-border);
-                    opacity: 0;
-                }
-
-                &:not(:empty):not(.no-hover):before {
-                    font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free";
-                    font-weight: 900;
-                    content: $fa-bars;
-                    border-radius: 3px 0 0 3px;
-                    left: -21px;
-                    cursor: move;
-                    border-right: 0 !important;
-                }
-
-                &:not(:empty):not(.no-hover):not(.no-gear):after {
-                    font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free";
-                    font-weight: 900;
-                    content: $fa-columns;
-                    border-radius: 0 3px 3px 0;
-                    right: -21px;
-                    border-left: 0 !important;
-                    cursor: pointer;
-                }
-
                 &:hover:not(:empty) {
                     box-shadow: 0 0 0 1px #ddd;
-                }
-
-                &:hover:not(:empty):not(.no-hover):before, &:hover:not(:empty):not(.no-hover):not(.no-gear):after {
-                    opacity: 1;
                 }
 
                 &:first-child {
                     margin-top: 0;
                 }
 
-                .col:after {
-                    display: none;
-                }
-
                 &:empty:after {
-                    content: "Drop particles here...";
+                    content: "Empty row";
                     display: block;
                     text-align: center;
                     margin: 0 auto;
@@ -321,16 +247,10 @@ $atom: #9055AF;
 
         .atoms-section {
             &:empty:after {
-                content: "Drop atoms here...";
+                content: "No atoms";
             }
 
             .row {
-                &:not(:empty):not(.no-hover):before, &:not(:empty):not(.no-hover):not(.no-gear):after {
-                    display: none;
-                    opacity: 0;
-                    visibility: hidden;
-                }
-
                 > .g-tooltip {
                     display: none;
                 }
@@ -339,29 +259,6 @@ $atom: #9055AF;
             .col {
                 min-width: 20%;
             }
-
-            > .col {
-                > .particle, > .position, > .spacer, > .system {
-                    &:after {
-                        display: none;
-                        opacity: 0;
-                        visibility: hidden;
-                    }
-                }
-            }
-
-            /* sets the atoms margin-right to 0 for the last item or in case of nowrap to every 5th
-            .col
-                &:nth-child(5n+5) .atom {
-                    margin-right: 0;
-                }
-
-                &:last-child {
-                .particle, .position, .spacer, .system {
-                    margin-right: 0;
-                }
-            }
-            */
         }
 
         .atoms-notice {
@@ -385,7 +282,7 @@ $atom: #9055AF;
 
         .offcanvas-section, .wrapper-section {
             .row:empty:after {
-                content: "Drop particles here...";
+                content: "Empty row";
                 display: inline-block;
                 max-width: 100%;
                 overflow: hidden;
@@ -419,64 +316,19 @@ $atom: #9055AF;
             }
         }
 
-        .row {
-            &:hover > .col {
-                > .particle, > .position, > .spacer, > .system {
-                    &:after {
-                        content: "";
-                        top: 0;
-                        bottom: 0;
-                        width: 4px;
-                        background: #00baaa;
-                        position: absolute;
-                        right: -5px;
-                        cursor: col-resize;
-                        z-index: 10;
-                    }
-                }
-            }
-        }
-
         .section > .row > .col:last-child, .section > .g-lm-container > .row > .col:last-child, .offcanvas-section > .row > .col:last-child, .wrapper-section > .row > .col:last-child {
             .particle, .position, .spacer, .system, .atom {
                 margin-right: 0;
             }
-
-            > .particle, > .position, > .spacer, > .system {
-                &:after {
-                    display: none;
-                }
-            }
-
         }
 
         .row > .col {
             &:last-child {
                 margin-right: 0;
             }
-
-            .in-between-sections:first-child, .in-between-sections:last-child {
-                margin: 6px;
-            }
-
-            &:after {
-                content: "";
-                display: block;
-                position: absolute;
-                right: -10px;
-                width: 6px;
-                background: #00baaa;
-                z-index: 0;
-                cursor: col-resize;
-            }
-
-            &:last-child:after {
-                display: none;
-            }
         }
 
         .particle, .position, .spacer, .system, .atom {
-            cursor: move;
             padding: 6px 13px;
             color: $white;
             background: $position;
@@ -493,10 +345,6 @@ $atom: #9055AF;
 
             &.g-inheriting {
                 @include stripes-background($position);
-            }
-
-            &[data-lm-nodrag] {
-                cursor: default;
             }
 
             strong {
@@ -645,52 +493,8 @@ $atom: #9055AF;
             }
         }
 
-        .placeholder {
-            text-align: center;
-            color: rgb(89, 135, 160);
-            text-shadow: 0 0 4px rgba(255, 255, 255, 0.7);
-            background-color: var(--g-admin-surface-strong);
-            border: 0;
-            padding: 1px;
-            flex: 0 1 100%;
-
-            &.in-between {
-                display: block;
-                margin: 0 2px 0 -4px;
-                width: 0;
-                padding: 1px;
-                text-indent: -10000px;
-                font-size: 0;
-                flex: 0 1 0;
-                background-color: #555;
-            }
-
-            &.in-between-grids {
-                background-color: #555;
-                margin: -5px 0;
-                opacity: 1; 
-                min-height: inherit;
-
-                &.in-between-grids-first {
-                    margin: 0 0 -2px;
-                }
-
-                &.in-between-grids-last {
-                    margin: -2px 0 0;
-                }
-            }
-
-            &.in-between.in-between-sections {
-                width: auto;
-            }
-        }
-
         .particle-disabled, [data-lm-disabled], .g-inheriting .particle-disabled {
             @include stripes-background(#ccc, 50px, 45deg);
-        }
-
-        .atoms-section .placeholder.in-between {
-            margin-bottom: 6px;
         }
 
         .block-has-changes {
@@ -931,7 +735,7 @@ $atom: #9055AF;
             cursor: move;
             position: relative;
 
-            &[data-lm-nodrag], &[data-mm-nodrag] {
+            &[data-mm-nodrag] {
                 cursor: default;
             }
 
@@ -1144,39 +948,8 @@ $atom: #9055AF;
         user-select: none;
     }
 
-    [data-lm-blocktype="grid"]:has(> .grid-structure-menu) {
-        padding-top: 36px !important;
-    }
-
-    // Bootstrap rows have fixed column spans selected through the row menu.
-    // Retire Gantry's old drag-resize rails without affecting legacy grids.
-    [data-lm-preset-grid="bootstrap"] > .col {
-        &:after,
-        > [data-lm-blocktype]:after {
-            display: none !important;
-            content: none !important;
-        }
-    }
-
-    // Interactive block resizing has been removed from the Layout Manager.
-    // Hide every remaining legacy resize rail, including layouts saved before
-    // the Bootstrap preset marker was introduced.
-    .lm-blocks .row > .col:after,
-    .lm-blocks .row > .col > [data-lm-blocktype]:after {
-        display: none !important;
-        content: none !important;
-    }
-
-    // Remove the old external grid movement rail. Rows and Divs now expose
-    // their own unambiguous header handles.
-    .lm-blocks .row:before {
-        display: none !important;
-        content: none !important;
-    }
-
-    // A selected preset immediately renders its Bootstrap columns as usable
-    // drop targets, matching the row-builder reference instead of showing an
-    // apparently empty grid.
+    // A selected preset immediately renders its Bootstrap columns as empty
+    // columns with an add button, instead of showing an apparently empty grid.
     .lm-blocks .row > .col:not(:has(> [data-lm-id])) {
         min-height: 110px;
         margin-top: 8px;

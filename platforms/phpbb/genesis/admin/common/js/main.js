@@ -4612,15 +4612,6 @@
       }
       return this.fresh;
     },
-    dropzone: function() {
-      return "data-lm-dropzone";
-    },
-    addDropzone: function() {
-      this.block.data("lm-dropzone", true);
-    },
-    removeDropzone: function() {
-      this.block.data("lm-dropzone", null);
-    },
     layout: function() {
     },
     onRendered: function() {
@@ -4666,7 +4657,7 @@
     }
     layout() {
       let settingsUri = getAjaxURL5(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), subtype = this.getSubType() ? 'data-lm-blocksubtype="' + this.getSubType() + '"' : "";
-      return '<div class="' + this.getType() + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getSubType() || this.getKey() || this.getType()) + '</span></span><div class="float-end"><i role="button" tabindex="0" aria-label="Configure Atom Settings" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '"></i></div></div>';
+      return '<div class="' + this.getType() + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getSubType() || this.getKey() || this.getType()) + '</span></span><div class="float-end"><i role="button" tabindex="0" aria-label="Configure Atom Settings" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></div></div>';
     }
     hasChanged(state, parent) {
       let block = this.block[0], icon = block.querySelector("span > i.changes-indicator:first-child");
@@ -4708,17 +4699,14 @@
     }
     layout() {
       let isPreset = this.getAttribute("layoutPreset") === "bootstrap", preset = isPreset ? ' data-lm-preset-grid="bootstrap"' : "";
-      let row = translate2("GENESIS_PLATFORM_JS_LM_ROW"), button = (attribute, icon, label) => '<button type="button" class="lm-icon-button" data-lm-nodrag ' + attribute + ' aria-label="' + label + '" data-tip="' + label + '" data-tip-place="top"><i class="fa fa-fw ' + icon + '" aria-hidden="true"></i></button>';
-      return '<div class="row nowrap no-gear" data-lm-id="' + this.getId() + '" ' + this.dropzone() + ' data-lm-blocktype="grid"' + preset + '><div class="grid-row-header" data-lm-nodrag><span class="grid-row-title" data-lm-nodrag><i class="fa fa-columns" aria-hidden="true"></i><span>' + row + '</span></span><span class="grid-row-actions" data-lm-nodrag>' + button('data-lm-step="up"', "fa-arrow-up", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE_UP")) + button('data-lm-step="down"', "fa-arrow-down", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE_DOWN")) + // The accessible name starts with the visible text ("Row"), as speech input users say it.
-      '<button type="button" class="grid-structure-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + row + ": " + translate2("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><span>' + row + '</span><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
+      let row = translate2("GENESIS_PLATFORM_JS_LM_ROW"), button = (attribute, icon, label) => '<button type="button" class="lm-icon-button" ' + attribute + ' aria-label="' + label + '" data-tip="' + label + '" data-tip-place="top"><i class="fa fa-fw ' + icon + '" aria-hidden="true"></i></button>';
+      return '<div class="row nowrap no-gear" data-lm-id="' + this.getId() + '" data-lm-blocktype="grid"' + preset + '><div class="grid-row-header"><span class="grid-row-title"><i class="fa fa-columns" aria-hidden="true"></i><span>' + row + '</span></span><span class="grid-row-actions">' + button('data-lm-step="up"', "fa-arrow-up", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE_UP")) + button('data-lm-step="down"', "fa-arrow-down", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE_DOWN")) + // The accessible name starts with the visible text ("Row"), as speech input users say it.
+      '<button type="button" class="grid-structure-menu" data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + row + ": " + translate2("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><span>' + row + '</span><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
     }
     onRendered() {
       let parent = this.block.parent();
       if (parent && parent.data("lm-blocktype") == "atoms") {
         this.block.removeClass("nowrap");
-      }
-      if (parent && (parent.data("lm-root") || parent.data("lm-blocktype") == "container" && parent.parent().data("lm-root"))) {
-        this.removeDropzone();
       }
     }
     hasChanged(state) {
@@ -4769,7 +4757,7 @@
           klass += " g-inheriting-" + this.inherit.include.join(" g-inheriting-");
         }
       }
-      return '<div class="section' + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" data-lm-blocksubtype="' + this.getSubType() + '"><div class="section-header clearfix"><h4 class="float-start" title="' + this.getTitle() + '">' + this.getTitle() + '</h4><div class="section-actions float-end"><span class="section-addrow" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Section") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Section") + '" class="fa fa-plus"></i></span> <span class="section-settings" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_SETTINGS", "Section") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Section") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span> <span class="section-menu"><button type="button" class="lm-icon-button" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getTitle()) + '" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '" data-tip-place="top-right"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>' + inheritanceLabel + "</div>";
+      return '<div class="section' + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" data-lm-blocksubtype="' + this.getSubType() + '"><div class="section-header clearfix"><h4 class="float-start" title="' + this.getTitle() + '">' + this.getTitle() + '</h4><div class="section-actions float-end"><span class="section-addrow" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Section") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Section") + '" class="fa fa-plus"></i></span> <span class="section-settings" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_SETTINGS", "Section") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Section") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span> <span class="section-menu"><button type="button" class="lm-icon-button" data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getTitle()) + '" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '" data-tip-place="top-right"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>' + inheritanceLabel + "</div>";
     }
     adopt(child) {
       let node = child && child.nodeType ? child : child && child[0], grid = this.block[0].querySelector(".row");
@@ -4891,7 +4879,7 @@
         inheritance = '<div class="g-inherit g-section-inherit"><div class="g-inherit-content">' + translate4("GENESIS_PLATFORM_INHERITING_FROM_X", "<strong>" + outline + "</strong>") + "</div></div>";
         klass = " g-inheriting g-inheriting-" + this.inherit.include.join(" g-inheriting-");
       }
-      return '<div class="offcanvas-section' + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '"><div class="section-header clearfix"><h4 class="float-start" title="' + this.getAttribute("name") + '">' + this.getAttribute("name") + '</h4><div class="section-actions float-end"><span class="section-addrow" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Offcanvas") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Offcanvas") + '" class="fa fa-plus"></i></span> <span class="section-settings" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_SETTINGS", "Offcanvas") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Offcanvas") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span> <span class="section-menu"><button type="button" class="lm-icon-button" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getAttribute("name")) + '" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '" data-tip-place="top-right"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>' + inheritance + "</div>";
+      return '<div class="offcanvas-section' + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '"><div class="section-header clearfix"><h4 class="float-start" title="' + this.getAttribute("name") + '">' + this.getAttribute("name") + '</h4><div class="section-actions float-end"><span class="section-addrow" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Offcanvas") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Offcanvas") + '" class="fa fa-plus"></i></span> <span class="section-settings" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_SETTINGS", "Offcanvas") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Offcanvas") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span> <span class="section-menu"><button type="button" class="lm-icon-button" data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getAttribute("name")) + '" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '" data-tip-place="top-right"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>' + inheritance + "</div>";
     }
     getId() {
       return this.id || (this.id = this.options.type);
@@ -5013,7 +5001,7 @@
     addSettings(container) {
       let settingsUri = getAjaxURL8(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), block = container.block[0], wrapper = document.createElement("div");
       wrapper.className = "container-wrapper clearfix";
-      wrapper.innerHTML = '<div class="container-title"><span class="title">' + this.getType() + '</span></div><div class="container-actions"><span data-tip="' + translate5("GENESIS_PLATFORM_JS_LM_SETTINGS", "Container") + '" data-tip-place="top-left"><i role="button" tabindex="0" aria-label="' + translate5("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Container") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span><button type="button" class="lm-icon-button" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate5("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", translate5("GENESIS_PLATFORM_JS_LM_CONTAINER")) + '" data-tip="' + translate5("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '" data-tip-place="top-left"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></div>';
+      wrapper.innerHTML = '<div class="container-title"><span class="title">' + this.getType() + '</span></div><div class="container-actions"><span data-tip="' + translate5("GENESIS_PLATFORM_JS_LM_SETTINGS", "Container") + '" data-tip-place="top-left"><i role="button" tabindex="0" aria-label="' + translate5("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Container") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span><button type="button" class="lm-icon-button" data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate5("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", translate5("GENESIS_PLATFORM_JS_LM_CONTAINER")) + '" data-tip="' + translate5("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '" data-tip-place="top-left"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></div>';
       block.insertBefore(wrapper, block.firstChild);
     }
   };
@@ -5074,16 +5062,7 @@
       return this;
     }
     layout() {
-      return '<div class="col" data-lm-id="' + this.getId() + '"' + this.dropzone() + ' data-lm-blocktype="block"><button type="button" class="lm-column-add" data-lm-nodrag data-lm-column-add aria-label="' + translate_default("GENESIS_PLATFORM_JS_LM_ADD_CONTENT") + '"><span aria-hidden="true">+</span></button><button type="button" class="lm-column-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate_default("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", translate_default("GENESIS_PLATFORM_JS_LM_COLUMN_EMPTY")) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button></div>';
-    }
-    onRendered(element, parent) {
-      let elementBlock = element.block[0];
-      if (elementBlock.querySelector(':scope > [data-lm-blocktype="section"]')) {
-        this.removeDropzone();
-      }
-      if (!parent) {
-        return;
-      }
+      return '<div class="col" data-lm-id="' + this.getId() + '" data-lm-blocktype="block"><button type="button" class="lm-column-add" data-lm-column-add aria-label="' + translate_default("GENESIS_PLATFORM_JS_LM_ADD_CONTENT") + '"><span aria-hidden="true">+</span></button><button type="button" class="lm-column-menu" data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate_default("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", translate_default("GENESIS_PLATFORM_JS_LM_COLUMN_EMPTY")) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button></div>';
     }
     hasChanged(state) {
       let block = this.block[0], child = block.querySelector(':scope > [data-lm-id]:not([data-lm-blocktype="section"]):not([data-lm-blocktype="container"])');
@@ -5117,7 +5096,7 @@
   };
   var Particle = class extends Atom2 {
     layout() {
-      let step = (direction, icon, key) => '<button type="button" class="particle-step" data-lm-nodrag data-lm-step="' + direction + '" hidden aria-label="' + translate6(key) + '" title="' + translate6(key) + '"><i class="fa ' + icon + '" aria-hidden="true"></i></button>';
+      let step = (direction, icon, key) => '<button type="button" class="particle-step" data-lm-step="' + direction + '" hidden aria-label="' + translate6(key) + '" title="' + translate6(key) + '"><i class="fa ' + icon + '" aria-hidden="true"></i></button>';
       let settingsUri = getAjaxURL9(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), subtype = this.getSubType() ? 'data-lm-blocksubtype="' + this.getSubType() + '"' : "", klass = this.getCategoryClass();
       if (this.hasInheritance()) {
         klass = " g-inheriting";
@@ -5125,7 +5104,7 @@
           klass += " g-inheriting-" + this.inherit.include.join(" g-inheriting-");
         }
       }
-      return '<div class="' + this.getType() + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="icon" ' + this.addInheritanceTip(true) + '><i class="fa ' + this.getIcon() + '" aria-hidden="true"></i></span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getKey() || this.getSubType() || this.getType()) + '</span></span><div class="float-end lm-particle-toolbar"><span class="particle-actions">' + step("left", "fa-arrow-left", "GENESIS_PLATFORM_JS_LM_MOVE_LEFT") + step("right", "fa-arrow-right", "GENESIS_PLATFORM_JS_LM_MOVE_RIGHT") + step("up", "fa-arrow-up", "GENESIS_PLATFORM_JS_LM_MOVE_UP") + step("down", "fa-arrow-down", "GENESIS_PLATFORM_JS_LM_MOVE_DOWN") + '<i role="button" tabindex="0" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Particle") + '" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '"></i><button type="button" class="particle-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getTitle()) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>';
+      return '<div class="' + this.getType() + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="icon" ' + this.addInheritanceTip(true) + '><i class="fa ' + this.getIcon() + '" aria-hidden="true"></i></span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getKey() || this.getSubType() || this.getType()) + '</span></span><div class="float-end lm-particle-toolbar"><span class="particle-actions">' + step("left", "fa-arrow-left", "GENESIS_PLATFORM_JS_LM_MOVE_LEFT") + step("right", "fa-arrow-right", "GENESIS_PLATFORM_JS_LM_MOVE_RIGHT") + step("up", "fa-arrow-up", "GENESIS_PLATFORM_JS_LM_MOVE_UP") + step("down", "fa-arrow-down", "GENESIS_PLATFORM_JS_LM_MOVE_DOWN") + '<i role="button" tabindex="0" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Particle") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i><button type="button" class="particle-menu" data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getTitle()) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>';
     }
     enableInheritance() {
       let block = this.block[0];
@@ -5277,7 +5256,7 @@
   var Div = class extends Base7 {
     layout() {
       let settingsUri = getAjaxURL10(this.getPageId() + "/layout/div/" + this.getId());
-      return '<div class="g-lm-div" data-lm-id="' + this.getId() + '" data-lm-blocktype="div" data-lm-blocksubtype="div" data-lm-nodrag><div class="g-lm-div-header"><span class="g-lm-div-title"><i class="fa fa-vector-square" aria-hidden="true"></i> ' + translate7("GENESIS_PLATFORM_JS_LM_DIV") + '</span><span class="g-lm-div-actions"><button type="button" data-lm-nodrag data-lm-div-addrow aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_ADD_NESTED_ROW") + '"><i class="fa fa-plus" aria-hidden="true"></i></button><i role="button" tabindex="0" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '" aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Div") + '"></i><button type="button" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", translate7("GENESIS_PLATFORM_JS_LM_DIV")) + '"><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
+      return '<div class="g-lm-div" data-lm-id="' + this.getId() + '" data-lm-blocktype="div" data-lm-blocksubtype="div"><div class="g-lm-div-header"><span class="g-lm-div-title"><i class="fa fa-vector-square" aria-hidden="true"></i> ' + translate7("GENESIS_PLATFORM_JS_LM_DIV") + '</span><span class="g-lm-div-actions"><button type="button" data-lm-div-addrow aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_ADD_NESTED_ROW") + '"><i class="fa fa-plus" aria-hidden="true"></i></button><i role="button" tabindex="0" class="fa fa-cog" data-lm-settings="' + settingsUri + '" aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Div") + '"></i><button type="button" data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", translate7("GENESIS_PLATFORM_JS_LM_DIV")) + '"><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
     }
   };
   Div.prototype.options = {
@@ -5692,8 +5671,8 @@
   var collectDifferences = (left, right, path = [], differences = []) => {
     if (snapshotsEqual(left, right)) return differences;
     if (isObject(left) && isObject(right) && left.constructor === right.constructor) {
-      const keys2 = /* @__PURE__ */ new Set([...Object.keys(left), ...Object.keys(right)]);
-      keys2.forEach((key) => {
+      const keys = /* @__PURE__ */ new Set([...Object.keys(left), ...Object.keys(right)]);
+      keys.forEach((key) => {
         const currentPath = [...path, Array.isArray(left) ? Number(key) : key];
         const hasLeft = Object.prototype.hasOwnProperty.call(left, key);
         const hasRight = Object.prototype.hasOwnProperty.call(right, key);
@@ -5805,438 +5784,6 @@
   };
   var history_default2 = History2;
 
-  // platforms/common/application/ui/drag.events.js
-  var getSupportedEvent = function(events) {
-    events = events.split(" ");
-    let element = document.createElement("div"), event;
-    let isSupported = false;
-    for (let i = events.length - 1; i >= 0; i--) {
-      event = "on" + events[i];
-      isSupported = event in element;
-      if (!isSupported) {
-        element.setAttribute(event, "return;");
-        isSupported = typeof element[event] === "function";
-      }
-      if (isSupported) {
-        isSupported = events[i];
-        break;
-      }
-    }
-    element = null;
-    return isSupported;
-  };
-  var getSupportedEvents = function(events) {
-    events = events.split(" ");
-    let isSupported = false, supported = [];
-    for (let i = events.length - 1; i >= 0; i--) {
-      isSupported = getSupportedEvent(events[i]);
-      if (isSupported) {
-        supported.push(isSupported);
-      }
-    }
-    return supported;
-  };
-  var EVENT = {
-    START: getSupportedEvent("mousedown touchstart pointerdown"),
-    MOVE: getSupportedEvent("mousemove touchmove pointermove"),
-    STOP: getSupportedEvent("mouseup touchend pointerup")
-  };
-  var EVENTS = {
-    START: getSupportedEvents("mousedown touchstart pointerdown"),
-    MOVE: getSupportedEvents("mousemove touchmove pointermove"),
-    STOP: getSupportedEvents("mouseup touchend pointerup")
-  };
-  var drag_events_default = {
-    EVENT,
-    EVENTS
-  };
-
-  // platforms/common/application/ui/drag.drop.js
-  var EventEmitter5 = event_emitter_default;
-  var DragEvents = drag_events_default;
-  var dom7 = dom_effects_default;
-  var isIE = navigator.appName === "Microsoft Internet Explorer";
-  var DragDrop = class extends EventEmitter5 {
-    constructor(container, options2) {
-      super();
-      this.container = dom7(container);
-      if (!this.container) {
-        return;
-      }
-      this.options = Object.assign({
-        delegate: null,
-        droppables: false,
-        catchClick: false
-      }, options2 || {});
-      this.DRAG_EVENTS = DragEvents;
-      this.moveHandler = this.move.bind(this);
-      this.deferStopHandler = this.deferStop.bind(this);
-      this.element = null;
-      this.origin = {
-        x: 0,
-        y: 0,
-        transform: null,
-        offset: {
-          x: 0,
-          y: 0
-        }
-      };
-      this.matched = false;
-      this.lastMatched = false;
-      this.lastOvered = null;
-      this.attach();
-    }
-    attach() {
-      if (this.attached) {
-        return this;
-      }
-      this.startListeners = [];
-      this.DRAG_EVENTS.EVENTS.START.forEach(function(eventName) {
-        this.container.forEach(function(node) {
-          let listener = (function(event) {
-            let target = dom7(event.target || event.srcElement), match = target.matches(this.options.delegate) ? target : target.parent(this.options.delegate);
-            if (match) {
-              return this.start(event, match);
-            }
-          }).bind(this);
-          node.addEventListener(eventName, listener, false);
-          this.startListeners.push({ node, event: eventName, listener });
-        }, this);
-      }, this);
-      this.attached = true;
-      return this;
-    }
-    detach() {
-      if (!this.attached) {
-        return this;
-      }
-      (this.startListeners || []).forEach(function(binding) {
-        binding.node.removeEventListener(binding.event, binding.listener, false);
-      });
-      this.detachDragEvents();
-      this.startListeners = [];
-      this.attached = false;
-      return this;
-    }
-    start(event, element) {
-      clearTimeout(this.scrollInterval);
-      this.detachDragEvents();
-      if (element.LMTooltip) {
-        element.LMTooltip.remove();
-      }
-      dom7("html").attribute("style", "height: 100% !important");
-      this.scrollHeight = document.body.scrollHeight;
-      let target = dom7(event.target);
-      if (!element.parent("[data-lm-root]") && element.hasClass("col") && (!target.matches(".submenu-reorder") && !target.parent(".submenu-reorder"))) {
-        return true;
-      }
-      if (event.which && event.which !== 1 || dom7(event.target).matches(this.options.exclude)) {
-        return true;
-      }
-      if (event.__genesisDragStarted) {
-        return true;
-      }
-      event.__genesisDragStarted = true;
-      this.element = dom7(element);
-      this.original = this.element;
-      this.matched = false;
-      if (this.options.catchClick) {
-        this.moved = false;
-      }
-      if (target.matches(".submenu-reorder") || target.parent(".submenu-reorder")) {
-        this.element = target.parent("[data-mm-id]");
-      }
-      this.emit("dragdrop:beforestart", event, this.element);
-      if (isIE) {
-        this.element.style({
-          "-ms-touch-action": "none",
-          "touch-action": "none"
-        });
-      }
-      event.preventDefault();
-      this.origin = {
-        x: event.changedTouches ? event.changedTouches[0].pageX : event.pageX,
-        y: event.changedTouches ? event.changedTouches[0].pageY : event.pageY,
-        transform: this.element.compute("transform")
-      };
-      let clientRect = this.element[0].getBoundingClientRect();
-      this.origin.offset = {
-        clientRect,
-        scroll: {
-          x: window.scrollX,
-          y: window.scrollY
-        },
-        x: this.origin.x - clientRect.right,
-        y: clientRect.top - this.origin.y
-      };
-      if (this.element.data("lm-blocktype") === "grid" && !target.matches("[data-lm-row-drag]") && !target.parent("[data-lm-row-drag]")) {
-        return false;
-      }
-      if (this.element.data("lm-blocktype") === "div" && !target.matches("[data-lm-div-drag]") && !target.parent("[data-lm-div-drag]")) {
-        return false;
-      }
-      let offset = Math.abs(this.origin.offset.x), columns = this.element.parent().data("lm-blocktype") === "grid" && this.element.parent().parent().data("lm-root") || this.element.parent().parent().data("lm-blocktype") == "container" && (this.element.parent().parent().parent().data("lm-root") || this.element.parent().parent().parent().data("lm-blocktype") == "wrapper");
-      if (this.element.data("lm-blocktype") == "grid" && (this.element.parent().data("lm-blocktype") === "container" && this.element.parent().parent().parent().data("lm-root")) || this.element.parent().data("lm-blocktype") === "section" && this.element.parent().parent().parent().data("lm-root")) {
-        columns = false;
-      }
-      if (offset < 6 && (this.element.parent().find(":last-child") || [])[0] !== this.element[0] || columns && offset > 3 && offset < 10) {
-        if (this.element.parent('[data-lm-blocktype="atoms"]')) {
-          return false;
-        }
-        this.emit("dragdrop:resize", event, this.element, (this.element.parent("[data-mm-id]") || this.element).siblings(":not(.placeholder)"), this.origin.offset.x);
-        return false;
-      }
-      if (columns || element.hasClass("submenu-column") && (!target.matches(".submenu-reorder") && !target.parent(".submenu-reorder"))) {
-        return true;
-      }
-      this.element.style({
-        "pointer-events": "none",
-        zIndex: 100
-      });
-      this.DRAG_EVENTS.EVENTS.MOVE.forEach(function(eventName) {
-        document.body.addEventListener(eventName, this.moveHandler, { passive: false });
-      }, this);
-      this.DRAG_EVENTS.EVENTS.STOP.forEach(function(eventName) {
-        document.body.addEventListener(eventName, this.deferStopHandler, { passive: false });
-      }, this);
-      this.emit("dragdrop:start", event, this.element);
-      return this.element;
-    }
-    deferStop(event) {
-      this.detachDragEvents();
-      setTimeout((function() {
-        if (this.element) {
-          this.stop(event);
-        }
-      }).bind(this), 0);
-    }
-    stop(event) {
-      clearTimeout(this.scrollInterval);
-      dom7("html").attribute("style", null);
-      if (!this.moved && this.options.catchClick) {
-        this.element.style({ transform: this.origin.transform || "translate(0, 0)" });
-        this.emit("dragdrop:stop", event, this.matched, this.element);
-        this._removeStyleAttribute(this.element);
-        this.emit("dragdrop:stop:animation", this.element);
-        this.emit("dragdrop:click", event, this.element);
-        this.detachDragEvents();
-        this.element = null;
-        return;
-      }
-      let settings = { duration: "250ms" };
-      if (this.removeElement) {
-        this.detachDragEvents();
-        return this.emit("dragdrop:stop:erase", event, this.element);
-      }
-      if (this.element) {
-        this.emit("dragdrop:stop", event, this.matched, this.element);
-        if (this.matched) {
-          this.element.style({
-            opacity: 0,
-            transform: "translate(0, 0)"
-          }).removeClass("active");
-        }
-        if (!this.matched) {
-          settings.callback = (function(element) {
-            this._removeStyleAttribute(element);
-            setTimeout((function() {
-              this.emit("dragdrop:stop:animation", element);
-            }).bind(this), 1);
-          }).bind(this, this.element);
-          this.element.animate({
-            transform: this.origin.transform || "translate(0, 0)",
-            opacity: 1
-          }, settings);
-        } else {
-          this.element.style({
-            transform: this.origin.transform || "translate(0, 0)",
-            opacity: 1
-          });
-          this._removeStyleAttribute(this.element);
-          this.emit("dragdrop:stop:animation", this.element);
-        }
-      }
-      this.detachDragEvents();
-      this.element = null;
-    }
-    detachDragEvents() {
-      this.DRAG_EVENTS.EVENTS.MOVE.forEach(function(eventName) {
-        document.body.removeEventListener(eventName, this.moveHandler, { passive: false });
-      }, this);
-      this.DRAG_EVENTS.EVENTS.STOP.forEach(function(eventName) {
-        document.body.removeEventListener(eventName, this.deferStopHandler, { passive: false });
-      }, this);
-    }
-    bound(method) {
-      if (method === "move") {
-        return this.moveHandler;
-      }
-      if (method === "deferStop") {
-        return this.deferStopHandler;
-      }
-      return this[method].bind(this);
-    }
-    move(event) {
-      if (this.options.catchClick) {
-        let didItMove = {
-          x: event.changedTouches ? event.changedTouches[0].pageX : event.pageX,
-          y: event.changedTouches ? event.changedTouches[0].pageY : event.pageY
-        };
-        if (Math.abs(didItMove.x - this.origin.x) <= 3 && Math.abs(didItMove.y - this.origin.y) <= 3) {
-          return;
-        }
-        if (!this.moved) {
-          this.element.style({ opacity: 0.5 });
-          this.emit("dragdrop:move:once", this.element);
-        }
-        this.moved = true;
-      }
-      let clientX = event.clientX || event.touches && event.touches[0].clientX || 0, clientY = event.clientY || event.touches && event.touches[0].clientY || 0, overing = document.elementFromPoint(clientX, clientY), isGrid = this.element.data("lm-blocktype") === "grid";
-      let scrollHeight = this.scrollHeight, Height = document.body.clientHeight, Scroll = window.pageYOffset;
-      clearTimeout(this.scrollInterval);
-      if (!overing) {
-        return;
-      }
-      if (!dom7(overing).matches("#trash") && !dom7(overing).parent("#trash")) {
-        let st, sl, trash = dom7("[data-genesis-container] #trash");
-        if (clientY + 50 >= Height && Scroll + Height < scrollHeight) {
-          this.scrollInterval = setInterval(function() {
-            sl = (window.pageXOffset || document.documentElement.scrollLeft) - (document.documentElement.clientLeft || 0);
-            st = (window.pageYOffset || document.documentElement.scrollTop) - (document.documentElement.clientTop || 0);
-            window.scrollTo(sl, Math.min(scrollHeight, st + 4));
-          }, 8);
-        } else if (clientY - 50 <= (trash ? trash[0].offsetHeight : 0) && scrollHeight > 0) {
-          this.scrollInterval = setInterval(function() {
-            sl = (window.pageXOffset || document.documentElement.scrollLeft) - (document.documentElement.clientLeft || 0);
-            st = (window.pageYOffset || document.documentElement.scrollTop) - (document.documentElement.clientTop || 0);
-            window.scrollTo(sl, Math.max(0, st - 4));
-          }, 8);
-        }
-      }
-      if (isGrid) {
-        overing = document.elementFromPoint(clientX + 30, clientY);
-      }
-      if (!overing) {
-        return false;
-      }
-      this.matched = dom7(overing).matches(this.options.droppables) ? overing : (dom7(overing).parent(this.options.droppables) || [false])[0];
-      this.isPlaceHolder = dom7(overing).matches("[data-lm-placeholder]") ? true : dom7(overing).parent("[data-lm-placeholder]") ? true : false;
-      let deltaX = this.lastX - clientX, deltaY = this.lastY - clientY, direction = Math.abs(deltaX) > Math.abs(deltaY) && deltaX > 0 && "left" || Math.abs(deltaX) > Math.abs(deltaY) && deltaX < 0 && "right" || Math.abs(deltaY) > Math.abs(deltaX) && deltaY > 0 && "up" || "down";
-      deltaX = (event.changedTouches ? event.changedTouches[0].pageX : event.pageX) - this.origin.x;
-      deltaY = (event.changedTouches ? event.changedTouches[0].pageY : event.pageY) - this.origin.y;
-      let isNew = this.element.parent(".particles-container");
-      if (isNew) {
-        deltaY += this.origin.offset.scroll.y - window.scrollY;
-      }
-      this.direction = direction;
-      this.element.style({ transform: "translate3d(" + deltaX + "px, " + deltaY + "px, 0)" });
-      if (!this.isPlaceHolder) {
-        if (this.lastMatched && this.matched !== this.lastMatched) {
-          this.emit("dragdrop:leave", event, this.lastMatched, this.element);
-          this.lastMatched = false;
-        }
-        if (this.matched && this.matched !== this.lastMatched && overing !== this.lastOvered) {
-          this.emit("dragdrop:enter", event, this.matched, this.element);
-          this.lastMatched = this.matched;
-        }
-        if (this.matched && this.lastMatched) {
-          let rect = this.matched.getBoundingClientRect();
-          let location = {
-            x: Math.abs(clientX - rect.left) < rect.width / 2 && "before" || Math.abs(clientX - rect.left) >= rect.width - rect.width / 2 && "after" || "other",
-            y: Math.abs(clientY - rect.top) < rect.height / 2 && "above" || Math.abs(clientY - rect.top) >= rect.height / 2 && "below" || "other"
-          };
-          this.emit("dragdrop:location", event, location, this.matched, this.element);
-        } else {
-          this.emit("dragdrop:nolocation", event);
-        }
-      }
-      this.lastOvered = overing;
-      this.lastX = clientX;
-      this.lastY = clientY;
-      this.emit("dragdrop:move", event, this.element);
-    }
-    _removeStyleAttribute(element) {
-      element = dom7(element || this.element);
-      if (element.data("mm-id")) {
-        return;
-      }
-      element.attribute("style", null);
-    }
-  };
-  var drag_drop_default = DragDrop;
-
-  // platforms/common/application/ui/eraser.js
-  var toPixels = (value) => typeof value === "number" ? "".concat(value, "px") : value;
-  var applyStyles = (element, styles) => {
-    Object.keys(styles).forEach((property) => {
-      element.style[property] = toPixels(styles[property]);
-    });
-  };
-  var animateStyles = (element, styles, fast, easing = "ease") => {
-    const finalStyles = Object.keys(styles).reduce((result, property) => {
-      result[property] = toPixels(styles[property]);
-      return result;
-    }, {});
-    if (fast || typeof element.animate !== "function") {
-      applyStyles(element, finalStyles);
-      return;
-    }
-    const animation = element.animate([{}, finalStyles], {
-      duration: 150,
-      easing,
-      fill: "forwards"
-    });
-    animation.addEventListener("finish", () => {
-      applyStyles(element, finalStyles);
-      animation.cancel();
-    }, { once: true });
-  };
-  var Eraser = class {
-    constructor(element, options2 = {}) {
-      this.options = { ...options2 };
-      this.setElement(element);
-      if (this.element) this.hide(true);
-    }
-    setElement(element) {
-      const next = typeof element === "string" ? document.querySelector(element) : element && element.nodeType ? element : element && element[0];
-      if (next !== this.element) {
-        this.element = next || null;
-        this.top = void 0;
-        this.left = void 0;
-      }
-      return this;
-    }
-    setTop() {
-      if (this.top !== void 0 || !this.element) return;
-      this.top = Number.parseInt(getComputedStyle(this.element).top, 10) || 0;
-      const container = document.querySelector("[data-genesis-container]");
-      this.left = container ? container.getBoundingClientRect().left : 0;
-      if (window.GENESIS_PLATFORM === "grav") this.left = 0;
-    }
-    show(fast) {
-      if (!this.element) return;
-      this.setTop();
-      this.out();
-      animateStyles(this.element, { top: this.top, left: this.left }, fast);
-    }
-    hide(fast) {
-      if (!this.element) return;
-      this.setTop();
-      this.element.style.display = "block";
-      this.out();
-      animateStyles(this.element, { top: -this.element.offsetHeight }, fast);
-    }
-    over() {
-      const zone = this.element && this.element.querySelector(".trash-zone");
-      if (zone) animateStyles(zone, { transform: "scale(1.2)" }, false, "cubic-bezier(0.5,0,0.5,1)");
-    }
-    out() {
-      const zone = this.element && this.element.querySelector(".trash-zone");
-      if (zone) animateStyles(zone, { transform: "scale(1)" }, false, "cubic-bezier(0.5,0,0.5,1)");
-    }
-  };
-  var eraser_default = Eraser;
-
   // platforms/common/application/utils/deep-equals.js
   var deepEquals = function(first, second) {
     if (Object.is(first, second)) {
@@ -6275,7 +5822,7 @@
   var getRoot = () => document.querySelector("[data-lm-root]");
   var typeOf = (node) => node && node.getAttribute ? node.getAttribute("data-lm-blocktype") || "" : "";
   var idOf = (node) => node && node.getAttribute ? node.getAttribute("data-lm-id") : null;
-  var childrenOf = (node) => Array.from(node ? node.children : []).filter((child) => child.hasAttribute("data-lm-id") && !child.classList.contains("original-placeholder") && !child.hasAttribute("data-lm-placeholder"));
+  var childrenOf = (node) => Array.from(node ? node.children : []).filter((child) => child.hasAttribute("data-lm-id"));
   var parentOf = (node, root = getRoot()) => {
     let parent = node && node.parentElement;
     if (!parent || parent === root) {
@@ -6571,7 +6118,7 @@
   };
   var nextElement = (node) => {
     let next = node.nextElementSibling;
-    while (next && (!next.hasAttribute("data-lm-id") || next.classList.contains("original-placeholder"))) {
+    while (next && !next.hasAttribute("data-lm-id")) {
       next = next.nextElementSibling;
     }
     return next || null;
@@ -6611,7 +6158,7 @@
       add(null, "inside");
     }
     Array.from(root.querySelectorAll(ID_SELECTOR)).forEach((element) => {
-      if (element.classList.contains("original-placeholder") || isHidden(element)) {
+      if (isHidden(element)) {
         return;
       }
       add(element, "before");
@@ -6911,6 +6458,150 @@
         return { fixedBlock: typeOf(node) === "block" ? mapped : null };
       });
     }
+    // ---------------------------------------------------------------- adding content
+    /**
+     * Where new content can be added from the menu of an element, as {target, position}:
+     *   a column:                    'inside' (below what it holds)
+     *   a row:                       'start' / 'end' (a new column), and 'inside' each of its columns
+     *   a section, container or div: 'start' / 'end' (a new full-width row)
+     */
+    addPlaces(node) {
+      if (!node || this.isLocked(node) || inheritsChildren(node)) {
+        return [];
+      }
+      let type = typeOf(node), holdsContent2 = (column) => !childrenOf(column).some((child) => ["grid", "div"].includes(typeOf(child)));
+      if (type === "block") {
+        return holdsContent2(node) ? [{ target: node, position: "inside" }] : [];
+      }
+      if (type === "grid") {
+        let blocks = blocksOf(node), places = blocks.length < MAX_COLUMNS ? [{ target: node, position: "start" }, { target: node, position: "end" }] : [];
+        return places.concat(blocks.filter(holdsContent2).map((block) => ({ target: block, position: "inside" })));
+      }
+      if (["section", "offcanvas", "container", "div"].includes(type)) {
+        let container = childrenOf(node).find((child) => typeOf(child) === "container");
+        if (container) {
+          return this.addPlaces(container);
+        }
+        return [{ target: node, position: "start" }, { target: node, position: "end" }];
+      }
+      return [];
+    }
+    /**
+     * Adds new content ({type, subtype, title, attributes}) at a place from addPlaces(), as one
+     * undoable step. A new column in a row takes its share of the row: the spans of the row are
+     * rebalanced proportionally, like a column moved into it.
+     */
+    addContent(item, place) {
+      if (!item || !item.type || !place || !place.target || this.isLocked(place.target)) {
+        return null;
+      }
+      let title = item.title || item.subtype || item.type;
+      return this.transaction(t("ADDED", title), function() {
+        let element = this.builder.insert(void 0, {
+          type: item.type,
+          subtype: item.subtype || false,
+          title,
+          attributes: clone(item.attributes || {})
+        }, void 0).block[0], target = place.target, placed = element;
+        if (typeOf(target) === "block") {
+          target.appendChild(element);
+        } else if (typeOf(target) === "grid") {
+          placed = this.create("block", { columns: { xs: this.spanFor(target) } });
+          placed.appendChild(element);
+          target.insertBefore(placed, place.position === "start" ? blocksOf(target)[0] || null : null);
+        } else {
+          let column = this.create("block", { columns: { xs: MAX_COLUMNS } });
+          placed = this.create("grid", { layoutPreset: "bootstrap" });
+          placed.appendChild(column);
+          column.appendChild(element);
+          target.insertBefore(placed, place.position === "start" ? childrenOf(target)[0] || null : null);
+        }
+        this.refresh(placed);
+        return { node: element };
+      });
+    }
+    // ---------------------------------------------------------------- column widths
+    /**
+     * Wider (+1) takes one twelfth from the next column of the row (the previous one for the
+     * last column); Narrower (-1) gives one twelfth to that same column. No other column changes.
+     */
+    resizeTarget(block, delta) {
+      if (typeOf(block) !== "block" || this.isLocked(block) || typeOf(block.parentElement) !== "grid") {
+        return null;
+      }
+      let blocks = blocksOf(block.parentElement), index = blocks.indexOf(block), neighbor = blocks[index + 1] || blocks[index - 1], own = this.mapped(block), other = neighbor ? this.mapped(neighbor) : null;
+      if (!own || !other) {
+        return null;
+      }
+      let span = own.getColumnSpan("xs"), neighborSpan = other.getColumnSpan("xs");
+      if (delta > 0 ? neighborSpan <= 1 : span <= 1) {
+        return null;
+      }
+      return { own, other, span: span + delta, neighborSpan: neighborSpan - delta };
+    }
+    canResize(block, delta) {
+      return !!this.resizeTarget(block, delta);
+    }
+    resize(block, delta) {
+      let target = this.resizeTarget(block, delta);
+      if (!target) {
+        return false;
+      }
+      return this.transaction(t("COLUMN_WIDTH", String(target.span)), function() {
+        target.own.setColumnSpan(target.span, true, "xs");
+        target.other.setColumnSpan(target.neighborSpan, true, "xs");
+        return true;
+      });
+    }
+    canArrangeColumns(grid) {
+      let count = typeOf(grid) === "grid" ? blocksOf(grid).length : 0;
+      return count > 0 && count <= MAX_COLUMNS && !this.isLocked(grid);
+    }
+    /** Spans that split the 12 columns equally; the first columns get the remainder. */
+    equalSpans(count) {
+      let base = Math.floor(MAX_COLUMNS / count), extra = MAX_COLUMNS % count;
+      return Array.from({ length: count }, (value, index) => base + (index < extra ? 1 : 0));
+    }
+    /** Gives every column of a row the same span; responsive widths and offsets are kept. */
+    equalizeColumns(grid) {
+      if (!this.canArrangeColumns(grid)) {
+        return false;
+      }
+      let blocks = blocksOf(grid).map((block) => this.mapped(block)), spans = this.equalSpans(blocks.length);
+      return this.transaction(t("COLUMNS_EQUALIZED"), function() {
+        blocks.forEach((block, index) => {
+          if (block) {
+            block.setColumnSpan(spans[index], true, "xs");
+          }
+        });
+        return true;
+      });
+    }
+    /**
+     * Resets the columns of a row: equal spans, and no responsive widths, auto / fill sizing,
+     * offsets, order or alignment.
+     */
+    resetColumns(grid) {
+      if (!this.canArrangeColumns(grid)) {
+        return false;
+      }
+      let blocks = blocksOf(grid).map((block) => this.mapped(block)), spans = this.equalSpans(blocks.length);
+      return this.transaction(t("COLUMNS_RESET"), function() {
+        blocks.forEach((block, index) => {
+          if (!block) {
+            return;
+          }
+          let attributes = clone(block.getAttributes() || {});
+          COLUMN_LAYOUT_KEYS.forEach((key) => {
+            delete attributes[key];
+          });
+          attributes.columns = { xs: spans[index] };
+          block.setAttributes(attributes);
+          block.applyColumnClasses();
+        });
+        return true;
+      });
+    }
     // ---------------------------------------------------------------- internals
     apply(node, plan2) {
       let unit = plan2.unit, sourceParent = unit.parentElement, parent = plan2.parent || this.root, placed = unit, fixedBlock = null;
@@ -7043,25 +6734,18 @@
       }
       return rows;
     }
-    /** Drag-and-drop zones and inheritance labels follow the new place of moved elements. */
+    /** Inheritance labels of sections follow the new place of moved elements. */
     refresh(element) {
-      let root = this.root;
-      if (!element || !root) {
+      if (!element || !this.root) {
         return;
       }
-      let elements = [element].concat(Array.from(element.querySelectorAll ? element.querySelectorAll("[data-lm-id]") : []));
+      let elements = [element].concat(Array.from(element.querySelectorAll ? element.querySelectorAll('[data-lm-blocktype="section"]') : []));
       elements.forEach((node) => {
-        if (!node.hasAttribute || !node.hasAttribute("data-lm-id")) {
+        if (!node.hasAttribute || !node.hasAttribute("data-lm-id") || typeOf(node) !== "section") {
           return;
         }
-        let type = typeOf(node), mapped = this.mapped(node);
-        if (type === "grid") {
-          let parent = node.parentElement, structural = parent === root || typeOf(parent) === "container" && parent.parentElement === root;
-          node[structural ? "removeAttribute" : "setAttribute"]("data-lm-dropzone", structural ? void 0 : "");
-        } else if (type === "block") {
-          let section = node.querySelector(':scope > [data-lm-blocktype="section"]');
-          node[section ? "removeAttribute" : "setAttribute"]("data-lm-dropzone", section ? void 0 : "");
-        } else if (type === "section" && mapped && typeof mapped.refreshInheritance === "function" && mapped.hasInheritance()) {
+        let mapped = this.mapped(node);
+        if (mapped && typeof mapped.refreshInheritance === "function" && mapped.hasInheritance()) {
           mapped.refreshInheritance();
         }
       });
@@ -7073,129 +6757,64 @@
   var operations_default = LayoutOperations;
 
   // platforms/common/application/lm/layoutmanager.js
-  var EventEmitter6 = event_emitter_default;
-  var dom8 = dom_effects_default;
-  var zen4 = createElement;
-  var Blocks2 = blocks_default;
-  var DragDrop2 = drag_drop_default;
-  var Eraser2 = eraser_default;
-  var flags = flags_state_default;
-  var deepEquals2 = deep_equals_default;
-  var get = function(object, key) {
-    return object ? object[key] : void 0;
-  };
-  var keys = function(object) {
-    return Object.keys(object || {});
-  };
-  var find = function(collection, callback) {
-    return Array.prototype.find.call(collection || [], callback);
-  };
-  var contains2 = function(collection, value) {
-    return Array.prototype.indexOf.call(collection || [], value) !== -1;
-  };
-  var forEach2 = function(collection, callback, context) {
-    if (Array.isArray(collection) || collection && typeof collection.length === "number") {
-      Array.prototype.forEach.call(collection, callback, context);
-    } else {
-      Object.keys(collection || {}).forEach(function(key) {
-        callback.call(context, collection[key], key, collection);
-      });
-    }
-  };
-  var singles = {
-    disable: function() {
-      let grids = dom8('[data-lm-root] [data-lm-blocktype="grid"]');
-      if (grids) {
-        grids.removeClass("no-hover");
-      }
-    },
-    enable: function() {
-      let grids = dom8('[data-lm-root] [data-lm-blocktype="grid"]');
-      if (grids) {
-        grids.addClass("no-hover");
-      }
-    },
-    cleanup: function(builder2, dropLast, start2) {
-      let emptyGrids = start2 ? start2.search("> .row") : dom8('[data-lm-blocktype="section"] > .row, [data-lm-blocktype="container"] > .row, [data-lm-blocktype="offcanvas"] > .row');
-      if (emptyGrids) {
-        emptyGrids.forEach(function(grid) {
-          if (grid.querySelector(":scope > [data-lm-id]")) {
-            return;
-          }
-          grid = dom8(grid);
-          if (grid.nextSibling("[data-lm-id]") || dropLast) {
-            builder2.remove(grid.data("lm-id"));
-            grid.remove();
-          }
-        });
-      }
-    }
-  };
-  var destinationAt = function(placeholder, moving) {
-    let parent = placeholder.parentElement, siblings = Array.from(parent.children), index = siblings.indexOf(placeholder), usable = function(element) {
-      return element !== moving && element.hasAttribute("data-lm-id") && !element.classList.contains("original-placeholder");
-    }, previous = siblings.slice(0, index).reverse().find(usable), next = siblings.slice(index + 1).find(usable);
-    if (previous) {
-      return { target: previous, position: "after" };
-    }
-    if (next) {
-      return { target: next, position: "before" };
-    }
-    let container = parent.hasAttribute("data-lm-root") ? null : parent.closest("[data-lm-id]");
-    return { target: container, position: "inside" };
-  };
-  var LayoutManagerDefinition = {
-    options: {},
-    initialize: function(element, options2) {
-      this.setOptions(options2);
+  var CONTENT = ["particle", "spacer", "position", "widget", "system", "block"];
+  var LayoutManager = class extends event_emitter_default {
+    /**
+     * @param {string} element  the layout container ([data-lm-container])
+     * @param {{builder: object, history: object, savestate?: object, operations?: object}} options
+     */
+    constructor(element, options2 = {}) {
+      super();
       this.refElement = element;
-      if (!element || !dom8(element)) {
-        return;
-      }
-      this.init(element);
-    },
-    init: function() {
-      if (this.dragdrop) {
-        this.dragdrop.detach();
-      }
-      this.dragdrop = new DragDrop2(this.refElement, this.options);
-      this.eraser = new Eraser2("[data-lm-eraseblock]", this.options);
-      this.dragdrop.on("dragdrop:start", this.bound("start")).on("dragdrop:location", this.bound("location")).on("dragdrop:nolocation", this.bound("nolocation")).on("dragdrop:stop", this.bound("stop")).on("dragdrop:stop:erase", this.bound("removeElement")).on("dragdrop:stop:animation", this.bound("stopAnimation"));
+      this.options = Object.assign({}, options2);
       this.builder = this.options.builder;
       this.history = this.options.history;
       this.savestate = this.options.savestate || null;
-      if (!this.operations) {
-        this.operations = this.options.operations || new operations_default({ builder: this.builder, history: this.history });
-      }
-      singles.disable();
-    },
-    refresh: function() {
-      if (!this.refElement || !dom8(this.refElement)) {
+      this.operations = this.options.operations || new operations_default({ builder: this.builder, history: this.history });
+    }
+    /**
+     * Removes the rows left without columns (a row still followed by another row, or every one
+     * with dropLast). Used by Clear Layout and before a layout preset is loaded.
+     *
+     * @param {boolean} dropLast  also remove the last empty row of a section
+     * @param {object} [start]  limit to the rows of this element (dom-effects collection)
+     */
+    removeEmptyRows(dropLast, start2) {
+      let rows = start2 ? start2.search("> .row") : dom_effects_default('[data-lm-blocktype="section"] > .row, [data-lm-blocktype="container"] > .row, [data-lm-blocktype="offcanvas"] > .row');
+      if (!rows) {
         return;
       }
-      this.init();
-    },
-    singles: function(mode, builder2, dropLast, start2) {
-      singles[mode](builder2, dropLast, start2);
-    },
-    clear: function(parent, options2) {
-      let type, child, filter = !parent ? [] : (parent.search("[data-lm-id]") || []).map(function(element) {
-        return dom8(element).data("lm-id");
+      rows.forEach((grid) => {
+        if (grid.querySelector(":scope > [data-lm-id]")) {
+          return;
+        }
+        grid = dom_effects_default(grid);
+        if (grid.nextSibling("[data-lm-id]") || dropLast) {
+          this.builder.remove(grid.data("lm-id"));
+          grid.remove();
+        }
       });
+    }
+    /**
+     * Clear Layout: removes the content of the layout (or of `parent`), keeping the page regions
+     * and, unless emptyInherits, the inheriting sections.
+     */
+    clear(parent, options2) {
+      let filter = !parent ? [] : (parent.search("[data-lm-id]") || []).map((element) => dom_effects_default(element).data("lm-id"));
       options2 = options2 || { save: true, dropLastGrid: false, emptyInherits: false };
-      forEach2(this.builder.map, function(obj, id) {
-        if (filter.length && !contains2(filter, id)) {
+      Object.keys(this.builder.map || {}).forEach((id) => {
+        let obj = this.builder.map[id];
+        if (!obj || filter.length && filter.indexOf(id) === -1) {
           return;
         }
         if (!options2.emptyInherits && obj.block.parent(".g-inheriting")) {
           return;
         }
-        type = obj.getType();
-        child = obj.block.find("> [data-lm-id]");
+        let type = obj.getType(), child = obj.block.find("> [data-lm-id]");
         if (child) {
           child = child.data("lm-blocktype");
         }
-        if (contains2(["particle", "spacer", "position", "widget", "system", "block"], type) && (type == "block" && (child && (child !== "section" && child !== "container")))) {
+        if (CONTENT.indexOf(type) !== -1 && (type == "block" && (child && (child !== "section" && child !== "container")))) {
           this.builder.remove(id);
           obj.block.remove();
         } else if (options2.emptyInherits && (type == "section" || type == "offcanvas" || type == "container")) {
@@ -7204,357 +6823,30 @@
             obj.disableInheritance();
           }
         }
-      }, this);
-      this.singles("cleanup", this.builder, options2.dropLastGrid, parent);
+      });
+      this.removeEmptyRows(options2.dropLastGrid, parent);
       if (options2.save) {
         this.history.push(this.builder.serialize(), this.history.get().preset);
       }
-    },
-    updatePendingChanges: function() {
-      let saveData = this.savestate.getData(), serialData = this.builder.serialize(null, true), different = false, equals = deepEquals2(saveData, serialData), save = dom8('[data-save="Layout"]'), icon = save.find("i"), indicator12 = save.find(".changes-indicator");
+    }
+    /** Shows the unsaved changes indicator of the save button and marks the changed elements. */
+    updatePendingChanges() {
+      let saveData = this.savestate.getData(), serialData = this.builder.serialize(null, true), equals = deep_equals_default(saveData, serialData), save = dom_effects_default('[data-save="Layout"]'), indicator12 = save.find(".changes-indicator");
       if (equals && indicator12) {
         save.hideIndicator();
       }
       if (!equals && !indicator12) {
         save.showIndicator("changes-indicator far fa-fw fa-circle");
       }
-      flags.set("pending", !equals);
-      let saved, current2, id;
-      serialData.forEach(function(block) {
-        id = keys(block)[0];
-        saved = find(saveData, function(data) {
-          return data[id];
-        });
-        current2 = find(serialData, function(data) {
-          return data[id];
-        });
-        different = !deepEquals2(saved, current2);
-        id = this.builder.get(id);
-        if (id) {
-          id.emit("changed", different);
+      flags_state_default.set("pending", !equals);
+      serialData.forEach((block) => {
+        let id = Object.keys(block)[0], saved = (saveData || []).find((data) => data[id]), current2 = serialData.find((data) => data[id]), mapped = this.builder.get(id);
+        if (mapped) {
+          mapped.emit("changed", !deep_equals_default(saved, current2));
         }
-      }, this);
-    },
-    start: function(event, element) {
-      let root = dom8("[data-lm-root]"), size3 = dom8(element).position(), coords = dom8(element)[0].getBoundingClientRect();
-      let stalePlaceholders = root.search(".original-placeholder");
-      if (stalePlaceholders) {
-        stalePlaceholders.remove();
-      }
-      this.block = null;
-      this.mode = root.data("lm-root") || "page";
-      root.addClass("moving");
-      let type = dom8(element).data("lm-blocktype"), clone4 = element[0].cloneNode(true);
-      if (!this.placeholder) {
-        this.placeholder = zen4("div.block.placeholder[data-lm-placeholder]");
-      }
-      this.placeholder.style({ display: "none" });
-      clone4 = dom8(clone4);
-      this.original = clone4.after(element).style({
-        display: clone4.hasClass("row") ? "flex" : "block",
-        opacity: 0.5
-      }).addClass("original-placeholder").data("lm-dropzone", null);
-      if (type === "grid") {
-        this.original.style({ display: "flex" });
-      }
-      this.originalType = type;
-      this.block = get(this.builder.map, element.data("lm-id") || "") || new Blocks2[type]({
-        builder: this.builder,
-        subtype: element.data("lm-subtype"),
-        title: element.text()
       });
-      if (!this.block.isNew()) {
-        this.original.style({
-          visibility: "visible",
-          opacity: 1,
-          pointerEvents: "none",
-          background: "repeating-linear-gradient(135deg, #f4f4f4, #f4f4f4 10px, #e9e9e9 10px, #e9e9e9 20px)",
-          boxShadow: "inset 0 0 0 2px #c8c8c8"
-        });
-        let placeholderContents = this.original.search("*");
-        if (placeholderContents) {
-          placeholderContents.style({ visibility: "hidden" });
-        }
-        element.style({
-          position: "fixed",
-          zIndex: 2500,
-          opacity: 0.75,
-          margin: 0,
-          width: Math.ceil(size3.width),
-          height: Math.ceil(size3.height),
-          left: coords.left,
-          top: coords.top,
-          willChange: "transform, opacity",
-          backfaceVisibility: "hidden"
-        }).find("[data-lm-blocktype]");
-        if (this.block.getType() === "grid") {
-          let siblings = this.block.block.siblings(":not(.original-placeholder):not(.section-header):not(.g-inherit):not(:empty)");
-          if (siblings) {
-            siblings.search("[data-lm-id]").style({ "pointer-events": "none" });
-          }
-        }
-        this.placeholder.before(element);
-      } else {
-        let position2 = element.position();
-        this.original.style({
-          position: "fixed",
-          opacity: 0.75,
-          willChange: "transform, opacity",
-          backfaceVisibility: "hidden"
-        }).style({
-          left: coords.left,
-          top: coords.top,
-          width: position2.width,
-          height: position2.height
-        });
-        this.element = this.dragdrop.element;
-        this.dragdrop.element = this.original;
-      }
-      let blocks;
-      if (type === "grid" && (blocks = root.search('[data-lm-dropzone]:not([data-lm-blocktype="grid"])'))) {
-        blocks.style({ "pointer-events": "none" });
-      }
-      singles.enable();
-    },
-    location: function(event, location, target) {
-      target = dom8(target);
-      (!this.block.isNew() ? this.original : this.element).style({ transform: "translate(0, 0)" });
-      if (!this.placeholder) {
-        this.placeholder = zen4("div.block.placeholder[data-lm-placeholder]").style({ display: "none" });
-      }
-      let position2, dataType = target.data("lm-blocktype"), originalType = this.block.getType();
-      if (!dataType && target.data("lm-root")) {
-        dataType = "root";
-      }
-      if (this.mode !== "page" && dataType === "section") {
-        return;
-      }
-      if (dataType === "grid" && (target.parent().data("lm-root") || target.parent().data("lm-blocktype") === "container" && target.parent().parent().data("lm-root"))) {
-        return;
-      }
-      let exclude = ':not(.placeholder):not([data-lm-id="' + this.original.data("lm-id") + '"])', before = this.original.previousSibling(exclude), after = this.original.nextSibling(exclude), adjacents = {
-        before: before ? before[0] : null,
-        after: after ? after[0] : null
-      };
-      if (dataType === "block" && (adjacents.before === target[0] && location.x === "after" || adjacents.after === target[0] && location.x === "before")) {
-        return;
-      }
-      if (dataType === "grid" && (adjacents.before === target[0] && location.y === "below" || adjacents.after === target[0] && location.y === "above")) {
-        return;
-      }
-      let nonVisible = target.parent('[data-lm-blocktype="atoms"]'), child = this.block.block.find("[data-lm-id]");
-      if ((child ? child.data("lm-blocktype") : originalType) == "atom") {
-        if (!nonVisible) {
-          return;
-        }
-      } else {
-        if (nonVisible) {
-          return;
-        }
-      }
-      let grid, block, method;
-      switch (dataType) {
-        case "root":
-        case "section":
-          break;
-        case "grid":
-          let gridBlocks = Array.from(target[0].children).filter(function(child2) {
-            return child2.getAttribute("data-lm-blocktype") === "block";
-          });
-          let presetGrid = target.data("lm-preset-grid") === "bootstrap" || gridBlocks.some(function(child2) {
-            let mapped = get(this.builder.map, child2.getAttribute("data-lm-id") || "");
-            return mapped && mapped.getAttribute("columns.xs");
-          }, this);
-          let empty = !gridBlocks.length;
-          if (originalType !== "grid" && presetGrid) {
-            this.placeholder.remove();
-            this.dragdrop.matched = false;
-            return;
-          }
-          if (originalType !== "grid" && !empty) {
-            this.placeholder.remove();
-            this.dragdrop.matched = false;
-            return;
-          }
-          if (empty) {
-            if (originalType === "grid") {
-              this.placeholder.before(target);
-            } else {
-              this.placeholder.bottom(target);
-            }
-          } else {
-            method = location.y === "above" ? "before" : "after";
-            this.placeholder[method](target);
-          }
-          break;
-        case "block":
-          let hasDirectContent = target[0].querySelector(":scope > [data-lm-id]:not([data-lm-placeholder]):not(.original-placeholder)");
-          let targetBlock = get(this.builder.map, target.data("lm-id") || "");
-          let isPresetColumn = targetBlock && targetBlock.getAttribute("columns.xs");
-          let isNewContent = this.block.isNew() && originalType !== "block" && originalType !== "grid";
-          let isMovableContent = originalType !== "block" && originalType !== "grid";
-          let fillsPresetColumn = isMovableContent && isPresetColumn && !hasDirectContent;
-          if (fillsPresetColumn) {
-            this.placeholder.bottom(target);
-          } else if (isMovableContent && isPresetColumn && hasDirectContent) {
-            this.placeholder.remove();
-            this.dragdrop.matched = false;
-            return;
-          } else {
-            method = location.y === "above" ? "top" : "bottom";
-            position2 = location.x === "other" ? method : location.x;
-            this.placeholder[position2](target);
-          }
-          break;
-      }
-      this.placeholder.removeClass("in-between").removeClass("in-between-grids").removeClass("in-between-grids-first").removeClass("in-between-grids-last");
-      this.placeholder.style({ display: "block" })[dataType !== "block" ? "removeClass" : "addClass"]("in-between");
-      if (originalType === "grid" && dataType === "grid") {
-        let next = this.placeholder.nextSibling(), previous = this.placeholder.previousSibling();
-        this.placeholder.addClass("in-between-grids");
-        if (previous && !previous.data("lm-blocktype")) {
-          this.placeholder.addClass("in-between-grids-first");
-        }
-        if (!next || !next.data("lm-blocktype")) {
-          this.placeholder.addClass("in-between-grids-last");
-        }
-      }
-    },
-    nolocation: function(event) {
-      (!this.block.isNew() ? this.original : this.element).style({ transform: "translate(0, 0)" });
-      if (this.placeholder) {
-        this.placeholder.remove();
-      }
-      if (!this.block) {
-        return;
-      }
-      let target = event.type.match(/^touch/i) ? document.elementFromPoint(event.touches.item(0).clientX, event.touches.item(0).clientY) : event.target;
-      if (!this.block.isNew()) {
-        target = dom8(target);
-        let targetNode2 = target[0];
-        if (targetNode2 === this.eraser.element || this.eraser.element.contains(targetNode2)) {
-          this.dragdrop.removeElement = true;
-          this.eraser.over();
-        } else {
-          this.dragdrop.removeElement = false;
-          this.eraser.out();
-        }
-      }
-    },
-    removeElement: function(event, element) {
-      this.dragdrop.removeElement = false;
-      let transition = {
-        opacity: 0
-      };
-      element.animate(transition, {
-        duration: "150ms"
-      });
-      let root = dom8("[data-lm-root]"), blocks;
-      if (this.block.getType() === "grid" && (blocks = root.search('[data-lm-dropzone]:not([data-lm-blocktype="grid"])'))) {
-        blocks.style({ "pointer-events": "inherit" });
-      }
-      this.eraser.hide();
-      this.dragdrop.detachDragEvents();
-      if (this.placeholder) {
-        this.placeholder.remove();
-      }
-      if (this.original) {
-        this.original.remove();
-      }
-      let node = this.block.block[0];
-      this.element = this.block = null;
-      singles.disable();
-      this.operations.remove(node);
-      root.removeClass("moving");
-    },
-    stop: function(event, target) {
-      let lastOvered = dom8(this.dragdrop.lastOvered);
-      let trashZone = this.eraser.element.querySelector(".trash-zone");
-      if (lastOvered && trashZone && trashZone.contains(lastOvered[0])) {
-        this.eraser.hide();
-        return;
-      }
-      let siblings = null;
-      if (this.block.getType() === "grid") {
-        siblings = this.block.block.siblings(":not(.original-placeholder):not(.section-header):not(.g-inherit):not(:empty)");
-        if (siblings) {
-          siblings.search("[data-lm-id]").style({ "pointer-events": "inherit" });
-        }
-      }
-      if (!this.block.isNew()) {
-        this.eraser.hide();
-      }
-      if (!this.dragdrop.matched) {
-        if (this.placeholder) {
-          this.placeholder.remove();
-        }
-        return;
-      }
-      let placeholder = this.placeholder[0], node = this.block.block[0];
-      if (!placeholder.parentElement || this.block.isNew()) {
-        this.placeholder.remove();
-        return;
-      }
-      this.original.remove();
-      let destination = destinationAt(placeholder, node);
-      this.placeholder.remove();
-      if (this.originalType === "block") {
-        this.block.block.attribute("style", null);
-      }
-      singles.disable();
-      if (!this.operations.move(node, destination)) {
-        singles.cleanup(this.builder);
-      }
-    },
-    stopAnimation: function(element) {
-      let root = dom8("[data-lm-root]");
-      root.removeClass("moving");
-      if (this.original) {
-        this.original.remove();
-      }
-      singles.disable();
-      if (!this.block) {
-        this.block = get(this.builder.map, element.data("lm-id"));
-      }
-      if (this.block && this.block.getType() === "block") {
-        this.block.applyColumnClasses();
-      }
-      if (this.block && this.block.isNew() && this.element) {
-        this.element.attribute("style", null);
-      }
-      if (this.originalType === "grid") {
-        let blocks, block;
-        if (blocks = root.search('[data-lm-dropzone]:not([data-lm-blocktype="grid"])')) {
-          blocks.forEach(function(element2) {
-            element2 = dom8(element2);
-            block = get(this.builder.map, element2.data("lm-id"));
-            element2.attribute("style", null);
-            block.applyColumnClasses();
-          }, this);
-        }
-      }
     }
   };
-  var LayoutManager = class extends EventEmitter6 {
-    constructor(element, options2) {
-      super();
-      this._boundMethods = /* @__PURE__ */ Object.create(null);
-      LayoutManagerDefinition.initialize.call(this, element, options2);
-    }
-    setOptions(options2) {
-      this.options = Object.assign({}, LayoutManagerDefinition.options, options2 || {});
-      return this;
-    }
-    bound(method) {
-      return this._boundMethods[method] || (this._boundMethods[method] = this[method].bind(this));
-    }
-  };
-  Object.keys(LayoutManagerDefinition).forEach(function(method) {
-    if (method !== "options" && method !== "initialize") {
-      LayoutManager.prototype[method] = LayoutManagerDefinition[method];
-    }
-  });
-  LayoutManager.prototype.options = LayoutManagerDefinition.options;
   var layoutmanager_default = LayoutManager;
 
   // platforms/common/application/utils/save-state.js
@@ -7611,7 +6903,7 @@
   var buildContent = (responsive) => {
     return '<div class="lm-row-picker"><h3 class="lm-row-picker-title">' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_TITLE") + "</h3>" + (responsive ? '<div class="lm-row-breakpoints" role="tablist">' + BREAKPOINTS2.map(
       (breakpoint, index) => '<button type="button" role="tab" data-lm-row-breakpoint="' + breakpoint + '" aria-selected="' + (index === 0 ? "true" : "false") + '">' + breakpoint.toUpperCase() + "</button>"
-    ).join("") + '</div><p class="lm-row-breakpoint-help" data-lm-row-breakpoint-help></p>' : "") + '<div class="lm-row-picker-presets">' + PRESETS.map(presetButton).join("") + '</div><div class="lm-row-picker-custom"><span class="lm-row-picker-custom-label">' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_CUSTOM") + '</span><input type="text" class="lm-row-picker-custom-input" data-lm-nodrag placeholder="' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_CUSTOM_PLACEHOLDER") + '" /><button type="button" class="button lm-row-picker-generate" data-lm-nodrag data-lm-row-generate>' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_GENERATE") + "</button>" + (responsive ? '<button type="button" class="button lm-row-picker-inherit" data-lm-nodrag data-lm-row-inherit hidden>' + translate8("GENESIS_PLATFORM_JS_LM_ROW_INHERIT") + "</button>" : "") + '</div><p class="lm-row-picker-error" hidden></p></div>';
+    ).join("") + '</div><p class="lm-row-breakpoint-help" data-lm-row-breakpoint-help></p>' : "") + '<div class="lm-row-picker-presets">' + PRESETS.map(presetButton).join("") + '</div><div class="lm-row-picker-custom"><span class="lm-row-picker-custom-label">' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_CUSTOM") + '</span><input type="text" class="lm-row-picker-custom-input" placeholder="' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_CUSTOM_PLACEHOLDER") + '" /><button type="button" class="button lm-row-picker-generate" data-lm-row-generate>' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_GENERATE") + "</button>" + (responsive ? '<button type="button" class="button lm-row-picker-inherit" data-lm-row-inherit hidden>' + translate8("GENESIS_PLATFORM_JS_LM_ROW_INHERIT") + "</button>" : "") + '</div><p class="lm-row-picker-error" hidden></p></div>';
   };
   var parseCustomSplit = (text) => {
     let parts = String(text || "").split(/[+,\s]+/).map((part) => part.trim()).filter(Boolean).map(Number);
@@ -7714,8 +7006,8 @@
   var row_picker_default = openRowPicker;
 
   // platforms/common/application/ui/popover.js
-  var dom9 = dom_effects_default;
-  var zen5 = createElement;
+  var dom7 = dom_effects_default;
+  var zen4 = createElement;
   var storage2 = /* @__PURE__ */ new WeakMap();
   var instances = /* @__PURE__ */ new Set();
   var request4 = request_default;
@@ -7745,7 +7037,7 @@
     constructor(element, options2) {
       this.options = Object.assign({}, defaults4, options2 || {});
       this._bound = /* @__PURE__ */ Object.create(null);
-      this.element = dom9(element);
+      this.element = dom7(element);
       if (this.options.trigger === "click") {
         this.element.off("click", this.bound("toggle")).on("click", this.bound("toggle"));
       } else {
@@ -7781,11 +7073,11 @@
       }
       this.element.emit("hidden.popover", this);
       if (this._focusAttached) {
-        dom9("body").off("focus", this.bound("focus"), true);
+        dom7("body").off("focus", this.bound("focus"), true);
         this._focusAttached = false;
         if (restore) this.restoreFocus();
       }
-      dom9("body").off("keyup", this.bound("escapeHandler")).off("click", this.bound("bodyClickHandler"));
+      dom7("body").off("keyup", this.bound("escapeHandler")).off("click", this.bound("bodyClickHandler"));
     }
     toggle(e) {
       if (e) {
@@ -7798,14 +7090,14 @@
       if (!this.getTarget().hasClass("in")) {
         return;
       }
-      let self2 = this, target = dom9(e.target || e);
+      let self2 = this, target = dom7(e.target || e);
       if (this.$target[0] === target[0] || target.parent(this.$target) || this.element[0] === target[0] || target.parent(this.element)) {
         return;
       }
       this.hide(null, false);
     }
     restoreFocus(element) {
-      element = dom9(element || this.element);
+      element = dom7(element || this.element);
       let tag = element.tag();
       setTimeout(function() {
         if (tag != "a" && tag != "input" && tag != "button" && element.attribute("role") !== "button") {
@@ -7853,7 +7145,7 @@
         target[0].focus();
       }, 0);
       if (!this._focusAttached) {
-        dom9("body").on("focus", this.bound("focus"), true);
+        dom7("body").on("focus", this.bound("focus"), true);
         this._focusAttached = true;
       }
     }
@@ -7869,17 +7161,17 @@
       if (!this.options.arrow && target.find(".g-arrow")) {
         target.find(".g-arrow").remove();
       }
-      let container = dom9(this.options.where);
+      let container = dom7(this.options.where);
       if (GENESIS_PLATFORM == "wordpress") {
-        container = dom9("#widgets-editor") || dom9("#customize-preview") || dom9("#widgets-right") || dom9(this.options.where);
+        container = dom7("#widgets-editor") || dom7("#customize-preview") || dom7("#widgets-right") || dom7(this.options.where);
         if ("#" + container.id() != this.options.where) {
-          let wpwrap = dom9("#wpwrap") || dom9(".wp-customizer"), sibling, workaround;
+          let wpwrap = dom7("#wpwrap") || dom7(".wp-customizer"), sibling, workaround;
           if (wpwrap.id() == "wpwrap") {
             sibling = wpwrap.nextSibling(this.options.where);
-            workaround = sibling ? sibling : zen5("div.g5wp-out-of-scope" + this.options.where).after(wpwrap);
+            workaround = sibling ? sibling : zen4("div.g5wp-out-of-scope" + this.options.where).after(wpwrap);
           } else {
             sibling = wpwrap.find("> " + this.options.where);
-            workaround = sibling ? sibling : zen5("div.g5wp-out-of-scope" + this.options.where).top(wpwrap);
+            workaround = sibling ? sibling : zen4("div.g5wp-out-of-scope" + this.options.where).top(wpwrap);
           }
           container = workaround;
         }
@@ -7942,7 +7234,7 @@
     /*getter setters */
     getTarget() {
       if (!this.$target) {
-        this.$target = dom9(zen5("div").html(this.options.template).children()[0]);
+        this.$target = dom7(zen4("div").html(this.options.template).children()[0]);
       }
       return this.$target;
     }
@@ -7972,7 +7264,7 @@
     getContent() {
       if (this.options.url) {
         if (this.options.type === "iframe") {
-          this.content = dom9('<iframe frameborder="0"></iframe>').attribute("src", this.options.url)[0].outerHTML;
+          this.content = dom7('<iframe frameborder="0"></iframe>').attribute("src", this.options.url)[0].outerHTML;
         }
       } else if (!this.content) {
         let content = "";
@@ -8008,14 +7300,14 @@
         }).bind(this), 0);
         this.displayContent();
         this.bindBodyEvents();
-        let selects = dom9("[data-selectize]");
+        let selects = dom7("[data-selectize]");
         if (selects) {
           selects.selectize();
         }
       }).bind(this));
     }
     bindBodyEvents() {
-      let body = dom9("body");
+      let body = dom7("body");
       body.off("keyup", this.bound("escapeHandler")).on("keyup", this.bound("escapeHandler"));
       body.off("click", this.bound("bodyClickHandler")).on("click", this.bound("bodyClickHandler"));
     }
@@ -8042,7 +7334,7 @@
       this.hideAll();
     }
     targetClickHandler(e) {
-      let target = dom9(e.target);
+      let target = dom7(e.target);
       if (target.matches(this.options.allowElementsClick)) {
         e.preventDefault();
       }
@@ -8188,7 +7480,7 @@
       };
     }
   };
-  dom9.implement({
+  dom7.implement({
     getPopover: function(options2) {
       let element = this[0], popover = storage2.get(element);
       if (!popover && options2 !== "destroy") {
@@ -8211,7 +7503,7 @@
       });
     },
     position: function() {
-      let node = this[0], ct = dom9("[data-genesis-container]")[0].getBoundingClientRect(), box = {
+      let node = this[0], ct = dom7("[data-genesis-container]")[0].getBoundingClientRect(), box = {
         left: 0,
         right: 0,
         top: 0,
@@ -8232,7 +7524,7 @@
       };
     }
   });
-  dom9.create = function(element, options2) {
+  dom7.create = function(element, options2) {
     let popover = storage2.get(element);
     if (!popover) {
       popover = new Popover(element, options2 || {});
@@ -8244,12 +7536,12 @@
   document.addEventListener("genesis:content-replacing", () => {
     instances.forEach((instance2) => instance2.hide(null, false));
   });
-  var popover_default = dom9;
+  var popover_default = dom7;
 
   // platforms/common/application/lm/inheritance/index.js
-  var dom10 = dom_default;
-  var ready5 = dom10.ready;
-  var delegate4 = dom10.delegate;
+  var dom8 = dom_default;
+  var ready5 = dom8.ready;
+  var delegate4 = dom8.delegate;
   var indicator2 = indicator_default;
   var request5 = request_default;
   var modal5 = ui_default.modal;
@@ -8510,9 +7802,11 @@
       this.editor = editor2;
       this.nodes = [];
       this.slots = [];
+      this.layer = null;
       this.bar = null;
       this.onKey = this.onKey.bind(this);
       this.onClick = this.onClick.bind(this);
+      this.position = this.position.bind(this);
     }
     get active() {
       return this.nodes.length > 0;
@@ -8541,13 +7835,20 @@
       this.returnFocus = document.activeElement;
       root.classList.add("lm-move-active");
       nodes.forEach((node) => unitOf(node, root).classList.add("lm-move-source"));
-      if (this.editor.layoutmanager && this.editor.layoutmanager.dragdrop) {
-        this.editor.layoutmanager.dragdrop.detach();
-      }
+      this.layer = document.createElement("div");
+      this.layer.className = "lm-move-layer";
+      this.layer.setAttribute("data-lm-move-layer", "");
+      root.appendChild(this.layer);
       this.slots = destinations2.map((destination) => this.createSlot(destination, name));
+      this.position();
       this.showBar(name, destinations2.length);
       document.addEventListener("keydown", this.onKey, true);
       root.addEventListener("click", this.onClick, true);
+      window.addEventListener("resize", this.position);
+      if (typeof ResizeObserver === "function") {
+        this.observer = new ResizeObserver(this.position);
+        this.observer.observe(root);
+      }
       this.editor.announce(t2("MOVE_START", name) + " " + t2("MOVE_COUNT", String(destinations2.length)));
       let first = this.slots[0];
       if (first) {
@@ -8556,25 +7857,53 @@
       this.editor.emit("movemode", true);
       return true;
     }
+    /** Where an indicator goes: a line before / after the target, or the target's outline. */
+    orientationOf(destination) {
+      if (destination.position === "inside" || !destination.target) {
+        return "inside";
+      }
+      return typeOf(destination.target) === "block" ? "vertical" : "horizontal";
+    }
     createSlot(destination, name) {
-      let ops = this.editor.operations, target = destination.target, targetType = typeOf(target), slot = document.createElement("button"), where = ops.describeDestination(this.nodes[0], destination), orientation = destination.position === "inside" ? "inside" : targetType === "block" ? "column" : "row";
+      let ops = this.editor.operations, slot = document.createElement("button"), where = ops.describeDestination(this.nodes[0], destination), orientation = this.orientationOf(destination);
       slot.type = "button";
       slot.className = "lm-drop-slot lm-drop-slot-" + orientation + " lm-drop-slot-" + destination.position;
       slot.setAttribute("data-lm-drop-slot", "");
+      slot.setAttribute("data-lm-slot-position", destination.position);
+      if (destination.target) {
+        slot.setAttribute("data-lm-slot-target", idOf(destination.target));
+      }
       slot.setAttribute("aria-label", t2("MOVE_HERE", name) + " " + where);
       slot.setAttribute("title", where);
-      slot.innerHTML = '<span class="lm-drop-slot-icon" aria-hidden="true"><i class="fa fa-fw ' + (destination.position === "inside" ? "fa-arrow-down" : orientation === "column" ? "fa-arrows-alt-h" : "fa-arrows-alt-v") + '"></i></span><span class="lm-drop-slot-label" aria-hidden="true">' + escapeHTML2(where) + "</span>";
+      slot.innerHTML = '<span class="lm-drop-slot-line" aria-hidden="true"></span><span class="lm-drop-slot-icon" aria-hidden="true"><i class="fa fa-fw ' + (orientation === "inside" ? "fa-plus" : "fa-arrow-right") + '"></i></span><span class="lm-drop-slot-label" aria-hidden="true">' + escapeHTML2(where) + "</span>";
       slot.destination = destination;
-      if (!target) {
-        getRoot().appendChild(slot);
-      } else if (destination.position === "before") {
-        target.parentElement.insertBefore(slot, target);
-      } else if (destination.position === "after") {
-        target.after(slot);
-      } else {
-        target.appendChild(slot);
-      }
+      this.layer.appendChild(slot);
       return slot;
+    }
+    /** Places the indicators over the layout (after a resize too); nothing in the layout moves. */
+    position() {
+      let root = getRoot();
+      if (!root || !this.layer) {
+        return;
+      }
+      let origin = root.getBoundingClientRect(), GAP = 4;
+      this.slots.forEach((slot) => {
+        let destination = slot.destination, target = destination.target || root, rect = target.getBoundingClientRect(), left = rect.left - origin.left, top = rect.top - origin.top, box;
+        switch (this.orientationOf(destination)) {
+          case "vertical":
+            box = { left: (destination.position === "before" ? left : left + rect.width) - GAP, top, width: GAP * 2, height: rect.height };
+            break;
+          case "horizontal":
+            box = { left, top: (destination.position === "before" ? top : top + rect.height) - GAP, width: rect.width, height: GAP * 2 };
+            break;
+          default:
+            box = { left, top, width: rect.width, height: rect.height };
+        }
+        slot.style.left = Math.round(box.left) + "px";
+        slot.style.top = Math.round(box.top) + "px";
+        slot.style.width = Math.round(box.width) + "px";
+        slot.style.height = Math.round(box.height) + "px";
+      });
     }
     showBar(name, count) {
       let page = document.querySelector("#page") || getRoot().parentElement;
@@ -8632,8 +7961,16 @@
     }
     cleanup() {
       let root = getRoot();
-      this.slots.forEach((slot) => slot.remove());
       this.slots = [];
+      if (this.layer) {
+        this.layer.remove();
+      }
+      this.layer = null;
+      if (this.observer) {
+        this.observer.disconnect();
+      }
+      this.observer = null;
+      window.removeEventListener("resize", this.position);
       if (this.bar) {
         this.bar.remove();
       }
@@ -8645,9 +7982,6 @@
       }
       document.removeEventListener("keydown", this.onKey, true);
       this.nodes = [];
-      if (this.editor.layoutmanager && this.editor.layoutmanager.dragdrop && this.editor.dragEnabled()) {
-        this.editor.layoutmanager.dragdrop.attach();
-      }
     }
   };
   var move_mode_default = MoveMode;
@@ -9049,7 +8383,7 @@
     }
     item(element) {
       let ops = this.ops, type = typeOf(element), kind = kindOf(element), children = ["grid", "block", "section", "offcanvas", "container", "div"].includes(type) ? this.model(element) : [];
-      return { element, id: idOf(element), kind, title: ops.title(element), children };
+      return { element, id: idOf(element), kind, title: ops.title(element), subtype: element.getAttribute("data-lm-blocksubtype") || "", children };
     }
     allIds() {
       return Array.from(getRoot().querySelectorAll("[data-lm-id]")).map((element) => idOf(element));
@@ -9070,7 +8404,7 @@
       if (!this.query) {
         return true;
       }
-      let text = (item.title + " " + t5("KIND_" + item.kind.toUpperCase())).toLowerCase();
+      let text = (item.title + " " + t5("KIND_" + item.kind.toUpperCase()) + " " + item.subtype).toLowerCase();
       return text.indexOf(this.query) !== -1 || item.children.some((child) => this.matches(child));
     }
     // ---------------------------------------------------------------- rendering
@@ -9096,17 +8430,17 @@
     }
     renderItems(items, depth) {
       return items.filter((item) => this.matches(item)).map((item, index, list2) => {
-        let element = item.element, ops = this.ops, expandable = item.children.length > 0, expanded = expandable && this.isExpanded(item, depth - 1), locked = ops.isLocked(element), flags10 = [];
+        let element = item.element, ops = this.ops, expandable = item.children.length > 0, expanded = expandable && this.isExpanded(item, depth - 1), locked = ops.isLocked(element), flags9 = [];
         if (element.classList.contains("g-inheriting")) {
-          flags10.push(["inherited", "fa-lock", t5("FLAG_INHERITED")]);
+          flags9.push(["inherited", "fa-lock", t5("FLAG_INHERITED")]);
         } else if (locked) {
-          flags10.push(["locked", "fa-lock", t5("FLAG_LOCKED")]);
+          flags9.push(["locked", "fa-lock", t5("FLAG_LOCKED")]);
         }
         if (typeOf(element) === "system") {
-          flags10.push(["system", "fa-cog", t5("FLAG_SYSTEM")]);
+          flags9.push(["system", "fa-cog", t5("FLAG_SYSTEM")]);
         }
         if (isContent(element) && !ops.isEnabled(element)) {
-          flags10.push(["disabled", "fa-eye-slash", t5("FLAG_DISABLED")]);
+          flags9.push(["disabled", "fa-eye-slash", t5("FLAG_DISABLED")]);
         }
         let span = "";
         let column = item.column || (typeOf(element) === "block" ? element : null);
@@ -9116,7 +8450,7 @@
             span = mapped.getColumnSpan("xs") + "/12";
           }
         }
-        let label = item.title + ", " + t5("KIND_" + item.kind.toUpperCase()) + (span ? ", " + span : "") + (flags10.length ? ", " + flags10.map((flag) => flag[2]).join(", ") : "");
+        let label = item.title + ", " + t5("KIND_" + item.kind.toUpperCase()) + (span ? ", " + span : "") + (flags9.length ? ", " + flags9.map((flag) => flag[2]).join(", ") : "");
         let title = escapeHTML5(item.title);
         if (this.query) {
           let lower = item.title.toLowerCase(), at = lower.indexOf(this.query);
@@ -9125,7 +8459,7 @@
           }
         }
         return '<li role="treeitem" tabindex="-1" data-lm-tree-id="' + escapeHTML5(item.id) + '" data-lm-tree-kind="' + escapeHTML5(item.kind) + '" aria-level="' + depth + '" aria-setsize="' + list2.length + '" aria-posinset="' + (index + 1) + '" aria-selected="' + (this.selected.has(item.id) ? "true" : "false") + '"' + (expandable ? ' aria-expanded="' + (expanded ? "true" : "false") + '"' : "") + ' aria-label="' + escapeHTML5(label) + '"' + (locked ? " data-lm-tree-locked" : "") + '><div class="lm-tree-row" style="--lm-tree-depth: ' + (depth - 1) + '">' + (expandable ? '<span class="lm-tree-toggle" data-lm-tree-toggle aria-hidden="true"><i class="fa fa-fw ' + (expanded ? "fa-caret-down" : "fa-caret-right") + '"></i></span>' : '<span class="lm-tree-toggle lm-tree-toggle-empty" aria-hidden="true"></span>') + '<i class="fa fa-fw ' + (ICONS[item.kind] || "fa-cube") + ' lm-tree-icon" aria-hidden="true"></i><span class="lm-tree-title">' + title + "</span>" + // The icon and the title show the kind (screen readers get it from the item's label); columns show their width.
-        (span ? '<span class="lm-tree-kind" aria-hidden="true">' + escapeHTML5(span) + "</span>" : "") + flags10.map((flag) => '<span class="lm-tree-flag lm-tree-flag-' + flag[0] + '" aria-hidden="true" title="' + escapeHTML5(flag[2]) + '"><i class="fa fa-fw ' + flag[1] + '"></i><span>' + escapeHTML5(flag[2]) + "</span></span>").join("") + (locked ? "" : this.renderActions(item)) + "</div>" + (expandable && expanded ? '<ul role="group">' + this.renderItems(item.children, depth + 1) + "</ul>" : "") + "</li>";
+        (span ? '<span class="lm-tree-kind" aria-hidden="true">' + escapeHTML5(span) + "</span>" : "") + flags9.map((flag) => '<span class="lm-tree-flag lm-tree-flag-' + flag[0] + '" aria-hidden="true" title="' + escapeHTML5(flag[2]) + '"><i class="fa fa-fw ' + flag[1] + '"></i><span>' + escapeHTML5(flag[2]) + "</span></span>").join("") + (locked ? "" : this.renderActions(item)) + "</div>" + (expandable && expanded ? '<ul role="group">' + this.renderItems(item.children, depth + 1) + "</ul>" : "") + "</li>";
       }).join("");
     }
     /** Earlier / later (up/down or left/right, as the item moves), move to, more actions. */
@@ -9542,9 +8876,67 @@
     menu.style.top = Math.round(Math.max(8, top)) + "px";
   };
 
-  // platforms/common/application/lm/editor.js
+  // platforms/common/application/lm/add-content.js
   var t6 = (key, value) => translate_default("GENESIS_PLATFORM_JS_LM_" + key, value);
-  var DRAG_KEY = "genesis:lm:dragdrop:v2";
+  var modal8 = ui_default.modal;
+  var escapeHTML7 = (value) => {
+    let node = document.createElement("div");
+    node.textContent = value == null ? "" : String(value);
+    return node.innerHTML;
+  };
+  var describeAddPlace = (ops, place) => {
+    let type = typeOf(place.target);
+    if (type === "block") {
+      return childrenOf(place.target).length ? t6("ADD_PLACE_COLUMN", ops.title(place.target)) : t6("ADD_PLACE_EMPTY_COLUMN");
+    }
+    if (type === "grid") {
+      return t6(place.position === "start" ? "ADD_PLACE_ROW_START" : "ADD_PLACE_ROW_END");
+    }
+    return t6(place.position === "start" ? "ADD_PLACE_REGION_START" : "ADD_PLACE_REGION_END", ops.title(place.target));
+  };
+  var choosePlace = (ops, item, places, onChoose) => {
+    if (places.length === 1) {
+      return onChoose(places[0]);
+    }
+    let options2 = places.map((place, index) => '<label class="lm-add-place"><input type="radio" name="lm-add-place" value="' + index + '"' + (index === 0 ? " checked" : "") + "><span>" + escapeHTML7(describeAddPlace(ops, place)) + "</span></label>").join("");
+    modal8.open({
+      content: '<form class="lm-add-place-dialog" data-lm-add-place-form><h3>' + escapeHTML7(t6("ADD_PLACE_TITLE", item.title)) + '</h3><fieldset><legend class="sr-only">' + escapeHTML7(t6("ADD_PLACE_TITLE", item.title)) + "</legend>" + options2 + '</fieldset><div class="lm-layout-settings-actions"><button type="button" class="button" data-lm-add-place-cancel>' + escapeHTML7(t6("CANCEL")) + '</button><button type="submit" class="button button-primary" data-lm-add-place-confirm>' + escapeHTML7(t6("ADD")) + "</button></div></form>",
+      className: "genesis-dialog-theme-default lm-add-place-modal",
+      afterOpen: (content) => {
+        let form = content[0].querySelector("[data-lm-add-place-form]");
+        form.querySelector("[data-lm-add-place-cancel]").addEventListener("click", () => modal8.close());
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          let chosen = form.querySelector('input[name="lm-add-place"]:checked');
+          modal8.close();
+          onChoose(places[parseInt(chosen ? chosen.value : "0", 10)]);
+        });
+        form.querySelector('input[name="lm-add-place"]:checked').focus();
+      }
+    });
+  };
+  var openAddContent = (editor2, node) => {
+    let ops = editor2.operations, places = ops.addPlaces(node), pick = editor2.options && editor2.options.pickContent;
+    if (!places.length || typeof pick !== "function") {
+      return false;
+    }
+    pick((item) => {
+      choosePlace(ops, item, places, (place) => {
+        let result = ops.addContent(item, place);
+        if (!result || !result.node) {
+          return;
+        }
+        editor2.focusElement(result.node);
+        if (editor2.ownSettings(result.node)) {
+          setTimeout(() => editor2.configure(result.node), 0);
+        }
+      });
+    });
+    return true;
+  };
+
+  // platforms/common/application/lm/editor.js
+  var t7 = (key, value) => translate_default("GENESIS_PLATFORM_JS_LM_" + key, value);
   var isMac = () => /Mac|iPhone|iPad/.test(navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || "");
   var isTextField = (element) => !!element && (element.isContentEditable || element.tagName === "INPUT" && !["button", "submit", "checkbox", "radio", "reset"].includes(element.type) || element.tagName === "TEXTAREA" || element.tagName === "SELECT");
   var storage3 = {
@@ -9566,7 +8958,8 @@
   var LayoutEditor = class extends event_emitter_default {
     /**
      * @param {{builder: object, history: object, layoutmanager: object,
-     *          changeRowLayout?: function(Element): void}} options
+     *          changeRowLayout?: function(Element): void,
+     *          pickContent?: function(function({type, subtype, title}): void): void}} options
      */
     constructor(options2) {
       super();
@@ -9619,7 +9012,6 @@
       } else if (!this.tree || this.tree.panel !== panel) {
         this.tree = new reorder_tree_default(this, panel);
       }
-      this.setDragEnabled(this.dragEnabled(), false);
       let reorder = document.querySelector("[data-lm-reorder]");
       if (reorder) {
         this.setReorderMode(reorder.getAttribute("aria-pressed") === "true" || storage3.get("genesis:lm:reorder", "0") === "1", false);
@@ -9632,7 +9024,7 @@
         this.moveMode.cancel(false);
       }
       if (event === "undo" || event === "redo") {
-        this.announce(t6(event === "undo" ? "UNDONE" : "REDONE"));
+        this.announce(t7(event === "undo" ? "UNDONE" : "REDONE"));
       }
       if (this.selected && !this.selected.isConnected) {
         let id = idOf(this.selected);
@@ -9723,6 +9115,10 @@
         control.click();
       }
     }
+    /** Add Particle: picker, place, then settings (add-content.js). */
+    addContent(node) {
+      return openAddContent(this, node);
+    }
     changeRowLayout(grid) {
       if (typeof this.options.changeRowLayout === "function") {
         this.options.changeRowLayout(grid);
@@ -9745,45 +9141,74 @@
       } : null;
       if (!locked) {
         if (type === "grid") {
-          items.push({ label: t6("ROW_SETTINGS"), icon: "fa-cog", run: () => openRowSettings(this, node) });
-          items.push({ label: t6("ROW_CHANGE_LAYOUT"), icon: "fa-columns", run: () => this.changeRowLayout(node) });
+          items.push({ label: t7("ROW_SETTINGS"), icon: "fa-cog", run: () => openRowSettings(this, node) });
+          items.push({ label: t7("ROW_CHANGE_LAYOUT"), icon: "fa-columns", run: () => this.changeRowLayout(node) });
         } else if (this.ownSettings(node)) {
-          items.push({ label: t6("CONFIGURE"), icon: "fa-cog", run: () => this.configure(node) });
+          items.push({ label: t7("CONFIGURE"), icon: "fa-cog", run: () => this.configure(node) });
         }
         if (column && type !== "section") {
-          items.push({ label: t6("RESPONSIVE_SETTINGS"), icon: "fa-mobile-alt", run: () => openColumnSettings(this, column) });
+          items.push({ label: t7("RESPONSIVE_SETTINGS"), icon: "fa-mobile-alt", run: () => openColumnSettings(this, column) });
         } else if (type === "block") {
-          items.push({ label: t6("RESPONSIVE_SETTINGS"), icon: "fa-mobile-alt", run: () => openColumnSettings(this, node) });
+          items.push({ label: t7("RESPONSIVE_SETTINGS"), icon: "fa-mobile-alt", run: () => openColumnSettings(this, node) });
         }
         if (type === "block" && !childrenOf(node).length) {
           let add = node.querySelector(":scope > [data-lm-column-add]");
           if (add) {
-            items.push({ label: t6("ADD_CONTENT"), icon: "fa-plus", run: () => add.click() });
+            items.push({ label: t7("ADD_CONTENT"), icon: "fa-plus", run: () => add.click() });
           }
+        } else if (["grid", "block", "section", "offcanvas", "container", "div"].includes(type) && ops.addPlaces(node).length) {
+          items.push({ label: t7("ADD_PARTICLE"), icon: "fa-cube", run: () => this.addContent(node) });
         }
         let addRow = ["section", "offcanvas"].includes(type) ? node.querySelector(":scope > .section-header .section-addrow i") : type === "div" ? node.querySelector(":scope > .g-lm-div-header [data-lm-div-addrow]") : null;
         if (addRow) {
-          items.push({ label: t6("ADD_ROW_ITEM"), icon: "fa-plus", run: () => addRow.click() });
+          items.push({ label: t7("ADD_ROW_ITEM"), icon: "fa-plus", run: () => addRow.click() });
+        }
+        let sized = column && type !== "section" ? column : type === "block" ? node : null;
+        if (sized && (ops.canResize(sized, 1) || ops.canResize(sized, -1))) {
+          items.push({ separator: true });
+          if (ops.canResize(sized, 1)) {
+            items.push({ label: t7("COLUMN_WIDER"), icon: "fa-expand-alt", run: () => {
+              ops.resize(sized, 1);
+              this.focusElement(node);
+            } });
+          }
+          if (ops.canResize(sized, -1)) {
+            items.push({ label: t7("COLUMN_NARROWER"), icon: "fa-compress-alt", run: () => {
+              ops.resize(sized, -1);
+              this.focusElement(node);
+            } });
+          }
+        }
+        if (type === "grid" && ops.canArrangeColumns(node) && blocksOf(node).length > 1) {
+          items.push({ separator: true });
+          items.push({ label: t7("COLUMNS_EQUAL"), icon: "fa-grip-lines-vertical", run: () => {
+            ops.equalizeColumns(node);
+            this.focusElement(node);
+          } });
+          items.push({ label: t7("COLUMNS_RESET_ITEM"), icon: "fa-undo", run: () => {
+            ops.resetColumns(node);
+            this.focusElement(node);
+          } });
         }
         items.push({ separator: true });
         if (ops.canMove(node)) {
-          items.push({ label: t6("MOVE"), icon: "fa-arrows-alt", hint: t6("MOVE_HINT_SHORT"), run: () => this.moveMode.start([node]) });
-          items.push({ label: t6("MOVE_TO"), icon: "fa-share-square", run: () => this.openMoveDialog([node]) });
+          items.push({ label: t7("MOVE"), icon: "fa-arrows-alt", hint: t7("MOVE_HINT_SHORT"), run: () => this.moveMode.start([node]) });
+          items.push({ label: t7("MOVE_TO"), icon: "fa-share-square", run: () => this.openMoveDialog([node]) });
         }
         if (horizontal) {
-          items.push(stepItem("left", t6("MOVE_LEFT"), "fa-arrow-left", "ArrowLeft"));
-          items.push(stepItem("right", t6("MOVE_RIGHT"), "fa-arrow-right", "ArrowRight"));
-          items.push(stepItem("up", t6("MOVE_TO_ROW_ABOVE"), "fa-arrow-up", "ArrowUp"));
-          items.push(stepItem("down", t6("MOVE_TO_ROW_BELOW"), "fa-arrow-down", "ArrowDown"));
+          items.push(stepItem("left", t7("MOVE_LEFT"), "fa-arrow-left", "ArrowLeft"));
+          items.push(stepItem("right", t7("MOVE_RIGHT"), "fa-arrow-right", "ArrowRight"));
+          items.push(stepItem("up", t7("MOVE_TO_ROW_ABOVE"), "fa-arrow-up", "ArrowUp"));
+          items.push(stepItem("down", t7("MOVE_TO_ROW_BELOW"), "fa-arrow-down", "ArrowDown"));
         } else {
-          items.push(stepItem("up", t6("MOVE_UP"), "fa-arrow-up", "ArrowUp"));
-          items.push(stepItem("down", t6("MOVE_DOWN"), "fa-arrow-down", "ArrowDown"));
+          items.push(stepItem("up", t7("MOVE_UP"), "fa-arrow-up", "ArrowUp"));
+          items.push(stepItem("down", t7("MOVE_DOWN"), "fa-arrow-down", "ArrowDown"));
         }
-        items.push(stepItem("first", t6(horizontal ? "MOVE_FIRST" : "MOVE_TOP"), "fa-angle-double-" + (horizontal ? "left" : "up"), "Home"));
-        items.push(stepItem("last", t6(horizontal ? "MOVE_LAST" : "MOVE_BOTTOM"), "fa-angle-double-" + (horizontal ? "right" : "down"), "End"));
+        items.push(stepItem("first", t7(horizontal ? "MOVE_FIRST" : "MOVE_TOP"), "fa-angle-double-" + (horizontal ? "left" : "up"), "Home"));
+        items.push(stepItem("last", t7(horizontal ? "MOVE_LAST" : "MOVE_BOTTOM"), "fa-angle-double-" + (horizontal ? "right" : "down"), "End"));
         items.push({ separator: true });
         if (ops.canDuplicate(node)) {
-          items.push({ label: t6("DUPLICATE"), icon: "fa-copy", run: () => {
+          items.push({ label: t7("DUPLICATE"), icon: "fa-copy", run: () => {
             let result = ops.duplicate(node);
             if (result && result.node) {
               this.focusElement(subjectOf(result.node));
@@ -9792,17 +9217,17 @@
         }
         if (ops.canToggle(node)) {
           let enabled = ops.isEnabled(node);
-          items.push({ label: t6(enabled ? "DISABLE" : "ENABLE"), icon: enabled ? "fa-eye-slash" : "fa-eye", run: () => {
+          items.push({ label: t7(enabled ? "DISABLE" : "ENABLE"), icon: enabled ? "fa-eye-slash" : "fa-eye", run: () => {
             ops.setEnabled(node, !enabled);
             this.focusElement(node);
           } });
         }
         items.push({ separator: true });
         if (ops.canRemove(node)) {
-          items.push({ label: t6("REMOVE"), icon: "fa-trash", danger: true, run: () => this.remove(node) });
+          items.push({ label: t7("REMOVE"), icon: "fa-trash", danger: true, run: () => this.remove(node) });
         }
       } else {
-        items.push({ label: t6("LOCKED_NOTE"), icon: "fa-lock", run: () => {
+        items.push({ label: t7("LOCKED_NOTE"), icon: "fa-lock", run: () => {
         } });
       }
       return items;
@@ -9814,7 +9239,7 @@
       anchor = anchor || this.actionsButton(node) || node;
       this.lastFocusInTree = !!(this.tree && this.tree.panel.contains(anchor));
       this.select(node, { fromTree: this.lastFocusInTree });
-      openMenu(anchor, this.itemsFor(node), { label: t6("ACTIONS_FOR", this.operations.title(node)) });
+      openMenu(anchor, this.itemsFor(node), { label: t7("ACTIONS_FOR", this.operations.title(node)) });
     }
     remove(node) {
       let parent = parentOf(node), unit = unitOf(node), next = unit.nextElementSibling && unit.nextElementSibling.closest("[data-lm-id]");
@@ -9827,28 +9252,6 @@
       }
     }
     // ---------------------------------------------------------------- toolbar
-    dragEnabled() {
-      return storage3.get(DRAG_KEY, "0") === "1";
-    }
-    setDragEnabled(enabled, persist = true) {
-      if (persist) {
-        storage3.set(DRAG_KEY, enabled ? "1" : "0");
-      }
-      let toggle2 = document.querySelector("[data-lm-dragdrop]"), root = getRoot();
-      if (toggle2) {
-        toggle2.setAttribute("aria-pressed", enabled ? "true" : "false");
-      }
-      if (root) {
-        root.classList.toggle("lm-dragdrop-off", !enabled);
-      }
-      let dragdrop = this.layoutmanager && this.layoutmanager.dragdrop;
-      if (dragdrop && !this.moveMode.active) {
-        dragdrop[enabled ? "attach" : "detach"]();
-      }
-      if (persist) {
-        this.announce(t6(enabled ? "DRAGDROP_ON" : "DRAGDROP_OFF"));
-      }
-    }
     setReorderMode(enabled, persist = true) {
       let toggle2 = document.querySelector("[data-lm-reorder]"), panel = document.querySelector("[data-lm-reorder-panel]"), workspace = document.querySelector(".lm-layout-workspace");
       if (!toggle2 || !panel) {
@@ -9923,14 +9326,10 @@
       if (!(target instanceof Element)) {
         return;
       }
-      let toolbar = target.closest("[data-lm-reorder], [data-lm-dragdrop]");
+      let toolbar = target.closest("[data-lm-reorder]");
       if (toolbar) {
         event.preventDefault();
-        if (toolbar.hasAttribute("data-lm-reorder")) {
-          this.setReorderMode(toolbar.getAttribute("aria-pressed") !== "true");
-        } else {
-          this.setDragEnabled(toolbar.getAttribute("aria-pressed") !== "true");
-        }
+        this.setReorderMode(toolbar.getAttribute("aria-pressed") !== "true");
         return;
       }
       let root = getRoot();
@@ -9983,7 +9382,7 @@
           if (button && !button.classList.contains("disabled")) {
             button.click();
           } else {
-            this.announce(t6(redo ? "NOTHING_TO_REDO" : "NOTHING_TO_UNDO"));
+            this.announce(t7(redo ? "NOTHING_TO_REDO" : "NOTHING_TO_UNDO"));
           }
           return;
         }
@@ -10010,7 +9409,7 @@
         if (this.operations.step(node, direction)) {
           this.focusElement(node);
         } else {
-          this.announce(t6("CANNOT_MOVE"));
+          this.announce(t7("CANNOT_MOVE"));
         }
         return;
       }
@@ -10023,16 +9422,16 @@
 
   // platforms/common/application/lm/index.js
   var ready6 = dom_default.ready;
-  var dom11 = dom_collection_default;
+  var dom9 = dom_collection_default;
   var Submit = submit;
-  var modal8 = ui_default.modal;
+  var modal9 = ui_default.modal;
   var toastr2 = ui_default.toastr;
   var request6 = request_default;
   var indicator3 = indicator_default;
   var getAjaxSuffix6 = get_ajax_suffix_default;
   var parseAjaxURI6 = get_ajax_url_default.parse;
   var getAjaxURL12 = get_ajax_url_default.global;
-  var flags2 = flags_state_default;
+  var flags = flags_state_default;
   var Builder2 = builder_default;
   var LMHistory = history_default2;
   var LayoutManager2 = layoutmanager_default;
@@ -10091,34 +9490,34 @@
     element.attribute("aria-disabled", disabled ? "true" : "false");
   };
   ready6(function() {
-    let body = dom11("body");
+    let body = dom9("body");
     body.delegate("click", "[data-lm-back]", function(e, element) {
       if (e) {
         e.preventDefault();
       }
-      if (dom11(element).hasClass("disabled")) return false;
+      if (dom9(element).hasClass("disabled")) return false;
       lmhistory.undo();
     });
     body.delegate("click", "[data-lm-forward]", function(e, element) {
       if (e) {
         e.preventDefault();
       }
-      if (dom11(element).hasClass("disabled")) return false;
+      if (dom9(element).hasClass("disabled")) return false;
       lmhistory.redo();
     });
     lmhistory.on("push", function(session, index, reset) {
       let HM = {
-        back: dom11("[data-lm-back]"),
-        forward: dom11("[data-lm-forward]")
+        back: dom9("[data-lm-back]"),
+        forward: dom9("[data-lm-forward]")
       };
       if (index) setDisabled(HM.back, false);
       if (reset) setDisabled(HM.forward, true);
       layoutmanager.updatePendingChanges();
     });
     lmhistory.on("undo", function(session, index) {
-      let notice = dom11("#lm-no-layout"), title = dom11(".layout-title .title small"), preset_name = session.preset.name || "Default", HM = {
-        back: dom11("[data-lm-back]"),
-        forward: dom11("[data-lm-forward]")
+      let notice = dom9("#lm-no-layout"), title = dom9(".layout-title .title small"), preset_name = session.preset.name || "Default", HM = {
+        back: dom9("[data-lm-back]"),
+        forward: dom9("[data-lm-forward]")
       };
       if (notice) {
         notice.style({ display: !size2(session.data) ? "block" : "none" });
@@ -10129,13 +9528,12 @@
       builder.reset(session.data);
       setDisabled(HM.forward, false);
       if (!index) setDisabled(HM.back, true);
-      layoutmanager.singles("disable");
       layoutmanager.updatePendingChanges();
     });
     lmhistory.on("redo", function(session, index) {
-      let notice = dom11("#lm-no-layout"), title = dom11(".layout-title .title small"), preset_name = session.preset.name || "Default", HM = {
-        back: dom11("[data-lm-back]"),
-        forward: dom11("[data-lm-forward]")
+      let notice = dom9("#lm-no-layout"), title = dom9(".layout-title .title small"), preset_name = session.preset.name || "Default", HM = {
+        back: dom9("[data-lm-back]"),
+        forward: dom9("[data-lm-forward]")
       };
       if (notice) {
         notice.style({ display: !size2(session.data) ? "block" : "none" });
@@ -10146,17 +9544,12 @@
       builder.reset(session.data);
       setDisabled(HM.back, false);
       if (index == this.session.length - 1) setDisabled(HM.forward, true);
-      layoutmanager.singles("disable");
       layoutmanager.updatePendingChanges();
     });
   });
   ready6(function() {
-    let body = dom11("body"), root = dom11("[data-lm-root]"), data;
+    let body = dom9("body"), root = dom9("[data-lm-root]"), data;
     layoutmanager = new LayoutManager2("[data-lm-container]", {
-      delegate: '[data-lm-root] .row:not([data-lm-preset-grid="bootstrap"]) > .col:has(> [data-lm-blocktype]:not([data-lm-nodrag])), [data-lm-root] [data-lm-preset-grid="bootstrap"] > .col > [data-lm-blocktype]:not([data-lm-nodrag]), [data-lm-root] .col > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="div"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag])',
-      droppables: "[data-lm-dropzone]",
-      exclude: ".section-header .button, .section-header .fa, .lm-newblocks .float-end .button, [data-lm-nodrag], [data-lm-disabled]",
-      resize_handles: "[data-lm-root] .row > .col:not(:last-child)",
       builder,
       history: lmhistory,
       savestate
@@ -10166,7 +9559,10 @@
       history: lmhistory,
       layoutmanager,
       changeRowLayout: function(grid) {
-        changeRowLayout(dom11(grid));
+        changeRowLayout(dom9(grid));
+      },
+      pickContent: function(onPick) {
+        openParticlePicker(onPick);
       }
     });
     if (root) {
@@ -10208,7 +9604,7 @@
       activateTab(element);
     });
     const activateTab = function(element) {
-      element = dom11(element);
+      element = dom9(element);
       let index = 0, parent = element.parent(".g-tabs"), panes = parent.siblings(".g-panes"), links = parent.search("a");
       links.forEach(function(link, i) {
         if (link == element[0]) {
@@ -10227,21 +9623,18 @@
       element.attribute("aria-expanded", "true").attribute("aria-selected", "true");
     };
     body.delegate("statechangeBefore", "[data-genesis-lm-picker]", function() {
-      modal8.close();
+      modal9.close();
     });
     body.on("statechangeAfter", function(event, element) {
-      root = dom11("[data-lm-root]");
+      root = dom9("[data-lm-root]");
       if (!root) {
         return true;
       }
       data = JSON.parse(root.data("lm-root"));
       builder.setStructure(data);
       builder.load();
-      layoutmanager.refresh();
       layoutmanager.history.setSession(builder.serialize(), JSON.parse(root.data("lm-preset")));
       layoutmanager.savestate.setSession(builder.serialize(null, true));
-      layoutmanager.eraser.setElement(document.querySelector("[data-lm-eraseblock]"));
-      layoutmanager.eraser.hide(true);
       editor.refresh();
     });
     body.delegate("click", "[data-lm-clear]", function(event, element) {
@@ -10308,12 +9701,12 @@
         return false;
       }
       element.showIndicator();
-      let preset = dom11("[data-lm-preset]"), preserve = element.parent(".g-pane").find('input[type="checkbox"][data-g-preserve]'), inherit = element.parent(".g-pane").find('input[type="checkbox"][data-g-inherit]'), method = !preserve ? "get" : "post", data2 = {};
+      let preset = dom9("[data-lm-preset]"), preserve = element.parent(".g-pane").find('input[type="checkbox"][data-g-preserve]'), inherit = element.parent(".g-pane").find('input[type="checkbox"][data-g-inherit]'), method = !preserve ? "get" : "post", data2 = {};
       preserve = preserve && preserve.checked();
       inherit = inherit && inherit.checked();
       if (preserve) {
         let lm2 = layoutmanager;
-        lm2.singles("cleanup", lm2.builder, true);
+        lm2.removeEmptyRows(true);
         lm2.savestate.setSession(lm2.builder.serialize(null, true));
         data2.preset = preset && preset.data("lm-preset") ? preset.data("lm-preset") : "default";
         data2.layout = JSON.stringify(lm2.builder.serialize());
@@ -10325,10 +9718,10 @@
       request6(method, uri, data2, function(error, response) {
         element.hideIndicator();
         if (!response.body.success) {
-          modal8.open({
+          modal9.open({
             content: response.body.html || response.body.message || response.body,
             afterOpen: function(container) {
-              container = modal8.element(container);
+              container = modal9.element(container);
               if (container && !response.body.html && !response.body.message) {
                 container.style.width = "90%";
               }
@@ -10336,8 +9729,8 @@
           });
           return;
         }
-        if (response.body.message && !flags2.get("lm:switcher:" + window.btoa(uri), false)) {
-          flags2.warning({
+        if (response.body.message && !flags.get("lm:switcher:" + window.btoa(uri), false)) {
+          flags.warning({
             message: response.body.message,
             callback: function(response2, content) {
               let confirm = content.find("[data-g-delete-confirm]"), cancel = content.find("[data-g-delete-cancel]");
@@ -10349,19 +9742,19 @@
                 if (this.attribute("disabled")) {
                   return false;
                 }
-                flags2.set("lm:switcher:" + window.btoa(uri), true);
-                dom11([confirm, cancel]).attribute("disabled", true);
+                flags.set("lm:switcher:" + window.btoa(uri), true);
+                dom9([confirm, cancel]).attribute("disabled", true);
                 body.emit("mousedown", { target: element[0] });
-                modal8.close();
+                modal9.close();
               });
               cancel.on("click", function(e) {
                 e.preventDefault();
                 if (this.attribute("disabled")) {
                   return false;
                 }
-                dom11([confirm, cancel]).attribute("disabled", true);
-                flags2.set("lm:switcher:" + window.btoa(uri), false);
-                modal8.close();
+                dom9([confirm, cancel]).attribute("disabled", true);
+                flags.set("lm:switcher:" + window.btoa(uri), false);
+                modal9.close();
                 if (SWITCHER_HIT) {
                   setTimeout(function() {
                     SWITCHER_HIT.getPopover().show();
@@ -10372,7 +9765,7 @@
           });
           return false;
         }
-        let preset2 = response.body.preset || JSON.stringify({ name: "default" }), preset_name = response.body.title || "Default", structure = response.body.data, notice = dom11("#lm-no-layout"), title = dom11(".layout-title .title small");
+        let preset2 = response.body.preset || JSON.stringify({ name: "default" }), preset_name = response.body.title || "Default", structure = response.body.data, notice = dom9("#lm-no-layout"), title = dom9(".layout-title .title small");
         root.data("lm-root", JSON.stringify(structure));
         root[0].replaceChildren();
         root.data("lm-preset", preset2);
@@ -10385,11 +9778,11 @@
         builder.setStructure(structure);
         builder.load();
         lmhistory.push(builder.serialize(), JSON.parse(preset2));
-        dom11("[data-lm-switcher]").getPopover().hideAll().destroy();
+        dom9("[data-lm-switcher]").getPopover().hideAll().destroy();
       });
     });
     body.delegate("click", "[data-lm-settings]", function(event, element) {
-      element = dom11(element);
+      element = dom9(element);
       let blocktype = element.data("lm-blocktype"), settingsURL = element.data("lm-settings"), data2 = null, parent, section;
       if (blocktype === "grid") {
         let clientX = event.clientX || event.touches && event.touches[0].clientX || 0, boundings = element[0].getBoundingClientRect();
@@ -10429,7 +9822,7 @@
           delete data2.block;
         }
       }
-      modal8.open({
+      modal9.open({
         content: "Loading",
         method: "post",
         data: data2,
@@ -10437,10 +9830,10 @@
         remote: parseAjaxURI6(settingsURL + getAjaxSuffix6()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal8.enableCloseByOverlay();
+            modal9.enableCloseByOverlay();
             return;
           }
-          let container = modal8.element(content.elements.content), form = container && container.querySelector("form"), submit3 = container ? container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]') : [], actionForm = form;
+          let container = modal9.element(content.elements.content), form = container && container.querySelector("form"), submit3 = container ? container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]') : [], actionForm = form;
           if (!container || !form || !actionForm || !submit3.length) {
             return true;
           }
@@ -10468,10 +9861,10 @@
                 post.valid.join("&") || {},
                 function(error, response2) {
                   if (!response2.body.success) {
-                    modal8.open({
+                    modal9.open({
                       content: response2.body.html || response2.body.message || response2.body,
                       afterOpen: function(container2) {
-                        container2 = modal8.element(container2);
+                        container2 = modal9.element(container2);
                         if (container2 && !response2.body.html && !response2.body.message) {
                           container2.style.width = "90%";
                         }
@@ -10523,7 +9916,7 @@
                         save.click();
                       }
                     }
-                    modal8.close();
+                    modal9.close();
                     toastr2.success(translate9("GENESIS_PLATFORM_JS_PARTICLE_SETTINGS_APPLIED", particle.getTitle()), translate9("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
                   }
                   indicator3.hide(target);
@@ -10562,27 +9955,27 @@
         }
       });
     };
-    let escapeHTML8 = function(value) {
+    let escapeHTML9 = function(value) {
       let node = document.createElement("div");
       node.textContent = value == null ? "" : value;
       return node.innerHTML;
     };
-    let openParticlePicker = function(columnId) {
+    let openParticlePicker = function(onPick) {
       let templates = Array.from(document.querySelectorAll(".genesis-lm-particles-picker .particles-container [data-lm-blocktype]")).filter(function(item) {
         return !item.hasAttribute("data-lm-disabled");
       });
       let categories = /* @__PURE__ */ new Map();
       templates.forEach(function(item, index) {
-        let title = (item.querySelector(".particle-title") || item).textContent.trim(), icon = item.getAttribute("data-lm-icon") || "fa-cube", category = item.getAttribute("data-lm-category") || "general", categoryLabel = item.getAttribute("data-lm-category-label") || category, type = item.getAttribute("data-lm-blocktype") || "particle", button = '<button type="button" class="lm-particle-picker-item genesis-lm-particle-' + escapeHTML8(type) + " particle-category-" + escapeHTML8(category) + '" data-lm-blocktype="' + escapeHTML8(type) + '" data-lm-category="' + escapeHTML8(category) + '" data-lm-particle-index="' + index + '" data-search="' + escapeHTML8((title + " " + (item.getAttribute("data-lm-subtype") || "") + " " + categoryLabel).toLowerCase()) + '"><span class="particle-icon"><i class="fa fa-fw ' + escapeHTML8(icon) + '" aria-hidden="true"></i></span><span class="particle-title">' + escapeHTML8(title) + "</span></button>";
+        let title = (item.querySelector(".particle-title") || item).textContent.trim(), icon = item.getAttribute("data-lm-icon") || "fa-cube", category = item.getAttribute("data-lm-category") || "general", categoryLabel = item.getAttribute("data-lm-category-label") || category, type = item.getAttribute("data-lm-blocktype") || "particle", button = '<button type="button" class="lm-particle-picker-item genesis-lm-particle-' + escapeHTML9(type) + " particle-category-" + escapeHTML9(category) + '" data-lm-blocktype="' + escapeHTML9(type) + '" data-lm-category="' + escapeHTML9(category) + '" data-lm-particle-index="' + index + '" data-search="' + escapeHTML9((title + " " + (item.getAttribute("data-lm-subtype") || "") + " " + categoryLabel).toLowerCase()) + '"><span class="particle-icon"><i class="fa fa-fw ' + escapeHTML9(icon) + '" aria-hidden="true"></i></span><span class="particle-title">' + escapeHTML9(title) + "</span></button>";
         if (!categories.has(categoryLabel)) {
           categories.set(categoryLabel, []);
         }
         categories.get(categoryLabel).push(button);
       });
       let items = Array.from(categories, function(entry) {
-        return '<section class="lm-particle-picker-group" data-lm-particle-group><h4>' + escapeHTML8(entry[0]) + '</h4><div class="lm-particle-picker-group-items">' + entry[1].join("") + "</div></section>";
+        return '<section class="lm-particle-picker-group" data-lm-particle-group><h4>' + escapeHTML9(entry[0]) + '</h4><div class="lm-particle-picker-group-items">' + entry[1].join("") + "</div></section>";
       }).join("");
-      modal8.open({
+      modal9.open({
         content: '<div class="lm-particle-picker-dialog"><h3>' + translate9("GENESIS_PLATFORM_JS_LM_PARTICLE_PICKER_TITLE") + '</h3><label class="lm-particle-picker-search"><i class="fa fa-search" aria-hidden="true"></i><input type="search" data-lm-particle-search placeholder="' + translate9("GENESIS_PLATFORM_JS_LM_PARTICLE_SEARCH") + '"></label><div class="lm-particle-picker-results">' + items + '</div><p class="lm-particle-picker-empty" hidden>' + translate9("GENESIS_PLATFORM_JS_LM_PARTICLE_EMPTY") + "</p></div>",
         className: "genesis-dialog-theme-default lm-particle-picker-modal",
         afterOpen: function(content) {
@@ -10603,21 +9996,15 @@
           });
           buttons.forEach(function(button) {
             button.addEventListener("click", function() {
-              let template = templates[parseInt(button.getAttribute("data-lm-particle-index"), 10)], title = (template.querySelector(".particle-title") || template).textContent.trim(), particle = null;
-              modal8.close();
-              editor.operations.transaction(translate9("GENESIS_PLATFORM_JS_LM_ADDED", title), function() {
-                particle = builder.insert(void 0, {
+              let template = templates[parseInt(button.getAttribute("data-lm-particle-index"), 10)], title = (template.querySelector(".particle-title") || template).textContent.trim();
+              modal9.close();
+              setTimeout(function() {
+                onPick({
                   type: template.getAttribute("data-lm-blocktype"),
                   subtype: template.getAttribute("data-lm-subtype") || false,
-                  title,
-                  attributes: {}
-                }, columnId);
-              });
-              if (particle) {
-                setTimeout(function() {
-                  editor.focusElement(particle.block[0]);
-                }, 0);
-              }
+                  title
+                });
+              }, 0);
             });
           });
           search.focus();
@@ -10713,25 +10100,25 @@
         return false;
       }
       let columnId = column.data("lm-id");
-      modal8.open({
+      modal9.open({
         content: '<div class="lm-column-chooser"><h3>' + translate9("GENESIS_PLATFORM_JS_LM_COLUMN_ADD_TITLE") + '</h3><div class="lm-column-chooser-actions"><button type="button" class="lm-column-choice" data-lm-column-choice="particle"><i class="fa fa-cube" aria-hidden="true"></i><span>' + translate9("GENESIS_PLATFORM_JS_LM_COLUMN_ADD_PARTICLE") + '</span></button><button type="button" class="lm-column-choice" data-lm-column-choice="row"><i class="fa fa-columns" aria-hidden="true"></i><span>' + translate9("GENESIS_PLATFORM_JS_LM_COLUMN_ADD_ROW") + '</span></button><button type="button" class="lm-column-choice" data-lm-column-choice="div"><i class="fa fa-vector-square" aria-hidden="true"></i><span>' + translate9("GENESIS_PLATFORM_JS_LM_COLUMN_ADD_DIV") + "</span></button></div></div>",
         className: "genesis-dialog-theme-default lm-column-chooser-dialog",
         afterOpen: function(content) {
           let root2 = content[0];
           root2.querySelector('[data-lm-column-choice="particle"]').addEventListener("click", function() {
-            modal8.close();
+            modal9.close();
             setTimeout(function() {
-              openParticlePicker(columnId);
+              editor.addContent(column[0]);
             }, 0);
           });
           root2.querySelector('[data-lm-column-choice="row"]').addEventListener("click", function() {
-            modal8.close();
+            modal9.close();
             setTimeout(function() {
               openNestedRowPicker(columnId);
             }, 0);
           });
           root2.querySelector('[data-lm-column-choice="div"]').addEventListener("click", function() {
-            modal8.close();
+            modal9.close();
             editor.operations.transaction(translate9("GENESIS_PLATFORM_JS_LM_ADDED", translate9("GENESIS_PLATFORM_JS_LM_DIV")), function() {
               let div = builder.insert(void 0, {
                 type: "div",
@@ -10762,7 +10149,7 @@
       if (editor.operations.isLocked(sectionBlock) || sectionBlock.classList.contains("g-inheriting-children")) {
         return false;
       }
-      let container = dom11(sectionBlock.querySelector(':scope > [data-lm-blocktype="container"]')), parentId = (container || section).data("lm-id");
+      let container = dom9(sectionBlock.querySelector(':scope > [data-lm-blocktype="container"]')), parentId = (container || section).data("lm-id");
       openRowPicker2({
         onSelect: function(columns) {
           addPresetRow(parentId, columns);
@@ -10779,7 +10166,7 @@
     });
   });
   var lm_default = {
-    dom: dom11,
+    dom: dom9,
     builder,
     // LayoutManager is created in the DOM-ready callback above. Expose it
     // through a getter so default-import consumers receive the live instance
@@ -10793,6 +10180,366 @@
     history: lmhistory,
     savestate
   };
+
+  // platforms/common/application/ui/drag.events.js
+  var getSupportedEvent = function(events) {
+    events = events.split(" ");
+    let element = document.createElement("div"), event;
+    let isSupported = false;
+    for (let i = events.length - 1; i >= 0; i--) {
+      event = "on" + events[i];
+      isSupported = event in element;
+      if (!isSupported) {
+        element.setAttribute(event, "return;");
+        isSupported = typeof element[event] === "function";
+      }
+      if (isSupported) {
+        isSupported = events[i];
+        break;
+      }
+    }
+    element = null;
+    return isSupported;
+  };
+  var getSupportedEvents = function(events) {
+    events = events.split(" ");
+    let isSupported = false, supported = [];
+    for (let i = events.length - 1; i >= 0; i--) {
+      isSupported = getSupportedEvent(events[i]);
+      if (isSupported) {
+        supported.push(isSupported);
+      }
+    }
+    return supported;
+  };
+  var EVENT = {
+    START: getSupportedEvent("mousedown touchstart pointerdown"),
+    MOVE: getSupportedEvent("mousemove touchmove pointermove"),
+    STOP: getSupportedEvent("mouseup touchend pointerup")
+  };
+  var EVENTS = {
+    START: getSupportedEvents("mousedown touchstart pointerdown"),
+    MOVE: getSupportedEvents("mousemove touchmove pointermove"),
+    STOP: getSupportedEvents("mouseup touchend pointerup")
+  };
+  var drag_events_default = {
+    EVENT,
+    EVENTS
+  };
+
+  // platforms/common/application/ui/drag.drop.js
+  var EventEmitter5 = event_emitter_default;
+  var DragEvents = drag_events_default;
+  var dom10 = dom_effects_default;
+  var isIE = navigator.appName === "Microsoft Internet Explorer";
+  var DragDrop = class extends EventEmitter5 {
+    constructor(container, options2) {
+      super();
+      this.container = dom10(container);
+      if (!this.container) {
+        return;
+      }
+      this.options = Object.assign({
+        delegate: null,
+        droppables: false,
+        catchClick: false
+      }, options2 || {});
+      this.DRAG_EVENTS = DragEvents;
+      this.moveHandler = this.move.bind(this);
+      this.deferStopHandler = this.deferStop.bind(this);
+      this.element = null;
+      this.origin = {
+        x: 0,
+        y: 0,
+        transform: null,
+        offset: {
+          x: 0,
+          y: 0
+        }
+      };
+      this.matched = false;
+      this.lastMatched = false;
+      this.lastOvered = null;
+      this.attach();
+    }
+    attach() {
+      if (this.attached) {
+        return this;
+      }
+      this.startListeners = [];
+      this.DRAG_EVENTS.EVENTS.START.forEach(function(eventName) {
+        this.container.forEach(function(node) {
+          let listener = (function(event) {
+            let target = dom10(event.target || event.srcElement), match = target.matches(this.options.delegate) ? target : target.parent(this.options.delegate);
+            if (match) {
+              return this.start(event, match);
+            }
+          }).bind(this);
+          node.addEventListener(eventName, listener, false);
+          this.startListeners.push({ node, event: eventName, listener });
+        }, this);
+      }, this);
+      this.attached = true;
+      return this;
+    }
+    detach() {
+      if (!this.attached) {
+        return this;
+      }
+      (this.startListeners || []).forEach(function(binding) {
+        binding.node.removeEventListener(binding.event, binding.listener, false);
+      });
+      this.detachDragEvents();
+      this.startListeners = [];
+      this.attached = false;
+      return this;
+    }
+    start(event, element) {
+      clearTimeout(this.scrollInterval);
+      this.detachDragEvents();
+      if (element.LMTooltip) {
+        element.LMTooltip.remove();
+      }
+      dom10("html").attribute("style", "height: 100% !important");
+      this.scrollHeight = document.body.scrollHeight;
+      let target = dom10(event.target);
+      if (!element.parent("[data-lm-root]") && element.hasClass("col") && (!target.matches(".submenu-reorder") && !target.parent(".submenu-reorder"))) {
+        return true;
+      }
+      if (event.which && event.which !== 1 || dom10(event.target).matches(this.options.exclude)) {
+        return true;
+      }
+      if (event.__genesisDragStarted) {
+        return true;
+      }
+      event.__genesisDragStarted = true;
+      this.element = dom10(element);
+      this.original = this.element;
+      this.matched = false;
+      if (this.options.catchClick) {
+        this.moved = false;
+      }
+      if (target.matches(".submenu-reorder") || target.parent(".submenu-reorder")) {
+        this.element = target.parent("[data-mm-id]");
+      }
+      this.emit("dragdrop:beforestart", event, this.element);
+      if (isIE) {
+        this.element.style({
+          "-ms-touch-action": "none",
+          "touch-action": "none"
+        });
+      }
+      event.preventDefault();
+      this.origin = {
+        x: event.changedTouches ? event.changedTouches[0].pageX : event.pageX,
+        y: event.changedTouches ? event.changedTouches[0].pageY : event.pageY,
+        transform: this.element.compute("transform")
+      };
+      let clientRect = this.element[0].getBoundingClientRect();
+      this.origin.offset = {
+        clientRect,
+        scroll: {
+          x: window.scrollX,
+          y: window.scrollY
+        },
+        x: this.origin.x - clientRect.right,
+        y: clientRect.top - this.origin.y
+      };
+      if (this.element.data("lm-blocktype") === "grid" && !target.matches("[data-lm-row-drag]") && !target.parent("[data-lm-row-drag]")) {
+        return false;
+      }
+      if (this.element.data("lm-blocktype") === "div" && !target.matches("[data-lm-div-drag]") && !target.parent("[data-lm-div-drag]")) {
+        return false;
+      }
+      let offset = Math.abs(this.origin.offset.x), columns = this.element.parent().data("lm-blocktype") === "grid" && this.element.parent().parent().data("lm-root") || this.element.parent().parent().data("lm-blocktype") == "container" && (this.element.parent().parent().parent().data("lm-root") || this.element.parent().parent().parent().data("lm-blocktype") == "wrapper");
+      if (this.element.data("lm-blocktype") == "grid" && (this.element.parent().data("lm-blocktype") === "container" && this.element.parent().parent().parent().data("lm-root")) || this.element.parent().data("lm-blocktype") === "section" && this.element.parent().parent().parent().data("lm-root")) {
+        columns = false;
+      }
+      if (offset < 6 && (this.element.parent().find(":last-child") || [])[0] !== this.element[0] || columns && offset > 3 && offset < 10) {
+        if (this.element.parent('[data-lm-blocktype="atoms"]')) {
+          return false;
+        }
+        this.emit("dragdrop:resize", event, this.element, (this.element.parent("[data-mm-id]") || this.element).siblings(":not(.placeholder)"), this.origin.offset.x);
+        return false;
+      }
+      if (columns || element.hasClass("submenu-column") && (!target.matches(".submenu-reorder") && !target.parent(".submenu-reorder"))) {
+        return true;
+      }
+      this.element.style({
+        "pointer-events": "none",
+        zIndex: 100
+      });
+      this.DRAG_EVENTS.EVENTS.MOVE.forEach(function(eventName) {
+        document.body.addEventListener(eventName, this.moveHandler, { passive: false });
+      }, this);
+      this.DRAG_EVENTS.EVENTS.STOP.forEach(function(eventName) {
+        document.body.addEventListener(eventName, this.deferStopHandler, { passive: false });
+      }, this);
+      this.emit("dragdrop:start", event, this.element);
+      return this.element;
+    }
+    deferStop(event) {
+      this.detachDragEvents();
+      setTimeout((function() {
+        if (this.element) {
+          this.stop(event);
+        }
+      }).bind(this), 0);
+    }
+    stop(event) {
+      clearTimeout(this.scrollInterval);
+      dom10("html").attribute("style", null);
+      if (!this.moved && this.options.catchClick) {
+        this.element.style({ transform: this.origin.transform || "translate(0, 0)" });
+        this.emit("dragdrop:stop", event, this.matched, this.element);
+        this._removeStyleAttribute(this.element);
+        this.emit("dragdrop:stop:animation", this.element);
+        this.emit("dragdrop:click", event, this.element);
+        this.detachDragEvents();
+        this.element = null;
+        return;
+      }
+      let settings = { duration: "250ms" };
+      if (this.removeElement) {
+        this.detachDragEvents();
+        return this.emit("dragdrop:stop:erase", event, this.element);
+      }
+      if (this.element) {
+        this.emit("dragdrop:stop", event, this.matched, this.element);
+        if (this.matched) {
+          this.element.style({
+            opacity: 0,
+            transform: "translate(0, 0)"
+          }).removeClass("active");
+        }
+        if (!this.matched) {
+          settings.callback = (function(element) {
+            this._removeStyleAttribute(element);
+            setTimeout((function() {
+              this.emit("dragdrop:stop:animation", element);
+            }).bind(this), 1);
+          }).bind(this, this.element);
+          this.element.animate({
+            transform: this.origin.transform || "translate(0, 0)",
+            opacity: 1
+          }, settings);
+        } else {
+          this.element.style({
+            transform: this.origin.transform || "translate(0, 0)",
+            opacity: 1
+          });
+          this._removeStyleAttribute(this.element);
+          this.emit("dragdrop:stop:animation", this.element);
+        }
+      }
+      this.detachDragEvents();
+      this.element = null;
+    }
+    detachDragEvents() {
+      this.DRAG_EVENTS.EVENTS.MOVE.forEach(function(eventName) {
+        document.body.removeEventListener(eventName, this.moveHandler, { passive: false });
+      }, this);
+      this.DRAG_EVENTS.EVENTS.STOP.forEach(function(eventName) {
+        document.body.removeEventListener(eventName, this.deferStopHandler, { passive: false });
+      }, this);
+    }
+    bound(method) {
+      if (method === "move") {
+        return this.moveHandler;
+      }
+      if (method === "deferStop") {
+        return this.deferStopHandler;
+      }
+      return this[method].bind(this);
+    }
+    move(event) {
+      if (this.options.catchClick) {
+        let didItMove = {
+          x: event.changedTouches ? event.changedTouches[0].pageX : event.pageX,
+          y: event.changedTouches ? event.changedTouches[0].pageY : event.pageY
+        };
+        if (Math.abs(didItMove.x - this.origin.x) <= 3 && Math.abs(didItMove.y - this.origin.y) <= 3) {
+          return;
+        }
+        if (!this.moved) {
+          this.element.style({ opacity: 0.5 });
+          this.emit("dragdrop:move:once", this.element);
+        }
+        this.moved = true;
+      }
+      let clientX = event.clientX || event.touches && event.touches[0].clientX || 0, clientY = event.clientY || event.touches && event.touches[0].clientY || 0, overing = document.elementFromPoint(clientX, clientY), isGrid = this.element.data("lm-blocktype") === "grid";
+      let scrollHeight = this.scrollHeight, Height = document.body.clientHeight, Scroll = window.pageYOffset;
+      clearTimeout(this.scrollInterval);
+      if (!overing) {
+        return;
+      }
+      if (!dom10(overing).matches("#trash") && !dom10(overing).parent("#trash")) {
+        let st, sl, trash = dom10("[data-genesis-container] #trash");
+        if (clientY + 50 >= Height && Scroll + Height < scrollHeight) {
+          this.scrollInterval = setInterval(function() {
+            sl = (window.pageXOffset || document.documentElement.scrollLeft) - (document.documentElement.clientLeft || 0);
+            st = (window.pageYOffset || document.documentElement.scrollTop) - (document.documentElement.clientTop || 0);
+            window.scrollTo(sl, Math.min(scrollHeight, st + 4));
+          }, 8);
+        } else if (clientY - 50 <= (trash ? trash[0].offsetHeight : 0) && scrollHeight > 0) {
+          this.scrollInterval = setInterval(function() {
+            sl = (window.pageXOffset || document.documentElement.scrollLeft) - (document.documentElement.clientLeft || 0);
+            st = (window.pageYOffset || document.documentElement.scrollTop) - (document.documentElement.clientTop || 0);
+            window.scrollTo(sl, Math.max(0, st - 4));
+          }, 8);
+        }
+      }
+      if (isGrid) {
+        overing = document.elementFromPoint(clientX + 30, clientY);
+      }
+      if (!overing) {
+        return false;
+      }
+      this.matched = dom10(overing).matches(this.options.droppables) ? overing : (dom10(overing).parent(this.options.droppables) || [false])[0];
+      this.isPlaceHolder = dom10(overing).matches("[data-lm-placeholder]") ? true : dom10(overing).parent("[data-lm-placeholder]") ? true : false;
+      let deltaX = this.lastX - clientX, deltaY = this.lastY - clientY, direction = Math.abs(deltaX) > Math.abs(deltaY) && deltaX > 0 && "left" || Math.abs(deltaX) > Math.abs(deltaY) && deltaX < 0 && "right" || Math.abs(deltaY) > Math.abs(deltaX) && deltaY > 0 && "up" || "down";
+      deltaX = (event.changedTouches ? event.changedTouches[0].pageX : event.pageX) - this.origin.x;
+      deltaY = (event.changedTouches ? event.changedTouches[0].pageY : event.pageY) - this.origin.y;
+      let isNew = this.element.parent(".particles-container");
+      if (isNew) {
+        deltaY += this.origin.offset.scroll.y - window.scrollY;
+      }
+      this.direction = direction;
+      this.element.style({ transform: "translate3d(" + deltaX + "px, " + deltaY + "px, 0)" });
+      if (!this.isPlaceHolder) {
+        if (this.lastMatched && this.matched !== this.lastMatched) {
+          this.emit("dragdrop:leave", event, this.lastMatched, this.element);
+          this.lastMatched = false;
+        }
+        if (this.matched && this.matched !== this.lastMatched && overing !== this.lastOvered) {
+          this.emit("dragdrop:enter", event, this.matched, this.element);
+          this.lastMatched = this.matched;
+        }
+        if (this.matched && this.lastMatched) {
+          let rect = this.matched.getBoundingClientRect();
+          let location = {
+            x: Math.abs(clientX - rect.left) < rect.width / 2 && "before" || Math.abs(clientX - rect.left) >= rect.width - rect.width / 2 && "after" || "other",
+            y: Math.abs(clientY - rect.top) < rect.height / 2 && "above" || Math.abs(clientY - rect.top) >= rect.height / 2 && "below" || "other"
+          };
+          this.emit("dragdrop:location", event, location, this.matched, this.element);
+        } else {
+          this.emit("dragdrop:nolocation", event);
+        }
+      }
+      this.lastOvered = overing;
+      this.lastX = clientX;
+      this.lastY = clientY;
+      this.emit("dragdrop:move", event, this.element);
+    }
+    _removeStyleAttribute(element) {
+      element = dom10(element || this.element);
+      if (element.data("mm-id")) {
+        return;
+      }
+      element.attribute("style", null);
+    }
+  };
+  var drag_drop_default = DragDrop;
 
   // platforms/common/application/menu/drag.resizer.js
   var DragEvents2 = drag_events_default;
@@ -11064,10 +10811,10 @@
   var drag_resizer_default = Resizer;
 
   // platforms/common/application/menu/menumanager.js
-  var EventEmitter7 = event_emitter_default;
-  var dom12 = dom_effects_default;
-  var zen6 = createElement;
-  var DragDrop3 = drag_drop_default;
+  var EventEmitter6 = event_emitter_default;
+  var dom11 = dom_effects_default;
+  var zen5 = createElement;
+  var DragDrop2 = drag_drop_default;
   var Resizer2 = drag_resizer_default;
   var ltrim = function(value) {
     return String(value == null ? "" : value).replace(/^\/+/, "");
@@ -11129,7 +10876,7 @@
       this.setOptions(options2);
       this.refElement = element;
       this.map = {};
-      if (!element || !dom12(element)) {
+      if (!element || !dom11(element)) {
         return;
       }
       this.init(element);
@@ -11139,18 +10886,18 @@
         this.dragdrop.detach();
       }
       this.setRoot();
-      this.dragdrop = new DragDrop3(this.refElement, this.options, this);
+      this.dragdrop = new DragDrop2(this.refElement, this.options, this);
       this.resizer = new Resizer2(this.refElement, this.options, this);
       this.dragdrop.on("dragdrop:click", this.bound("click")).on("dragdrop:start", this.bound("start")).on("dragdrop:move:once", this.bound("moveOnce")).on("dragdrop:location", this.bound("location")).on("dragdrop:nolocation", this.bound("nolocation")).on("dragdrop:resize", this.bound("resize")).on("dragdrop:stop", this.bound("stop")).on("dragdrop:stop:animation", this.bound("stopAnimation"));
     },
     refresh: function() {
-      if (!this.refElement || !dom12(this.refElement)) {
+      if (!this.refElement || !dom11(this.refElement)) {
         return;
       }
       this.init();
     },
     setRoot: function() {
-      this.root = dom12("#menu-editor");
+      this.root = dom11("#menu-editor");
       if (this.root) {
         this.settings = JSON.parse(this.root.data("menu-settings"));
         this.ordering = JSON.parse(this.root.data("menu-ordering"));
@@ -11160,14 +10907,14 @@
           ordering: deepClone(this.ordering),
           items: deepClone(this.items)
         };
-        let submenus = dom12("[data-genesis-menu-columns] .submenu-selector"), columns;
+        let submenus = dom11("[data-genesis-menu-columns] .submenu-selector"), columns;
         if (this.resizer && submenus && (columns = submenus.search("> [data-mm-id]"))) {
           this.resizer.updateMaxValues(columns);
         }
       }
     },
     click: function(event, element) {
-      let target = dom12(event.target);
+      let target = dom11(event.target);
       if (target.matches(".g-menu-addblock") || target.parent(".g-menu-addblock")) {
         return false;
       }
@@ -11193,7 +10940,7 @@
       }
     },
     activateExtraItem: function(element) {
-      element = dom12(element);
+      element = dom11(element);
       let itemID = element.data("mm-id"), columns = document.querySelector("[data-genesis-menu-columns]");
       if (!itemID || !columns) {
         return;
@@ -11210,7 +10957,7 @@
         this.ordering[itemID].push([]);
       }
       columns.innerHTML = '<section class="row submenu-selector"><div class="col" data-mm-id="list-0" style="flex: 0 0 100%; width: 100%"><div class="submenu-column"><div class="submenu-level">Level 1</div><ul class="submenu-items" data-mm-base="' + itemID.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '" data-mm-base-level="1"><li class="submenu-add-slot" data-lm-nodrag><button type="button" data-mm-submenu-add data-lm-nodrag aria-label="Add item"><span aria-hidden="true" data-lm-nodrag>+</span></button></li></ul></div></div></section><span class="fa fa-plus add-column" aria-hidden="true"></span>';
-      let submenu = dom12("[data-genesis-menu-columns] .submenu-selector"), submenuBlocks = submenu && submenu.search("> [data-mm-id]");
+      let submenu = dom11("[data-genesis-menu-columns] .submenu-selector"), submenuBlocks = submenu && submenu.search("> [data-mm-id]");
       if (submenuBlocks) {
         this.resizer.updateMaxValues(submenuBlocks);
       }
@@ -11219,7 +10966,7 @@
       this.resizer.start(event, element, siblings, offset);
     },
     start: function(event, element) {
-      let root = element.parent(".menu-selector") || element.parent(".submenu-column") || element.parent(".submenu-selector") || element.parent(".genesis-mm-particles-picker"), size3 = dom12(element).position(), coords = dom12(element)[0].getBoundingClientRect();
+      let root = element.parent(".menu-selector") || element.parent(".submenu-column") || element.parent(".submenu-selector") || element.parent(".genesis-mm-particles-picker"), size3 = dom11(element).position(), coords = dom11(element)[0].getBoundingClientRect();
       this.block = null;
       this.targetLevel = void 0;
       this.addNewItem = false;
@@ -11239,12 +10986,12 @@
         this.ParticleIndex = indexOf2(children, element[0]);
       }
       root.addClass("moving");
-      let type = dom12(element).data("mm-id"), clone4 = element[0].cloneNode(true);
+      let type = dom11(element).data("mm-id"), clone4 = element[0].cloneNode(true);
       if (!this.placeholder) {
-        this.placeholder = zen6((this.type == "column" ? "div" : "li") + ".block.placeholder[data-mm-placeholder]");
+        this.placeholder = zen5((this.type == "column" ? "div" : "li") + ".block.placeholder[data-mm-placeholder]");
       }
       this.placeholder.style({ display: "none" });
-      this.original = dom12(clone4).after(element).style({
+      this.original = dom11(clone4).after(element).style({
         display: "inline-block",
         opacity: 1
       }).addClass("original-placeholder").data("lm-dropzone", null);
@@ -11280,16 +11027,16 @@
       }
     },
     moveOnce: function(element) {
-      element = dom12(element);
+      element = dom11(element);
       if (this.original) {
         this.original.style({ opacity: 0.5 });
       }
     },
     location: function(event, location, target) {
-      target = dom12(target);
+      target = dom11(target);
       (!this.isNewParticle ? this.original : this.block).style({ transform: "translate(0, 0)" });
       if (!this.placeholder) {
-        this.placeholder = zen6((this.type == "column" ? "div" : "li") + ".block.placeholder[data-mm-placeholder]").style({ display: "none" });
+        this.placeholder = zen5((this.type == "column" ? "div" : "li") + ".block.placeholder[data-mm-placeholder]").style({ display: "none" });
       }
       let targetType = target.parent(".g-toplevel") || target.matches(".g-toplevel") ? "main" : target.matches(".col") ? "column" : "columns_items", dataLevel = target.data("mm-level"), originalLevel = this.block.data("mm-level");
       if (this.isParticle && targetType === "main" && !dataLevel) {
@@ -11348,7 +11095,7 @@
         before: this.original.previousSiblings(exclude),
         after: this.original.nextSiblings(exclude)
       };
-      let isBefore = sameNode(adjacents.before && dom12(adjacents.before[adjacents.before.length - 1]), target), isAfter = sameNode(adjacents.after, target);
+      let isBefore = sameNode(adjacents.before && dom11(adjacents.before[adjacents.before.length - 1]), target), isAfter = sameNode(adjacents.after, target);
       if ((targetType === "main" || targetType === "column") && (isBefore && location.x === "after" || isAfter && location.x === "before")) {
         return;
       }
@@ -11375,7 +11122,7 @@
       this.targetLevel = void 0;
     },
     removeItem: function(element) {
-      element = dom12(element);
+      element = dom11(element);
       if (!element || !element.data("mm-original-type")) {
         return;
       }
@@ -11407,7 +11154,7 @@
         this.ordering[""][0] = [];
       }
       this.ordering[""][0].push(temporaryID);
-      this.block = dom12(block);
+      this.block = dom11(block);
       this.element = block;
       this.itemID = temporaryID;
       this.itemLevel = 1;
@@ -11433,7 +11180,7 @@
         this.ordering[base][column] = [];
       }
       this.ordering[base][column].push(temporaryID);
-      this.block = dom12(block);
+      this.block = dom11(block);
       this.element = block;
       this.itemID = temporaryID;
       this.itemLevel = Number(block.getAttribute("data-mm-level"));
@@ -11465,7 +11212,7 @@
       this.element = null;
     },
     stop: function(event, target, element) {
-      target = dom12(target);
+      target = dom11(target);
       if (target) {
         element.removeClass("active");
       }
@@ -11531,7 +11278,7 @@
             return;
           }
           items = items.map(function(element2) {
-            return dom12(element2).data("mm-id");
+            return dom11(element2).data("mm-id");
           });
           if (!this.ordering[path]) {
             this.ordering[path] = [];
@@ -11547,10 +11294,10 @@
         }
       }
       if (!this.itemFrom && !this.itemTo && !this.isParticle) {
-        let colsOrder = [], active = dom12(".g-toplevel [data-mm-id].active").data("mm-id");
+        let colsOrder = [], active = dom11(".g-toplevel [data-mm-id].active").data("mm-id");
         items = parent.search("> [data-mm-id]");
         items.forEach(function(element2, index) {
-          element2 = dom12(element2);
+          element2 = dom11(element2);
           let id2 = element2.data("mm-id"), column2 = Number((id2.match(/\d+$/) || [0])[0]);
           element2.data("mm-id", id2.replace(/\d+$/, "" + index));
           colsOrder.push(this.ordering[active][column2]);
@@ -11589,7 +11336,7 @@
       }
     }
   };
-  var MenuManager = class extends EventEmitter7 {
+  var MenuManager = class extends EventEmitter6 {
     constructor(element, options2) {
       super();
       this._boundMethods = /* @__PURE__ */ Object.create(null);
@@ -11610,6 +11357,78 @@
   });
   MenuManager.prototype.options = MenuManagerDefinition.options;
   var menumanager_default = MenuManager;
+
+  // platforms/common/application/ui/eraser.js
+  var toPixels = (value) => typeof value === "number" ? "".concat(value, "px") : value;
+  var applyStyles = (element, styles) => {
+    Object.keys(styles).forEach((property) => {
+      element.style[property] = toPixels(styles[property]);
+    });
+  };
+  var animateStyles = (element, styles, fast, easing = "ease") => {
+    const finalStyles = Object.keys(styles).reduce((result, property) => {
+      result[property] = toPixels(styles[property]);
+      return result;
+    }, {});
+    if (fast || typeof element.animate !== "function") {
+      applyStyles(element, finalStyles);
+      return;
+    }
+    const animation = element.animate([{}, finalStyles], {
+      duration: 150,
+      easing,
+      fill: "forwards"
+    });
+    animation.addEventListener("finish", () => {
+      applyStyles(element, finalStyles);
+      animation.cancel();
+    }, { once: true });
+  };
+  var Eraser = class {
+    constructor(element, options2 = {}) {
+      this.options = { ...options2 };
+      this.setElement(element);
+      if (this.element) this.hide(true);
+    }
+    setElement(element) {
+      const next = typeof element === "string" ? document.querySelector(element) : element && element.nodeType ? element : element && element[0];
+      if (next !== this.element) {
+        this.element = next || null;
+        this.top = void 0;
+        this.left = void 0;
+      }
+      return this;
+    }
+    setTop() {
+      if (this.top !== void 0 || !this.element) return;
+      this.top = Number.parseInt(getComputedStyle(this.element).top, 10) || 0;
+      const container = document.querySelector("[data-genesis-container]");
+      this.left = container ? container.getBoundingClientRect().left : 0;
+      if (window.GENESIS_PLATFORM === "grav") this.left = 0;
+    }
+    show(fast) {
+      if (!this.element) return;
+      this.setTop();
+      this.out();
+      animateStyles(this.element, { top: this.top, left: this.left }, fast);
+    }
+    hide(fast) {
+      if (!this.element) return;
+      this.setTop();
+      this.element.style.display = "block";
+      this.out();
+      animateStyles(this.element, { top: -this.element.offsetHeight }, fast);
+    }
+    over() {
+      const zone = this.element && this.element.querySelector(".trash-zone");
+      if (zone) animateStyles(zone, { transform: "scale(1.2)" }, false, "cubic-bezier(0.5,0,0.5,1)");
+    }
+    out() {
+      const zone = this.element && this.element.querySelector(".trash-zone");
+      if (zone) animateStyles(zone, { transform: "scale(1)" }, false, "cubic-bezier(0.5,0,0.5,1)");
+    }
+  };
+  var eraser_default = Eraser;
 
   // platforms/common/application/utils/draggable-group.js
   var directItems = (list2, selector, excluded) => Array.from(list2.children).filter((item) => item !== excluded && (!selector || item.matches(selector)));
@@ -11901,9 +11720,9 @@
 
   // platforms/common/application/positions/cards.js
   var { ready: ready7, delegate: delegate5 } = dom_default;
-  var Eraser3 = eraser_default;
+  var Eraser2 = eraser_default;
   var DraggableGroup2 = draggable_group_default;
-  var flags3 = flags_state_default;
+  var flags2 = flags_state_default;
   var elementsFrom2 = (value) => {
     if (!value) return [];
     if (value instanceof Element) return [value];
@@ -11934,7 +11753,7 @@
     updatePendingChanges() {
       const equal = Positions.equals();
       updateSaveIndicator(!equal);
-      flags3.set("pending", !equal);
+      flags2.set("pending", !equal);
     },
     serialize(position2) {
       const output = [];
@@ -11958,7 +11777,7 @@
         Positions.eraser.hide(true);
         return;
       }
-      Positions.eraser = new Eraser3(element);
+      Positions.eraser = new Eraser2(element);
     },
     createSortables(element) {
       Positions.attachEraser();
@@ -12017,9 +11836,9 @@
   };
 
   // platforms/common/application/menu/extra-items.js
-  var dom13 = dom_default;
+  var dom12 = dom_default;
   var Submit2 = submit;
-  var modal9 = ui_default.modal;
+  var modal10 = ui_default.modal;
   var toastr3 = ui_default.toastr;
   var Selectize4 = selectize_default;
   var request7 = request_default;
@@ -12027,8 +11846,8 @@
   var parseAjaxURI7 = get_ajax_url_default.parse;
   var getAjaxURL13 = get_ajax_url_default.global;
   var getAjaxSuffix7 = get_ajax_suffix_default;
-  var flags4 = flags_state_default;
-  var deepEquals3 = deep_equals_default;
+  var flags3 = flags_state_default;
+  var deepEquals2 = deep_equals_default;
   var translate10 = translate_default;
   var Cards = cards_default;
   var WordpressWidgetsCustomizer = wp_widgets_customizer_default;
@@ -12072,12 +11891,12 @@
       items: this.items
     };
     if (!this.isNewParticle && save) {
-      if (!deepEquals3(map, current2)) {
+      if (!deepEquals2(map, current2)) {
         indicator4.show(save, "far fa-fw changes-indicator fa-circle");
-        flags4.set("pending", true);
+        flags3.set("pending", true);
       } else {
         indicator4.hide(save);
-        flags4.set("pending", false);
+        flags3.set("pending", false);
       }
     }
     if (this.isParticle && this.isNewParticle) {
@@ -12095,7 +11914,7 @@
         title.after(badge);
       }
       let config2 = block.querySelector(".config-cog");
-      modal9.open({
+      modal10.open({
         content: translate10("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
         remote: parseAjaxURI7((config2 ? config2.getAttribute("href") : "") + getAjaxSuffix7()),
@@ -12105,7 +11924,7 @@
           }
         },
         remoteLoaded: function(response, modalInstance) {
-          let content = modal9.element(modalInstance.elements.content), search = content && content.querySelector(".search input"), blocks = content ? content.querySelectorAll("[data-mm-type]") : [], filters = content ? content.querySelectorAll("[data-mm-filter]") : [];
+          let content = modal10.element(modalInstance.elements.content), search = content && content.querySelector(".search input"), blocks = content ? content.querySelectorAll("[data-mm-type]") : [], filters = content ? content.querySelectorAll("[data-mm-filter]") : [];
           if (!search || !filters.length || !blocks.length) {
             return;
           }
@@ -12148,7 +11967,7 @@
     request7("post", parseAjaxURI7(uri + getAjaxSuffix7()), data, function(error, stepResponse) {
       let result = stepResponse && stepResponse.body;
       if (!result || !result.success) {
-        modal9.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
+        modal10.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
         indicator4.hide(button);
         return;
       }
@@ -12174,7 +11993,7 @@
           request7(method, parseAjaxURI7(action + getAjaxSuffix7()), post.valid.join("&") || {}, function(submitError, submitResponse) {
             let submitResult = submitResponse && submitResponse.body, field = null;
             if (!submitResult || !submitResult.success) {
-              modal9.open({
+              modal10.open({
                 content: submitResult ? submitResult.html || submitResult.message || submitResult : submitError ? submitError.message : "Request failed."
               });
             } else if (!picker) {
@@ -12224,7 +12043,7 @@
                 btnPicker.textContent = btnPicker.getAttribute("data-g-instancepicker-alttext") || "";
               }
             }
-            modal9.close();
+            modal10.close();
             indicator4.hide(submit3);
             WordpressWidgetsCustomizer(field);
           });
@@ -12232,9 +12051,9 @@
       });
     });
   };
-  dom13.ready(function() {
+  dom12.ready(function() {
     let body = document.body;
-    dom13.delegate(body, "click", ".menu-editor-extras [data-lm-blocktype], .menu-editor-extras [data-mm-module]", function(event, element) {
+    dom12.delegate(body, "click", ".menu-editor-extras [data-lm-blocktype], .menu-editor-extras [data-mm-module]", function(event, element) {
       let container = element.closest(".menu-editor-extras"), selectButton = container && container.querySelector("[data-mm-select]");
       if (!container || !selectButton) {
         return;
@@ -12246,7 +12065,7 @@
       selectButton.disabled = false;
       selectButton.classList.remove("disabled");
     });
-    dom13.delegate(body, "click", ".menu-editor-extras [data-mm-select]", function(event, element) {
+    dom12.delegate(body, "click", ".menu-editor-extras [data-mm-select]", function(event, element) {
       event.preventDefault();
       if (element.classList.contains("disabled") || element.disabled) {
         return;
@@ -12278,7 +12097,7 @@
           field.dispatchEvent(new Event("input", { bubbles: true }));
         }
         indicator4.hide(element);
-        modal9.close();
+        modal10.close();
         return;
       }
       element.removeAttribute("data-g-instancepicker");
@@ -12291,10 +12110,10 @@
   var extra_items_default = StepOne;
 
   // platforms/common/application/menu/index.js
-  var dom14 = dom_default;
+  var dom13 = dom_default;
   var MenuManager2 = menumanager_default;
   var Submit3 = submit;
-  var modal10 = ui_default.modal;
+  var modal11 = ui_default.modal;
   var toastr4 = ui_default.toastr;
   var extraItems = extra_items_default;
   var request8 = request_default;
@@ -12310,7 +12129,7 @@
   var clamp2 = function(value, minimum, maximum) {
     return Math.min(maximum, Math.max(minimum, value));
   };
-  dom14.ready(function() {
+  dom13.ready(function() {
     let body = document.body;
     let openAddMenu = function(target) {
       addTarget = target || null;
@@ -12318,7 +12137,7 @@
         let type = item.getAttribute("data-mm-blocktype"), title = item.querySelector(".title");
         return '<button type="button" class="menu-add-choice" data-mm-add-type="' + type + '"><i class="fa ' + (type === "particle" ? "fa-cube" : "fa-puzzle-piece") + '" aria-hidden="true"></i><span>' + (title ? title.textContent : type) + "</span></button>";
       }).join("");
-      modal10.open({
+      modal11.open({
         content: '<div class="menu-add-dialog"><h2>Add to Menu</h2><div class="menu-add-choices">' + choices + "</div></div>",
         afterClose: function() {
           addTarget = null;
@@ -12333,7 +12152,7 @@
       catchClick: true
     });
     menumanager2.on("dragEnd", extraItems);
-    dom14.delegate(body, "click", "#menu-editor [data-mm-item-remove]", function(event, element) {
+    dom13.delegate(body, "click", "#menu-editor [data-mm-item-remove]", function(event, element) {
       event.preventDefault();
       event.stopPropagation();
       menumanager2.removeItem(element.closest("[data-mm-id]"));
@@ -12345,12 +12164,12 @@
         }
       }, true);
     });
-    dom14.delegate(body, "click", "#menu-editor [data-mm-root-dropzone]", function(event) {
+    dom13.delegate(body, "click", "#menu-editor [data-mm-root-dropzone]", function(event) {
       event.preventDefault();
       event.stopPropagation();
       openAddMenu(null);
     });
-    dom14.delegate(body, "click", "#menu-editor [data-mm-submenu-add]", function(event, element) {
+    dom13.delegate(body, "click", "#menu-editor [data-mm-submenu-add]", function(event, element) {
       event.preventDefault();
       event.stopPropagation();
       openAddMenu(element.closest(".submenu-items"));
@@ -12362,12 +12181,12 @@
         }
       }, true);
     });
-    dom14.delegate(body, "click", ".menu-add-choice[data-mm-add-type]", function(event, element) {
+    dom13.delegate(body, "click", ".menu-add-choice[data-mm-add-type]", function(event, element) {
       event.preventDefault();
       let type = element.getAttribute("data-mm-add-type");
       let target = addTarget;
       addTarget = null;
-      modal10.close();
+      modal11.close();
       window.setTimeout(function() {
         if (target && target.isConnected) {
           menumanager2.beginSubmenuAdd(type, target);
@@ -12384,11 +12203,11 @@
       menumanager2.setRoot();
       menumanager2.refresh();
     });
-    dom14.delegate(body, "focusin", ".percentage input", function(event, element) {
+    dom13.delegate(body, "focusin", ".percentage input", function(event, element) {
       element.currentSize = Number(element.value);
       element.select();
     });
-    dom14.delegate(body, "keydown", ".percentage input", function(event) {
+    dom13.delegate(body, "keydown", ".percentage input", function(event) {
       if ([46, 8, 9, 27, 13, 110, 190].includes(event.keyCode) || // Allow: [Ctrl|Cmd]+A | [Ctrl|Cmd]+R
       event.keyCode == 65 && (event.ctrlKey === true || event.metaKey === true) || event.keyCode == 82 && (event.ctrlKey === true || event.metaKey === true) || // Allow: home, end, left, right, down, up
       event.keyCode >= 35 && event.keyCode <= 40) {
@@ -12398,7 +12217,7 @@
         event.preventDefault();
       }
     });
-    dom14.delegate(body, "keydown", ".percentage input", function(event, element) {
+    dom13.delegate(body, "keydown", ".percentage input", function(event, element) {
       let value = Number(element.value), min = Number(element.min), max = Number(element.max), upDown = event.keyCode == 38 || event.keyCode == 40;
       if (upDown) {
         event.preventDefault();
@@ -12408,7 +12227,7 @@
         element.dispatchEvent(new Event("keyup", { bubbles: true }));
       }
     });
-    dom14.delegate(body, "keyup", ".percentage input", function(event, element) {
+    dom13.delegate(body, "keyup", ".percentage input", function(event, element) {
       let value = Number(element.value), min = Number(element.min), max = Number(element.max);
       let resizer = menumanager2.resizer, parent = element.closest("[data-mm-id]"), sibling = parent && (parent.nextElementSibling || parent.previousElementSibling);
       if (!parent || !sibling || !value || value < min || value > max) {
@@ -12428,13 +12247,13 @@
       }));
       menumanager2.emit("dragEnd", menumanager2.map, "inputChange");
     });
-    dom14.delegate(body, "focusout", ".percentage input", function(event, element) {
+    dom13.delegate(body, "focusout", ".percentage input", function(event, element) {
       let value = Number(element.value);
       if (value < Number(element.min) || value > Number(element.max)) {
         element.value = element.currentSize;
       }
     });
-    dom14.delegate(body, "click", ".add-column", function(event, element) {
+    dom13.delegate(body, "click", ".add-column", function(event, element) {
       event.preventDefault();
       let columns = element.closest("[data-genesis-menu-columns]"), container = columns && columns.querySelector(".submenu-selector"), children = container ? Array.from(container.children) : [], last3 = children[children.length - 1], count = children.length, active = document.querySelector(".menu-selector .active"), path = active ? active.getAttribute("data-mm-id") : null;
       if (!container || !last3) {
@@ -12462,7 +12281,7 @@
       menumanager2.resizer.evenResize(container.querySelectorAll(":scope > [data-mm-id]"));
     });
     ["click", "touchend"].forEach(function(evt) {
-      dom14.delegate(body, evt, "[data-genesis-menu-columns] .submenu-items:empty", function(event, element) {
+      dom13.delegate(body, evt, "[data-genesis-menu-columns] .submenu-items:empty", function(event, element) {
         let point = event.changedTouches && event.changedTouches[0], bounding = element.getBoundingClientRect(), x = event.pageX || point && point.pageX || 0, y = event.pageY || point && point.pageY || 0, selector = element.closest(".submenu-selector"), siblings = selector ? selector.querySelectorAll(":scope > [data-mm-id]") : [], deleter = {
           width: 36,
           height: 36
@@ -12484,7 +12303,7 @@
         }
       });
     });
-    dom14.delegate(body, "click", "#menu-editor .config-cog, #menu-editor .global-menu-settings", function(event, element) {
+    dom13.delegate(body, "click", "#menu-editor .config-cog, #menu-editor .global-menu-settings", function(event, element) {
       event.preventDefault();
       let data = {}, isRoot = element.classList.contains("global-menu-settings"), itemElement = element.closest("[data-mm-id]");
       if (isRoot) {
@@ -12500,7 +12319,7 @@
         }
         data.item = JSON.stringify(menumanager2.items[itemId]);
       }
-      modal10.open({
+      modal11.open({
         content: translate11("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
         data,
@@ -12508,10 +12327,10 @@
         remote: parseAjaxURI8(element.getAttribute("href") + getAjaxSuffix8()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal10.enableCloseByOverlay();
+            modal11.enableCloseByOverlay();
             return;
           }
-          let container = modal10.element(content.elements.content), form = container && container.querySelector("form"), submit3 = container ? container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]') : [], actionForm = form, path;
+          let container = modal11.element(content.elements.content), form = container && container.querySelector("form"), submit3 = container ? container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]') : [], actionForm = form, path;
           let search = container.querySelector(".search input"), blocks = container.querySelectorAll("[data-mm-type]"), filters = container.querySelectorAll("[data-mm-filter]"), urlTemplate = container.querySelector(".g-urltemplate");
           if (urlTemplate) {
             urlTemplate.dispatchEvent(new Event("input", { bubbles: true }));
@@ -12575,10 +12394,10 @@
                 post.valid.join("&"),
                 function(error, response2) {
                   if (!response2.body.success) {
-                    modal10.open({
+                    modal11.open({
                       content: response2.body.html || response2.body.message || response2.body,
                       afterOpen: function(container2) {
-                        container2 = modal10.element(container2);
+                        container2 = modal11.element(container2);
                         if (container2 && !response2.body.html && !response2.body.message) {
                           container2.style.width = "90%";
                         }
@@ -12607,7 +12426,7 @@
                         save.click();
                       }
                     }
-                    modal10.close();
+                    modal11.close();
                     toastr4.success(translate11("GENESIS_PLATFORM_JS_MENU_SETTINGS_APPLIED"), translate11("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
                   }
                   indicator5.hide(target);
@@ -12627,9 +12446,9 @@
   };
 
   // platforms/common/application/configurations/dropdown-edit.js
-  var dom15 = dom_default;
+  var dom14 = dom_default;
   var request9 = request_default;
-  var modal11 = ui_default.modal;
+  var modal12 = ui_default.modal;
   var getAjaxSuffix9 = get_ajax_suffix_default;
   var parseAjaxURI9 = get_ajax_url_default.parse;
   var History3 = history_default;
@@ -12651,16 +12470,16 @@
     parsedURI.searchParams.set("view", currentView);
     History3.replaceState({ uuid: guid(), doNothing: true }, document.title, parsedURI.toString());
   };
-  dom15.ready(function() {
+  dom14.ready(function() {
     let body = document.body;
-    dom15.delegate(body, "keydown", ".config-select-wrap [data-title-edit]", function(event, editButton) {
+    dom14.delegate(body, "keydown", ".config-select-wrap [data-title-edit]", function(event, editButton) {
       if (event.keyCode !== 32 && event.keyCode !== 13) {
         return;
       }
       event.preventDefault();
       editButton.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
     });
-    dom15.delegate(body, "mousedown", ".config-select-wrap [data-title-edit]", function(event, editButton) {
+    dom14.delegate(body, "mousedown", ".config-select-wrap [data-title-edit]", function(event, editButton) {
       let wrapper = editButton.parentElement, selectized = wrapper && wrapper.querySelector(".g-selectize-control"), select = wrapper && wrapper.querySelector("select"), editable = wrapper && wrapper.querySelector("[data-title-editable]");
       if (!selectized || !select || !editable) {
         return;
@@ -12684,10 +12503,10 @@
           request9("post", parseAjaxURI9(href + getAjaxSuffix9()), { title }, function(error, response) {
             let bodyResponse = response && response.body;
             if (!bodyResponse || !bodyResponse.success) {
-              modal11.open({
+              modal12.open({
                 content: bodyResponse ? bodyResponse.html || bodyResponse.message || bodyResponse : error ? error.message : "Unable to rename outline.",
                 afterOpen: function(container) {
-                  container = modal11.element(container);
+                  container = modal12.element(container);
                   if (bodyResponse && !bodyResponse.html && !bodyResponse.message && container) {
                     container.style.width = "90%";
                   }
@@ -12716,15 +12535,15 @@
   });
 
   // platforms/common/application/configurations/index.js
-  var dom16 = dom_default;
-  var modal12 = ui_default.modal;
+  var dom15 = dom_default;
+  var modal13 = ui_default.modal;
   var toastr5 = ui_default.toastr;
   var request10 = request_default;
   var indicator6 = indicator_default;
   var getAjaxSuffix10 = get_ajax_suffix_default;
   var parseAjaxURI10 = get_ajax_url_default.parse;
   var getAjaxURL14 = get_ajax_url_default.global;
-  var flags5 = flags_state_default;
+  var flags4 = flags_state_default;
   var asElement6 = function(element) {
     return element && element.nodeType ? element : element && element[0];
   };
@@ -12733,7 +12552,7 @@
     template.innerHTML = String(html || "").trim();
     return template.content.firstElementChild;
   };
-  dom16.ready(function() {
+  dom15.ready(function() {
     let body = document.body;
     let attachEditables = function(editables) {
       editables.forEach(function(editable) {
@@ -12758,10 +12577,10 @@
           request10(method, parseAjaxURI10(href + getAjaxSuffix10()), { title: String(title).trim() }, function(error, response) {
             let result = response && response.body;
             if (!result || !result.success) {
-              modal12.open({
+              modal13.open({
                 content: result ? result.html || result.message || result : error ? error.message : "Unable to rename outline.",
                 afterOpen: function(container) {
-                  container = modal12.element(container);
+                  container = modal13.element(container);
                   if (result && !result.html && !result.message && container) {
                     container.style.width = "90%";
                   }
@@ -12788,19 +12607,19 @@
         });
       });
     };
-    dom16.delegate(body, "click", "[data-genesis-outline-create], [data-genesis-outline-duplicate]", function(event, trigger) {
+    dom15.delegate(body, "click", "[data-genesis-outline-create], [data-genesis-outline-duplicate]", function(event, trigger) {
       event.preventDefault();
-      modal12.open({
+      modal13.open({
         content: "Loading",
         method: "post",
         overlayClickToClose: false,
         remote: parseAjaxURI10(trigger.href + getAjaxSuffix10()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal12.enableCloseByOverlay();
+            modal13.enableCloseByOverlay();
             return;
           }
-          let container = modal12.element(content.elements.content), title = container.querySelector('[name="title"]'), confirm = container.querySelector("[data-g-outline-create-confirm]");
+          let container = modal13.element(content.elements.content), title = container.querySelector('[name="title"]'), confirm = container.querySelector("[data-g-outline-create-confirm]");
           if (!title || !confirm) {
             return;
           }
@@ -12830,7 +12649,7 @@
               indicator6.hide(confirm);
               let result = resultResponse && resultResponse.body;
               if (!result || !result.success) {
-                modal12.open({ content: result ? result.html || result.message || result : error.message });
+                modal13.open({ content: result ? result.html || result.message || result : error.message });
                 return;
               }
               let base = document.querySelector("#configurations ul li"), created = document.createElement("li");
@@ -12841,7 +12660,7 @@
                 attachEditables(created.querySelectorAll("[data-title-editable]"));
               }
               toastr5.success(result.html || "Action successfully completed.", result.title || "");
-              modal12.close();
+              modal13.close();
             });
           });
           setTimeout(function() {
@@ -12850,7 +12669,7 @@
         }
       });
     });
-    dom16.delegate(body, "change", 'input[type="radio"]#from-preset, input[type="radio"]#from-outline', function(event, element) {
+    dom15.delegate(body, "change", 'input[type="radio"]#from-preset, input[type="radio"]#from-outline', function(event, element) {
       let card = element.closest(".card");
       if (!card) {
         return;
@@ -12859,11 +12678,11 @@
         block.style.display = block.classList.contains("g-create-from-" + element.value) ? "block" : "none";
       });
     });
-    dom16.delegate(body, "click", "#configurations [data-g-config]", function(event, element) {
+    dom15.delegate(body, "click", "#configurations [data-g-config]", function(event, element) {
       event.preventDefault();
       let mode = element.getAttribute("data-g-config"), href = element.getAttribute("data-g-config-href"), hrefConfirm = element.getAttribute("data-g-config-href-confirm"), encoded = window.btoa(href), method = (element.getAttribute("data-g-config-method") || "post").toLowerCase();
-      if (mode === "delete" && !flags5.get("free:to:delete:" + encoded, false)) {
-        flags5.warning({
+      if (mode === "delete" && !flags4.get("free:to:delete:" + encoded, false)) {
+        flags4.warning({
           url: parseAjaxURI10(href + getAjaxSuffix10()),
           callback: function(response, content) {
             let container = asElement6(content), confirm = container && container.querySelector("[data-g-delete-confirm]"), cancel = container && container.querySelector("[data-g-delete-cancel]");
@@ -12875,13 +12694,13 @@
               if (confirm.disabled) {
                 return;
               }
-              flags5.set("free:to:delete:" + encoded, true);
+              flags4.set("free:to:delete:" + encoded, true);
               confirm.disabled = true;
               if (cancel) {
                 cancel.disabled = true;
               }
               element.click();
-              modal12.close();
+              modal13.close();
             });
             if (cancel) {
               cancel.addEventListener("click", function(cancelEvent) {
@@ -12891,8 +12710,8 @@
                 }
                 confirm.disabled = true;
                 cancel.disabled = true;
-                flags5.set("free:to:delete:" + encoded, false);
-                modal12.close();
+                flags4.set("free:to:delete:" + encoded, false);
+                modal13.close();
               });
             }
           }
@@ -12904,7 +12723,7 @@
       request10(method, parseAjaxURI10((hrefConfirm || href) + getAjaxSuffix10()), {}, function(error, response) {
         let result = response && response.body;
         if (!result || !result.success) {
-          modal12.open({ content: result ? result.html || result.message || result : error.message });
+          modal13.open({ content: result ? result.html || result.message || result : error.message });
         } else {
           let selector = document.querySelector("#configuration-selector"), currentOutline = selector ? selector.value : null, outlineDeleted = result.outline, reload = Array.from(document.querySelectorAll("[href]")).find(function(link) {
             return link.getAttribute("href") === getAjaxURL14("configurations");
@@ -12935,8 +12754,8 @@
   });
 
   // platforms/common/application/positions/index.js
-  var dom17 = dom_default;
-  var modal13 = ui_default.modal;
+  var dom16 = dom_default;
+  var modal14 = ui_default.modal;
   var toastr6 = ui_default.toastr;
   var request11 = request_default;
   var indicator7 = indicator_default;
@@ -12944,7 +12763,7 @@
   var parseAjaxURI11 = get_ajax_url_default.parse;
   var getAjaxURL15 = get_ajax_url_default.global;
   var Submit4 = submit;
-  var flags6 = flags_state_default;
+  var flags5 = flags_state_default;
   var translate12 = translate_default;
   var Cards2 = cards_default;
   var trim4 = function(value) {
@@ -12960,17 +12779,17 @@
   };
   var showError = function(error, response) {
     let result = response && response.body;
-    modal13.open({
+    modal14.open({
       content: result ? result.html || result.message || result : error ? error.message : "Request failed.",
       afterOpen: function(container) {
-        container = modal13.element(container);
+        container = modal14.element(container);
         if (result && !result.html && !result.message && container) {
           container.style.width = "90%";
         }
       }
     });
   };
-  dom17.ready(function() {
+  dom16.ready(function() {
     let body = document.body, warningURL = parseAjaxURI11(getAjaxURL15("confirmdeletion") + getAjaxSuffix11());
     Cards2.init();
     let attachEditableValidation = function(container) {
@@ -13033,11 +12852,11 @@
         });
       });
     };
-    dom17.delegate(body, "click", '#positions [data-g-config], [data-g-create="position"]', function(event, element) {
+    dom16.delegate(body, "click", '#positions [data-g-config], [data-g-create="position"]', function(event, element) {
       event.preventDefault();
       let mode = element.getAttribute("data-g-config"), href = element.getAttribute("data-g-config-href"), encoded = window.btoa(href), method = (element.getAttribute("data-g-config-method") || "post").toLowerCase();
-      if (mode === "delete" && !flags6.get("free:to:delete:" + encoded, false)) {
-        flags6.warning({
+      if (mode === "delete" && !flags5.get("free:to:delete:" + encoded, false)) {
+        flags5.warning({
           url: warningURL,
           data: { page_type: "POSITION" },
           callback: function(response, content) {
@@ -13050,13 +12869,13 @@
               if (confirm.disabled) {
                 return;
               }
-              flags6.set("free:to:delete:" + encoded, true);
+              flags5.set("free:to:delete:" + encoded, true);
               confirm.disabled = true;
               if (cancel) {
                 cancel.disabled = true;
               }
               element.click();
-              modal13.close();
+              modal14.close();
             });
             if (cancel) {
               cancel.addEventListener("click", function(cancelEvent) {
@@ -13066,8 +12885,8 @@
                 }
                 confirm.disabled = true;
                 cancel.disabled = true;
-                flags6.set("free:to:delete:" + encoded, false);
-                modal13.close();
+                flags5.set("free:to:delete:" + encoded, false);
+                modal14.close();
               });
             }
           }
@@ -13097,19 +12916,19 @@
         indicator7.hide(element);
       });
     });
-    dom17.delegate(body, "click", "#positions .position-add", function(event, element) {
+    dom16.delegate(body, "click", "#positions .position-add", function(event, element) {
       event.preventDefault();
-      modal13.open({
+      modal14.open({
         content: translate12("GENESIS_PLATFORM_JS_LOADING"),
         method: "get",
         overlayClickToClose: false,
         remote: parseAjaxURI11(element.href + getAjaxSuffix11()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal13.enableCloseByOverlay();
+            modal14.enableCloseByOverlay();
             return;
           }
-          let container = modal13.element(content.elements.content), search = container.querySelector(".search input"), blocks = container.querySelectorAll("[data-mm-type]"), filters = container.querySelectorAll("[data-mm-filter]"), urlTemplate = container.querySelector(".g-urltemplate");
+          let container = modal14.element(content.elements.content), search = container.querySelector(".search input"), blocks = container.querySelectorAll("[data-mm-type]"), filters = container.querySelectorAll("[data-mm-filter]"), urlTemplate = container.querySelector(".g-urltemplate");
           if (urlTemplate) {
             urlTemplate.dispatchEvent(new Event("input", { bubbles: true }));
           }
@@ -13139,14 +12958,14 @@
         }
       });
     });
-    dom17.delegate(body, "click", "#positions .item-settings", function(event, element) {
+    dom16.delegate(body, "click", "#positions .item-settings", function(event, element) {
       event.preventDefault();
       let item = element.closest("[data-pm-data]"), positionElement = element.closest("[data-genesis-position]");
       if (!item || !positionElement) {
         return;
       }
       let position2 = JSON.parse(positionElement.getAttribute("data-genesis-position"));
-      modal13.open({
+      modal14.open({
         content: translate12("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
         data: { position: position2.name, item: item.getAttribute("data-pm-data") },
@@ -13154,10 +12973,10 @@
         remote: parseAjaxURI11(getAjaxURL15("positions/edit/" + item.getAttribute("data-pm-blocktype")) + getAjaxSuffix11()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal13.enableCloseByOverlay();
+            modal14.enableCloseByOverlay();
             return;
           }
-          let container = modal13.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]');
+          let container = modal14.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]');
           attachEditableValidation(container);
           if (!form || !submits.length) {
             return true;
@@ -13196,7 +13015,7 @@
                   }
                   Cards2.serialize(positionElement);
                   Cards2.updatePendingChanges();
-                  modal13.close();
+                  modal14.close();
                   toastr6.success(translate12("GENESIS_PLATFORM_JS_POSITIONS_SETTINGS_APPLIED"), translate12("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
                 }
                 target.disabled = false;
@@ -13207,7 +13026,7 @@
         }
       });
     });
-    dom17.delegate(body, "change", '[data-genesis-positions-assignments] input[type="hidden"]', function(event, element) {
+    dom16.delegate(body, "change", '[data-genesis-positions-assignments] input[type="hidden"]', function(event, element) {
       let card = element.closest(".card"), wrapper = card && card.querySelector(".settings-param-wrapper");
       if (!wrapper) {
         return;
@@ -13225,7 +13044,7 @@
   });
 
   // platforms/common/application/changelog/index.js
-  var modal14 = ui_default.modal;
+  var modal15 = ui_default.modal;
   var parseAjaxURI12 = get_ajax_url_default.parse;
   var getAjaxURL16 = get_ajax_url_default.global;
   var getAjaxSuffix12 = get_ajax_suffix_default;
@@ -13246,7 +13065,7 @@
   ready8(() => {
     delegate6(document.body, "click", "[data-changelog]", (event, link) => {
       event.preventDefault();
-      modal14.open({
+      modal15.open({
         content: "Loading",
         method: "post",
         className: "genesis-dialog-theme-default genesis-modal-changelog",
@@ -13425,8 +13244,8 @@
   }
 
   // platforms/common/application/fields/index.js
-  var dom18 = dom_default;
-  var flags7 = flags_state_default;
+  var dom17 = dom_default;
+  var flags6 = flags_state_default;
   var submit2 = submit;
   var mapsEqual = function(first, second, comparator) {
     if (!(first instanceof Map) || !(second instanceof Map) || first.size !== second.size) {
@@ -13495,7 +13314,7 @@
   };
   var originals;
   var presetsCache;
-  var collectFieldsValues = function(keys2) {
+  var collectFieldsValues = function(keys) {
     let map = /* @__PURE__ */ new Map(), defaultsElement = document.querySelector("[data-g-styles-defaults]"), defaults6 = defaultsElement ? JSON.parse(readData(defaultsElement, "g-styles-defaults")) : {}, overrides = document.querySelectorAll('input[type="checkbox"].settings-param-toggle');
     if (overrides.length) {
       let states = {};
@@ -13504,8 +13323,8 @@
       });
       map.set("__js__overrides", JSON.stringify(states));
     }
-    if (keys2) {
-      keys2.forEach(function(key) {
+    if (keys) {
+      keys.forEach(function(key) {
         let field = document.querySelector('[name="' + CSS.escape(key) + '"]');
         if (field) {
           map.set(key, fieldValue(field));
@@ -13541,7 +13360,7 @@
     presets: function() {
     }
   };
-  dom18.ready(function() {
+  dom17.ready(function() {
     let body = document.body;
     originals = collectFieldsValues();
     compare.single = function(event, element) {
@@ -13589,7 +13408,7 @@
         }
         return Object.is(a, b);
       }), saves = document.querySelectorAll("[data-save]");
-      flags7.set("pending", !equals);
+      flags6.set("pending", !equals);
       saves.forEach(function(save) {
         if (equals) {
           hideIndicator(save);
@@ -13630,9 +13449,9 @@
         }));
       });
     };
-    dom18.delegate(body, "input", '.settings-block input[name][type="text"], .settings-block textarea[name]', compare.single);
-    dom18.delegate(body, "change", '.settings-block input[name][type="hidden"], .settings-block input[name][type="checkbox"], .settings-block select[name], .settings-block .selectized[name], .settings-block input[id][type="checkbox"].settings-param-toggle', compare.single);
-    dom18.delegate(body, "input", ".g-urltemplate", function(event, element) {
+    dom17.delegate(body, "input", '.settings-block input[name][type="text"], .settings-block textarea[name]', compare.single);
+    dom17.delegate(body, "change", '.settings-block input[name][type="hidden"], .settings-block input[name][type="checkbox"], .settings-block select[name], .settings-block .selectized[name], .settings-block input[id][type="checkbox"].settings-param-toggle', compare.single);
+    dom17.delegate(body, "input", ".g-urltemplate", function(event, element) {
       let parent = element.closest(".settings-param");
       if (!parent || !parent.parentElement) {
         return;
@@ -13646,8 +13465,8 @@
         link.href = readData(link, "g-urltemplate").replace(/#ID#/g, fieldValue(element));
       }
     });
-    dom18.delegate(body, "mouseover", ".settings-param-field", compare.blanks);
-    dom18.delegate(body, "click", ".g-reset-field", function(event, element) {
+    dom17.delegate(body, "mouseover", ".settings-param-field", compare.blanks);
+    dom17.delegate(body, "click", ".g-reset-field", function(event, element) {
       let parent = element.closest(".settings-param-field"), field = parent ? parent.querySelector("[name]") : null;
       if (!field || field.disabled) {
         return;
@@ -13680,14 +13499,14 @@
   };
 
   // platforms/common/application/utils/ajaxify-links.js
-  var dom19 = dom_default;
+  var dom18 = dom_default;
   var storage4 = /* @__PURE__ */ new Map();
-  var modal15 = ui_default.modal;
+  var modal16 = ui_default.modal;
   var Selectize5 = selectize_default;
   var indicator8 = indicator_default;
   var request12 = request_default();
   var History4 = history_default;
-  var flags8 = flags_state_default;
+  var flags7 = flags_state_default;
   var parseAjaxURI13 = get_ajax_url_default.parse;
   var getAjaxSuffix13 = get_ajax_suffix_default;
   var mm = menu_default;
@@ -13757,7 +13576,7 @@
     });
   };
   var warningButtons = function(content) {
-    content = modal15.element(content);
+    content = modal16.element(content);
     return {
       save: content && content.querySelector("[data-g-unsaved-save]"),
       discard: content && content.querySelector("[data-g-unsaved-discard]")
@@ -13789,8 +13608,8 @@
           return;
         }
         let flagCallback = function() {
-          flags8.off("update:pending", flagCallback);
-          modal15.close();
+          flags7.off("update:pending", flagCallback);
+          modal16.close();
           let input = asElement8(selectize2.input);
           input.setAttribute("data-genesis-ajaxify", "");
           input.setAttribute("data-genesis-ajaxify-target", selector.getAttribute("data-genesis-ajaxify-target") || "[data-genesis-content-wrapper]");
@@ -13812,8 +13631,8 @@
           }
           clickWithSpinner(input, active);
         };
-        if (flags8.get("pending")) {
-          flags8.warning({
+        if (flags7.get("pending")) {
+          flags7.warning({
             callback: function(response, content) {
               let buttons = warningButtons(content);
               if (!buttons.save) {
@@ -13825,7 +13644,7 @@
                   return;
                 }
                 setButtonsDisabled([buttons.save, buttons.discard], true);
-                flags8.on("update:pending", flagCallback);
+                flags7.on("update:pending", flagCallback);
                 let save = document.querySelector(".button-save");
                 if (save) {
                   save.click();
@@ -13838,7 +13657,7 @@
                     return;
                   }
                   setButtonsDisabled([buttons.save, buttons.discard], true);
-                  flags8.set("pending", false);
+                  flags7.set("pending", false);
                   flagCallback();
                 });
               }
@@ -13907,14 +13726,14 @@
       }
     }
     if (!ERROR) {
-      modal15.closeAll();
+      modal16.closeAll();
     }
     request12.url(URI + params).data(Data.extras || {}).method(Data.extras ? "post" : "get").send(function(error, response) {
       let result = response && response.body;
       if (!result || !result.success) {
         if (!ERROR) {
           ERROR = true;
-          modal15.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
+          modal16.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
           History4.back();
         } else {
           ERROR = false;
@@ -13948,7 +13767,7 @@
       body.dispatchEvent(new CustomEvent("statechangeEnd", { bubbles: true }));
     });
   });
-  dom19.ready(function() {
+  dom18.ready(function() {
     let body = document.body;
     if (window.GENESIS_AJAX_NONCE) {
       let currentURI = History4.getPageUrl(), currentNonce;
@@ -13966,7 +13785,7 @@
         }
       }
     }
-    dom19.delegate(body, "click", ".button-back-to-conf", function(event, element) {
+    dom18.delegate(body, "click", ".button-back-to-conf", function(event, element) {
       event.preventDefault();
       let confSelector = document.querySelector("#configuration-selector"), outlineDeleted = body.outlineDeleted, currentOutline = confSelector && confSelector.value, navbar = document.querySelector("#navbar");
       if (!confSelector || !navbar) {
@@ -13978,15 +13797,15 @@
         return;
       }
       let continueBack = function() {
-        flags8.off("update:pending", continueBack);
-        modal15.close();
+        flags7.off("update:pending", continueBack);
+        modal16.close();
         item.click();
         navbar.removeAttribute("tabindex");
         navbar.setAttribute("aria-hidden", "false");
         showNavbar(navbar, true);
       };
-      if (flags8.get("pending")) {
-        flags8.warning({
+      if (flags7.get("pending")) {
+        flags7.warning({
           callback: function(response, content) {
             let buttons = warningButtons(content);
             if (!buttons.save) {
@@ -13998,7 +13817,7 @@
                 return;
               }
               setButtonsDisabled([buttons.save, buttons.discard], true);
-              flags8.on("update:pending", continueBack);
+              flags7.on("update:pending", continueBack);
               let save = document.querySelector(".button-save");
               if (save) {
                 save.click();
@@ -14011,7 +13830,7 @@
                   return;
                 }
                 setButtonsDisabled([buttons.save, buttons.discard], true);
-                flags8.set("pending", false);
+                flags7.set("pending", false);
                 continueBack();
               });
             }
@@ -14031,22 +13850,22 @@
       navbar.removeAttribute("tabindex");
       showNavbar(navbar, true);
     });
-    dom19.delegate(body, "click", "#navbar a[data-genesis-ajaxify]", function(event, element) {
+    dom18.delegate(body, "click", "#navbar a[data-genesis-ajaxify]", function(event, element) {
       let links = document.querySelectorAll("#navbar li a[data-genesis-ajaxify]");
       ConfNavIndex = Array.from(links).indexOf(element) + 1;
     });
-    dom19.delegate(body, "click", "[data-genesis-ajaxify]", function(event, element) {
+    dom18.delegate(body, "click", "[data-genesis-ajaxify]", function(event, element) {
       if (event.which === 2 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) {
         return;
       }
       event.preventDefault();
       let replay = function() {
-        flags8.off("update:pending", replay);
-        modal15.close();
+        flags7.off("update:pending", replay);
+        modal16.close();
         element.click();
       };
-      if (flags8.get("pending") && !element.matches("a.menu-item") && !element.closest("[data-menu-items]")) {
-        flags8.warning({
+      if (flags7.get("pending") && !element.matches("a.menu-item") && !element.closest("[data-menu-items]")) {
+        flags7.warning({
           callback: function(response, content) {
             let buttons = warningButtons(content);
             if (!buttons.save) {
@@ -14058,7 +13877,7 @@
                 return;
               }
               setButtonsDisabled([buttons.save, buttons.discard], true);
-              flags8.on("update:pending", replay);
+              flags7.on("update:pending", replay);
               let save = document.querySelector(".button-save");
               if (save) {
                 save.click();
@@ -14071,7 +13890,7 @@
                   return;
                 }
                 setButtonsDisabled([buttons.save, buttons.discard], true);
-                flags8.set("pending", false);
+                flags7.set("pending", false);
                 replay();
               });
             }
@@ -14291,7 +14110,7 @@
   var assignments_default = Assignments;
 
   // platforms/common/application/styles/index.js
-  var modal16 = ui_default.modal;
+  var modal17 = ui_default.modal;
   var fields = fields_default;
   var { ready: ready12, delegate: delegate10 } = dom_default;
   var escapeSelector2 = (value) => window.CSS && CSS.escape ? CSS.escape(value) : String(value).replace(/["\\]/g, "\\$&");
@@ -14321,7 +14140,7 @@
       const preset = swatch.closest("[data-g-styles]");
       const image = preset ? preset.querySelector("img") : null;
       if (!image) return;
-      modal16.open({
+      modal17.open({
         content: image.outerHTML,
         afterOpen(container) {
           const element = container && container[0] ? container[0] : container;
@@ -14590,9 +14409,9 @@
   };
 
   // platforms/common/application/particles/colorpicker/index.js
-  var dom20 = dom_collection_default;
+  var dom19 = dom_collection_default;
   var ready13 = dom_default.ready;
-  var zen7 = createElement;
+  var zen6 = createElement;
   var clamp4 = function(value, min, max) {
     return Math.min(Math.max(value, min), max);
   };
@@ -14629,7 +14448,7 @@
       return this;
     }
     attach() {
-      let body = dom20("body");
+      let body = dom19("body");
       MOUSEDOWN.forEach(function(mousedown) {
         body.delegate(mousedown, "[data-genesis-container] .g-colorpicker i", this.bound("iconClick"));
       }, this);
@@ -14659,7 +14478,7 @@
       }).bind(this));
     }
     show(event, element) {
-      let body = dom20("body");
+      let body = dom19("body");
       if (!this.built) {
         this.build();
       }
@@ -14679,7 +14498,7 @@
       }, this);
     }
     hide() {
-      let body = dom20("body");
+      let body = dom19("body");
       if (!this.built) {
         return;
       }
@@ -14698,7 +14517,7 @@
     }
     iconClick(event, element) {
       event.preventDefault();
-      let input = dom20(element).sibling("input");
+      let input = dom19(element).sibling("input");
       input[0].focus();
       this.show(event, input);
     }
@@ -14763,22 +14582,22 @@
       }
     }
     build() {
-      this.wrapper = zen7("div.cp-wrapper.cp-with-opacity.cp-mode-hue");
-      this.slider = zen7("div.cp-slider.cp-sprite").bottom(this.wrapper);
-      this.sliderPicker = zen7("div.cp-picker").bottom(this.slider);
-      this.opacitySlider = zen7("div.cp-opacity-slider.cp-sprite").bottom(this.wrapper);
-      this.opacityPicker = zen7("div.cp-picker").bottom(this.opacitySlider);
-      this.grid = zen7("div.cp-grid.cp-sprite").bottom(this.wrapper);
-      this.gridInner = zen7("div.cp-grid-inner").bottom(this.grid);
-      this.gridPicker = zen7("div.cp-picker").bottom(this.grid);
-      zen7("div").bottom(this.gridPicker);
-      let tabs = zen7("div.cp-tabs").bottom(this.wrapper);
+      this.wrapper = zen6("div.cp-wrapper.cp-with-opacity.cp-mode-hue");
+      this.slider = zen6("div.cp-slider.cp-sprite").bottom(this.wrapper);
+      this.sliderPicker = zen6("div.cp-picker").bottom(this.slider);
+      this.opacitySlider = zen6("div.cp-opacity-slider.cp-sprite").bottom(this.wrapper);
+      this.opacityPicker = zen6("div.cp-picker").bottom(this.opacitySlider);
+      this.grid = zen6("div.cp-grid.cp-sprite").bottom(this.wrapper);
+      this.gridInner = zen6("div.cp-grid-inner").bottom(this.grid);
+      this.gridPicker = zen6("div.cp-picker").bottom(this.grid);
+      zen6("div").bottom(this.gridPicker);
+      let tabs = zen6("div.cp-tabs").bottom(this.wrapper);
       this.tabs = {
-        hue: zen7("div.cp-tab-hue.active").text("HUE").bottom(tabs),
-        brightness: zen7("div.cp-tab-brightness").text("BRI").bottom(tabs),
-        saturation: zen7("div.cp-tab-saturation").text("SAT").bottom(tabs),
-        wheel: zen7("div.cp-tab-wheel").text("WHEEL").bottom(tabs),
-        transparent: zen7("div.cp-tab-transp").text("TRANSPARENT").bottom(tabs)
+        hue: zen6("div.cp-tab-hue.active").text("HUE").bottom(tabs),
+        brightness: zen6("div.cp-tab-brightness").text("BRI").bottom(tabs),
+        saturation: zen6("div.cp-tab-saturation").text("SAT").bottom(tabs),
+        wheel: zen6("div.cp-tab-wheel").text("WHEEL").bottom(tabs),
+        transparent: zen6("div.cp-tab-transp").text("TRANSPARENT").bottom(tabs)
       };
       MOUSEDOWN.forEach(function(mousedown) {
         tabs.delegate(mousedown, "> div", (function(event, element) {
@@ -14802,7 +14621,7 @@
       this.mode = "hue";
     }
     updateFromInput(dontFireEvent, element) {
-      element = dom20(element) || this.element;
+      element = dom19(element) || this.element;
       let value = element.value(), opacity = value.replace(/\s/g, "").match(/^rgba?\([0-9]{1,3},[0-9]{1,3},[0-9]{1,3},(.+)\)/), hex, hsb;
       value = rgbstr2hex(value) || value;
       opacity = opacity ? clamp4(opacity[1], 0, 1) : 1;
@@ -15007,7 +14826,7 @@
       this.emit("change", this.element, hex, this.opacity);
     }
     reposition() {
-      let offset = this.element[0].getBoundingClientRect(), ct = dom20("[data-genesis-container]")[0].getBoundingClientRect();
+      let offset = this.element[0].getBoundingClientRect(), ct = dom19("[data-genesis-container]")[0].getBoundingClientRect();
       this.wrapper.style({
         top: offset.top + offset.height - ct.top,
         left: offset.left - ct.left
@@ -15141,7 +14960,7 @@
     };
   };
   ready13(function() {
-    let x = new ColorPicker(), body = dom20("body");
+    let x = new ColorPicker(), body = dom19("body");
     x.on("change", function(element, hex, opacity) {
       clearTimeout(this.timer);
       let rgb = hex2rgb(hex), check = prefersDarkText({ r: rgb.r, g: rgb.g, b: rgb.b, a: opacity == null || opacity === "" ? 1 : Number(opacity) });
@@ -15153,7 +14972,7 @@
       }
       let colorpicker = element[0] && element[0].closest(".g-colorpicker");
       if (colorpicker) {
-        dom20(colorpicker)[!check ? "addClass" : "removeClass"]("light-text");
+        dom19(colorpicker)[!check ? "addClass" : "removeClass"]("light-text");
       }
       this.timer = setTimeout(function() {
         element.emit("input");
@@ -15200,15 +15019,15 @@
   };
 
   // platforms/common/application/particles/fonts/index.js
-  var dom21 = dom_effects_default;
-  var zen8 = createElement;
+  var dom20 = dom_effects_default;
+  var zen7 = createElement;
   var storage5 = /* @__PURE__ */ new WeakMap();
   var ready14 = dom_default.ready;
   var frameListener2 = frameListener;
   var getAjaxSuffix14 = get_ajax_suffix_default;
   var parseAjaxURI14 = get_ajax_url_default.parse;
   var getAjaxURL17 = get_ajax_url_default.global;
-  var modal17 = ui_default.modal;
+  var modal18 = ui_default.modal;
   var asyncForEach3 = async_foreach_default;
   var translate13 = translate_default;
   var inViewport = elements_viewport_default;
@@ -15324,8 +15143,8 @@
         throw new Error("No fontpicker data found");
       }
       data = JSON.parse(data);
-      this.field = dom21(data.field);
-      modal17.open({
+      this.field = dom20(data.field);
+      modal18.open({
         content: translate13("GENESIS_PLATFORM_JS_LOADING"),
         className: "genesis-dialog-theme-default genesis-modal-fonts",
         remote: parseAjaxURI14(getAjaxURL17("fontpicker") + getAjaxSuffix14()),
@@ -15354,8 +15173,8 @@
         if (!elements || !elements.length) {
           return;
         }
-        dom21(elements).forEach(function(element) {
-          element = dom21(element);
+        dom20(elements).forEach(function(element) {
+          element = dom20(element);
           let dataFont = element.data("font"), variant = element.data("variant");
           if (!this.loadedFonts.includes(dataFont) && variant) {
             list2.push(dataFont + (variant != "regular" ? ":" + variant : ""));
@@ -15395,9 +15214,9 @@
     selectFromValue() {
       let value = this.field.value(), name, variants, subset, isLocal = false;
       if (!value.match("family=")) {
-        let locals = dom21('[data-category="local-fonts"][data-font]') || [], intersect;
+        let locals = dom20('[data-category="local-fonts"][data-font]') || [], intersect;
         locals = locals.map(function(l) {
-          return dom21(l).data("font");
+          return dom20(l).data("font");
         });
         value = value.replace(/(\s{1,})?,(\s{1,})?/gi, ",").split(",");
         intersect = locals.filter(function(font, index) {
@@ -15414,7 +15233,7 @@
         variants = split2[1] ? split2[1].split(",") : ["regular"];
         subset = split[1] ? split[1].replace("subset=", "").split(",") : ["latin"];
       }
-      let noConflict = isLocal ? '[data-category="local-fonts"]' : ':not([data-category="local-fonts"])', element = dom21('ul.g-fonts-list > [data-font="' + name + '"]' + noConflict);
+      let noConflict = isLocal ? '[data-category="local-fonts"]' : ':not([data-category="local-fonts"])', element = dom20('ul.g-fonts-list > [data-font="' + name + '"]' + noConflict);
       variants = variants || element.data("variants").split(",") || ["regular"];
       if (variants.includes("400")) {
         removeValue(variants, "400");
@@ -15449,7 +15268,7 @@
         charsetSelected.html('(<i class="fa fa-fw fa-check-square-o" aria-hidden="true"></i>  <span class="font-charsets-details">' + subset.length + " of " + subsetsLength + "</span> selected)");
       }
       if (!isLocal) {
-        dom21("ul.g-fonts-list")[0].scrollTop = element[0].offsetTop;
+        dom20("ul.g-fonts-list")[0].scrollTop = element[0].offsetTop;
       }
       this.toggleExpansion();
       setTimeout((function() {
@@ -15457,7 +15276,7 @@
       }).bind(this), 50);
       if (!isLocal) {
         setTimeout((function() {
-          dom21("ul.g-fonts-list")[0].scrollTop = element[0].offsetTop;
+          dom20("ul.g-fonts-list")[0].scrollTop = element[0].offsetTop;
         }).bind(this), 250);
       }
     }
@@ -15488,7 +15307,7 @@
         this.toggleExpansion();
       }
       if (variant || isLocal) {
-        let selected = dom21('ul.g-fonts-list > [data-font]:not([data-font="' + this.selected.font + '"]) input[type="checkbox"]:checked');
+        let selected = dom20('ul.g-fonts-list > [data-font]:not([data-font="' + this.selected.font + '"]) input[type="checkbox"]:checked');
         if (selected) {
           selected.checked(false);
           selected.parent("[data-variants]").removeClass("font-selected");
@@ -15544,8 +15363,8 @@
       this.selected.expanded = !this.selected.expanded;
     }
     toggle(event, element) {
-      element = dom21(element);
-      let target = dom21(event.target);
+      element = dom20(element);
+      let target = dom20(event.target);
       if (target.attribute("type") == "checkbox") {
         target.checked(!target.checked());
       }
@@ -15553,7 +15372,7 @@
       return false;
     }
     updateSelection() {
-      let preview = dom21(".g-particles-footer .font-selected"), selected, variants;
+      let preview = dom20(".g-particles-footer .font-selected"), selected, variants;
       if (!preview) {
         return;
       }
@@ -15568,7 +15387,7 @@
       preview.html("<strong>" + this.selected.font + "</strong> " + variants);
     }
     updateTotal() {
-      let totals = dom21(".g-particles-header .particle-search-total"), count = dom21(".g-fonts-list > [data-font]:not(.g-font-hide)");
+      let totals = dom20(".g-particles-header .particle-search-total"), count = dom20(".g-fonts-list > [data-font]:not(.g-font-hide)");
       totals.text(count ? count.length : 0);
     }
     updateCategories(container) {
@@ -15607,7 +15426,7 @@
             let div, current2;
             subsets.forEach(function(cs) {
               current2 = this.selected.charsets.includes(cs) ? cs == "latin" ? "checked disabled" : "checked" : "";
-              zen8("div").html('<label><input type="checkbox" ' + current2 + ' value="' + cs + '"/> ' + labelize(cs.replace("ext", "extended")) + "</label>").bottom(content);
+              zen7("div").html('<label><input type="checkbox" ' + current2 + ' value="' + cs + '"/> ' + labelize(cs.replace("ext", "extended")) + "</label>").bottom(content);
             }, this);
             content[0].querySelectorAll('input[type="checkbox"]').forEach(function(input) {
               input.addEventListener("change", (function() {
@@ -15638,7 +15457,7 @@
             content[0].replaceChildren();
             asyncForEach3(variants, (function(variant) {
               variant = variant == "400" ? "regular" : variant == "400italic" ? "italic" : variant + "";
-              zen8("div").text(this.mapVariant(variant)).bottom(content);
+              zen7("div").text(this.mapVariant(variant)).bottom(content);
             }).bind(this));
             popover2.displayContent();
           }).bind(this));
@@ -15648,9 +15467,9 @@
     attachFooter(container) {
       let footer = container.find(".g-particles-footer"), select = footer.find("button.button-primary"), categories = footer.find(".font-category"), subsets = footer.find(".font-subsets"), current2;
       select.on("click", (function() {
-        if (!dom21('ul.g-fonts-list > [data-font] input[type="checkbox"]:checked')) {
+        if (!dom20('ul.g-fonts-list > [data-font] input[type="checkbox"]:checked')) {
           this.field.value("");
-          modal17.close();
+          modal18.close();
           return;
         }
         let name = this.selected.font.replace(/\s/g, "+"), variation = this.selected.selected, charset = this.selected.charsets;
@@ -15674,8 +15493,8 @@
           this.field.value(name);
         }
         this.field.emit("input");
-        dom21("body").emit("input", { target: this.field });
-        modal17.close();
+        dom20("body").emit("input", { target: this.field });
+        modal18.close();
       }).bind(this));
       categories.popover({
         placement: "top",
@@ -15690,7 +15509,7 @@
             return;
           }
           current2 = this.filters.categories.includes(category) ? "checked" : "";
-          zen8("div").html('<label><input type="checkbox" ' + current2 + ' value="' + category + '"/> ' + labelize(category) + "</label>").bottom(content);
+          zen7("div").html('<label><input type="checkbox" ' + current2 + ' value="' + category + '"/> ' + labelize(category) + "</label>").bottom(content);
         }, this);
         content[0].querySelectorAll('input[type="checkbox"]').forEach(function(input) {
           input.addEventListener("change", (function() {
@@ -15718,12 +15537,12 @@
         let div;
         subs.forEach(function(sub) {
           current2 = sub == this.filters.script ? "checked" : "";
-          zen8("div").html('<label><input name="font-subset[]" type="radio" ' + current2 + ' value="' + sub + '"/> ' + labelize(sub.replace("ext", "extended")) + "</label>").bottom(content);
+          zen7("div").html('<label><input name="font-subset[]" type="radio" ' + current2 + ' value="' + sub + '"/> ' + labelize(sub.replace("ext", "extended")) + "</label>").bottom(content);
         }, this);
         content[0].querySelectorAll('input[type="radio"]').forEach(function(input) {
           input.addEventListener("change", (function() {
             this.filters.script = input.value;
-            dom21(".g-particles-header input.font-preview").value(this.previewSentence[this.filters.script]);
+            dom20(".g-particles-header input.font-preview").value(this.previewSentence[this.filters.script]);
             subsets.find("small").text(labelize(input.value.replace("ext", "extended")));
             this.search();
             this.updatePreview();
@@ -15734,10 +15553,10 @@
       return container;
     }
     search(input) {
-      input = input || dom21(".g-particles-header input.font-search");
-      let list2 = dom21(".g-fonts-list"), value = input.value(), escaped = String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), name, subsets, category, data;
+      input = input || dom20(".g-particles-header input.font-search");
+      let list2 = dom20(".g-fonts-list"), value = input.value(), escaped = String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), name, subsets, category, data;
       list2.search("> [data-font]").forEach(function(font) {
-        font = dom21(font);
+        font = dom20(font);
         name = font.data("font");
         subsets = font.data("subsets").split(",");
         category = font.data("category");
@@ -15762,14 +15581,14 @@
       this.updateTotal();
       clearTimeout(input.refreshTimer);
       input.refreshTimer = setTimeout((function() {
-        this.scroll(dom21("ul.g-fonts-list"));
+        this.scroll(dom20("ul.g-fonts-list"));
       }).bind(this), 400);
       input.previousValue = value;
     }
     updatePreview(input) {
-      input = input || dom21(".g-particles-header input.font-preview");
+      input = input || dom20(".g-particles-header input.font-preview");
       clearTimeout(input.refreshTimer);
-      let value = input.value(), list2 = dom21(".g-fonts-list");
+      let value = input.value(), list2 = dom20(".g-fonts-list");
       value = String(value || "").trim() || this.previewSentence[this.filters.script];
       if (input.previousValue == value) {
         return true;
@@ -15855,7 +15674,7 @@
     }
   };
   ready14(function() {
-    let body = dom21("body");
+    let body = dom20("body");
     body.delegate("click", "[data-genesis-fontpicker]", function(event, element) {
       if (event && event.preventDefault) {
         event.preventDefault();
@@ -15883,14 +15702,14 @@
   var menu_default2 = {};
 
   // platforms/common/application/particles/icons/index.js
-  var dom22 = dom_default;
-  var modal18 = ui_default.modal;
+  var dom21 = dom_default;
+  var modal19 = ui_default.modal;
   var popovers = popover_default;
   var getAjaxSuffix15 = get_ajax_suffix_default;
   var parseAjaxURI15 = get_ajax_url_default.parse;
   var getAjaxURL18 = get_ajax_url_default.global;
   var translate14 = translate_default;
-  var escapeHTML7 = function(value) {
+  var escapeHTML8 = function(value) {
     return String(value).replace(/[&<>"']/g, function(character) {
       return {
         "&": "&amp;",
@@ -15905,9 +15724,9 @@
     let parent = input.parentElement;
     return parent ? parent.querySelector("[data-genesis-iconpicker]") : null;
   };
-  dom22.ready(function() {
+  dom21.ready(function() {
     let body = document.body;
-    dom22.delegate(body, "keyup", '.g-icons input[type="text"]', function(event, input) {
+    dom21.delegate(body, "keyup", '.g-icons input[type="text"]', function(event, input) {
       let preview = findPreview(input), icon = preview && preview.querySelector("i");
       if (!icon) {
         return;
@@ -15917,13 +15736,13 @@
         icon.className = "far fa-hand-point-up picker";
       }
     });
-    dom22.delegate(body, "click", "[data-genesis-iconpicker]", function(event, realPreview) {
+    dom21.delegate(body, "click", "[data-genesis-iconpicker]", function(event, realPreview) {
       event.preventDefault();
       let fieldSelector = realPreview.getAttribute("data-genesis-iconpicker"), field = fieldSelector ? document.querySelector(fieldSelector) : null, value = String(field ? field.value : "").trim().replace(/\s{2,}/g, " ").split(" ").filter(Boolean);
       if (!field) {
         return;
       }
-      modal18.open({
+      modal19.open({
         content: translate14("GENESIS_PLATFORM_JS_LOADING"),
         className: "genesis-dialog-theme-default genesis-modal-icons",
         remote: parseAjaxURI15(getAjaxURL18("icons") + getAjaxSuffix15()),
@@ -15933,7 +15752,7 @@
           });
         },
         remoteLoaded: function(response, content) {
-          let container = modal18.element(content.elements.content), icons = container.querySelectorAll("[data-g-icon]");
+          let container = modal19.element(content.elements.content), icons = container.querySelectorAll("[data-g-icon]");
           if (!icons.length || !response.body.success) {
             container.innerHTML = response.body.html || response.body;
             return false;
@@ -15950,7 +15769,7 @@
             });
             let preview = container.querySelector(".g-icon-preview");
             if (preview) {
-              preview.innerHTML = '<i class="' + escapeHTML7(data.join(" ")) + '" aria-hidden="true"></i> <span>' + escapeHTML7(data[0] || "") + "</span>";
+              preview.innerHTML = '<i class="' + escapeHTML8(data.join(" ")) + '" aria-hidden="true"></i> <span>' + escapeHTML8(data[0] || "") + "</span>";
             }
             if (selectButton) {
               selectButton.disabled = !active;
@@ -15975,7 +15794,7 @@
           if (selectButton) {
             selectButton.disabled = !container.querySelector("[data-g-icon].active");
           }
-          dom22.delegate(container, "click", "[data-g-icon]", function(iconEvent, icon) {
+          dom21.delegate(container, "click", "[data-g-icon]", function(iconEvent, icon) {
             iconEvent.preventDefault();
             let active = container.querySelector("[data-g-icon].active");
             if (active) {
@@ -15984,7 +15803,7 @@
             icon.classList.add("active");
             updatePreview();
           });
-          dom22.delegate(container, "click", "[data-g-select]", function(selectEvent) {
+          dom21.delegate(container, "click", "[data-g-select]", function(selectEvent) {
             selectEvent.preventDefault();
             if (!container.querySelector("[data-g-icon].active")) {
               return;
@@ -15996,23 +15815,23 @@
               previewIcon.className = outputClass;
             }
             field.dispatchEvent(new Event("input", { bubbles: true }));
-            modal18.close();
+            modal19.close();
           });
-          dom22.delegate(container, "change", '[data-g-icon-modifiers] input[type="checkbox"], [data-g-icon-modifiers] select', updatePreview);
-          dom22.delegate(container, "change", "[data-g-icon-library], [data-g-icon-style]", applyFilters);
-          dom22.delegate(container, "keyup", '.particle-search-wrapper input[type="text"]', function(searchEvent, input) {
+          dom21.delegate(container, "change", '[data-g-icon-modifiers] input[type="checkbox"], [data-g-icon-modifiers] select', updatePreview);
+          dom21.delegate(container, "change", "[data-g-icon-library], [data-g-icon-style]", applyFilters);
+          dom21.delegate(container, "keyup", '.particle-search-wrapper input[type="text"]', function(searchEvent, input) {
             applyFilters();
           });
-          dom22.delegate(container, "mouseover", "[data-g-icon]", function(popoverEvent, icon) {
+          dom21.delegate(container, "mouseover", "[data-g-icon]", function(popoverEvent, icon) {
             if (icon.hasAttribute("data-g-icon-popover")) {
               return;
             }
             icon.setAttribute("data-g-icon-popover", "");
             let iconName = icon.getAttribute("data-g-icon"), html = "";
             for (let size3 = 5; size3 > 0; size3--) {
-              html += '<i class="' + escapeHTML7(iconName) + " g-icon-preview-" + size3 + 'x" aria-hidden="true"></i> ';
+              html += '<i class="' + escapeHTML8(iconName) + " g-icon-preview-" + size3 + 'x" aria-hidden="true"></i> ';
             }
-            html += "<h3>" + escapeHTML7(iconName) + "</h3>";
+            html += "<h3>" + escapeHTML8(iconName) + "</h3>";
             let popover = popovers.create(icon, {
               content: html,
               placement: "auto",
@@ -16066,9 +15885,9 @@
   var icons_default = {};
 
   // platforms/common/application/particles/filepicker/index.js
-  var dom23 = dom_default;
+  var dom22 = dom_default;
   var request13 = request_default;
-  var modal19 = ui_default.modal;
+  var modal20 = ui_default.modal;
   var popovers2 = popover_default;
   var Progresser2 = progresser_default;
   var indicator9 = indicator_default;
@@ -16381,7 +16200,7 @@
         let field = this.getField();
         this.data.value = field ? field.value : "";
       }
-      modal19.open({
+      modal20.open({
         method: "post",
         data: this.data,
         content: translate15("GENESIS_PLATFORM_JS_LOADING"),
@@ -16408,7 +16227,7 @@
       return '<li data-file><div class="g-thumb" data-upload-thumbnail><div></div></div><span class="g-file-name"></span><span class="g-file-size"></span><span class="g-file-mtime"></span><span class="g-file-progress" data-file-uploadprogress><span class="g-file-progress-text"></span></span></li>';
     }
     loaded(response, modalInstance) {
-      let content = modal19.element(modalInstance.elements.content), files = content && content.querySelector(".g-files"), fieldData = clone3(this.data), colors = this.colors, self2 = this;
+      let content = modal20.element(modalInstance.elements.content), files = content && content.querySelector(".g-files"), fieldData = clone3(this.data), colors = this.colors, self2 = this;
       if (!content) {
         return false;
       }
@@ -16417,7 +16236,7 @@
         let previews = files.querySelector("ul:not(.g-list-labels)");
         this.uploader = new NativeUploader(this, files, previews);
       }
-      dom23.delegate(content, "click", ".g-bookmark-title", function(event, element) {
+      dom22.delegate(content, "click", ".g-bookmark-title", function(event, element) {
         event.preventDefault();
         let sibling = element.nextElementSibling, parent = element.closest(".g-bookmark");
         if (!sibling || !sibling.matches(".g-folders")) {
@@ -16428,7 +16247,7 @@
           parent.classList.toggle("collapsed", sibling.hidden);
         }
       });
-      dom23.delegate(content, "click", "[data-folder]", (function(event, element) {
+      dom22.delegate(content, "click", "[data-folder]", (function(event, element) {
         event.preventDefault();
         let data = JSON.parse(element.getAttribute("data-folder")), selected = files && files.querySelector("[data-file].selected");
         fieldData.root = data.pathname;
@@ -16440,7 +16259,7 @@
           this.addActiveState(element);
           let result = folderResponse && folderResponse.body;
           if (!result || !result.success) {
-            modal19.open({
+            modal20.open({
               content: result ? result.html || result.message || result : error ? error.message : "Request failed."
             });
             return;
@@ -16469,7 +16288,7 @@
           }
         }).bind(this));
       }).bind(this));
-      dom23.delegate(content, "click", "[data-g-file-preview]", function(event, element) {
+      dom22.delegate(content, "click", "[data-g-file-preview]", function(event, element) {
         event.preventDefault();
         event.stopPropagation();
         let parent = element.closest("[data-file]"), data = parent && JSON.parse(parent.getAttribute("data-file"));
@@ -16478,13 +16297,13 @@
         }
         let thumb = parent.querySelector(".g-thumb > div"), background = thumb && thumb.style.backgroundImage;
         if (background) {
-          modal19.open({
+          modal20.open({
             className: "genesis-dialog-theme-default genesis-modal-filepreview center",
             content: '<img src="' + background.slice(4, -1).replace(/"/g, "") + '" />'
           });
         }
       });
-      dom23.delegate(content, "click", "[data-g-file-delete]", function(event, element) {
+      dom22.delegate(content, "click", "[data-g-file-delete]", function(event, element) {
         event.preventDefault();
         let parent = element.closest("[data-file]"), data = parent && JSON.parse(parent.getAttribute("data-file"));
         if (!parent || !data || !data.isInCustom) {
@@ -16494,7 +16313,7 @@
         request13("delete", deleteURI, function(error, deleteResponse) {
           let result = deleteResponse && deleteResponse.body;
           if (!result || !result.success) {
-            modal19.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
+            modal20.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
             return;
           }
           parent.classList.add("g-file-deleted");
@@ -16504,7 +16323,7 @@
           }, 210);
         });
       });
-      dom23.delegate(content, "click", "[data-file]", function(event, element) {
+      dom22.delegate(content, "click", "[data-file]", function(event, element) {
         event.preventDefault();
         let remove = event.target.closest("[data-g-file-delete]"), preview = event.target.closest("[data-g-file-preview]");
         if (element.classList.contains("g-file-error") || element.classList.contains("g-file-uploading") || remove || preview) {
@@ -16515,7 +16334,7 @@
         });
         element.classList.add("selected");
       });
-      dom23.delegate(content, "click", "[data-select]", (function(event) {
+      dom22.delegate(content, "click", "[data-select]", (function(event) {
         event.preventDefault();
         let selected = files && files.querySelector("[data-file].selected"), field = this.getField();
         if (field) {
@@ -16523,9 +16342,9 @@
           field.dispatchEvent(new Event("input", { bubbles: true }));
           field.dispatchEvent(new Event("change", { bubbles: true }));
         }
-        modal19.close();
+        modal20.close();
       }).bind(this));
-      dom23.delegate(content, "click", "[data-files-mode]", function(event, element) {
+      dom22.delegate(content, "click", "[data-files-mode]", function(event, element) {
         event.preventDefault();
         if (element.classList.contains("active")) {
           return;
@@ -16601,8 +16420,8 @@
       }
     }
   };
-  dom23.ready(function() {
-    dom23.delegate(document.body, "click", "[data-genesis-filepicker]", function(event, element) {
+  dom22.ready(function() {
+    dom22.delegate(document.body, "click", "[data-genesis-filepicker]", function(event, element) {
       event.preventDefault();
       if (!element.GenesisFilePicker) {
         element.GenesisFilePicker = new FilePicker(element);
@@ -16765,9 +16584,9 @@
   var reorderable_list_default = ReorderableList;
 
   // platforms/common/application/particles/collections/index.js
-  var dom24 = dom_default;
+  var dom23 = dom_default;
   var Submit5 = submit;
-  var modal20 = ui_default.modal;
+  var modal21 = ui_default.modal;
   var toastr7 = ui_default.toastr;
   var indicator10 = indicator_default;
   var request14 = request_default;
@@ -16784,7 +16603,7 @@
     let param = element.closest(".settings-param");
     return param && param.querySelector("[data-collection-data]");
   };
-  dom24.ready(function() {
+  dom23.ready(function() {
     let body = document.body;
     let addNewByExit = function(event) {
       if (!this.CollectionNew) {
@@ -16828,10 +16647,10 @@
       });
     };
     createSortables();
-    dom24.delegate(body, "mouseover", ".collection-list ul", function(event, list2) {
+    dom23.delegate(body, "mouseover", ".collection-list ul", function(event, list2) {
       createSortables(list2);
     });
-    dom24.delegate(body, "click", "[data-collection-addnew]", function(event, element) {
+    dom23.delegate(body, "click", "[data-collection-addnew]", function(event, element) {
       event.preventDefault();
       let param = element.closest(".settings-param"), list2 = param && param.querySelector("ul"), template = param && param.querySelector("[data-collection-template]"), dataField = param && param.querySelector("[data-collection-data]");
       if (!list2 || !template || !dataField) {
@@ -16861,7 +16680,7 @@
       }
       dataField.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    dom24.delegate(body, "blur", "[data-collection-item] [data-title-editable]", function(event, editable) {
+    dom23.delegate(body, "blur", "[data-collection-item] [data-title-editable]", function(event, editable) {
       let item = editable.closest("[data-collection-item]"), list2 = item && item.parentElement, dataField = fieldFor(editable);
       if (!item || !list2 || !dataField) {
         return;
@@ -16878,7 +16697,7 @@
       dataField.value = JSON.stringify(data);
       dataField.dispatchEvent(new Event("change", { bubbles: true }));
     }, true);
-    dom24.delegate(body, "click", "[data-collection-remove]", function(event, element) {
+    dom23.delegate(body, "click", "[data-collection-remove]", function(event, element) {
       event.preventDefault();
       let item = element.closest("[data-collection-item]"), list2 = item && item.parentElement, dataField = fieldFor(element);
       if (!item || !list2 || !dataField) {
@@ -16893,7 +16712,7 @@
       }
       dataField.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    dom24.delegate(body, "click", "[data-collection-duplicate]", function(event, element) {
+    dom23.delegate(body, "click", "[data-collection-duplicate]", function(event, element) {
       event.preventDefault();
       let item = element.closest("[data-collection-item]"), list2 = item && item.parentElement, param = element.closest(".settings-param"), dataField = fieldFor(element);
       if (!item || !list2 || !param || !dataField) {
@@ -16915,13 +16734,13 @@
       }
       dataField.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    dom24.delegate(body, "click", "[data-collection-item] a", function(event, link) {
+    dom23.delegate(body, "click", "[data-collection-item] a", function(event, link) {
       if (link.querySelector("[contenteditable]")) {
         event.preventDefault();
         event.stopPropagation();
       }
     });
-    dom24.delegate(body, "click", "[data-collection-item] .config-cog, [data-collection-editall]", function(event, element) {
+    dom23.delegate(body, "click", "[data-collection-item] .config-cog, [data-collection-editall]", function(event, element) {
       event.preventDefault();
       let editable = element.querySelector("[data-title-editable]");
       if (editable && editable.hasAttribute("contenteditable")) {
@@ -16933,7 +16752,7 @@
         return;
       }
       let items = directItems3(list2), data = dataField.value || "[]", itemIndex = item ? items.indexOf(item) : -1, dataPost = { data: isEditAll ? data : JSON.stringify(JSON.parse(data)[itemIndex]) };
-      modal20.open({
+      modal21.open({
         content: translate16("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
         className: "genesis-dialog-theme-default genesis-modal-collection genesis-modal-collection-" + (isEditAll ? "editall" : "single"),
@@ -16942,11 +16761,11 @@
         remote: parseAjaxURI17(element.getAttribute("href") + getAjaxSuffix17()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal20.enableCloseByOverlay();
+            modal21.enableCloseByOverlay();
             return;
           }
-          let container = modal20.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]'), dataValue = JSON.parse(data);
-          if (modal20.getAll().length > 1) {
+          let container = modal21.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]'), dataValue = JSON.parse(data);
+          if (modal21.getAll().length > 1) {
             container.querySelectorAll("[data-apply-and-save]").forEach(function(button) {
               button.remove();
             });
@@ -16971,7 +16790,7 @@
               request14(form.method, parseAjaxURI17(form.action + getAjaxSuffix17()), post.valid.join("&") || {}, function(error, resultResponse) {
                 let result = resultResponse && resultResponse.body;
                 if (!result || !result.success) {
-                  modal20.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
+                  modal21.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
                 } else {
                   if (itemIndex !== -1) {
                     dataValue[itemIndex] = result.data;
@@ -16993,7 +16812,7 @@
                       save.click();
                     }
                   }
-                  modal20.close();
+                  modal21.close();
                   toastr7.success(translate16("GENESIS_PLATFORM_JS_GENERIC_SETTINGS_APPLIED", "Collection"), translate16("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
                 }
                 indicator10.hide(target);
@@ -17151,7 +16970,7 @@
 
   // platforms/common/application/particles/instancepicker/index.js
   var Submit6 = submit;
-  var modal21 = ui_default.modal;
+  var modal22 = ui_default.modal;
   var request15 = request_default;
   var { ready: ready17, delegate: delegate13 } = dom_default;
   var parseAjaxURI18 = get_ajax_url_default.parse;
@@ -17215,7 +17034,7 @@
       }
       if (data.modal_close) return;
       const remoteURL = parseAjaxURI18(getAjaxURL20(uri) + getAjaxSuffix18());
-      modal21.open({
+      modal22.open({
         content: translate18("GENESIS_PLATFORM_JS_LOADING"),
         method: !value || data.type === "module" ? "get" : "post",
         data: !value || data.type === "module" ? {} : value,
@@ -17223,7 +17042,7 @@
         remote: remoteURL,
         remoteLoaded: (response, modalInstance) => {
           if (!response.body.success) {
-            modal21.enableCloseByOverlay();
+            modal22.enableCloseByOverlay();
             return;
           }
           const content = modalInstance.elements.content[0];
@@ -17267,7 +17086,7 @@
               post.valid.join("&") || {},
               (error, saveResponse) => {
                 if (!saveResponse.body.success) {
-                  modal21.open({
+                  modal22.open({
                     content: saveResponse.body.html || saveResponse.body.message || saveResponse.body,
                     afterOpen: (container) => {
                       if (!saveResponse.body.html && !saveResponse.body.message) container.style({ width: "90%" });
@@ -17279,7 +17098,7 @@
                   field.dispatchEvent(new Event("change", { bubbles: true }));
                   if (title) title.textContent = saveResponse.body.item.title;
                 }
-                modal21.close();
+                modal22.close();
                 hideIndicator2(submit3);
                 WordpressWidgetsCustomizer2(field);
               }
@@ -17304,9 +17123,9 @@
   };
 
   // platforms/common/application/pagesettings/index.js
-  var dom25 = dom_default;
+  var dom24 = dom_default;
   var Submit7 = submit;
-  var modal22 = ui_default.modal;
+  var modal23 = ui_default.modal;
   var toastr8 = ui_default.toastr;
   var indicator11 = indicator_default;
   var request16 = request_default;
@@ -17371,7 +17190,7 @@
     }
   };
   var attachRemove = function() {
-    dom25.delegate(document.body, "click", ".atoms-list [data-atom-remove]", function(event, trigger) {
+    dom24.delegate(document.body, "click", ".atoms-list [data-atom-remove]", function(event, trigger) {
       event.preventDefault();
       event.stopPropagation();
       let item = trigger.closest("[data-atom-picked]"), field = document.querySelector(AtomsField);
@@ -17384,22 +17203,22 @@
     });
   };
   var attachSettings = function() {
-    dom25.delegate(document.body, "click", ".atoms-list [data-atom-picked] .config-cog", function(event, trigger) {
+    dom24.delegate(document.body, "click", ".atoms-list [data-atom-picked] .config-cog", function(event, trigger) {
       event.preventDefault();
       let item = trigger.closest("[data-atom-picked]"), list2 = item && item.parentElement, dataField = document.querySelector(AtomsField);
       if (!item || !list2 || !dataField) {
         return;
       }
       let itemData = item.getAttribute("data-atom-picked"), dataValue = JSON.parse(dataField.value || "[]");
-      modal22.open({
+      modal23.open({
         content: translate19("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
         data: { data: itemData },
         overlayClickToClose: false,
         remote: parseAjaxURI19(trigger.getAttribute("href") + getAjaxSuffix19()),
         remoteLoaded: function(response, content) {
-          let container = modal22.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]');
-          if (modal22.getAll().length > 1) {
+          let container = modal23.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]');
+          if (modal23.getAll().length > 1) {
             container.querySelectorAll("[data-apply-and-save]").forEach(function(button) {
               button.remove();
             });
@@ -17424,10 +17243,10 @@
               request16(form.method, parseAjaxURI19(form.action + getAjaxSuffix19()), post.valid.join("&") || {}, function(error, resultResponse) {
                 let result = resultResponse && resultResponse.body;
                 if (!result || !result.success) {
-                  modal22.open({
+                  modal23.open({
                     content: result ? result.html || result.message || result : error ? error.message : "Request failed.",
                     afterOpen: function(modalContainer) {
-                      modalContainer = modal22.element(modalContainer);
+                      modalContainer = modal23.element(modalContainer);
                       if (result && !result.html && !result.message && modalContainer) {
                         modalContainer.style.width = "90%";
                       }
@@ -17461,7 +17280,7 @@
                       save.click();
                     }
                   }
-                  modal22.close();
+                  modal23.close();
                   toastr8.success(translate19("GENESIS_PLATFORM_JS_GENERIC_SETTINGS_APPLIED", "Atom"), translate19("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
                 }
                 indicator11.hide(target);
@@ -17477,9 +17296,9 @@
       Atoms2.createSortables(atoms);
     }
   };
-  dom25.ready(function() {
+  dom24.ready(function() {
     let atoms = document.querySelector("#atoms");
-    dom25.delegate(document.body, "mouseover", "#atoms", function(event, element) {
+    dom24.delegate(document.body, "mouseover", "#atoms", function(event, element) {
       attachSortableAtoms(element);
     });
     attachSortableAtoms(atoms);
@@ -17731,17 +17550,17 @@
   var tooltips_default = instance;
 
   // platforms/common/application/main.js
-  var dom26 = dom_collection_default;
-  var zen9 = createElement;
+  var dom25 = dom_collection_default;
+  var zen8 = createElement;
   var ready18 = dom_default.ready;
   var request17 = request_default;
   var ui = ui_default;
-  var modal23 = ui.modal;
+  var modal24 = ui.modal;
   var toastr9 = ui.toastr;
   var parseAjaxURI20 = get_ajax_url_default.parse;
   var getAjaxURL21 = get_ajax_url_default.global;
   var getAjaxSuffix20 = get_ajax_suffix_default;
-  var flags9 = flags_state_default;
+  var flags8 = flags_state_default;
   var validateField2 = field_validation_default;
   var lm = lm_default;
   var mm2 = menu_default;
@@ -17838,12 +17657,12 @@
     }
   };
   window.onbeforeunload = function() {
-    if (flags9.get("pending")) {
+    if (flags8.get("pending")) {
       return translate20("GENESIS_PLATFORM_JS_NO_SAVE_DETECTED");
     }
   };
   ready18(function() {
-    let body = dom26("body"), sentence = translate20("GENESIS_PLATFORM_JS_SAVE_SUCCESS");
+    let body = dom25("body"), sentence = translate20("GENESIS_PLATFORM_JS_SAVE_SUCCESS");
     body.delegate("click", "[data-g-close]", function(event, element) {
       if (event && event.preventDefault) {
         event.preventDefault();
@@ -17869,7 +17688,7 @@
         let content = element.find("[data-popover-content]") || element.siblings("[data-popover-content]"), popover = element.getPopover({
           style: element.data("g-popover-style") || "generic",
           width: element.data("g-popover-width") || 220,
-          content: zen9("ul").html(content.html())[0].outerHTML,
+          content: zen8("ul").html(content.html())[0].outerHTML,
           allowElementsClick: element.data("g-popover-elementsclick") || ".toggle"
         });
         let expander = element[0].querySelector(":scope > [aria-haspopup]") || element[0];
@@ -17910,18 +17729,18 @@
       if (event && event.preventDefault) {
         event.preventDefault();
       }
-      let saves = dom26(".button-save");
+      let saves = dom25(".button-save");
       if (saves.disabled()) {
         return false;
       }
       saves.disabled(true);
       saves.hideIndicator();
       saves.showIndicator();
-      let data = {}, invalid = [], type = element.data("save"), extras = "", page = dom26("[data-lm-root]") ? "layout" : dom26("[data-mm-id]") ? "menu" : dom26("[data-genesis-position]") ? "positions" : "other", saveURL = parseAjaxURI20(trim5(window.location.href, "#") + getAjaxSuffix20());
+      let data = {}, invalid = [], type = element.data("save"), extras = "", page = dom25("[data-lm-root]") ? "layout" : dom25("[data-mm-id]") ? "menu" : dom25("[data-genesis-position]") ? "positions" : "other", saveURL = parseAjaxURI20(trim5(window.location.href, "#") + getAjaxSuffix20());
       switch (page) {
         case "layout":
-          let preset = dom26("[data-lm-preset]");
-          lm.layoutmanager.singles("cleanup", lm.builder, false);
+          let preset = dom25("[data-lm-preset]");
+          lm.layoutmanager.removeEmptyRows(false);
           lm.savestate.setSession(lm.builder.serialize(null, true));
           data.preset = preset && preset.data("lm-preset") ? preset.data("lm-preset") : "default";
           let layout = JSON.stringify(lm.builder.serialize());
@@ -17934,7 +17753,7 @@
             toastr9.error("The Menu Editor is not ready. Please reload the page and try again.", "Unable to save menu");
             return;
           }
-          data.menutype = dom26("select.menu-select-wrap").value();
+          data.menutype = dom25("select.menu-select-wrap").value();
           data.settings = JSON.stringify(mm2.menumanager.settings);
           data.ordering = JSON.stringify(mm2.menumanager.ordering);
           let items = JSON.stringify(mm2.menumanager.items);
@@ -17951,10 +17770,10 @@
         default:
           let form = element.parent("form");
           if (form && element.attribute("type") == "submit") {
-            dom26(form[0].elements).forEach(function(input) {
-              input = dom26(input);
+            dom25(form[0].elements).forEach(function(input) {
+              input = dom25(input);
               let name = input.attribute("name"), type2 = input.attribute("type"), value = input.value(), parent = input.parent(".settings-param, .card-overrideable"), override = parent ? parent.find('> input[type="checkbox"]') : null;
-              override = override || dom26(input.data("override-target"));
+              override = override || dom25(input.data("override-target"));
               if (!name || input.disabled() || override && !override.checked() || type2 == "radio" && !input.checked()) {
                 return;
               }
@@ -17973,7 +17792,7 @@
         return;
       }
       if (page == "other") {
-        let titles = dom26(".settings-param-title, .card.settings-block > h4");
+        let titles = dom25(".settings-param-title, .card.settings-block > h4");
         if (titles) {
           titles.hideIndicator();
         }
@@ -17981,18 +17800,18 @@
       body[0].dispatchEvent(new CustomEvent("updateOriginalFields"));
       request17("post", saveURL, data, function(error, response) {
         if (!response.body.success) {
-          modal23.open({
+          modal24.open({
             content: response.body.html || response.body.message || response.body,
             afterOpen: function(container) {
-              container = modal23.element(container);
+              container = modal24.element(container);
               if (container && !response.body.html && !response.body.message) {
                 container.style.width = "90%";
               }
             }
           });
         } else {
-          modal23.close();
-          if (dom26("#styles")) {
+          modal24.close();
+          if (dom25("#styles")) {
             extras = "<br />" + (response.body.warning ? "<hr />" + response.body.title + "<br />" + response.body.html : translate20("GENESIS_PLATFORM_JS_CSS_COMPILED"));
           }
           toastr9[response.body.warning ? "warning" : "success"](interpolate(sentence, {
@@ -18009,8 +17828,8 @@
         if (page == "layout") {
           lm.layoutmanager.updatePendingChanges();
         }
-        flags9.set("pending", false);
-        flags9.emit("update:pending");
+        flags8.set("pending", false);
+        flags8.emit("update:pending");
       });
     });
     body.delegate("keydown", "[data-title-edit]", function(event, element) {
@@ -18021,7 +17840,7 @@
       }
     });
     body.delegate("click", "[data-title-edit]", function(event, element) {
-      element = dom26(element);
+      element = dom25(element);
       if (element.hasClass("disabled")) {
         return false;
       }
@@ -18047,7 +17866,7 @@
       }));
     });
     body.delegate("keydown", "[data-title-editable]", function(event, element) {
-      element = dom26(element);
+      element = dom25(element);
       switch (event.keyCode) {
         case 13:
         // return
@@ -18073,7 +17892,7 @@
       }
     });
     body.delegate("blur", "[data-title-editable]", function(event, element) {
-      element = dom26(element);
+      element = dom25(element);
       element[0].scrollLeft = 0;
       element.attribute("contenteditable", null);
       element.data("title-editable", trim5(element.text()));
@@ -18093,21 +17912,21 @@
       if (event && event.preventDefault) {
         event.preventDefault();
       }
-      let href = element.attribute("href") || element.data("ajax-action"), method = element.data("ajax-action-method") || "post", indicator12 = dom26(element.data("ajax-action-indicator")) || element;
+      let href = element.attribute("href") || element.data("ajax-action"), method = element.data("ajax-action-method") || "post", indicator12 = dom25(element.data("ajax-action-indicator")) || element;
       if (!href) {
         return false;
       }
-      let extras = dom26("[data-g-extras]");
+      let extras = dom25("[data-g-extras]");
       if (extras && extras[0].PopoverDefined) {
         extras.getPopover().hide();
       }
       indicator12.showIndicator();
       request17(method, parseAjaxURI20(href + getAjaxSuffix20()), function(error, response) {
         if (!response.body.success) {
-          modal23.open({
+          modal24.open({
             content: response.body.html || response.body.message || response.body,
             afterOpen: function(container) {
-              container = modal23.element(container);
+              container = modal24.element(container);
               if (container && !response.body.html && !response.body.message) {
                 container.style.width = "90%";
               }
@@ -18128,10 +17947,10 @@
     assingments: assignments_default,
     ui: ui_default,
     styles: styles_default,
-    dom: dom26,
+    dom: dom25,
     domready: ready18,
     particles: particles_default,
-    zen: zen9,
+    zen: zen8,
     atoms: pagesettings_default,
     tips: tooltips_default
   };

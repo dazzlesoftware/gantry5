@@ -66,8 +66,17 @@ $lm-accent-strong: #1D5F87;
     .lm-shortcuts {
         position: relative;
         display: inline-block;
+        // Host admin themes (Joomla's Atum) frame <details>: the summary is a toolbar button.
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
 
         > summary {
+            display: inline-block;
+            margin: 0;
             list-style: none;
             cursor: pointer;
 
@@ -141,7 +150,6 @@ $lm-accent-strong: #1D5F87;
 
         > * { grid-column: 2; }
         > .lm-reorder-panel { grid-column: 1; grid-row: 1 / span 10; }
-        > .lm-move-bar { grid-column: 1 / -1; }
 
         @media (max-width: 1100px) {
             grid-template-columns: minmax(0, 1fr);
@@ -559,27 +567,27 @@ $lm-accent-strong: #1D5F87;
         outline-style: dashed;
     }
 
-    .lm-blocks.lm-dragdrop-off [data-lm-blocktype] {
-        cursor: default;
-    }
-
     // ------------------------------------------------------------------ click-to-move
 
+    // Fixed to the bottom of the window: entering move mode does not shift the layout.
     .lm-move-bar {
-        position: sticky;
-        top: 0;
-        z-index: 20;
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        z-index: 1000;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 8px 12px;
-        margin-bottom: 12px;
+        width: max-content;
+        max-width: min(760px, calc(100vw - 32px));
         padding: 10px 12px;
         border: 2px solid $lm-accent;
         border-radius: 6px;
         background: var(--g-admin-surface);
-        box-shadow: 0 6px 18px var(--g-admin-shadow-soft, rgba(0, 0, 0, 0.12));
+        box-shadow: 0 6px 18px var(--g-admin-shadow-soft, rgba(0, 0, 0, 0.18));
         color: var(--g-admin-text);
+        transform: translateX(-50%);
 
         .lm-move-bar-text { flex: 1 1 auto; }
         .lm-move-bar-hint { color: var(--g-admin-text-muted); font-size: 0.85rem; }
@@ -599,92 +607,97 @@ $lm-accent-strong: #1D5F87;
         }
     }
 
-    .lm-blocks .lm-drop-slot {
-        position: relative;
+    // Insertion indicators: an overlay over the layout (lm/move-mode.js positions them), so
+    // rows and columns keep their size and place while a destination is chosen.
+    .lm-blocks { position: relative; }
+
+    .lm-move-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        pointer-events: none;
+    }
+
+    .lm-drop-slot {
+        position: absolute;
         display: flex;
         box-sizing: border-box;
         align-items: center;
         justify-content: center;
-        gap: 6px;
         margin: 0;
         padding: 0;
-        border: 2px dashed $lm-accent;
-        border-radius: 4px;
-        background: var(--g-admin-surface);
+        border: 0;
+        background: transparent;
         color: $lm-accent-strong;
-        font-size: 0.8rem;
-        font-weight: 600;
         cursor: pointer;
-        transition: background-color 0.12s, color 0.12s;
+        pointer-events: auto;
 
-        &:hover, &:focus-visible {
-            z-index: 30;
-            border-style: solid;
+        // The thin line (before / after) or the outline (inside).
+        .lm-drop-slot-line {
+            position: absolute;
+            border-radius: 2px;
             background: $lm-accent;
-            color: #fff;
-            outline: 3px solid var(--g-admin-text);
-            outline-offset: 1px;
+            opacity: 0.55;
+            transition: opacity 0.12s;
         }
 
-        .lm-drop-slot-label {
-            overflow: hidden;
-            max-width: 100%;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+        // The touch target: a small round button on the line.
+        .lm-drop-slot-icon {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            width: 22px;
+            height: 22px;
+            flex: 0 0 22px;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid $lm-accent;
+            border-radius: 50%;
+            background: var(--g-admin-surface);
+            font-size: 11px;
         }
-    }
-
-    // Between columns: a vertical strip in the row.
-    .lm-blocks .row > .lm-drop-slot-column {
-        width: 30px;
-        min-width: 30px;
-        max-width: 30px;
-        flex: 0 0 30px;
-        min-height: 56px;
-        margin: 8px 2px;
-        padding: 0;
-        align-self: stretch;
 
         .lm-drop-slot-label {
             position: absolute;
-            bottom: calc(100% + 4px);
+            bottom: calc(50% + 16px);
             left: 50%;
+            z-index: 2;
             display: none;
-            max-width: 260px;
+            max-width: 280px;
             padding: 4px 8px;
+            overflow: hidden;
             border-radius: 4px;
             background: $lm-accent-strong;
             color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-overflow: ellipsis;
+            white-space: nowrap;
             transform: translateX(-50%);
             pointer-events: none;
         }
 
-        &:hover .lm-drop-slot-label, &:focus-visible .lm-drop-slot-label { display: block; }
+        &:hover, &:focus-visible {
+            z-index: 2;
+            outline: none;
+
+            .lm-drop-slot-line { opacity: 1; }
+            .lm-drop-slot-icon { background: $lm-accent; color: #fff; box-shadow: 0 0 0 3px var(--g-admin-text); }
+            .lm-drop-slot-label { display: block; }
+        }
     }
 
-    // Between rows, sections and stacked content: a horizontal strip.
-    .lm-blocks .lm-drop-slot-row {
-        width: 100%;
-        min-height: 30px;
-        margin: 6px 0;
-        flex: 0 0 100%;
-    }
+    .lm-drop-slot-vertical .lm-drop-slot-line { top: 0; bottom: 0; left: calc(50% - 1.5px); width: 3px; }
+    .lm-drop-slot-horizontal .lm-drop-slot-line { top: calc(50% - 1.5px); right: 0; left: 0; height: 3px; }
+    .lm-drop-slot-vertical .lm-drop-slot-icon .fa-arrow-right { transform: none; }
+    .lm-drop-slot-horizontal .lm-drop-slot-icon .fa-arrow-right { transform: rotate(90deg); }
 
-    // Inside an empty section, row or column: a box filling it.
-    .lm-blocks .lm-drop-slot-inside {
-        width: calc(100% - 8px);
-        min-height: 48px;
-        margin: 4px;
-        flex: 1 1 auto;
-        background: var(--g-admin-lm-empty-bg, var(--g-admin-surface));
-        border-style: dotted;
-        border-width: 3px;
-    }
-
-    .lm-blocks .row > .lm-drop-slot-inside {
-        flex: 1 1 100%;
-        width: 100%;
-        max-width: 100%;
+    // Inside an empty section, row or column: its outline, the button in the middle.
+    .lm-drop-slot-inside .lm-drop-slot-line {
+        inset: 2px;
+        border: 2px dashed $lm-accent;
+        border-radius: 4px;
+        background: transparent;
     }
 }
 
@@ -801,4 +814,21 @@ $lm-accent-strong: #1D5F87;
     border-radius: 4px;
 
     legend { padding: 0 4px; font-weight: 600; }
+}
+
+// Add Particle: the place dialog (add-content.js).
+.lm-add-place-dialog {
+    fieldset { border: 0; margin: 0 0 1rem; padding: 0; }
+
+    .lm-add-place {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.5rem 0.6rem;
+        border-radius: 4px;
+        cursor: pointer;
+
+        &:hover, &:focus-within { background: var(--g-admin-surface-subtle); }
+        input { margin: 0; }
+    }
 }

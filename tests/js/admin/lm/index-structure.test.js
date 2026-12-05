@@ -103,6 +103,7 @@ describe('lm/index: particle picker fallbacks', () => {
         expect(dialog.querySelectorAll('[data-lm-particle-index]:not([hidden])')).toHaveLength(5);
 
         click(spacer);
+        await flush();
         const added = node('b2').querySelector(':scope > [data-lm-blocktype="spacer"]');
         expect(added).not.toBeNull();
         expect(lm.builder.get(added.dataset.lmId).getTitle()).toBe('Spacer');

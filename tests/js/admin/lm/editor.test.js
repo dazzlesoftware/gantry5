@@ -29,7 +29,6 @@ const toolbar = () => {
     container.insertAdjacentHTML('beforebegin',
         '<div class="lm-toolbar">' +
             '<button type="button" data-lm-reorder aria-pressed="false">Reorder</button>' +
-            '<button type="button" data-lm-dragdrop aria-pressed="true">Drag</button>' +
             '<span data-lm-unsaved hidden>Unsaved</span>' +
         '</div>' +
         '<div class="lm-layout-workspace"><aside data-lm-reorder-panel hidden></aside></div>');
@@ -46,6 +45,8 @@ const select = (form, name, value) => {
     field.value = value;
     field.dispatchEvent(new Event('change', { bubbles: true }));
 };
+// The layout markup without the selection state (opening a menu selects its element).
+const markup = () => document.querySelector('[data-lm-root]').innerHTML.replace(/ lm-selected/g, '');
 const optionTexts = (form, name) => Array.from(form.querySelector('[data-lm-move-field="' + name + '"]').options, (option) => option.textContent);
 
 let lm;
@@ -218,6 +219,34 @@ describe('lm/editor: click-to-move', () => {
         expect(lm.history.index).toBe(0);
     });
 
+    it('nothing in the layout moves or resizes during move mode, and cancel restores the exact markup', () => {
+        const root = document.querySelector('[data-lm-root]');
+        const before = markup();
+        const shape = () => Array.from(root.querySelectorAll('[data-lm-id]'), (element) => [
+            element.getAttribute('data-lm-id'),
+            Array.from(element.classList).filter((klass) => /^col|^row$|^g-/.test(klass)).join(' '),
+            element.parentElement.getAttribute('data-lm-id'),
+            element.getAttribute('style')
+        ]);
+        const layout = shape();
+
+        runAction('logo-1', 'MOVE');
+        const layer = root.querySelector('[data-lm-move-layer]');
+        expect(layer).not.toBeNull();
+        // Every indicator lives in the overlay layer: nothing is inserted into the rows.
+        const slots = Array.from(root.querySelectorAll('[data-lm-drop-slot]'));
+        expect(slots.length).toBeGreaterThan(0);
+        expect(slots.every((slot) => layer.contains(slot))).toBe(true);
+        expect(slots.every((slot) => ['inside', 'before', 'after'].includes(slot.destination.position))).toBe(true);
+        expect(slots.every((slot) => slot.tagName === 'BUTTON' && slot.getAttribute('aria-label'))).toBe(true);
+        expect(shape()).toEqual(layout);
+        expect(lm.builder.get('b1').getColumnSpan('xs')).toBe(6);
+
+        click(document.querySelector('[data-lm-move-cancel]'));
+        expect(markup()).toBe(before);
+        expect(lm.history.index).toBe(0);
+    });
+
     it('a row is moved from its menu', () => {
         runAction('g2', 'MOVE');
         const slot = Array.from(document.querySelectorAll('[data-lm-drop-slot]'))
@@ -303,6 +332,10 @@ describe('lm/editor: reorder tree', () => {
         search.dispatchEvent(new Event('input', { bubbles: true }));
         expect(item('copyright-1')).not.toBeNull();
         expect(item('s1')).toBeNull();
+        // By particle type: the custom particle is titled "Text".
+        search.value = 'custom';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+        expect(item('custom-1')).not.toBeNull();
         search.value = 'nothing like this';
         search.dispatchEvent(new Event('input', { bubbles: true }));
         expect(document.querySelector('.lm-reorder-empty').hidden).toBe(false);
@@ -360,16 +393,25 @@ describe('lm/editor: shortcuts and toolbar', () => {
         expect(childIds('s1')).toEqual(['g2', 'g1']);
     });
 
-    it('drag and drop is off until turned on, and the toggle is remembered', () => {
-        const toggle = document.querySelector('[data-lm-dragdrop]');
-        expect(toggle.getAttribute('aria-pressed')).toBe('false');
-        expect(document.querySelector('[data-lm-root]').classList.contains('lm-dragdrop-off')).toBe(true);
-        click(toggle);
-        expect(toggle.getAttribute('aria-pressed')).toBe('true');
-        expect(document.querySelector('[data-lm-root]').classList.contains('lm-dragdrop-off')).toBe(false);
-        expect(localStorage.getItem('genesis:lm:dragdrop:v2')).toBe('1');
-        click(toggle);
-        expect(document.querySelector('[data-lm-root]').classList.contains('lm-dragdrop-off')).toBe(true);
+    it('has no drag and drop: pointer gestures on the layout change nothing', () => {
+        const root = document.querySelector('[data-lm-root]');
+        const before = root.innerHTML;
+        expect(root.querySelector('[draggable="true"], [data-lm-dropzone], [data-lm-nodrag]')).toBeNull();
+        expect(document.querySelector('[data-lm-dragdrop], [data-lm-eraseblock]')).toBeNull();
+        expect(lm.layoutmanager.dragdrop).toBeUndefined();
+
+        const particle = node('logo-1');
+        const at = (element, dx = 0) => { const box = element.getBoundingClientRect(); return { clientX: box.left + dx, clientY: box.top, bubbles: true, cancelable: true, button: 0 }; };
+        particle.dispatchEvent(new MouseEvent('mousedown', at(particle)));
+        document.dispatchEvent(new MouseEvent('mousemove', at(node('menu-1'), 40)));
+        document.dispatchEvent(new MouseEvent('mouseup', at(node('menu-1'), 40)));
+        particle.dispatchEvent(new Event('dragstart', { bubbles: true, cancelable: true }));
+        node('b2').dispatchEvent(new Event('drop', { bubbles: true, cancelable: true }));
+
+        expect(childIds('g1')).toEqual(['b1', 'b2']);
+        expect(root.querySelector('.original-placeholder, .placeholder, .lm-move-layer')).toBeNull();
+        expect(root.innerHTML.replace(/ lm-selected| aria-current="true"/g, '')).toBe(before.replace(/ lm-selected| aria-current="true"/g, ''));
+        expect(lm.history.index).toBe(0);
     });
 
     it('particle toolbars show only the possible moves along the particle axis', () => {
@@ -405,5 +447,138 @@ describe('lm/editor: menu entries', () => {
         click(actionsButton('logo-1'));
         expect(menuItem('REMOVE')).toBeNull();
         expect(menuItem('MOVE')).toBeNull();
+    });
+});
+
+describe('lm/editor: Add Particle without dragging', () => {
+    beforeEach(async () => {
+        lm = await load(twoRows());
+        lm.editor.configure = vi.fn();
+    });
+
+    const pick = async (title) => {
+        finishModalAnimations();
+        await flush();
+        click(Array.from(openDialog().querySelectorAll('[data-lm-particle-index]')).find((button) => button.textContent === title));
+        await flush();
+        finishModalAnimations();
+    };
+    const places = () => Array.from(openDialog().querySelectorAll('.lm-add-place span'), (label) => label.textContent.replace(/GENESIS_PLATFORM_JS_LM_/g, ''));
+
+    it('rows, columns and sections offer Add particle, with the places of each', () => {
+        const ops = lm.editor.operations;
+        expect(ops.addPlaces(node('g1')).map((place) => [place.target.getAttribute('data-lm-id'), place.position]))
+            .toEqual([['g1', 'start'], ['g1', 'end'], ['b1', 'inside'], ['b2', 'inside']]);
+        expect(ops.addPlaces(node('s2')).map((place) => place.position)).toEqual(['start', 'end']);
+        expect(ops.addPlaces(node('b3')).map((place) => place.position)).toEqual(['inside']);
+        click(actionsButton('g1'));
+        expect(menuItem('ADD_PARTICLE')).not.toBeNull();
+    });
+
+    it('adds a particle as a new column at the end of a row, in one undoable step', async () => {
+        const before = markup();
+        runAction('g1', 'ADD_PARTICLE');
+        await pick('Menu');
+        // Nothing changes until the place is confirmed.
+        expect(markup()).toBe(before);
+        expect(places()).toEqual(['ADD_PLACE_ROW_START', 'ADD_PLACE_ROW_END', 'ADD_PLACE_COLUMN', 'ADD_PLACE_COLUMN']);
+        const form = openDialog().querySelector('[data-lm-add-place-form]');
+        form.querySelector('input[value="1"]').checked = true;
+        submit(form);
+
+        const ids = childIds('g1');
+        expect(ids.slice(0, 2)).toEqual(['b1', 'b2']);
+        expect(ids).toHaveLength(3);
+        const added = lm.builder.get(childIds(ids[2])[0]);
+        expect(added.getSubType()).toBe('menu');
+        // Then its settings open.
+        await flush();
+        expect(lm.editor.configure).toHaveBeenCalledWith(node(added.getId()));
+        expect(ids.map((id) => lm.builder.get(id).getColumnSpan('xs')).reduce((sum, span) => sum + span, 0)).toBe(12);
+        expect(lm.history.index).toBe(1);
+        lm.history.undo();
+        expect(childIds('g1')).toEqual(['b1', 'b2']);
+    });
+
+    it('adds a particle in a new row at the top of a section', async () => {
+        runAction('s2', 'ADD_PARTICLE');
+        await pick('Logo');
+        expect(places()).toEqual(['ADD_PLACE_REGION_START', 'ADD_PLACE_REGION_END']);
+        submit(openDialog().querySelector('[data-lm-add-place-form]'));
+        const ids = childIds('s2');
+        expect(ids).toHaveLength(2);
+        expect(ids[1]).toBe('g3');
+        expect(node(ids[0]).querySelector('[data-lm-blocktype="particle"]')).not.toBeNull();
+    });
+
+    it('cancelling the place dialog changes nothing', async () => {
+        const before = markup();
+        runAction('g1', 'ADD_PARTICLE');
+        await pick('Logo');
+        click(openDialog().querySelector('[data-lm-add-place-cancel]'));
+        expect(markup()).toBe(before);
+        expect(lm.history.index).toBe(0);
+    });
+
+    it('a column with content gets the particle below it, without a place dialog', async () => {
+        lm.editor.addContent(node('b3'));
+        await pick('Menu');
+        expect(childIds('b3')).toHaveLength(2);
+        expect(childIds('b3')[0]).toBe('custom-1');
+        expect(childIds('g2')).toEqual(['b3']);
+    });
+});
+
+describe('lm/editor: column widths without dragging', () => {
+    beforeEach(async () => { lm = await load(twoRows()); });
+    const spans = (id) => childIds(id).map((column) => lm.builder.get(column).getColumnSpan('xs'));
+
+    it('Wider takes one twelfth from the next column; Narrower gives it back; undo restores', () => {
+        runAction('logo-1', 'COLUMN_WIDER');
+        expect(spans('g1')).toEqual([7, 5]);
+        expect(node('b1').classList.contains('col-7')).toBe(true);
+        runAction('logo-1', 'COLUMN_NARROWER');
+        runAction('logo-1', 'COLUMN_NARROWER');
+        expect(spans('g1')).toEqual([5, 7]);
+        // The last column trades with the previous one.
+        runAction('menu-1', 'COLUMN_WIDER');
+        expect(spans('g1')).toEqual([4, 8]);
+        lm.history.undo();
+        expect(spans('g1')).toEqual([5, 7]);
+    });
+
+    it('a column never goes below one twelfth, and a single column has no width controls', () => {
+        lm.builder.get('b1').setColumnSpan(11, true, 'xs');
+        lm.builder.get('b2').setColumnSpan(1, true, 'xs');
+        const ops = lm.editor.operations;
+        expect(ops.canResize(node('b1'), 1)).toBe(false);
+        expect(ops.canResize(node('b2'), -1)).toBe(false);
+        expect(ops.resize(node('b2'), -1)).toBe(false);
+        click(actionsButton('custom-1'));
+        expect(menuItem('COLUMN_WIDER')).toBeNull();
+        expect(menuItem('COLUMN_NARROWER')).toBeNull();
+    });
+
+    it('Equal column widths keeps responsive settings; Reset column widths clears them', () => {
+        lm.builder.get('b1').setAttributes({ columns: { xs: 9, md: 3 }, offset: { md: 1 }, sizing: { lg: 'auto' }, class: 'keep' });
+        lm.builder.get('b2').setColumnSpan(3, true, 'xs');
+        runAction('g1', 'COLUMNS_EQUAL');
+        expect(spans('g1')).toEqual([6, 6]);
+        expect(lm.builder.get('b1').getAttributes()).toMatchObject({ columns: { xs: 6, md: 3 }, offset: { md: 1 } });
+        runAction('g1', 'COLUMNS_RESET_ITEM');
+        expect(lm.builder.get('b1').getAttributes()).toEqual({ columns: { xs: 6 }, class: 'keep' });
+        expect(lm.history.index).toBe(2);
+    });
+
+    it('splits 12 equally with the remainder on the first columns', () => {
+        expect(lm.editor.operations.equalSpans(5)).toEqual([3, 3, 2, 2, 2]);
+        expect(lm.editor.operations.equalSpans(12)).toEqual(Array(12).fill(1));
+    });
+
+    it('moving content does not change the widths of rows it did not touch', () => {
+        lm.builder.get('b4').setColumnSpan(5, true, 'xs');
+        runAction('logo-1', 'MOVE_TO_ROW_BELOW');
+        expect(spans('g3')).toEqual([5]);
+        expect(spans('g1')).toEqual([12]);
     });
 });

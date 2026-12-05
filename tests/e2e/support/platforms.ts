@@ -57,10 +57,10 @@ export interface Platform {
    */
   withoutGenesisNavigation?: string;
   /**
-   * Particles of the Navigation row of the theme's default layout used by the drag & drop test: `source` is
-   * dragged in front of `target` (default: Social in front of Logo).
+   * Particles of the Navigation row of the theme's default layout used by the layout move tests: `source` is
+   * moved in front of `target` (default: Social in front of Logo).
    */
-  layoutDrag?: { source: string; target: string };
+  layoutMove?: { source: string; target: string };
 }
 
 const fixtureText = 'Deterministic';
@@ -229,7 +229,7 @@ export const platforms: Record<PlatformName, Platform> = {
     clockSelectors: ['#page-body p.time'],
     // Argon's phpBB layout: Logo, Menu (the board's pages, Genesis\phpBB\MenuSource) and Tagline (custom HTML) in
     // the Navigation row, no Social particle.
-    layoutDrag: { source: 'custom', target: 'logo' },
+    layoutMove: { source: 'custom', target: 'logo' },
   },
 };
 

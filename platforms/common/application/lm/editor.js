@@ -7,20 +7,19 @@ import { openMoveDialog } from './move-dialog.js';
 import { openColumnSettings, openRowSettings } from './layout-settings.js';
 import ReorderTree from './reorder-tree.js';
 import { openMenu, closeMenu, isMenuOpen } from './action-menu.js';
+import { openAddContent } from './add-content.js';
 
 'use strict';
 
 /**
  * The Layout Manager editor: element selection, the actions menu of every element, keyboard
- * shortcuts, click-to-move, the Move To dialog, reorder mode and the drag-and-drop switch.
- * Every change goes through one LayoutOperations instance (operations.js), shared with drag
- * and drop (layoutmanager.js).
+ * shortcuts, click-to-move, the Move To dialog and reorder mode.
+ * Every change goes through one LayoutOperations instance (operations.js); the layout manager
+ * has no drag and drop.
  */
 
 const t = (key, value) => translate('GENESIS_PLATFORM_JS_LM_' + key, value);
 
-// Drag and drop is off unless turned on with the toolbar toggle (v2: the default changed from on to off).
-const DRAG_KEY = 'genesis:lm:dragdrop:v2';
 const isMac = () => /Mac|iPhone|iPad/.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '');
 
 const isTextField = (element) => !!element && (element.isContentEditable
@@ -35,7 +34,8 @@ const storage = {
 class LayoutEditor extends EventEmitter {
     /**
      * @param {{builder: object, history: object, layoutmanager: object,
-     *          changeRowLayout?: function(Element): void}} options
+     *          changeRowLayout?: function(Element): void,
+     *          pickContent?: function(function({type, subtype, title}): void): void}} options
      */
     constructor(options) {
         super();
@@ -80,7 +80,6 @@ class LayoutEditor extends EventEmitter {
         if (!panel) { this.tree = null; }
         else if (!this.tree || this.tree.panel !== panel) { this.tree = new ReorderTree(this, panel); }
 
-        this.setDragEnabled(this.dragEnabled(), false);
         let reorder = document.querySelector('[data-lm-reorder]');
         if (reorder) { this.setReorderMode(reorder.getAttribute('aria-pressed') === 'true' || storage.get('genesis:lm:reorder', '0') === '1', false); }
         this.updateControls();
@@ -163,6 +162,9 @@ class LayoutEditor extends EventEmitter {
         if (control) { control.click(); }
     }
 
+    /** Add Particle: picker, place, then settings (add-content.js). */
+    addContent(node) { return openAddContent(this, node); }
+
     changeRowLayout(grid) {
         if (typeof this.options.changeRowLayout === 'function') { this.options.changeRowLayout(grid); }
     }
@@ -201,10 +203,25 @@ class LayoutEditor extends EventEmitter {
             if (type === 'block' && !S.childrenOf(node).length) {
                 let add = node.querySelector(':scope > [data-lm-column-add]');
                 if (add) { items.push({ label: t('ADD_CONTENT'), icon: 'fa-plus', run: () => add.click() }); }
+            } else if (['grid', 'block', 'section', 'offcanvas', 'container', 'div'].includes(type) && ops.addPlaces(node).length) {
+                items.push({ label: t('ADD_PARTICLE'), icon: 'fa-cube', run: () => this.addContent(node) });
             }
             let addRow = ['section', 'offcanvas'].includes(type) ? node.querySelector(':scope > .section-header .section-addrow i')
                 : (type === 'div' ? node.querySelector(':scope > .g-lm-div-header [data-lm-div-addrow]') : null);
             if (addRow) { items.push({ label: t('ADD_ROW_ITEM'), icon: 'fa-plus', run: () => addRow.click() }); }
+
+            // Column widths, without dragging: the column of the element, or every column of a row.
+            let sized = column && type !== 'section' ? column : (type === 'block' ? node : null);
+            if (sized && (ops.canResize(sized, 1) || ops.canResize(sized, -1))) {
+                items.push({ separator: true });
+                if (ops.canResize(sized, 1)) { items.push({ label: t('COLUMN_WIDER'), icon: 'fa-expand-alt', run: () => { ops.resize(sized, 1); this.focusElement(node); } }); }
+                if (ops.canResize(sized, -1)) { items.push({ label: t('COLUMN_NARROWER'), icon: 'fa-compress-alt', run: () => { ops.resize(sized, -1); this.focusElement(node); } }); }
+            }
+            if (type === 'grid' && ops.canArrangeColumns(node) && S.blocksOf(node).length > 1) {
+                items.push({ separator: true });
+                items.push({ label: t('COLUMNS_EQUAL'), icon: 'fa-grip-lines-vertical', run: () => { ops.equalizeColumns(node); this.focusElement(node); } });
+                items.push({ label: t('COLUMNS_RESET_ITEM'), icon: 'fa-undo', run: () => { ops.resetColumns(node); this.focusElement(node); } });
+            }
 
             items.push({ separator: true });
             if (ops.canMove(node)) {
@@ -255,19 +272,6 @@ class LayoutEditor extends EventEmitter {
     }
 
     // ---------------------------------------------------------------- toolbar
-
-    dragEnabled() { return storage.get(DRAG_KEY, '0') === '1'; }
-
-    setDragEnabled(enabled, persist = true) {
-        if (persist) { storage.set(DRAG_KEY, enabled ? '1' : '0'); }
-        let toggle = document.querySelector('[data-lm-dragdrop]'),
-            root = S.getRoot();
-        if (toggle) { toggle.setAttribute('aria-pressed', enabled ? 'true' : 'false'); }
-        if (root) { root.classList.toggle('lm-dragdrop-off', !enabled); }
-        let dragdrop = this.layoutmanager && this.layoutmanager.dragdrop;
-        if (dragdrop && !this.moveMode.active) { dragdrop[enabled ? 'attach' : 'detach'](); }
-        if (persist) { this.announce(t(enabled ? 'DRAGDROP_ON' : 'DRAGDROP_OFF')); }
-    }
 
     setReorderMode(enabled, persist = true) {
         let toggle = document.querySelector('[data-lm-reorder]'),
@@ -331,11 +335,10 @@ class LayoutEditor extends EventEmitter {
         let target = event.target;
         if (!(target instanceof Element)) { return; }
 
-        let toolbar = target.closest('[data-lm-reorder], [data-lm-dragdrop]');
+        let toolbar = target.closest('[data-lm-reorder]');
         if (toolbar) {
             event.preventDefault();
-            if (toolbar.hasAttribute('data-lm-reorder')) { this.setReorderMode(toolbar.getAttribute('aria-pressed') !== 'true'); }
-            else { this.setDragEnabled(toolbar.getAttribute('aria-pressed') !== 'true'); }
+            this.setReorderMode(toolbar.getAttribute('aria-pressed') !== 'true');
             return;
         }
 

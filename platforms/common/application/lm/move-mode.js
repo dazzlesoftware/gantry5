@@ -4,14 +4,16 @@ import * as S from './structure.js';
 'use strict';
 
 /**
- * Click-to-move: the alternative to drag and drop.
+ * Click-to-move: choose an element, then a destination.
  *
- * start() highlights the element(s) to move and shows a button at every valid destination
- * (between page regions, rows, columns and content, inside empty sections, rows and columns).
- * Choosing one moves the element(s) through the layout operations (one undo step); Escape, the
- * Cancel button or choosing the moving element again leaves without changes. The destinations
- * are real buttons in the layout, in document order, so the keyboard (Tab, Enter) and touch
- * work as well as the mouse.
+ * start() marks the element(s) to move and shows an insertion indicator at every valid
+ * destination: a thin line with a button between page regions, rows, columns and stacked content,
+ * and a highlighted outline inside empty sections, rows and columns. The indicators live in an
+ * overlay layer positioned over the layout: the layout itself does not change (no placeholder, no
+ * resized row or column) until a destination is chosen. Choosing one moves the element(s) through
+ * the layout operations (one undo step); Escape, the Cancel button or choosing the moving element
+ * again leaves without changes. The indicator buttons are in document order, so the keyboard
+ * (Tab, Enter) and touch work as well as the mouse.
  */
 
 const t = (key, value) => translate('GENESIS_PLATFORM_JS_LM_' + key, value);
@@ -27,9 +29,11 @@ class MoveMode {
         this.editor = editor;
         this.nodes = [];
         this.slots = [];
+        this.layer = null;
         this.bar = null;
         this.onKey = this.onKey.bind(this);
         this.onClick = this.onClick.bind(this);
+        this.position = this.position.bind(this);
     }
 
     get active() { return this.nodes.length > 0; }
@@ -64,13 +68,22 @@ class MoveMode {
         this.returnFocus = document.activeElement;
         root.classList.add('lm-move-active');
         nodes.forEach((node) => S.unitOf(node, root).classList.add('lm-move-source'));
-        if (this.editor.layoutmanager && this.editor.layoutmanager.dragdrop) { this.editor.layoutmanager.dragdrop.detach(); }
 
+        this.layer = document.createElement('div');
+        this.layer.className = 'lm-move-layer';
+        this.layer.setAttribute('data-lm-move-layer', '');
+        root.appendChild(this.layer);
         this.slots = destinations.map((destination) => this.createSlot(destination, name));
+        this.position();
         this.showBar(name, destinations.length);
 
         document.addEventListener('keydown', this.onKey, true);
         root.addEventListener('click', this.onClick, true);
+        window.addEventListener('resize', this.position);
+        if (typeof ResizeObserver === 'function') {
+            this.observer = new ResizeObserver(this.position);
+            this.observer.observe(root);
+        }
 
         this.editor.announce(t('MOVE_START', name) + ' ' + t('MOVE_COUNT', String(destinations.length)));
         let first = this.slots[0];
@@ -79,39 +92,66 @@ class MoveMode {
         return true;
     }
 
+    /** Where an indicator goes: a line before / after the target, or the target's outline. */
+    orientationOf(destination) {
+        if (destination.position === 'inside' || !destination.target) { return 'inside'; }
+        // Columns sit side by side; rows, page regions and stacked content one above the other.
+        return S.typeOf(destination.target) === 'block' ? 'vertical' : 'horizontal';
+    }
+
     createSlot(destination, name) {
         let ops = this.editor.operations,
-            target = destination.target,
-            targetType = S.typeOf(target),
             slot = document.createElement('button'),
             where = ops.describeDestination(this.nodes[0], destination),
-            orientation = destination.position === 'inside'
-                ? 'inside'
-                : (targetType === 'block' ? 'column' : 'row');
+            orientation = this.orientationOf(destination);
 
         slot.type = 'button';
         slot.className = 'lm-drop-slot lm-drop-slot-' + orientation + ' lm-drop-slot-' + destination.position;
         slot.setAttribute('data-lm-drop-slot', '');
+        slot.setAttribute('data-lm-slot-position', destination.position);
+        if (destination.target) { slot.setAttribute('data-lm-slot-target', S.idOf(destination.target)); }
         slot.setAttribute('aria-label', t('MOVE_HERE', name) + ' ' + where);
         slot.setAttribute('title', where);
-        slot.innerHTML = '<span class="lm-drop-slot-icon" aria-hidden="true"><i class="fa fa-fw ' +
-            (destination.position === 'inside' ? 'fa-arrow-down' : (orientation === 'column' ? 'fa-arrows-alt-h' : 'fa-arrows-alt-v')) +
-            '"></i></span><span class="lm-drop-slot-label" aria-hidden="true">' + escapeHTML(where) + '</span>';
+        slot.innerHTML = '<span class="lm-drop-slot-line" aria-hidden="true"></span>' +
+            '<span class="lm-drop-slot-icon" aria-hidden="true"><i class="fa fa-fw ' + (orientation === 'inside' ? 'fa-plus' : 'fa-arrow-right') + '"></i></span>' +
+            '<span class="lm-drop-slot-label" aria-hidden="true">' + escapeHTML(where) + '</span>';
         slot.destination = destination;
-
-        if (!target) {
-            S.getRoot().appendChild(slot);
-        } else if (destination.position === 'before') {
-            target.parentElement.insertBefore(slot, target);
-        } else if (destination.position === 'after') {
-            target.after(slot);
-        } else {
-            target.appendChild(slot);
-        }
+        this.layer.appendChild(slot);
         return slot;
     }
 
+    /** Places the indicators over the layout (after a resize too); nothing in the layout moves. */
+    position() {
+        let root = S.getRoot();
+        if (!root || !this.layer) { return; }
+        let origin = root.getBoundingClientRect(),
+            GAP = 4;
+        this.slots.forEach((slot) => {
+            let destination = slot.destination,
+                target = destination.target || root,
+                rect = target.getBoundingClientRect(),
+                left = rect.left - origin.left,
+                top = rect.top - origin.top,
+                box;
+            switch (this.orientationOf(destination)) {
+                case 'vertical':
+                    box = { left: (destination.position === 'before' ? left : left + rect.width) - GAP, top: top, width: GAP * 2, height: rect.height };
+                    break;
+                case 'horizontal':
+                    box = { left: left, top: (destination.position === 'before' ? top : top + rect.height) - GAP, width: rect.width, height: GAP * 2 };
+                    break;
+                default:
+                    box = { left: left, top: top, width: rect.width, height: rect.height };
+            }
+            slot.style.left = Math.round(box.left) + 'px';
+            slot.style.top = Math.round(box.top) + 'px';
+            slot.style.width = Math.round(box.width) + 'px';
+            slot.style.height = Math.round(box.height) + 'px';
+        });
+    }
+
     showBar(name, count) {
+        // A floating bar (fixed to the window): the layout does not shift while moving.
         let page = document.querySelector('#page') || S.getRoot().parentElement;
         this.bar = document.createElement('div');
         this.bar.className = 'lm-move-bar';
@@ -169,8 +209,12 @@ class MoveMode {
 
     cleanup() {
         let root = S.getRoot();
-        this.slots.forEach((slot) => slot.remove());
         this.slots = [];
+        if (this.layer) { this.layer.remove(); }
+        this.layer = null;
+        if (this.observer) { this.observer.disconnect(); }
+        this.observer = null;
+        window.removeEventListener('resize', this.position);
         if (this.bar) { this.bar.remove(); }
         this.bar = null;
         if (root) {
@@ -180,7 +224,6 @@ class MoveMode {
         }
         document.removeEventListener('keydown', this.onKey, true);
         this.nodes = [];
-        if (this.editor.layoutmanager && this.editor.layoutmanager.dragdrop && this.editor.dragEnabled()) { this.editor.layoutmanager.dragdrop.attach(); }
     }
 }
 

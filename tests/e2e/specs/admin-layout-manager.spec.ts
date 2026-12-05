@@ -10,11 +10,11 @@ import type { Platform } from '../support/platforms';
  * and the frontend rendering the saved order. Tagged @mutating: outlines are created per test and
  * deleted; the frontend outline gets its layout back.
  *
- * The Navigation row of the theme's default layout is used, with the particles of platform.layoutDrag
+ * The Navigation row of the theme's default layout is used, with the particles of platform.layoutMove
  * (`source` comes after `target` in that row).
  */
 
-const particles = (platform: Platform) => platform.layoutDrag ?? { source: 'social', target: 'logo' };
+const particles = (platform: Platform) => platform.layoutMove ?? { source: 'social', target: 'logo' };
 
 /** The Navigation row holding the target particle. */
 const navigationRow = (page: Page, platform: Platform) =>
@@ -102,6 +102,60 @@ test.describe('@mutating layout manager rearrangement', () => {
     }
   });
 
+  test('column widths and Add particle from the menus, without dragging', async ({ page, platform }, testInfo) => {
+    const { source } = particles(platform);
+    const id = await createOutline(page, platform, `E2E LM Add ${uniq(testInfo)}`);
+    const item = (label: RegExp) => page.locator('.lm-action-menu [role="menuitem"]', { hasText: label });
+    try {
+      await openOutlineLayout(page, platform, id);
+      const row = navigationRow(page, platform);
+      const column = particle(row, source).locator('xpath=ancestor::*[@data-lm-blocktype="block"][1]');
+      const span = () => column.evaluate((element) => Number((element.className.match(/(?:^|\s)col-(\d+)(?:\s|$)/) || [])[1]));
+      const before = await span();
+
+      // Wider: one twelfth more, taken from one neighbour; undo restores it.
+      await actionsOf(particle(row, source)).click();
+      const wider = item(/^Wider column$/);
+      const narrower = item(/^Narrower column$/);
+      if (await wider.count()) {
+        await wider.click();
+        await expect.poll(span).toBe(before + 1);
+      } else {
+        await narrower.click();
+        await expect.poll(span).toBe(before - 1);
+      }
+      await shot(page, testInfo, 'column-resized');
+      await page.keyboard.press('ControlOrMeta+z');
+      await expect.poll(span).toBe(before);
+
+      // Add particle from the row menu: picker, place, then its settings.
+      const count = () => row.locator('[data-lm-blocktype="particle"], [data-lm-blocktype="position"]').count();
+      const particlesBefore = await count();
+      await row.locator('.grid-structure-menu[data-lm-actions]').first().click();
+      await item(/^Add particle$/).click();
+      const picker = page.locator('.lm-particle-picker-dialog');
+      await expect(picker).toBeVisible();
+      await picker.locator('[data-lm-particle-search]').fill('custom');
+      await picker.locator('[data-lm-particle-index]:not([hidden])').first().click();
+      const places = page.locator('[data-lm-add-place-form]');
+      await expect(places).toBeVisible();
+      await shot(page, testInfo, 'add-particle-place');
+      await places.locator('input[name="lm-add-place"]').nth(1).check();
+      await places.locator('[data-lm-add-place-confirm]').click();
+      await expect.poll(count).toBe(particlesBefore + 1);
+      // Its settings open; close them.
+      await expect(page.locator('.genesis-dialog .genesis-dialog-close').first()).toBeVisible();
+      await page.locator('.genesis-dialog .genesis-dialog-close').first().click();
+      await shot(page, testInfo, 'add-particle-after');
+
+      await save(page, platform, id);
+      await openOutlineLayout(page, platform, id);
+      expect(await navigationRow(page, platform).locator('[data-lm-blocktype="particle"], [data-lm-blocktype="position"]').count()).toBe(particlesBefore + 1);
+    } finally {
+      await deleteOutline(page, platform, id);
+    }
+  });
+
   test.describe('touch', () => {
     test.use({ hasTouch: true });
 
@@ -117,7 +171,7 @@ test.describe('@mutating layout manager rearrangement', () => {
 
         // Start moving from the menu, leave with Escape: nothing changes.
         await actionsOf(particle(row, source)).tap();
-        await page.locator('.lm-action-menu [role="menuitem"]', { hasText: /^Move…$/ }).tap();
+        await page.locator('.lm-action-menu [role="menuitem"]', { hasText: /^Move…(?! ?to)/ }).tap();
         await expect(page.locator('.lm-move-bar')).toBeVisible();
         await expect(page.locator('[data-lm-drop-slot]').first()).toBeVisible();
         await shot(page, testInfo, 'click-to-move');
@@ -125,21 +179,27 @@ test.describe('@mutating layout manager rearrangement', () => {
         await expect(page.locator('[data-lm-drop-slot]')).toHaveCount(0);
         expect(await order(row)).toEqual(before);
 
-        // Again, and choose the slot right before the target's column.
+        // Again, and choose the slot right before the target's column. The indicators are drawn over
+        // the layout: nothing in the row moves or resizes while choosing.
+        const geometry = () => row.locator('[data-lm-blocktype="block"]').evaluateAll((columns) => columns.map((column) => {
+          const box = column.getBoundingClientRect();
+          return [column.getAttribute('data-lm-id'), column.className.replace(/\s*lm-move-source/, ''), Math.round(box.x), Math.round(box.width)];
+        }));
+        const layoutBefore = await geometry();
+        await shot(page, testInfo, 'move-before');
         await actionsOf(particle(row, source)).tap();
-        await page.locator('.lm-action-menu [role="menuitem"]', { hasText: /^Move…$/ }).tap();
-        const slot = await page.locator('[data-lm-drop-slot]').evaluateAll((slots, wanted) => {
-          const index = slots.findIndex((slot) => {
-            const next = slot.nextElementSibling;
-            return slot.classList.contains('lm-drop-slot-before') && !!next && (next.getAttribute('data-lm-id') === wanted || !!next.querySelector(`:scope > [data-lm-id="${wanted}"]`));
-          });
-          return index;
-        }, targetId);
-        expect(slot, 'a destination before the target').toBeGreaterThanOrEqual(0);
-        await page.locator('[data-lm-drop-slot]').nth(slot).tap();
+        await page.locator('.lm-action-menu [role="menuitem"]', { hasText: /^Move…(?! ?to)/ }).tap();
+        await expect(page.locator('[data-lm-move-layer] [data-lm-drop-slot]').first()).toBeVisible();
+        expect(await geometry()).toEqual(layoutBefore);
+        await shot(page, testInfo, 'move-during');
+        const targetColumn = await particle(row, target).evaluate((element) => element.closest('[data-lm-blocktype="block"]')?.getAttribute('data-lm-id') ?? '');
+        const slot = page.locator(`[data-lm-drop-slot][data-lm-slot-position="before"][data-lm-slot-target="${targetColumn}"]`);
+        await expect(slot, 'a destination before the target').toHaveCount(1);
+        await slot.tap();
         await expect(page.locator('[data-lm-drop-slot]')).toHaveCount(0);
         const after = await ids(row);
         expect(after.indexOf(sourceId)).toBeLessThan(after.indexOf(targetId));
+        await shot(page, testInfo, 'move-after');
 
         await page.keyboard.press('ControlOrMeta+z');
         await expect.poll(() => order(row)).toEqual(before);

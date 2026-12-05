@@ -6,7 +6,7 @@
  * The rendered layout (the children of [data-lm-root]) is the layout state: the builder serializes
  * it for saving and for the undo history. These helpers only read that tree; the operations
  * (operations.js) change it. Every interaction (menus, click-to-move, the Move To dialog, the
- * reorder tree, keyboard shortcuts and drag and drop) asks plan() whether a destination is valid,
+ * reorder tree and keyboard shortcuts) asks plan() whether a destination is valid,
  * so the rules live in one place.
  *
  * Hierarchy (data-lm-blocktype):
@@ -35,12 +35,8 @@ export const idOf = (node) => (node && node.getAttribute ? node.getAttribute('da
 
 export const isElement = (node) => !!(node && node.nodeType === 1 && node.hasAttribute('data-lm-id'));
 
-/** The layout children of an element (or of the root), without placeholders, slots and chrome. */
-export const childrenOf = (node) => Array.from(node ? node.children : []).filter((child) => (
-    child.hasAttribute('data-lm-id')
-    && !child.classList.contains('original-placeholder')
-    && !child.hasAttribute('data-lm-placeholder')
-));
+/** The layout children of an element (or of the root), without the editor's controls. */
+export const childrenOf = (node) => Array.from(node ? node.children : []).filter((child) => child.hasAttribute('data-lm-id'));
 
 /** The layout parent of an element: null at the top level. */
 export const parentOf = (node, root = getRoot()) => {
@@ -322,7 +318,7 @@ export const plan = (node, destination, root = getRoot()) => {
 
 const nextElement = (node) => {
     let next = node.nextElementSibling;
-    while (next && (!next.hasAttribute('data-lm-id') || next.classList.contains('original-placeholder'))) { next = next.nextElementSibling; }
+    while (next && !next.hasAttribute('data-lm-id')) { next = next.nextElementSibling; }
     return next || null;
 };
 
@@ -362,7 +358,7 @@ export const destinations = (node, root = getRoot()) => {
     if (!childrenOf(root).some((child) => !isHidden(child))) { add(null, 'inside'); }
 
     Array.from(root.querySelectorAll(ID_SELECTOR)).forEach((element) => {
-        if (element.classList.contains('original-placeholder') || isHidden(element)) { return; }
+        if (isHidden(element)) { return; }
         add(element, 'before');
         add(element, 'inside');
         add(element, 'after');

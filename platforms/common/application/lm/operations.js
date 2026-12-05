@@ -8,7 +8,7 @@ import * as S from './structure.js';
  * Layout operations: the single place where the Layout Manager changes the layout structure.
  *
  * Every user interface (element menus, click-to-move, the Move To dialog, the reorder tree,
- * keyboard shortcuts, drag and drop) calls these methods; none of them moves elements itself.
+ * keyboard shortcuts) calls these methods; none of them moves elements itself.
  * An operation:
  *   1. validates the request with structure.plan() (invalid requests change nothing),
  *   2. relocates the rendered elements (their builder objects, settings, inheritance and ids
@@ -292,6 +292,146 @@ class LayoutOperations extends EventEmitter {
         });
     }
 
+    // ---------------------------------------------------------------- adding content
+
+    /**
+     * Where new content can be added from the menu of an element, as {target, position}:
+     *   a column:                    'inside' (below what it holds)
+     *   a row:                       'start' / 'end' (a new column), and 'inside' each of its columns
+     *   a section, container or div: 'start' / 'end' (a new full-width row)
+     */
+    addPlaces(node) {
+        if (!node || this.isLocked(node) || S.inheritsChildren(node)) { return []; }
+        let type = S.typeOf(node),
+            holdsContent = (column) => !S.childrenOf(column).some((child) => ['grid', 'div'].includes(S.typeOf(child)));
+
+        if (type === 'block') {
+            return holdsContent(node) ? [{ target: node, position: 'inside' }] : [];
+        }
+        if (type === 'grid') {
+            let blocks = S.blocksOf(node),
+                places = blocks.length < S.MAX_COLUMNS ? [{ target: node, position: 'start' }, { target: node, position: 'end' }] : [];
+            return places.concat(blocks.filter(holdsContent).map((block) => ({ target: block, position: 'inside' })));
+        }
+        if (['section', 'offcanvas', 'container', 'div'].includes(type)) {
+            let container = S.childrenOf(node).find((child) => S.typeOf(child) === 'container');
+            if (container) { return this.addPlaces(container); }
+            return [{ target: node, position: 'start' }, { target: node, position: 'end' }];
+        }
+        return [];
+    }
+
+    /**
+     * Adds new content ({type, subtype, title, attributes}) at a place from addPlaces(), as one
+     * undoable step. A new column in a row takes its share of the row: the spans of the row are
+     * rebalanced proportionally, like a column moved into it.
+     */
+    addContent(item, place) {
+        if (!item || !item.type || !place || !place.target || this.isLocked(place.target)) { return null; }
+        let title = item.title || item.subtype || item.type;
+
+        return this.transaction(t('ADDED', title), function() {
+            let element = this.builder.insert(undefined, {
+                    type: item.type, subtype: item.subtype || false, title: title, attributes: clone(item.attributes || {})
+                }, undefined).block[0],
+                target = place.target,
+                placed = element;
+
+            if (S.typeOf(target) === 'block') {
+                target.appendChild(element);
+            } else if (S.typeOf(target) === 'grid') {
+                placed = this.create('block', { columns: { xs: this.spanFor(target) } });
+                placed.appendChild(element);
+                target.insertBefore(placed, place.position === 'start' ? S.blocksOf(target)[0] || null : null);
+            } else {
+                let column = this.create('block', { columns: { xs: S.MAX_COLUMNS } });
+                placed = this.create('grid', { layoutPreset: 'bootstrap' });
+                placed.appendChild(column);
+                column.appendChild(element);
+                target.insertBefore(placed, place.position === 'start' ? S.childrenOf(target)[0] || null : null);
+            }
+            this.refresh(placed);
+            return { node: element };
+        });
+    }
+
+    // ---------------------------------------------------------------- column widths
+
+    /**
+     * Wider (+1) takes one twelfth from the next column of the row (the previous one for the
+     * last column); Narrower (-1) gives one twelfth to that same column. No other column changes.
+     */
+    resizeTarget(block, delta) {
+        if (S.typeOf(block) !== 'block' || this.isLocked(block) || S.typeOf(block.parentElement) !== 'grid') { return null; }
+        let blocks = S.blocksOf(block.parentElement),
+            index = blocks.indexOf(block),
+            neighbor = blocks[index + 1] || blocks[index - 1],
+            own = this.mapped(block),
+            other = neighbor ? this.mapped(neighbor) : null;
+        if (!own || !other) { return null; }
+
+        let span = own.getColumnSpan('xs'),
+            neighborSpan = other.getColumnSpan('xs');
+        if (delta > 0 ? neighborSpan <= 1 : span <= 1) { return null; }
+        return { own: own, other: other, span: span + delta, neighborSpan: neighborSpan - delta };
+    }
+
+    canResize(block, delta) { return !!this.resizeTarget(block, delta); }
+
+    resize(block, delta) {
+        let target = this.resizeTarget(block, delta);
+        if (!target) { return false; }
+        return this.transaction(t('COLUMN_WIDTH', String(target.span)), function() {
+            target.own.setColumnSpan(target.span, true, 'xs');
+            target.other.setColumnSpan(target.neighborSpan, true, 'xs');
+            return true;
+        });
+    }
+
+    canArrangeColumns(grid) {
+        let count = S.typeOf(grid) === 'grid' ? S.blocksOf(grid).length : 0;
+        return count > 0 && count <= S.MAX_COLUMNS && !this.isLocked(grid);
+    }
+
+    /** Spans that split the 12 columns equally; the first columns get the remainder. */
+    equalSpans(count) {
+        let base = Math.floor(S.MAX_COLUMNS / count),
+            extra = S.MAX_COLUMNS % count;
+        return Array.from({ length: count }, (value, index) => base + (index < extra ? 1 : 0));
+    }
+
+    /** Gives every column of a row the same span; responsive widths and offsets are kept. */
+    equalizeColumns(grid) {
+        if (!this.canArrangeColumns(grid)) { return false; }
+        let blocks = S.blocksOf(grid).map((block) => this.mapped(block)),
+            spans = this.equalSpans(blocks.length);
+        return this.transaction(t('COLUMNS_EQUALIZED'), function() {
+            blocks.forEach((block, index) => { if (block) { block.setColumnSpan(spans[index], true, 'xs'); } });
+            return true;
+        });
+    }
+
+    /**
+     * Resets the columns of a row: equal spans, and no responsive widths, auto / fill sizing,
+     * offsets, order or alignment.
+     */
+    resetColumns(grid) {
+        if (!this.canArrangeColumns(grid)) { return false; }
+        let blocks = S.blocksOf(grid).map((block) => this.mapped(block)),
+            spans = this.equalSpans(blocks.length);
+        return this.transaction(t('COLUMNS_RESET'), function() {
+            blocks.forEach((block, index) => {
+                if (!block) { return; }
+                let attributes = clone(block.getAttributes() || {});
+                COLUMN_LAYOUT_KEYS.forEach((key) => { delete attributes[key]; });
+                attributes.columns = { xs: spans[index] };
+                block.setAttributes(attributes);
+                block.applyColumnClasses();
+            });
+            return true;
+        });
+    }
+
     // ---------------------------------------------------------------- internals
 
     apply(node, plan) {
@@ -428,24 +568,14 @@ class LayoutOperations extends EventEmitter {
         return rows;
     }
 
-    /** Drag-and-drop zones and inheritance labels follow the new place of moved elements. */
+    /** Inheritance labels of sections follow the new place of moved elements. */
     refresh(element) {
-        let root = this.root;
-        if (!element || !root) { return; }
-        let elements = [element].concat(Array.from(element.querySelectorAll ? element.querySelectorAll('[data-lm-id]') : []));
+        if (!element || !this.root) { return; }
+        let elements = [element].concat(Array.from(element.querySelectorAll ? element.querySelectorAll('[data-lm-blocktype="section"]') : []));
         elements.forEach((node) => {
-            if (!node.hasAttribute || !node.hasAttribute('data-lm-id')) { return; }
-            let type = S.typeOf(node), mapped = this.mapped(node);
-            if (type === 'grid') {
-                let parent = node.parentElement,
-                    structural = parent === root || (S.typeOf(parent) === 'container' && parent.parentElement === root);
-                node[structural ? 'removeAttribute' : 'setAttribute']('data-lm-dropzone', structural ? undefined : '');
-            } else if (type === 'block') {
-                let section = node.querySelector(':scope > [data-lm-blocktype="section"]');
-                node[section ? 'removeAttribute' : 'setAttribute']('data-lm-dropzone', section ? undefined : '');
-            } else if (type === 'section' && mapped && typeof mapped.refreshInheritance === 'function' && mapped.hasInheritance()) {
-                mapped.refreshInheritance();
-            }
+            if (!node.hasAttribute || !node.hasAttribute('data-lm-id') || S.typeOf(node) !== 'section') { return; }
+            let mapped = this.mapped(node);
+            if (mapped && typeof mapped.refreshInheritance === 'function' && mapped.hasInheritance()) { mapped.refreshInheritance(); }
         });
     }
 

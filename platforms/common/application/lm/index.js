@@ -150,7 +150,6 @@ ready(function() {
         builder.reset(session.data);
         setDisabled(HM.forward, false);
         if (!index) setDisabled(HM.back, true);
-        layoutmanager.singles('disable');
         layoutmanager.updatePendingChanges();
     });
     lmhistory.on('redo', function(session, index) {
@@ -168,7 +167,6 @@ ready(function() {
         builder.reset(session.data);
         setDisabled(HM.back, false);
         if (index == this.session.length - 1) setDisabled(HM.forward, true);
-        layoutmanager.singles('disable');
         layoutmanager.updatePendingChanges();
     });
 
@@ -178,23 +176,22 @@ ready(function() {
     let body = dom('body'), root = dom('[data-lm-root]'), data;
 
     // Layout Manager
+    // The layout state: builder, history, saved state (layoutmanager.js). No drag and drop:
+    // the layout changes only through the editor's controls.
     layoutmanager = new LayoutManager('[data-lm-container]', {
-        delegate: '[data-lm-root] .row:not([data-lm-preset-grid="bootstrap"]) > .col:has(> [data-lm-blocktype]:not([data-lm-nodrag])), [data-lm-root] [data-lm-preset-grid="bootstrap"] > .col > [data-lm-blocktype]:not([data-lm-nodrag]), [data-lm-root] .col > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="div"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag])',
-        droppables: '[data-lm-dropzone]',
-        exclude: '.section-header .button, .section-header .fa, .lm-newblocks .float-end .button, [data-lm-nodrag], [data-lm-disabled]',
-        resize_handles: '[data-lm-root] .row > .col:not(:last-child)',
         builder: builder,
         history: lmhistory,
         savestate: savestate
     });
 
     // Menus, click-to-move, the Move To dialog, reorder mode and keyboard shortcuts. Every
-    // structural change, also drag and drop, goes through editor.operations (operations.js).
+    // structural change goes through editor.operations (operations.js).
     editor = new LayoutEditor({
         builder: builder,
         history: lmhistory,
         layoutmanager: layoutmanager,
-        changeRowLayout: function(grid) { changeRowLayout(dom(grid)); }
+        changeRowLayout: function(grid) { changeRowLayout(dom(grid)); },
+        pickContent: function(onPick) { openParticlePicker(onPick); }
     });
 
     // The live binding is exported below for circular layout consumers.
@@ -284,13 +281,9 @@ ready(function() {
         builder.setStructure(data);
         builder.load();
 
-        layoutmanager.refresh();
         layoutmanager.history.setSession(builder.serialize(), JSON.parse(root.data('lm-preset')));
         layoutmanager.savestate.setSession(builder.serialize(null, true));
 
-        // refresh LM eraser
-        layoutmanager.eraser.setElement(document.querySelector('[data-lm-eraseblock]'));
-        layoutmanager.eraser.hide(true);
         editor.refresh();
     });
 
@@ -380,7 +373,7 @@ ready(function() {
 
         if (preserve) {
             let lm = layoutmanager;
-            lm.singles('cleanup', lm.builder, true);
+            lm.removeEmptyRows(true);
             lm.savestate.setSession(lm.builder.serialize(null, true));
 
             data.preset = preset && preset.data('lm-preset') ? preset.data('lm-preset') : 'default';
@@ -689,7 +682,9 @@ ready(function() {
         return node.innerHTML;
     };
 
-    let openParticlePicker = function(columnId) {
+    // The searchable particle picker. onPick receives the chosen content
+    // ({type, subtype, title}); the picker itself changes nothing.
+    let openParticlePicker = function(onPick) {
         let templates = Array.from(document.querySelectorAll('.genesis-lm-particles-picker .particles-container [data-lm-blocktype]'))
             .filter(function(item) { return !item.hasAttribute('data-lm-disabled'); });
         let categories = new Map();
@@ -740,18 +735,15 @@ ready(function() {
                 buttons.forEach(function(button) {
                     button.addEventListener('click', function() {
                         let template = templates[parseInt(button.getAttribute('data-lm-particle-index'), 10)],
-                            title = (template.querySelector('.particle-title') || template).textContent.trim(),
-                            particle = null;
+                            title = (template.querySelector('.particle-title') || template).textContent.trim();
                         modal.close();
-                        editor.operations.transaction(translate('GENESIS_PLATFORM_JS_LM_ADDED', title), function() {
-                            particle = builder.insert(undefined, {
+                        setTimeout(function() {
+                            onPick({
                                 type: template.getAttribute('data-lm-blocktype'),
                                 subtype: template.getAttribute('data-lm-subtype') || false,
-                                title: title,
-                                attributes: {}
-                            }, columnId);
-                        });
-                        if (particle) { setTimeout(function() { editor.focusElement(particle.block[0]); }, 0); }
+                                title: title
+                            });
+                        }, 0);
                     });
                 });
                 search.focus();
@@ -857,7 +849,7 @@ ready(function() {
                 let root = content[0];
                 root.querySelector('[data-lm-column-choice="particle"]').addEventListener('click', function() {
                     modal.close();
-                    setTimeout(function() { openParticlePicker(columnId); }, 0);
+                    setTimeout(function() { editor.addContent(column[0]); }, 0);
                 });
                 root.querySelector('[data-lm-column-choice="row"]').addEventListener('click', function() {
                     modal.close();

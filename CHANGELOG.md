@@ -10,7 +10,10 @@
       - Added row header buttons (move up, move down, move) and row moves between sections; sections and containers can be swapped.
       - Added Bootstrap row settings (id, classes, gutters, horizontal and vertical alignment) and column settings per breakpoint (width 1-12, automatic or fill, offset, order, vertical alignment), rendered as Bootstrap classes on the frontend.
       - Added Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z and Ctrl+Y for undo and redo, an unsaved changes indicator and screen reader announcements for every change.
-      - Changed: drag and drop is off by default; a toolbar toggle turns it on (remembered per browser). Drops go through the same rules as every other move: an invalid drop changes nothing.
+      - Removed the legacy drag and drop of the Layout Manager (draggable particles, rows, columns and sections, drop placeholders, drag handles, resize rails, the trash drop zone and the drag toggle). The menu manager and the positions page keep theirs.
+      - Changed: click-to-move shows its insertion indicators on an overlay above the layout, so nothing moves or resizes while choosing a destination and Cancel restores the layout exactly.
+      - Added Add particle to the menus of rows, columns, sections, containers and divs: search, choose the particle, choose where it goes, then its settings open.
+      - Added Wider / Narrower column (one twelfth, traded with one neighbour) and Equal / Reset column widths for rows.
       - Added left/right (side by side) and up/down (stacked) move buttons under each particle's name, showing only the possible moves.
       - Changed: every structural change goes through one operations layer (`lm/operations.js`, rules in `lm/structure.js`) that prevents circular nesting, duplicate ids, orphaned rows and columns and rows over 12 columns, and records one undo step per change. See `docs/architecture/layout-manager.md`.
       - Changed: a section keeps an empty row when its last row is deleted or moved away; particles can be stacked in a column that holds one particle.

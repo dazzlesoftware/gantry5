@@ -46,19 +46,13 @@ class Block extends Base {
     }
 
     layout() {
-        return '<div class="col" data-lm-id="' + this.getId() + '"' + this.dropzone() + ' data-lm-blocktype="block">' +
-            '<button type="button" class="lm-column-add" data-lm-nodrag data-lm-column-add aria-label="' + translate('GENESIS_PLATFORM_JS_LM_ADD_CONTENT') + '">' +
+        return '<div class="col" data-lm-id="' + this.getId() + '" data-lm-blocktype="block">' +
+            '<button type="button" class="lm-column-add" data-lm-column-add aria-label="' + translate('GENESIS_PLATFORM_JS_LM_ADD_CONTENT') + '">' +
                 '<span aria-hidden="true">+</span>' +
             '</button>' +
-            '<button type="button" class="lm-column-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' +
+            '<button type="button" class="lm-column-menu" data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' +
                 translate('GENESIS_PLATFORM_JS_LM_ACTIONS_FOR', translate('GENESIS_PLATFORM_JS_LM_COLUMN_EMPTY')) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button>' +
         '</div>';
-    }
-
-    onRendered(element, parent) {
-        let elementBlock = element.block[0];
-        if (elementBlock.querySelector(':scope > [data-lm-blocktype="section"]')) { this.removeDropzone(); }
-        if (!parent) { return; }
     }
 
     hasChanged(state) {

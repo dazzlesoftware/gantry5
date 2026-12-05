@@ -1,9 +1,10 @@
 # Layout manager: rearranging layouts
 
 The layout manager (Outlines > Layout) edits the structure of a page: page regions (sections, containers,
-offcanvas), rows, columns and the particles, positions and system particles in them. Everything that drag and drop
-can do can also be done with the keyboard, by click or tap, from a menu, from a dialog or from a tree, and every
-change goes through a single layer that keeps the structure valid and makes it undoable.
+offcanvas), rows, columns and the particles, positions and system particles in them. It has **no drag and drop**:
+everything is done with the keyboard, by click or tap, from a menu, from a dialog or from a tree, and every change goes
+through a single layer that keeps the structure valid and makes it undoable. Nothing in the layout moves or changes
+size until a destination or an action has been chosen.
 
 The editor is shared code (`platforms/common/application/lm/`). It works the same on Joomla, WordPress, Grav and
 phpBB and with any theme: it reads the structure from the layout DOM, not from theme-specific markup.
@@ -20,7 +21,9 @@ for that element, in this order:
 | Configure | particles, positions, sections, containers, divs | the element's own settings |
 | Row settings / Change column layout | rows | id, classes, gutters, alignment / the column split picker |
 | Responsive settings | columns and the content alone in a column | width, offset and order per breakpoint, vertical alignment |
-| Add content / Add row | empty columns, sections | the particle picker / the row picker |
+| Add content / Add particle / Add row | columns, rows, sections, containers, divs | the particle picker, then where it goes (below) / the row picker |
+| Wider / Narrower column | columns and the content alone in a column | one twelfth more or less, traded with the next column (the previous one for the last column) |
+| Equal column widths / Reset column widths | rows of 2 or more columns | equal spans (the first columns get the remainder) / equal spans without responsive widths, auto/fill, offsets, order or alignment |
 | Move… | anything movable | click-to-move (below) |
 | Move to… | anything movable | the Move To dialog (below) |
 | Move left / right / up / down, first / last, to the row above / below | depending on the element | one step, as with Alt+arrow keys |
@@ -40,7 +43,35 @@ Particles have a small bar under their name with the moves that are possible: **
 *Move…* highlights the element and puts a button (an insertion slot) at every valid destination: between page
 regions, between rows, between columns, above or below content in a column, and inside empty sections, rows and
 columns. Choose a slot to move there, by click, tap or Tab + Enter. **Escape**, the **Cancel** button of the bar
-above the layout, or choosing the moving element again leaves without changes. Drag and drop is paused meanwhile.
+at the bottom of the screen, or choosing the moving element again leaves without changes.
+
+The slots are drawn on an overlay layer above the layout (`.lm-move-layer`), positioned from the layout's own
+geometry: a thin line with a **+** button between elements (vertical between columns, horizontal between rows and
+regions) and a highlighted outline for *inside*. Nothing is inserted into the rows, so no column moves, wraps or
+changes width while choosing, and **Cancel** leaves the layout markup exactly as it was. The overlay follows window
+resizes.
+
+### Add Particle
+
+*Add particle* (rows, columns, sections, containers and divs) and the **+** of an empty column:
+
+1. the particle picker opens: search, then choose a particle or position;
+2. where it goes, when the element offers more than one place: a new column at the start or end of the row, below the
+   content of one of its columns, or a new full-width row at the top or bottom of the section;
+3. **Add** inserts it as one undo step and opens its settings. Cancelling the picker or the place dialog changes nothing.
+
+A new column in a row takes its share of the row: the spans of that row are rebalanced proportionally (the same rule as
+a column moved into a row). No other row changes.
+
+### Column widths
+
+Columns are sized from the menu and the *Responsive settings* dialog, never by dragging:
+
+- **Responsive settings**: width 1–12, automatic or fill, per breakpoint; offset, order and vertical alignment;
+- **Wider / Narrower**: one twelfth at a time, traded with one neighbour only; a column never goes below 1;
+- **Equal column widths** and **Reset column widths** on rows (see the menu table).
+
+Moves only rebalance the rows they change (a column leaving or joining a row); every other row keeps its widths.
 
 ### Move To dialog
 
@@ -58,12 +89,6 @@ The **Reorder** toolbar button opens a tree of the whole layout next to it (reme
 - **Alt+arrow keys** move the focused element, **Space** selects several elements of the same kind; the selection bar
   moves them together (Move to…, Move…) or deletes them;
 - focusing an item highlights the element in the layout. The tree is rebuilt after every change, undo and redo.
-
-### Drag and drop
-
-Drag and drop is **off by default**: everything is done with the controls above. The **Drag and drop** toolbar
-toggle turns it on (remembered per browser); drops then go through the same rules, and a drop at an invalid place
-changes nothing.
 
 ### Undo, redo and unsaved changes
 
@@ -108,10 +133,10 @@ reading.
 ## Architecture
 
 ```
-            menus, buttons, keyboard      click-to-move      Move To dialog      reorder tree      drag and drop
-                    (editor.js)           (move-mode.js)     (move-dialog.js)   (reorder-tree.js)  (layoutmanager.js)
-                         \                     |                   |                  |                /
-                          +--------------------+---------+---------+------------------+---------------+
+     menus, buttons, keyboard     click-to-move     Move To dialog     reorder tree      Add Particle
+           (editor.js)            (move-mode.js)    (move-dialog.js)  (reorder-tree.js)  (add-content.js)
+                \                      |                 |                  |                 /
+                 +---------------------+--------+--------+------------------+-----------------+
                                                          |
                                            LayoutOperations (operations.js)
                                 transaction · move · moveMany · step · remove · duplicate · update
@@ -183,7 +208,7 @@ ops.on('change', ({ message }) => { /* refresh your UI */ });
 ```
 
 `node` is the element in the layout (`[data-lm-id]`). Never change the layout DOM directly: the history, the
-unsaved indicator, the tree and the drop zones would not follow.
+unsaved indicator and the tree would not follow.
 
 ### Extending
 
@@ -219,7 +244,8 @@ JavaScript string goes into `platforms/common/translations/en/platform.yaml`, th
 | --- | --- |
 | Structure rules and operations | `tests/js/admin/lm/operations.test.js` (the Pulse default layout: `pulse-layout.json`) |
 | Editor, menus, click-to-move, Move To, tree, settings, shortcuts | `tests/js/admin/lm/editor.test.js` |
-| Drag and drop through the operations | `tests/js/admin/lm/layoutmanager*.test.js` |
+| No drag and drop, stable move mode, Add Particle, column widths | `tests/js/admin/lm/editor.test.js` |
+| Layout page state: Clear Layout, empty rows, unsaved changes | `tests/js/admin/lm/layoutmanager.test.js` |
 | Settings saved with the layout | `tests/integration/Component/Layout/Format3Test.php` |
 | Frontend classes of the settings | `tests/integration/Layouts/PageRenderingTest.php` |
 | Real sites (keyboard, touch, Move To, tree, save and reload, frontend order, screenshots) | `tests/e2e/specs/admin-layout-manager.spec.ts` (`@mutating`) |
