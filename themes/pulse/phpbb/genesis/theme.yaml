@@ -1,0 +1,104 @@
+details:
+  name: Pulse
+  version: '@version@'
+  icon: circle-play
+  date: '@versiondate@'
+  author:
+    name: Dazzle Software, LLC
+    email: 'support@dazzlesoftware.org'
+    link: 'https://dazzlesoftware.org'
+
+  documentation:
+    link: 'https://codex.dazzlecms.org'
+
+  support:
+    link: 'https://gitter.im/genesis/genesis'
+
+
+  copyright: Copyright (C) 2026 Dazzle Software, LLC
+  license: GPLv3 and later
+  description: 'Pulse: an application-style base theme for media and streaming platforms'
+  images:
+    thumbnail: 'screenshot.png'
+    preview: 'screenshot.png'
+
+configuration:
+  genesis:
+    platform: phpbb
+    engine: genesis-core
+
+  theme:
+    parent: pulse
+    base: 'genesis-theme://common'
+    file: 'genesis-theme://includes/theme.php'
+    class: '\Genesis\Framework\Theme'
+
+  css:
+    compiler: '\Genesis\Component\Stylesheet\ScssCompiler'
+    target: 'genesis-theme://css-compiled'
+    paths:
+      - 'genesis-theme://scss'
+      - 'genesis-engine://scss'
+    files:
+      - pulse
+      - pulse-phpbb
+      - custom
+    persistent:
+      - pulse
+    overrides:
+      - pulse-phpbb
+      - custom
+
+  dependencies:
+    genesis: '@genesis_version@'
+
+  section-variations:
+    Pulse Shell:
+      pulse-sidebar-overlay: 'Sidebar: Offcanvas at Every Width'
+      pulse-centered: 'Content: Centred Column'
+      pulse-narrow: 'Content: Narrow Reading Width'
+      pulse-dense: 'Spacing: Dense'
+      pulse-flush: 'Spacing: No Padding'
+      pulse-surface: 'Background: Surface'
+    Utility:
+      nomarginall: 'No Margin'
+      nopaddingall: 'No Padding'
+
+  block-variations:
+    Pulse Panels:
+      pulse-panel: 'Panel'
+      pulse-panel-outline: 'Panel Outline'
+      pulse-panel-accent: 'Panel Accent'
+    Header Blocks:
+      pulse-grow: 'Grow (fill remaining width)'
+      pulse-push-end: 'Push to End'
+      pulse-hide-mobile: 'Hide on Phones'
+    Utility:
+      center: 'Center'
+      equal-height: 'Equal Height'
+      align-right: 'Align Right'
+      align-left: 'Align Left'
+      nomarginall: 'No Margin'
+      nopaddingall: 'No Padding'
+
+admin:
+  styles:
+    core:
+      - appearance
+      - accent
+      - dark
+      - light
+      - font
+      - typography
+      - shape
+    section:
+      - header
+      - sidebar
+      - content
+      - footer
+      - offcanvas
+    configuration:
+      - buttons
+      - navigation
+      - menu
+      - breakpoints

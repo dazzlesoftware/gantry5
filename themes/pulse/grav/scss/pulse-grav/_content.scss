@@ -1,0 +1,189 @@
+// Grav pages: page content, blog lists (blog_list / partials/blog_item), modular pages, the
+// previous/next links, taxonomy and SimpleSearch results.
+
+.e-content,
+.list-blog,
+.modular-row {
+    overflow-wrap: break-word;
+}
+
+// A page reads in a narrow column (wide layouts keep the full width).
+#g-mainbar > .g-content > .e-content,
+.pulse-main .h-entry:not(.list-item) {
+    max-width: var(--pulse-content-narrow);
+    margin: 0 auto;
+}
+
+.pulse-main.pulse-wide .h-entry:not(.list-item) {
+    max-width: none;
+}
+
+.e-content {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+
+    img {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--pulse-radius-sm);
+    }
+
+    blockquote {
+        margin: 1.5rem 0;
+        padding: 0.25rem 0 0.25rem 1rem;
+        border-left: 4px solid var(--pulse-accent);
+    }
+
+    pre {
+        padding: 1rem;
+        overflow: auto;
+        border: 1px solid var(--pulse-border);
+        border-radius: var(--pulse-radius-sm);
+        background: var(--pulse-surface-bg);
+        font-family: var(--pulse-font-mono);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th,
+        td {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--pulse-border);
+        }
+    }
+}
+
+// Blog list: the items as cards in a grid.
+.list-blog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--pulse-grid-gap);
+}
+
+.list-item {
+    padding: 1rem;
+    border: 1px solid var(--pulse-border);
+    border-radius: var(--pulse-radius);
+    background: var(--pulse-card-bg);
+
+    .list-blog-header {
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-bottom: 0.75rem;
+            border-radius: var(--pulse-radius-media);
+        }
+
+        .p-name {
+            margin: 0 0 0.25rem;
+            font-size: var(--pulse-h3, 1.25rem);
+            line-height: 1.3;
+
+            a {
+                color: var(--pulse-text);
+                text-decoration: none;
+
+                &:hover,
+                &:focus-visible {
+                    color: var(--pulse-link-hover);
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+
+    .p-summary,
+    .e-content {
+        font-size: 1rem;
+        color: var(--pulse-muted);
+    }
+}
+
+.list-blog-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: var(--pulse-small);
+    color: var(--pulse-muted);
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 1.5rem;
+        color: inherit;
+    }
+}
+
+.read-more,
+.prev-next a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.5rem;
+}
+
+.prev-next {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+// Grav's pagination plugin uses Bootstrap's .pagination markup (styled by Pulse); its plain list:
+ul.pagination {
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding: 0;
+    list-style: none;
+}
+
+// Modular pages (features and showcase of the engine's modular templates).
+.modular-row {
+    margin-bottom: var(--pulse-section-gap, 2rem);
+}
+
+.showcase {
+    padding: 2rem;
+    border-radius: var(--pulse-radius);
+    background: var(--pulse-surface-bg);
+    text-align: center;
+}
+
+.feature-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--pulse-grid-gap);
+}
+
+.feature {
+    padding: 1rem;
+    border: 1px solid var(--pulse-border);
+    border-radius: var(--pulse-radius);
+    background: var(--pulse-card-bg);
+
+    .fa,
+    .fas,
+    .far {
+        color: var(--pulse-accent);
+    }
+}
+
+// SimpleSearch results.
+.simplesearch {
+    .search-header,
+    .search-details {
+        color: var(--pulse-muted);
+        font-size: var(--pulse-small);
+    }
+
+    .search-item {
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--pulse-border);
+    }
+}

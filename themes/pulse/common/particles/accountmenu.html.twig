@@ -6,7 +6,8 @@
 {% endblock %}
 
 {% block particle %}
-    {# pulse_account: the platform account service (Joomla: includes/theme.php, com_users). #}
+    {# pulse_account: the platform account service (includes/theme.php of the platform: Joomla com_users,
+       WordPress, Grav's Login plugin, phpBB's user control panel). #}
     {% if pulse_account is defined %}
         {% set account = pulse_account %}
         {% if account.guest %}
@@ -43,7 +44,10 @@
                     <li><hr class="dropdown-divider"></li>
                     {% if particle.showprofile|default(1) %}
                         <li><a class="dropdown-item" href="{{ account.profileUrl|e }}"><i class="fa-regular fa-user fa-fw" aria-hidden="true"></i> Your profile</a></li>
-                        <li><a class="dropdown-item" href="{{ account.editProfileUrl|e }}"><i class="fa-solid fa-user-pen fa-fw" aria-hidden="true"></i> Edit profile</a></li>
+                        {# Not when it is the same page (WordPress: users without posts have no author page). #}
+                        {% if account.editProfileUrl and account.editProfileUrl != account.profileUrl %}
+                            <li><a class="dropdown-item" href="{{ account.editProfileUrl|e }}"><i class="fa-solid fa-user-pen fa-fw" aria-hidden="true"></i> Edit profile</a></li>
+                        {% endif %}
                     {% endif %}
                     {% for link in links %}
                         {% if link.divider|default(false) %}<li><hr class="dropdown-divider"></li>

@@ -3,7 +3,8 @@
 declare(strict_types=1);
 
 /**
- * Generates the Pulse layout presets: themes/pulse/common/layouts/*.yaml.
+ * Generates the Pulse layout presets: themes/pulse/common/layouts/*.yaml, and the home preset of
+ * WordPress, Grav and phpBB (themes/pulse/<platform>/layouts/home.yaml).
  *
  *   php bin/builder/pulse/generate-layouts.php
  *
@@ -241,6 +242,23 @@ $home['content'] += [
 ];
 $layouts['home'] = $home;
 
+// Home of the other platforms (themes/pulse/<platform>/layouts/home.yaml, which replaces the common
+// preset there). WordPress: posts (sticky posts are the featured ones), most discussed by comments.
+// Grav and phpBB have no content source: their home is the page (Grav) or the board index (phpBB)
+// in the shell, with the module positions around it.
+$platformLayouts = [];
+$posts = static fn (array $query): array => $query + ['source' => 'wordpress.post', 'orderby' => 'published', 'ordering' => 'DESC'];
+$wordpressHome = $home;
+$wordpressHome['content']['mediafeatured-8001']['attributes']['content'] = $posts(['featured' => 'only', 'limit' => 4]);
+$wordpressHome['content']['mediagrid-8002']['attributes']['content'] = $posts(['featured' => 'exclude', 'limit' => 12]);
+$wordpressHome['content']['mediacarousel-8003'] = ['title' => 'Most discussed', 'attributes' => ['title' => 'Most discussed', 'titleicon' => 'fa-solid fa-comments', 'minwidth' => '17rem',
+    'content' => $posts(['orderby' => 'comments', 'limit' => 10]), 'items' => []]];
+$platformLayouts['wordpress']['home'] = $wordpressHome;
+
+$pageHome = layout(['name' => 'home', 'image' => 'default']);
+$platformLayouts['grav']['home'] = $pageHome;
+$platformLayouts['phpbb']['home'] = $pageHome;
+
 // Authentication: minimal header, a centred card, no sidebar.
 $auth = layout(['name' => 'authentication', 'nav' => 'none', 'minimal' => true, 'mainClass' => 'pulse-auth', 'image' => 'body-only',
     'mainRows' => [['system-messages-2002'], ['system-content-2003']]]);
@@ -268,9 +286,21 @@ $layouts['_body_only'] = [
 // ------------------------------------------------------------- demonstration presets
 require __DIR__ . '/demo-layouts.php';
 
-foreach ($layouts as $file => $data) {
+$write = static function (string $folder, string $file, array $data): void {
     $yaml = Yaml::dump($data, 20, 2, Yaml::DUMP_EMPTY_ARRAY_AS_SEQUENCE);
     $yaml = str_replace("[]", "{  }", $yaml);
-    file_put_contents("{$out}/{$file}.yaml", $yaml);
-    echo "{$file}.yaml\n";
+    if (!is_dir($folder)) {
+        mkdir($folder, 0777, true);
+    }
+    file_put_contents("{$folder}/{$file}.yaml", $yaml);
+    echo basename(dirname($folder)) . "/layouts/{$file}.yaml\n";
+};
+
+foreach ($layouts as $file => $data) {
+    $write($out, $file, $data);
+}
+foreach ($platformLayouts as $platform => $files) {
+    foreach ($files as $file => $data) {
+        $write(dirname($out, 2) . "/{$platform}/layouts", $file, $data);
+    }
 }

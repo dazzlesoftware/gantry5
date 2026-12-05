@@ -1,0 +1,24 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
+
+// Load Template Configuration
+@import "configuration/base";
+
+//-------------------------------------------
+
+// PHPBB THEME SPECIFIC
+
+// Bootstrap's breakpoint mixins and functions (contrast-ratio()); no CSS output.
+@import "genesis-core/mixins/breakpoints";
+@import "vendor/bootstrap5/functions";
+@import "pulse/styles/mixins";
+
+// Bootstrap's and Pulse's base styles reconciled with prosilver's, inside phpBB's page.
+@import "phpbb-compat";
+
+// Pulse's styling of phpBB's own (prosilver-derived) forum markup, with the --pulse-* tokens.
+@import "phpbb";
+
+//-------------------------------------------

@@ -1,0 +1,14 @@
+{#
+    Pulse page shell (phpBB). Replaces the engine's partials/page.html.twig and adds the shell of every
+    platform (@particles/pulse/shell-top.html.twig and shell-bottom.html.twig).
+#}
+{% extends "@genesis-core/page.html.twig" %}
+
+{% block body_top %}
+    {% include '@particles/pulse/shell-top.html.twig' %}
+{% endblock %}
+
+{% block body_bottom %}
+    {{ parent() }}
+    {% include '@particles/pulse/shell-bottom.html.twig' %}
+{% endblock %}

@@ -1,0 +1,646 @@
+// Pulse styling for phpBB's own (prosilver-derived) markup.
+//
+// phpBB's captured page body isn't rendered through Genesis particles (see
+// platforms/phpbb/genesis/event/listener.php): it is phpBB's own template output, with phpBB's own class names
+// (.forabg, .forumbg, .postbody, ...), inside #phpbb (overall_header.html). This file maps those class names
+// onto Pulse's design tokens (the --pulse-* custom properties, so it follows the dark and light appearance).
+// prosilver's stylesheets (the style's theme/*.css) still provide layout and structure; Pulse's copy of
+// colours.css uses the same tokens, and _phpbb-compat.scss first reconciles them with Bootstrap's base styles.
+//
+// Cascade: this compiled file is linked BEFORE phpBB's own stylesheet.css (and its colours.css), so at equal
+// specificity prosilver wins from source order. The selectors below start with #phpbb (phpBB's page) and so are
+// more specific than prosilver's class selectors, without !important.
+
+// A control height shared by phpBB's toolbar buttons, the search boxes and the text fields next to them.
+$phpbb-control-font-size: 0.8125rem;
+$phpbb-control-line-height: 1.4;
+$phpbb-control-padding-y: 0.3rem;
+$phpbb-control-padding-x: 0.75rem;
+
+// ---------------------------------------------------------------------------
+// phpBB's page: type and links
+// ---------------------------------------------------------------------------
+
+// The style's stylesheets set their fonts through these properties (prosilver's font stacks are the fallbacks).
+#phpbb {
+    --phpbb-font-family: #{var(--pulse-font-body)};
+    --phpbb-font-family-title: var(--pulse-font-title);
+    color: var(--pulse-text);
+
+    h1, h2, h3, h4, h5, h6,
+    .forumtitle, .topictitle, .panel h2, .panel h3 {
+        font-family: var(--pulse-font-title);
+        font-weight: 600;
+    }
+
+    a {
+        color: var(--pulse-link);
+        transition: color 0.2s;
+
+        &:hover {
+            color: var(--pulse-link-hover);
+        }
+    }
+
+    .forumtitle, .topictitle {
+        color: var(--pulse-text);
+
+        &:hover {
+            color: var(--pulse-link);
+        }
+    }
+
+    .postlink {
+        color: var(--pulse-link);
+        border-bottom-color: var(--pulse-link);
+
+        &:hover {
+            background: var(--pulse-surface-bg);
+            color: var(--pulse-link-hover);
+        }
+    }
+
+    input[type=checkbox], input[type=radio] {
+        accent-color: var(--pulse-accent);
+    }
+
+    // The last post's subject in the forum list: a 24px target (WCAG 2.5.8), however short the subject.
+    a.lastsubject {
+        display: inline-block;
+        min-width: 24px;
+        min-height: 24px;
+        line-height: 24px;
+    }
+}
+
+// Group colours (Administrators, Moderators, ...) are inline styles chosen for prosilver's light page; most are
+// unreadable on the dark page (#AA0000 on Pulse's dark surface: 2.4:1). In dark mode names in a group colour use
+// the text colour (they stay bold); !important is the only way past an inline style.
+[data-bs-theme=dark] #phpbb .username-coloured {
+    color: var(--pulse-text) !important;
+}
+
+// ---------------------------------------------------------------------------
+// phpBB's navigation bars (navbar_header.html, navbar_footer.html)
+// ---------------------------------------------------------------------------
+
+#phpbb {
+    .phpbb-navbar {
+        background: var(--pulse-surface-bg);
+        background-image: none;
+        border: 0;
+        border-radius: var(--pulse-radius-sm);
+        box-shadow: none;
+        margin-bottom: 0.75rem;
+        padding: 0.25rem 0.75rem;
+
+        ul.linklist {
+            padding: 0;
+        }
+
+        ul.navlinks {
+            border-top: 1px solid var(--pulse-border);
+        }
+    }
+
+    .page-footer .phpbb-navbar {
+        margin-top: 0.75rem;
+    }
+
+    // Breadcrumbs and search box share the second line of the bar; on narrow screens the search box gets a line
+    // of its own.
+    .navbar-secondary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 1rem;
+        border-top: 1px solid var(--pulse-border);
+
+        .nav-breadcrumbs-container {
+            flex: 1 1 15rem;
+            min-width: 0;
+        }
+
+        ul.navlinks {
+            border-top: 0;
+        }
+
+        .search-header {
+            flex: 0 1 auto;
+            float: none;
+            margin: 0.375rem 0;
+        }
+
+        @include media-breakpoint-down(sm) {
+            .search-header {
+                flex: 1 1 100%;
+
+                fieldset {
+                    display: flex;
+                }
+
+                .inputbox {
+                    flex: 1 1 auto;
+                    width: auto;
+                }
+            }
+        }
+    }
+
+    // The search box of the bar: a field with its two buttons attached, in the bar's colours.
+    .search-header {
+        border-radius: var(--pulse-radius-sm);
+        box-shadow: none;
+
+        .inputbox {
+            border: 1px solid var(--pulse-border);
+        }
+    }
+
+    .breadcrumbs .crumb {
+        font-weight: 600;
+    }
+
+    .dropdown-trigger:focus-visible,
+    .phpbb-navbar a:focus-visible {
+        outline: 2px solid var(--pulse-link);
+        outline-offset: 2px;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Panels & boxes (forum list, topic list, login box, generic content panels)
+// ---------------------------------------------------------------------------
+
+#phpbb {
+    .panel {
+        background: var(--pulse-card-bg);
+        border: 1px solid var(--pulse-border);
+        border-radius: var(--pulse-radius-sm);
+        box-shadow: none;
+    }
+
+    .panel.bg2, .panel.bg3 {
+        background: var(--pulse-surface-bg);
+    }
+
+    // The card is the list itself: phpBB's outer wrapper gets no padding of its own (prosilver's 5px inset the
+    // lists from every other block of the page).
+    .forabg, .forumbg {
+        border: 1px solid var(--pulse-border);
+        border-radius: var(--pulse-radius-sm);
+        box-shadow: none;
+        background: var(--pulse-card-bg);
+        background-image: none;
+        padding: 0;
+        overflow: hidden;
+        margin-bottom: 0.75rem;
+    }
+
+    .forabg .header, .forumbg .header {
+        background: var(--pulse-surface-bg);
+        background-image: none;
+        color: var(--pulse-text);
+        border: 0;
+
+        a, li, .responsive-show {
+            color: var(--pulse-text);
+        }
+
+        a:hover {
+            color: var(--pulse-accent);
+        }
+
+        dt, dd {
+            padding-top: 0.375rem;
+            padding-bottom: 0.375rem;
+        }
+
+        dt .list-inner {
+            padding-left: 0.625rem;
+        }
+    }
+
+    // The header row of the tables in these cards (member list, team page, member search): the card's header bar,
+    // like the lists'. prosilver's header text is white for its coloured .forumbg; on Pulse's light table
+    // header (styles/_tables.scss: th on var(--pulse-surface-bg)) it was 1.15:1.
+    .forumbg table.table1 thead th {
+        background: var(--pulse-surface-bg);
+        color: var(--pulse-text);
+        padding-top: 0.375rem;
+        padding-bottom: 0.375rem;
+
+        a {
+            color: var(--pulse-text);
+
+            &:hover {
+                color: var(--pulse-accent);
+            }
+        }
+    }
+
+    ul.forums, ul.topics {
+        background: transparent;
+        background-image: none;
+    }
+
+    li.row {
+        background: transparent;
+        border-top-color: transparent;
+        border-bottom: 1px solid var(--pulse-border);
+        transition: background 0.15s;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        &:hover {
+            background: var(--pulse-surface-bg);
+        }
+    }
+
+    ul.topiclist li {
+        color: var(--pulse-text);
+    }
+
+    ul.topiclist dd, ul.topiclist li.row dd {
+        border-left-color: var(--pulse-border);
+    }
+
+    // Jumpbox (forum-select dropdown)
+    .jumpbox-cat-link {
+        background: var(--pulse-surface-bg);
+        border-top-color: var(--pulse-surface-bg);
+        color: var(--pulse-text);
+
+        &:hover {
+            background-color: var(--pulse-accent);
+            border-top-color: var(--pulse-accent);
+            color: var(--pulse-on-accent);
+        }
+    }
+
+    .jumpbox-forum-link, .jumpbox-sub-link {
+        background: var(--pulse-surface-bg);
+
+        &:hover {
+            background: var(--pulse-accent-soft);
+        }
+    }
+
+    // UCP/MCP tabs
+    .tabs .tab > a {
+        background: var(--pulse-surface-bg);
+        color: var(--pulse-text);
+
+        &:hover {
+            background: var(--pulse-hover-bg);
+            // The link colour is 4.0:1 on this darker background: 8% darker (5.3:1).
+            color: var(--pulse-link-hover);
+        }
+    }
+
+    .tabs .activetab > a,
+    .tabs .activetab > a:hover {
+        background: var(--pulse-card-bg);
+        background-image: none;
+        border-color: var(--pulse-border);
+        box-shadow: none;
+        color: var(--pulse-text);
+    }
+
+    .minitabs .tab > a {
+        background: var(--pulse-surface-bg);
+    }
+
+    .minitabs .activetab > a,
+    .minitabs .activetab > a:hover {
+        background: var(--pulse-card-bg);
+        color: var(--pulse-text);
+    }
+
+    .navigation a {
+        background: var(--pulse-surface-bg);
+        color: var(--pulse-text);
+
+        &:hover {
+            background: var(--pulse-hover-bg);
+            // The link colour is 4.0:1 on this darker background: 8% darker (5.3:1).
+            color: var(--pulse-link-hover);
+        }
+    }
+
+    .navigation .active-subsection a {
+        background: var(--pulse-card-bg);
+        color: var(--pulse-link);
+
+        &:hover {
+            color: var(--pulse-link);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Buttons
+// ---------------------------------------------------------------------------
+//
+// Form buttons (Login, Register, Submit, ...): Pulse's buttons. Toolbar buttons (.button: Post reply, the topic
+// tools and sort dropdowns, Jump to, the search buttons): one control height with the fields next to them; the
+// main action in Pulse's accent, the others outlined.
+
+#phpbb {
+    a.button1, input.button1,
+    a.button2, input.button2,
+    input.button3,
+    input[type="submit"], input[type="button"], input[type="reset"] {
+        display: inline-block;
+        font-family: var(--pulse-font-title);
+        font-weight: 600;
+        font-size: $phpbb-control-font-size;
+        line-height: $phpbb-control-line-height;
+        letter-spacing: 0.05rem;
+        text-transform: uppercase;
+        background: var(--pulse-accent);
+        background-image: none;
+        color: var(--pulse-on-accent);
+        border: 1px solid transparent;
+        border-radius: 2.5rem;
+        padding: 0.45rem 1.5rem;
+        text-shadow: none;
+        transition: background 0.2s;
+
+        &:hover, &:focus, &:active {
+            background: var(--pulse-accent);
+            background-image: none;
+            border-color: transparent;
+            color: var(--pulse-on-accent);
+            filter: brightness(1.08);
+        }
+    }
+
+    a.button2, input.button2 {
+        background: var(--pulse-accent);
+
+        &:hover, &:focus, &:active {
+            background: var(--pulse-accent);
+        }
+    }
+
+    .button {
+        font-family: var(--pulse-font-title);
+        font-size: $phpbb-control-font-size;
+        font-weight: 600;
+        line-height: $phpbb-control-line-height;
+        padding: $phpbb-control-padding-y $phpbb-control-padding-x;
+        background: var(--pulse-card-bg);
+        background-image: none;
+        border: 1px solid var(--pulse-border);
+        border-radius: 2.5rem;
+        box-shadow: none;
+        color: var(--pulse-text);
+        text-shadow: none;
+
+        .icon {
+            color: inherit;
+        }
+
+        &:hover, &:focus {
+            background: var(--pulse-card-bg);
+            border-color: var(--pulse-link);
+            color: var(--pulse-link);
+            text-shadow: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pulse-link);
+            outline-offset: 2px;
+        }
+    }
+
+    .button-icon-only {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    // phpBB's own caret, after the icon of a dropdown button.
+    .caret {
+        border-left-color: var(--pulse-border);
+    }
+
+    // The main action of a toolbar (Post reply, New topic): a link button with text (the dropdown buttons are
+    // spans, the search buttons have their own shape).
+    .action-bar a.button:not(.button-icon-only):not(.button-search-end) {
+        text-transform: uppercase;
+        letter-spacing: 0.05rem;
+        background: var(--pulse-accent);
+        border-color: transparent;
+        color: var(--pulse-on-accent);
+
+        &:hover, &:focus {
+            background: var(--pulse-accent);
+            border-color: transparent;
+            color: var(--pulse-on-accent);
+        }
+    }
+
+    // Search fields with their search and advanced search buttons attached (header bar, forum and topic search).
+    .search-box {
+        .inputbox {
+            height: auto;
+            border-radius: 2.5rem 0 0 2.5rem;
+        }
+
+        .button-search, .button-search-end {
+            border-radius: 0;
+            padding-left: 0.625rem;
+            padding-right: 0.625rem;
+        }
+
+        .button-search {
+            border-left-width: 0;
+        }
+
+        .button-search-end {
+            border-left-width: 0;
+            border-radius: 0 2.5rem 2.5rem 0;
+        }
+    }
+
+    // On phones the forum and topic search box gets a line of its own, as wide as the page (prosilver shrinks
+    // its field to 120px next to the buttons).
+    @include media-breakpoint-down(sm) {
+        .action-bar .search-box {
+            float: none;
+            clear: both;
+            margin: 0.375rem 0;
+
+            fieldset {
+                display: flex;
+            }
+
+            .inputbox {
+                flex: 1 1 auto;
+                width: auto;
+            }
+        }
+    }
+
+    .pagination {
+        li a, li span {
+            background: transparent;
+            border-color: var(--pulse-border);
+            box-shadow: none;
+            color: var(--pulse-text);
+        }
+
+        .button {
+            padding: 0.125rem 0.5rem;
+            font-size: 1em;
+        }
+
+        li.active span {
+            background: var(--pulse-accent);
+            border-color: var(--pulse-accent);
+            color: var(--pulse-on-accent);
+        }
+
+        li a:hover, li a:hover .icon {
+            background: var(--pulse-accent);
+            border-color: var(--pulse-accent);
+            color: var(--pulse-on-accent);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Forms
+// ---------------------------------------------------------------------------
+//
+// Pulse's text fields (Genesis Core and pulse.css style every input[type=text], ...: 1rem text on two lines of
+// height, made for Genesis' forms) at the size of phpBB's forms; prosilver keeps their widths.
+
+#phpbb {
+    input[type="text"], input[type="password"], input[type="email"],
+    input[type="number"], input[type="search"], input[type="url"],
+    textarea, select, .inputbox {
+        background-color: var(--pulse-card-bg);
+        border: 1px solid var(--pulse-border);
+        border-radius: var(--pulse-radius-sm);
+        color: var(--pulse-text);
+        font-size: $phpbb-control-font-size;
+        line-height: $phpbb-control-line-height;
+        padding: $phpbb-control-padding-y 0.625rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+
+        &:hover {
+            border-color: var(--pulse-muted);
+            box-shadow: none;
+        }
+
+        &:focus {
+            border-color: var(--pulse-focus);
+            box-shadow: 0 0 0 0.2rem var(--pulse-accent-soft);
+            outline: none;
+        }
+    }
+
+    select[multiple], select[size] {
+        padding: 0.25rem;
+    }
+
+    textarea {
+        line-height: 1.5;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Post content
+// ---------------------------------------------------------------------------
+
+#phpbb {
+    .post {
+        border-color: var(--pulse-border);
+        background: var(--pulse-card-bg);
+    }
+
+    // Alternating post backgrounds (also used for zebra-striped tables/lists elsewhere) --
+    // prosilver tints these light blue by default; flatten to a barely-there neutral tint so
+    // posts read as plain white cards rather than carrying prosilver's own color identity.
+    .bg1,
+    table.zebra-list tr:nth-child(odd) td, ul.zebra-list li:nth-child(odd),
+    table.zebra-list tr:nth-child(even) td, ul.zebra-list li:nth-child(even) {
+        background: var(--pulse-card-bg);
+    }
+
+    .bg2 {
+        background: var(--pulse-surface-bg);
+    }
+
+    // Table rows set apart with prosilver's .bg3 tint (the groups of UCP > Edit notification options): Pulse's
+    // text colour (prosilver's table text, #536482, is 4.25:1 on that tint).
+    table.table1 tr.bg3 td {
+        color: var(--pulse-text);
+    }
+
+    .postprofile {
+        border-color: var(--pulse-border);
+    }
+
+    .avatar, .no-avatar .avatar-container {
+        border-radius: 50%;
+    }
+
+    .codebox {
+        background: var(--pulse-surface-bg);
+        border: 1px solid var(--pulse-border);
+        border-radius: var(--pulse-radius-sm);
+
+        code {
+            color: var(--pulse-text);
+        }
+    }
+
+    blockquote {
+        border-left: 3px solid var(--pulse-accent);
+        background: var(--pulse-surface-bg);
+        border-radius: 0 var(--pulse-radius-sm) var(--pulse-radius-sm) 0;
+    }
+
+    .signature {
+        border-top: 1px solid var(--pulse-border);
+    }
+
+    .dropdown-extended .header {
+        background: var(--pulse-surface-bg);
+        background-image: none;
+    }
+
+    .dropdown-extended a.mark_read,
+    .dropdown-extended ul li:hover,
+    .search-results li:hover, .search-results li.active {
+        background: var(--pulse-accent-soft);
+    }
+
+    .icon.icon-blue, a:hover .icon.icon-blue {
+        color: var(--pulse-link);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Alerts / notices
+// ---------------------------------------------------------------------------
+
+#phpbb {
+    .error, p.error {
+        color: var(--pulse-danger-text);
+    }
+
+    .confirmbox, .successbox {
+        border-radius: var(--pulse-radius-sm);
+        border: 1px solid var(--pulse-border);
+    }
+
+    .badge {
+        background-color: var(--pulse-accent);
+    }
+}

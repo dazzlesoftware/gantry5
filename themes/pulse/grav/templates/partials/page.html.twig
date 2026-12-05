@@ -1,0 +1,19 @@
+{#
+    Pulse page shell (Grav). Extends the Genesis Core page and adds the shell of every platform
+    (@particles/pulse/shell-top.html.twig and shell-bottom.html.twig). The Grav engine's own
+    partials/page.html.twig is replaced, so its footer block is kept below.
+#}
+{% extends "@genesis-core/page.html.twig" %}
+
+{% block body_top %}
+    {% include '@particles/pulse/shell-top.html.twig' %}
+{% endblock %}
+
+{% block body_bottom %}
+    {{ parent() }}
+    {% include '@particles/pulse/shell-bottom.html.twig' %}
+{% endblock %}
+
+{% block page_footer %}
+    {{ assets.js('bottom')|raw }}
+{% endblock %}

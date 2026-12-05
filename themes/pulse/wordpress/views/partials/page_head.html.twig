@@ -1,0 +1,28 @@
+{#
+    Pulse <head> (WordPress). WordPress renders <head> (wp_head) before the page body, so the appearance script of
+    the Pulse shell is registered here; shell-top.html.twig then skips it. The blocks of the WordPress engine's own
+    partials/page_head.html.twig (replaced by this file) are repeated below.
+#}
+{% extends "@genesis-core/page_head.html.twig" %}
+
+{% block head_stylesheets -%}
+    {% include '@particles/pulse/shell-head.html.twig' %}
+    {{ parent() }}
+{%- endblock %}
+
+{% block head_title -%}
+    <meta http-equiv="Content-Type" content="text/html; charset={{ site.charset }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="profile" href="http://gmpg.org/xfn/11" />
+    <link rel="pingback" href="{{ site.pingback_url }}" />
+{%- endblock %}
+
+{% block head_application -%}
+    {{ wordpress.call('wp_head') }}
+{%- endblock %}
+
+{% block head_platform -%}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ url('genesis-engine://css-compiled/wordpress.css') }}" type="text/css" />
+    <link rel="stylesheet" href="{{ url('genesis-theme://style.css') }}" type="text/css" />
+{%- endblock %}

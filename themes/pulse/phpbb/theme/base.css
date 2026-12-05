@@ -1,0 +1,108 @@
+/* --------------------------------------------------------------
+	$Base
+-------------------------------------------------------------- */
+
+/** {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+*:before,
+*:after {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}*/
+
+/* Define your base font-size here; most elements will inherit this. _NO__DOTCOMMA__AFTER__*/
+/* Genesis renders the document (<html>, <body>): prosilver's document rules apply to phpBB's page, #phpbb
+   (overall_header.html), without the body margins of a standalone page. */
+#phpbb {
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+:where(#phpbb) input,
+:where(#phpbb) button,
+:where(#phpbb) select,
+:where(#phpbb) textarea {
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+:where(#phpbb) figure { margin: 0; }
+:where(#phpbb) img { vertical-align: middle; }
+
+:where(#phpbb) hr {
+	margin-top: 20px;
+	margin-bottom: 20px;
+	border: 0;
+	border-top: 1px solid #e5e5e5;
+}
+
+:where(#phpbb) a {
+	color: #428bca;
+	text-decoration: none;
+}
+
+:where(#phpbb) a:hover,
+:where(#phpbb) a:focus,
+:where(#phpbb) a:active {
+	color: #2a6496;
+	text-decoration: underline;
+}
+
+:where(#phpbb) blockquote,
+:where(#phpbb) dl,
+:where(#phpbb) dd,
+:where(#phpbb) h1,
+:where(#phpbb) h2,
+:where(#phpbb) h3,
+:where(#phpbb) h4,
+:where(#phpbb) h5,
+:where(#phpbb) h6,
+:where(#phpbb) figure,
+:where(#phpbb) p,
+:where(#phpbb) pre { margin: 0; }
+:where(#phpbb) button {
+	background: transparent;
+	border: 0;
+	padding: 0;
+}
+
+/**
+ * Work around a Firefox/IE bug where the transparent `button` background
+ * results in a loss of the default `button` focus styles.
+ */
+:where(#phpbb) button:focus {
+	outline: 1px dotted;
+	outline: 5px auto -webkit-focus-ring-color;
+}
+
+:where(#phpbb) fieldset {
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+
+:where(#phpbb) iframe { border: 0; }
+:where(#phpbb) ol,
+:where(#phpbb) ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/**
+ * Suppress the focus outline on links that cannot be accessed via keyboard.
+ * This prevents an unwanted focus outline from appearing around elements that
+ * might still respond to pointer events.
+ */
+:where(#phpbb) [tabindex="-1"]:focus { outline: none !important; }
+
+/**
+ * Remove double underline from recent version of firefox
+ */
+:where(#phpbb) abbr[title] {
+	text-decoration: none;
+}

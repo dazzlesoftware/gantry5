@@ -1,0 +1,143 @@
+// Forms of the Form and Login plugins (login, registration, profile, contact) with Pulse's controls.
+
+.form-field,
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-label,
+.form-field > label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.form-data input[type="text"],
+.form-data input[type="email"],
+.form-data input[type="password"],
+.form-data input[type="url"],
+.form-data input[type="tel"],
+.form-data input[type="number"],
+.form-data input[type="search"],
+.form-data textarea,
+.form-data select,
+.form-input-wrapper input,
+.form-input-wrapper textarea,
+.form-select-wrapper select {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--pulse-border);
+    border-radius: var(--pulse-radius-sm);
+    background: var(--pulse-input-bg);
+    color: var(--pulse-text);
+
+    &:focus {
+        outline: 2px solid var(--pulse-focus);
+        outline-offset: 1px;
+    }
+}
+
+.form-data .checkboxes,
+.form-data .radio {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.form-errors,
+.form-field .form-errors {
+    margin-top: 0.25rem;
+    font-size: var(--pulse-small);
+    color: var(--pulse-danger-text);
+}
+
+.buttons,
+.button-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.button,
+button.button,
+input.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--pulse-btn-radius, var(--pulse-radius-sm));
+    background: var(--pulse-accent);
+    color: var(--pulse-on-accent);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    &.secondary {
+        border-color: var(--pulse-border);
+        background: transparent;
+        color: var(--pulse-text);
+    }
+
+    &:hover,
+    &:focus-visible {
+        filter: brightness(1.08);
+    }
+}
+
+// The Login plugin's forms read as a centred card.
+#grav-login,
+#grav-register,
+.login-form,
+.form-profile {
+    max-width: 28rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+    border: 1px solid var(--pulse-border);
+    border-radius: var(--pulse-radius);
+    background: var(--pulse-card-bg);
+
+    h1,
+    h2,
+    h3 {
+        margin-top: 0;
+    }
+
+    .rememberme {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .forgot,
+    .forgot a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 1.5rem;
+    }
+}
+
+// Grav's notices (messages of the Form and Login plugins).
+.notices {
+    margin-bottom: 1rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--pulse-border);
+    border-left: 4px solid var(--pulse-accent);
+    border-radius: var(--pulse-radius-sm);
+    background: var(--pulse-surface-bg);
+    color: var(--pulse-text);
+
+    &.green,
+    &.success { border-left-color: #22c55e; }
+    &.yellow,
+    &.warning { border-left-color: #f59e0b; }
+    &.red,
+    &.error { border-left-color: var(--pulse-live); }
+
+    p {
+        margin: 0;
+    }
+}

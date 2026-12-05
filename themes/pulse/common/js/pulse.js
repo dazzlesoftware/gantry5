@@ -264,6 +264,22 @@
                 }
             });
 
+            // Grav's SimpleSearch takes the keywords in the path (<route>/query<separator><keywords>), not in
+            // a query string: the platform's search form (data-pulse-search-client) is opened by script.
+            const form = search.querySelector('form');
+            if (form && input && form.getAttribute('data-pulse-search-client') === 'simplesearch') {
+                form.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    const value = input.value.trim();
+                    const min = parseInt(form.getAttribute('data-pulse-search-min') || '3', 10) || 0;
+                    if (value.length < min) {
+                        input.focus();
+                        return;
+                    }
+                    window.location.href = form.getAttribute('action') + (form.getAttribute('data-pulse-search-separator') || ':') + encodeURIComponent(value);
+                });
+            }
+
             if (search.hasAttribute('data-pulse-search-shortcut') && input) {
                 document.addEventListener('keydown', (event) => {
                     const target = event.target;

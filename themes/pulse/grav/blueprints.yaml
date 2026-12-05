@@ -1,0 +1,23 @@
+name: Pulse
+version: "@version@"
+description: "Pulse: an application-style base theme for media and streaming platforms."
+icon: genesis
+author:
+  name: Dazzle Software
+  email: 'support@dazzlesoftware.org'
+  url: 'https://dazzlesoftware.org'
+homepage: 'https://dazzlesoftware.org'
+readme: 'https://github.com/dazzlesoftware/gantry5/blob/develop/README.md'
+keywords: genesis, theme
+bugs: 'https://github.com/dazzlesoftware/gantry5/issues'
+license: GPL-3.0-or-later
+
+compatibility:
+  grav: ['1.7', '2.0']
+dependencies:
+  - { name: grav, version: '>=1.7' }
+  - { name: genesis, version: '>=1.0' }
+
+form:
+  validation: loose
+  fields:

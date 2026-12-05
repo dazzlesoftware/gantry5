@@ -350,9 +350,16 @@ class Position extends Collection
     protected function load(?array $data): void
     {
         if ($data === null) {
-            $file = $this->file();
-            $data = (array)$file->content();
-            $file->free();
+            $uri = $this->path() . '.yaml';
+            if ($this->locator()->findResource($uri, true, false) || $this->locator()->findResource($uri, true, true)) {
+                $file = $this->file();
+                $data = (array)$file->content();
+                $file->free();
+            } else {
+                // The positions stream has no location yet (phpBB: its cache folder before anything was saved):
+                // the position is empty.
+                $data = [];
+            }
         }
 
         $this->title = isset($data['title']) ? $data['title'] : $this->name;

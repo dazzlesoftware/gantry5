@@ -1,0 +1,108 @@
+// WordPress core content: block editor blocks, alignments, captions and galleries.
+
+.entry-content,
+.post-content,
+.platform-content {
+    .alignleft {
+        float: left;
+        margin: 0.25rem 1.5rem 1rem 0;
+    }
+
+    .alignright {
+        float: right;
+        margin: 0.25rem 0 1rem 1.5rem;
+    }
+
+    .aligncenter {
+        display: block;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .alignwide,
+    .alignfull {
+        max-width: none;
+    }
+
+    figure {
+        margin: 0 0 1.5rem;
+    }
+
+    figcaption,
+    .wp-caption-text,
+    .wp-element-caption {
+        margin-top: 0.5rem;
+        font-size: var(--pulse-small);
+        color: var(--pulse-muted);
+    }
+
+    .wp-caption {
+        max-width: 100%;
+    }
+
+    blockquote,
+    .wp-block-quote {
+        margin: 1.5rem 0;
+        padding: 0.25rem 0 0.25rem 1rem;
+        border-left: 4px solid var(--pulse-accent);
+        color: var(--pulse-text);
+
+        cite {
+            font-size: var(--pulse-small);
+            color: var(--pulse-muted);
+        }
+    }
+
+    pre,
+    .wp-block-code {
+        padding: 1rem;
+        overflow: auto;
+        border: 1px solid var(--pulse-border);
+        border-radius: var(--pulse-radius-sm);
+        background: var(--pulse-surface-bg);
+        color: var(--pulse-text);
+        font-family: var(--pulse-font-mono);
+    }
+
+    table,
+    .wp-block-table table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th,
+        td {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--pulse-border);
+        }
+    }
+
+    .wp-block-separator,
+    hr {
+        border: 0;
+        border-top: 1px solid var(--pulse-border);
+        opacity: 1;
+    }
+
+    .wp-block-button__link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.5rem;
+        padding: 0.5rem 1.25rem;
+        border-radius: var(--pulse-btn-radius, var(--pulse-radius-sm));
+        background: var(--pulse-accent);
+        color: var(--pulse-on-accent);
+        text-decoration: none;
+    }
+
+    .wp-block-image img,
+    .wp-block-gallery img {
+        height: auto;
+        border-radius: var(--pulse-radius-sm);
+    }
+
+    .wp-block-embed iframe,
+    .wp-block-video video {
+        width: 100%;
+        border-radius: var(--pulse-radius-media);
+    }
+}

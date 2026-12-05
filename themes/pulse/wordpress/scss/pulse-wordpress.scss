@@ -1,0 +1,29 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
+
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+// No optional Genesis Core alerts: their fixed light colours fail contrast in dark mode, and Pulse
+// styles .alert through Bootstrap (scss/pulse/styles/_bootstrap.scss).
+
+// Load Theme Variable Driven Genesis Core Elements
+@import "wordpress/theme/base";
+
+// Load Template Configuration
+@import "configuration/base";
+@import "pulse/styles/mixins";
+
+//-------------------------------------------
+
+// WORDPRESS THEME SPECIFIC (the markup of views/*.html.twig and WordPress core; colours come from
+// the --pulse-* tokens, so they follow the dark and light appearance)
+@import "pulse-wordpress/content";
+@import "pulse-wordpress/blocks";
+@import "pulse-wordpress/comments";
+@import "pulse-wordpress/widgets";
+
+//-------------------------------------------

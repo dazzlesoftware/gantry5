@@ -1,0 +1,150 @@
+/* Print Style Sheet
+---------------------------------------- */
+
+
+/* Lots still TODO here! */
+
+/* General markup styles */
+:where(#phpbb) * {
+	padding: 0;
+	margin: 0;
+}
+
+body {
+	font: 11pt Verdana, Arial, Helvetica, sans-serif;
+	color:#000000;
+}
+
+:where(#phpbb) a:link		{ color: #000000; text-decoration: none; }
+:where(#phpbb) a:visited	{ color: #000000; text-decoration: none; }
+:where(#phpbb) a:active	{ color: #000000; text-decoration: none; }
+
+:where(#phpbb) img, :where(#phpbb) .noprint, :where(#phpbb) .phpbb-navbar, :where(#phpbb) .box1, :where(#phpbb) .divider, :where(#phpbb) .signature { display: none; }
+/* Display smilies (Bug #47265) */
+:where(#phpbb) .content img {
+	display: inline;
+}
+
+/* Container for the main body */
+:where(#phpbb) .wrap {
+	margin: 0 2em;
+}
+
+:where(#phpbb) p { font-size: 85%; }
+:where(#phpbb) .copyright { font-size: 75%; }
+:where(#phpbb) .page-number { float: right; width: auto; text-align: right; font-size: 75%; }
+
+:where(#phpbb) h1, :where(#phpbb) h2, :where(#phpbb) h3, :where(#phpbb) h1 a, :where(#phpbb) h2 a, :where(#phpbb) h3 a {
+	font-family: "Trebuchet MS", georgia, Verdana, Sans-serif;
+	color: #000000;
+	background: none;
+	text-decoration: none;
+	font-weight: bold;
+}
+
+:where(#phpbb) h1 { font-size: 20pt; }
+:where(#phpbb) h2 { font-size: 16pt; margin-top: 1em; }
+:where(#phpbb) h3 { font-size: 14pt; margin-top: 1em; }
+
+:where(#phpbb) .content {
+	font-size: 11pt;
+	line-height: 14pt;
+	margin-bottom: 1em;
+	font-family: "Lucida Grande", "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif;
+	overflow: hidden;
+}
+
+/* CSS2 Print tip from: http://www.alistapart.com/articles/goingtoprint/ */
+:where(#phpbb) .postbody a:link, :where(#phpbb) .postbody a:visited, :where(#phpbb) .postbody a:hover, :where(#phpbb) .postbody a:active {
+	text-decoration: underline;
+	padding: 0.1em 0.2em;
+	margin: -0.1em -0.2em;
+	color: #666;
+	background: none;
+	font-size: 100%;
+}
+
+html>body .postbody a:link:after, html>body .postbody a:visited:after {
+	content: " (" attr(href) ") ";
+	font-size: 90%;
+	text-decoration: none;
+}
+
+:where(#phpbb) hr {
+	height: 1px;
+	background-color: #999999;
+	border-width: 0;
+}
+
+:where(#phpbb) .author {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 75%;
+	margin-bottom: 0.6em;
+}
+
+:where(#phpbb) .date {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	float: right;
+	position: relative;
+	text-align: right;
+	font-size: 75%;
+}
+
+/* Don't want to print url for names or titles in content area */
+:where(#phpbb) .postbody .author a:link, :where(#phpbb) .postbody .author a:visited,
+html>body .postbody .author a:link:after,
+html>body .postbody .author a:visited:after,
+:where(#phpbb) .postquote .quote-by a:link, :where(#phpbb) .postquote .quote-by a:visited,
+html>body .postquote .quote-by a:link:after,
+html>body .postquote .quote-by a:visited:after,
+html>body .postbody h1 a:link:after, html>body .postbody h2 a:link:after {
+	text-decoration: none;
+	content: "";
+}
+
+/* Poster profile */
+:where(#phpbb) .postprofile { display: none; }
+:where(#phpbb) .grip-show { display:none; }
+
+/* Quote */
+:where(#phpbb) .postquote, :where(#phpbb) blockquote {
+	font-size: 85%;
+	margin: 1em 18% 1em 4%;
+	padding: 0.5em;
+	position: relative;
+	line-height: 1.5em;
+	border: 1px #999999 solid;
+}
+
+:where(#phpbb) .postquote img { display: none; }
+:where(#phpbb) .postquote span { display: block; }
+:where(#phpbb) .postquote span .postquote { font-size: 100%; }
+:where(#phpbb) .quote-by, :where(#phpbb) blockquote cite {
+	color: black;
+	display: block;
+	font-weight: bold;
+}
+
+/* List */
+:where(#phpbb) ol, :where(#phpbb) ul {
+	margin-left: 15pt;
+}
+
+/* Misc page elements */
+:where(#phpbb) div.spacer { clear: both; }
+
+:where(#phpbb) code { display: block; }
+
+/* Accessibility tweaks: Mozilla.org */
+:where(#phpbb) .skip_link { display: none; }
+
+:where(#phpbb) .codebox p { display: none; }
+
+/* stylelint-disable declaration-property-unit-whitelist */
+:where(#phpbb) .emoji {
+	min-height: 18px;
+	min-width: 18px;
+	height: 1em;
+	width: 1em;
+}
+/* stylelint-enable declaration-property-unit-whitelist */

@@ -1,6 +1,6 @@
 # Genesis Pulse
 
-Pulse is a Bootstrap 5 Genesis theme for Joomla, built as the presentation layer for a future video sharing and live
+Pulse is a Bootstrap 5 Genesis theme for Joomla, WordPress, Grav and phpBB, built as the presentation layer for a future video sharing and live
 streaming platform. It is inspired by the layout conventions of large video and streaming sites but uses its own
 identity: its own logo, palette, components and demonstration images.
 
@@ -8,8 +8,12 @@ identity: its own logo, palette, components and demonstration images.
 payments, recommendations or analytics, and no database tables, components or APIs. It ships the shell, the
 components and the configuration that future extensions can render into (see [Future integration](#future-integration)).
 
-- Theme source: `themes/pulse/` (`common/` shared, `joomla/` Joomla-specific). Joomla only for now.
-- Package: `dist/joomla-tpl_pulse_<suffix>.zip` (template `tpl_pulse`, installer class `Genesis_PulseInstallerScript`).
+- Theme source: `themes/pulse/` (`common/` shared; `joomla/`, `wordpress/`, `grav/`, `phpbb/` per platform) and
+  `themes/pulse-child/wordpress` (WordPress child theme).
+- Packages: `dist/joomla-tpl_pulse_<suffix>.zip` (template `tpl_pulse`, installer class `Genesis_PulseInstallerScript`),
+  `dist/wordpress-tpl_pulse_<suffix>.zip`, `dist/grav-tpl_pulse_<suffix>.zip`, `dist/phpbb-style_pulse_<suffix>.zip`.
+  The WordPress child theme is not packaged (like every `*-child` theme); copy `themes/pulse-child/wordpress` to
+  `wp-content/themes/pulse-child`.
 - Implementation checklist and status: [CHECKLIST.md](CHECKLIST.md).
 
 ## Contents
@@ -24,13 +28,14 @@ components and the configuration that future extensions can render into (see [Fu
 8. [Particle Styles](#particle-styles)
 9. [UI components](#ui-components)
 10. [Joomla integration and overrides](#joomla-integration-and-overrides)
-11. [Responsive behaviour](#responsive-behaviour)
-12. [Accessibility](#accessibility)
-13. [JavaScript](#javascript)
-14. [Testing](#testing)
-15. [Demonstration content](#demonstration-content)
-16. [Future integration](#future-integration)
-17. [Known limitations](#known-limitations)
+11. [Other platforms](#other-platforms)
+12. [Responsive behaviour](#responsive-behaviour)
+13. [Accessibility](#accessibility)
+14. [JavaScript](#javascript)
+15. [Testing](#testing)
+16. [Demonstration content](#demonstration-content)
+17. [Future integration](#future-integration)
+18. [Known limitations](#known-limitations)
 
 ## Architecture
 
@@ -41,12 +46,17 @@ Pulse is a regular Genesis theme on the Genesis Core engine (Bootstrap 5.3, no N
 | Engine | `engines/common/genesis-core` | Page template, layout sections/blocks as Bootstrap `.row`/`.col`, `genesis-core.css` with Bootstrap, `main.js` with `window.bootstrap`. |
 | Theme (shared) | `themes/pulse/common` | Style blueprints, SCSS, particles, layouts, demo images, `js/pulse.js`. CMS independent. |
 | Theme (Joomla) | `themes/pulse/joomla` | `templateDetails.xml`, `index.php`/`error.php`/`offline.php`/`component.php`, `includes/theme.php` (theme class), `includes/PulseAccount.php` (the `pulse_account` service), `twig/partials/page.html.twig`, Joomla SCSS, install data. |
-| Build | `bin/build`, `bin/builder/build-joomla.xml` | Copies `common` + `joomla` into `templates/tpl_pulse` and zips it. |
-| Generators | `bin/builder/pulse/generate-layouts.php` | Writes `common/layouts/*.yaml` (production and `demo_*` presets). |
+| Theme (WordPress) | `themes/pulse/wordpress`, `themes/pulse-child/wordpress` | `style.css`, WordPress template files, `includes/theme.php`, `includes/PulseAccount.php` (wp-login, registration when allowed, profile), `views/partials/page.html.twig`, `scss/pulse-wordpress/` (posts, blocks, comments, widgets), `layouts/home.yaml`. The child theme comes from `bin/generate-wordpress-child-themes.php`. |
+| Theme (Grav) | `themes/pulse/grav` | `blueprints.yaml`, `theme.php` (`Genesis_Pulse`), `includes/PulseAccount.php` (Login plugin, when enabled), `templates/partials/page.html.twig`, `scss/pulse-grav/` (blog, pages, forms, Login plugin), `layouts/home.yaml`. |
+| Theme (phpBB) | `themes/pulse/phpbb` | `style.cfg`, prosilver `template/` and `theme/` (with `colours.css` mapped to the Pulse colour tokens, so the board follows dark and light mode), `includes/PulseAccount.php` (UCP), `templates/partials/page.html.twig`, `scss/pulse-phpbb.scss`, `layouts/home.yaml`. |
+| Shared shell | `common/particles/pulse/shell-head.html.twig`, `shell-top.html.twig`, `shell-bottom.html.twig` | Appearance and sidebar state before the first paint, skip link, toast region; included by the page template of every platform (WordPress renders `<head>` first and includes `shell-head` from `views/partials/page_head.html.twig`). |
+| Build | `bin/build`, `bin/builder/build-<platform>.xml` | Copies `common` + the platform folder into the package and zips it. |
+| Generators | `bin/builder/pulse/generate-layouts.php` | Writes `common/layouts/*.yaml` (production and `demo_*` presets) and the `home` preset of each platform (`<platform>/layouts/home.yaml`). |
 
-Joomla code is isolated in `themes/pulse/joomla`: the shared particles use only Genesis APIs (`genesis.menu`,
-`genesis.content`, `genesis.platform`) and an optional `pulse_account` Twig variable that only the Joomla theme class
-defines. On another platform the account-dependent particles fall back to their guest output.
+Platform code is isolated in the platform folders: the shared particles use only Genesis APIs (`genesis.menu`,
+`genesis.content`, `genesis.platform`) and an optional `pulse_account` Twig variable that the theme class of each
+platform defines (a `PulseAccount` object with the same properties everywhere). Without it (for example Grav without
+the Login plugin) the account-dependent particles fall back to their guest output.
 
 ### The application shell
 
@@ -88,6 +98,16 @@ password reset menu items for the centred sign-in card).
 Requirements: Joomla 5 with PHP 8.3+, Genesis 5.5 or later. No other extension is needed; in particular no video
 or streaming component.
 
+**WordPress**: build with `php bin/build wordpress-dev`, install the Genesis plugin, then `wordpress-tpl_pulse_*.zip`
+under *Appearance > Themes > Add New*, and activate Pulse (or the child theme, copied to `wp-content/themes/pulse-child`).
+
+**Grav**: build with `php bin/build grav-dev`, install the Genesis plugin and `grav-tpl_pulse_*.zip` (Admin plugin or
+`bin/gpm direct-install`), and set `system.pages.theme: pulse`. The Login plugin enables the account menu; the
+SimpleSearch plugin is needed for the header search.
+
+**phpBB**: build with `php bin/build phpbb-dev`, install the Genesis extension, copy the style to `styles/pulse` from
+`phpbb-style_pulse_*.zip`, install it under *ACP > Customise > Styles* and make it the default style.
+
 ## Configuration
 
 Everything is configured in the Genesis administration (*Components > Genesis*), per outline:
@@ -126,7 +146,7 @@ End*, *Hide on Mobile*.
 | Preset | Description |
 | --- | --- |
 | `default` | Header, left sidebar, content, footer. |
-| `home` | Front page fed by Joomla articles: featured hero with "up next" (featured articles), "Latest" grid (other articles, newest first), "Most viewed" carousel (by hits), then the component output. Installed as the *Home* style; assign it to the home menu item. |
+| `home` | Front page. Joomla: fed by Joomla articles: featured hero with "up next" (featured articles), "Latest" grid (other articles, newest first), "Most viewed" carousel (by hits), then the component output; installed as the *Home* style, assign it to the home menu item. WordPress: the same from posts (sticky posts as featured, "Most discussed" by comment count). Grav and phpBB (no content source): the default shell with the page or board output. |
 | `full_width` | No sidebar column; the navigation opens as an overlay at every width. |
 | `left_sidebar` | As default, wider content area. |
 | `right_sidebar` | Content with a right sidebar, navigation as overlay. |
@@ -135,7 +155,7 @@ End*, *Hide on Mobile*.
 | `dashboard` | Dense spacing, surface panels, wide content. |
 | `focused` | Minimal header, no sidebars, for reading or watch pages. |
 | `authentication` | Minimal header, centred card for com_users pages. |
-| `_error`, `_offline`, `_body_only` | Joomla error page, offline page and component-only output. |
+| `_error`, `_offline`, `_body_only` | Error page, offline page and component-only output. |
 | `demo_*` | Demonstration presets (see [Demonstration content](#demonstration-content)). |
 
 Production presets contain no placeholder content. Edit `bin/builder/pulse/generate-layouts.php` and regenerate rather
@@ -174,14 +194,14 @@ All Pulse particles are in the *Pulse* category of the Layout Manager (the showc
 | Particle | Purpose | Content source |
 | --- | --- | --- |
 | Sidebar Toggle | Expanded/icon-only on desktop, offcanvas below lg. | |
-| Search Bar | Header search; Smart Search by default (`index.php?option=com_finder&view=search`, field `q`). `/` focuses it. | |
+| Search Bar | Header search; `/` focuses it. Joomla: Smart Search (`index.php?option=com_finder&view=search`, field `q`). WordPress: site search (`s`). Grav: SimpleSearch (`<route>/query:<words>`). phpBB: `search.php?keywords=`. | |
 | Action Buttons | Buttons for everyone, guests or signed-in users. | manual |
 | Notifications | Header button and panel container (`data-pulse-notifications`). | manual |
 | Appearance Switcher | Dark/light/auto, dropdown or segmented. | |
-| Account Menu | Sign in / sign up, or avatar menu with profile, edit profile, a site menu, appearance and sign out. Without a platform account service: the sign-in/register links entered in the particle. | Joomla com_users |
+| Account Menu | Sign in / sign up, or avatar menu with profile, edit profile, a site menu, appearance and sign out. Without a platform account service: the sign-in/register links entered in the particle. | Joomla com_users, WordPress users, Grav Login plugin, phpBB UCP |
 | Sidebar Navigation | Navigation groups with icons, headings, separators, nested items, live badges, "show more". | Joomla menu or manual |
 | Section Header | Section titles with icon, subtitle and "view all". | |
-| Media Grid | Card grid (vertical, horizontal, overlay, compact cards), loading and empty states, "show more". | manual or content source (Joomla articles) |
+| Media Grid | Card grid (vertical, horizontal, overlay, compact cards), loading and empty states, "show more". | manual or content source (Joomla articles, WordPress posts) |
 | Media Carousel | Scrolling card row with buttons and scroll snapping. | manual or content source |
 | Featured Media | Hero item with "up next"; plays the item's video in place (Video Player, optional muted Autoplay). | manual or content source |
 | Category Cards | Category/topic tiles. | manual or content source |
@@ -238,6 +258,22 @@ All in `themes/pulse/common/scss/pulse/` and shown by the Component Showcase:
   third-party component output stays upgrade-safe.
 - Error page: `_error` preset (no sidebars). Offline page: `_offline` preset.
 
+## Other platforms
+
+- **WordPress**: posts, archives, single posts and pages, comments, block editor content, widgets, search and password
+  forms are styled on WordPress's own markup (`scss/pulse-wordpress/`). Menus come from WordPress menus. Accounts use
+  wp-login (`PulseAccount`): sign in with the current page as redirect, registration only when "Anyone can register"
+  is on, profile (the author archive when the user has posts, otherwise the profile screen) and sign out with nonce.
+- **Grav**: blog lists, items, modular pages, SimpleSearch results, forms and Login plugin pages are styled on Grav's
+  markup (`scss/pulse-grav/`). The header search builds SimpleSearch URLs in `pulse.js` (`data-pulse-search-client`).
+  Accounts use the Login plugin routes (login, registration when enabled, profile, logout with nonce).
+- **phpBB**: the board is rendered by the style's prosilver templates inside the Pulse shell. `theme/colours.css`
+  uses the Pulse colour tokens (`--pulse-*`), so the board follows the appearance switcher; `_phpbb-compat.scss`
+  restores prosilver's defaults where Bootstrap or Pulse set others. In dark mode, names in a group colour use the
+  text colour (group colours are chosen for a light page). Pulse's templates have no positive `tabindex` (prosilver's
+  quick login and forms set them), so the skip link is the first Tab stop. Accounts use the UCP (login, registration unless
+  disabled, profile, edit profile, logout with session id).
+
 ## Responsive behaviour
 
 | Width | Behaviour |
@@ -287,7 +323,7 @@ no HTML), `sidebar.toggle()`. Events: `pulse:appearance`, `pulse:sidebar` on `do
 | SCSS | `php bin/validate-joomla-scss.php` | Compiles `pulse.scss` and `pulse-joomla.scss`. |
 | Particle Styles | `php bin/builder/generate-theme-particle-styles.php --check` | Generated core particle defaults are current. |
 | JavaScript | `npm run audit-js` | Inventory and rules. |
-| E2E (Playwright) | see below | Shell, sidebar, offcanvas, appearance, persistence, search, accounts, Joomla pages, components, responsive widths, axe-core WCAG 2.2 A/AA in both modes, screenshots. |
+| E2E (Playwright) | see below | Joomla (`specs/pulse.spec.ts`): shell, sidebar, offcanvas, appearance, persistence, search, accounts, Joomla pages, components, responsive widths, axe-core WCAG 2.2 A/AA in both modes, screenshots. WordPress, Grav and phpBB (`specs/pulse-platforms.spec.ts`): shell, search, guest links, sign in and out, appearance and persistence, offcanvas, axe-core in both modes. |
 
 E2E on a separate local environment (ports on 127.0.0.1 only, removed afterwards):
 
@@ -296,6 +332,10 @@ php bin/composer-install && php bin/build joomla-dev
 COMPOSE_PROJECT_NAME=genesis-e2e-pulse E2E_JOOMLA_PORT=18091 \
 GENESIS_E2E_THEME=pulse GENESIS_BUILD_SUFFIX=dev-feature-genesis-pulse E2E_PLATFORMS=joomla \
   node tests/e2e/scripts/run.mjs -- specs/pulse.spec.ts
+
+php bin/build wordpress-dev && php bin/build grav-dev && php bin/build phpbb-dev
+GENESIS_E2E_THEME=pulse GENESIS_BUILD_SUFFIX=<suffix> E2E_PLATFORMS=wordpress,grav,grav2,phpbb \
+  node tests/e2e/scripts/run.mjs -- specs/pulse-platforms.spec.ts
 ```
 
 `docker/testing/provision/joomla-theme-pulse.sh` creates one template style per preset and the *Pulse Demo* menu
@@ -343,7 +383,10 @@ Pulse is ready for, but does not implement, a streaming platform:
   Particle Styles accept hex colours only (one value for both modes). Use the Pulse particles or set their colours.
 - `genesis.platform.searchForm()` on Joomla builds a com_search form, which Joomla 4+ no longer has; Pulse's search
   bar uses Smart Search directly and only falls back to that form when its action is emptied.
-- The account service (`pulse_account`) exists on Joomla only; elsewhere the Account Menu shows the sign-in and register links entered in the particle, and Action Buttons treat every visitor as a guest.
+- Grav without the Login plugin has no account service: the Account Menu shows the sign-in and register links entered
+  in the particle, and Action Buttons treat every visitor as a guest. The header search on Grav needs the SimpleSearch
+  plugin (otherwise its results page does not exist).
+- Grav and phpBB have no Genesis content provider: media particles there use manual items, and their `home` preset
+  is the default shell.
 - Videos are files only (MP4/WebM URLs); there is no streaming (HLS/DASH), captions track or audio in the
   demonstration clips. Joomla articles have no video field, so the `home` preset shows thumbnails without previews.
-- Pulse is a Joomla theme only (no WordPress, Grav or phpBB variant yet).

@@ -1,0 +1,66 @@
+/* --------------------------------------------------------------
+	$Utilities
+-------------------------------------------------------------- */
+
+:where(#phpbb) .sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+}
+
+:where(#phpbb) .sr-only-focusable:active,
+:where(#phpbb) .sr-only-focusable:focus {
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	overflow: visible;
+	clip: auto;
+}
+
+:where(#phpbb) .clearfix:before,
+:where(#phpbb) .clearfix:after,
+:where(#phpbb) .container:before,
+:where(#phpbb) .container:after,
+:where(#phpbb) .container-fluid:before,
+:where(#phpbb) .container-fluid:after,
+:where(#phpbb) .row:before,
+:where(#phpbb) .row:after {
+	content: " ";
+	display: table;
+}
+:where(#phpbb) .clearfix:after,
+:where(#phpbb) .container:after,
+:where(#phpbb) .container-fluid:after,
+:where(#phpbb) .row:after { clear: both; }
+
+:where(#phpbb) .center-block {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+:where(#phpbb) .pull-right { float: right !important; }
+:where(#phpbb) .pull-left { float: left !important; }
+:where(#phpbb) .hide { display: none !important; }
+:where(#phpbb) .show { display: block !important; }
+:where(#phpbb) .invisible { visibility: hidden; }
+
+:where(#phpbb) .text-hide {
+	font: 0/0 a;
+	color: transparent;
+	text-shadow: none;
+	background-color: transparent;
+	border: 0;
+}
+
+:where(#phpbb) .hidden {
+	display: none;
+}
+
+:where(#phpbb) .affix { position: fixed; }

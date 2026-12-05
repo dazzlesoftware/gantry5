@@ -1,0 +1,1082 @@
+/* RTL definitions
+---------------------------------------- */
+
+/**
+* common.css
+*/
+:where(#phpbb.rtl) h1 {
+	margin-right: 0;
+	margin-left: 200px;
+}
+
+:where(#phpbb.rtl) p.right {
+	text-align: left;
+}
+
+:where(#phpbb.rtl) p.jumpbox-return {
+	float: right;
+}
+
+:where(#phpbb.rtl) div.rules ul {
+	margin-left: 0;
+	margin-right: 20px;
+}
+
+/* Main blocks
+---------------------------------------- */
+:where(#phpbb.rtl) .icon {
+	padding-right: 0;
+	padding-left: 2px;
+}
+
+:where(#phpbb.rtl) .logo {
+	float: right;
+	padding: 10px 10px 0 13px;
+}
+
+/* Site Description
+--------------------------------------------- */
+:where(#phpbb.rtl) .site-description {
+	float: right;
+}
+
+:where(#phpbb.rtl) .site-description h1 {
+	margin-left: 0;
+}
+
+/* Round cornered boxes and backgrounds
+---------------------------------------- */
+:where(#phpbb.rtl) .post {
+	background-position: 0 0;
+}
+
+/* Horizontal lists
+----------------------------------------*/
+:where(#phpbb.rtl) ul.linklist > li {
+	float: right;
+	margin-right: 0;
+	margin-left: 7px;
+}
+
+:where(#phpbb.rtl) ul.linklist > li.rightside, :where(#phpbb.rtl) p.rightside, :where(#phpbb.rtl) a.rightside {
+	float: left;
+	margin-right: 7px;
+	margin-left: 0;
+	text-align: left;
+}
+
+:where(#phpbb.rtl) ul.leftside > li, :where(#phpbb.rtl) ul.rightside > li {
+	float: left;
+}
+
+:where(#phpbb.rtl) ul.leftside {
+	float: right;
+	margin-left: 5px;
+	margin-right: 0;
+	text-align: right;
+}
+
+:where(#phpbb.rtl) ul.rightside {
+	float: left;
+	margin-left: -5px;
+	margin-right: 5px;
+	text-align: left;
+}
+
+/* Bulletin icons for list items
+----------------------------------------*/
+:where(#phpbb.rtl) ul.linklist.bulletin > li:before {
+	padding-left: 4px;
+	padding-right: 0;
+}
+
+/* Dropdown menu
+---------------------------------------- */
+:where(#phpbb.rtl) .dropdown-container.topic-tools, :where(#phpbb.rtl) .dropdown-container-left {
+	float: right;
+}
+
+:where(#phpbb.rtl) .dropdown li {
+	text-align: right;
+}
+
+:where(#phpbb.rtl) .dropdown-contents > li {
+	padding-left: 15px;
+	padding-right: 0;
+}
+
+:where(#phpbb.rtl) .dropdown-nonscroll > li {
+	padding-left: 0;
+}
+
+:where(#phpbb.rtl) .dropdown li li {
+	padding-left: 0;
+	padding-right: 18px;
+}
+
+:where(#phpbb.rtl) .dropdown-extended .header {
+	text-align: right;
+}
+
+:where(#phpbb.rtl) .dropdown-extended .header .header_settings, :where(#phpbb.rtl) .dropdown-container-right {
+	float: left;
+}
+
+:where(#phpbb.rtl) .jumpbox .dropdown-contents a {
+	margin-right: 0;
+	margin-left: 20px;
+}
+
+/* Notifications
+-----------------------------------------*/
+:where(#phpbb.rtl) .notification_list ul li img {
+	float: right;
+	margin-left: 5px;
+	margin-right: 0;
+}
+
+:where(#phpbb.rtl) .notification_list div.notifications {
+	margin-left: 0;
+	margin-right: 50px;
+}
+
+:where(#phpbb.rtl) .notification_text {
+	margin-left: 0;
+	margin-right: 58px;
+}
+
+:where(#phpbb.rtl) .notification_list p.notification-time {
+	text-align: left;
+}
+
+/* Responsive breadcrumbs
+----------------------------------------*/
+:where(#phpbb.rtl) .breadcrumbs .crumb {
+	float: right;
+}
+
+/* Table styles
+----------------------------------------*/
+:where(#phpbb.rtl) table.table1 thead th {
+	padding: 0 3px 4px 0;
+}
+
+:where(#phpbb.rtl) table.table1 thead th span {
+	padding-left: 0;
+	padding-right: 7px;
+}
+
+:where(#phpbb.rtl) table.table1 tbody th {
+	text-align: right;
+}
+
+/* Specific column styles */
+:where(#phpbb.rtl) table.table1 .name		{ text-align: right; }
+:where(#phpbb.rtl) table.table1 .joined	{ text-align: right; }
+:where(#phpbb.rtl) table.table1 .active	{ text-align: right; }
+:where(#phpbb.rtl) table.table1 .info		{ text-align: right; }
+:where(#phpbb.rtl) table.table1 thead .autocol { padding-left: 0; padding-right: 1em; }
+
+:where(#phpbb.rtl) table.table1 span.rank-img {
+	float: left;
+}
+
+:where(#phpbb.rtl) table.info tbody th {
+	text-align: left;
+}
+
+:where(#phpbb.rtl) .forumbg table.table1 {
+	margin: 0 -1px -1px -2px;
+}
+
+/* Misc layout styles
+---------------------------------------- */
+/* column[1-2] styles are containers for two column layouts */
+:where(#phpbb.rtl) .column1 {
+	float: right;
+	clear: right;
+}
+
+:where(#phpbb.rtl) .column2 {
+	float: left;
+	clear: left;
+}
+
+/* General classes for placing floating blocks */
+:where(#phpbb.rtl) .left-box {
+	float: right;
+	text-align: right;
+}
+
+:where(#phpbb.rtl) .right-box {
+	float: left;
+	text-align: left;
+}
+
+:where(#phpbb.rtl) dl.details dt {
+	float: right;
+	clear: right;
+	text-align: left;
+}
+
+:where(#phpbb.rtl) dl.details dd {
+	margin-right: 0;
+	margin-left: 0;
+	padding-right: 5px;
+	padding-left: 0;
+	float: right;
+}
+
+:where(#phpbb) *:first-child+html dl.details dd {
+	margin-right: 30%;
+	float: none;
+}
+
+:where(#phpbb) * html dl.details dd {
+	margin-right: 30%;
+	float: none;
+}
+
+/* Pagination
+---------------------------------------- */
+:where(#phpbb.rtl) .page-number {
+	float: left;
+}
+
+:where(#phpbb.rtl) .pagination {
+	text-align: left;
+	float: left;
+}
+
+:where(#phpbb.rtl) .pagination > ul {
+	margin-left: 0;
+	margin-right: 5px;
+}
+
+/* Pagination in viewforum for multipage topics */
+:where(#phpbb.rtl) .row .pagination {
+	background-position: 100% 50%;
+	float: left;
+	padding-left: 0;
+	padding-right: 15px;
+}
+
+:where(#phpbb.rtl) .row .pagination > ul {
+	margin: 0;
+}
+
+:where(#phpbb.rtl) .pagination span {
+	direction: ltr;
+}
+
+:where(#phpbb) .pagination li.page-jump {
+	margin-left: 5px;
+	margin-right: 0;
+}
+
+/* Action Bar styles
+---------------------------------------- */
+:where(#phpbb.rtl) .action-bar .button {
+	margin-right: 0;
+	float: right;
+}
+
+:where(#phpbb.rtl) .action-bar > .button {
+	margin-left: 5px;
+	float: right;
+}
+
+:where(#phpbb.rtl) .action-bar .dropdown-button-control .button {
+	margin-left: 5px;
+}
+
+
+/* Miscellaneous styles
+---------------------------------------- */
+:where(#phpbb.rtl) .quick-links {
+	margin-left: 7px;
+	margin-right: 0;
+}
+
+:where(#phpbb.rtl) .header-avatar span:after {
+	float: left;
+	padding-left: 0;
+	padding-right: 2px;
+}
+
+:where(#phpbb.rtl) .member-search {
+	float: right;
+}
+
+/**
+* links.css
+*/
+
+/* Links adjustment to correctly display an order of rtl/ltr mixed content */
+:where(#phpbb.rtl) a {
+	direction: rtl;
+	unicode-bidi: embed;
+}
+
+:where(#phpbb) li.breadcrumbs span:first-child > a {
+	padding-left: 0;
+}
+
+/* Notification mark read link */
+:where(#phpbb.rtl) .dropdown-extended a.mark_read {
+	border-radius: 0 3px 3px 0;
+	left: 0;
+	right: auto;
+}
+
+:where(#phpbb.rtl) .back2top .top {
+	float: left;
+	margin-left: -10px;
+}
+
+:where(#phpbb.rtl) .skiplink {
+	/* invisible skip link, used for accessibility  */
+	left: 0;
+	right: -999px;
+}
+
+:where(#phpbb.rtl) a.feed-icon-forum {
+	float: left;
+}
+
+/**
+* content.css
+*/
+:where(#phpbb.rtl) ul.topiclist dt, :where(#phpbb.rtl) li.header dt {
+	float: right;
+	margin-right: 0;
+	margin-left: -440px;
+}
+
+:where(#phpbb.rtl) ul.topiclist.missing-column dt {
+	margin-right: 0;
+	margin-left: -345px;
+}
+
+:where(#phpbb.rtl) ul.topiclist.two-long-columns dt {
+	margin-right: 0;
+	margin-left: -250px;
+}
+
+:where(#phpbb.rtl) ul.topiclist.two-columns dt {
+	margin-right: 0;
+	margin-left: -80px;
+}
+
+:where(#phpbb.rtl) ul.topiclist dt .list-inner {
+	margin-right: 0;
+	margin-left: 440px;
+}
+
+:where(#phpbb.rtl) ul.topiclist.missing-column dt .list-inner {
+	margin-right: 0;
+	margin-left: 330px;
+}
+
+:where(#phpbb.rtl) ul.topiclist.two-long-columns dt .list-inner {
+	margin-right: 0;
+	margin-left: 250px;
+}
+
+:where(#phpbb.rtl) ul.topiclist.two-columns dt .list-inner {
+	margin-right: 0;
+	margin-left: 80px;
+}
+
+:where(#phpbb.rtl) ul.topiclist dd {
+	float: right;
+	border-right-width: 1px;
+	border-right-style: solid;
+	border-left: none;
+}
+
+:where(#phpbb.rtl) ul.topiclist li.row dt a.subforum {
+	padding-right: 12px;
+	background-position: right;
+	position: static;
+}
+
+:where(#phpbb.rtl) .forum-image {
+	float: right;
+	margin-right: 0;
+	margin-left: 5px;
+}
+
+:where(#phpbb.rtl) li.header dt, :where(#phpbb.rtl) li.header dd {
+	border-right-width: 0;
+}
+
+:where(#phpbb.rtl) li.header dd {
+	padding-left: 0;
+	padding-right: 1px;
+}
+
+:where(#phpbb.rtl) dl.row-item{
+	background-position: 99.5% 50%;
+}
+
+:where(#phpbb.rtl) li.header dl.row-item dt .list-inner {
+	/* Tweak for headers alignment when folder icon used */
+	padding-right: 0;
+	padding-left: 50px;
+}
+
+:where(#phpbb.rtl) dl.row-item dt {
+	background-position: 99.5% 95%;			/* Position of topic icon */
+}
+
+:where(#phpbb.rtl) dl.row-item dt .list-inner {
+	padding-left: 5px;
+	padding-right: 45px;					/* Space for folder icon */
+}
+
+:where(#phpbb.rtl) dl a.row-item-link {						/* topic row icon links */
+	display: inline-block;
+	left: auto;
+	right: 0;
+	margin-left: 0;
+	margin-right: 2px;
+}
+
+:where(#phpbb.rtl) dd.lastpost > span, :where(#phpbb.rtl) ul.topiclist dd.info > span, :where(#phpbb.rtl) ul.topiclist dd.time > span, :where(#phpbb.rtl) dd.redirect > span, :where(#phpbb.rtl) dd.moderation > span {
+	padding-left: 0;
+	padding-right: 5px;
+}
+
+/* Post body styles
+----------------------------------------*/
+:where(#phpbb.rtl) .date {
+	float: left;
+}
+
+:where(#phpbb.rtl) .postbody, :where(#phpbb.rtl) .postbody h3 {
+	float: right;
+}
+
+:where(#phpbb.rtl) .has-profile .postbody h3 {
+	margin-right: 0;
+	margin-left: 180px;
+}
+
+:where(#phpbb.rtl) p.post-notice {
+	padding-left: 5px;
+}
+
+:where(#phpbb.rtl) p.post-notice:before {
+	left: auto;
+	right: 0;
+}
+
+/* Topic review panel
+----------------------------------------*/
+:where(#phpbb.rtl) .topicreview {
+	padding-right: 0;
+	padding-left: 5px;
+}
+
+/* Content container styles
+----------------------------------------*/
+:where(#phpbb.rtl) .content ul, :where(#phpbb.rtl) .content ol {
+	margin-right: 3em;
+	margin-left: 0;
+}
+
+:where(#phpbb.rtl) .signature {
+	clear: right;
+}
+
+:where(#phpbb.rtl) .notice {
+	clear: right;
+}
+
+/* Jump to post link for now */
+:where(#phpbb.rtl) ul.searchresults {
+	text-align: left;
+}
+
+/* BB Code styles
+----------------------------------------*/
+/* Quote block */
+:where(#phpbb.rtl) blockquote {
+	margin: 0.5em 25px 0 1px;
+}
+
+:where(#phpbb.rtl) blockquote blockquote {
+	/* Nested quotes */
+	margin: 0.5em 15px 0 1px;
+}
+
+:where(#phpbb.rtl) blockquote cite {
+	/* Username/source of quoter */
+	margin-left: 0;
+}
+
+:where(#phpbb.rtl) blockquote cite:before, :where(#phpbb.rtl) .uncited:before {
+	padding-left: 5px;
+}
+
+:where(#phpbb.rtl) blockquote .codebox {
+	margin-right: 0;
+}
+
+:where(#phpbb.rtl) code {
+	direction: ltr;
+}
+
+/* Attachments
+----------------------------------------*/
+:where(#phpbb.rtl) .attachbox {
+	float: right;
+	margin: 5px 0 5px 5px;
+	clear: right;
+}
+
+:where(#phpbb.rtl) .attachbox dd {
+	clear: right;
+}
+
+:where(#phpbb.rtl) .attachbox p {
+	clear: right;
+}
+
+:where(#phpbb.rtl) .attachbox p.stats {
+	clear: right;
+}
+
+/* Post poll styles
+----------------------------------------*/
+:where(#phpbb.rtl) fieldset.polls dt {
+	text-align: right;
+	float: right;
+	border-left: none;
+}
+
+:where(#phpbb.rtl) fieldset.polls dd {
+	float: right;
+	border-right: none;
+	margin-right: 0;
+}
+
+:where(#phpbb.rtl) fieldset.polls dd div {
+	text-align: left;
+}
+
+:where(#phpbb.rtl) .pollbar1, :where(#phpbb.rtl) .pollbar2, :where(#phpbb.rtl) .pollbar3, :where(#phpbb.rtl) .pollbar4, :where(#phpbb.rtl) .pollbar5 {
+	border-left-width: 1px;
+	border-left-style: solid;
+	border-right: none;
+}
+
+/* Poster profile block
+----------------------------------------*/
+:where(#phpbb.rtl) .postprofile {
+	border-width: 0 1px 0 0;
+	float: left;
+}
+
+:where(#phpbb.rtl) .pm .postprofile {
+	border-right-width: 1px;
+	border-right-style: solid;
+	border-left: none;
+}
+
+:where(#phpbb.rtl) .postprofile dd, :where(#phpbb.rtl) .postprofile dt {
+	margin-left: 0;
+	margin-right: 8px;
+}
+
+:where(#phpbb.rtl) .postprofile .avatar {
+	float: right;
+}
+
+:where(#phpbb.rtl) .online {
+	background-position: 0 0;
+}
+
+:where(#phpbb.rtl) dl.pmlist dd {
+	margin-right: 61% !important;
+	margin-left: 0 !important;
+}
+
+/**
+* buttons.css
+*/
+
+:where(#phpbb.rtl) .caret {
+	border-right: 1px solid;
+	border-right-color: inherit;
+	border-left: none;
+	right: 6px;
+}
+
+/* Post control buttons
+--------------------------------------------- */
+:where(#phpbb.rtl) .post-buttons {
+	float: left;
+}
+
+:where(#phpbb.rtl) .has-profile .post-buttons {
+	left: 0;
+	right: auto;
+}
+
+:where(#phpbb.rtl) .post-buttons li {
+	float: right;
+}
+
+/* Poster contact icons
+ ----------------------------------------*/
+:where(#phpbb.rtl) .contact-icons a {
+	border-left-width: 1px;
+	border-left-style: dotted;
+	border-right: none;
+	float: right;
+}
+
+:where(#phpbb.rtl) .contact-icons .last-cell {
+	border-left: none;
+}
+
+/**
+* cp.css
+*/
+/* Control Panel Styles
+---------------------------------------- */
+
+
+/* Main CP box
+----------------------------------------*/
+:where(#phpbb.rtl) .cp-menu {
+	float: right;
+}
+
+:where(#phpbb.rtl) .cp-main {
+	float: right;
+}
+
+:where(#phpbb.rtl) .cp-main .panel ol {
+	margin-right: 2em;
+	margin-left: 0;
+}
+
+:where(#phpbb.rtl) .cp-main .buttons {
+	margin-right: 0;
+	margin-left: 0;
+}
+
+:where(#phpbb) .tabs-container h2 {
+	float: right;
+}
+
+/* CP tabbed menu
+----------------------------------------*/
+:where(#phpbb.rtl) .tabs {
+	margin-left: 0;
+	margin-right: 7px;
+}
+
+:where(#phpbb.rtl) .tabs .tab {
+	float: right;
+}
+
+:where(#phpbb.rtl) .tabs .tab > a {
+	margin-left: 1px;
+	margin-right: 0;
+}
+
+/* Mini tabbed menu used in MCP
+----------------------------------------*/
+:where(#phpbb.rtl) .minitabs {
+	float: left;
+	margin-right: 0;
+	margin-left: 7px;
+}
+
+:where(#phpbb.rtl) .minitabs .tab {
+	float: left;
+}
+
+:where(#phpbb.rtl) .minitabs .tab > a {
+	margin-right: 2px;
+	margin-left: 0;
+}
+
+/* Responsive tabs
+----------------------------------------*/
+:where(#phpbb.rtl) .tabs .dropdown {
+	margin-left: -2px;
+}
+
+:where(#phpbb.rtl) .tabs .dropdown li {
+	text-align: left;
+}
+
+:where(#phpbb.rtl) .minitabs .dropdown {
+	margin-left: -4px;
+}
+
+:where(#phpbb.rtl) .minitabs .dropdown li {
+	text-align: right;
+}
+
+/* Responsive *CP navigation
+----------------------------------------*/
+@media only screen and (max-width: 900px), only screen and (max-device-width: 900px)
+{
+	:where(#phpbb.rtl) .cp-menu, :where(#phpbb.rtl) .navigation, :where(#phpbb.rtl) .cp-main {
+		float: none;
+	}
+}
+
+/* UCP navigation menu
+----------------------------------------*/
+
+/* Preferences pane layout
+----------------------------------------*/
+:where(#phpbb.rtl) .cp-main h2 {
+	margin-left: 0;
+	margin-right: 10px;
+}
+
+/* Friends list */
+:where(#phpbb.rtl) .cp-mini {
+	margin: 10px 5px 10px 15px;
+}
+
+/* PM Styles
+----------------------------------------*/
+
+/* PM panel adjustments */
+:where(#phpbb.rtl) .reply-all a.right {
+	background-position: 5% 60%;
+}
+
+:where(#phpbb.rtl) .reply-all a.right:hover {
+	background-position: 3% 60%;
+}
+
+:where(#phpbb.rtl) .reply-all {
+	padding-left: 5px;
+}
+
+/* Defined rules list for PM options */
+:where(#phpbb.rtl) ol.def-rules {
+	padding-right: 0;
+}
+
+/* PM marking colours */
+:where(#phpbb.rtl) .pm-legend {
+	border-right-width: 10px;
+	border-right-style: solid;
+	border-left-width: 0;
+	padding-left: 0;
+	padding-right: 3px;
+}
+
+/* Avatar gallery */
+:where(#phpbb.rtl) .gallery label {
+	float: right;
+}
+
+/**
+* forms.css
+*/
+
+/* General form styles
+----------------------------------------*/
+
+:where(#phpbb.rtl) option {
+	padding-right: 0;
+	padding-left: 1em;
+}
+
+:where(#phpbb.rtl) label {
+	padding-right: 0;
+	padding-left: 5px;
+}
+
+/* Definition list layout for forms
+---------------------------------------- */
+:where(#phpbb.rtl) fieldset dt {
+	float: right;
+	text-align: right;
+}
+
+:where(#phpbb.rtl) fieldset dd {
+	margin-left: 0;
+	margin-right: 41%;
+}
+
+/* Specific layout 1 */
+:where(#phpbb.rtl) fieldset.fields1 dt {
+	border-left-width: 0;
+	border-right-width: 1px;
+}
+
+:where(#phpbb.rtl) fieldset.fields1 dd {
+	margin-right: 15em;
+	margin-left: 0;
+	border-right-width: 0;
+	border-left-width: 1px;
+}
+
+/* Specific layout 2 */
+:where(#phpbb.rtl) fieldset.fields2 dt {
+	border-right-width: 1px;
+	border-left-width: 0;
+}
+
+:where(#phpbb.rtl) fieldset.fields2 dd {
+	margin-right: 16em;
+	margin-left: 0;
+	border-left-width: 1px;
+	border-right-width: 0;
+}
+
+/* Form elements */
+:where(#phpbb.rtl) dt label {
+	text-align: right;
+}
+
+:where(#phpbb.rtl) dd input, :where(#phpbb.rtl) dd textarea {
+	margin-left: 3px;
+	margin-right: 0;
+}
+
+/* Quick-login on index page */
+:where(#phpbb.rtl) fieldset.quick-login input.inputbox {
+	margin-left: 5px;
+	margin-right: 0;
+}
+
+:where(#phpbb.rtl) fieldset.quick-login label {
+	padding-left: 2px;
+	padding-right: 0;
+}
+
+/* Display options on viewtopic/viewforum pages  */
+:where(#phpbb.rtl) fieldset.display-options label {
+	padding-left: 2px;
+	padding-right: 0;
+}
+
+:where(#phpbb.rtl) .dropdown fieldset.display-options label {
+	text-align: left;
+}
+
+/* Display actions for ucp and mcp pages */
+:where(#phpbb.rtl) fieldset.display-actions {
+	text-align: left;
+	padding-left: 1em;
+	padding-right: 0;
+}
+
+:where(#phpbb.rtl) fieldset.display-actions label {
+	padding-left: 2px;
+	padding-right: 0;
+}
+
+/* MCP forum selection*/
+:where(#phpbb.rtl) fieldset.forum-selection {
+	float: left;
+}
+
+:where(#phpbb.rtl) fieldset.forum-selection2 {
+	float: left;
+}
+
+/* Posting page styles
+----------------------------------------*/
+
+/* Emoticons panel */
+:where(#phpbb.rtl) .smiley-box {
+	float: left;
+}
+
+/* Search box
+---------------------------------------- */
+
+/* Topic and forum Search */
+:where(#phpbb.rtl) .search-box {
+	float: right;
+}
+
+:where(#phpbb.rtl) .search-box .inputbox {
+	border-left-width: 0;
+	border-right-width: 1px;
+	border-radius: 0 4px 4px 0;
+	float: right;
+	padding: 3px;
+}
+
+:where(#phpbb.rtl) .button-search,
+:where(#phpbb) .button-search-end {
+	float: right;
+}
+
+:where(#phpbb.rtl) .button-search-end {
+	border-radius: 4px 0 0 4px;
+	border-left-width: 1px;
+	border-right-width: 0;
+}
+
+:where(#phpbb.rtl) .search-header .button-search-end {
+	border: 0;
+	border-radius: 4px 0 0 4px;
+}
+
+:where(#phpbb.rtl) .search-header {
+	float: left;
+	margin-right: 0;
+	margin-left: 5px;
+}
+
+/* Form button styles
+---------------------------------------- */
+
+/** Reference: Bug #27155 */
+:where(#phpbb.rtl) .wrap, :where(#phpbb.rtl) .headerbar, :where(#phpbb.rtl) .site-description, :where(#phpbb.rtl) .phpbb-navbar {
+	position: relative;
+}
+
+/**
+* plupload.css
+*/
+
+:where(#phpbb.rtl) .attach-controls {
+	float: left;
+}
+
+/**
+* responsive.css
+*/
+@media only screen and (max-width: 700px), only screen and (max-device-width: 700px)
+{
+	/* .topiclist lists
+	----------------------------------------*/
+	:where(#phpbb.rtl) ul.topiclist li.header dt, :where(#phpbb.rtl) ul.topiclist li.header dt .list-inner {
+		margin-left: 0 !important;
+		padding-left: 0;
+	}
+
+	:where(#phpbb.rtl) ul.topiclist dt, :where(#phpbb.rtl) ul.topiclist dt .list-inner,
+	:where(#phpbb.rtl) ul.topiclist.missing-column dt, :where(#phpbb.rtl) ul.topiclist.missing-column dt .list-inner,
+	:where(#phpbb.rtl) ul.topiclist.two-long-columns dt, :where(#phpbb.rtl) ul.topiclist.two-long-columns dt .list-inner,
+	:where(#phpbb.rtl) ul.topiclist.two-columns dt, :where(#phpbb.rtl) ul.topiclist.two-columns dt .list-inner {
+		margin-left: 0;
+	}
+
+	:where(#phpbb.rtl) ul.topiclist dt .list-inner.with-mark {
+		padding-left: 34px;
+	}
+
+	/* Forums and topics lists
+	----------------------------------------*/
+	:where(#phpbb.rtl) ul.topiclist.forums dt {
+		margin-left: -250px;
+	}
+	:where(#phpbb.rtl) ul.topiclist.forums dt .list-inner {
+		margin-left: 250px;
+	}
+
+	:where(#phpbb.rtl) ul.topiclist dd.mark {
+		left: 5px;
+		right: auto;
+		text-align: right;
+	}
+
+	:where(#phpbb.rtl) table.responsive.show-header thead, :where(#phpbb.rtl) table.responsive.show-header th:first-child {
+		text-align: right !important;
+	}
+
+	:where(#phpbb.rtl) table.responsive td {
+		text-align: right !important;
+	}
+
+	/* User profile
+	----------------------------------------*/
+	:where(#phpbb.rtl) .column1, :where(#phpbb.rtl) .column2, :where(#phpbb.rtl) .left-box.profile-details {
+		float: none;
+	}
+
+	/* Post
+	----------------------------------------*/
+	:where(#phpbb.rtl) .postprofile, :where(#phpbb.rtl) .postbody, :where(#phpbb.rtl) .search .postbody {
+		float: none;
+	}
+
+	:where(#phpbb.rtl) .post .postprofile {
+		border-width: 0 0 1px 0;
+	}
+
+	:where(#phpbb.rtl) .postprofile dt, :where(#phpbb.rtl) .postprofile dd.profile-rank, :where(#phpbb.rtl) .search .postprofile dd {
+		margin: 0;
+	}
+
+	:where(#phpbb.rtl) .postprofile .avatar {
+		margin-left: 5px;
+		margin-right: 0;
+	}
+
+	:where(#phpbb.rtl) .has-profile .post-buttons {
+		left: 20px;
+	}
+
+	/* Forms
+	----------------------------------------*/
+	:where(#phpbb.rtl) fieldset dt, :where(#phpbb.rtl) fieldset.fields1 dt, :where(#phpbb.rtl) fieldset.fields2 dt {
+		float: none;
+	}
+
+	:where(#phpbb.rtl) fieldset dd, :where(#phpbb.rtl) fieldset.fields1 dd, :where(#phpbb.rtl) fieldset.fields2 dd {
+		margin-right: 20px;
+	}
+}
+
+@media only screen and (max-width: 550px), only screen and (max-device-width: 550px)
+{
+	/* .topiclist lists
+	----------------------------------------*/
+	:where(#phpbb.rtl) ul.topiclist.forums dt {
+		margin-left: 0;
+	}
+
+	:where(#phpbb.rtl) ul.topiclist.forums dt .list-inner {
+		margin-left: 0;
+	}
+}
+
+@media only screen and (max-width: 500px), only screen and (max-device-width: 500px)
+{
+	:where(#phpbb.rtl) dl.details dt, :where(#phpbb.rtl) dl.details dd {
+		float: none;
+		text-align: right;
+	}
+
+	:where(#phpbb.rtl) dl.details dd {
+		margin-left: 0;
+		margin-right: 20px;
+	}
+
+	:where(#phpbb) .captcha-panel dd.captcha {
+		margin-right: 0;
+	}
+
+	:where(#phpbb.rtl) p.responsive-center {
+		float: none;
+		text-align: center;
+		margin-bottom: 5px;
+	}
+}
+
+@media (min-width: 701px) {
+	:where(#phpbb.rtl) .postbody {
+		margin-right: 0;
+		margin-left: 16px;
+	}
+}

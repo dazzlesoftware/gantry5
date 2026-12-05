@@ -1,0 +1,430 @@
+/* Form Styles
+---------------------------------------- */
+
+/* General form styles
+----------------------------------------*/
+:where(#phpbb) fieldset {
+	border-width: 0;
+	font-family: var(--phpbb-font-family, Verdana, Helvetica, Arial, sans-serif);
+	font-size: 1.1em;
+}
+
+:where(#phpbb) input {
+	font-weight: normal;
+	vertical-align: middle;
+	padding: 0 3px;
+	font-size: 1em;
+	font-family: var(--phpbb-font-family, Verdana, Helvetica, Arial, sans-serif);
+}
+
+:where(#phpbb) select {
+	font-family: var(--phpbb-font-family, Verdana, Helvetica, Arial, sans-serif);
+	font-weight: normal;
+	cursor: pointer;
+	vertical-align: middle;
+	border: 1px solid transparent;
+	padding: 1px;
+	font-size: 1em;
+}
+
+:where(#phpbb) select:focus {
+	outline-style: none;
+}
+
+:where(#phpbb) option {
+	padding-right: 1em;
+}
+
+:where(#phpbb) select optgroup option {
+	padding-right: 1em;
+	font-family: var(--phpbb-font-family, Verdana, Helvetica, Arial, sans-serif);
+}
+
+:where(#phpbb) textarea {
+	font-family: var(--phpbb-font-family, "Lucida Grande", Verdana, Helvetica, Arial, sans-serif);
+	width: 60%;
+	padding: 2px;
+	font-size: 1em;
+	line-height: 1.4em;
+}
+
+:where(#phpbb) label {
+	cursor: default;
+	padding-right: 5px;
+}
+
+:where(#phpbb) label input {
+	vertical-align: middle;
+}
+
+:where(#phpbb) label img {
+	vertical-align: middle;
+}
+
+/* Definition list layout for forms
+---------------------------------------- */
+:where(#phpbb) fieldset dl {
+	padding: 4px 0;
+}
+
+:where(#phpbb) fieldset dt {
+	float: left;
+	width: 40%;
+	text-align: left;
+	display: block;
+}
+
+:where(#phpbb) fieldset dd {
+	margin-left: 41%;
+	vertical-align: top;
+	margin-bottom: 3px;
+}
+
+/* Specific layout 1 */
+:where(#phpbb) fieldset.fields1 dt {
+	width: 15em;
+	border-right-width: 0;
+}
+
+:where(#phpbb) fieldset.fields1 dd {
+	margin-left: 15em;
+	border-left-width: 0;
+}
+
+:where(#phpbb) fieldset.fields1 div {
+	margin-bottom: 3px;
+}
+
+/* Set it back to 0px for the reCaptcha divs: PHPBB3-9587 */
+:where(#phpbb) fieldset.fields1 .live-search div {
+	margin-bottom: 0;
+}
+
+/* Specific layout 2 */
+:where(#phpbb) fieldset.fields2 dt {
+	width: 15em;
+	border-right-width: 0;
+}
+
+:where(#phpbb) fieldset.fields2 dd {
+	margin-left: 16em;
+	border-left-width: 0;
+}
+
+/* Form elements */
+:where(#phpbb) dt label {
+	font-weight: bold;
+	text-align: left;
+}
+
+:where(#phpbb) dd label {
+	white-space: nowrap;
+}
+
+:where(#phpbb) dd input, :where(#phpbb) dd textarea {
+	margin-right: 3px;
+}
+
+:where(#phpbb) dd select {
+	width: auto;
+}
+
+:where(#phpbb) dd select[multiple] {
+	width: 100%;
+}
+
+:where(#phpbb) dd textarea {
+	width: 85%;
+}
+
+/* Hover effects */
+:where(#phpbb) .timezone {
+	width: 95%;
+}
+
+/* Browser-specific tweaks */
+:where(#phpbb) button::-moz-focus-inner {
+	padding: 0;
+	border: 0;
+}
+
+/* Quick-login on index page */
+:where(#phpbb) fieldset.quick-login {
+	margin-top: 5px;
+}
+
+:where(#phpbb) fieldset.quick-login input {
+	width: auto;
+}
+
+:where(#phpbb) fieldset.quick-login input.inputbox {
+	width: 15%;
+	vertical-align: middle;
+	margin-right: 5px;
+}
+
+:where(#phpbb) fieldset.quick-login label {
+	white-space: nowrap;
+	padding-right: 2px;
+}
+
+/* Display options on viewtopic/viewforum pages  */
+:where(#phpbb) fieldset.display-options {
+	text-align: center;
+	margin: 3px 0 5px 0;
+}
+
+:where(#phpbb) fieldset.display-options label {
+	white-space: nowrap;
+	padding-right: 2px;
+}
+
+:where(#phpbb) fieldset.display-options a {
+	margin-top: 3px;
+}
+
+:where(#phpbb) .dropdown fieldset.display-options {
+	font-size: 1em;
+	margin: 0;
+	padding: 0;
+}
+
+:where(#phpbb) .dropdown fieldset.display-options label {
+	display: block;
+	margin: 4px;
+	padding: 0;
+	text-align: right;
+	white-space: nowrap;
+}
+
+:where(#phpbb) .dropdown fieldset.display-options select {
+	min-width: 120px;
+}
+
+/* Display actions for ucp and mcp pages */
+:where(#phpbb) fieldset.display-actions {
+	text-align: right;
+	line-height: 2em;
+	white-space: nowrap;
+	padding-right: 1em;
+}
+
+:where(#phpbb) fieldset.display-actions label {
+	white-space: nowrap;
+	padding-right: 2px;
+}
+
+:where(#phpbb) fieldset.sort-options {
+	line-height: 2em;
+}
+
+/* MCP forum selection*/
+:where(#phpbb) fieldset.forum-selection {
+	margin: 5px 0 3px 0;
+	float: right;
+}
+
+:where(#phpbb) fieldset.forum-selection2 {
+	margin: 13px 0 3px 0;
+	float: right;
+}
+
+/* Submit button fieldset */
+:where(#phpbb) fieldset.submit-buttons {
+	text-align: center;
+	vertical-align: middle;
+	margin: 5px 0;
+}
+
+:where(#phpbb) fieldset.submit-buttons input {
+	vertical-align: middle;
+}
+
+/* Posting page styles
+----------------------------------------*/
+
+/* Buttons used in the editor */
+:where(#phpbb) .format-buttons {
+	margin: 15px 0 2px 0;
+}
+
+:where(#phpbb) .format-buttons input, :where(#phpbb) .format-buttons select {
+	vertical-align: middle;
+}
+
+/* Main message box */
+:where(#phpbb) .message-box {
+	width: 80%;
+}
+
+:where(#phpbb) .message-box textarea {
+	font-family: var(--phpbb-font-family-title, "Trebuchet MS", Verdana, Helvetica, Arial, sans-serif);
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+	width: 450px;
+	height: 270px;
+	min-width: 100%;
+	max-width: 100%;
+	font-size: 1.2em;
+	resize: vertical;
+	outline: 3px dashed transparent;
+	outline-offset: -4px;
+	-webkit-transition: all .5s ease, height 1ms linear;
+	-moz-transition: all .5s ease, height 1ms linear;
+	-ms-transition: all .5s ease, height 1ms linear;
+	-o-transition: all .5s ease, height 1ms linear;
+	transition: all .5s ease, height 1ms linear;
+}
+
+/* Emoticons panel */
+:where(#phpbb) .smiley-box {
+	width: 18%;
+	float: right;
+}
+
+:where(#phpbb) .smiley-box img {
+	margin: 3px;
+}
+
+/* Input field styles
+---------------------------------------- */
+:where(#phpbb) .inputbox {
+	border: 1px solid transparent;
+	padding: 2px;
+}
+
+:where(#phpbb) .inputbox:hover, :where(#phpbb) .inputbox:focus {
+	border: 1px solid transparent;
+	outline-style: none;
+}
+
+:where(#phpbb) input.inputbox	{ width: 85%; }
+:where(#phpbb) input.medium	{ width: 50%; }
+:where(#phpbb) input.narrow	{ width: 25%; }
+:where(#phpbb) input.tiny	{ width: 150px; }
+
+:where(#phpbb) textarea.inputbox {
+	width: 85%;
+}
+
+:where(#phpbb) .autowidth {
+	width: auto !important;
+}
+
+:where(#phpbb) input[type="number"] {
+	-moz-padding-end: 0;
+}
+
+:where(#phpbb) input[type="search"] {
+	-webkit-appearance: textfield;
+	-webkit-box-sizing: content-box;
+}
+
+:where(#phpbb) input[type="search"]::-webkit-search-decoration, :where(#phpbb) input[type="search"]::-webkit-search-results-button, :where(#phpbb) input[type="search"]::-webkit-search-results-decoration {
+	display: none;
+}
+
+:where(#phpbb) input[type="search"]::-webkit-search-cancel-button {
+	cursor: pointer;
+}
+
+/* Form button styles
+---------------------------------------- */
+:where(#phpbb) input.button1, :where(#phpbb) input.button2 {
+	font-size: 1em;
+}
+
+:where(#phpbb) a.button1, :where(#phpbb) input.button1, :where(#phpbb) input.button3, :where(#phpbb) a.button2, :where(#phpbb) input.button2 {
+	width: auto !important;
+	padding-top: 1px;
+	padding-bottom: 1px;
+	font-family: var(--phpbb-font-family, "Lucida Grande", Verdana, Helvetica, Arial, sans-serif);
+	background: transparent none repeat-x top left;
+	line-height: 1.5;
+}
+
+:where(#phpbb) a.button1, :where(#phpbb) input.button1 {
+	font-weight: bold;
+	border: 1px solid transparent;
+}
+
+:where(#phpbb) input.button3 {
+	padding: 0;
+	margin: 0;
+	line-height: 5px;
+	height: 12px;
+	background-image: none;
+	font-variant: small-caps;
+}
+
+:where(#phpbb) input[type="button"], :where(#phpbb) input[type="submit"], :where(#phpbb) input[type="reset"], :where(#phpbb) input[type="checkbox"], :where(#phpbb) input[type="radio"], :where(#phpbb) .search-results li {
+	cursor: pointer;
+}
+
+/* Alternative button */
+:where(#phpbb) a.button2, :where(#phpbb) input.button2, :where(#phpbb) input.button3 {
+	border: 1px solid transparent;
+}
+
+/* <a> button in the style of the form buttons */
+:where(#phpbb) a.button1, :where(#phpbb) a.button2 {
+	text-decoration: none;
+	padding: 0 3px;
+	vertical-align: text-bottom;
+}
+
+/* Hover states */
+:where(#phpbb) a.button1:hover, :where(#phpbb) input.button1:hover, :where(#phpbb) a.button2:hover, :where(#phpbb) input.button2:hover, :where(#phpbb) input.button3:hover {
+	border: 1px solid transparent;
+}
+
+:where(#phpbb) input.disabled {
+	font-weight: normal;
+}
+
+/* Focus states */
+:where(#phpbb) input.button1:focus, :where(#phpbb) input.button2:focus, :where(#phpbb) input.button3:focus {
+	outline-style: none;
+}
+
+/* Topic and forum Search */
+:where(#phpbb) .search-box {
+	float: left;
+}
+
+:where(#phpbb) .search-box .inputbox {
+	background-image: none;
+	border-right-width: 0;
+	border-radius: 4px 0 0 4px;
+	float: left;
+	height: 24px;
+	padding: 3px;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+/* Search box (header)
+--------------------------------------------- */
+:where(#phpbb) .search-header {
+	border-radius: 4px;
+	display: block;
+	float: right;
+	margin-right: 5px;
+	margin-top: 30px;
+}
+
+:where(#phpbb) .search-header .inputbox { border: 0; }
+
+:where(#phpbb) input.search {
+	background-image: none;
+	background-repeat: no-repeat;
+	background-position: left 1px;
+	padding-left: 17px;
+}
+
+:where(#phpbb) .full { width: 95%; }
+:where(#phpbb) .medium { width: 50%; }
+:where(#phpbb) .narrow { width: 25%; }
+:where(#phpbb) .tiny { width: 10%; }

@@ -155,6 +155,10 @@ abstract class Runtime
      * Registers the theme found by frontendTheme() / adminTheme() as the Genesis theme of this request
      * (once; later calls return the registered theme).
      *
+     * A style may define its own theme class, as the themes of the other platforms do: its
+     * includes/theme.php (if any) is loaded first and sets `$genesis['theme']` to a subclass of
+     * \Genesis\Framework\Theme. Otherwise the theme is \Genesis\Framework\Theme itself.
+     *
      * @param \Genesis\Framework\Genesis $genesis
      * @param array{path: string, name: string} $theme
      * @return \Genesis\Framework\Theme
@@ -164,9 +168,19 @@ abstract class Runtime
         if (!isset($genesis['theme'])) {
             $genesis['theme.path'] = $theme['path'];
             $genesis['theme.name'] = $theme['name'];
-            $genesis['theme'] = static function ($c): \Genesis\Framework\Theme {
-                return new \Genesis\Framework\Theme($c['theme.path'], $c['theme.name']);
-            };
+
+            $file = $theme['path'] . '/includes/theme.php';
+            if (is_file($file)) {
+                (static function (\Genesis\Framework\Genesis $genesis, string $file): void {
+                    require_once $file;
+                })($genesis, $file);
+            }
+
+            if (!isset($genesis['theme'])) {
+                $genesis['theme'] = static function ($c): \Genesis\Framework\Theme {
+                    return new \Genesis\Framework\Theme($c['theme.path'], $c['theme.name']);
+                };
+            }
 
             /** @var \Genesis\Framework\Theme $instance */
             $instance = $genesis['theme'];

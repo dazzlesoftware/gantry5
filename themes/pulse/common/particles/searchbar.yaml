@@ -1,5 +1,5 @@
 name: Search Bar
-description: Global search field. By default it searches with Joomla Smart Search (com_finder); the action, method and field name can point to any search page.
+description: "Global search field. By default it searches the site with the platform's search: Joomla Smart Search (com_finder), WordPress search, Grav's SimpleSearch plugin or phpBB's board search; the action, method and field name can point to any search page."
 type: particle
 category: pulse
 icon: fa-magnifying-glass
@@ -29,7 +29,7 @@ form:
     action:
       type: input.text
       label: Search Page URL
-      description: The page the form is sent to (the site search of the platform when empty; on Joomla the theme sets Smart Search). Relative URLs are resolved against the site root.
+      description: "The page the form is sent to (the site search of the platform when empty: WordPress and Grav; on Joomla and phpBB the theme sets Smart Search and search.php). Relative URLs are resolved against the site root."
       default: ''
 
     field:

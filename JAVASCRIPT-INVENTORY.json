@@ -22,10 +22,10 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 332,
+    "totalFiles": 335,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 306,
+      "first_party_source": 309,
       "generated_bundle": 4,
       "platform_owned_integration": 3,
       "third_party_vendored": 14
@@ -35,18 +35,18 @@
       "build": 7,
       "frontend_core": 5,
       "platform_integration": 4,
-      "recovered_theme": 34,
+      "recovered_theme": 37,
       "shared_browser_asset": 84,
       "test": 107
     },
-    "activeReferencedFiles": 237,
+    "activeReferencedFiles": 240,
     "unreferencedFiles": 95,
     "commonjsFiles": 10,
     "esModuleFiles": 205,
-    "varFiles": 18,
+    "varFiles": 20,
     "legacyBrowserApiFiles": 5,
     "inlineCodeGenerationFiles": 0,
-    "duplicateGroups": 1
+    "duplicateGroups": 3
   },
   "buildEntryPoints": [
     "assets/common/application/main.js",
@@ -65,6 +65,20 @@
       "paths": [
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js"
+      ]
+    },
+    {
+      "count": 2,
+      "paths": [
+        "themes/argon/phpbb/template/ajax.js",
+        "themes/pulse/phpbb/template/ajax.js"
+      ]
+    },
+    {
+      "count": 2,
+      "paths": [
+        "themes/argon/phpbb/template/timezone.js",
+        "themes/pulse/phpbb/template/timezone.js"
       ]
     }
   ],
@@ -14417,9 +14431,9 @@
         "themes/pulse/common/particles/sidebarnav.html.twig",
         "themes/pulse/common/particles/sidebartoggle.html.twig"
       ],
-      "bytes": 22437,
-      "lines": 528,
-      "sha256": "3adc56908270c9105cf4e7dad69b93140c61b802dc11bd8e21593a16e80c1a76",
+      "bytes": 23405,
+      "lines": 544,
+      "sha256": "8b360a3c2dff7128bee1945418e01e0172e1234716cfc5026cb6d19d45dc8312",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -14450,12 +14464,125 @@
           "pulse-preview",
           "pulse-remember",
           "pulse-search",
+          "pulse-search-client",
+          "pulse-search-min",
+          "pulse-search-separator",
           "pulse-search-shortcut",
           "pulse-sidebar",
           "pulse-sidebar-toggle",
           "pulse-toast",
           "pulse-tooltip"
         ],
+        "storageKeys": []
+      }
+    },
+    {
+      "path": "themes/pulse/phpbb/template/ajax.js",
+      "area": "recovered_theme",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 2,
+      "consumers": [
+        "themes/pulse/phpbb/template/overall_footer.html",
+        "themes/pulse/phpbb/template/simple_footer.html"
+      ],
+      "bytes": 12288,
+      "lines": 406,
+      "sha256": "57af97acdf5aec8befe84f5b9d3979f1d47f4b919cb8cea017975f2cb74477cc",
+      "signals": {
+        "commonjs": false,
+        "esModule": false,
+        "var": true,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [],
+        "dataAttributes": [
+          "ajax",
+          "alt-text",
+          "filter",
+          "poll-option-id",
+          "post-id",
+          "real-url",
+          "refresh"
+        ],
+        "storageKeys": []
+      }
+    },
+    {
+      "path": "themes/pulse/phpbb/template/forum_fn.js",
+      "area": "recovered_theme",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 6,
+      "consumers": [
+        "platforms/phpbb/genesis/language/en/genesis_frontend.php",
+        "tests/php83/PhpbbArgonStyleMarkupTest.php",
+        "themes/pulse/phpbb/template/navbar_header.html",
+        "themes/pulse/phpbb/template/overall_footer.html",
+        "themes/pulse/phpbb/template/overall_header.html",
+        "themes/pulse/phpbb/template/simple_footer.html"
+      ],
+      "bytes": 26706,
+      "lines": 1019,
+      "sha256": "7f7b672444eb2cd7e31beed765579b3646f4110300dfa0fe2e5bb5893b8ff309",
+      "signals": {
+        "commonjs": false,
+        "esModule": false,
+        "var": true,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [],
+        "dataAttributes": [
+          "base-url",
+          "dfn",
+          "field-name",
+          "focus",
+          "form-name",
+          "l-more-links",
+          "last-responsive",
+          "per-page",
+          "reset-on-edit",
+          "responsive-text",
+          "show-panel",
+          "skip-responsive",
+          "start-name",
+          "subpanel"
+        ],
+        "storageKeys": []
+      }
+    },
+    {
+      "path": "themes/pulse/phpbb/template/timezone.js",
+      "area": "recovered_theme",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 1,
+      "consumers": [
+        "themes/pulse/phpbb/template/timezone_option.html"
+      ],
+      "bytes": 465,
+      "lines": 21,
+      "sha256": "61e624d6a27a0dc194b09852576c483a3c453b496ac91ac2b006e53797a6237d",
+      "signals": {
+        "commonjs": false,
+        "esModule": false,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [],
+        "dataAttributes": [],
         "storageKeys": []
       }
     },

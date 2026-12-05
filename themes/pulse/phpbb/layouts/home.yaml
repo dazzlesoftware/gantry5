@@ -1,0 +1,127 @@
+version: 3
+preset:
+  image: 'genesis-admin://images/layouts/default.png'
+  name: home
+  timestamp: 1767225600
+layout:
+  /header/:
+    -
+      - 'sidebartoggle-1001 1'
+      - 'logo-1002 2'
+      - 'searchbar-1003 4'
+      - 'actionbuttons-1004 1'
+      - 'notifications-1005 1'
+      - 'appearance-1006 1'
+      - 'accountmenu-1007 2'
+  /container-main/:
+    -
+      -
+        'navsidebar 2':
+          -
+            - sidebarnav-3001
+          -
+            - position-position-3003
+      -
+        'mainbar 10':
+          -
+            - position-position-2001
+          -
+            - system-messages-2002
+          -
+            - system-content-2003
+          -
+            - position-position-2004
+  /footer/:
+    -
+      - footerlinks-4001
+  /overlay/:
+    -
+      - position-position-5001
+structure:
+  header:
+    type: section
+    subtype: header
+    attributes:
+      boxed: '3'
+      class: pulse-header
+  navsidebar:
+    type: section
+    subtype: aside
+    attributes:
+      class: pulse-sidebar
+      variations: ''
+    block:
+      class: pulse-col-navsidebar
+  mainbar:
+    type: section
+    subtype: main
+    attributes:
+      class: pulse-main
+    block:
+      class: pulse-col-main
+  container-main:
+    attributes:
+      boxed: '3'
+      class: pulse-shell
+  footer:
+    type: section
+    subtype: footer
+    attributes:
+      boxed: '3'
+      class: pulse-footer
+  overlay:
+    type: section
+    attributes:
+      boxed: '3'
+      class: pulse-overlay-region
+content:
+  sidebartoggle-1001:
+    title: 'Sidebar Toggle'
+  logo-1002:
+    title: Logo
+    block:
+      class: pulse-block-logo
+  searchbar-1003:
+    title: 'Search Bar'
+    block:
+      variations: pulse-grow
+  actionbuttons-1004:
+    title: 'Action Buttons'
+    block:
+      variations: pulse-push-end
+    attributes:
+      items: {  }
+  notifications-1005:
+    title: Notifications
+  appearance-1006:
+    title: 'Appearance Switcher'
+  accountmenu-1007:
+    title: 'Account Menu'
+  sidebarnav-3001:
+    title: 'Main Navigation'
+    attributes:
+      source: menu
+      menu: ''
+      label: Main
+      defaulticon: 'fa-solid fa-circle'
+  position-position-3003:
+    title: 'Sidebar Modules'
+    attributes:
+      key: navsidebar
+  position-position-2001:
+    title: 'Content Header'
+    attributes:
+      key: content-header
+  position-position-2004:
+    title: 'Content Footer'
+    attributes:
+      key: content-footer
+  footerlinks-4001:
+    title: 'Footer Links'
+    attributes:
+      items: {  }
+      note: '© {year}'
+  position-position-5001:
+    title: 'Overlay (modals)'
+    attributes:
+      key: overlay

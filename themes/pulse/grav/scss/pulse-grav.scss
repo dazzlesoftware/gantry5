@@ -1,0 +1,24 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
+
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+// Not the Grav engine's own stylesheet ("grav": blog, modular, search and alert styles with fixed
+// light colours): the partials below style the same markup with the --pulse-* tokens, so it follows
+// the dark and light appearance.
+
+// Load Template Configuration
+@import "configuration/base";
+@import "pulse/styles/mixins";
+
+//-------------------------------------------
+
+// GRAV THEME SPECIFIC (templates of the Grav engine, the Form, Login and SimpleSearch plugins)
+@import "pulse-grav/content";
+@import "pulse-grav/forms";
+
+//-------------------------------------------

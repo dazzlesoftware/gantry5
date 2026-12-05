@@ -1,0 +1,20 @@
+{#
+    Pulse page shell, <head> part: the appearance (Bootstrap colour mode) and sidebar state, applied before the
+    first paint by a tiny inline script in <head> so the page never flashes in the wrong mode, and data-bs-theme
+    on <html> from Styles > Appearance (used when JavaScript is off).
+
+    Included by shell-top.html.twig, and also earlier by platforms that render <head> before <body>
+    (WordPress: views/partials/page_head.html.twig). Runs once per page.
+#}
+{%- if not genesis.config.get('pulse.shell-head') -%}
+{%- do genesis.config.set('pulse.shell-head', 1) -%}
+{%- set mode = genesis.config.get('styles.appearance.mode')|default('dark') -%}
+{%- set mode = mode in ['dark', 'light', 'auto'] ? mode : 'dark' -%}
+{%- set sidebar = genesis.config.get('styles.sidebar.default-state')|default('expanded') == 'collapsed' ? 'collapsed' : 'expanded' -%}
+{%- set remember = genesis.config.get('styles.appearance.remember', 1) ? 1 : 0 -%}
+{%- do genesis.config.set('page.html.data-bs-theme', mode == 'light' ? 'light' : 'dark') -%}
+{%- do genesis.config.set('page.html.data-pulse-appearance', mode) -%}
+{%- do genesis.config.set('page.html.data-pulse-sidebar', sidebar) -%}
+{%- set settings = {mode: mode, sidebar: sidebar, remember: remember}|json_encode -%}
+{%- do genesis.document.addHtml('<script>(function(d,w){var s=' ~ settings ~ ',r=d.documentElement,m=s.mode,b=s.sidebar,t;if(s.remember){try{t=w.localStorage.getItem("pulse-appearance");if(t==="dark"||t==="light"||t==="auto"){m=t}t=w.localStorage.getItem("pulse-sidebar");if(t==="collapsed"||t==="expanded"){b=t}}catch(e){}}r.setAttribute("data-pulse-appearance",m);r.setAttribute("data-bs-theme",m==="auto"?(w.matchMedia&&w.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m);r.setAttribute("data-pulse-sidebar",b);r.setAttribute("data-pulse-remember",s.remember?"1":"0")})(document,window);</script>', 100, 'head_top') -%}
+{%- endif -%}

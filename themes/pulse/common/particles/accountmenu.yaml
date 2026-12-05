@@ -1,5 +1,5 @@
 name: Account Menu
-description: 'Sign-in and registration links for guests; for signed-in users an avatar button with a menu (profile, edit profile, links of a site menu and sign out). On Joomla it uses the users component (com_users): routing, registration setting, tokens and access levels. Elsewhere it shows the sign-in and register links entered here.'
+description: 'Sign-in and registration links for guests; for signed-in users an avatar button with a menu (profile, edit profile, links of a site menu and sign out). It uses the accounts of the platform: Joomla''s users component (com_users), WordPress users, the Grav Login plugin or the phpBB user control panel, with their own registration setting and sign-out tokens.'
 type: particle
 category: pulse
 icon: fa-circle-user
@@ -23,19 +23,19 @@ form:
     registerlabel:
       type: input.text
       label: Register Label
-      description: Shown only when user registration is allowed (Users > Options > Allow User Registration).
+      description: "Shown only when the platform allows registration (Joomla: Users > Options > Allow User Registration; WordPress: Settings > General > Anyone can register; Grav: the Login plugin's registration; phpBB: ACP > User registration settings)."
       default: 'Sign up'
 
     loginlink:
       type: input.text
-      label: Sign In Link (other platforms)
-      description: Used only where the platform has no account service (not Joomla). Empty hides the buttons.
+      label: Sign In Link (no account service)
+      description: Used only where the theme has no account service for the platform (for example Grav without the Login plugin). Empty hides the buttons.
       default: ''
 
     registerlink:
       type: input.text
-      label: Register Link (other platforms)
-      description: Used only where the platform has no account service (not Joomla).
+      label: Register Link (no account service)
+      description: Used only where the theme has no account service for the platform.
       default: ''
 
     showregister:

@@ -24,7 +24,9 @@
         <button type="button" class="btn btn-icon btn-ghost pulse-search-open" aria-expanded="false" aria-controls="{{ id|e }}-form">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="visually-hidden">{{ particle.label|default('Search') }}</span>
         </button>
-        <form class="pulse-search-form" id="{{ id|e }}-form" role="search" action="{{ url(method == 'get' ? parts[0] : action)|e }}" method="{{ method }}">
+        {# A search client of the platform (Grav: SimpleSearch, keywords in the path) is opened by pulse.js. #}
+        {% set client = platform and platform.client is defined ? platform.client : '' %}
+        <form class="pulse-search-form" id="{{ id|e }}-form" role="search" action="{{ url(method == 'get' ? parts[0] : action)|e }}" method="{{ method }}"{% if client %} data-pulse-search-client="{{ client|e }}" data-pulse-search-separator="{{ platform.separator|default(':')|e }}" data-pulse-search-min="{{ platform.min_length|default(3)|e }}"{% endif %}>
             <button type="button" class="btn btn-icon btn-ghost pulse-search-close" aria-label="Close search">
                 <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
             </button>

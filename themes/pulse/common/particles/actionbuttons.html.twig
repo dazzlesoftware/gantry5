@@ -1,7 +1,7 @@
 {% extends '@genesis-core/partials/particle.html.twig' %}
 
 {% block particle %}
-    {# pulse_account is provided by the platform theme class (Joomla: templates/<theme>/includes/theme.php). #}
+    {# pulse_account is provided by the platform theme class (includes/theme.php of each platform). #}
     {% set guest = pulse_account is defined ? pulse_account.guest : true %}
     {% set styles = {primary: 'btn-primary', secondary: 'btn-secondary', outline: 'btn-outline-secondary', ghost: 'btn-ghost', live: 'btn-live'} %}
     {% set visible = [] %}

@@ -1,0 +1,7 @@
+{#
+    Pulse page shell, top of <body> (every platform's partials/page.html.twig includes it in body_top):
+    - the appearance and sidebar state (shell-head.html.twig, unless the platform included it in <head>);
+    - a "skip to content" link.
+#}
+{%- include '@particles/pulse/shell-head.html.twig' -%}
+<a class="pulse-skip-link visually-hidden-focusable" href="#g-mainbar">Skip to main content</a>

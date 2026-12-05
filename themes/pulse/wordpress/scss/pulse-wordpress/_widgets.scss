@@ -1,0 +1,110 @@
+// Widgets in Pulse positions (sidebars, footer): WordPress core widgets and block widgets.
+
+.widget {
+    margin-bottom: var(--pulse-section-gap, 1.5rem);
+    color: var(--pulse-text);
+
+    .widget-title,
+    .widgettitle,
+    h2.wp-block-heading {
+        margin: 0 0 0.75rem;
+        font-size: var(--pulse-small);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--pulse-muted);
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        ul {
+            padding-left: 1rem;
+        }
+    }
+
+    li {
+        padding: 0.125rem 0;
+    }
+
+    li > a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 1.5rem;
+        color: var(--pulse-text);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--pulse-link-hover);
+        }
+    }
+
+    .post-date,
+    .rss-date,
+    .wp-block-latest-posts__post-date {
+        display: block;
+        font-size: var(--pulse-small);
+        color: var(--pulse-muted);
+    }
+
+    select {
+        max-width: 100%;
+    }
+
+    // Search block and widget.
+    .wp-block-search__inside-wrapper {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .wp-block-search__input {
+        flex: 1 1 auto;
+        min-height: 2.5rem;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--pulse-border);
+        border-radius: var(--pulse-radius-sm);
+        background: var(--pulse-input-bg);
+        color: var(--pulse-text);
+    }
+
+    .wp-block-search__button {
+        min-height: 2.5rem;
+        border: 0;
+        border-radius: var(--pulse-radius-sm);
+        background: var(--pulse-accent);
+        color: var(--pulse-on-accent);
+    }
+
+    // Tag cloud: chips.
+    .tagcloud,
+    .wp-block-tag-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 1.75rem;
+            padding: 0 0.625rem;
+            border-radius: 999px;
+            background: var(--pulse-chip-bg);
+            color: var(--pulse-text);
+            font-size: var(--pulse-small) !important;
+            text-decoration: none;
+        }
+    }
+
+    // Calendar.
+    .wp-calendar-table {
+        width: 100%;
+        text-align: center;
+
+        caption {
+            caption-side: top;
+            color: var(--pulse-muted);
+        }
+    }
+}

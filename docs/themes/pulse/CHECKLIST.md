@@ -103,13 +103,17 @@ pending or partial, `[ ]` not done, `[!]` blocked (reason given).
 | 2026-12-04 | E2E Firefox + WebKit | Fixed: skip-link test focuses the link directly in WebKit (Playwright's WebKit skips links on Tab, like Safari's default); offcanvas axe scan limited to the open panel (a whole-page scan crashed Firefox's content process on the demo home); sign-in test tagged `@mutating` (serial phase). |
 | 2026-12-04 | **Final: E2E Chromium, Firefox, WebKit × desktop, tablet, mobile** | **400 passed + sign-in 3/3 passed serially; 0 failed** (229 viewport/browser-specific skips; screenshots on Chromium). Video playback (H.264) verified in all three engines. |
 | 2026-12-04 | Installed on a local Joomla 6.2 site (WAMP, localhost) with the CLI installer | Renders; styles compiled. |
+| 2026-12-04 | WordPress, Grav, phpBB: `specs/pulse-platforms.spec.ts` run 1 (WordPress, Grav 1.7, Grav 2, phpBB × 3 browsers × 3 viewports) | 292 passed / 80 failed: the WordPress head script was added after wp_head (now `shell-head.html.twig` from `page_head`), sign-out links escaped twice (`&amp;` from `wp_logout_url()` / `append_sid()`), positive `tabindex` in prosilver and comment forms ahead of the skip link, phpBB group colours in dark mode, `.lastsubject` target size, Grav sign-in in WebKit (test). |
+| 2026-12-04 | run 2 | 361 passed / 11 failed: phpBB position particles printed a PHP deprecation (empty positions file name; fixed in `Position::load()`), WordPress speculation-rules prefetch refused by WebKit over HTTP (allowed in the test), WordPress dashboard page error in Firefox after sign-in (test signs in back to the site). |
+| 2026-12-04 | **Final: `pulse-platforms.spec.ts`** | **372 passed, 0 failed** (24 viewport-specific skips). Joomla `pulse.spec.ts` (Chromium) after the shared shell changes: 173 passed, 0 failed. |
 
 ## 11. Blockers and follow-ups
 
 - Full integration suite exhausted 1 GB of memory in scssphp at ~30% in the baseline run before Pulse was complete
   (a test that compiles many themes in one process); run the theme-related tests with `--filter`.
 - Core particles in dark mode (light surfaces): see README, *Known limitations*.
-- WordPress/Grav/phpBB variants: out of scope for this phase.
+- WordPress/Grav/phpBB variants: done (see README, *Other platforms*). Grav and phpBB have no content provider, and Grav's
+  header search needs the SimpleSearch plugin (not in the e2e images).
 - Resolved: "Genesis particle migration: Only Bootstrap layout format 3 is supported." in `C:/wamp64/logs/php_error.log`
   came from the PHPUnit import tests, not from the site. CLI PHP shares WAMP's `php.ini`, so the tests log there; their
   archives held `version: 2` layouts (and format 3 layouts without `layout:`), which `ParticleMigrator::migrateOutlines`

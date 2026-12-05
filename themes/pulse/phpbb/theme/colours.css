@@ -1,0 +1,1160 @@
+/* Genesis Pulse: prosilver's colours mapped onto Pulse's CSS custom properties (--pulse-*), so the
+   board follows the dark and light appearance of the theme. Generated from prosilver 3.3's colours.css
+   by mapping each colour by property and role (text, muted text, link, danger; card, surface, accent;
+   border); gradients and text shadows removed. */
+
+/*
+--------------------------------------------------------------
+Colours and backgrounds for common.css
+-------------------------------------------------------------- */
+
+#phpbb {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) h1 {
+	color: var(--pulse-on-accent);
+}
+
+:where(#phpbb) h2 {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) h3 {
+	border-bottom-color: var(--pulse-border);
+	color: var(--pulse-link);
+}
+
+:where(#phpbb) hr {
+	border-color: var(--pulse-border);
+	border-top-color: var(--pulse-border);
+}
+
+/*
+--------------------------------------------------------------
+Colours and backgrounds for links.css
+-------------------------------------------------------------- */
+
+:where(#phpbb) a { color: var(--pulse-link); }
+:where(#phpbb) a:hover { color: var(--pulse-link-hover); }
+
+/* Links on gradient backgrounds */
+:where(#phpbb) .forumbg .header a, :where(#phpbb) .forabg .header a, :where(#phpbb) th a {
+	color: var(--pulse-on-accent);
+}
+
+:where(#phpbb) .forumbg .header a:hover, :where(#phpbb) .forabg .header a:hover, :where(#phpbb) th a:hover {
+	color: var(--pulse-link);
+}
+
+/* Notification mark read link */
+:where(#phpbb) .dropdown-extended a.mark_read {
+	background-color: var(--pulse-card-bg);
+}
+
+/* Post body links */
+:where(#phpbb) .postlink {
+	border-bottom-color: var(--pulse-accent);
+	color: var(--pulse-link);
+}
+
+:where(#phpbb) .postlink:visited {
+	border-bottom-color: var(--pulse-accent);
+	color: var(--pulse-link);
+}
+
+:where(#phpbb) .postlink:hover {
+	background-color: var(--pulse-hover-bg);
+	color: var(--pulse-link);
+}
+
+:where(#phpbb) .signature a, :where(#phpbb) .signature a:hover {
+	background-color: transparent;
+}
+
+/* Back to top of page */
+:where(#phpbb) .top i {
+	color: var(--pulse-muted);
+}
+
+/* Arrow links  */
+:where(#phpbb) .arrow-left:hover, :where(#phpbb) .arrow-right:hover {
+	color: var(--pulse-link);
+}
+
+/* Round cornered boxes and backgrounds
+---------------------------------------- */
+:where(#phpbb) .wrap {
+	background-color: var(--pulse-card-bg);
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .headerbar {
+	color: var(--pulse-on-accent);
+}
+
+:where(#phpbb) .headerbar, :where(#phpbb) .forumbg {
+	background-color: var(--pulse-accent);
+	background-image: none;
+	background-image: none;
+	background-repeat: repeat-x;
+}
+
+:where(#phpbb) .forabg {
+	background-color: var(--pulse-accent);
+	background-image: none;
+	background-image: none;
+	background-repeat: repeat-x;
+}
+
+:where(#phpbb) .phpbb-navbar {
+	background-color: var(--pulse-hover-bg);
+}
+
+:where(#phpbb) .panel {
+	background-color: var(--pulse-card-bg);
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .post:target .content {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .post h3 a.first-unread,
+:where(#phpbb) .post:target h3 a {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .bg1 {
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) table.zebra-list tr:nth-child(odd) td, :where(#phpbb) ul.zebra-list li:nth-child(odd) {
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) .bg2 {
+	background-color: var(--pulse-hover-bg);
+}
+
+:where(#phpbb) table.zebra-list tr:nth-child(even) td, :where(#phpbb) ul.zebra-list li:nth-child(even) {
+	background-color: var(--pulse-hover-bg);
+}
+
+:where(#phpbb) .bg3 {
+	background-color: var(--pulse-hover-bg);
+}
+
+:where(#phpbb) .ucprowbg {
+	background-color: var(--pulse-surface-bg);
+}
+
+:where(#phpbb) .fieldsbg {
+	background-color: var(--pulse-surface-bg);
+}
+
+:where(#phpbb) .site_logo {
+	background-image: url("./images/site_logo.svg");
+}
+
+/* Horizontal lists
+----------------------------------------*/
+
+:where(#phpbb) ul.navlinks {
+	border-top-color: var(--pulse-border);
+}
+
+/* Table styles
+----------------------------------------*/
+:where(#phpbb) table.table1 thead th {
+	color: var(--pulse-on-accent);
+}
+
+:where(#phpbb) table.table1 tbody tr {
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) table.table1 tbody tr:hover, :where(#phpbb) table.table1 tbody tr.hover {
+	background-color: var(--pulse-hover-bg);
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) table.table1 td {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) table.table1 tbody td {
+	border-top-color: var(--pulse-border);
+}
+
+:where(#phpbb) table.table1 tbody th {
+	border-bottom-color: var(--pulse-border);
+	color: var(--pulse-text);
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) table.info tbody th {
+	color: var(--pulse-text);
+}
+
+/* Misc layout styles
+---------------------------------------- */
+:where(#phpbb) dl.details dt {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) dl.details dd {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) .sep {
+	color: var(--pulse-link);
+}
+
+/* Icon styles
+---------------------------------------- */
+:where(#phpbb) .icon.icon-blue, :where(#phpbb) a:hover .icon.icon-blue {
+	color: var(--pulse-link);
+}
+
+:where(#phpbb) .icon.icon-green, :where(#phpbb) a:hover .icon.icon-green {
+	color: var(--pulse-link);
+}
+
+:where(#phpbb) .icon.icon-red, :where(#phpbb) a:hover .icon.icon-red {
+	color: var(--pulse-danger-text);
+}
+
+:where(#phpbb) .icon.icon-orange, :where(#phpbb) a:hover .icon.icon-orange {
+	color: var(--pulse-warning-text);
+}
+
+:where(#phpbb) .icon.icon-bluegray, :where(#phpbb) a:hover .icon.icon-bluegray {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) .icon.icon-gray, :where(#phpbb) a:hover .icon.icon-gray {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) .icon.icon-lightgray, :where(#phpbb) a:hover .icon.icon-lightgray {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) .icon.icon-black, :where(#phpbb) a:hover .icon.icon-black {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .alert_close .icon:before {
+	background-color: var(--pulse-card-bg);
+}
+
+/* Jumpbox */
+:where(#phpbb) .jumpbox .dropdown li {
+	border-top-color: var(--pulse-border);
+}
+
+:where(#phpbb) .jumpbox-cat-link {
+	background-color: var(--pulse-accent);
+	border-top-color: var(--pulse-accent);
+	color: var(--pulse-on-accent);
+}
+
+:where(#phpbb) .jumpbox-cat-link:hover {
+	background-color: var(--pulse-accent);
+	border-top-color: var(--pulse-accent);
+	color: var(--pulse-on-accent);
+}
+
+:where(#phpbb) .jumpbox-forum-link {
+	background-color: var(--pulse-hover-bg);
+}
+
+:where(#phpbb) .jumpbox-forum-link:hover {
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) .jumpbox .dropdown .pointer-inner {
+	border-color: var(--pulse-border) transparent;
+}
+
+:where(#phpbb) .jumpbox-sub-link {
+	background-color: var(--pulse-hover-bg);
+}
+
+:where(#phpbb) .jumpbox-sub-link:hover {
+	background-color: var(--pulse-card-bg);
+}
+
+/* Miscellaneous styles
+---------------------------------------- */
+
+:where(#phpbb) .copyright {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .error {
+	color: var(--pulse-danger-text);
+}
+
+:where(#phpbb) .reported {
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) li.reported:hover {
+	background-color: var(--pulse-hover-bg) !important;
+}
+:where(#phpbb) .sticky, :where(#phpbb) .announce {
+	/* you can add a background for stickies and announcements*/
+}
+
+:where(#phpbb) div.rules {
+	background-color: var(--pulse-hover-bg);
+	color: var(--pulse-danger-text);
+}
+
+:where(#phpbb) p.post-notice {
+	background-color: var(--pulse-hover-bg);
+	background-image: none;
+}
+
+/*
+--------------------------------------------------------------
+Colours and backgrounds for content.css
+-------------------------------------------------------------- */
+
+:where(#phpbb) ul.forums {
+	background-color: var(--pulse-card-bg); /* Old browsers */ /* FF3.6+ */
+	background-image: none;
+	background-image: none; /* W3C */
+}
+
+:where(#phpbb) ul.topiclist li {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) ul.topiclist dd {
+	border-left-color: var(--pulse-border);
+}
+
+:where(#phpbb.rtl) ul.topiclist dd {
+	border-right-color: var(--pulse-border);
+	border-left-color: transparent;
+}
+
+:where(#phpbb) li.row {
+	border-top-color: var(--pulse-border);
+	border-bottom-color: var(--pulse-accent);
+}
+
+:where(#phpbb) li.row strong {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) li.row:hover {
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) li.row:hover dd {
+	border-left-color: var(--pulse-border);
+}
+
+:where(#phpbb.rtl) li.row:hover dd {
+	border-right-color: var(--pulse-border);
+	border-left-color: transparent;
+}
+
+:where(#phpbb) li.header dt, :where(#phpbb) li.header dd {
+	color: var(--pulse-on-accent);
+}
+
+/* Post body styles
+----------------------------------------*/
+:where(#phpbb) .postbody {
+	color: var(--pulse-text);
+}
+
+/* Content container styles
+----------------------------------------*/
+:where(#phpbb) .content {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .content h2, :where(#phpbb) .panel h2 {
+	color: var(--pulse-link);
+	border-bottom-color: var(--pulse-border);
+}
+
+:where(#phpbb) dl.faq dt {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .posthilit {
+	background-color: var(--pulse-hover-bg);
+	color: var(--pulse-danger-text);
+}
+
+:where(#phpbb) .announce, :where(#phpbb) .unreadpost {
+	/* Highlight the announcements & unread posts box */
+}
+
+/* Post signature */
+:where(#phpbb) .signature {
+	border-top-color: var(--pulse-border);
+}
+
+/* Post noticies */
+:where(#phpbb) .notice {
+	border-top-color: var(--pulse-border);
+}
+
+/* BB Code styles
+----------------------------------------*/
+/* Quote block */
+:where(#phpbb) blockquote {
+	background-color: var(--pulse-hover-bg);
+	border-color:var(--pulse-border);
+}
+
+:where(#phpbb) blockquote blockquote {
+	/* Nested quotes */
+	background-color: var(--pulse-hover-bg);
+}
+
+:where(#phpbb) blockquote blockquote blockquote {
+	/* Nested quotes */
+	background-color: var(--pulse-hover-bg);
+}
+
+/* Code block */
+:where(#phpbb) .codebox {
+	background-color: var(--pulse-card-bg);
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .codebox p {
+	border-bottom-color: var(--pulse-border);
+}
+
+:where(#phpbb) .codebox code {
+	color: var(--pulse-link);
+}
+
+/* Attachments
+----------------------------------------*/
+:where(#phpbb) .attachbox {
+	background-color: var(--pulse-card-bg);
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .pm-message .attachbox {
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) .attachbox dd {
+	border-top-color: var(--pulse-border);
+}
+
+:where(#phpbb) .attachbox p {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) .attachbox p.stats {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) .attach-image img {
+	border-color: var(--pulse-border);
+}
+
+/* Inline image thumbnails */
+
+:where(#phpbb) dl.file dd {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) dl.thumbnail img {
+	border-color: var(--pulse-border);
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) dl.thumbnail dd {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) dl.thumbnail dt a:hover {
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) dl.thumbnail dt a:hover img {
+	border-color: var(--pulse-accent);
+}
+
+/* Post poll styles
+----------------------------------------*/
+
+:where(#phpbb) fieldset.polls dl {
+	border-top-color: var(--pulse-border);
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) fieldset.polls dl.voted {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) fieldset.polls dd div {
+	color: var(--pulse-on-accent);
+}
+
+:where(#phpbb.rtl) .pollbar1, :where(#phpbb.rtl) .pollbar2, :where(#phpbb.rtl) .pollbar3, :where(#phpbb.rtl) .pollbar4, :where(#phpbb.rtl) .pollbar5 {
+	border-right-color: transparent;
+}
+
+:where(#phpbb) .pollbar1 {
+	background-color: var(--pulse-accent);
+	border-bottom-color: var(--pulse-accent);
+	border-right-color: var(--pulse-accent);
+}
+
+:where(#phpbb.rtl) .pollbar1 {
+	border-left-color: var(--pulse-accent);
+}
+
+:where(#phpbb) .pollbar2 {
+	background-color: var(--pulse-accent);
+	border-bottom-color: var(--pulse-accent);
+	border-right-color: var(--pulse-accent);
+}
+
+:where(#phpbb.rtl) .pollbar2 {
+	border-left-color: var(--pulse-accent);
+}
+
+:where(#phpbb) .pollbar3 {
+	background-color: var(--pulse-accent);
+	border-bottom-color: var(--pulse-accent);
+	border-right-color: var(--pulse-accent);
+}
+
+:where(#phpbb.rtl) .pollbar3 {
+	border-left-color: var(--pulse-accent);
+}
+
+:where(#phpbb) .pollbar4 {
+	background-color: var(--pulse-accent);
+	border-bottom-color: var(--pulse-accent);
+	border-right-color: var(--pulse-accent);
+}
+
+:where(#phpbb.rtl) .pollbar4 {
+	border-left-color: var(--pulse-accent);
+}
+
+:where(#phpbb) .pollbar5 {
+	background-color: var(--pulse-accent);
+	border-bottom-color: var(--pulse-accent);
+	border-right-color: var(--pulse-accent);
+}
+
+:where(#phpbb.rtl) .pollbar5 {
+	border-left-color: var(--pulse-accent);
+}
+
+/* Poster profile block
+----------------------------------------*/
+:where(#phpbb) .postprofile {
+	color: var(--pulse-muted);
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .pm .postprofile {
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .postprofile strong {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .online {
+	background-image: url("./en/icon_user_online.gif");
+}
+
+:where(#phpbb) dd.profile-warnings {
+	color: var(--pulse-danger-text);
+}
+
+/*
+--------------------------------------------------------------
+Colours and backgrounds for buttons.css
+-------------------------------------------------------------- */
+:where(#phpbb) .button {
+	border-color: var(--pulse-border);
+	background-color: var(--pulse-surface-bg); /* Old browsers */ /* FF3.6+ */
+	background-image: none;
+	background-image: none; /* W3C */
+	box-shadow: 0 0 0 1px var(--pulse-shadow-color) inset;
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .button:hover,
+:where(#phpbb) .button:focus {
+	border-color: var(--pulse-accent);
+	background-color: var(--pulse-card-bg); /* Old browsers */ /* FF3.6+ */
+	background-image: none;
+	background-image: none; /* W3C */
+	text-shadow: none;
+}
+
+:where(#phpbb) .button .icon,
+:where(#phpbb) .button-secondary {
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) .button-secondary:focus,
+:where(#phpbb) .button-secondary:hover,
+:where(#phpbb) .button:focus .icon,
+:where(#phpbb) .button:hover .icon {
+	color: var(--pulse-link);
+}
+
+:where(#phpbb) .button-search:hover,
+:where(#phpbb) .button-search-end:hover {
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .caret	{ border-color: var(--pulse-border); }
+:where(#phpbb) .caret	{ border-color: var(--pulse-border); }
+
+:where(#phpbb) .contact-icons a	{ border-color: var(--pulse-border); }
+:where(#phpbb) .contact-icons a:hover	{ background-color: var(--pulse-card-bg); }
+
+/* Pagination
+---------------------------------------- */
+
+:where(#phpbb) .pagination li a {
+	background: var(--pulse-surface-bg);
+	filter: none;
+	border-color: var(--pulse-border);
+	box-shadow: none;
+	-webkit-box-shadow: none;
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) .pagination li.ellipsis span {
+	background: transparent;
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .pagination li.active span {
+	background: var(--pulse-accent);
+	border-color: var(--pulse-accent);
+	color: var(--pulse-on-accent);
+}
+
+:where(#phpbb) .pagination li a:hover, :where(#phpbb) .pagination li a:hover .icon, :where(#phpbb) .pagination .dropdown-visible a.dropdown-trigger, :where(#phpbb.nojs) .pagination .dropdown-container:hover a.dropdown-trigger {
+	background: var(--pulse-accent);
+	border-color: var(--pulse-accent);
+	filter: none;
+	color: var(--pulse-on-accent);
+	text-shadow: none;
+}
+
+/* Search box
+--------------------------------------------- */
+
+:where(#phpbb) .search-box .inputbox,
+:where(#phpbb) .search-box .inputbox:hover,
+:where(#phpbb) .search-box .inputbox:focus {
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .search-header {
+	box-shadow: 0 0 10px var(--pulse-shadow-color);
+}
+
+:where(#phpbb) .search-results li:hover,
+:where(#phpbb) .search-results li.active {
+	background-color: var(--pulse-hover-bg);
+}
+
+/* Icon images
+---------------------------------------- */
+
+:where(#phpbb) .contact-icon						{ background-image: url("./images/icons_contact.png"); }
+
+/* Profile & navigation icons */
+:where(#phpbb) .pm-icon						{ background-position: 0 0; }
+:where(#phpbb) .email-icon						{ background-position: -21px 0; }
+:where(#phpbb) .jabber-icon						{ background-position: -80px 0; }
+:where(#phpbb) .phpbb_icq-icon						{ background-position: -61px 0 ; }
+:where(#phpbb) .phpbb_wlm-icon						{ background-position: -182px 0; }
+:where(#phpbb) .phpbb_aol-icon						{ background-position: -244px 0; }
+:where(#phpbb) .phpbb_website-icon					{ background-position: -40px 0; }
+:where(#phpbb) .phpbb_youtube-icon					{ background-position: -98px 0; }
+:where(#phpbb) .phpbb_facebook-icon					{ background-position: -119px 0; }
+:where(#phpbb) .phpbb_skype-icon					{ background-position: -161px 0; }
+:where(#phpbb) .phpbb_twitter-icon					{ background-position: -203px 0; }
+:where(#phpbb) .phpbb_yahoo-icon					{ background-position: -224px 0; }
+
+/* Forum icons & Topic icons */
+:where(#phpbb) .global_read						{ background-image: url("./images/announce_read.gif"); }
+:where(#phpbb) .global_read_mine					{ background-image: url("./images/announce_read_mine.gif"); }
+:where(#phpbb) .global_read_locked					{ background-image: url("./images/announce_read_locked.gif"); }
+:where(#phpbb) .global_read_locked_mine				{ background-image: url("./images/announce_read_locked_mine.gif"); }
+:where(#phpbb) .global_unread						{ background-image: url("./images/announce_unread.gif"); }
+:where(#phpbb) .global_unread_mine					{ background-image: url("./images/announce_unread_mine.gif"); }
+:where(#phpbb) .global_unread_locked					{ background-image: url("./images/announce_unread_locked.gif"); }
+:where(#phpbb) .global_unread_locked_mine				{ background-image: url("./images/announce_unread_locked_mine.gif"); }
+
+:where(#phpbb) .announce_read						{ background-image: url("./images/announce_read.gif"); }
+:where(#phpbb) .announce_read_mine					{ background-image: url("./images/announce_read_mine.gif"); }
+:where(#phpbb) .announce_read_locked					{ background-image: url("./images/announce_read_locked.gif"); }
+:where(#phpbb) .announce_read_locked_mine				{ background-image: url("./images/announce_read_locked_mine.gif"); }
+:where(#phpbb) .announce_unread					{ background-image: url("./images/announce_unread.gif"); }
+:where(#phpbb) .announce_unread_mine					{ background-image: url("./images/announce_unread_mine.gif"); }
+:where(#phpbb) .announce_unread_locked					{ background-image: url("./images/announce_unread_locked.gif"); }
+:where(#phpbb) .announce_unread_locked_mine				{ background-image: url("./images/announce_unread_locked_mine.gif"); }
+
+:where(#phpbb) .forum_link						{ background-image: url("./images/forum_link.gif"); }
+:where(#phpbb) .forum_read						{ background-image: url("./images/forum_read.gif"); }
+:where(#phpbb) .forum_read_locked					{ background-image: url("./images/forum_read_locked.gif"); }
+:where(#phpbb) .forum_read_subforum					{ background-image: url("./images/forum_read_subforum.gif"); }
+:where(#phpbb) .forum_unread						{ background-image: url("./images/forum_unread.gif"); }
+:where(#phpbb) .forum_unread_locked					{ background-image: url("./images/forum_unread_locked.gif"); }
+:where(#phpbb) .forum_unread_subforum					{ background-image: url("./images/forum_unread_subforum.gif"); }
+
+:where(#phpbb) .sticky_read						{ background-image: url("./images/sticky_read.gif"); }
+:where(#phpbb) .sticky_read_mine					{ background-image: url("./images/sticky_read_mine.gif"); }
+:where(#phpbb) .sticky_read_locked					{ background-image: url("./images/sticky_read_locked.gif"); }
+:where(#phpbb) .sticky_read_locked_mine				{ background-image: url("./images/sticky_read_locked_mine.gif"); }
+:where(#phpbb) .sticky_unread						{ background-image: url("./images/sticky_unread.gif"); }
+:where(#phpbb) .sticky_unread_mine					{ background-image: url("./images/sticky_unread_mine.gif"); }
+:where(#phpbb) .sticky_unread_locked					{ background-image: url("./images/sticky_unread_locked.gif"); }
+:where(#phpbb) .sticky_unread_locked_mine				{ background-image: url("./images/sticky_unread_locked_mine.gif"); }
+
+:where(#phpbb) .topic_moved						{ background-image: url("./images/topic_moved.gif"); }
+:where(#phpbb) .pm_read,
+:where(#phpbb) .topic_read						{ background-image: url("./images/topic_read.gif"); }
+:where(#phpbb) .topic_read_mine					{ background-image: url("./images/topic_read_mine.gif"); }
+:where(#phpbb) .topic_read_hot						{ background-image: url("./images/topic_read_hot.gif"); }
+:where(#phpbb) .topic_read_hot_mine					{ background-image: url("./images/topic_read_hot_mine.gif"); }
+:where(#phpbb) .topic_read_locked					{ background-image: url("./images/topic_read_locked.gif"); }
+:where(#phpbb) .topic_read_locked_mine					{ background-image: url("./images/topic_read_locked_mine.gif"); }
+:where(#phpbb) .pm_unread,
+:where(#phpbb) .topic_unread						{ background-image: url("./images/topic_unread.gif"); }
+:where(#phpbb) .topic_unread_mine					{ background-image: url("./images/topic_unread_mine.gif"); }
+:where(#phpbb) .topic_unread_hot					{ background-image: url("./images/topic_unread_hot.gif"); }
+:where(#phpbb) .topic_unread_hot_mine					{ background-image: url("./images/topic_unread_hot_mine.gif"); }
+:where(#phpbb) .topic_unread_locked					{ background-image: url("./images/topic_unread_locked.gif"); }
+:where(#phpbb) .topic_unread_locked_mine				{ background-image: url("./images/topic_unread_locked_mine.gif"); }
+
+
+/*
+--------------------------------------------------------------
+Colours and backgrounds for cp.css
+-------------------------------------------------------------- */
+
+/* Main CP box
+----------------------------------------*/
+
+:where(#phpbb) .panel-container h3, :where(#phpbb) .panel-container hr, :where(#phpbb) .cp-menu hr {
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .panel-container .panel li.row {
+	border-bottom-color: var(--pulse-border);
+	border-top-color: var(--pulse-border);
+}
+
+:where(#phpbb) ul.cplist {
+	border-top-color: var(--pulse-border);
+}
+
+:where(#phpbb) .panel-container .panel li.header dd, :where(#phpbb) .panel-container .panel li.header dt {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .panel-container table.table1 thead th {
+	color: var(--pulse-text);
+	border-bottom-color: var(--pulse-border);
+}
+
+:where(#phpbb) .cp-main .pm-message {
+	border-color: var(--pulse-border);
+	background-color: var(--pulse-card-bg);
+}
+
+/* CP tabbed menu
+----------------------------------------*/
+:where(#phpbb) .tabs .tab > a {
+	background: var(--pulse-hover-bg);
+	color: var(--pulse-muted);
+}
+
+:where(#phpbb) .tabs .tab > a:hover {
+	background: var(--pulse-hover-bg);
+	color: var(--pulse-link-hover);
+}
+
+:where(#phpbb) .tabs .activetab > a,
+:where(#phpbb) .tabs .activetab > a:hover {
+	background-color: var(--pulse-hover-bg); /* Old browsers */ /* FF3.6+ */
+	background-image: none;
+	background-image: none; /* W3C */
+	border-color: var(--pulse-border);
+	box-shadow: 0 1px 1px var(--pulse-shadow-color) inset;
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .tabs .activetab > a:hover {
+	color: var(--pulse-text);
+}
+
+/* Mini tabbed menu used in MCP
+----------------------------------------*/
+:where(#phpbb) .minitabs .tab > a {
+	background-color: var(--pulse-hover-bg);
+}
+
+:where(#phpbb) .minitabs .activetab > a,
+:where(#phpbb) .minitabs .activetab > a:hover {
+	background-color: var(--pulse-card-bg);
+	color: var(--pulse-text);
+}
+
+/* Responsive tabs
+----------------------------------------*/
+:where(#phpbb) .responsive-tab .responsive-tab-link:before {
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .responsive-tab .responsive-tab-link:hover:before {
+	border-color: var(--pulse-accent);
+}
+
+/* UCP navigation menu
+----------------------------------------*/
+
+/* Link styles for the sub-section links */
+:where(#phpbb) .navigation a {
+	color: var(--pulse-text);
+	background: var(--pulse-hover-bg); /* Old browsers */ /* FF3.6+ */
+	background: var(--pulse-hover-bg);
+	background: var(--pulse-hover-bg); /* W3C */
+}
+
+:where(#phpbb.rtl) .navigation a {
+	background: var(--pulse-hover-bg); /* Old browsers */ /* FF3.6+ */
+	background: var(--pulse-hover-bg);
+	background: var(--pulse-hover-bg); /* W3C */
+}
+
+:where(#phpbb) .navigation a:hover {
+	background: var(--pulse-surface-bg);
+	color: var(--pulse-link-hover);
+}
+
+:where(#phpbb) .navigation .active-subsection a {
+	background: var(--pulse-card-bg);
+	color: var(--pulse-link);
+}
+
+:where(#phpbb) .navigation .active-subsection a:hover {
+	color: var(--pulse-link-hover);
+}
+
+@media only screen and (max-width: 900px), only screen and (max-device-width: 900px)
+{
+	:where(#phpbb) #navigation a, :where(#phpbb.rtl) #navigation a {
+		background: var(--pulse-hover-bg);
+	}
+}
+
+/* Preferences pane layout
+----------------------------------------*/
+:where(#phpbb) .panel-container h2 {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .panel-container .panel {
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) .cp-main .pm {
+	background-color: var(--pulse-card-bg);
+}
+
+/* Friends list */
+:where(#phpbb) .cp-mini {
+	background-color: var(--pulse-card-bg);
+}
+
+:where(#phpbb) dl.mini dt {
+	color: var(--pulse-text);
+}
+
+/* PM Styles
+----------------------------------------*/
+/* PM Message history */
+:where(#phpbb) .current {
+	color: var(--pulse-text) !important;
+}
+
+/* PM marking colours */
+:where(#phpbb) .pmlist li.pm_message_reported_colour, :where(#phpbb) .pm_message_reported_colour {
+	border-left-color: var(--pulse-live);
+	border-right-color: var(--pulse-live);
+}
+
+:where(#phpbb) .pmlist li.pm_marked_colour, :where(#phpbb) .pm_marked_colour {
+	border-color: var(--pulse-live);
+}
+
+:where(#phpbb) .pmlist li.pm_replied_colour, :where(#phpbb) .pm_replied_colour {
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .pmlist li.pm_friend_colour, :where(#phpbb) .pm_friend_colour {
+	border-color: var(--pulse-accent);
+}
+
+:where(#phpbb) .pmlist li.pm_foe_colour, :where(#phpbb) .pm_foe_colour {
+	border-color: var(--pulse-border);
+}
+
+/* Avatar gallery */
+:where(#phpbb) .gallery label {
+	background: var(--pulse-card-bg);
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .gallery label:hover {
+	background-color: var(--pulse-card-bg);
+}
+
+/*
+--------------------------------------------------------------
+Colours and backgrounds for forms.css
+-------------------------------------------------------------- */
+
+/* General form styles
+----------------------------------------*/
+:where(#phpbb) select {
+	border-color: var(--pulse-border);
+	background-color: var(--pulse-card-bg);
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) label {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) option.disabled-option {
+	color: graytext;
+}
+
+/* Definition list layout for forms
+---------------------------------------- */
+:where(#phpbb) dd label {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) fieldset.fields1 {
+	background-color: transparent;
+}
+
+/* Hover effects */
+:where(#phpbb) fieldset dl:hover dt label {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) fieldset.fields2 dl:hover dt label {
+	color: inherit;
+}
+
+/* Quick-login on index page */
+:where(#phpbb) fieldset.quick-login input.inputbox {
+	background-color: var(--pulse-card-bg);
+}
+
+/* Posting page styles
+----------------------------------------*/
+
+:where(#phpbb) .message-box textarea {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .message-box textarea.drag-n-drop {
+	outline-color: var(--pulse-border);
+}
+
+:where(#phpbb) .message-box textarea.drag-n-drop-highlight {
+	outline-color: var(--pulse-accent);
+}
+
+/* Input field styles
+---------------------------------------- */
+:where(#phpbb) .inputbox {
+	background-color: var(--pulse-card-bg);
+	border-color: var(--pulse-border);
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .inputbox:-moz-placeholder {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .inputbox::-webkit-input-placeholder {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .inputbox:hover {
+	border-color: var(--pulse-accent);
+}
+
+:where(#phpbb) .inputbox:focus {
+	border-color: var(--pulse-accent);
+}
+
+:where(#phpbb) .inputbox:focus:-moz-placeholder {
+	color: transparent;
+}
+
+:where(#phpbb) .inputbox:focus::-webkit-input-placeholder {
+	color: transparent;
+}
+
+
+/* Form button styles
+---------------------------------------- */
+
+:where(#phpbb) a.button1, :where(#phpbb) input.button1, :where(#phpbb) input.button3, :where(#phpbb) a.button2, :where(#phpbb) input.button2 {
+	color: var(--pulse-text);
+	background-color: var(--pulse-card-bg); /* Old browsers */ /* FF3.6+ */
+	background-image: none;
+	background-image: none; /* W3C */
+}
+
+:where(#phpbb) a.button1, :where(#phpbb) input.button1 {
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) input.button3 {
+	background-image: none;
+}
+
+/* Alternative button */
+:where(#phpbb) a.button2, :where(#phpbb) input.button2, :where(#phpbb) input.button3 {
+	border-color: var(--pulse-border);
+}
+
+/* <a> button in the style of the form buttons */
+:where(#phpbb) a.button1, :where(#phpbb) a.button2 {
+	color: var(--pulse-text);
+}
+
+/* Hover states */
+:where(#phpbb) a.button1:hover, :where(#phpbb) input.button1:hover, :where(#phpbb) a.button2:hover, :where(#phpbb) input.button2:hover, :where(#phpbb) input.button3:hover {
+	border-color: var(--pulse-accent);
+	color: var(--pulse-link-hover);
+	background-color: var(--pulse-surface-bg); /* Old browsers */ /* FF3.6+ */
+	background-image: none;
+	background-image: none; /* W3C */
+}
+
+/* Focus states */
+:where(#phpbb) input.button1:focus, :where(#phpbb) input.button2:focus, :where(#phpbb) input.button3:focus {
+	border-color: var(--pulse-accent);
+	color: var(--pulse-link);
+}
+
+:where(#phpbb) input.disabled {
+	color: var(--pulse-muted);
+}
+
+/* jQuery popups
+---------------------------------------- */
+:where(#phpbb) .phpbb_alert {
+	background-color: var(--pulse-card-bg);
+	border-color: var(--pulse-border);
+}
+:where(#phpbb) .darken {
+	background-color: var(--pulse-surface-bg);
+}
+
+:where(#phpbb) .loading_indicator {
+	background-color: var(--pulse-surface-bg);
+	background-image: url("./images/loading.gif");
+}
+
+:where(#phpbb) .dropdown-extended ul li {
+	border-top-color: var(--pulse-border);
+}
+
+:where(#phpbb) .dropdown-extended ul li:hover {
+	background-color: var(--pulse-hover-bg);
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .dropdown-extended .header, :where(#phpbb) .dropdown-extended .footer {
+	border-color: var(--pulse-border);
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) .dropdown-extended .footer {
+	border-top-style: solid;
+	border-top-width: 1px;
+}
+
+:where(#phpbb) .dropdown-extended .header {
+	background-color: var(--pulse-card-bg); /* Old browsers */ /* FF3.6+ */
+	background-image: none;
+	background-image: none; /* W3C */
+}
+
+:where(#phpbb) .dropdown .pointer {
+	border-color: var(--pulse-border) transparent;
+}
+
+:where(#phpbb) .dropdown .pointer-inner {
+	border-color: var(--pulse-border) transparent;
+}
+
+:where(#phpbb) .dropdown-extended .pointer-inner {
+	border-color: var(--pulse-border) transparent;
+}
+
+:where(#phpbb) .dropdown .dropdown-contents {
+	background: var(--pulse-card-bg);
+	border-color: var(--pulse-border);
+	box-shadow: 1px 3px 5px var(--pulse-shadow-color);
+}
+
+:where(#phpbb) .dropdown-up .dropdown-contents {
+	box-shadow: 1px 0 5px var(--pulse-shadow-color);
+}
+
+:where(#phpbb) .dropdown li, :where(#phpbb) .dropdown li li {
+	border-color: var(--pulse-border);
+}
+
+:where(#phpbb) .dropdown li.separator {
+	border-color: var(--pulse-border);
+}
+
+/* Notifications
+---------------------------------------- */
+
+:where(#phpbb) .notification_list p.notification-time {
+	color: var(--pulse-text);
+}
+
+:where(#phpbb) li.notification-reported strong, :where(#phpbb) li.notification-disapproved strong {
+	color: var(--pulse-danger-text);
+}
+
+:where(#phpbb) .badge {
+	background-color: var(--pulse-live);
+	color: var(--pulse-on-live);
+	color: var(--pulse-on-accent);
+}

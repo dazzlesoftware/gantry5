@@ -1,0 +1,5 @@
+# phpBB: search the board (search.php, the keywords of phpBB's own search form).
+enabled: '1'
+action: 'search.php'
+field: keywords
+method: get
