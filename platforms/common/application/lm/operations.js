@@ -176,6 +176,7 @@ class LayoutOperations extends EventEmitter {
      * The callback returns false (or throws) to cancel: nothing is recorded then.
      */
     transaction(message, callback) {
+        if (!this.depth) { this.rowsBefore = this.rowSignatures(); }
         this.depth++;
         let result;
         try {
@@ -405,8 +406,26 @@ class LayoutOperations extends EventEmitter {
             this.refresh(grid);
         });
 
-        this.builder.normalizeGridColumns(root, fixedBlock || undefined);
+        // Only rows this change touched get their spans summed to 12 again: rows left alone
+        // keep what they store (a column without a stored span stays without one).
+        let before = this.rowsBefore || new Map(),
+            fixedGrid = fixedBlock && fixedBlock.block ? fixedBlock.block[0].parentElement : null,
+            touched = Array.from(root.querySelectorAll('[data-lm-blocktype="grid"]'))
+                .filter((grid) => grid === fixedGrid || before.get(grid) !== this.rowSignature(grid));
+        this.rowsBefore = null;
+        if (touched.length) { this.builder.normalizeGridColumns(touched, fixedBlock || undefined); }
         this.refresh(root);
+    }
+
+    /** The columns of a row, in order: tells which rows an operation changed. */
+    rowSignature(grid) {
+        return S.blocksOf(grid).map((block) => block.getAttribute('data-lm-id')).join('|');
+    }
+
+    rowSignatures() {
+        let rows = new Map();
+        if (this.root) { this.root.querySelectorAll('[data-lm-blocktype="grid"]').forEach((grid) => rows.set(grid, this.rowSignature(grid))); }
+        return rows;
     }
 
     /** Drag-and-drop zones and inheritance labels follow the new place of moved elements. */

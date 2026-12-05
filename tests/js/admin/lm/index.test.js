@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { click, finishModalAnimations, fire, flush, formBody, jsonResponse, mockFetch } from '../../helpers.js';
-import { childIds, layout, load as loadPage, node, openDialog } from './fixture.js';
+import { childIds, layout, load as loadPage, node, openDialog, runAction, menuLabels, actionsButton } from './fixture.js';
 
 let lm;
 const load = async (data, preset) => {
@@ -31,7 +31,7 @@ describe('lm/index (layout manager page)', () => {
     });
 
     it('removing a particle updates the map, history and undo button', () => {
-        click(node('logo-1').querySelector('[data-lm-particle-remove]'));
+        runAction('logo-1', 'REMOVE');
         expect(node('logo-1')).toBeNull();
         expect(lm.builder.map['logo-1']).toBeUndefined();
         expect(lm.history.index).toBe(1);
@@ -43,7 +43,7 @@ describe('lm/index (layout manager page)', () => {
     });
 
     it('undo and redo rebuild the layout and toggle the history buttons', () => {
-        click(node('logo-1').querySelector('[data-lm-particle-remove]'));
+        runAction('logo-1', 'REMOVE');
         const back = document.querySelector('[data-lm-back]');
         const forward = document.querySelector('[data-lm-forward]');
 
@@ -82,10 +82,16 @@ describe('lm/index (layout manager page)', () => {
         expect(lastSnapshot()[0].children[1].children.map((b) => b.attributes.columns.xs)).toEqual([4, 4, 4]);
     });
 
-    it('section "+" does nothing while the last row has no columns', () => {
-        lm.builder.insert('g-empty', { type: 'grid', attributes: {} }, 's1');
+    it('section "+" does nothing on a section that inherits its rows', () => {
+        node('s1').classList.add('g-inheriting-children');
         click(node('s1').querySelector('.section-addrow'));
         expect(openDialog()).toBeNull();
+    });
+
+    it('section "+" still adds a row after an empty one', () => {
+        lm.builder.insert('g-empty', { type: 'grid', attributes: {} }, 's1');
+        click(node('s1').querySelector('.section-addrow'));
+        expect(openDialog()).not.toBeNull();
     });
 
     it('column "+" adds a particle chosen from the searchable picker', async () => {
@@ -156,10 +162,7 @@ describe('lm/index (layout manager page)', () => {
     });
 
     it('row menu duplicates a row with fresh ids right after the original', () => {
-        click(node('g1').querySelector('[data-lm-structure-menu]'));
-        const dialog = openDialog();
-        expect(dialog.querySelector('[data-lm-structure-action="layout"]')).not.toBeNull();
-        click(dialog.querySelector('[data-lm-structure-action="duplicate"]'));
+        runAction('g1', 'DUPLICATE');
 
         const grids = childIds('s1');
         expect(grids[0]).toBe('g1');
@@ -172,19 +175,20 @@ describe('lm/index (layout manager page)', () => {
     });
 
     it('row menu removes a row and everything in it', () => {
-        click(node('g1').querySelector('[data-lm-structure-menu]'));
-        click(openDialog().querySelector('[data-lm-structure-action="remove"]'));
+        runAction('g1', 'REMOVE');
         expect(node('g1')).toBeNull();
         expect(lm.builder.map.b1).toBeUndefined();
         expect(lm.builder.map['logo-1']).toBeUndefined();
-        expect(lastSnapshot()[0].children).toEqual([]);
+        // A section always keeps a row to add columns to.
+        expect(lastSnapshot()[0].children).toHaveLength(1);
+        expect(lastSnapshot()[0].children[0]).toMatchObject({ type: 'grid', children: [] });
+        expect(lastSnapshot()[0].children[0].id).not.toBe('g1');
     });
 
     it('row menu "change layout" adds columns for a longer split', async () => {
         // Changing the column count of a row with content always asks first.
         const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
-        click(node('g1').querySelector('[data-lm-structure-menu]'));
-        click(openDialog().querySelector('[data-lm-structure-action="layout"]'));
+        runAction('g1', 'ROW_CHANGE_LAYOUT');
         finishModalAnimations();
         await flush();
         const picker = openDialog();
@@ -197,8 +201,7 @@ describe('lm/index (layout manager page)', () => {
 
     it('row menu "change layout" asks before dropping columns with content', async () => {
         const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
-        click(node('g1').querySelector('[data-lm-structure-menu]'));
-        click(openDialog().querySelector('[data-lm-structure-action="layout"]'));
+        runAction('g1', 'ROW_CHANGE_LAYOUT');
         finishModalAnimations();
         await flush();
         click(Array.from(openDialog().querySelectorAll('[data-lm-row-preset]')).find((b) => b.textContent.endsWith('12')));
@@ -207,8 +210,7 @@ describe('lm/index (layout manager page)', () => {
 
         confirm.mockReturnValue(true);
         finishModalAnimations();
-        click(node('g1').querySelector('[data-lm-structure-menu]'));
-        click(openDialog().querySelector('[data-lm-structure-action="layout"]'));
+        runAction('g1', 'ROW_CHANGE_LAYOUT');
         finishModalAnimations();
         await flush();
         click(Array.from(openDialog().querySelectorAll('[data-lm-row-preset]')).find((b) => b.textContent.endsWith('12')));
@@ -220,8 +222,7 @@ describe('lm/index (layout manager page)', () => {
     it('row layout per breakpoint stores responsive spans and can inherit them back', async () => {
         const open = async () => {
             finishModalAnimations();
-            click(node('g1').querySelector('[data-lm-structure-menu]'));
-            click(openDialog().querySelector('[data-lm-structure-action="layout"]'));
+            runAction('g1', 'ROW_CHANGE_LAYOUT');
             finishModalAnimations();
             await flush();
             return openDialog();

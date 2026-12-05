@@ -18,10 +18,12 @@ const distribute = (weights, total) => {
     return spans;
 };
 
+// `root` is an element (every row inside it) or a list of rows.
 const normalizeGridColumns = (root, getBlock, fixedBlock) => {
     if (!root || typeof getBlock !== 'function') return;
 
-    root.querySelectorAll('[data-lm-blocktype="grid"]').forEach(grid => {
+    const grids = Array.isArray(root) ? root : root.querySelectorAll('[data-lm-blocktype="grid"]');
+    grids.forEach(grid => {
         const blocks = Array.from(grid.children)
             .filter(child => child.getAttribute('data-lm-blocktype') === 'block')
             .map(element => getBlock(element.getAttribute('data-lm-id')))

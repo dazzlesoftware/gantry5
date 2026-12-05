@@ -17,6 +17,8 @@ import __module16 from '../utils/translate.js';
 import __module17 from './row-picker.js';
 import '../ui/popover.js';
 import './inheritance/index.js';
+import LayoutEditor from './editor.js';
+import { COLUMN_LAYOUT_KEYS } from './operations.js';
 
 "use strict";
 let ready          = __module0.ready,
@@ -71,7 +73,7 @@ let reportInvalidFields = function(invalid) {
 
 
 
-let builder, layoutmanager, lmhistory, savestate, Tips;
+let builder, layoutmanager, lmhistory, savestate, editor, Tips;
 
 let size = function(value) {
     if (!value) { return 0; }
@@ -177,13 +179,22 @@ ready(function() {
 
     // Layout Manager
     layoutmanager = new LayoutManager('[data-lm-container]', {
-        delegate: '[data-lm-root] .row:not([data-lm-preset-grid="bootstrap"]) > .col:has(> [data-lm-blocktype]:not([data-lm-nodrag])), [data-lm-root] [data-lm-preset-grid="bootstrap"] > .col > [data-lm-blocktype]:not([data-lm-nodrag]), .genesis-lm-particles-picker [data-lm-blocktype], [data-lm-root] .col > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="div"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag])',
+        delegate: '[data-lm-root] .row:not([data-lm-preset-grid="bootstrap"]) > .col:has(> [data-lm-blocktype]:not([data-lm-nodrag])), [data-lm-root] [data-lm-preset-grid="bootstrap"] > .col > [data-lm-blocktype]:not([data-lm-nodrag]), [data-lm-root] .col > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="div"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag])',
         droppables: '[data-lm-dropzone]',
         exclude: '.section-header .button, .section-header .fa, .lm-newblocks .float-end .button, [data-lm-nodrag], [data-lm-disabled]',
         resize_handles: '[data-lm-root] .row > .col:not(:last-child)',
         builder: builder,
         history: lmhistory,
         savestate: savestate
+    });
+
+    // Menus, click-to-move, the Move To dialog, reorder mode and keyboard shortcuts. Every
+    // structural change, also drag and drop, goes through editor.operations (operations.js).
+    editor = new LayoutEditor({
+        builder: builder,
+        history: lmhistory,
+        layoutmanager: layoutmanager,
+        changeRowLayout: function(grid) { changeRowLayout(dom(grid)); }
     });
 
     // The live binding is exported below for circular layout consumers.
@@ -197,6 +208,7 @@ ready(function() {
 
         layoutmanager.history.setSession(builder.serialize(), JSON.parse(root.data('lm-preset')));
         layoutmanager.savestate.setSession(builder.serialize(null, true));
+        editor.refresh();
     }
 
     // attach events
@@ -279,6 +291,7 @@ ready(function() {
         // refresh LM eraser
         layoutmanager.eraser.setElement(document.querySelector('[data-lm-eraseblock]'));
         layoutmanager.eraser.hide(true);
+        editor.refresh();
     });
 
     // Clear Layout
@@ -582,14 +595,17 @@ ready(function() {
                             if (response.body.data.block && size(response.body.data.block)) {
                                 block = builder.get(parentID);
 
-                                // Column spans belong to the row layout picker. The particle
-                                // settings response can contain a stale/default copy of the
-                                // parent block's columns, which must not resize the live row
+                                // Column spans and the other Bootstrap column settings (sizing,
+                                // offsets, order, alignment) belong to the row layout picker and
+                                // the column settings. The particle settings response can contain a
+                                // stale/default copy of them, which must not change the live row
                                 // when applying otherwise unrelated particle settings.
-                                let columns = block.getAttribute('columns');
-
-                                block.setAttributes(response.body.data.block);
-                                if (columns) { block.setAttribute('columns', columns); }
+                                // A column that has no value yet takes the response's.
+                                let blockSettings = Object.assign({}, response.body.data.block);
+                                COLUMN_LAYOUT_KEYS.forEach(function(key) {
+                                    if (block.hasAttribute(key)) { blockSettings[key] = block.getAttribute(key); }
+                                });
+                                block.setAttributes(blockSettings);
                                 block.applyColumnClasses();
                                 builder.normalizeGridColumns(block.block[0].parentElement);
                             }
@@ -653,12 +669,17 @@ ready(function() {
         return grid;
     };
 
+    // Inserts a row as one undoable step: the operations also tidy the structure (an empty
+    // placeholder row next to the new one goes away) and announce the change.
+    let addPresetRow = function(parentId, columns) {
+        editor.operations.transaction(translate('GENESIS_PLATFORM_JS_LM_ROW_ADDED'), function() {
+            insertPresetRow(parentId, columns);
+        });
+    };
+
     let openNestedRowPicker = function(parentId) {
         openRowPicker({
-            onSelect: function(columns) {
-                insertPresetRow(parentId, columns);
-                lmhistory.push(builder.serialize(), lmhistory.get().preset);
-            }
+            onSelect: function(columns) { addPresetRow(parentId, columns); }
         });
     };
 
@@ -719,49 +740,24 @@ ready(function() {
                 buttons.forEach(function(button) {
                     button.addEventListener('click', function() {
                         let template = templates[parseInt(button.getAttribute('data-lm-particle-index'), 10)],
-                            title = (template.querySelector('.particle-title') || template).textContent.trim();
-                        builder.insert(undefined, {
-                            type: template.getAttribute('data-lm-blocktype'),
-                            subtype: template.getAttribute('data-lm-subtype') || false,
-                            title: title,
-                            attributes: {}
-                        }, columnId);
-                        lmhistory.push(builder.serialize(), lmhistory.get().preset);
+                            title = (template.querySelector('.particle-title') || template).textContent.trim(),
+                            particle = null;
                         modal.close();
+                        editor.operations.transaction(translate('GENESIS_PLATFORM_JS_LM_ADDED', title), function() {
+                            particle = builder.insert(undefined, {
+                                type: template.getAttribute('data-lm-blocktype'),
+                                subtype: template.getAttribute('data-lm-subtype') || false,
+                                title: title,
+                                attributes: {}
+                            }, columnId);
+                        });
+                        if (particle) { setTimeout(function() { editor.focusElement(particle.block[0]); }, 0); }
                     });
                 });
                 search.focus();
             }
         });
     };
-
-    let serializedElement = function(element) {
-        return builder.serialize(element.parentElement).filter(function(item) {
-            return item.id === element.getAttribute('data-lm-id');
-        })[0];
-    };
-
-    let clearIds = function(item) {
-        delete item.id;
-        (item.children || []).forEach(clearIds);
-        return item;
-    };
-
-    let removeStructure = function(element) {
-        Array.from(element.querySelectorAll('[data-lm-id]')).reverse().forEach(function(child) {
-            builder.remove(child.getAttribute('data-lm-id'));
-        });
-        builder.remove(element.getAttribute('data-lm-id'));
-        element.remove();
-        lmhistory.push(builder.serialize(), lmhistory.get().preset);
-    };
-
-    body.delegate('click', '[data-lm-particle-remove]', function(event, element) {
-        event.preventDefault();
-        event.stopPropagation();
-        let particle = element.parent('[data-lm-id]');
-        if (particle) { removeStructure(particle[0]); }
-    });
 
     let changeRowLayout = function(grid) {
         let gridId = grid.data('lm-id'),
@@ -798,7 +794,7 @@ ready(function() {
                         else if (mapped.getAttribute('columns')) { delete mapped.getAttribute('columns')[breakpoint]; }
                         mapped.applyColumnClasses();
                     });
-                    lmhistory.push(builder.serialize(), lmhistory.get().preset);
+                    editor.operations.transaction(translate('GENESIS_PLATFORM_JS_LM_ROW_LAYOUT_CHANGED'), function() {});
                     return;
                 }
                 if (mappedGrid) {
@@ -809,30 +805,31 @@ ready(function() {
                 if (columns.length !== blocks.length && hasContent &&
                     !window.confirm(translate('GENESIS_PLATFORM_JS_LM_ROW_CHANGE_LAYOUT_CONFIRM'))) { return; }
 
-                blocks.slice(0, columns.length).forEach(function(child, index) {
-                    let mapped = builder.get(child.getAttribute('data-lm-id'));
-                    if (mapped) {
-                        mapped.setColumnSpan(columns[index], true, 'xs');
+                editor.operations.transaction(translate('GENESIS_PLATFORM_JS_LM_ROW_LAYOUT_CHANGED'), function() {
+                    blocks.slice(0, columns.length).forEach(function(child, index) {
+                        let mapped = builder.get(child.getAttribute('data-lm-id'));
+                        if (mapped) {
+                            mapped.setColumnSpan(columns[index], true, 'xs');
+                        }
+                    });
+                    if (columns.length > blocks.length) {
+                        columns.slice(blocks.length).forEach(function(count) {
+                            builder.insert(undefined, {
+                                type: 'block', subtype: 'block',
+                                attributes: { columns: { xs: count } }
+                            }, gridId);
+                        });
+                    } else if (columns.length < blocks.length) {
+                        blocks.slice(columns.length).forEach(function(child) {
+                            child.querySelectorAll('[data-lm-id]').forEach(function(descendant) {
+                                builder.remove(descendant.getAttribute('data-lm-id'));
+                            });
+                            let mapped = builder.get(child.getAttribute('data-lm-id'));
+                            if (mapped) { builder.remove(mapped); }
+                            child.remove();
+                        });
                     }
                 });
-                if (columns.length > blocks.length) {
-                    columns.slice(blocks.length).forEach(function(count) {
-                        builder.insert(undefined, {
-                            type: 'block', subtype: 'block',
-                            attributes: { columns: { xs: count } }
-                        }, gridId);
-                    });
-                } else if (columns.length < blocks.length) {
-                    blocks.slice(columns.length).forEach(function(child) {
-                        child.querySelectorAll('[data-lm-id]').forEach(function(descendant) {
-                            builder.remove(descendant.getAttribute('data-lm-id'));
-                        });
-                        let mapped = builder.get(child.getAttribute('data-lm-id'));
-                        if (mapped) { builder.remove(mapped); }
-                        child.remove();
-                    });
-                }
-                lmhistory.push(builder.serialize(), lmhistory.get().preset);
             }
         });
     };
@@ -868,11 +865,12 @@ ready(function() {
                 });
                 root.querySelector('[data-lm-column-choice="div"]').addEventListener('click', function() {
                     modal.close();
-                    let div = builder.insert(undefined, {
-                        type: 'div', subtype: 'div', title: 'Div', attributes: { tag: 'div' }
-                    }, columnId);
-                    insertPresetRow(div.getId(), [12]);
-                    lmhistory.push(builder.serialize(), lmhistory.get().preset);
+                    editor.operations.transaction(translate('GENESIS_PLATFORM_JS_LM_ADDED', translate('GENESIS_PLATFORM_JS_LM_DIV')), function() {
+                        let div = builder.insert(undefined, {
+                            type: 'div', subtype: 'div', title: 'Div', attributes: { tag: 'div' }
+                        }, columnId);
+                        insertPresetRow(div.getId(), [12]);
+                    });
                 });
             }
         });
@@ -882,40 +880,6 @@ ready(function() {
         event.preventDefault();
         let div = element.parent('[data-lm-blocktype="div"]');
         if (div) { openNestedRowPicker(div.data('lm-id')); }
-    });
-
-    body.delegate('click', '[data-lm-structure-menu]', function(event, element) {
-        event.preventDefault();
-        event.stopPropagation();
-        let structure = element.parent('[data-lm-blocktype="grid"], [data-lm-blocktype="div"]');
-        if (!structure) { return false; }
-        let node = structure[0], type = structure.data('lm-blocktype'), settings = node.querySelector(':scope > .g-lm-div-header [data-lm-settings]');
-        modal.open({
-            content: '<div class="lm-structure-actions"><h3>' + translate(type === 'div' ? 'GENESIS_PLATFORM_JS_LM_DIV' : 'GENESIS_PLATFORM_JS_LM_ROW') + '</h3>' +
-                (settings ? '<button type="button" data-lm-structure-action="settings"><i class="fa fa-cog"></i>' + translate('GENESIS_PLATFORM_JS_LM_SETTINGS', type === 'div' ? 'Div' : 'Row') + '</button>' : '') +
-                (type === 'grid' ? '<button type="button" data-lm-structure-action="layout"><i class="fa fa-columns"></i>' + translate('GENESIS_PLATFORM_JS_LM_ROW_CHANGE_LAYOUT') + '</button>' : '') +
-                '<button type="button" data-lm-structure-action="duplicate"><i class="fa fa-copy"></i>' + translate('GENESIS_PLATFORM_JS_LM_DUPLICATE') + '</button>' +
-                '<button type="button" class="danger" data-lm-structure-action="remove"><i class="fa fa-trash"></i>' + translate('GENESIS_PLATFORM_JS_LM_REMOVE') + '</button></div>',
-            className: 'genesis-dialog-theme-default lm-structure-actions-modal',
-            afterOpen: function(content) {
-                let root = content[0], settingsButton = root.querySelector('[data-lm-structure-action="settings"]');
-                if (settingsButton) { settingsButton.addEventListener('click', function() { modal.close(); settings.click(); }); }
-                let layoutButton = root.querySelector('[data-lm-structure-action="layout"]');
-                if (layoutButton) { layoutButton.addEventListener('click', function() { modal.close(); setTimeout(function() { changeRowLayout(structure); }, 0); }); }
-                root.querySelector('[data-lm-structure-action="duplicate"]').addEventListener('click', function() {
-                    let data = clearIds(JSON.parse(JSON.stringify(serializedElement(node)))), parent = node.parentElement.closest('[data-lm-id]');
-                    modal.close();
-                    builder.recursiveLoad([data], builder.insert, 0, parent ? parent.getAttribute('data-lm-id') : false);
-                    let duplicate = parent ? parent.lastElementChild : document.querySelector('[data-lm-root]').lastElementChild;
-                    if (duplicate && duplicate !== node) { node.after(duplicate); }
-                    lmhistory.push(builder.serialize(), lmhistory.get().preset);
-                });
-                root.querySelector('[data-lm-structure-action="remove"]').addEventListener('click', function() {
-                    modal.close();
-                    removeStructure(node);
-                });
-            }
-        });
     });
 
     // Row/column layout picker - "+" on a section/offcanvas adds a new row;
@@ -928,19 +892,13 @@ ready(function() {
         if (!section) { return false; }
 
         let sectionBlock = section[0];
-        let lastGrid = sectionBlock.querySelector(':scope > .row:last-child, :scope > [data-lm-blocktype="container"] > .row:last-child');
-        if (lastGrid && !lastGrid.querySelector(':scope > [data-lm-blocktype="block"]')) {
-            return false;
-        }
+        if (editor.operations.isLocked(sectionBlock) || sectionBlock.classList.contains('g-inheriting-children')) { return false; }
 
         let container = dom(sectionBlock.querySelector(':scope > [data-lm-blocktype="container"]')),
             parentId = (container || section).data('lm-id');
 
         openRowPicker({
-            onSelect: function(columns) {
-                insertPresetRow(parentId, columns);
-                lmhistory.push(builder.serialize(), lmhistory.get().preset);
-            }
+            onSelect: function(columns) { addPresetRow(parentId, columns); }
         });
     });
 
@@ -961,8 +919,9 @@ export default {
     // through a getter so default-import consumers receive the live instance
     // instead of the undefined value captured while this module is evaluated.
     get layoutmanager() { return layoutmanager; },
+    get editor() { return editor; },
     history: lmhistory,
     savestate: savestate
 };
 
-export { layoutmanager };
+export { layoutmanager, editor };

@@ -278,9 +278,7 @@ export const plan = (node, destination, root = getRoot()) => {
         if (siblings.length >= MAX_COLUMNS) { return null; }
         result = { unit: moving, parent: grid, reference: reference(target), wrap: typeOf(moving) === 'block' ? null : 'column', fill: false };
     } else if (between && isColumnContent(target, root) && targetParent && typeOf(targetParent) === 'block') {
-        // 4. Between content sharing a column.
-        // A column with a single item is reached through the gaps between columns instead.
-        if (childrenOf(targetParent).length < 2) { return null; }
+        // 4. Stacked in a column, above or below its content.
         if (!isContent(node) && type !== 'div') { return null; }
         if (holdsSections(targetParent)) { return null; }
         result = { unit: node, parent: targetParent, reference: reference(target), wrap: null, fill: false };

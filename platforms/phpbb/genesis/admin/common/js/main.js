@@ -463,13 +463,13 @@
       callback();
     }
   };
-  var delegate = (element, type, selector, callback, options) => {
+  var delegate = (element, type, selector, callback, options2) => {
     const listener = (event) => {
       const target = event.target instanceof Element ? event.target.closest(selector) : null;
       if (target && element.contains(target)) callback(event, target);
     };
-    element.addEventListener(type, listener, options);
-    return () => element.removeEventListener(type, listener, options);
+    element.addEventListener(type, listener, options2);
+    return () => element.removeEventListener(type, listener, options2);
   };
   var dom_default = { ready, delegate };
 
@@ -598,15 +598,15 @@
         url += "".concat(url.includes("?") ? "&" : "?").concat(data);
         data = null;
       }
-      const options = {
+      const options2 = {
         method,
         headers: this._headers,
         body: data,
         credentials: this._user != null ? "include" : "same-origin",
         signal: this._controller.signal
       };
-      if (/GET|HEAD/.test(method)) delete options.body;
-      const responsePromise = fetch(url, options).then(async (nativeResponse) => {
+      if (/GET|HEAD/.test(method)) delete options2.body;
+      const responsePromise = fetch(url, options2).then(async (nativeResponse) => {
         const response = new Response(await nativeResponse.text(), nativeResponse.status, nativeResponse.headers);
         const error = response.error ? new Error("".concat(method, " ").concat(url, " ").concat(response.status)) : null;
         return { error, response };
@@ -732,19 +732,19 @@
       const normalized = normalizeText(query, this.settings.diacritics).trim();
       return normalized ? normalized.split(/\s+/) : [];
     }
-    getScoreFunction(query, options) {
+    getScoreFunction(query, options2) {
       const tokens = this.tokenize(query);
-      const fields2 = Array.isArray(options.fields) ? options.fields : [options.fields].filter(Boolean);
-      const conjunction = options.conjunction || "and";
+      const fields2 = Array.isArray(options2.fields) ? options2.fields : [options2.fields].filter(Boolean);
+      const conjunction = options2.conjunction || "and";
       const diacritics = this.settings.diacritics;
-      const nesting = options.nesting;
+      const nesting = options2.nesting;
       if (!tokens.length || !fields2.length) return () => 0;
       const scoreValue = (value, token) => {
         if (value == null || value === "") return 0;
         const normalized = normalizeText(value, diacritics);
-        const position = normalized.indexOf(token);
-        if (position === -1) return 0;
-        return token.length / normalized.length + (position === 0 ? 0.5 : 0);
+        const position2 = normalized.indexOf(token);
+        if (position2 === -1) return 0;
+        return token.length / normalized.length + (position2 === 0 ? 0.5 : 0);
       };
       const scoreToken = (item, token) => fields2.reduce(
         (sum, field) => sum + scoreValue(getValue(item, field, nesting), token),
@@ -756,8 +756,8 @@
         return scores.reduce((sum, score) => sum + score, 0) / scores.length;
       };
     }
-    getSortFunction(query, options) {
-      let fields2 = Array.isArray(options.sort) ? options.sort.slice() : [];
+    getSortFunction(query, options2) {
+      let fields2 = Array.isArray(options2.sort) ? options2.sort.slice() : [];
       const hasScore = fields2.some((sort) => sort.field === "$score");
       const diacritics = this.settings.diacritics;
       if (query && !hasScore) fields2.unshift({ field: "$score", direction: "desc" });
@@ -766,32 +766,32 @@
       return (left, right) => {
         for (const sort of fields2) {
           const multiplier = sort.direction === "desc" ? -1 : 1;
-          const leftValue = sort.field === "$score" ? left.score : getValue(this.items[left.id], sort.field, options.nesting);
-          const rightValue = sort.field === "$score" ? right.score : getValue(this.items[right.id], sort.field, options.nesting);
+          const leftValue = sort.field === "$score" ? left.score : getValue(this.items[left.id], sort.field, options2.nesting);
+          const rightValue = sort.field === "$score" ? right.score : getValue(this.items[right.id], sort.field, options2.nesting);
           const result = multiplier * compareValues(leftValue, rightValue, diacritics);
           if (result) return result;
         }
         return 0;
       };
     }
-    search(query, options) {
+    search(query, options2) {
       const normalizedQuery = normalizeText(query, this.settings.diacritics).trim();
-      const score = options.score || this.getScoreFunction(normalizedQuery, options);
+      const score = options2.score || this.getScoreFunction(normalizedQuery, options2);
       const results = [];
       Object.keys(this.items).forEach((id) => {
         const itemScore = normalizedQuery ? score(this.items[id]) : 1;
-        if (!normalizedQuery || options.filter === false || itemScore > 0) {
+        if (!normalizedQuery || options2.filter === false || itemScore > 0) {
           results.push({ score: itemScore, id });
         }
       });
-      const sort = this.getSortFunction(normalizedQuery, options);
+      const sort = this.getSortFunction(normalizedQuery, options2);
       if (sort) results.sort(sort);
       return {
-        options,
+        options: options2,
         query: normalizedQuery,
         tokens: this.tokenize(normalizedQuery),
         total: results.length,
-        items: typeof options.limit === "number" ? results.slice(0, options.limit) : results
+        items: typeof options2.limit === "number" ? results.slice(0, options2.limit) : results
       };
     }
   };
@@ -846,9 +846,9 @@
         break;
     }
   };
-  var Progresser = function(element, options) {
+  var Progresser = function(element, options2) {
     this.element = asElement(element);
-    this.options = Object.assign({}, defaults, options || {});
+    this.options = Object.assign({}, defaults, options2 || {});
     this.canvas = document.createElement("canvas");
     this.ctx = this.canvas.getContext("2d");
     this.arcFill = null;
@@ -856,10 +856,10 @@
     this.animationFrame = null;
     let target = asElement(this.options.insertElement) || this.element;
     insertCanvas(this.canvas, target, this.options.insertLocation || "before");
-    this.update(options);
+    this.update(options2);
   };
-  Progresser.prototype.update = function(options) {
-    this.options = Object.assign({}, this.options, options || {});
+  Progresser.prototype.update = function(options2) {
+    this.options = Object.assign({}, this.options, options2 || {});
     this.radius = this.options.size / 2;
     this.canvas.width = this.options.size;
     this.canvas.height = this.options.size;
@@ -889,12 +889,12 @@
           size3 / 2 * (1 - Math.sin(angle))
         ], gradient = ctx.createLinearGradient.apply(ctx, direction);
         colors.forEach(function(entry, index) {
-          let color = entry, position = index / (colors.length - 1);
+          let color = entry, position2 = index / (colors.length - 1);
           if (Array.isArray(entry)) {
             color = entry[0];
-            position = entry[1];
+            position2 = entry[1];
           }
-          gradient.addColorStop(position, color);
+          gradient.addColorStop(position2, color);
         });
         this.arcFill = gradient;
       }
@@ -1107,9 +1107,9 @@
       });
       return this;
     },
-    animate: function(properties, options) {
-      options = typeof options === "string" ? { duration: options } : options || {};
-      let duration = durationMs(options.duration), easing = options.equation || options.easing || "ease", callback = options.callback || function() {
+    animate: function(properties, options2) {
+      options2 = typeof options2 === "string" ? { duration: options2 } : options2 || {};
+      let duration = durationMs(options2.duration), easing = options2.equation || options2.easing || "ease", callback = options2.callback || function() {
       }, remaining = this.length;
       if (!remaining) {
         callback.call(this);
@@ -1145,14 +1145,14 @@
     show: function(mode) {
       return this.style("display", mode || "inherit");
     },
-    progresser: function(options) {
+    progresser: function(options2) {
       let instance2;
       this.forEach(function(node) {
         instance2 = node.ProgresserInstance;
         if (!instance2) {
-          instance2 = new progresser(node, options);
+          instance2 = new progresser(node, options2);
         } else {
-          instance2.update(options);
+          instance2.update(options2);
         }
         node.ProgresserInstance = instance2;
         return instance2;
@@ -1401,12 +1401,12 @@
     if (seen.has(value)) {
       return seen.get(value);
     }
-    let clone3 = Array.isArray(value) ? [] : {};
-    seen.set(value, clone3);
+    let clone4 = Array.isArray(value) ? [] : {};
+    seen.set(value, clone4);
     Object.keys(value).forEach(function(key) {
-      clone3[key] = cloneValue(value[key], seen);
+      clone4[key] = cloneValue(value[key], seen);
     });
-    return clone3;
+    return clone4;
   };
   var mergeInto = function(target, source, seen) {
     if (!isPlainObject(source)) {
@@ -1635,13 +1635,13 @@
   var autoGrow = function(input) {
     input = dom4(input);
     let currentWidth = null;
-    let update2 = function(options, e) {
+    let update2 = function(options2, e) {
       let value, keyCode, printable, placeholder, width;
       let shift, character, selection;
       e = e || window.event || {};
-      options = options || {};
+      options2 = options2 || {};
       if (e.metaKey || e.altKey) return;
-      if (!options.force && input.selectizeGrow === false) return;
+      if (!options2.force && input.selectizeGrow === false) return;
       value = input.value();
       if (e.type && e.type.toLowerCase() === "keydown") {
         keyCode = e.keyCode;
@@ -1753,9 +1753,9 @@
          */
       }
     },
-    initialize: function(input, options) {
+    initialize: function(input, options2) {
       input = dom4(input);
-      this.setOptions(options);
+      this.setOptions(options2);
       let computedStyle = window.getComputedStyle && window.getComputedStyle(input[0], null);
       let dir = computedStyle ? computedStyle.getPropertyValue("direction") : input[0].currentStyle && input[0].currentStyle.direction;
       let dirParent = dir ? null : input.parents("[dir]:first");
@@ -2463,7 +2463,7 @@
     },
     search: function(query) {
       let i, value, score, result, calculateScore;
-      let options = this.getSearchOptions();
+      let options2 = this.getSearchOptions();
       if (this.options.score) {
         calculateScore = this.options.score.apply(this, [query]);
         if (typeof calculateScore !== "function") {
@@ -2472,7 +2472,7 @@
       }
       if (query !== this.lastQuery) {
         this.lastQuery = query;
-        result = this.searchIndex.search(query, merge(options, { score: calculateScore }));
+        result = this.searchIndex.search(query, merge(options2, { score: calculateScore }));
         this.currentResults = result;
       } else {
         result = merge({}, this.currentResults);
@@ -2859,13 +2859,13 @@
       this.refreshClasses();
     },
     refreshClasses: function() {
-      let isFull = this.isFull(), isLocked = this.isLocked;
+      let isFull = this.isFull(), isLocked2 = this.isLocked;
       this.$wrapper.toggleClass("g-rtl", this.rtl);
       this.$control.toggleClass("g-focus", this.isFocused);
       this.$control.toggleClass("g-disabled", this.isDisabled);
       this.$control.toggleClass("g-required", this.isRequired);
       this.$control.toggleClass("g-invalid", this.isInvalid);
-      this.$control.toggleClass("g-locked", isLocked);
+      this.$control.toggleClass("g-locked", isLocked2);
       this.$control.toggleClass("g-full", isFull);
       this.$control.toggleClass("g-not-full", !isFull);
       this.$control.toggleClass("g-input-active", this.isFocused && !this.isInputHidden);
@@ -2879,24 +2879,24 @@
         this.$wrapper.attribute("aria-owns", null).attribute("aria-controls", null).attribute("aria-activedescendant", null).attribute("aria-expanded", false);
         this.$dropdown_content.attribute("aria-expanded", false).attribute("aria-hidden", true);
       }
-      this.$control_input.selectizeGrow = !isFull && !isLocked;
+      this.$control_input.selectizeGrow = !isFull && !isLocked2;
     },
     isFull: function() {
       return this.options.maxItems !== null && this.items.length >= this.options.maxItems;
     },
     updateOriginalInput: function(opts) {
-      let options, label;
+      let options2, label;
       opts = opts || {};
       if (this.tagType === TAG_SELECT) {
-        options = [];
+        options2 = [];
         for (let i = 0, n = this.items.length; i < n; i++) {
           label = this.Options[this.items[i]][this.options.labelField] || "";
-          options.push('<option value="' + escapeHTML(this.items[i]) + '" selected="selected">' + escapeHTML(label) + "</option>");
+          options2.push('<option value="' + escapeHTML(this.items[i]) + '" selected="selected">' + escapeHTML(label) + "</option>");
         }
-        if (!options.length && !this.input.hasAttribute("multiple")) {
-          options.push('<option value="" selected="selected"></option>');
+        if (!options2.length && !this.input.hasAttribute("multiple")) {
+          options2.push('<option value="" selected="selected"></option>');
         }
-        this.input.html(options.join(""));
+        this.input.html(options2.join(""));
       } else {
         this.input.value(this.getValue());
         this.input.attribute("value", this.input.value());
@@ -3177,13 +3177,13 @@
     }
   };
   var Selectize = class extends EventEmitter2 {
-    constructor(input, options) {
+    constructor(input, options2) {
       super();
-      this.setOptions(options);
-      SelectizeDefinition.initialize.call(this, input, options);
+      this.setOptions(options2);
+      SelectizeDefinition.initialize.call(this, input, options2);
     }
-    setOptions(options) {
-      this.options = merge({}, SelectizeDefinition.options, options || {});
+    setOptions(options2) {
+      this.options = merge({}, SelectizeDefinition.options, options2 || {});
       return this;
     }
   };
@@ -3221,7 +3221,7 @@
       };
       let init_select = function(input, settings_element) {
         let i, n, tagName, children, order = 0;
-        let options = settings_element.Options;
+        let options2 = settings_element.Options;
         let optionsMap = {};
         let readData2 = function(el) {
           let data = attr_data && el.attribute(attr_data);
@@ -3253,13 +3253,13 @@
           opt[field_value] = opt[field_value] || value;
           opt[field_optgroup] = opt[field_optgroup] || group;
           optionsMap[value] = opt;
-          options.push(opt);
+          options2.push(opt);
           if (option[0].selected) {
             settings_element.items.push(value);
           }
         };
         let addGroup = function(optgroup) {
-          let i2, n2, id, optgrp, options2;
+          let i2, n2, id, optgrp, options3;
           optgroup = dom4(optgroup);
           id = optgroup.attribute("label");
           if (id) {
@@ -3268,9 +3268,9 @@
             optgrp[field_optgroup_value] = id;
             settings_element.Optgroups.push(optgrp);
           }
-          options2 = optgroup.search("option") || [];
-          for (i2 = 0, n2 = options2.length; i2 < n2; i2++) {
-            addOption(options2[i2], id);
+          options3 = optgroup.search("option") || [];
+          for (i2 = 0, n2 = options3.length; i2 < n2; i2++) {
+            addOption(options3[i2], id);
           }
         };
         settings_element.maxItems = input.hasAttribute("multiple") ? null : 1;
@@ -3402,7 +3402,7 @@
     afterClose: null
   };
   var FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex], [contenteditable="true"]';
-  var labelDialog = function(content, options) {
+  var labelDialog = function(content, options2) {
     let heading = content.querySelector("h1, h2, h3, h4, .g-modal-title, legend");
     let description = content.querySelector("#g-modal-describedby");
     if (description) {
@@ -3410,18 +3410,18 @@
     }
     if (heading && heading.textContent.trim()) {
       if (!heading.id) {
-        heading.id = "genesis-dialog-title-" + options.id;
+        heading.id = "genesis-dialog-title-" + options2.id;
       }
       content.setAttribute("aria-labelledby", heading.id);
       content.removeAttribute("aria-label");
     } else {
       content.removeAttribute("aria-labelledby");
-      content.setAttribute("aria-label", options.label || "Dialog");
+      content.setAttribute("aria-label", options2.label || "Dialog");
     }
   };
   var Modal = class {
-    constructor(options) {
-      this.options = Object.assign({}, defaults2, options || {});
+    constructor(options2) {
+      this.options = Object.assign({}, defaults2, options2 || {});
       this.defaults = this.options;
       this.globalID = 1;
       this.animationEndEvent = animationEndSupport;
@@ -3438,14 +3438,14 @@
           }
         });
       });
-      this.on("dialogOpen", function(options2) {
-        dom5("body").addClass(options2.baseClassNames.open);
-        dom5("html").addClass(options2.baseClassNames.open);
-      }).on("dialogAfterClose", (function(options2) {
+      this.on("dialogOpen", function(options3) {
+        dom5("body").addClass(options3.baseClassNames.open);
+        dom5("html").addClass(options3.baseClassNames.open);
+      }).on("dialogAfterClose", (function(options3) {
         let all = this.getAll();
         if (!all || !all.length) {
-          dom5("body").removeClass(options2.baseClassNames.open);
-          dom5("html").removeClass(options2.baseClassNames.open);
+          dom5("body").removeClass(options3.baseClassNames.open);
+          dom5("html").removeClass(options3.baseClassNames.open);
         }
       }).bind(this));
     }
@@ -3473,39 +3473,39 @@
     element(value) {
       return value && value.nodeType ? value : value && value[0] ? value[0] : null;
     }
-    open(options) {
-      options = Object.assign({}, this.options, options || {});
-      options.id = this.globalID++;
+    open(options2) {
+      options2 = Object.assign({}, this.options, options2 || {});
+      options2.id = this.globalID++;
       let elements = {};
-      elements.container = zen2("div").addClass(options.baseClassNames.container).addClass(options.className).style(options.css).attribute("aria-hidden", "true");
-      storage.set(elements.container, { dialog: options });
-      elements.overlay = zen2("div").addClass(options.baseClassNames.overlay).addClass(options.overlayClassName).style(options.overlayCSS);
-      storage.set(elements.overlay, { dialog: options });
-      if (options.overlayClickToClose) {
+      elements.container = zen2("div").addClass(options2.baseClassNames.container).addClass(options2.className).style(options2.css).attribute("aria-hidden", "true");
+      storage.set(elements.container, { dialog: options2 });
+      elements.overlay = zen2("div").addClass(options2.baseClassNames.overlay).addClass(options2.overlayClassName).style(options2.overlayCSS);
+      storage.set(elements.overlay, { dialog: options2 });
+      if (options2.overlayClickToClose) {
         elements.container.on("click", this._overlayClick.bind(this, elements.container[0]));
         elements.overlay.on("click", this._overlayClick.bind(this, elements.overlay[0]));
       }
       elements.container.appendChild(elements.overlay);
-      elements.content = zen2("div").addClass(options.baseClassNames.content).addClass(options.contentClassName).style(options.contentCSS).attribute("role", "dialog").attribute("aria-modal", "true").attribute("tabindex", "-1").html(options.content);
-      options.returnFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
-      storage.set(elements.content, { dialog: options });
+      elements.content = zen2("div").addClass(options2.baseClassNames.content).addClass(options2.contentClassName).style(options2.contentCSS).attribute("role", "dialog").attribute("aria-modal", "true").attribute("tabindex", "-1").html(options2.content);
+      options2.returnFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+      storage.set(elements.content, { dialog: options2 });
       elements.container.appendChild(elements.content);
-      if (options.overlayClickToClose) {
+      if (options2.overlayClickToClose) {
         elements.content.on("click", function() {
           return true;
         });
       }
-      if (options.remote && options.remote.length > 1) {
+      if (options2.remote && options2.remote.length > 1) {
         this.showLoading();
-        options.method = options.method || "get";
+        options2.method = options2.method || "get";
         let agent = request2();
-        agent.method(options.method);
-        agent.url(options.remote);
-        if (options.data) {
-          agent.data(options.data);
+        agent.method(options2.method);
+        agent.url(options2.remote);
+        if (options2.data) {
+          agent.data(options2.data);
         }
         agent.send((function(error, response) {
-          if (elements.container.hasClass(options.baseClassNames.closing)) {
+          if (elements.container.hasClass(options2.baseClassNames.closing)) {
             this.hideLoading();
             return;
           }
@@ -3516,11 +3516,11 @@
             }
           }
           this.hideLoading();
-          if (options.remoteLoaded && !elements.container.hasClass(options.baseClassNames.closing)) {
-            options.remoteLoaded(response, options);
+          if (options2.remoteLoaded && !elements.container.hasClass(options2.baseClassNames.closing)) {
+            options2.remoteLoaded(response, options2);
           }
           elements.container.attribute("aria-hidden", "false");
-          labelDialog(elements.content[0], options);
+          labelDialog(elements.content[0], options2);
           setTimeout(function() {
             elements.content[0].focus();
           }, 0);
@@ -3531,48 +3531,48 @@
         }).bind(this));
       } else {
         elements.container.attribute("aria-hidden", "false");
-        labelDialog(elements.content[0], options);
+        labelDialog(elements.content[0], options2);
         setTimeout(function() {
           elements.content[0].focus();
         }, 0);
       }
-      if (options.showCloseButton) {
-        elements.closeButton = zen2("button").attribute("type", "button").addClass(options.baseClassNames.close).addClass(options.closeClassName).attribute("aria-label", "Close").style(options.closeCSS);
-        storage.set(elements.closeButton, { dialog: options });
+      if (options2.showCloseButton) {
+        elements.closeButton = zen2("button").attribute("type", "button").addClass(options2.baseClassNames.close).addClass(options2.closeClassName).attribute("aria-label", "Close").style(options2.closeCSS);
+        storage.set(elements.closeButton, { dialog: options2 });
         elements.content.appendChild(elements.closeButton);
       }
       elements.container.delegate("click", ".genesis-dialog-close", (function(event) {
         event.preventDefault();
         this._closeButtonClick(elements.container);
       }).bind(this));
-      let container = dom5(options.appendNode);
+      let container = dom5(options2.appendNode);
       if (GENESIS_PLATFORM == "wordpress") {
-        container = dom5("#widgets-editor") || dom5("#customize-preview") || dom5("#widgets-right") || dom5(options.appendNode);
-        if ("#" + container.id() != options.appendNode) {
+        container = dom5("#widgets-editor") || dom5("#customize-preview") || dom5("#widgets-right") || dom5(options2.appendNode);
+        if ("#" + container.id() != options2.appendNode) {
           let wpwrap = dom5("#wpwrap") || dom5(".wp-customizer"), sibling, workaround;
           if (wpwrap.id() == "wpwrap") {
-            sibling = wpwrap.nextSibling(options.appendNode);
-            workaround = sibling ? sibling : zen2("div.g5wp-out-of-scope" + options.appendNode).after(wpwrap);
+            sibling = wpwrap.nextSibling(options2.appendNode);
+            workaround = sibling ? sibling : zen2("div.g5wp-out-of-scope" + options2.appendNode).after(wpwrap);
           } else {
-            sibling = wpwrap.find("> " + options.appendNode);
-            workaround = sibling ? sibling : zen2("div.g5wp-out-of-scope" + options.appendNode).top(wpwrap);
+            sibling = wpwrap.find("> " + options2.appendNode);
+            workaround = sibling ? sibling : zen2("div.g5wp-out-of-scope" + options2.appendNode).top(wpwrap);
           }
           container = workaround;
         }
       }
       container.appendChild(elements.container);
-      options.elements = elements;
-      if (options.afterOpen) {
-        options.afterOpen(elements.content, options);
+      options2.elements = elements;
+      if (options2.afterOpen) {
+        options2.afterOpen(elements.content, options2);
       }
       setTimeout((function() {
-        return this.emit("dialogOpen", options);
+        return this.emit("dialogOpen", options2);
       }).bind(this), 0);
       return elements.content;
     }
     getAll() {
-      let options = this.options;
-      let all = dom5("." + options.baseClassNames.container + ":not(." + options.baseClassNames.closing + ") > ." + options.baseClassNames.content);
+      let options2 = this.options;
+      let all = dom5("." + options2.baseClassNames.container + ":not(." + options2.baseClassNames.closing + ") > ." + options2.baseClassNames.content);
       if (!all) {
         return all;
       }
@@ -3632,33 +3632,33 @@
       if (!content || !content.length) {
         return false;
       }
-      let container, options;
+      let container, options2;
       container = storage.get(content).dialog.elements.container;
-      options = Object.assign({}, storage.get(content).dialog);
+      options2 = Object.assign({}, storage.get(content).dialog);
       let beforeClose = function() {
-        if (options.beforeClose) {
-          return options.beforeClose(content, options);
+        if (options2.beforeClose) {
+          return options2.beforeClose(content, options2);
         }
       }, close = (function() {
-        if (options.remoteLoaded) {
-          options.remoteLoaded = function() {
+        if (options2.remoteLoaded) {
+          options2.remoteLoaded = function() {
           };
         }
-        content.emit("dialogClose", options);
+        content.emit("dialogClose", options2);
         container.remove();
-        this.emit("dialogAfterClose", options);
-        if (options.returnFocus && options.returnFocus.isConnected && typeof options.returnFocus.focus === "function") {
-          options.returnFocus.focus();
+        this.emit("dialogAfterClose", options2);
+        if (options2.returnFocus && options2.returnFocus.isConnected && typeof options2.returnFocus.focus === "function") {
+          options2.returnFocus.focus();
         }
-        if (options.afterClose) {
-          return options.afterClose(content, options);
+        if (options2.afterClose) {
+          return options2.afterClose(content, options2);
         }
       }).bind(this);
       if (animationEndSupport) {
         beforeClose();
         container.off(this.animationEndEvent).on(this.animationEndEvent, function() {
           return close();
-        }).addClass(options.baseClassNames.closing);
+        }).addClass(options2.baseClassNames.closing);
       } else {
         beforeClose();
         close();
@@ -3819,7 +3819,7 @@
       element.gNotificationAnimation.cancel();
       element.gNotificationAnimation = null;
     }
-    let finish = function() {
+    let finish2 = function() {
       element.style.opacity = opacity;
       element.gNotificationAnimation = null;
       if (typeof callback === "function") {
@@ -3832,52 +3832,52 @@
         { duration: Number(duration) || 0, easing: easing || "ease" }
       );
       element.gNotificationAnimation = animation;
-      animation.addEventListener("finish", finish, { once: true });
+      animation.addEventListener("finish", finish2, { once: true });
       return animation;
     }
     element.style.transition = "opacity " + (Number(duration) || 0) + "ms " + (easing || "ease");
     element.style.opacity = opacity;
-    setTimeout(finish, Number(duration) || 0);
+    setTimeout(finish2, Number(duration) || 0);
     return null;
   };
   var Toaster = class {
-    constructor(options) {
-      this.options = merge2({}, defaults3, options || {});
+    constructor(options2) {
+      this.options = merge2({}, defaults3, options2 || {});
       this.id = 0;
       this.previousNotice = null;
       this.map = /* @__PURE__ */ new Map();
     }
-    mergeOptions(options) {
-      return merge2({}, this.options, options || {});
+    mergeOptions(options2) {
+      return merge2({}, this.options, options2 || {});
     }
-    base(message, title, options) {
-      options = this.mergeOptions(options);
-      return this.notify(merge2(options, { title: title || "", type: options.type || "base", message }));
+    base(message, title, options2) {
+      options2 = this.mergeOptions(options2);
+      return this.notify(merge2(options2, { title: title || "", type: options2.type || "base", message }));
     }
-    success(message, title, options) {
-      options = this.mergeOptions(options);
-      return this.notify(merge2(options, { title: title || "Success!", type: "success", message }));
+    success(message, title, options2) {
+      options2 = this.mergeOptions(options2);
+      return this.notify(merge2(options2, { title: title || "Success!", type: "success", message }));
     }
-    info(message, title, options) {
-      options = this.mergeOptions(options);
-      return this.notify(merge2(options, { title: title || "Info", type: "info", message }));
+    info(message, title, options2) {
+      options2 = this.mergeOptions(options2);
+      return this.notify(merge2(options2, { title: title || "Info", type: "info", message }));
     }
-    warning(message, title, options) {
-      options = this.mergeOptions(options);
-      return this.notify(merge2(options, { title: title || "Warning!", type: "warning", message }));
+    warning(message, title, options2) {
+      options2 = this.mergeOptions(options2);
+      return this.notify(merge2(options2, { title: title || "Warning!", type: "warning", message }));
     }
-    error(message, title, options) {
-      options = this.mergeOptions(options);
-      return this.notify(merge2(options, { title: title || "Error!", type: "error", message }));
+    error(message, title, options2) {
+      options2 = this.mergeOptions(options2);
+      return this.notify(merge2(options2, { title: title || "Error!", type: "error", message }));
     }
-    notify(options) {
-      options = this.mergeOptions(options);
-      if (options.preventDuplicates && this.previousNotice === options.message) {
+    notify(options2) {
+      options2 = this.mergeOptions(options2);
+      if (options2.preventDuplicates && this.previousNotice === options2.message) {
         return null;
       }
       this.id++;
-      this.previousNotice = options.message;
-      let container = this.getContainer(options, true), element = createElement2("div"), title = createElement2("div"), message = createElement2("div"), icon = createElement2("i", "fa"), progress = createElement2("div", "g-notifications-progress"), close = createElement2("a", "fa fa-close", { href: "#", "aria-label": translate_default("GENESIS_PLATFORM_CLOSE") });
+      this.previousNotice = options2.message;
+      let container = this.getContainer(options2, true), element = createElement2("div"), title = createElement2("div"), message = createElement2("div"), icon = createElement2("i", "fa"), progress = createElement2("div", "g-notifications-progress"), close = createElement2("a", "fa fa-close", { href: "#", "aria-label": translate_default("GENESIS_PLATFORM_CLOSE") });
       if (!container) {
         return null;
       }
@@ -3885,43 +3885,43 @@
         container,
         interval: null,
         progressBar: { interval: null, hideETA: null, maxHideTime: null },
-        response: { id: this.id, state: "visible", start: /* @__PURE__ */ new Date(), options },
-        options
+        response: { id: this.id, state: "visible", start: /* @__PURE__ */ new Date(), options: options2 },
+        options: options2
       });
-      if (options.title) {
-        title.classList.add(options.titleClass);
-        element.appendChild(setHTML(title, options.title));
+      if (options2.title) {
+        title.classList.add(options2.titleClass);
+        element.appendChild(setHTML(title, options2.title));
       }
-      if (options.message) {
-        message.classList.add(options.messageClass);
-        element.appendChild(setHTML(message, options.message));
+      if (options2.message) {
+        message.classList.add(options2.messageClass);
+        element.appendChild(setHTML(message, options2.message));
       }
-      if (options.closeButton) {
+      if (options2.closeButton) {
         prepend(close, element);
       }
-      if (options.progressBar) {
+      if (options2.progressBar) {
         prepend(progress, element);
       }
-      if (options.type && options.title && options.types[options.type]) {
-        element.classList.add("g-notifications-theme-" + options.type);
-        icon.classList.add(options.types[options.type]);
+      if (options2.type && options2.title && options2.types[options2.type]) {
+        element.classList.add("g-notifications-theme-" + options2.type);
+        icon.classList.add(options2.types[options2.type]);
         prepend(icon, title);
       }
       element.style.opacity = 0;
-      if (options.newestOnTop) {
+      if (options2.newestOnTop) {
         prepend(element, container);
       } else {
         container.appendChild(element);
       }
-      animateOpacity(element, 1, options.showDuration, options.showEquation, options.onShow);
-      if (options.timeOut > 0) {
+      animateOpacity(element, 1, options2.showDuration, options2.showEquation, options2.onShow);
+      if (options2.timeOut > 0) {
         let map = this.map.get(element);
         map.interval = setTimeout((function() {
           this.hide(element);
-        }).bind(this), options.timeOut);
-        map.progressBar.maxHideTime = parseFloat(options.timeOut);
+        }).bind(this), options2.timeOut);
+        map.progressBar.maxHideTime = parseFloat(options2.timeOut);
         map.progressBar.hideETA = Date.now() + map.progressBar.maxHideTime;
-        if (options.progressBar) {
+        if (options2.progressBar) {
           map.progressBar.interval = setInterval((function() {
             this.updateProgress(element, progress);
           }).bind(this), 10);
@@ -3934,16 +3934,16 @@
       }).bind(this);
       element.addEventListener("mouseover", stick);
       element.addEventListener("mouseout", delay);
-      if (!options.onClick && options.tapToDismiss) {
+      if (!options2.onClick && options2.tapToDismiss) {
         element.addEventListener("click", (function() {
           element.removeEventListener("mouseover", stick);
           element.removeEventListener("mouseout", delay);
           this.hide(element);
         }).bind(this));
-      } else if (options.onClick) {
-        element.addEventListener("click", options.onClick);
+      } else if (options2.onClick) {
+        element.addEventListener("click", options2.onClick);
       }
-      if (options.closeButton) {
+      if (options2.closeButton) {
         close.addEventListener("click", (function(event) {
           event.stopPropagation();
           event.preventDefault();
@@ -4009,25 +4009,25 @@
       let percentage = (map.progressBar.hideETA - Date.now()) / map.progressBar.maxHideTime * 100;
       progress.style.width = Math.max(0, percentage) + "%";
     }
-    getContainer(options, create) {
-      options = this.mergeOptions(options);
-      let container = document.getElementById(options.containerID);
+    getContainer(options2, create) {
+      options2 = this.mergeOptions(options2);
+      let container = document.getElementById(options2.containerID);
       if (container) {
         return container;
       }
-      return create ? this.createContainer(options) : null;
+      return create ? this.createContainer(options2) : null;
     }
-    createContainer(options) {
-      options = this.mergeOptions(options);
-      let container = createElement2("div", options.location, {
-        id: options.containerID,
+    createContainer(options2) {
+      options2 = this.mergeOptions(options2);
+      let container = createElement2("div", options2.location, {
+        id: options2.containerID,
         "aria-live": "polite",
         role: "alert"
-      }), target = document.querySelector(options.target);
+      }), target = document.querySelector(options2.target);
       if (!target) {
         return null;
       }
-      if (options.targetLocation === "top") {
+      if (options2.targetLocation === "top") {
         prepend(container, target);
       } else {
         target.appendChild(container);
@@ -4154,9 +4154,9 @@
   var Cookie2 = cookie_default;
   var { ready: ready4, delegate: delegate3 } = dom_default;
   var readStorage = () => Cookie2.read("genesis-collapsed") || Cookie2.read("genesis-collapsed") || {};
-  var writeStorage = (storage5) => {
-    Cookie2.write("genesis-collapsed", storage5);
-    Cookie2.write("genesis-collapsed", storage5);
+  var writeStorage = (storage6) => {
+    Cookie2.write("genesis-collapsed", storage6);
+    Cookie2.write("genesis-collapsed", storage6);
   };
   var config = (element) => JSON.parse(element.getAttribute("data-g-collapse") || "{}");
   var panelFor = (element, data) => {
@@ -4192,8 +4192,8 @@
     return true;
   };
   var loadFromStorage = () => {
-    const storage5 = readStorage();
-    Object.entries(storage5).forEach(([id, collapsed]) => {
+    const storage6 = readStorage();
+    Object.entries(storage6).forEach(([id, collapsed]) => {
       const element = document.querySelector('[data-g-collapse-id="'.concat(CSS.escape(id), '"]'));
       if (element) applyState(element, config(element), Boolean(collapsed));
     });
@@ -4204,13 +4204,13 @@
       const handle = handleFor(element, data);
       if (handle && !event.target.closest(data.handle || ".g-collapse")) return;
       event.preventDefault();
-      const storage5 = data.store === false ? {} : readStorage();
-      const collapsed = storage5[data.id] === void 0 ? Boolean(data.collapsed) : Boolean(storage5[data.id]);
+      const storage6 = data.store === false ? {} : readStorage();
+      const collapsed = storage6[data.id] === void 0 ? Boolean(data.collapsed) : Boolean(storage6[data.id]);
       const next = !collapsed;
       if (!applyState(element, data, next)) return;
       if (data.store !== false) {
-        storage5[data.id] = next;
-        writeStorage(storage5);
+        storage6[data.id] = next;
+        writeStorage(storage6);
       }
     });
     delegate3(document.body, "click", "[data-g-collapse-all]", (event, toggle2) => {
@@ -4219,13 +4219,13 @@
       const actions = toggle2.closest(".g-filter-actions");
       const container = actions && actions.nextElementSibling;
       if (!container) return;
-      const storage5 = readStorage();
+      const storage6 = readStorage();
       container.querySelectorAll("[data-g-collapse]").forEach((element) => {
         const data = config(element);
         applyState(element, data, collapsed);
-        if (data.store !== false) storage5[data.id] = collapsed;
+        if (data.store !== false) storage6[data.id] = collapsed;
       });
-      writeStorage(storage5);
+      writeStorage(storage6);
     });
     delegate3(document.body, "input", "[data-g-collapse-filter]", (event, input) => {
       const filter = JSON.parse(input.dataset.gCollapseFilter || "{}");
@@ -4290,18 +4290,18 @@
       if (callbacks) [...callbacks].forEach((callback) => callback.apply(this, args));
       return this;
     }
-    warning(options) {
-      const callback = options.callback || (() => {
+    warning(options2) {
+      const callback = options2.callback || (() => {
       });
-      const afterClose = options.afterclose || (() => {
+      const afterClose = options2.afterclose || (() => {
       });
-      const warningURL = parseAjaxURI4(options.url || "".concat(getAjaxURL4("unsaved")).concat(getAjaxSuffix4()));
-      if (!options.url && !options.message) options.url = true;
-      if (options.url) {
+      const warningURL = parseAjaxURI4(options2.url || "".concat(getAjaxURL4("unsaved")).concat(getAjaxSuffix4()));
+      if (!options2.url && !options2.message) options2.url = true;
+      if (options2.url) {
         modal3.open({
           content: "Loading...",
           remote: warningURL,
-          data: options.data || false,
+          data: options2.data || false,
           remoteLoaded(response, modalInstance) {
             callback.call(this, response, modalInstance.elements.content, modalInstance);
           },
@@ -4310,7 +4310,7 @@
         return;
       }
       modal3.open({
-        content: options.message,
+        content: options2.message,
         afterOpen(response, modalInstance) {
           callback.call(this, response, modalInstance.elements.content, modalInstance);
         },
@@ -4359,7 +4359,7 @@
     return Array.from(value).map(elementFrom).filter(Boolean);
   };
   var fieldsNamed = (container, name) => Array.from(container.querySelectorAll("[name]")).filter((field) => field.name === name);
-  function submit(elements, container, options = {}) {
+  function submit(elements, container, options2 = {}) {
     const valid = [];
     const invalid = [];
     const root = elementFrom(container);
@@ -4389,13 +4389,13 @@
         value.forEach((selection) => {
           valid.push("".concat(name, "[]=").concat(encodeURIComponent(selection)));
         });
-      } else if (!options.submitUnchecked || input.type !== "checkbox" || Boolean(value)) {
+      } else if (!options2.submitUnchecked || input.type !== "checkbox" || Boolean(value)) {
         valid.push("".concat(name, "=").concat(encodeURIComponent(value)));
       }
     });
     root.querySelectorAll("h4 [data-title-editable]").forEach((title) => {
       if (title.closest("[data-collection-template]")) return;
-      const key = title.getAttribute("data-collection-key") || (options.isRoot ? "settings[title]" : "title");
+      const key = title.getAttribute("data-collection-key") || (options2.isRoot ? "settings[title]" : "title");
       const editableTitle = title.getAttribute("data-title-editable");
       valid.push("".concat(key, "=").concat(encodeURIComponent(editableTitle == null ? "" : editableTitle.trim())));
     });
@@ -4411,11 +4411,11 @@
     }
     return Math.floor(Math.random() * 9e3) + 1e3;
   };
-  var id_default = (options) => {
-    const existing = new Set(options.builder ? Object.keys(options.builder.map || {}) : []);
+  var id_default = (options2) => {
+    const existing = new Set(options2.builder ? Object.keys(options2.builder.map || {}) : []);
     const parts = [];
-    if (options.type !== "particle") parts.push(options.type);
-    if (options.subtype) parts.push(options.subtype);
+    if (options2.type !== "particle") parts.push(options2.type);
+    if (options2.subtype) parts.push(options2.subtype);
     const key = parts.join("-");
     let id;
     do {
@@ -4498,10 +4498,10 @@
     target[last3] = value;
     return object;
   };
-  function Base(options) {
+  function Base(options2) {
     this.listeners = /* @__PURE__ */ new Map();
     this._boundMethods = /* @__PURE__ */ Object.create(null);
-    this.setOptions(options);
+    this.setOptions(options2);
     this.fresh = !this.options.id;
     this.id = this.options.id || ID(this.options);
     this.attributes = this.options.attributes || {};
@@ -4518,8 +4518,8 @@
     inherit: {}
   };
   Object.assign(Base.prototype, {
-    setOptions: function(options) {
-      this.options = mergeOptions({}, this.options || Base.prototype.options, options || {});
+    setOptions: function(options2) {
+      this.options = mergeOptions({}, this.options || Base.prototype.options, options2 || {});
       return this;
     },
     bound: function(method) {
@@ -4639,17 +4639,20 @@
   var Base2 = base_default;
   var getAjaxURL5 = get_ajax_url_default.config;
   var Atom = class extends Base2 {
-    constructor(options) {
-      super(options);
+    constructor(options2) {
+      super(options2);
       this.on("changed", this.hasChanged);
       this.syncTitleTooltip();
     }
     // A narrow block cuts its title with an ellipsis; the title attribute keeps
     // the full text available on hover.
     syncTitleTooltip() {
-      let titleElement = this.block && this.block[0] && this.block[0].querySelector(".title");
+      let titleElement = this.block && this.block[0] && this.block[0].querySelector(".title"), actions = this.block && this.block[0] && this.block[0].querySelector("[data-lm-actions]");
       if (titleElement) {
         titleElement.setAttribute("title", titleElement.textContent);
+      }
+      if (titleElement && actions) {
+        actions.setAttribute("aria-label", translate_default("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", titleElement.textContent));
       }
       return this;
     }
@@ -4699,13 +4702,15 @@
   var Base3 = base_default;
   var translate2 = translate_default;
   var Grid = class extends Base3 {
-    constructor(options) {
-      super(options);
+    constructor(options2) {
+      super(options2);
       this.on("changed", this.hasChanged);
     }
     layout() {
       let isPreset = this.getAttribute("layoutPreset") === "bootstrap", preset = isPreset ? ' data-lm-preset-grid="bootstrap"' : "";
-      return '<div class="row nowrap no-gear" data-lm-id="' + this.getId() + '" ' + this.dropzone() + ' data-lm-blocktype="grid"' + preset + '><span class="grid-row-title" data-lm-nodrag><i class="fa fa-columns" aria-hidden="true"></i><span>' + translate2("GENESIS_PLATFORM_JS_LM_ROW") + '</span></span><button type="button" class="grid-structure-menu" data-lm-nodrag data-lm-structure-menu aria-label="' + translate2("GENESIS_PLATFORM_JS_LM_ROW") + ": " + translate2("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><span>' + translate2("GENESIS_PLATFORM_JS_LM_ROW") + '</span><i class="fa fa-cog" aria-hidden="true"></i></button></div>';
+      let row = translate2("GENESIS_PLATFORM_JS_LM_ROW"), button = (attribute, icon, label) => '<button type="button" class="lm-icon-button" data-lm-nodrag ' + attribute + ' aria-label="' + label + '" data-tip="' + label + '" data-tip-place="top"><i class="fa fa-fw ' + icon + '" aria-hidden="true"></i></button>';
+      return '<div class="row nowrap no-gear" data-lm-id="' + this.getId() + '" ' + this.dropzone() + ' data-lm-blocktype="grid"' + preset + '><div class="grid-row-header" data-lm-nodrag><span class="grid-row-title" data-lm-nodrag><i class="fa fa-columns" aria-hidden="true"></i><span>' + row + '</span></span><span class="grid-row-actions" data-lm-nodrag>' + button('data-lm-step="up"', "fa-arrow-up", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE_UP")) + button('data-lm-step="down"', "fa-arrow-down", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE_DOWN")) + button("data-lm-move-start", "fa-arrows-alt", translate2("GENESIS_PLATFORM_JS_LM_ROW_MOVE")) + // The accessible name starts with the visible text ("Row"), as speech input users say it.
+      '<button type="button" class="grid-structure-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + row + ": " + translate2("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><span>' + row + '</span><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
     }
     onRendered() {
       let parent = this.block.parent();
@@ -4749,8 +4754,8 @@
     return template.content.firstElementChild;
   };
   var Section = class extends Base4 {
-    constructor(options) {
-      super(options);
+    constructor(options2) {
+      super(options2);
       this.grid = new Grid2();
       this.on("done", this.bound("onDone"));
       this.on("changed", this.hasChanged);
@@ -4764,7 +4769,7 @@
           klass += " g-inheriting-" + this.inherit.include.join(" g-inheriting-");
         }
       }
-      return '<div class="section' + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" data-lm-blocksubtype="' + this.getSubType() + '"><div class="section-header clearfix"><h4 class="float-start" title="' + this.getTitle() + '">' + this.getTitle() + '</h4><div class="section-actions float-end"><span class="section-addrow" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Section") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Section") + '" class="fa fa-plus"></i></span> <span class="section-settings" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_SETTINGS", "Section") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Section") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span></div></div>' + inheritanceLabel + "</div>";
+      return '<div class="section' + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" data-lm-blocksubtype="' + this.getSubType() + '"><div class="section-header clearfix"><h4 class="float-start" title="' + this.getTitle() + '">' + this.getTitle() + '</h4><div class="section-actions float-end"><span class="section-addrow" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Section") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Section") + '" class="fa fa-plus"></i></span> <span class="section-settings" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_SETTINGS", "Section") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Section") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span> <span class="section-menu"><button type="button" class="lm-icon-button" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate3("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getTitle()) + '" data-tip="' + translate3("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '" data-tip-place="top-right"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>' + inheritanceLabel + "</div>";
     }
     adopt(child) {
       let node = child && child.nodeType ? child : child && child[0], grid = this.block[0].querySelector(".row");
@@ -4886,7 +4891,7 @@
         inheritance = '<div class="g-inherit g-section-inherit"><div class="g-inherit-content">' + translate4("GENESIS_PLATFORM_INHERITING_FROM_X", "<strong>" + outline + "</strong>") + "</div></div>";
         klass = " g-inheriting g-inheriting-" + this.inherit.include.join(" g-inheriting-");
       }
-      return '<div class="offcanvas-section' + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '"><div class="section-header clearfix"><h4 class="float-start" title="' + this.getAttribute("name") + '">' + this.getAttribute("name") + '</h4><div class="section-actions float-end"><span class="section-addrow" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Offcanvas") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Offcanvas") + '" class="fa fa-plus"></i></span> <span class="section-settings" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_SETTINGS", "Offcanvas") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Offcanvas") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span></div></div>' + inheritance + "</div>";
+      return '<div class="offcanvas-section' + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '"><div class="section-header clearfix"><h4 class="float-start" title="' + this.getAttribute("name") + '">' + this.getAttribute("name") + '</h4><div class="section-actions float-end"><span class="section-addrow" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Offcanvas") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_ADD_ROW", "Offcanvas") + '" class="fa fa-plus"></i></span> <span class="section-settings" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_SETTINGS", "Offcanvas") + '" data-tip-place="top-right"><i role="button" tabindex="0" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Offcanvas") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span> <span class="section-menu"><button type="button" class="lm-icon-button" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate4("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getAttribute("name")) + '" data-tip="' + translate4("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '" data-tip-place="top-right"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>' + inheritance + "</div>";
     }
     getId() {
       return this.id || (this.id = this.options.type);
@@ -4978,8 +4983,8 @@
   var getAjaxURL8 = get_ajax_url_default.config;
   var translate5 = translate_default;
   var Container = class extends Base5 {
-    constructor(options) {
-      super(options);
+    constructor(options2) {
+      super(options2);
       this.on("changed", this.hasChanged);
     }
     layout() {
@@ -5008,7 +5013,7 @@
     addSettings(container) {
       let settingsUri = getAjaxURL8(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), block = container.block[0], wrapper = document.createElement("div");
       wrapper.className = "container-wrapper clearfix";
-      wrapper.innerHTML = '<div class="container-title"><span class="title">' + this.getType() + '</span></div><div class="container-actions"><span data-tip="' + translate5("GENESIS_PLATFORM_JS_LM_SETTINGS", "Container") + '" data-tip-place="top-left"><i role="button" tabindex="0" aria-label="' + translate5("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Container") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span></div>';
+      wrapper.innerHTML = '<div class="container-title"><span class="title">' + this.getType() + '</span></div><div class="container-actions"><span data-tip="' + translate5("GENESIS_PLATFORM_JS_LM_SETTINGS", "Container") + '" data-tip-place="top-left"><i role="button" tabindex="0" aria-label="' + translate5("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Container") + '" class="fa fa-cog" data-lm-settings="' + settingsUri + '"></i></span><button type="button" class="lm-icon-button" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate5("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", translate5("GENESIS_PLATFORM_JS_LM_CONTAINER")) + '" data-tip="' + translate5("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '" data-tip-place="top-left"><i class="fa fa-fw fa-ellipsis-v" aria-hidden="true"></i></button></div>';
       block.insertBefore(wrapper, block.firstChild);
     }
   };
@@ -5020,8 +5025,8 @@
   // platforms/common/application/lm/blocks/block.js
   var Base6 = base_default;
   var Block = class extends Base6 {
-    constructor(options) {
-      super(options);
+    constructor(options2) {
+      super(options2);
       this.applyColumnClasses();
       this.on("changed", this.hasChanged);
     }
@@ -5069,7 +5074,7 @@
       return this;
     }
     layout() {
-      return '<div class="col" data-lm-id="' + this.getId() + '"' + this.dropzone() + ' data-lm-blocktype="block"><button type="button" class="lm-column-add" data-lm-nodrag data-lm-column-add aria-label="Add content"><span aria-hidden="true">+</span></button></div>';
+      return '<div class="col" data-lm-id="' + this.getId() + '"' + this.dropzone() + ' data-lm-blocktype="block"><button type="button" class="lm-column-add" data-lm-nodrag data-lm-column-add aria-label="' + translate_default("GENESIS_PLATFORM_JS_LM_ADD_CONTENT") + '"><span aria-hidden="true">+</span></button><button type="button" class="lm-column-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate_default("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", translate_default("GENESIS_PLATFORM_JS_LM_COLUMN_EMPTY")) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button></div>';
     }
     onRendered(element, parent) {
       let elementBlock = element.block[0];
@@ -5119,7 +5124,7 @@
           klass += " g-inheriting-" + this.inherit.include.join(" g-inheriting-");
         }
       }
-      return '<div class="' + this.getType() + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="icon" ' + this.addInheritanceTip(true) + '><i class="fa ' + this.getIcon() + '" aria-hidden="true"></i></span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getKey() || this.getSubType() || this.getType()) + '</span></span><div class="float-end"><span class="particle-actions"><i role="button" tabindex="0" class="fa fa-times particle-remove" data-lm-nodrag data-lm-particle-remove aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_REMOVE") + '"></i><i role="button" tabindex="0" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Particle") + '" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '"></i></span></div></div>';
+      return '<div class="' + this.getType() + klass + '" data-lm-id="' + this.getId() + '" data-lm-blocktype="' + this.getType() + '" ' + subtype + '><span><span class="icon" ' + this.addInheritanceTip(true) + '><i class="fa ' + this.getIcon() + '" aria-hidden="true"></i></span><span class="title">' + this.getTitle() + '</span><span class="font-small">' + (this.getKey() || this.getSubType() || this.getType()) + '</span></span><div class="float-end"><span class="particle-actions"><i role="button" tabindex="0" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Particle") + '" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '"></i><button type="button" class="particle-menu" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate6("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", this.getTitle()) + '"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></button></span></div></div>';
     }
     enableInheritance() {
       let block = this.block[0];
@@ -5217,9 +5222,9 @@
   var Particle2 = particle_default;
   var UID = 0;
   var Position = class extends Particle2 {
-    constructor(options) {
+    constructor(options2) {
       ++UID;
-      super(options);
+      super(options2);
       this.setAttribute("title", this.getTitle());
       this.setAttribute("key", this.getKey());
       if (this.isNew()) {
@@ -5271,7 +5276,7 @@
   var Div = class extends Base7 {
     layout() {
       let settingsUri = getAjaxURL10(this.getPageId() + "/layout/div/" + this.getId());
-      return '<div class="g-lm-div" data-lm-id="' + this.getId() + '" data-lm-blocktype="div" data-lm-blocksubtype="div" data-lm-nodrag><div class="g-lm-div-header"><span class="g-lm-div-title"><i class="fa fa-vector-square" aria-hidden="true"></i> ' + translate7("GENESIS_PLATFORM_JS_LM_DIV") + '</span><span class="g-lm-div-actions"><button type="button" data-lm-nodrag data-lm-div-addrow aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_ADD_NESTED_ROW") + '"><i class="fa fa-plus" aria-hidden="true"></i></button><i role="button" tabindex="0" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '" aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Div") + '"></i><button type="button" data-lm-nodrag data-lm-structure-menu aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_MORE_ACTIONS") + '"><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
+      return '<div class="g-lm-div" data-lm-id="' + this.getId() + '" data-lm-blocktype="div" data-lm-blocksubtype="div" data-lm-nodrag><div class="g-lm-div-header"><span class="g-lm-div-title"><i class="fa fa-vector-square" aria-hidden="true"></i> ' + translate7("GENESIS_PLATFORM_JS_LM_DIV") + '</span><span class="g-lm-div-actions"><button type="button" data-lm-nodrag data-lm-div-addrow aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_ADD_NESTED_ROW") + '"><i class="fa fa-plus" aria-hidden="true"></i></button><i role="button" tabindex="0" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '" aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS", "Div") + '"></i><button type="button" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' + translate7("GENESIS_PLATFORM_JS_LM_ACTIONS_FOR", translate7("GENESIS_PLATFORM_JS_LM_DIV")) + '"><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button></span></div></div>';
     }
   };
   Div.prototype.options = {
@@ -5314,7 +5319,8 @@
   };
   var normalizeGridColumns = (root, getBlock, fixedBlock) => {
     if (!root || typeof getBlock !== "function") return;
-    root.querySelectorAll('[data-lm-blocktype="grid"]').forEach((grid) => {
+    const grids = Array.isArray(root) ? root : root.querySelectorAll('[data-lm-blocktype="grid"]');
+    grids.forEach((grid) => {
       const blocks = Array.from(grid.children).filter((child) => child.getAttribute("data-lm-blocktype") === "block").map((element) => getBlock(element.getAttribute("data-lm-id"))).filter((block) => block && typeof block.getColumnSpan === "function");
       if (!blocks.length) return;
       if (blocks.length > 12) {
@@ -5773,8 +5779,8 @@
     }
     equals(session, compare2) {
       if (compare2 === void 0) {
-        const current = this.get();
-        compare2 = current ? current.data : void 0;
+        const current2 = this.get();
+        compare2 = current2 ? current2.data : void 0;
       }
       return snapshotsEqual(session, compare2);
     }
@@ -5850,7 +5856,7 @@
   var dom7 = dom_effects_default;
   var isIE = navigator.appName === "Microsoft Internet Explorer";
   var DragDrop = class extends EventEmitter5 {
-    constructor(container, options) {
+    constructor(container, options2) {
       super();
       this.container = dom7(container);
       if (!this.container) {
@@ -5860,7 +5866,7 @@
         delegate: null,
         droppables: false,
         catchClick: false
-      }, options || {});
+      }, options2 || {});
       this.DRAG_EVENTS = DragEvents;
       this.moveHandler = this.move.bind(this);
       this.deferStopHandler = this.deferStop.bind(this);
@@ -6185,8 +6191,8 @@
     }, { once: true });
   };
   var Eraser = class {
-    constructor(element, options = {}) {
-      this.options = { ...options };
+    constructor(element, options2 = {}) {
+      this.options = { ...options2 };
       this.setElement(element);
       if (this.element) this.hide(true);
     }
@@ -6259,6 +6265,812 @@
   };
   var deep_equals_default = deepEquals;
 
+  // platforms/common/application/lm/structure.js
+  var BREAKPOINTS = ["xs", "sm", "md", "lg", "xl"];
+  var CONTENT_TYPES = ["particle", "position", "spacer", "system", "widget"];
+  var REGION_TYPES = ["section", "offcanvas", "container"];
+  var MAX_COLUMNS = 12;
+  var ID_SELECTOR = "[data-lm-id]";
+  var getRoot = () => document.querySelector("[data-lm-root]");
+  var typeOf = (node) => node && node.getAttribute ? node.getAttribute("data-lm-blocktype") || "" : "";
+  var idOf = (node) => node && node.getAttribute ? node.getAttribute("data-lm-id") : null;
+  var childrenOf = (node) => Array.from(node ? node.children : []).filter((child) => child.hasAttribute("data-lm-id") && !child.classList.contains("original-placeholder") && !child.hasAttribute("data-lm-placeholder"));
+  var parentOf = (node, root = getRoot()) => {
+    let parent = node && node.parentElement;
+    if (!parent || parent === root) {
+      return null;
+    }
+    return parent.closest(ID_SELECTOR);
+  };
+  var isTopLevel = (node, root = getRoot()) => !!node && node.parentElement === root;
+  var isContent = (node) => CONTENT_TYPES.includes(typeOf(node));
+  var isColumnContent = (node, root = getRoot()) => isContent(node) || typeOf(node) === "div" || typeOf(node) === "section" && !isTopLevel(node, root);
+  var isHidden = (node) => !!node && (typeOf(node) === "atoms" || !!node.closest('[data-lm-blocktype="atoms"]'));
+  var inheritsChildren = (node) => !!node && node.classList.contains("g-inheriting-children");
+  var isLocked = (node, root = getRoot()) => {
+    if (!node || isHidden(node)) {
+      return true;
+    }
+    let parent = parentOf(node, root);
+    while (parent) {
+      if (inheritsChildren(parent)) {
+        return true;
+      }
+      parent = parentOf(parent, root);
+    }
+    return false;
+  };
+  var acceptsChildren = (node, root = getRoot()) => !node || !isLocked(node, root) && !inheritsChildren(node);
+  var topLevelOf = (node, root = getRoot()) => {
+    let current2 = node;
+    while (current2 && !isTopLevel(current2, root)) {
+      current2 = parentOf(current2, root);
+    }
+    return current2 || null;
+  };
+  var closestOfType = (node, types, root = getRoot()) => {
+    types = [].concat(types);
+    let current2 = node;
+    while (current2) {
+      if (types.includes(typeOf(current2))) {
+        return current2;
+      }
+      current2 = parentOf(current2, root);
+    }
+    return null;
+  };
+  var contains = (ancestor, node) => !!ancestor && !!node && ancestor !== node && ancestor.contains(node);
+  var blocksOf = (grid) => childrenOf(grid).filter((child) => typeOf(child) === "block");
+  var gridsOf = (node) => {
+    let holder = rowHolderOf(node);
+    return holder ? childrenOf(holder).filter((child) => typeOf(child) === "grid") : [];
+  };
+  var rowHolderOf = (node) => {
+    if (!node) {
+      return null;
+    }
+    if (["section", "offcanvas"].includes(typeOf(node))) {
+      let container = childrenOf(node).find((child) => typeOf(child) === "container");
+      if (container) {
+        return container;
+      }
+    }
+    return node;
+  };
+  var isEmptyBlock = (node) => typeOf(node) === "block" && !childrenOf(node).length;
+  var isEmptyGrid = (node) => typeOf(node) === "grid" && !blocksOf(node).length;
+  var isSectionRow = (grid, root = getRoot()) => {
+    if (typeOf(grid) !== "grid") {
+      return false;
+    }
+    let parent = parentOf(grid, root);
+    return !!parent && typeOf(parent) === "container" && isTopLevel(parent, root);
+  };
+  var holdsSections = (node) => !!node && (typeOf(node) === "section" || !!node.querySelector('[data-lm-blocktype="section"]'));
+  var holdsContent = (node) => !!node && (isContent(node) || typeOf(node) === "div" || !!node.querySelector(CONTENT_TYPES.map((type) => '[data-lm-blocktype="' + type + '"]').concat('[data-lm-blocktype="div"]').join(", ")));
+  var gridAccepts = (grid, payload, root = getRoot()) => {
+    if (!acceptsChildren(grid, root)) {
+      return false;
+    }
+    let sections = holdsSections(payload), sectionRow = isSectionRow(grid, root), siblings = blocksOf(grid).filter((block) => !contains(block, payload) && block !== payload);
+    if (sections) {
+      if (!sectionRow) {
+        return false;
+      }
+      if (siblings.some((block) => holdsContent(block) && !holdsSections(block))) {
+        return false;
+      }
+    } else if (holdsContent(payload) || typeOf(payload) === "grid") {
+      if (siblings.some((block) => holdsSections(block))) {
+        return false;
+      }
+    }
+    return true;
+  };
+  var holdsRows = (node, root = getRoot()) => {
+    let type = typeOf(node);
+    if (["section", "offcanvas", "container", "div"].includes(type)) {
+      return true;
+    }
+    if (type === "block") {
+      return childrenOf(node).every((child) => typeOf(child) === "grid");
+    }
+    return false;
+  };
+  var rowParentAccepts = (parent, payload, root = getRoot()) => {
+    if (!parent || !acceptsChildren(parent, root) || !holdsRows(parent, root)) {
+      return false;
+    }
+    if (contains(payload, parent) || payload === parent) {
+      return false;
+    }
+    let sections = holdsSections(payload);
+    if (sections) {
+      return typeOf(parent) === "container" && isTopLevel(parent, root);
+    }
+    if (typeOf(parent) === "block") {
+      let grid = parentOf(parent, root);
+      if (grid && isSectionRow(grid, root)) {
+        return false;
+      }
+    }
+    return true;
+  };
+  var unitOf = (node, root = getRoot()) => {
+    if (!isColumnContent(node, root)) {
+      return node;
+    }
+    let parent = parentOf(node, root);
+    if (parent && typeOf(parent) === "block" && childrenOf(parent).length === 1) {
+      return parent;
+    }
+    return node;
+  };
+  var subjectOf = (node) => {
+    if (!node) {
+      return null;
+    }
+    node = node.closest(ID_SELECTOR);
+    if (!node) {
+      return null;
+    }
+    if (typeOf(node) === "block") {
+      let content = childrenOf(node);
+      if (content.length === 1 && typeOf(content[0]) !== "grid") {
+        return content[0];
+      }
+    }
+    return node;
+  };
+  var kindOf = (node, root = getRoot()) => {
+    let type = typeOf(node);
+    if (type === "grid") {
+      return "row";
+    }
+    if (type === "block") {
+      return "column";
+    }
+    if (type === "container") {
+      return "container";
+    }
+    if (type === "offcanvas") {
+      return "offcanvas";
+    }
+    if (type === "section") {
+      return "section";
+    }
+    if (type === "div") {
+      return "div";
+    }
+    if (type === "system") {
+      return "system";
+    }
+    if (type === "position") {
+      return "position";
+    }
+    if (isContent(node)) {
+      return "particle";
+    }
+    return type || "element";
+  };
+  var plan = (node, destination, root = getRoot()) => {
+    if (!node || !destination || !root || isLocked(node, root)) {
+      return null;
+    }
+    let target = destination.target || null, position2 = destination.position, type = typeOf(node), topLevel = isTopLevel(node, root), unit = unitOf(node, root), result = null;
+    if (target && (target === node || contains(node, target) || target === unit || contains(unit, target))) {
+      return null;
+    }
+    if (target && isLocked(target, root) && position2 === "inside") {
+      return null;
+    }
+    if (target && isLocked(target, root)) {
+      return null;
+    }
+    let targetType = typeOf(target), targetParent = target ? parentOf(target, root) : null, between = position2 === "before" || position2 === "after", reference = (anchor) => position2 === "before" ? anchor : nextElement(anchor);
+    if (!target) {
+      if (position2 !== "inside" || childrenOf(root).some((child) => !isHidden(child))) {
+        return null;
+      }
+      if (!REGION_TYPES.includes(type)) {
+        return null;
+      }
+      return finish(node, { unit: node, parent: null, reference: null, wrap: null, fill: false }, root);
+    }
+    if (between && isTopLevel(target, root)) {
+      if (isHidden(target) || !REGION_TYPES.includes(type)) {
+        return null;
+      }
+      return finish(node, { unit: node, parent: null, reference: reference(target), wrap: null, fill: false }, root);
+    }
+    if (type === "container" || type === "offcanvas" || type === "atoms") {
+      return null;
+    }
+    let payload = type === "section" ? node : unit;
+    if (between && targetType === "grid") {
+      if (!rowParentAccepts(targetParent, payload, root)) {
+        return null;
+      }
+      if (type === "grid") {
+        result = { unit: node, parent: targetParent, reference: reference(target), wrap: null, fill: false };
+      } else if (type === "block" || isColumnContent(node, root) || type === "section" && topLevel) {
+        let moving = type === "section" && topLevel ? node : unit;
+        result = { unit: moving, parent: targetParent, reference: reference(target), wrap: typeOf(moving) === "block" ? "grid" : "row", fill: false };
+      }
+    } else if (between && targetType === "block") {
+      let grid = targetParent;
+      if (!grid || !gridAccepts(grid, payload, root)) {
+        return null;
+      }
+      if (type === "grid") {
+        return null;
+      }
+      let moving = type === "section" && topLevel ? node : unit;
+      let siblings = blocksOf(grid).filter((block) => block !== moving);
+      if (siblings.length >= MAX_COLUMNS) {
+        return null;
+      }
+      result = { unit: moving, parent: grid, reference: reference(target), wrap: typeOf(moving) === "block" ? null : "column", fill: false };
+    } else if (between && isColumnContent(target, root) && targetParent && typeOf(targetParent) === "block") {
+      if (!isContent(node) && type !== "div") {
+        return null;
+      }
+      if (holdsSections(targetParent)) {
+        return null;
+      }
+      result = { unit: node, parent: targetParent, reference: reference(target), wrap: null, fill: false };
+    } else if (position2 === "inside") {
+      if (!acceptsChildren(target, root)) {
+        return null;
+      }
+      if (targetType === "block") {
+        if (!isEmptyBlock(target)) {
+          return null;
+        }
+        let grid = targetParent;
+        if (type === "grid") {
+          if (!rowParentAccepts(target, node, root)) {
+            return null;
+          }
+          result = { unit: node, parent: target, reference: null, wrap: null, fill: true };
+        } else if (isColumnContent(node, root) || type === "section" && topLevel) {
+          if (!grid || !gridAccepts(grid, node, root)) {
+            return null;
+          }
+          result = { unit: node, parent: target, reference: null, wrap: null, fill: true };
+        } else {
+          return null;
+        }
+      } else if (targetType === "grid") {
+        if (!isEmptyGrid(target) || type === "grid") {
+          return null;
+        }
+        if (!gridAccepts(target, payload, root)) {
+          return null;
+        }
+        let moving = type === "section" && topLevel ? node : unit;
+        result = { unit: moving, parent: target, reference: null, wrap: typeOf(moving) === "block" ? null : "column", fill: false };
+      } else if (["section", "offcanvas", "container", "div"].includes(targetType)) {
+        let holder = rowHolderOf(target);
+        if (gridsOf(target).length) {
+          return null;
+        }
+        if (!rowParentAccepts(holder, payload, root)) {
+          return null;
+        }
+        if (type === "grid") {
+          result = { unit: node, parent: holder, reference: null, wrap: null, fill: false };
+        } else if (type === "block" || isColumnContent(node, root) || type === "section" && topLevel) {
+          let moving = type === "section" && topLevel ? node : unit;
+          result = { unit: moving, parent: holder, reference: null, wrap: typeOf(moving) === "block" ? "grid" : "row", fill: false };
+        }
+      }
+    }
+    return result ? finish(node, result, root) : null;
+  };
+  var nextElement = (node) => {
+    let next = node.nextElementSibling;
+    while (next && (!next.hasAttribute("data-lm-id") || next.classList.contains("original-placeholder"))) {
+      next = next.nextElementSibling;
+    }
+    return next || null;
+  };
+  var finish = (node, result, root) => {
+    let parent = result.parent || root;
+    if (result.wrap === "grid") {
+      let grid = result.unit.parentElement;
+      if (blocksOf(grid).length === 1 && grid.parentElement === parent && (result.reference === grid || result.reference === nextElement(grid))) {
+        return null;
+      }
+      return result;
+    }
+    if (result.wrap) {
+      return result;
+    }
+    if (result.unit.parentElement === parent) {
+      if (result.reference === result.unit || nextElement(result.unit) === result.reference) {
+        return null;
+      }
+    }
+    return result;
+  };
+  var isMovable = (node, root = getRoot()) => !!node && !isLocked(node, root) && typeOf(node) !== "atoms";
+  var destinations = (node, root = getRoot()) => {
+    if (!isMovable(node, root)) {
+      return [];
+    }
+    let list2 = [];
+    let add = (target, position2) => {
+      let destination = { target, position: position2 };
+      if (plan(node, destination, root)) {
+        list2.push(destination);
+      }
+    };
+    if (!childrenOf(root).some((child) => !isHidden(child))) {
+      add(null, "inside");
+    }
+    Array.from(root.querySelectorAll(ID_SELECTOR)).forEach((element) => {
+      if (element.classList.contains("original-placeholder") || isHidden(element)) {
+        return;
+      }
+      add(element, "before");
+      add(element, "inside");
+      add(element, "after");
+    });
+    return dedupe(list2, node, root);
+  };
+  var dedupe = (list2, node, root) => {
+    let seen = /* @__PURE__ */ new Set();
+    return list2.filter((destination) => {
+      let result = plan(node, destination, root), key = [
+        result.parent ? idOf(result.parent) : "#root",
+        result.reference ? idOf(result.reference) : "#end",
+        result.wrap || "",
+        result.fill ? "fill" : ""
+      ].join("|");
+      if (seen.has(key)) {
+        return false;
+      }
+      seen.add(key);
+      return true;
+    });
+  };
+
+  // platforms/common/application/lm/operations.js
+  var t = (key, value) => translate_default("GENESIS_PLATFORM_JS_LM_" + key, value);
+  var clone = (value) => JSON.parse(JSON.stringify(value));
+  var LAYOUT_TYPES = ["section", "offcanvas", "container", "grid", "block", "div", "wrapper"];
+  var COLUMN_LAYOUT_KEYS = ["columns", "sizing", "offset", "order", "align"];
+  var LayoutOperations = class extends event_emitter_default {
+    /**
+     * @param {{builder: object, history: object, announce?: function(string): void}} options
+     */
+    constructor(options2) {
+      super();
+      this.builder = options2.builder;
+      this.history = options2.history;
+      this.announce = options2.announce || function() {
+      };
+      this.depth = 0;
+    }
+    get root() {
+      return getRoot();
+    }
+    // ---------------------------------------------------------------- queries
+    plan(node, destination) {
+      return plan(node, destination, this.root);
+    }
+    destinations(node) {
+      return destinations(node, this.root);
+    }
+    isLocked(node) {
+      return isLocked(node, this.root);
+    }
+    mapped(node) {
+      return node ? this.builder.get(idOf(node)) : null;
+    }
+    title(node) {
+      if (!node) {
+        return "";
+      }
+      let mapped = this.mapped(node), type = typeOf(node);
+      if (type === "grid") {
+        let names = this.contentTitles(node);
+        return names.length ? t("ROW_NAMED", names.slice(0, 3).join(", ") + (names.length > 3 ? ", \u2026" : "")) : t("ROW_EMPTY");
+      }
+      if (type === "block") {
+        let names = this.contentTitles(node), span = mapped && mapped.getColumnSpan ? mapped.getColumnSpan("xs") : 12;
+        return (names.length ? t("COLUMN_NAMED", names.join(", ")) : t("COLUMN_EMPTY")) + " (" + span + "/12)";
+      }
+      if (type === "container" && mapped && (!mapped.getTitle() || mapped.getTitle() === "Untitled")) {
+        return t("CONTAINER");
+      }
+      if (type === "div") {
+        return t("DIV");
+      }
+      return mapped && typeof mapped.getTitle === "function" ? mapped.getTitle() : type || "";
+    }
+    contentTitles(node) {
+      return childrenOf(node).reduce((names, child) => {
+        let type = typeOf(child);
+        if (type === "block" || type === "grid") {
+          return names.concat(this.contentTitles(child));
+        }
+        return names.concat(this.title(child));
+      }, []);
+    }
+    /** "Before Logo", "Inside Mainbar", ... with the section the place belongs to. */
+    describeDestination(node, destination) {
+      if (!destination.target) {
+        return t("DEST_PAGE");
+      }
+      let target = destination.target, key = { before: "DEST_BEFORE", after: "DEST_AFTER", inside: "DEST_INSIDE" }[destination.position], text = t(key, this.title(target)), context = this.contextOf(target);
+      return context && context !== target ? text + " \u2014 " + this.title(context) : text;
+    }
+    /** The section (or page region) an element belongs to. */
+    contextOf(node) {
+      let parent = parentOf(node, this.root);
+      return parent ? closestOfType(parent, ["section", "offcanvas", "container", "div"], this.root) : null;
+    }
+    /** The destinations of the directional moves, or null when a move is not possible. */
+    steps(node) {
+      let root = this.root, none = { up: null, down: null, left: null, right: null, first: null, last: null };
+      if (!isMovable(node, root)) {
+        return none;
+      }
+      let unit = unitOf(node, root), type = typeOf(unit), siblings = childrenOf(unit.parentElement).filter((sibling) => !isHidden(sibling)), index = siblings.indexOf(unit), check = (destination) => destination && this.plan(node, destination) ? destination : null, previous = index > 0 ? { target: siblings[index - 1], position: "before" } : null, next = index < siblings.length - 1 ? { target: siblings[index + 1], position: "after" } : null, first = index > 0 ? { target: siblings[0], position: "before" } : null, last3 = index < siblings.length - 1 ? { target: siblings[siblings.length - 1], position: "after" } : null, steps = Object.assign({}, none);
+      if (type === "block") {
+        steps.left = check(previous);
+        steps.right = check(next);
+        steps.first = check(first);
+        steps.last = check(last3);
+        let grid = unit.parentElement, rows = childrenOf(grid.parentElement).filter((child) => typeOf(child) === "grid"), rowIndex = rows.indexOf(grid), into = (row, atStart) => {
+          if (!row) {
+            return null;
+          }
+          let blocks = blocksOf(row);
+          if (!blocks.length) {
+            return { target: row, position: "inside" };
+          }
+          return atStart ? { target: blocks[0], position: "before" } : { target: blocks[blocks.length - 1], position: "after" };
+        };
+        steps.up = check(into(rows[rowIndex - 1], false));
+        steps.down = check(into(rows[rowIndex + 1], true));
+      } else {
+        steps.up = check(previous);
+        steps.down = check(next);
+        steps.first = check(first);
+        steps.last = check(last3);
+      }
+      return steps;
+    }
+    canMove(node) {
+      return isMovable(node, this.root) && this.destinations(node).length > 0;
+    }
+    canRemove(node) {
+      return !!node && !this.isLocked(node);
+    }
+    canDuplicate(node) {
+      if (!node || this.isLocked(node)) {
+        return false;
+      }
+      if (typeOf(node) === "system") {
+        return false;
+      }
+      let unit = unitOf(node, this.root);
+      if (typeOf(unit) === "block" && blocksOf(unit.parentElement).length >= MAX_COLUMNS) {
+        return false;
+      }
+      return true;
+    }
+    canToggle(node) {
+      if (!node || this.isLocked(node) || !isContent(node)) {
+        return false;
+      }
+      let mapped = this.mapped(node);
+      return !!mapped && !this.isGloballyDisabled(node);
+    }
+    isEnabled(node) {
+      let mapped = this.mapped(node);
+      return !(mapped && mapped.getAttribute && mapped.getAttribute("enabled") === 0) && !this.isGloballyDisabled(node);
+    }
+    isGloballyDisabled(node) {
+      let subtype = node.getAttribute("data-lm-blocksubtype") || "";
+      return !!subtype && !!document.querySelector('.particles-container [data-lm-disabled][data-lm-subtype="' + CSS.escape(subtype) + '"]');
+    }
+    // ---------------------------------------------------------------- transactions
+    /**
+     * Runs a change as one undoable step. Nested transactions join the outer one.
+     * The callback returns false (or throws) to cancel: nothing is recorded then.
+     */
+    transaction(message, callback) {
+      if (!this.depth) {
+        this.rowsBefore = this.rowSignatures();
+      }
+      this.depth++;
+      let result;
+      try {
+        result = callback.call(this);
+      } finally {
+        this.depth--;
+      }
+      if (this.depth || result === false) {
+        return result;
+      }
+      this.tidy(result && result.fixedBlock);
+      this.history.push(this.builder.serialize(), (this.history.get() || {}).preset || {});
+      this.emit("change", { message, result });
+      if (message) {
+        this.announce(message);
+      }
+      return result;
+    }
+    // ---------------------------------------------------------------- operations
+    /**
+     * Moves an element to a destination ({target, position}). Returns the element that was
+     * placed (the element itself, or the column / row created around it), or null.
+     */
+    move(node, destination, options2) {
+      let plan2 = this.plan(node, destination);
+      if (!plan2) {
+        return null;
+      }
+      options2 = options2 || {};
+      let message = options2.silent ? "" : t("MOVED", this.title(node)) + " " + this.describeDestination(node, destination);
+      return this.transaction(message, function() {
+        return this.apply(node, plan2);
+      });
+    }
+    /** Moves several elements, in their document order, to one place. */
+    moveMany(nodes, destination) {
+      nodes = this.sortByDocument(nodes).filter((node, index, all) => !all.some((other) => contains(other, node)));
+      if (!nodes.length || destination.position === "inside") {
+        return nodes.length === 1 ? this.move(nodes[0], destination) : null;
+      }
+      if (!nodes.every((node) => this.plan(node, destination))) {
+        return null;
+      }
+      let message = t("MOVED_MANY", String(nodes.length)) + " " + this.describeDestination(nodes[0], destination);
+      return this.transaction(message, function() {
+        let ordered = destination.position === "after" ? nodes.slice().reverse() : nodes;
+        ordered.forEach((node) => {
+          let plan2 = this.plan(node, destination);
+          if (plan2) {
+            this.apply(node, plan2);
+          }
+        });
+        return { nodes };
+      });
+    }
+    step(node, direction) {
+      let destination = this.steps(node)[direction];
+      return destination ? this.move(node, destination) : null;
+    }
+    remove(node) {
+      if (!this.canRemove(node)) {
+        return false;
+      }
+      let title = this.title(node);
+      return this.transaction(t("REMOVED", title), function() {
+        let parent = node.parentElement;
+        this.discard(node);
+        this.tidyColumn(parent);
+        return true;
+      });
+    }
+    removeMany(nodes) {
+      nodes = this.sortByDocument(nodes).filter((node, index, all) => this.canRemove(node) && !all.some((other) => contains(other, node)));
+      if (!nodes.length) {
+        return false;
+      }
+      return this.transaction(t("REMOVED_MANY", String(nodes.length)), function() {
+        nodes.forEach((node) => {
+          let parent = node.parentElement;
+          this.discard(node);
+          this.tidyColumn(parent);
+        });
+        return true;
+      });
+    }
+    /** Duplicates an element (a particle with its column) right after itself. */
+    duplicate(node) {
+      if (!this.canDuplicate(node)) {
+        return null;
+      }
+      let unit = unitOf(node, this.root);
+      return this.transaction(t("DUPLICATED", this.title(node)), function() {
+        let copy = this.copy(unit);
+        unit.after(copy);
+        this.refresh(copy);
+        return { node: copy, fixedBlock: null };
+      });
+    }
+    setEnabled(node, enabled) {
+      if (!this.canToggle(node)) {
+        return false;
+      }
+      let mapped = this.mapped(node);
+      return this.transaction(t(enabled ? "ENABLED" : "DISABLED", this.title(node)), function() {
+        mapped.setAttribute("enabled", enabled ? 1 : 0);
+        mapped[enabled ? "enable" : "disable"]();
+        return true;
+      });
+    }
+    /** Changes attributes of an element as one undoable step (settings, column layout). */
+    update(node, message, callback) {
+      let mapped = this.mapped(node);
+      if (!mapped || this.isLocked(node)) {
+        return false;
+      }
+      return this.transaction(message, function() {
+        let result = callback.call(this, mapped, node);
+        if (result === false) {
+          return false;
+        }
+        return { fixedBlock: typeOf(node) === "block" ? mapped : null };
+      });
+    }
+    // ---------------------------------------------------------------- internals
+    apply(node, plan2) {
+      let unit = plan2.unit, sourceParent = unit.parentElement, parent = plan2.parent || this.root, placed = unit, fixedBlock = null;
+      if (plan2.wrap === "row") {
+        let grid = this.create("grid", { layoutPreset: "bootstrap" }), block = this.create("block", { columns: { xs: 12 } });
+        grid.appendChild(block);
+        block.appendChild(unit);
+        placed = grid;
+      } else if (plan2.wrap === "grid") {
+        let grid = this.create("grid", { layoutPreset: "bootstrap" });
+        grid.appendChild(unit);
+        placed = grid;
+      } else if (plan2.wrap === "column") {
+        let block = this.create("block", { columns: { xs: this.spanFor(parent) } });
+        block.appendChild(unit);
+        placed = block;
+      }
+      parent.insertBefore(placed, plan2.reference && plan2.reference.parentElement === parent ? plan2.reference : null);
+      this.tidyColumn(sourceParent);
+      this.refresh(placed);
+      return { node, placed, fixedBlock };
+    }
+    /** The span a new column gets: an equal share of the row it joins. */
+    spanFor(grid) {
+      let count = typeOf(grid) === "grid" ? blocksOf(grid).length : 0;
+      return Math.max(1, Math.round(MAX_COLUMNS / (count + 1)));
+    }
+    create(type, attributes) {
+      let element = this.builder.insert(void 0, { type, subtype: type, attributes: attributes || {} }, void 0);
+      return element.block[0];
+    }
+    copy(node) {
+      let data = this.builder.serialize(node.parentElement).filter((item) => item.id === idOf(node))[0];
+      data = this.withoutIds(clone(data));
+      let parent = parentOf(node, this.root);
+      this.builder.recursiveLoad([data], this.builder.insert, 0, parent ? idOf(parent) : false);
+      let container = parent || this.root, copy = childrenOf(container).pop();
+      return copy;
+    }
+    /**
+     * New ids for a copy; layout elements also lose their CSS id (ids must be unique). System
+     * particles (page content, messages) are left out, with the columns and rows that only held them.
+     */
+    withoutIds(item) {
+      delete item.id;
+      if (LAYOUT_TYPES.includes(item.type) && item.attributes && typeof item.attributes === "object") {
+        delete item.attributes.id;
+      }
+      if (Array.isArray(item.children)) {
+        item.children = item.children.filter((child) => {
+          if (child.type === "system") {
+            return false;
+          }
+          let had = (child.children || []).length;
+          this.withoutIds(child);
+          return !(["block", "grid"].includes(child.type) && had && !child.children.length);
+        });
+      }
+      return item;
+    }
+    discard(node) {
+      Array.from(node.querySelectorAll("[data-lm-id]")).reverse().forEach((child) => this.builder.remove(idOf(child)));
+      this.builder.remove(idOf(node));
+      node.remove();
+    }
+    /** A column emptied by a move or removal goes away, unless it is a slot of a generated row. */
+    tidyColumn(element) {
+      if (!element || typeOf(element) !== "block" || childrenOf(element).length) {
+        return;
+      }
+      let grid = element.parentElement;
+      if (grid && grid.getAttribute("data-lm-preset-grid") === "bootstrap") {
+        return;
+      }
+      this.discard(element);
+    }
+    /**
+     * After every operation: rows without columns go away when their parent has other rows,
+     * every section, container and div keeps at least one row, and column spans sum to 12.
+     */
+    tidy(fixedBlock) {
+      let root = this.root;
+      if (!root) {
+        return;
+      }
+      root.querySelectorAll('[data-lm-blocktype="grid"]').forEach((grid) => {
+        if (!grid.isConnected || blocksOf(grid).length || isLocked(grid, root)) {
+          return;
+        }
+        let siblings = childrenOf(grid.parentElement).filter((child) => typeOf(child) === "grid");
+        if (siblings.length > 1 || typeOf(grid.parentElement) === "block") {
+          this.discard(grid);
+        }
+      });
+      root.querySelectorAll('[data-lm-blocktype="section"], [data-lm-blocktype="offcanvas"], [data-lm-blocktype="container"], [data-lm-blocktype="div"]').forEach((element) => {
+        if (isLocked(element, root) || inheritsChildren(element)) {
+          return;
+        }
+        if (typeOf(element) === "container" && !isTopLevel(element, root)) {
+          return;
+        }
+        if (childrenOf(element).some((child) => typeOf(child) === "container")) {
+          return;
+        }
+        if (childrenOf(element).length) {
+          return;
+        }
+        let grid = this.create("grid", typeOf(element) === "div" ? { layoutPreset: "bootstrap" } : {});
+        element.appendChild(grid);
+        if (typeOf(element) === "div") {
+          grid.appendChild(this.create("block", { columns: { xs: 12 } }));
+        }
+        this.refresh(grid);
+      });
+      let before = this.rowsBefore || /* @__PURE__ */ new Map(), fixedGrid = fixedBlock && fixedBlock.block ? fixedBlock.block[0].parentElement : null, touched = Array.from(root.querySelectorAll('[data-lm-blocktype="grid"]')).filter((grid) => grid === fixedGrid || before.get(grid) !== this.rowSignature(grid));
+      this.rowsBefore = null;
+      if (touched.length) {
+        this.builder.normalizeGridColumns(touched, fixedBlock || void 0);
+      }
+      this.refresh(root);
+    }
+    /** The columns of a row, in order: tells which rows an operation changed. */
+    rowSignature(grid) {
+      return blocksOf(grid).map((block) => block.getAttribute("data-lm-id")).join("|");
+    }
+    rowSignatures() {
+      let rows = /* @__PURE__ */ new Map();
+      if (this.root) {
+        this.root.querySelectorAll('[data-lm-blocktype="grid"]').forEach((grid) => rows.set(grid, this.rowSignature(grid)));
+      }
+      return rows;
+    }
+    /** Drag-and-drop zones and inheritance labels follow the new place of moved elements. */
+    refresh(element) {
+      let root = this.root;
+      if (!element || !root) {
+        return;
+      }
+      let elements = [element].concat(Array.from(element.querySelectorAll ? element.querySelectorAll("[data-lm-id]") : []));
+      elements.forEach((node) => {
+        if (!node.hasAttribute || !node.hasAttribute("data-lm-id")) {
+          return;
+        }
+        let type = typeOf(node), mapped = this.mapped(node);
+        if (type === "grid") {
+          let parent = node.parentElement, structural = parent === root || typeOf(parent) === "container" && parent.parentElement === root;
+          node[structural ? "removeAttribute" : "setAttribute"]("data-lm-dropzone", structural ? void 0 : "");
+        } else if (type === "block") {
+          let section = node.querySelector(':scope > [data-lm-blocktype="section"]');
+          node[section ? "removeAttribute" : "setAttribute"]("data-lm-dropzone", section ? void 0 : "");
+        } else if (type === "section" && mapped && typeof mapped.refreshInheritance === "function" && mapped.hasInheritance()) {
+          mapped.refreshInheritance();
+        }
+      });
+    }
+    sortByDocument(nodes) {
+      return Array.from(new Set(nodes)).filter(Boolean).sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    }
+  };
+  var operations_default = LayoutOperations;
+
   // platforms/common/application/lm/layoutmanager.js
   var EventEmitter6 = event_emitter_default;
   var dom8 = dom_effects_default;
@@ -6277,7 +7089,7 @@
   var find = function(collection, callback) {
     return Array.prototype.find.call(collection || [], callback);
   };
-  var contains = function(collection, value) {
+  var contains2 = function(collection, value) {
     return Array.prototype.indexOf.call(collection || [], value) !== -1;
   };
   var forEach2 = function(collection, callback, context) {
@@ -6318,10 +7130,23 @@
       }
     }
   };
+  var destinationAt = function(placeholder, moving) {
+    let parent = placeholder.parentElement, siblings = Array.from(parent.children), index = siblings.indexOf(placeholder), usable = function(element) {
+      return element !== moving && element.hasAttribute("data-lm-id") && !element.classList.contains("original-placeholder");
+    }, previous = siblings.slice(0, index).reverse().find(usable), next = siblings.slice(index + 1).find(usable);
+    if (previous) {
+      return { target: previous, position: "after" };
+    }
+    if (next) {
+      return { target: next, position: "before" };
+    }
+    let container = parent.hasAttribute("data-lm-root") ? null : parent.closest("[data-lm-id]");
+    return { target: container, position: "inside" };
+  };
   var LayoutManagerDefinition = {
     options: {},
-    initialize: function(element, options) {
-      this.setOptions(options);
+    initialize: function(element, options2) {
+      this.setOptions(options2);
       this.refElement = element;
       if (!element || !dom8(element)) {
         return;
@@ -6334,10 +7159,13 @@
       }
       this.dragdrop = new DragDrop2(this.refElement, this.options);
       this.eraser = new Eraser2("[data-lm-eraseblock]", this.options);
-      this.dragdrop.on("dragdrop:start", this.bound("start")).on("dragdrop:location", this.bound("location")).on("dragdrop:nolocation", this.bound("nolocation")).on("dragdrop:stop", this.bound("stop")).on("dragdrop:stop:animation", this.bound("stopAnimation"));
+      this.dragdrop.on("dragdrop:start", this.bound("start")).on("dragdrop:location", this.bound("location")).on("dragdrop:nolocation", this.bound("nolocation")).on("dragdrop:stop", this.bound("stop")).on("dragdrop:stop:erase", this.bound("removeElement")).on("dragdrop:stop:animation", this.bound("stopAnimation"));
       this.builder = this.options.builder;
       this.history = this.options.history;
       this.savestate = this.options.savestate || null;
+      if (!this.operations) {
+        this.operations = this.options.operations || new operations_default({ builder: this.builder, history: this.history });
+      }
       singles.disable();
     },
     refresh: function() {
@@ -6349,16 +7177,16 @@
     singles: function(mode, builder2, dropLast, start2) {
       singles[mode](builder2, dropLast, start2);
     },
-    clear: function(parent, options) {
+    clear: function(parent, options2) {
       let type, child, filter = !parent ? [] : (parent.search("[data-lm-id]") || []).map(function(element) {
         return dom8(element).data("lm-id");
       });
-      options = options || { save: true, dropLastGrid: false, emptyInherits: false };
+      options2 = options2 || { save: true, dropLastGrid: false, emptyInherits: false };
       forEach2(this.builder.map, function(obj, id) {
-        if (filter.length && !contains(filter, id)) {
+        if (filter.length && !contains2(filter, id)) {
           return;
         }
-        if (!options.emptyInherits && obj.block.parent(".g-inheriting")) {
+        if (!options2.emptyInherits && obj.block.parent(".g-inheriting")) {
           return;
         }
         type = obj.getType();
@@ -6366,18 +7194,18 @@
         if (child) {
           child = child.data("lm-blocktype");
         }
-        if (contains(["particle", "spacer", "position", "widget", "system", "block"], type) && (type == "block" && (child && (child !== "section" && child !== "container")))) {
+        if (contains2(["particle", "spacer", "position", "widget", "system", "block"], type) && (type == "block" && (child && (child !== "section" && child !== "container")))) {
           this.builder.remove(id);
           obj.block.remove();
-        } else if (options.emptyInherits && (type == "section" || type == "offcanvas" || type == "container")) {
+        } else if (options2.emptyInherits && (type == "section" || type == "offcanvas" || type == "container")) {
           if (obj.hasInheritance()) {
             obj.inherit = {};
             obj.disableInheritance();
           }
         }
       }, this);
-      this.singles("cleanup", this.builder, options.dropLastGrid, parent);
-      if (options.save) {
+      this.singles("cleanup", this.builder, options2.dropLastGrid, parent);
+      if (options2.save) {
         this.history.push(this.builder.serialize(), this.history.get().preset);
       }
     },
@@ -6390,16 +7218,16 @@
         save.showIndicator("changes-indicator far fa-fw fa-circle");
       }
       flags.set("pending", !equals);
-      let saved, current, id;
+      let saved, current2, id;
       serialData.forEach(function(block) {
         id = keys(block)[0];
         saved = find(saveData, function(data) {
           return data[id];
         });
-        current = find(serialData, function(data) {
+        current2 = find(serialData, function(data) {
           return data[id];
         });
-        different = !deepEquals2(saved, current);
+        different = !deepEquals2(saved, current2);
         id = this.builder.get(id);
         if (id) {
           id.emit("changed", different);
@@ -6415,14 +7243,14 @@
       this.block = null;
       this.mode = root.data("lm-root") || "page";
       root.addClass("moving");
-      let type = dom8(element).data("lm-blocktype"), clone3 = element[0].cloneNode(true);
+      let type = dom8(element).data("lm-blocktype"), clone4 = element[0].cloneNode(true);
       if (!this.placeholder) {
         this.placeholder = zen4("div.block.placeholder[data-lm-placeholder]");
       }
       this.placeholder.style({ display: "none" });
-      clone3 = dom8(clone3);
-      this.original = clone3.after(element).style({
-        display: clone3.hasClass("row") ? "flex" : "block",
+      clone4 = dom8(clone4);
+      this.original = clone4.after(element).style({
+        display: clone4.hasClass("row") ? "flex" : "block",
         opacity: 0.5
       }).addClass("original-placeholder").data("lm-dropzone", null);
       if (type === "grid") {
@@ -6466,7 +7294,7 @@
         }
         this.placeholder.before(element);
       } else {
-        let position = element.position();
+        let position2 = element.position();
         this.original.style({
           position: "fixed",
           opacity: 0.75,
@@ -6475,8 +7303,8 @@
         }).style({
           left: coords.left,
           top: coords.top,
-          width: position.width,
-          height: position.height
+          width: position2.width,
+          height: position2.height
         });
         this.element = this.dragdrop.element;
         this.dragdrop.element = this.original;
@@ -6493,7 +7321,7 @@
       if (!this.placeholder) {
         this.placeholder = zen4("div.block.placeholder[data-lm-placeholder]").style({ display: "none" });
       }
-      let position, dataType = target.data("lm-blocktype"), originalType = this.block.getType();
+      let position2, dataType = target.data("lm-blocktype"), originalType = this.block.getType();
       if (!dataType && target.data("lm-root")) {
         dataType = "root";
       }
@@ -6573,8 +7401,8 @@
             return;
           } else {
             method = location.y === "above" ? "top" : "bottom";
-            position = location.x === "other" ? method : location.x;
-            this.placeholder[position](target);
+            position2 = location.x === "other" ? method : location.x;
+            this.placeholder[position2](target);
           }
           break;
       }
@@ -6626,25 +7454,16 @@
       }
       this.eraser.hide();
       this.dragdrop.detachDragEvents();
-      this.builder.remove(this.block.getId());
-      let children = this.block.block.search("[data-lm-id]");
-      if (children && children.length) {
-        children.forEach(function(child) {
-          this.builder.remove(dom8(child).data("lm-id"));
-        }, this);
-      }
-      this.block.block.remove();
-      this.builder.normalizeGridColumns(root[0]);
       if (this.placeholder) {
         this.placeholder.remove();
       }
       if (this.original) {
         this.original.remove();
       }
+      let node = this.block.block[0];
       this.element = this.block = null;
       singles.disable();
-      singles.cleanup(this.builder);
-      this.history.push(this.builder.serialize(), this.history.get().preset);
+      this.operations.remove(node);
       root.removeClass("moving");
     },
     stop: function(event, target) {
@@ -6670,61 +7489,21 @@
         }
         return;
       }
-      target = dom8(target);
-      let wrapper, insider, blockWasNew = this.block.isNew(), type = this.block.getType(), targetId = target.data("lm-id"), targetType = !targetId ? false : get(this.builder.map, targetId) ? get(this.builder.map, targetId).getType() : target.data("lm-blocktype"), placeholderParent = this.placeholder.parent();
-      if (!placeholderParent) {
+      let placeholder = this.placeholder[0], node = this.block.block[0];
+      if (!placeholder.parentElement || this.block.isNew()) {
+        this.placeholder.remove();
         return;
       }
-      let parentId = placeholderParent.data("lm-id"), parentType = get(this.builder.map, parentId || "") ? get(this.builder.map, parentId).getType() : false;
       this.original.remove();
-      if (blockWasNew && type !== "block" && type !== "grid" && targetType === "block" && parentType === "block") {
-        insider = new Blocks2[type]({
-          id: this.block.block.data("lm-id"),
-          type,
-          subtype: this.element.data("lm-blocksubtype"),
-          title: this.element.text(),
-          builder: this.builder
-        }).setLayout(this.block.block);
-        this.block = insider;
-        this.builder.add(insider);
-        insider.emit("rendered", insider, get(this.builder.map, parentId));
-      }
-      if (type !== "block" && type !== "grid" && (targetType === "section" || targetType === "grid" || targetType === "block" && parentType !== "block")) {
-        wrapper = new Blocks2.block({
-          builder: this.builder
-        }).adopt(this.block.block);
-        insider = new Blocks2[type]({
-          id: this.block.block.data("lm-id"),
-          type,
-          subtype: this.element.data("lm-blocksubtype"),
-          title: this.element.text(),
-          builder: this.builder
-        }).setLayout(this.block.block);
-        wrapper.setColumnSpan(12);
-        this.block = wrapper;
-        this.builder.add(wrapper);
-        this.builder.add(insider);
-        insider.emit("rendered", insider, wrapper);
-        wrapper.emit("rendered", wrapper, null);
-      }
-      if (this.originalType === "block" && this.block.getType() === "block") {
+      let destination = destinationAt(placeholder, node);
+      this.placeholder.remove();
+      if (this.originalType === "block") {
         this.block.block.attribute("style", null);
       }
-      if (type === "grid" && !siblings) {
-        let plus = this.block.block.parent('[data-lm-blocktype="section"]').find(".fa-plus");
-        if (plus) {
-          plus.emit("click");
-        }
-      }
-      this.block.insert(this.placeholder);
-      this.placeholder.remove();
-      if (blockWasNew) {
-        this.element.attribute("style", null);
-      }
       singles.disable();
-      singles.cleanup(this.builder);
-      this.builder.normalizeGridColumns();
-      this.history.push(this.builder.serialize(), this.history.get().preset);
+      if (!this.operations.move(node, destination)) {
+        singles.cleanup(this.builder);
+      }
     },
     stopAnimation: function(element) {
       let root = dom8("[data-lm-root]");
@@ -6756,13 +7535,13 @@
     }
   };
   var LayoutManager = class extends EventEmitter6 {
-    constructor(element, options) {
+    constructor(element, options2) {
       super();
       this._boundMethods = /* @__PURE__ */ Object.create(null);
-      LayoutManagerDefinition.initialize.call(this, element, options);
+      LayoutManagerDefinition.initialize.call(this, element, options2);
     }
-    setOptions(options) {
-      this.options = Object.assign({}, LayoutManagerDefinition.options, options || {});
+    setOptions(options2) {
+      this.options = Object.assign({}, LayoutManagerDefinition.options, options2 || {});
       return this;
     }
     bound(method) {
@@ -6778,13 +7557,13 @@
   var layoutmanager_default = LayoutManager;
 
   // platforms/common/application/utils/save-state.js
-  var clone = (value) => value == null ? value : JSON.parse(JSON.stringify(value));
+  var clone2 = (value) => value == null ? value : JSON.parse(JSON.stringify(value));
   var SaveState = class {
     constructor(session) {
-      this.setSession(clone(session));
+      this.setSession(clone2(session));
     }
     setSession(session) {
-      this.session = session ? { time: Date.now(), data: clone(session) } : {};
+      this.session = session ? { time: Date.now(), data: clone2(session) } : {};
       return this.session;
     }
     getTime() {
@@ -6817,7 +7596,7 @@
     [2, 10],
     [2, 3, 7]
   ];
-  var BREAKPOINTS = ["xs", "sm", "md", "lg", "xl"];
+  var BREAKPOINTS2 = ["xs", "sm", "md", "lg", "xl"];
   var presetLabel = (columns) => columns.join("+");
   var presetPreview = (columns) => {
     return '<span class="lm-row-preset-bars">' + columns.map((count) => {
@@ -6829,7 +7608,7 @@
     return '<button type="button" class="lm-row-preset" data-lm-row-preset="' + index + '" aria-label="' + translate8("GENESIS_PLATFORM_JS_LM_ROW_LAYOUT_X", presetLabel(columns)) + '">' + presetPreview(columns) + '<span class="lm-row-preset-label">' + presetLabel(columns) + "</span></button>";
   };
   var buildContent = (responsive) => {
-    return '<div class="lm-row-picker"><h3 class="lm-row-picker-title">' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_TITLE") + "</h3>" + (responsive ? '<div class="lm-row-breakpoints" role="tablist">' + BREAKPOINTS.map(
+    return '<div class="lm-row-picker"><h3 class="lm-row-picker-title">' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_TITLE") + "</h3>" + (responsive ? '<div class="lm-row-breakpoints" role="tablist">' + BREAKPOINTS2.map(
       (breakpoint, index) => '<button type="button" role="tab" data-lm-row-breakpoint="' + breakpoint + '" aria-selected="' + (index === 0 ? "true" : "false") + '">' + breakpoint.toUpperCase() + "</button>"
     ).join("") + '</div><p class="lm-row-breakpoint-help" data-lm-row-breakpoint-help></p>' : "") + '<div class="lm-row-picker-presets">' + PRESETS.map(presetButton).join("") + '</div><div class="lm-row-picker-custom"><span class="lm-row-picker-custom-label">' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_CUSTOM") + '</span><input type="text" class="lm-row-picker-custom-input" data-lm-nodrag placeholder="' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_CUSTOM_PLACEHOLDER") + '" /><button type="button" class="button lm-row-picker-generate" data-lm-nodrag data-lm-row-generate>' + translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_GENERATE") + "</button>" + (responsive ? '<button type="button" class="button lm-row-picker-inherit" data-lm-nodrag data-lm-row-inherit hidden>' + translate8("GENESIS_PLATFORM_JS_LM_ROW_INHERIT") + "</button>" : "") + '</div><p class="lm-row-picker-error" hidden></p></div>';
   };
@@ -6844,19 +7623,19 @@
     }
     return parts;
   };
-  var openRowPicker = (options) => {
-    options = options || {};
+  var openRowPicker = (options2) => {
+    options2 = options2 || {};
     let content = modal4.open({
-      content: buildContent(!!options.responsive),
+      content: buildContent(!!options2.responsive),
       className: "genesis-dialog-theme-default lm-row-picker-dialog",
       afterOpen: (contentElement) => {
         let element = contentElement && contentElement[0] ? contentElement[0] : contentElement;
         if (!element) {
           return;
         }
-        let errorNode = element.querySelector(".lm-row-picker-error"), input = element.querySelector(".lm-row-picker-custom-input"), activeBreakpoint = "xs", current = options.currentByBreakpoint || { xs: options.current || [] }, expectedColumns = options.columnCount || (current.xs || []).length;
+        let errorNode = element.querySelector(".lm-row-picker-error"), input = element.querySelector(".lm-row-picker-custom-input"), activeBreakpoint = "xs", current2 = options2.currentByBreakpoint || { xs: options2.current || [] }, expectedColumns = options2.columnCount || (current2.xs || []).length;
         let refreshBreakpoint = () => {
-          let split = current[activeBreakpoint];
+          let split = current2[activeBreakpoint];
           if (input) {
             input.value = split && split.length ? split.join("+") : "";
           }
@@ -6881,10 +7660,10 @@
           errorNode.textContent = message;
           errorNode.hidden = false;
         };
-        let finish = (columns) => {
+        let finish2 = (columns) => {
           modal4.close();
-          if (typeof options.onSelect === "function") {
-            options.onSelect(columns, activeBreakpoint);
+          if (typeof options2.onSelect === "function") {
+            options2.onSelect(columns, activeBreakpoint);
           }
         };
         element.querySelectorAll("[data-lm-row-breakpoint]").forEach((button) => {
@@ -6898,7 +7677,7 @@
           button.addEventListener("click", (event) => {
             event.preventDefault();
             let index = parseInt(button.getAttribute("data-lm-row-preset"), 10);
-            finish(PRESETS[index].slice());
+            finish2(PRESETS[index].slice());
           });
         });
         let generate = element.querySelector("[data-lm-row-generate]");
@@ -6910,12 +7689,12 @@
               showError2(translate8("GENESIS_PLATFORM_JS_LM_ROW_PICKER_INVALID"));
               return;
             }
-            finish(columns);
+            finish2(columns);
           });
         }
         let inherit = element.querySelector("[data-lm-row-inherit]");
         if (inherit) {
-          inherit.addEventListener("click", () => finish(null));
+          inherit.addEventListener("click", () => finish2(null));
         }
         if (input) {
           input.addEventListener("keydown", (event) => {
@@ -6962,8 +7741,8 @@
     template: '<div class="genesis-popover"><div class="g-arrow"></div><div class="genesis-popover-inner"><a href="#" class="close">x</a><h3 class="genesis-popover-title"></h3><div class="genesis-popover-content"><i class="icon-refresh"></i> <p>&nbsp;</p></div></div></div>'
   };
   var Popover = class {
-    constructor(element, options) {
-      this.options = Object.assign({}, defaults4, options || {});
+    constructor(element, options2) {
+      this.options = Object.assign({}, defaults4, options2 || {});
       this._bound = /* @__PURE__ */ Object.create(null);
       this.element = dom9(element);
       if (this.options.trigger === "click") {
@@ -7319,83 +8098,83 @@
       return placement;
     }
     getTargetPosition(elementPos, placement, targetWidth, targetHeight) {
-      let pos = elementPos, elementW = this.element[0].offsetWidth, elementH = this.element[0].offsetHeight, position = {}, arrowOffset = null, arrowSize = this.options.arrow ? 28 : 0, fixedW = elementW < arrowSize + 10 ? arrowSize : 0, fixedH = elementH < arrowSize + 10 ? arrowSize : 0;
+      let pos = elementPos, elementW = this.element[0].offsetWidth, elementH = this.element[0].offsetHeight, position2 = {}, arrowOffset = null, arrowSize = this.options.arrow ? 28 : 0, fixedW = elementW < arrowSize + 10 ? arrowSize : 0, fixedH = elementH < arrowSize + 10 ? arrowSize : 0;
       switch (placement) {
         case "bottom":
-          position = {
+          position2 = {
             top: pos.top + pos.height,
             left: pos.left + pos.width / 2 - targetWidth / 2
           };
           break;
         case "top":
-          position = {
+          position2 = {
             top: pos.top - targetHeight,
             left: pos.left + pos.width / 2 - targetWidth / 2
           };
           break;
         case "left":
-          position = {
+          position2 = {
             top: pos.top + pos.height / 2 - targetHeight / 2,
             left: pos.left - targetWidth
           };
           break;
         case "right":
-          position = {
+          position2 = {
             top: pos.top + pos.height / 2 - targetHeight / 2,
             left: pos.left + pos.width
           };
           break;
         case "top-right":
-          position = {
+          position2 = {
             top: pos.top - targetHeight,
             left: pos.left - fixedW
           };
           arrowOffset = { left: elementW / 2 + fixedW };
           break;
         case "top-left":
-          position = {
+          position2 = {
             top: pos.top - targetHeight,
             left: pos.left - targetWidth + pos.width + fixedW
           };
           arrowOffset = { left: targetWidth - elementW / 2 - fixedW };
           break;
         case "bottom-right":
-          position = {
+          position2 = {
             top: pos.top + pos.height,
             left: pos.left - fixedW
           };
           arrowOffset = { left: elementW / 2 + fixedW };
           break;
         case "bottom-left":
-          position = {
+          position2 = {
             top: pos.top + pos.height,
             left: pos.left - targetWidth + pos.width + fixedW
           };
           arrowOffset = { left: targetWidth - elementW / 2 - fixedW };
           break;
         case "right-top":
-          position = {
+          position2 = {
             top: pos.top - targetHeight + pos.height + fixedH,
             left: pos.left + pos.width
           };
           arrowOffset = { top: targetHeight - elementH / 2 - fixedH };
           break;
         case "right-bottom":
-          position = {
+          position2 = {
             top: pos.top - fixedH,
             left: pos.left + pos.width
           };
           arrowOffset = { top: elementH / 2 + fixedH };
           break;
         case "left-top":
-          position = {
+          position2 = {
             top: pos.top - targetHeight + pos.height + fixedH,
             left: pos.left - targetWidth
           };
           arrowOffset = { top: targetHeight - elementH / 2 - fixedH };
           break;
         case "left-bottom":
-          position = {
+          position2 = {
             top: pos.top,
             left: pos.left - targetWidth
           };
@@ -7403,29 +8182,29 @@
           break;
       }
       return {
-        position,
+        position: position2,
         arrowOffset
       };
     }
   };
   dom9.implement({
-    getPopover: function(options) {
+    getPopover: function(options2) {
       let element = this[0], popover = storage2.get(element);
-      if (!popover && options !== "destroy") {
-        options = options || {};
-        popover = new Popover(element, options);
+      if (!popover && options2 !== "destroy") {
+        options2 = options2 || {};
+        popover = new Popover(element, options2);
         storage2.set(element, popover);
         this.PopoverDefined = true;
         element.PopoverDefined = true;
       }
       return popover;
     },
-    popover: function(options) {
+    popover: function(options2) {
       return this.forEach(function(element) {
         let popover = storage2.get(element);
-        if (!popover && options !== "destroy") {
-          options = options || {};
-          popover = new Popover(element, options);
+        if (!popover && options2 !== "destroy") {
+          options2 = options2 || {};
+          popover = new Popover(element, options2);
           storage2.set(element, popover);
         }
       });
@@ -7452,10 +8231,10 @@
       };
     }
   });
-  dom9.create = function(element, options) {
+  dom9.create = function(element, options2) {
     let popover = storage2.get(element);
     if (!popover) {
-      popover = new Popover(element, options || {});
+      popover = new Popover(element, options2 || {});
       storage2.set(element, popover);
       element.PopoverDefined = true;
     }
@@ -7493,13 +8272,13 @@
     }
     return collection && typeof collection === "object" ? Object.values(collection).includes(value) : false;
   };
-  var emitChange = function(element, options) {
+  var emitChange = function(element, options2) {
     element = asElement3(element);
     if (!element) {
       return;
     }
     let event = new Event("change", { bubbles: true });
-    Object.assign(event, options || {});
+    Object.assign(event, options2 || {});
     element.dispatchEvent(event);
   };
   var getModalContainer = function() {
@@ -7700,7 +8479,7 @@
       if (!listItem || !listItem.classList.contains("active")) {
         return false;
       }
-      let container = getModalContainer(), anchor = element.closest("a"), isLocked = element.classList.contains("fa-lock"), id = anchor ? anchor.id.replace(/\-tab$/, "") : "", prop = Object.keys(IDsMap).find(function(key) {
+      let container = getModalContainer(), anchor = element.closest("a"), isLocked2 = element.classList.contains("fa-lock"), id = anchor ? anchor.id.replace(/\-tab$/, "") : "", prop = Object.keys(IDsMap).find(function(key) {
         let value = IDsMap[key];
         return value === id || value.tab === id || collectionContains(value, id);
       }), input = container && container.querySelector(
@@ -7712,17 +8491,1529 @@
         if (mode && mode.value === "clone" || radios && !checked2) {
           return false;
         }
-        input.checked = !isLocked;
+        input.checked = !isLocked2;
         emitChange(input);
       }
     });
   });
 
+  // platforms/common/application/lm/move-mode.js
+  var t2 = (key, value) => translate_default("GENESIS_PLATFORM_JS_LM_" + key, value);
+  var escapeHTML2 = (value) => {
+    let node = document.createElement("div");
+    node.textContent = value == null ? "" : String(value);
+    return node.innerHTML;
+  };
+  var MoveMode = class {
+    constructor(editor2) {
+      this.editor = editor2;
+      this.nodes = [];
+      this.slots = [];
+      this.bar = null;
+      this.onKey = this.onKey.bind(this);
+      this.onClick = this.onClick.bind(this);
+    }
+    get active() {
+      return this.nodes.length > 0;
+    }
+    /** Destinations shared by every element (several elements: only before / after). */
+    destinationsFor(nodes) {
+      let ops = this.editor.operations, list2 = ops.destinations(nodes[0]);
+      if (nodes.length > 1) {
+        list2 = list2.filter((destination) => destination.position !== "inside" && nodes.every((node) => node !== destination.target && !contains(node, destination.target) && ops.plan(node, destination)));
+      }
+      return list2;
+    }
+    start(nodes) {
+      nodes = [].concat(nodes).filter(Boolean);
+      this.cancel(false);
+      let root = getRoot();
+      if (!nodes.length || !root) {
+        return false;
+      }
+      let destinations2 = this.destinationsFor(nodes), ops = this.editor.operations, name = nodes.length > 1 ? t2("SELECTED_COUNT", String(nodes.length)) : ops.title(nodes[0]);
+      if (!destinations2.length) {
+        this.editor.announce(t2("NO_DESTINATIONS", name));
+        return false;
+      }
+      this.nodes = nodes;
+      this.returnFocus = document.activeElement;
+      root.classList.add("lm-move-active");
+      nodes.forEach((node) => unitOf(node, root).classList.add("lm-move-source"));
+      if (this.editor.layoutmanager && this.editor.layoutmanager.dragdrop) {
+        this.editor.layoutmanager.dragdrop.detach();
+      }
+      this.slots = destinations2.map((destination) => this.createSlot(destination, name));
+      this.showBar(name, destinations2.length);
+      document.addEventListener("keydown", this.onKey, true);
+      root.addEventListener("click", this.onClick, true);
+      this.editor.announce(t2("MOVE_START", name) + " " + t2("MOVE_COUNT", String(destinations2.length)));
+      let first = this.slots[0];
+      if (first) {
+        first.focus({ preventScroll: false });
+      }
+      this.editor.emit("movemode", true);
+      return true;
+    }
+    createSlot(destination, name) {
+      let ops = this.editor.operations, target = destination.target, targetType = typeOf(target), slot = document.createElement("button"), where = ops.describeDestination(this.nodes[0], destination), orientation = destination.position === "inside" ? "inside" : targetType === "block" ? "column" : "row";
+      slot.type = "button";
+      slot.className = "lm-drop-slot lm-drop-slot-" + orientation + " lm-drop-slot-" + destination.position;
+      slot.setAttribute("data-lm-drop-slot", "");
+      slot.setAttribute("aria-label", t2("MOVE_HERE", name) + " " + where);
+      slot.setAttribute("title", where);
+      slot.innerHTML = '<span class="lm-drop-slot-icon" aria-hidden="true"><i class="fa fa-fw ' + (destination.position === "inside" ? "fa-arrow-down" : orientation === "column" ? "fa-arrows-alt-h" : "fa-arrows-alt-v") + '"></i></span><span class="lm-drop-slot-label" aria-hidden="true">' + escapeHTML2(where) + "</span>";
+      slot.destination = destination;
+      if (!target) {
+        getRoot().appendChild(slot);
+      } else if (destination.position === "before") {
+        target.parentElement.insertBefore(slot, target);
+      } else if (destination.position === "after") {
+        target.after(slot);
+      } else {
+        target.appendChild(slot);
+      }
+      return slot;
+    }
+    showBar(name, count) {
+      let page = document.querySelector("#page") || getRoot().parentElement;
+      this.bar = document.createElement("div");
+      this.bar.className = "lm-move-bar";
+      this.bar.setAttribute("role", "region");
+      this.bar.setAttribute("aria-label", t2("MOVE_MODE"));
+      this.bar.innerHTML = '<i class="fa fa-fw fa-arrows-alt" aria-hidden="true"></i><span class="lm-move-bar-text"><strong>' + escapeHTML2(t2("MOVE_START", name)) + "</strong> " + escapeHTML2(t2("MOVE_COUNT", String(count))) + '</span><span class="lm-move-bar-hint">' + escapeHTML2(t2("MOVE_HINT")) + '</span><button type="button" class="button" data-lm-move-cancel><i class="fa fa-fw fa-times" aria-hidden="true"></i> ' + escapeHTML2(t2("CANCEL")) + "</button>";
+      page.insertBefore(this.bar, page.firstChild);
+      this.bar.querySelector("[data-lm-move-cancel]").addEventListener("click", () => this.cancel(true));
+    }
+    onKey(event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        this.cancel(true);
+      }
+    }
+    onClick(event) {
+      let slot = event.target.closest("[data-lm-drop-slot]");
+      if (slot) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.choose(slot.destination);
+        return;
+      }
+      let source = event.target.closest(".lm-move-source");
+      event.preventDefault();
+      event.stopPropagation();
+      if (source) {
+        this.cancel(true);
+      }
+    }
+    choose(destination) {
+      let nodes = this.nodes, ops = this.editor.operations;
+      this.cleanup();
+      let result = nodes.length > 1 ? ops.moveMany(nodes, destination) : ops.move(nodes[0], destination);
+      this.editor.emit("movemode", false);
+      this.editor.focusElement(nodes[0]);
+      return result;
+    }
+    cancel(announce) {
+      if (!this.active) {
+        return;
+      }
+      let focus = this.returnFocus;
+      this.cleanup();
+      this.editor.emit("movemode", false);
+      if (announce) {
+        this.editor.announce(t2("MOVE_CANCELLED"));
+      }
+      if (focus && focus.isConnected) {
+        focus.focus();
+      }
+    }
+    cleanup() {
+      let root = getRoot();
+      this.slots.forEach((slot) => slot.remove());
+      this.slots = [];
+      if (this.bar) {
+        this.bar.remove();
+      }
+      this.bar = null;
+      if (root) {
+        root.classList.remove("lm-move-active");
+        root.querySelectorAll(".lm-move-source").forEach((node) => node.classList.remove("lm-move-source"));
+        root.removeEventListener("click", this.onClick, true);
+      }
+      document.removeEventListener("keydown", this.onKey, true);
+      this.nodes = [];
+      if (this.editor.layoutmanager && this.editor.layoutmanager.dragdrop && this.editor.dragEnabled()) {
+        this.editor.layoutmanager.dragdrop.attach();
+      }
+    }
+  };
+  var move_mode_default = MoveMode;
+
+  // platforms/common/application/lm/move-dialog.js
+  var t3 = (key, value) => translate_default("GENESIS_PLATFORM_JS_LM_" + key, value);
+  var modal6 = ui_default.modal;
+  var escapeHTML3 = (value) => {
+    let node = document.createElement("div");
+    node.textContent = value == null ? "" : String(value);
+    return node.innerHTML;
+  };
+  var describePlaces = (editor2, nodes, destinations2) => {
+    let ops = editor2.operations, root = getRoot();
+    return destinations2.map((destination) => {
+      let plan2 = ops.plan(nodes[0], destination), parent = plan2.parent, target = destination.target, region = parent ? topLevelOf(parent, root) : null, section = parent ? closestOfType(parent, ["section", "offcanvas"], root) : null, row = parent ? closestOfType(parent, "grid", root) : null, siblings = childrenOf(plan2.parent || root).filter((child) => !isHidden(child)), label;
+      if (destination.position !== "inside" && typeOf(target) === "grid") {
+        row = null;
+      }
+      if (destination.position === "inside" && typeOf(target) === "grid") {
+        row = target;
+      }
+      if (destination.position === "inside") {
+        label = t3("POSITION_INSIDE", ops.title(target));
+      } else if (destination.position === "before" && siblings[0] === target) {
+        label = t3("POSITION_START", ops.title(target));
+      } else if (destination.position === "after" && siblings[siblings.length - 1] === target) {
+        label = t3("POSITION_END", ops.title(target));
+      } else {
+        label = t3(destination.position === "before" ? "DEST_BEFORE" : "DEST_AFTER", ops.title(target));
+      }
+      return {
+        destination,
+        region,
+        regionLabel: region ? ops.title(region) : t3("PAGE"),
+        section: section && section !== region ? section : null,
+        sectionLabel: section && section !== region ? ops.title(section) : region ? t3("WHOLE_REGION", ops.title(region)) : t3("PAGE"),
+        row,
+        rowLabel: row ? ops.title(row) : t3("BETWEEN_ROWS"),
+        label
+      };
+    });
+  };
+  var unique2 = (places, key, labelKey) => {
+    let seen = /* @__PURE__ */ new Map();
+    places.forEach((place) => {
+      let value = place[key];
+      if (!seen.has(value)) {
+        seen.set(value, place[labelKey]);
+      }
+    });
+    return Array.from(seen.entries());
+  };
+  var openMoveDialog = (editor2, nodes) => {
+    nodes = [].concat(nodes).filter(Boolean);
+    if (!nodes.length) {
+      return;
+    }
+    let ops = editor2.operations, destinations2 = editor2.moveMode.destinationsFor(nodes), name = nodes.length > 1 ? t3("SELECTED_COUNT", String(nodes.length)) : ops.title(nodes[0]);
+    if (!destinations2.length) {
+      editor2.announce(t3("NO_DESTINATIONS", name));
+      return;
+    }
+    let places = describePlaces(editor2, nodes, destinations2), idFor = /* @__PURE__ */ (() => {
+      let ids = /* @__PURE__ */ new Map(), next = 0;
+      return (value) => {
+        if (!ids.has(value)) {
+          ids.set(value, "k" + next++);
+        }
+        return ids.get(value);
+      };
+    })();
+    let field = (key, label) => '<div class="lm-move-dialog-field"><label for="lm-move-' + key + '">' + escapeHTML3(label) + '</label><select id="lm-move-' + key + '" data-lm-move-field="' + key + '"></select></div>';
+    modal6.open({
+      content: '<form class="lm-move-dialog" novalidate><h3>' + escapeHTML3(t3("MOVE_TO_TITLE", name)) + '</h3><p class="lm-move-dialog-help">' + escapeHTML3(t3("MOVE_TO_HELP")) + "</p>" + field("region", t3("DEST_CONTAINER")) + field("section", t3("DEST_SECTION")) + field("row", t3("DEST_ROW")) + field("position", t3("DEST_POSITION")) + '<p class="lm-move-dialog-summary" aria-live="polite"></p><div class="lm-move-dialog-actions"><button type="button" class="button" data-lm-move-dialog-cancel>' + escapeHTML3(t3("CANCEL")) + '</button><button type="submit" class="button button-primary" data-lm-move-dialog-submit><i class="fa fa-fw fa-arrows-alt" aria-hidden="true"></i> ' + escapeHTML3(t3("MOVE")) + "</button></div></form>",
+      className: "genesis-dialog-theme-default lm-move-dialog-modal",
+      afterOpen: function(content) {
+        let container = content[0] || content, form = container.querySelector("form"), selects = {};
+        ["region", "section", "row", "position"].forEach((key) => {
+          selects[key] = form.querySelector('[data-lm-move-field="' + key + '"]');
+        });
+        let fill = (select, options2) => {
+          let previous = select.value;
+          select.innerHTML = options2.map((option) => '<option value="' + escapeHTML3(option[0]) + '">' + escapeHTML3(option[1]) + "</option>").join("");
+          if (options2.some((option) => option[0] === previous)) {
+            select.value = previous;
+          }
+          select.closest(".lm-move-dialog-field").hidden = options2.length < 2 && select !== selects.position;
+        };
+        let keyed = places.map((place, index) => Object.assign({}, place, {
+          index: String(index),
+          regionKey: idFor(place.region),
+          sectionKey: idFor(place.section),
+          rowKey: idFor(place.row)
+        }));
+        let update2 = (from) => {
+          if (from === "init") {
+            fill(selects.region, unique2(keyed, "regionKey", "regionLabel"));
+          }
+          let inRegion = keyed.filter((place2) => place2.regionKey === selects.region.value);
+          if (from === "init" || from === "region") {
+            fill(selects.section, unique2(inRegion, "sectionKey", "sectionLabel"));
+          }
+          let inSection = inRegion.filter((place2) => place2.sectionKey === selects.section.value);
+          if (from !== "row" && from !== "position") {
+            fill(selects.row, unique2(inSection, "rowKey", "rowLabel"));
+          }
+          let inRow = inSection.filter((place2) => place2.rowKey === selects.row.value);
+          if (from !== "position") {
+            fill(selects.position, inRow.map((place2) => [place2.index, place2.label]));
+          }
+          let place = keyed[parseInt(selects.position.value, 10)];
+          form.querySelector(".lm-move-dialog-summary").textContent = place ? ops.describeDestination(nodes[0], place.destination) : "";
+        };
+        ["region", "section", "row", "position"].forEach((key) => {
+          selects[key].addEventListener("change", () => update2(key));
+        });
+        update2("init");
+        form.querySelector("[data-lm-move-dialog-cancel]").addEventListener("click", () => modal6.close());
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          let place = keyed[parseInt(selects.position.value, 10)];
+          if (!place) {
+            return;
+          }
+          modal6.close();
+          if (nodes.length > 1) {
+            ops.moveMany(nodes, place.destination);
+          } else {
+            ops.move(nodes[0], place.destination);
+          }
+          setTimeout(() => editor2.focusElement(nodes[0]), 0);
+        });
+        selects.region.focus();
+      }
+    });
+  };
+
+  // platforms/common/application/lm/layout-settings.js
+  var t4 = (key, value) => translate_default("GENESIS_PLATFORM_JS_LM_" + key, value);
+  var modal7 = ui_default.modal;
+  var escapeHTML4 = (value) => {
+    let node = document.createElement("div");
+    node.textContent = value == null ? "" : String(value);
+    return node.innerHTML;
+  };
+  var range = (from, to) => Array.from({ length: to - from + 1 }, (value, index) => String(from + index));
+  var options = (list2, selected) => list2.map((option) => {
+    let value = Array.isArray(option) ? option[0] : option, label = Array.isArray(option) ? option[1] : option;
+    return '<option value="' + escapeHTML4(value) + '"' + (String(selected) === String(value) ? " selected" : "") + ">" + escapeHTML4(label) + "</option>";
+  }).join("");
+  var clean = (object) => {
+    Object.keys(object || {}).forEach((key) => {
+      if (object[key] === "" || object[key] == null) {
+        delete object[key];
+      }
+    });
+    return object && Object.keys(object).length ? object : null;
+  };
+  var breakpointLabel = (breakpoint) => t4("BREAKPOINT_" + breakpoint.toUpperCase());
+  var widthOf = (attributes, breakpoint) => {
+    let sizing = attributes.sizing && attributes.sizing[breakpoint];
+    if (sizing === "auto" || sizing === "fill") {
+      return sizing;
+    }
+    let span = attributes.columns && attributes.columns[breakpoint];
+    return span ? String(span) : "";
+  };
+  var applyColumnValues = (attributes, values) => {
+    let columns = Object.assign({}, attributes.columns || {}), sizing = {}, offset = {}, order = {};
+    BREAKPOINTS.forEach((breakpoint) => {
+      let width = values["width-" + breakpoint] || "";
+      if (width === "auto" || width === "fill") {
+        sizing[breakpoint] = width;
+        if (breakpoint !== "xs") {
+          delete columns[breakpoint];
+        }
+      } else if (width) {
+        columns[breakpoint] = Math.max(1, Math.min(12, parseInt(width, 10)));
+      } else if (breakpoint !== "xs") {
+        delete columns[breakpoint];
+      }
+      if (values["offset-" + breakpoint] !== void 0 && values["offset-" + breakpoint] !== "") {
+        offset[breakpoint] = parseInt(values["offset-" + breakpoint], 10);
+      }
+      if (values["order-" + breakpoint]) {
+        let value = values["order-" + breakpoint];
+        order[breakpoint] = value === "first" || value === "last" ? value : parseInt(value, 10);
+      }
+    });
+    if (!columns.xs) {
+      columns.xs = 12;
+    }
+    attributes.columns = columns;
+    ["sizing", "offset", "order"].forEach((key) => {
+      let value = clean({ sizing, offset, order }[key]);
+      if (value) {
+        attributes[key] = value;
+      } else {
+        delete attributes[key];
+      }
+    });
+    if (values.align) {
+      attributes.align = values.align;
+    } else {
+      delete attributes.align;
+    }
+    return attributes;
+  };
+  var openColumnSettings = (editor2, block) => {
+    let ops = editor2.operations, mapped = ops.mapped(block);
+    if (!mapped || typeOf(block) !== "block") {
+      return;
+    }
+    let attributes = JSON.parse(JSON.stringify(mapped.getAttributes() || {})), widths = [["", t4("INHERIT")]].concat(range(1, 12).map((span) => [span, t4("SPAN_X", span)]), [["auto", t4("WIDTH_AUTO")], ["fill", t4("WIDTH_FILL")]]), offsets = [["", t4("INHERIT")]].concat(range(0, 11).map((value) => [value, value === "0" ? t4("NONE") : value])), orders = [["", t4("INHERIT")], ["first", t4("ORDER_FIRST")], ["last", t4("ORDER_LAST")]].concat(range(0, 5)), aligns = [["", t4("DEFAULT")], ["start", t4("ALIGN_TOP")], ["center", t4("ALIGN_MIDDLE")], ["end", t4("ALIGN_BOTTOM")], ["stretch", t4("ALIGN_STRETCH")], ["baseline", t4("ALIGN_BASELINE")]];
+    let rows = BREAKPOINTS.map((breakpoint) => {
+      let label = breakpointLabel(breakpoint), widthList = breakpoint === "xs" ? widths.slice(1) : widths;
+      return '<tr><th scope="row">' + escapeHTML4(label) + '</th><td><select name="width-' + breakpoint + '" aria-label="' + escapeHTML4(t4("WIDTH") + " \u2014 " + label) + '">' + options(widthList, widthOf(attributes, breakpoint) || (breakpoint === "xs" ? "12" : "")) + '</select></td><td><select name="offset-' + breakpoint + '" aria-label="' + escapeHTML4(t4("OFFSET") + " \u2014 " + label) + '">' + options(offsets, attributes.offset && attributes.offset[breakpoint] !== void 0 ? attributes.offset[breakpoint] : "") + '</select></td><td><select name="order-' + breakpoint + '" aria-label="' + escapeHTML4(t4("ORDER") + " \u2014 " + label) + '">' + options(orders, attributes.order && attributes.order[breakpoint] !== void 0 ? attributes.order[breakpoint] : "") + "</select></td></tr>";
+    }).join("");
+    modal7.open({
+      content: '<form class="lm-layout-settings" novalidate><h3>' + escapeHTML4(t4("COLUMN_SETTINGS_TITLE", ops.title(block))) + '</h3><p class="lm-layout-settings-help">' + escapeHTML4(t4("COLUMN_SETTINGS_HELP")) + '</p><table class="lm-layout-settings-table"><thead><tr><th scope="col">' + escapeHTML4(t4("BREAKPOINT")) + '</th><th scope="col">' + escapeHTML4(t4("WIDTH")) + '</th><th scope="col">' + escapeHTML4(t4("OFFSET")) + '</th><th scope="col">' + escapeHTML4(t4("ORDER")) + "</th></tr></thead><tbody>" + rows + '</tbody></table><div class="lm-layout-settings-field"><label for="lm-column-align">' + escapeHTML4(t4("VERTICAL_ALIGNMENT")) + '</label><select id="lm-column-align" name="align">' + options(aligns, attributes.align || "") + '</select></div><p class="lm-layout-settings-note">' + escapeHTML4(t4("ORDER_NOTE")) + '</p><div class="lm-layout-settings-actions"><button type="button" class="button" data-lm-settings-cancel>' + escapeHTML4(t4("CANCEL")) + '</button><button type="submit" class="button button-primary">' + escapeHTML4(t4("APPLY")) + "</button></div></form>",
+      className: "genesis-dialog-theme-default lm-layout-settings-modal",
+      afterOpen: function(content) {
+        let form = (content[0] || content).querySelector("form");
+        form.querySelector("[data-lm-settings-cancel]").addEventListener("click", () => modal7.close());
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          let values = {};
+          Array.from(form.elements).forEach((element) => {
+            if (element.name) {
+              values[element.name] = element.value;
+            }
+          });
+          modal7.close();
+          ops.update(block, t4("COLUMN_SETTINGS_APPLIED", ops.title(block)), function(target) {
+            let next = applyColumnValues(JSON.parse(JSON.stringify(target.getAttributes() || {})), values);
+            target.setAttributes(next);
+            target.applyColumnClasses();
+          });
+          setTimeout(() => editor2.focusElement(subjectOf(block)), 0);
+        });
+        form.querySelector("select").focus();
+      }
+    });
+  };
+  var applyRowValues = (attributes, values, gridId) => {
+    let id = (values.id || "").trim().replace(/^#/, ""), classes = (values.class || "").trim().replace(/\s+/g, " ");
+    if (id && id !== gridId) {
+      attributes.id = id;
+    } else {
+      delete attributes.id;
+    }
+    if (classes) {
+      attributes.class = classes;
+    } else {
+      delete attributes.class;
+    }
+    let gutter = clean({ x: values["gutter-x"], y: values["gutter-y"] });
+    if (gutter) {
+      Object.keys(gutter).forEach((key) => {
+        gutter[key] = parseInt(gutter[key], 10);
+      });
+      attributes.gutter = gutter;
+    } else {
+      delete attributes.gutter;
+    }
+    ["justify", "align"].forEach((key) => {
+      if (values[key]) {
+        attributes[key] = values[key];
+      } else {
+        delete attributes[key];
+      }
+    });
+    return attributes;
+  };
+  var openRowSettings = (editor2, grid) => {
+    let ops = editor2.operations, mapped = ops.mapped(grid);
+    if (!mapped || typeOf(grid) !== "grid") {
+      return;
+    }
+    let attributes = mapped.getAttributes() || {}, gridId = idOf(grid), gutters = [["", t4("DEFAULT")]].concat(range(0, 5)), justify = [["", t4("DEFAULT")], ["start", t4("JUSTIFY_START")], ["center", t4("JUSTIFY_CENTER")], ["end", t4("JUSTIFY_END")], ["between", t4("JUSTIFY_BETWEEN")], ["around", t4("JUSTIFY_AROUND")], ["evenly", t4("JUSTIFY_EVENLY")]], aligns = [["", t4("DEFAULT")], ["start", t4("ALIGN_TOP")], ["center", t4("ALIGN_MIDDLE")], ["end", t4("ALIGN_BOTTOM")], ["stretch", t4("ALIGN_STRETCH")], ["baseline", t4("ALIGN_BASELINE")]], cssClass = Array.isArray(attributes.class) ? attributes.class.join(" ") : attributes.class || "", cssId = attributes.id && attributes.id !== gridId ? attributes.id : "", gutter = attributes.gutter || {}, field = (name, label, control) => '<div class="lm-layout-settings-field"><label for="lm-row-' + name + '">' + escapeHTML4(label) + "</label>" + control + "</div>";
+    modal7.open({
+      content: '<form class="lm-layout-settings" novalidate><h3>' + escapeHTML4(t4("ROW_SETTINGS_TITLE", ops.title(grid))) + "</h3>" + field("id", t4("CSS_ID"), '<input type="text" id="lm-row-id" name="id" value="' + escapeHTML4(cssId) + '" autocomplete="off" spellcheck="false">') + field("class", t4("CSS_CLASSES"), '<input type="text" id="lm-row-class" name="class" value="' + escapeHTML4(cssClass) + '" autocomplete="off" spellcheck="false">') + '<fieldset class="lm-layout-settings-group"><legend>' + escapeHTML4(t4("GUTTERS")) + "</legend>" + field("gutter-x", t4("GUTTER_HORIZONTAL"), '<select id="lm-row-gutter-x" name="gutter-x">' + options(gutters, gutter.x !== void 0 ? gutter.x : "") + "</select>") + field("gutter-y", t4("GUTTER_VERTICAL"), '<select id="lm-row-gutter-y" name="gutter-y">' + options(gutters, gutter.y !== void 0 ? gutter.y : "") + "</select>") + '</fieldset><fieldset class="lm-layout-settings-group"><legend>' + escapeHTML4(t4("ALIGNMENT")) + "</legend>" + field("justify", t4("HORIZONTAL_ALIGNMENT"), '<select id="lm-row-justify" name="justify">' + options(justify, attributes.justify || "") + "</select>") + field("align", t4("VERTICAL_ALIGNMENT"), '<select id="lm-row-align" name="align">' + options(aligns, attributes.align || "") + "</select>") + '</fieldset><div class="lm-layout-settings-actions"><button type="button" class="button lm-layout-settings-secondary" data-lm-row-columns><i class="fa fa-fw fa-columns" aria-hidden="true"></i> ' + escapeHTML4(t4("ROW_CHANGE_LAYOUT")) + '</button><button type="button" class="button" data-lm-settings-cancel>' + escapeHTML4(t4("CANCEL")) + '</button><button type="submit" class="button button-primary">' + escapeHTML4(t4("APPLY")) + "</button></div></form>",
+      className: "genesis-dialog-theme-default lm-layout-settings-modal",
+      afterOpen: function(content) {
+        let form = (content[0] || content).querySelector("form");
+        form.querySelector("[data-lm-settings-cancel]").addEventListener("click", () => modal7.close());
+        form.querySelector("[data-lm-row-columns]").addEventListener("click", () => {
+          modal7.close();
+          setTimeout(() => editor2.changeRowLayout(grid), 0);
+        });
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          let values = {};
+          Array.from(form.elements).forEach((element) => {
+            if (element.name) {
+              values[element.name] = element.value;
+            }
+          });
+          modal7.close();
+          ops.update(grid, t4("ROW_SETTINGS_APPLIED", ops.title(grid)), function(target) {
+            target.setAttributes(applyRowValues(JSON.parse(JSON.stringify(target.getAttributes() || {})), values, gridId));
+          });
+          setTimeout(() => editor2.focusElement(grid), 0);
+        });
+        form.querySelector("input").focus();
+      }
+    });
+  };
+
+  // platforms/common/application/lm/reorder-tree.js
+  var t5 = (key, value) => translate_default("GENESIS_PLATFORM_JS_LM_" + key, value);
+  var escapeHTML5 = (value) => {
+    let node = document.createElement("div");
+    node.textContent = value == null ? "" : String(value);
+    return node.innerHTML;
+  };
+  var ICONS = {
+    container: "fa-box",
+    section: "fa-th-large",
+    offcanvas: "fa-bars",
+    row: "fa-columns",
+    column: "fa-square",
+    div: "fa-vector-square",
+    particle: "fa-cube",
+    position: "fa-th",
+    system: "fa-cog"
+  };
+  var ReorderTree = class {
+    constructor(editor2, panel) {
+      this.editor = editor2;
+      this.panel = panel;
+      this.expanded = /* @__PURE__ */ new Set();
+      this.collapsed = /* @__PURE__ */ new Set();
+      this.selected = /* @__PURE__ */ new Set();
+      this.focusedId = null;
+      this.query = "";
+      this.build();
+    }
+    get ops() {
+      return this.editor.operations;
+    }
+    build() {
+      let panel = this.panel;
+      panel.classList.add("lm-reorder-panel");
+      panel.innerHTML = '<div class="lm-reorder-header"><h3 id="lm-reorder-title">' + escapeHTML5(t5("REORDER_TITLE")) + '</h3><button type="button" class="lm-reorder-close" data-lm-reorder-close aria-label="' + escapeHTML5(t5("REORDER_CLOSE")) + '"><i class="fa fa-times" aria-hidden="true"></i></button></div><p class="lm-reorder-help" id="lm-reorder-help">' + escapeHTML5(t5("REORDER_HELP")) + '</p><div class="lm-reorder-tools"><label class="lm-reorder-search"><i class="fa fa-search" aria-hidden="true"></i><span class="lm-visually-hidden">' + escapeHTML5(t5("REORDER_SEARCH")) + '</span><input type="search" data-lm-reorder-search placeholder="' + escapeHTML5(t5("REORDER_SEARCH")) + '" aria-controls="lm-reorder-tree"></label><button type="button" class="button" data-lm-reorder-expand>' + escapeHTML5(t5("EXPAND_ALL")) + '</button><button type="button" class="button" data-lm-reorder-collapse>' + escapeHTML5(t5("COLLAPSE_ALL")) + '</button></div><div class="lm-reorder-selection" data-lm-reorder-selection hidden></div><ul class="lm-reorder-tree" id="lm-reorder-tree" role="tree" aria-labelledby="lm-reorder-title" aria-describedby="lm-reorder-help" aria-multiselectable="true"></ul><p class="lm-reorder-empty" hidden>' + escapeHTML5(t5("REORDER_NO_MATCH")) + "</p>";
+      this.tree = panel.querySelector('[role="tree"]');
+      this.search = panel.querySelector("[data-lm-reorder-search]");
+      this.selectionBar = panel.querySelector("[data-lm-reorder-selection]");
+      this.search.addEventListener("input", () => {
+        this.query = this.search.value.trim().toLowerCase();
+        this.render();
+      });
+      panel.querySelector("[data-lm-reorder-expand]").addEventListener("click", () => {
+        this.collapsed.clear();
+        this.allIds().forEach((id) => this.expanded.add(id));
+        this.render();
+      });
+      panel.querySelector("[data-lm-reorder-collapse]").addEventListener("click", () => {
+        this.expanded.clear();
+        this.allIds().forEach((id) => this.collapsed.add(id));
+        this.render();
+      });
+      panel.querySelector("[data-lm-reorder-close]").addEventListener("click", () => this.editor.setReorderMode(false));
+      this.tree.addEventListener("keydown", (event) => this.onKey(event));
+      this.tree.addEventListener("click", (event) => this.onClick(event));
+      this.tree.addEventListener("focusin", (event) => {
+        let item = event.target.closest('[role="treeitem"]');
+        if (item) {
+          this.setFocused(item, false);
+        }
+      });
+      this.tree.addEventListener("mouseover", (event) => this.highlight(event.target.closest('[role="treeitem"]')));
+      this.tree.addEventListener("mouseleave", () => this.highlight(null));
+    }
+    // ---------------------------------------------------------------- model
+    /** The outline: page regions, sections, rows, columns (when they hold more than one item) and content. */
+    model(container) {
+      return childrenOf(container).filter((child) => !isHidden(child)).reduce((list2, element) => {
+        let type = typeOf(element);
+        if (type === "block") {
+          let content = childrenOf(element);
+          if (content.length === 1 && typeOf(content[0]) !== "grid") {
+            let item = this.item(content[0]);
+            item.column = element;
+            return list2.concat(item);
+          }
+        }
+        if (type === "section" || type === "offcanvas") {
+          let holder = rowHolderOf(element);
+          if (holder !== element) {
+            let item = this.item(element);
+            item.children = this.model(holder);
+            return list2.concat(item);
+          }
+        }
+        return list2.concat(this.item(element));
+      }, []);
+    }
+    item(element) {
+      let ops = this.ops, type = typeOf(element), kind = kindOf(element), children = ["grid", "block", "section", "offcanvas", "container", "div"].includes(type) ? this.model(element) : [];
+      return { element, id: idOf(element), kind, title: ops.title(element), children };
+    }
+    allIds() {
+      return Array.from(getRoot().querySelectorAll("[data-lm-id]")).map((element) => idOf(element));
+    }
+    isExpanded(item, depth) {
+      if (this.query) {
+        return true;
+      }
+      if (this.expanded.has(item.id)) {
+        return true;
+      }
+      if (this.collapsed.has(item.id)) {
+        return false;
+      }
+      return depth < 1 || ["section", "offcanvas", "container"].includes(item.kind);
+    }
+    matches(item) {
+      if (!this.query) {
+        return true;
+      }
+      let text = (item.title + " " + t5("KIND_" + item.kind.toUpperCase())).toLowerCase();
+      return text.indexOf(this.query) !== -1 || item.children.some((child) => this.matches(child));
+    }
+    // ---------------------------------------------------------------- rendering
+    render() {
+      let root = getRoot();
+      if (!root || this.panel.hidden) {
+        return;
+      }
+      let previous = this.focusedId, items = this.model(root);
+      this.selected.forEach((id) => {
+        if (!root.querySelector('[data-lm-id="' + CSS.escape(id) + '"]')) {
+          this.selected.delete(id);
+        }
+      });
+      this.tree.innerHTML = this.renderItems(items, 1);
+      let visible2 = this.visibleItems();
+      this.panel.querySelector(".lm-reorder-empty").hidden = visible2.length > 0;
+      let focus = previous && this.tree.querySelector('[data-lm-tree-id="' + CSS.escape(previous) + '"]') || visible2[0];
+      if (focus) {
+        this.setFocused(focus, false);
+      }
+      this.renderSelection();
+    }
+    renderItems(items, depth) {
+      return items.filter((item) => this.matches(item)).map((item, index, list2) => {
+        let element = item.element, ops = this.ops, expandable = item.children.length > 0, expanded = expandable && this.isExpanded(item, depth - 1), locked = ops.isLocked(element), flags10 = [];
+        if (element.classList.contains("g-inheriting")) {
+          flags10.push(["inherited", "fa-lock", t5("FLAG_INHERITED")]);
+        } else if (locked) {
+          flags10.push(["locked", "fa-lock", t5("FLAG_LOCKED")]);
+        }
+        if (typeOf(element) === "system") {
+          flags10.push(["system", "fa-cog", t5("FLAG_SYSTEM")]);
+        }
+        if (isContent(element) && !ops.isEnabled(element)) {
+          flags10.push(["disabled", "fa-eye-slash", t5("FLAG_DISABLED")]);
+        }
+        let span = "";
+        let column = item.column || (typeOf(element) === "block" ? element : null);
+        if (column) {
+          let mapped = ops.mapped(column);
+          if (mapped && mapped.getColumnSpan) {
+            span = mapped.getColumnSpan("xs") + "/12";
+          }
+        }
+        let label = item.title + ", " + t5("KIND_" + item.kind.toUpperCase()) + (span ? ", " + span : "") + (flags10.length ? ", " + flags10.map((flag) => flag[2]).join(", ") : "");
+        let title = escapeHTML5(item.title);
+        if (this.query) {
+          let lower = item.title.toLowerCase(), at = lower.indexOf(this.query);
+          if (at !== -1) {
+            title = escapeHTML5(item.title.slice(0, at)) + "<mark>" + escapeHTML5(item.title.slice(at, at + this.query.length)) + "</mark>" + escapeHTML5(item.title.slice(at + this.query.length));
+          }
+        }
+        return '<li role="treeitem" tabindex="-1" data-lm-tree-id="' + escapeHTML5(item.id) + '" data-lm-tree-kind="' + escapeHTML5(item.kind) + '" aria-level="' + depth + '" aria-setsize="' + list2.length + '" aria-posinset="' + (index + 1) + '" aria-selected="' + (this.selected.has(item.id) ? "true" : "false") + '"' + (expandable ? ' aria-expanded="' + (expanded ? "true" : "false") + '"' : "") + ' aria-label="' + escapeHTML5(label) + '"' + (locked ? " data-lm-tree-locked" : "") + '><div class="lm-tree-row" style="--lm-tree-depth: ' + (depth - 1) + '">' + (expandable ? '<span class="lm-tree-toggle" data-lm-tree-toggle aria-hidden="true"><i class="fa fa-fw ' + (expanded ? "fa-caret-down" : "fa-caret-right") + '"></i></span>' : '<span class="lm-tree-toggle lm-tree-toggle-empty" aria-hidden="true"></span>') + '<i class="fa fa-fw ' + (ICONS[item.kind] || "fa-cube") + ' lm-tree-icon" aria-hidden="true"></i><span class="lm-tree-title">' + title + '</span><span class="lm-tree-kind" aria-hidden="true">' + escapeHTML5(t5("KIND_" + item.kind.toUpperCase())) + (span ? " \xB7 " + span : "") + "</span>" + flags10.map((flag) => '<span class="lm-tree-flag lm-tree-flag-' + flag[0] + '" aria-hidden="true" title="' + escapeHTML5(flag[2]) + '"><i class="fa fa-fw ' + flag[1] + '"></i><span>' + escapeHTML5(flag[2]) + "</span></span>").join("") + (locked ? "" : this.renderActions(item)) + "</div>" + (expandable && expanded ? '<ul role="group">' + this.renderItems(item.children, depth + 1) + "</ul>" : "") + "</li>";
+      }).join("");
+    }
+    /** Earlier / later (up/down or left/right, as the item moves), move to, more actions. */
+    renderActions(item) {
+      let steps = this.ops.steps(item.element), horizontal = typeOf(unitOf(item.element)) === "block", earlier = horizontal ? "left" : "up", later = horizontal ? "right" : "down", button = (action, icon, label, disabled) => '<button type="button" tabindex="-1" class="lm-tree-action" data-lm-tree-action="' + action + '" aria-label="' + escapeHTML5(label + ": " + item.title) + '" title="' + escapeHTML5(label) + '"' + (disabled ? ' aria-disabled="true"' : "") + '><i class="fa fa-fw ' + icon + '" aria-hidden="true"></i></button>';
+      return '<span class="lm-tree-actions">' + button(earlier, horizontal ? "fa-arrow-left" : "fa-arrow-up", t5(horizontal ? "MOVE_LEFT" : "MOVE_UP"), !steps[earlier]) + button(later, horizontal ? "fa-arrow-right" : "fa-arrow-down", t5(horizontal ? "MOVE_RIGHT" : "MOVE_DOWN"), !steps[later]) + button("moveto", "fa-share-square", t5("MOVE_TO"), !this.ops.canMove(item.element)) + button("menu", "fa-ellipsis-h", t5("MORE_ACTIONS"), false).replace("<button ", '<button aria-haspopup="menu" aria-expanded="false" ') + "</span>";
+    }
+    renderSelection() {
+      let count = this.selected.size, bar = this.selectionBar;
+      bar.hidden = count < 2;
+      if (count < 2) {
+        bar.innerHTML = "";
+        return;
+      }
+      let nodes = this.selectedNodes(), safe = this.isSafeSelection(nodes);
+      bar.innerHTML = "<span>" + escapeHTML5(t5("SELECTED_COUNT", String(count))) + '</span><button type="button" class="button" data-lm-selection="move"' + (safe ? "" : " disabled") + '><i class="fa fa-fw fa-share-square" aria-hidden="true"></i> ' + escapeHTML5(t5("MOVE_TO")) + '</button><button type="button" class="button" data-lm-selection="place"' + (safe ? "" : " disabled") + '><i class="fa fa-fw fa-arrows-alt" aria-hidden="true"></i> ' + escapeHTML5(t5("MOVE")) + '</button><button type="button" class="button danger" data-lm-selection="remove"' + (nodes.every((node) => this.ops.canRemove(node)) ? "" : " disabled") + '><i class="fa fa-fw fa-trash" aria-hidden="true"></i> ' + escapeHTML5(t5("REMOVE")) + '</button><button type="button" class="button" data-lm-selection="clear">' + escapeHTML5(t5("CLEAR_SELECTION")) + "</button>" + (safe ? "" : '<span class="lm-reorder-selection-note">' + escapeHTML5(t5("SELECTION_MIXED")) + "</span>");
+      bar.querySelectorAll("[data-lm-selection]").forEach((button) => button.addEventListener("click", () => this.selectionAction(button.getAttribute("data-lm-selection"))));
+    }
+    /** Several items move together only when they are of one kind and none holds another. */
+    isSafeSelection(nodes) {
+      if (nodes.length < 2) {
+        return false;
+      }
+      let kind = kindOf(nodes[0]), unitType = typeOf(unitOf(nodes[0]));
+      return nodes.every((node) => isMovable(node) && kindOf(node) === kind && typeOf(unitOf(node)) === unitType && !nodes.some((other) => contains(other, node)));
+    }
+    selectedNodes() {
+      let root = getRoot();
+      return Array.from(this.selected).map((id) => root.querySelector('[data-lm-id="' + CSS.escape(id) + '"]')).filter(Boolean);
+    }
+    selectionAction(action) {
+      let nodes = this.selectedNodes();
+      if (action === "clear") {
+        this.selected.clear();
+        this.render();
+        return;
+      }
+      if (action === "remove") {
+        this.ops.removeMany(nodes);
+        this.selected.clear();
+        return;
+      }
+      if (action === "move") {
+        this.editor.openMoveDialog(nodes);
+        return;
+      }
+      if (action === "place") {
+        this.editor.moveMode.start(nodes);
+      }
+    }
+    // ---------------------------------------------------------------- interaction
+    visibleItems() {
+      return Array.from(this.tree.querySelectorAll('[role="treeitem"]')).filter((item) => !item.closest('[role="group"][hidden]'));
+    }
+    elementOf(item) {
+      let id = item && item.getAttribute("data-lm-tree-id");
+      return id ? getRoot().querySelector('[data-lm-id="' + CSS.escape(id) + '"]') : null;
+    }
+    setFocused(item, focus) {
+      this.tree.querySelectorAll('[role="treeitem"][tabindex="0"]').forEach((other) => {
+        if (other !== item) {
+          other.setAttribute("tabindex", "-1");
+        }
+      });
+      this.tree.querySelectorAll('.lm-tree-action[tabindex="0"]').forEach((button) => button.setAttribute("tabindex", "-1"));
+      item.setAttribute("tabindex", "0");
+      item.querySelector(":scope > .lm-tree-row").querySelectorAll(".lm-tree-action").forEach((button) => button.setAttribute("tabindex", "0"));
+      this.focusedId = item.getAttribute("data-lm-tree-id");
+      this.tree.querySelectorAll(".lm-tree-current").forEach((other) => other.classList.remove("lm-tree-current"));
+      item.classList.add("lm-tree-current");
+      if (focus) {
+        item.focus();
+      }
+      let element = this.elementOf(item);
+      if (element) {
+        this.editor.select(element, { fromTree: true });
+      }
+    }
+    focusId(id) {
+      if (this.panel.hidden) {
+        return false;
+      }
+      let item = this.tree.querySelector('[data-lm-tree-id="' + CSS.escape(id) + '"]');
+      if (!item) {
+        let element = getRoot().querySelector('[data-lm-id="' + CSS.escape(id) + '"]'), parent = element && parentOf(element);
+        while (parent) {
+          this.expanded.add(idOf(parent));
+          this.collapsed.delete(idOf(parent));
+          parent = parentOf(parent);
+        }
+        this.render();
+        item = this.tree.querySelector('[data-lm-tree-id="' + CSS.escape(id) + '"]');
+      }
+      if (item) {
+        this.setFocused(item, true);
+      }
+      return !!item;
+    }
+    highlight(item) {
+      let root = getRoot();
+      root.querySelectorAll(".lm-tree-highlight").forEach((element2) => element2.classList.remove("lm-tree-highlight"));
+      let element = this.elementOf(item);
+      if (element) {
+        unitOf(element).classList.add("lm-tree-highlight");
+      }
+    }
+    toggle(item, expand) {
+      let id = item.getAttribute("data-lm-tree-id"), open = item.getAttribute("aria-expanded") === "true";
+      if (!item.hasAttribute("aria-expanded")) {
+        return false;
+      }
+      expand = typeof expand === "boolean" ? expand : !open;
+      if (expand === open) {
+        return false;
+      }
+      if (expand) {
+        this.expanded.add(id);
+        this.collapsed.delete(id);
+      } else {
+        this.collapsed.add(id);
+        this.expanded.delete(id);
+      }
+      this.focusedId = id;
+      this.render();
+      let fresh = this.tree.querySelector('[data-lm-tree-id="' + CSS.escape(id) + '"]');
+      if (fresh) {
+        fresh.focus();
+      }
+      return true;
+    }
+    toggleSelection(item) {
+      let id = item.getAttribute("data-lm-tree-id");
+      if (item.hasAttribute("data-lm-tree-locked")) {
+        return;
+      }
+      if (this.selected.has(id)) {
+        this.selected.delete(id);
+      } else {
+        this.selected.add(id);
+      }
+      item.setAttribute("aria-selected", this.selected.has(id) ? "true" : "false");
+      this.renderSelection();
+      this.editor.announce(t5(this.selected.has(id) ? "SELECTED_X" : "UNSELECTED_X", item.querySelector(".lm-tree-title").textContent) + " " + t5("SELECTED_COUNT", String(this.selected.size)));
+    }
+    onClick(event) {
+      let item = event.target.closest('[role="treeitem"]');
+      if (!item) {
+        return;
+      }
+      let action = event.target.closest("[data-lm-tree-action]");
+      let element = this.elementOf(item);
+      if (action) {
+        event.preventDefault();
+        if (action.getAttribute("aria-disabled") === "true") {
+          return;
+        }
+        this.runAction(action.getAttribute("data-lm-tree-action"), element, action);
+        return;
+      }
+      if (event.target.closest("[data-lm-tree-toggle]")) {
+        this.toggle(item);
+        return;
+      }
+      if (event.ctrlKey || event.metaKey || event.shiftKey) {
+        this.toggleSelection(item);
+      }
+      this.setFocused(item, true);
+    }
+    runAction(action, element, button) {
+      if (!element) {
+        return;
+      }
+      this.focusedId = idOf(element);
+      if (action === "menu") {
+        this.editor.openActions(element, button);
+        return;
+      }
+      if (action === "moveto") {
+        this.editor.openMoveDialog([element]);
+        return;
+      }
+      this.ops.step(element, action);
+      this.focusId(idOf(element));
+    }
+    onKey(event) {
+      let item = event.target.closest('[role="treeitem"]');
+      if (!item) {
+        return;
+      }
+      if (event.target.closest(".lm-tree-action") && ["Enter", " "].includes(event.key)) {
+        return;
+      }
+      let visible2 = this.visibleItems(), index = visible2.indexOf(item), element = this.elementOf(item), focusAt = (next) => {
+        if (next) {
+          this.setFocused(next, true);
+        }
+      };
+      if (event.altKey && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+        let horizontal = typeOf(unitOf(element)) === "block", map = {
+          ArrowUp: horizontal ? "left" : "up",
+          ArrowDown: horizontal ? "right" : "down",
+          ArrowLeft: horizontal ? "left" : "up",
+          ArrowRight: horizontal ? "right" : "down",
+          Home: "first",
+          End: "last"
+        };
+        if (horizontal && event.shiftKey && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
+          map[event.key] = event.key === "ArrowUp" ? "up" : "down";
+        }
+        let id = idOf(element);
+        if (!this.ops.step(element, map[event.key])) {
+          this.editor.announce(t5("CANNOT_MOVE"));
+        }
+        this.focusId(id);
+        return;
+      }
+      switch (event.key) {
+        case "ArrowDown":
+          event.preventDefault();
+          focusAt(visible2[index + 1]);
+          break;
+        case "ArrowUp":
+          event.preventDefault();
+          focusAt(visible2[index - 1]);
+          break;
+        case "Home":
+          event.preventDefault();
+          focusAt(visible2[0]);
+          break;
+        case "End":
+          event.preventDefault();
+          focusAt(visible2[visible2.length - 1]);
+          break;
+        case "ArrowRight":
+          event.preventDefault();
+          if (item.getAttribute("aria-expanded") === "false") {
+            this.toggle(item, true);
+          } else if (item.getAttribute("aria-expanded") === "true") {
+            focusAt(item.querySelector('[role="group"] > [role="treeitem"]'));
+          }
+          break;
+        case "ArrowLeft":
+          event.preventDefault();
+          if (item.getAttribute("aria-expanded") === "true") {
+            this.toggle(item, false);
+          } else {
+            focusAt(item.parentElement.closest('[role="treeitem"]'));
+          }
+          break;
+        case "*":
+          event.preventDefault();
+          Array.from(item.parentElement.children).forEach((sibling) => {
+            if (sibling.hasAttribute("aria-expanded")) {
+              this.expanded.add(sibling.getAttribute("data-lm-tree-id"));
+            }
+          });
+          this.render();
+          break;
+        case " ":
+          event.preventDefault();
+          this.toggleSelection(item);
+          break;
+        case "Enter":
+        case "F10":
+        case "ContextMenu":
+          if (event.key === "F10" && !event.shiftKey) {
+            return;
+          }
+          event.preventDefault();
+          this.editor.openActions(element, item.querySelector('[data-lm-tree-action="menu"]') || item);
+          break;
+        case "Escape":
+          if (this.selected.size) {
+            event.preventDefault();
+            this.selected.clear();
+            this.render();
+          }
+          break;
+      }
+    }
+  };
+  var reorder_tree_default = ReorderTree;
+
+  // platforms/common/application/lm/action-menu.js
+  var escapeHTML6 = (value) => {
+    let node = document.createElement("div");
+    node.textContent = value == null ? "" : String(value);
+    return node.innerHTML;
+  };
+  var current = null;
+  var hostOf = (anchor) => anchor && anchor.closest("[data-genesis-container]") || document.querySelector("[data-genesis-container]") || document.body;
+  var closeMenu = (returnFocus = true) => {
+    if (!current) {
+      return;
+    }
+    let { menu, anchor, cleanup } = current;
+    current = null;
+    cleanup();
+    menu.remove();
+    if (anchor && anchor.isConnected) {
+      anchor.setAttribute("aria-expanded", "false");
+      if (returnFocus) {
+        anchor.focus();
+      }
+    }
+  };
+  var isMenuOpen = () => !!current;
+  var openMenu = (anchor, items, options2 = {}) => {
+    closeMenu(false);
+    items = items.filter((item) => item);
+    items = items.filter((item, index) => !item.separator || index > 0 && index < items.length - 1 && !items[index - 1].separator);
+    if (!items.length) {
+      return null;
+    }
+    let menu = document.createElement("div");
+    menu.className = "lm-action-menu";
+    menu.setAttribute("role", "menu");
+    menu.setAttribute("aria-label", options2.label || "");
+    menu.innerHTML = items.map((item, index) => {
+      if (item.separator) {
+        return '<div class="lm-action-menu-separator" role="separator"></div>';
+      }
+      return '<button type="button" role="menuitem" tabindex="-1" class="lm-action-menu-item' + (item.danger ? " danger" : "") + '" data-lm-menu-index="' + index + '"' + (item.shortcut ? ' aria-keyshortcuts="' + escapeHTML6(item.shortcut) + '"' : "") + '><i class="fa fa-fw ' + escapeHTML6(item.icon || "fa-circle") + '" aria-hidden="true"></i><span class="lm-action-menu-label">' + escapeHTML6(item.label) + "</span>" + (item.hint ? '<span class="lm-action-menu-hint" aria-hidden="true">' + escapeHTML6(item.hint) + "</span>" : "") + "</button>";
+    }).join("");
+    hostOf(anchor).appendChild(menu);
+    position(menu, anchor);
+    let buttons = Array.from(menu.querySelectorAll('[role="menuitem"]')), focusAt = (index) => {
+      if (!buttons.length) {
+        return;
+      }
+      index = (index + buttons.length) % buttons.length;
+      buttons[index].focus();
+    };
+    let onKey = (event) => {
+      let index = buttons.indexOf(document.activeElement);
+      switch (event.key) {
+        case "ArrowDown":
+          event.preventDefault();
+          focusAt(index + 1);
+          break;
+        case "ArrowUp":
+          event.preventDefault();
+          focusAt(index - 1);
+          break;
+        case "Home":
+          event.preventDefault();
+          focusAt(0);
+          break;
+        case "End":
+          event.preventDefault();
+          focusAt(buttons.length - 1);
+          break;
+        case "Escape":
+          event.preventDefault();
+          event.stopPropagation();
+          closeMenu(true);
+          break;
+        case "Tab":
+          closeMenu(false);
+          break;
+        default:
+          if (event.key.length === 1 && /\S/.test(event.key)) {
+            let letter = event.key.toLowerCase(), order = buttons.slice(index + 1).concat(buttons.slice(0, index + 1)), match = order.find((button) => button.textContent.trim().toLowerCase().startsWith(letter));
+            if (match) {
+              match.focus();
+            }
+          }
+      }
+    };
+    let onClick = (event) => {
+      let button = event.target.closest("[data-lm-menu-index]");
+      if (!button) {
+        return;
+      }
+      event.preventDefault();
+      let item = items[parseInt(button.getAttribute("data-lm-menu-index"), 10)];
+      closeMenu(!item.keepFocus);
+      if (item && typeof item.run === "function") {
+        item.run();
+      }
+    };
+    let onOutside = (event) => {
+      if (menu.contains(event.target) || anchor.contains(event.target)) {
+        return;
+      }
+      closeMenu(false);
+    };
+    let onScroll = () => position(menu, anchor);
+    menu.addEventListener("keydown", onKey);
+    menu.addEventListener("click", onClick);
+    document.addEventListener("pointerdown", onOutside, true);
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("scroll", onScroll, true);
+    current = {
+      menu,
+      anchor,
+      cleanup: () => {
+        document.removeEventListener("pointerdown", onOutside, true);
+        window.removeEventListener("resize", onScroll);
+        window.removeEventListener("scroll", onScroll, true);
+      }
+    };
+    anchor.setAttribute("aria-expanded", "true");
+    focusAt(0);
+    return menu;
+  };
+  var position = (menu, anchor) => {
+    let rect = anchor.getBoundingClientRect(), width = menu.offsetWidth || 240, height = menu.offsetHeight || 0, viewportWidth = document.documentElement.clientWidth || window.innerWidth, viewportHeight = document.documentElement.clientHeight || window.innerHeight, left = Math.min(Math.max(8, rect.right - width), Math.max(8, viewportWidth - width - 8)), top = rect.bottom + 4;
+    if (height && top + height > viewportHeight - 8 && rect.top - height - 4 > 8) {
+      top = rect.top - height - 4;
+    }
+    menu.style.left = Math.round(left) + "px";
+    menu.style.top = Math.round(Math.max(8, top)) + "px";
+  };
+
+  // platforms/common/application/lm/editor.js
+  var t6 = (key, value) => translate_default("GENESIS_PLATFORM_JS_LM_" + key, value);
+  var DRAG_KEY = "genesis:lm:dragdrop";
+  var isMac = () => /Mac|iPhone|iPad/.test(navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || "");
+  var isTextField = (element) => !!element && (element.isContentEditable || element.tagName === "INPUT" && !["button", "submit", "checkbox", "radio", "reset"].includes(element.type) || element.tagName === "TEXTAREA" || element.tagName === "SELECT");
+  var storage3 = {
+    get(key, fallback) {
+      try {
+        let value = window.localStorage.getItem(key);
+        return value === null ? fallback : value;
+      } catch (error) {
+        return fallback;
+      }
+    },
+    set(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (error) {
+      }
+    }
+  };
+  var LayoutEditor = class extends event_emitter_default {
+    /**
+     * @param {{builder: object, history: object, layoutmanager: object,
+     *          changeRowLayout?: function(Element): void}} options
+     */
+    constructor(options2) {
+      super();
+      this.options = options2;
+      this.builder = options2.builder;
+      this.history = options2.history;
+      this.layoutmanager = options2.layoutmanager;
+      this.operations = new operations_default({ builder: this.builder, history: this.history, announce: (message) => this.announce(message) });
+      if (this.layoutmanager) {
+        this.layoutmanager.operations = this.operations;
+      }
+      this.moveMode = new move_mode_default(this);
+      this.selected = null;
+      this.tree = null;
+      this.operations.on("change", () => this.afterChange());
+      ["push", "undo", "redo", "reset"].forEach((event) => this.history.on(event, () => this.afterChange(event)));
+      this.bind();
+      this.refresh();
+    }
+    // ---------------------------------------------------------------- setup
+    bind() {
+      if (this.bound) {
+        return;
+      }
+      this.bound = true;
+      let body = document.body;
+      const live = () => body.isConnected;
+      body.addEventListener("click", (event) => {
+        if (live()) {
+          this.onClick(event);
+        }
+      });
+      body.addEventListener("keydown", (event) => {
+        if (live()) {
+          this.onKeyDown(event);
+        }
+      });
+      body.addEventListener("focusin", (event) => {
+        let root = getRoot();
+        if (root && root.contains(event.target) && !this.moveMode.active) {
+          this.select(subjectOf(event.target), { quiet: true });
+        }
+      });
+    }
+    /** After the page (or the outline) was loaded: restore the toolbar state and controls. */
+    refresh() {
+      let panel = document.querySelector("[data-lm-reorder-panel]");
+      if (!panel) {
+        this.tree = null;
+      } else if (!this.tree || this.tree.panel !== panel) {
+        this.tree = new reorder_tree_default(this, panel);
+      }
+      this.setDragEnabled(this.dragEnabled(), false);
+      let reorder = document.querySelector("[data-lm-reorder]");
+      if (reorder) {
+        this.setReorderMode(reorder.getAttribute("aria-pressed") === "true" || storage3.get("genesis:lm:reorder", "0") === "1", false);
+      }
+      this.updateControls();
+      this.updateUnsaved();
+    }
+    afterChange(event) {
+      if ((event === "undo" || event === "redo" || event === "reset") && this.moveMode.active) {
+        this.moveMode.cancel(false);
+      }
+      if (event === "undo" || event === "redo") {
+        this.announce(t6(event === "undo" ? "UNDONE" : "REDONE"));
+      }
+      if (this.selected && !this.selected.isConnected) {
+        let id = idOf(this.selected);
+        this.selected = id ? getRoot().querySelector('[data-lm-id="' + CSS.escape(id) + '"]') : null;
+        if (this.selected) {
+          this.selected.classList.add("lm-selected");
+        }
+      }
+      this.updateControls();
+      this.updateUnsaved();
+      if (this.tree) {
+        this.tree.render();
+      }
+    }
+    // ---------------------------------------------------------------- announcements
+    announce(message) {
+      let region = document.querySelector("[data-lm-announcer]");
+      if (!region) {
+        region = document.createElement("div");
+        region.className = "lm-visually-hidden";
+        region.setAttribute("data-lm-announcer", "");
+        region.setAttribute("role", "status");
+        region.setAttribute("aria-live", "polite");
+        (document.querySelector("[data-lm-container]") || document.body).appendChild(region);
+      }
+      region.textContent = "";
+      setTimeout(() => {
+        region.textContent = message;
+      }, 30);
+    }
+    // ---------------------------------------------------------------- selection and focus
+    select(node, options2 = {}) {
+      let root = getRoot();
+      if (!root) {
+        return;
+      }
+      root.querySelectorAll(".lm-selected").forEach((element) => element.classList.remove("lm-selected"));
+      this.selected = node && root.contains(node) ? node : null;
+      if (this.selected) {
+        this.selected.classList.add("lm-selected");
+        if (options2.fromTree) {
+          unitOf(this.selected).scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+      }
+      if (this.tree && !options2.fromTree && this.selected && !this.tree.panel.hidden) {
+        this.tree.focusedId = idOf(this.selected);
+      }
+    }
+    /** Puts the focus back on an element after a change: on its tree item or its actions button. */
+    focusElement(node) {
+      if (!node) {
+        return;
+      }
+      let id = idOf(node), root = getRoot(), current2 = id ? root.querySelector('[data-lm-id="' + CSS.escape(id) + '"]') : null;
+      if (!current2) {
+        return;
+      }
+      this.select(current2);
+      let inTree = this.tree && !this.tree.panel.hidden && this.tree.panel.contains(document.activeElement);
+      if (this.tree && !this.tree.panel.hidden && (inTree || this.lastFocusInTree)) {
+        this.tree.focusId(id);
+        return;
+      }
+      let button = this.actionsButton(current2);
+      if (button) {
+        button.focus();
+      } else {
+        current2.scrollIntoView({ block: "nearest" });
+      }
+    }
+    actionsButton(node) {
+      return Array.from(node.querySelectorAll("[data-lm-actions]")).find((button) => button.closest("[data-lm-id]") === node) || null;
+    }
+    // ---------------------------------------------------------------- actions
+    ownSettings(node) {
+      return Array.from(node.querySelectorAll("[data-lm-settings]")).find((control) => control.closest("[data-lm-id]") === node) || null;
+    }
+    configure(node) {
+      let type = typeOf(node);
+      if (type === "grid") {
+        return openRowSettings(this, node);
+      }
+      if (type === "block") {
+        return openColumnSettings(this, node);
+      }
+      let control = this.ownSettings(node);
+      if (control) {
+        control.click();
+      }
+    }
+    changeRowLayout(grid) {
+      if (typeof this.options.changeRowLayout === "function") {
+        this.options.changeRowLayout(grid);
+      }
+    }
+    openMoveDialog(nodes) {
+      return openMoveDialog(this, nodes);
+    }
+    /** The menu entries valid for an element. */
+    itemsFor(node) {
+      let ops = this.operations, type = typeOf(node), kind = kindOf(node), unit = unitOf(node), column = typeOf(unit) === "block" ? unit : null, steps = ops.steps(node), locked = ops.isLocked(node), horizontal = !!column, items = [], mod = isMac() ? "Option" : "Alt", stepItem = (direction, label, icon, key) => steps[direction] ? {
+        label,
+        icon,
+        hint: key ? mod + "+" + key : "",
+        shortcut: key ? "Alt+" + key : "",
+        run: () => {
+          ops.step(node, direction);
+          this.focusElement(node);
+        }
+      } : null;
+      if (!locked) {
+        if (type === "grid") {
+          items.push({ label: t6("ROW_SETTINGS"), icon: "fa-cog", run: () => openRowSettings(this, node) });
+          items.push({ label: t6("ROW_CHANGE_LAYOUT"), icon: "fa-columns", run: () => this.changeRowLayout(node) });
+        } else if (this.ownSettings(node)) {
+          items.push({ label: t6("CONFIGURE"), icon: "fa-cog", run: () => this.configure(node) });
+        }
+        if (column && type !== "section") {
+          items.push({ label: t6("RESPONSIVE_SETTINGS"), icon: "fa-mobile-alt", run: () => openColumnSettings(this, column) });
+        } else if (type === "block") {
+          items.push({ label: t6("RESPONSIVE_SETTINGS"), icon: "fa-mobile-alt", run: () => openColumnSettings(this, node) });
+        }
+        if (type === "block" && !childrenOf(node).length) {
+          let add = node.querySelector(":scope > [data-lm-column-add]");
+          if (add) {
+            items.push({ label: t6("ADD_CONTENT"), icon: "fa-plus", run: () => add.click() });
+          }
+        }
+        let addRow = ["section", "offcanvas"].includes(type) ? node.querySelector(":scope > .section-header .section-addrow i") : type === "div" ? node.querySelector(":scope > .g-lm-div-header [data-lm-div-addrow]") : null;
+        if (addRow) {
+          items.push({ label: t6("ADD_ROW_ITEM"), icon: "fa-plus", run: () => addRow.click() });
+        }
+        items.push({ separator: true });
+        if (ops.canMove(node)) {
+          items.push({ label: t6("MOVE"), icon: "fa-arrows-alt", hint: t6("MOVE_HINT_SHORT"), run: () => this.moveMode.start([node]) });
+          items.push({ label: t6("MOVE_TO"), icon: "fa-share-square", run: () => this.openMoveDialog([node]) });
+        }
+        if (horizontal) {
+          items.push(stepItem("left", t6("MOVE_LEFT"), "fa-arrow-left", "ArrowLeft"));
+          items.push(stepItem("right", t6("MOVE_RIGHT"), "fa-arrow-right", "ArrowRight"));
+          items.push(stepItem("up", t6("MOVE_TO_ROW_ABOVE"), "fa-arrow-up", "ArrowUp"));
+          items.push(stepItem("down", t6("MOVE_TO_ROW_BELOW"), "fa-arrow-down", "ArrowDown"));
+        } else {
+          items.push(stepItem("up", t6("MOVE_UP"), "fa-arrow-up", "ArrowUp"));
+          items.push(stepItem("down", t6("MOVE_DOWN"), "fa-arrow-down", "ArrowDown"));
+        }
+        items.push(stepItem("first", t6(horizontal ? "MOVE_FIRST" : "MOVE_TOP"), "fa-angle-double-" + (horizontal ? "left" : "up"), "Home"));
+        items.push(stepItem("last", t6(horizontal ? "MOVE_LAST" : "MOVE_BOTTOM"), "fa-angle-double-" + (horizontal ? "right" : "down"), "End"));
+        items.push({ separator: true });
+        if (ops.canDuplicate(node)) {
+          items.push({ label: t6("DUPLICATE"), icon: "fa-copy", run: () => {
+            let result = ops.duplicate(node);
+            if (result && result.node) {
+              this.focusElement(subjectOf(result.node));
+            }
+          } });
+        }
+        if (ops.canToggle(node)) {
+          let enabled = ops.isEnabled(node);
+          items.push({ label: t6(enabled ? "DISABLE" : "ENABLE"), icon: enabled ? "fa-eye-slash" : "fa-eye", run: () => {
+            ops.setEnabled(node, !enabled);
+            this.focusElement(node);
+          } });
+        }
+        items.push({ separator: true });
+        if (ops.canRemove(node)) {
+          items.push({ label: t6("REMOVE"), icon: "fa-trash", danger: true, run: () => this.remove(node) });
+        }
+      } else {
+        items.push({ label: t6("LOCKED_NOTE"), icon: "fa-lock", run: () => {
+        } });
+      }
+      return items;
+    }
+    openActions(node, anchor) {
+      if (!node) {
+        return;
+      }
+      anchor = anchor || this.actionsButton(node) || node;
+      this.lastFocusInTree = !!(this.tree && this.tree.panel.contains(anchor));
+      this.select(node, { fromTree: this.lastFocusInTree });
+      openMenu(anchor, this.itemsFor(node), { label: t6("ACTIONS_FOR", this.operations.title(node)) });
+    }
+    remove(node) {
+      let parent = parentOf(node), unit = unitOf(node), next = unit.nextElementSibling && unit.nextElementSibling.closest("[data-lm-id]");
+      if (!this.operations.remove(node)) {
+        return;
+      }
+      let focus = next && next.isConnected && next || parent && parent.isConnected && parent || null;
+      if (focus) {
+        this.focusElement(subjectOf(focus));
+      }
+    }
+    // ---------------------------------------------------------------- toolbar
+    dragEnabled() {
+      return storage3.get(DRAG_KEY, "1") !== "0";
+    }
+    setDragEnabled(enabled, persist = true) {
+      if (persist) {
+        storage3.set(DRAG_KEY, enabled ? "1" : "0");
+      }
+      let toggle2 = document.querySelector("[data-lm-dragdrop]"), root = getRoot();
+      if (toggle2) {
+        toggle2.setAttribute("aria-pressed", enabled ? "true" : "false");
+      }
+      if (root) {
+        root.classList.toggle("lm-dragdrop-off", !enabled);
+      }
+      let dragdrop = this.layoutmanager && this.layoutmanager.dragdrop;
+      if (dragdrop && !this.moveMode.active) {
+        dragdrop[enabled ? "attach" : "detach"]();
+      }
+      if (persist) {
+        this.announce(t6(enabled ? "DRAGDROP_ON" : "DRAGDROP_OFF"));
+      }
+    }
+    setReorderMode(enabled, persist = true) {
+      let toggle2 = document.querySelector("[data-lm-reorder]"), panel = document.querySelector("[data-lm-reorder-panel]"), workspace = document.querySelector(".lm-layout-workspace");
+      if (!toggle2 || !panel) {
+        return;
+      }
+      if (persist) {
+        storage3.set("genesis:lm:reorder", enabled ? "1" : "0");
+      }
+      toggle2.setAttribute("aria-pressed", enabled ? "true" : "false");
+      panel.hidden = !enabled;
+      if (workspace) {
+        workspace.classList.toggle("lm-reorder-active", enabled);
+      }
+      if (enabled && this.tree) {
+        this.tree.render();
+        if (persist) {
+          let first = this.selected ? this.tree.focusId(idOf(this.selected)) : false;
+          if (!first) {
+            let item = panel.querySelector('[role="treeitem"]');
+            if (item) {
+              item.focus();
+            }
+          }
+        }
+      } else if (persist) {
+        toggle2.focus();
+      }
+    }
+    updateUnsaved() {
+      let status = document.querySelector("[data-lm-unsaved]"), save = document.querySelector('[data-save="Layout"]');
+      if (!status || !save) {
+        return;
+      }
+      let pending = !!save.querySelector(".changes-indicator");
+      status.hidden = !pending;
+    }
+    /** The row header buttons are disabled where the move is not possible. */
+    updateControls() {
+      let root = getRoot();
+      if (!root) {
+        return;
+      }
+      root.querySelectorAll("[data-lm-step]").forEach((button) => {
+        let node = button.closest("[data-lm-id]"), possible = !!this.operations.steps(node)[button.getAttribute("data-lm-step")];
+        button.setAttribute("aria-disabled", possible ? "false" : "true");
+      });
+      root.querySelectorAll("[data-lm-move-start]").forEach((button) => {
+        let node = button.closest("[data-lm-id]");
+        button.setAttribute("aria-disabled", this.operations.canMove(node) ? "false" : "true");
+      });
+      let undo = document.querySelector("[data-lm-back]"), redo = document.querySelector("[data-lm-forward]");
+      if (undo) {
+        undo.setAttribute("aria-keyshortcuts", isMac() ? "Meta+Z" : "Control+Z");
+      }
+      if (redo) {
+        redo.setAttribute("aria-keyshortcuts", isMac() ? "Meta+Shift+Z" : "Control+Shift+Z Control+Y");
+      }
+    }
+    // ---------------------------------------------------------------- events
+    onClick(event) {
+      let target = event.target;
+      if (!(target instanceof Element)) {
+        return;
+      }
+      let toolbar = target.closest("[data-lm-reorder], [data-lm-dragdrop]");
+      if (toolbar) {
+        event.preventDefault();
+        if (toolbar.hasAttribute("data-lm-reorder")) {
+          this.setReorderMode(toolbar.getAttribute("aria-pressed") !== "true");
+        } else {
+          this.setDragEnabled(toolbar.getAttribute("aria-pressed") !== "true");
+        }
+        return;
+      }
+      let root = getRoot();
+      if (!root || !root.contains(target) || this.moveMode.active) {
+        return;
+      }
+      let actions = target.closest("[data-lm-actions]");
+      if (actions) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.openActions(subjectOf(actions.closest("[data-lm-id]")), actions);
+        return;
+      }
+      let step = target.closest("[data-lm-step]");
+      if (step) {
+        event.preventDefault();
+        if (step.getAttribute("aria-disabled") === "true") {
+          return;
+        }
+        let node = step.closest("[data-lm-id]");
+        this.operations.step(node, step.getAttribute("data-lm-step"));
+        let fresh = root.querySelector('[data-lm-id="' + CSS.escape(idOf(node)) + '"] [data-lm-step="' + step.getAttribute("data-lm-step") + '"]');
+        if (fresh && fresh.getAttribute("aria-disabled") !== "true") {
+          fresh.focus();
+        } else {
+          this.focusElement(node);
+        }
+        return;
+      }
+      let start2 = target.closest("[data-lm-move-start]");
+      if (start2) {
+        event.preventDefault();
+        if (start2.getAttribute("aria-disabled") !== "true") {
+          this.moveMode.start([start2.closest("[data-lm-id]")]);
+        }
+        return;
+      }
+      this.select(subjectOf(target));
+    }
+    onKeyDown(event) {
+      if (!getRoot() || event.defaultPrevented) {
+        return;
+      }
+      let target = event.target, modalOpen = document.querySelector(".genesis-dialog:not(.genesis-closing)"), ctrl = isMac() ? event.metaKey : event.ctrlKey;
+      if (ctrl && !event.altKey && !modalOpen && !isTextField(target) && !this.moveMode.active) {
+        let key = event.key.toLowerCase();
+        if (key === "z" || key === "y" && !isMac()) {
+          let redo = key === "y" || event.shiftKey, button = document.querySelector(redo ? "[data-lm-forward]" : "[data-lm-back]");
+          event.preventDefault();
+          if (button && !button.classList.contains("disabled")) {
+            button.click();
+          } else {
+            this.announce(t6(redo ? "NOTHING_TO_REDO" : "NOTHING_TO_UNDO"));
+          }
+          return;
+        }
+      }
+      let root = getRoot();
+      if (modalOpen || isMenuOpen() || this.moveMode.active || !root.contains(target)) {
+        return;
+      }
+      let node = this.selected && this.selected.isConnected ? this.selected : subjectOf(target);
+      if (!node) {
+        return;
+      }
+      if (event.shiftKey && event.key === "F10" || event.key === "ContextMenu") {
+        event.preventDefault();
+        this.openActions(node);
+        return;
+      }
+      if (event.altKey && !event.ctrlKey && !event.metaKey) {
+        let horizontal = typeOf(unitOf(node)) === "block", map = horizontal ? { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", Home: "first", End: "last" } : { ArrowUp: "up", ArrowDown: "down", Home: "first", End: "last" }, direction = map[event.key];
+        if (!direction) {
+          return;
+        }
+        event.preventDefault();
+        if (this.operations.step(node, direction)) {
+          this.focusElement(node);
+        } else {
+          this.announce(t6("CANNOT_MOVE"));
+        }
+        return;
+      }
+      if (event.key === "Escape" && this.selected) {
+        this.select(null);
+      }
+    }
+  };
+  var editor_default = LayoutEditor;
+
   // platforms/common/application/lm/index.js
   var ready6 = dom_default.ready;
   var dom11 = dom_collection_default;
   var Submit = submit;
-  var modal6 = ui_default.modal;
+  var modal8 = ui_default.modal;
   var toastr2 = ui_default.toastr;
   var request6 = request_default;
   var indicator3 = indicator_default;
@@ -7762,6 +10053,7 @@
   var layoutmanager;
   var lmhistory;
   var savestate;
+  var editor;
   var size2 = function(value) {
     if (!value) {
       return 0;
@@ -7849,13 +10141,21 @@
   ready6(function() {
     let body = dom11("body"), root = dom11("[data-lm-root]"), data;
     layoutmanager = new LayoutManager2("[data-lm-container]", {
-      delegate: '[data-lm-root] .row:not([data-lm-preset-grid="bootstrap"]) > .col:has(> [data-lm-blocktype]:not([data-lm-nodrag])), [data-lm-root] [data-lm-preset-grid="bootstrap"] > .col > [data-lm-blocktype]:not([data-lm-nodrag]), .genesis-lm-particles-picker [data-lm-blocktype], [data-lm-root] .col > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="div"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag])',
+      delegate: '[data-lm-root] .row:not([data-lm-preset-grid="bootstrap"]) > .col:has(> [data-lm-blocktype]:not([data-lm-nodrag])), [data-lm-root] [data-lm-preset-grid="bootstrap"] > .col > [data-lm-blocktype]:not([data-lm-nodrag]), [data-lm-root] .col > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="div"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="section"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag]), [data-lm-root] [data-lm-blocktype="offcanvas"] > [data-lm-blocktype="container"] > [data-lm-blocktype="grid"]:not(:empty):not(.no-move):not([data-lm-nodrag])',
       droppables: "[data-lm-dropzone]",
       exclude: ".section-header .button, .section-header .fa, .lm-newblocks .float-end .button, [data-lm-nodrag], [data-lm-disabled]",
       resize_handles: "[data-lm-root] .row > .col:not(:last-child)",
       builder,
       history: lmhistory,
       savestate
+    });
+    editor = new editor_default({
+      builder,
+      history: lmhistory,
+      layoutmanager,
+      changeRowLayout: function(grid) {
+        changeRowLayout(dom11(grid));
+      }
     });
     if (root) {
       data = JSON.parse(root.data("lm-root"));
@@ -7866,6 +10166,7 @@
       builder.load();
       layoutmanager.history.setSession(builder.serialize(), JSON.parse(root.data("lm-preset")));
       layoutmanager.savestate.setSession(builder.serialize(null, true));
+      editor.refresh();
     }
     body.delegate("click", ".g-tabs a", function(event, element) {
       event.preventDefault();
@@ -7879,11 +10180,11 @@
         return false;
       }
       if ([35, 36, 37, 39].indexOf(key) !== -1) {
-        let node = element[0] || element, tabs = Array.prototype.slice.call(node.closest(".g-tabs").querySelectorAll('[role="tab"]')), current = tabs.indexOf(node);
-        if (current === -1) {
+        let node = element[0] || element, tabs = Array.prototype.slice.call(node.closest(".g-tabs").querySelectorAll('[role="tab"]')), current2 = tabs.indexOf(node);
+        if (current2 === -1) {
           return;
         }
-        let next = key == 36 ? 0 : key == 35 ? tabs.length - 1 : (current + (key == 39 ? 1 : -1) + tabs.length) % tabs.length;
+        let next = key == 36 ? 0 : key == 35 ? tabs.length - 1 : (current2 + (key == 39 ? 1 : -1) + tabs.length) % tabs.length;
         event.preventDefault();
         tabs[next].focus();
         activateTab(tabs[next]);
@@ -7914,7 +10215,7 @@
       element.attribute("aria-expanded", "true").attribute("aria-selected", "true");
     };
     body.delegate("statechangeBefore", "[data-genesis-lm-picker]", function() {
-      modal6.close();
+      modal8.close();
     });
     body.on("statechangeAfter", function(event, element) {
       root = dom11("[data-lm-root]");
@@ -7929,21 +10230,22 @@
       layoutmanager.savestate.setSession(builder.serialize(null, true));
       layoutmanager.eraser.setElement(document.querySelector("[data-lm-eraseblock]"));
       layoutmanager.eraser.hide(true);
+      editor.refresh();
     });
     body.delegate("click", "[data-lm-clear]", function(event, element) {
       if (event && event.preventDefault) {
         event.preventDefault();
       }
-      let mode = element.data("lm-clear"), options = {};
+      let mode = element.data("lm-clear"), options2 = {};
       switch (mode) {
         case "keep-inheritance":
-          options = { save: true, dropLastGrid: false, emptyInherits: false };
+          options2 = { save: true, dropLastGrid: false, emptyInherits: false };
           break;
         case "full":
         default:
-          options = { save: true, dropLastGrid: false, emptyInherits: true };
+          options2 = { save: true, dropLastGrid: false, emptyInherits: true };
       }
-      layoutmanager.clear(null, options);
+      layoutmanager.clear(null, options2);
     });
     let SWITCHER_HIT = false;
     body.delegate("mouseover", "[data-lm-switcher]", function(event, element) {
@@ -8011,10 +10313,10 @@
       request6(method, uri, data2, function(error, response) {
         element.hideIndicator();
         if (!response.body.success) {
-          modal6.open({
+          modal8.open({
             content: response.body.html || response.body.message || response.body,
             afterOpen: function(container) {
-              container = modal6.element(container);
+              container = modal8.element(container);
               if (container && !response.body.html && !response.body.message) {
                 container.style.width = "90%";
               }
@@ -8038,7 +10340,7 @@
                 flags2.set("lm:switcher:" + window.btoa(uri), true);
                 dom11([confirm, cancel]).attribute("disabled", true);
                 body.emit("mousedown", { target: element[0] });
-                modal6.close();
+                modal8.close();
               });
               cancel.on("click", function(e) {
                 e.preventDefault();
@@ -8047,7 +10349,7 @@
                 }
                 dom11([confirm, cancel]).attribute("disabled", true);
                 flags2.set("lm:switcher:" + window.btoa(uri), false);
-                modal6.close();
+                modal8.close();
                 if (SWITCHER_HIT) {
                   setTimeout(function() {
                     SWITCHER_HIT.getPopover().show();
@@ -8115,7 +10417,7 @@
           delete data2.block;
         }
       }
-      modal6.open({
+      modal8.open({
         content: "Loading",
         method: "post",
         data: data2,
@@ -8123,10 +10425,10 @@
         remote: parseAjaxURI6(settingsURL + getAjaxSuffix6()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal6.enableCloseByOverlay();
+            modal8.enableCloseByOverlay();
             return;
           }
-          let container = modal6.element(content.elements.content), form = container && container.querySelector("form"), submit3 = container ? container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]') : [], actionForm = form;
+          let container = modal8.element(content.elements.content), form = container && container.querySelector("form"), submit3 = container ? container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]') : [], actionForm = form;
           if (!container || !form || !actionForm || !submit3.length) {
             return true;
           }
@@ -8154,10 +10456,10 @@
                 post.valid.join("&") || {},
                 function(error, response2) {
                   if (!response2.body.success) {
-                    modal6.open({
+                    modal8.open({
                       content: response2.body.html || response2.body.message || response2.body,
                       afterOpen: function(container2) {
-                        container2 = modal6.element(container2);
+                        container2 = modal8.element(container2);
                         if (container2 && !response2.body.html && !response2.body.message) {
                           container2.style.width = "90%";
                         }
@@ -8178,11 +10480,13 @@
                     }
                     if (response2.body.data.block && size2(response2.body.data.block)) {
                       block = builder.get(parentID);
-                      let columns = block.getAttribute("columns");
-                      block.setAttributes(response2.body.data.block);
-                      if (columns) {
-                        block.setAttribute("columns", columns);
-                      }
+                      let blockSettings = Object.assign({}, response2.body.data.block);
+                      COLUMN_LAYOUT_KEYS.forEach(function(key) {
+                        if (block.hasAttribute(key)) {
+                          blockSettings[key] = block.getAttribute(key);
+                        }
+                      });
+                      block.setAttributes(blockSettings);
                       block.applyColumnClasses();
                       builder.normalizeGridColumns(block.block[0].parentElement);
                     }
@@ -8207,7 +10511,7 @@
                         save.click();
                       }
                     }
-                    modal6.close();
+                    modal8.close();
                     toastr2.success(translate9("GENESIS_PLATFORM_JS_PARTICLE_SETTINGS_APPLIED", particle.getTitle()), translate9("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
                   }
                   indicator3.hide(target);
@@ -8234,15 +10538,19 @@
       });
       return grid;
     };
+    let addPresetRow = function(parentId, columns) {
+      editor.operations.transaction(translate9("GENESIS_PLATFORM_JS_LM_ROW_ADDED"), function() {
+        insertPresetRow(parentId, columns);
+      });
+    };
     let openNestedRowPicker = function(parentId) {
       openRowPicker2({
         onSelect: function(columns) {
-          insertPresetRow(parentId, columns);
-          lmhistory.push(builder.serialize(), lmhistory.get().preset);
+          addPresetRow(parentId, columns);
         }
       });
     };
-    let escapeHTML3 = function(value) {
+    let escapeHTML8 = function(value) {
       let node = document.createElement("div");
       node.textContent = value == null ? "" : value;
       return node.innerHTML;
@@ -8253,16 +10561,16 @@
       });
       let categories = /* @__PURE__ */ new Map();
       templates.forEach(function(item, index) {
-        let title = (item.querySelector(".particle-title") || item).textContent.trim(), icon = item.getAttribute("data-lm-icon") || "fa-cube", category = item.getAttribute("data-lm-category") || "general", categoryLabel = item.getAttribute("data-lm-category-label") || category, type = item.getAttribute("data-lm-blocktype") || "particle", button = '<button type="button" class="lm-particle-picker-item genesis-lm-particle-' + escapeHTML3(type) + " particle-category-" + escapeHTML3(category) + '" data-lm-blocktype="' + escapeHTML3(type) + '" data-lm-category="' + escapeHTML3(category) + '" data-lm-particle-index="' + index + '" data-search="' + escapeHTML3((title + " " + (item.getAttribute("data-lm-subtype") || "") + " " + categoryLabel).toLowerCase()) + '"><span class="particle-icon"><i class="fa fa-fw ' + escapeHTML3(icon) + '" aria-hidden="true"></i></span><span class="particle-title">' + escapeHTML3(title) + "</span></button>";
+        let title = (item.querySelector(".particle-title") || item).textContent.trim(), icon = item.getAttribute("data-lm-icon") || "fa-cube", category = item.getAttribute("data-lm-category") || "general", categoryLabel = item.getAttribute("data-lm-category-label") || category, type = item.getAttribute("data-lm-blocktype") || "particle", button = '<button type="button" class="lm-particle-picker-item genesis-lm-particle-' + escapeHTML8(type) + " particle-category-" + escapeHTML8(category) + '" data-lm-blocktype="' + escapeHTML8(type) + '" data-lm-category="' + escapeHTML8(category) + '" data-lm-particle-index="' + index + '" data-search="' + escapeHTML8((title + " " + (item.getAttribute("data-lm-subtype") || "") + " " + categoryLabel).toLowerCase()) + '"><span class="particle-icon"><i class="fa fa-fw ' + escapeHTML8(icon) + '" aria-hidden="true"></i></span><span class="particle-title">' + escapeHTML8(title) + "</span></button>";
         if (!categories.has(categoryLabel)) {
           categories.set(categoryLabel, []);
         }
         categories.get(categoryLabel).push(button);
       });
       let items = Array.from(categories, function(entry) {
-        return '<section class="lm-particle-picker-group" data-lm-particle-group><h4>' + escapeHTML3(entry[0]) + '</h4><div class="lm-particle-picker-group-items">' + entry[1].join("") + "</div></section>";
+        return '<section class="lm-particle-picker-group" data-lm-particle-group><h4>' + escapeHTML8(entry[0]) + '</h4><div class="lm-particle-picker-group-items">' + entry[1].join("") + "</div></section>";
       }).join("");
-      modal6.open({
+      modal8.open({
         content: '<div class="lm-particle-picker-dialog"><h3>' + translate9("GENESIS_PLATFORM_JS_LM_PARTICLE_PICKER_TITLE") + '</h3><label class="lm-particle-picker-search"><i class="fa fa-search" aria-hidden="true"></i><input type="search" data-lm-particle-search placeholder="' + translate9("GENESIS_PLATFORM_JS_LM_PARTICLE_SEARCH") + '"></label><div class="lm-particle-picker-results">' + items + '</div><p class="lm-particle-picker-empty" hidden>' + translate9("GENESIS_PLATFORM_JS_LM_PARTICLE_EMPTY") + "</p></div>",
         className: "genesis-dialog-theme-default lm-particle-picker-modal",
         afterOpen: function(content) {
@@ -8283,57 +10591,37 @@
           });
           buttons.forEach(function(button) {
             button.addEventListener("click", function() {
-              let template = templates[parseInt(button.getAttribute("data-lm-particle-index"), 10)], title = (template.querySelector(".particle-title") || template).textContent.trim();
-              builder.insert(void 0, {
-                type: template.getAttribute("data-lm-blocktype"),
-                subtype: template.getAttribute("data-lm-subtype") || false,
-                title,
-                attributes: {}
-              }, columnId);
-              lmhistory.push(builder.serialize(), lmhistory.get().preset);
-              modal6.close();
+              let template = templates[parseInt(button.getAttribute("data-lm-particle-index"), 10)], title = (template.querySelector(".particle-title") || template).textContent.trim(), particle = null;
+              modal8.close();
+              editor.operations.transaction(translate9("GENESIS_PLATFORM_JS_LM_ADDED", title), function() {
+                particle = builder.insert(void 0, {
+                  type: template.getAttribute("data-lm-blocktype"),
+                  subtype: template.getAttribute("data-lm-subtype") || false,
+                  title,
+                  attributes: {}
+                }, columnId);
+              });
+              if (particle) {
+                setTimeout(function() {
+                  editor.focusElement(particle.block[0]);
+                }, 0);
+              }
             });
           });
           search.focus();
         }
       });
     };
-    let serializedElement = function(element) {
-      return builder.serialize(element.parentElement).filter(function(item) {
-        return item.id === element.getAttribute("data-lm-id");
-      })[0];
-    };
-    let clearIds = function(item) {
-      delete item.id;
-      (item.children || []).forEach(clearIds);
-      return item;
-    };
-    let removeStructure = function(element) {
-      Array.from(element.querySelectorAll("[data-lm-id]")).reverse().forEach(function(child) {
-        builder.remove(child.getAttribute("data-lm-id"));
-      });
-      builder.remove(element.getAttribute("data-lm-id"));
-      element.remove();
-      lmhistory.push(builder.serialize(), lmhistory.get().preset);
-    };
-    body.delegate("click", "[data-lm-particle-remove]", function(event, element) {
-      event.preventDefault();
-      event.stopPropagation();
-      let particle = element.parent("[data-lm-id]");
-      if (particle) {
-        removeStructure(particle[0]);
-      }
-    });
     let changeRowLayout = function(grid) {
       let gridId = grid.data("lm-id"), mappedGrid = builder.get(gridId), blocks = Array.from(grid[0].children).filter(function(child) {
         return child.getAttribute("data-lm-blocktype") === "block";
-      }), current = blocks.map(function(child) {
+      }), current2 = blocks.map(function(child) {
         let mapped = builder.get(child.getAttribute("data-lm-id"));
         if (!mapped) {
           return 1;
         }
         return mapped ? mapped.getColumnSpan("xs") : 1;
-      }), currentByBreakpoint = { xs: current };
+      }), currentByBreakpoint = { xs: current2 };
       ["sm", "md", "lg", "xl"].forEach(function(breakpoint) {
         let values = blocks.map(function(child) {
           let mapped = builder.get(child.getAttribute("data-lm-id")), value = mapped && parseInt(mapped.getAttribute("columns." + breakpoint), 10);
@@ -8342,7 +10630,7 @@
         currentByBreakpoint[breakpoint] = values.every(Boolean) ? values : null;
       });
       openRowPicker2({
-        current,
+        current: current2,
         currentByBreakpoint,
         columnCount: blocks.length,
         responsive: true,
@@ -8361,7 +10649,8 @@
               }
               mapped.applyColumnClasses();
             });
-            lmhistory.push(builder.serialize(), lmhistory.get().preset);
+            editor.operations.transaction(translate9("GENESIS_PLATFORM_JS_LM_ROW_LAYOUT_CHANGED"), function() {
+            });
             return;
           }
           if (mappedGrid) {
@@ -8374,33 +10663,34 @@
           if (columns.length !== blocks.length && hasContent && !window.confirm(translate9("GENESIS_PLATFORM_JS_LM_ROW_CHANGE_LAYOUT_CONFIRM"))) {
             return;
           }
-          blocks.slice(0, columns.length).forEach(function(child, index) {
-            let mapped = builder.get(child.getAttribute("data-lm-id"));
-            if (mapped) {
-              mapped.setColumnSpan(columns[index], true, "xs");
-            }
-          });
-          if (columns.length > blocks.length) {
-            columns.slice(blocks.length).forEach(function(count) {
-              builder.insert(void 0, {
-                type: "block",
-                subtype: "block",
-                attributes: { columns: { xs: count } }
-              }, gridId);
-            });
-          } else if (columns.length < blocks.length) {
-            blocks.slice(columns.length).forEach(function(child) {
-              child.querySelectorAll("[data-lm-id]").forEach(function(descendant) {
-                builder.remove(descendant.getAttribute("data-lm-id"));
-              });
+          editor.operations.transaction(translate9("GENESIS_PLATFORM_JS_LM_ROW_LAYOUT_CHANGED"), function() {
+            blocks.slice(0, columns.length).forEach(function(child, index) {
               let mapped = builder.get(child.getAttribute("data-lm-id"));
               if (mapped) {
-                builder.remove(mapped);
+                mapped.setColumnSpan(columns[index], true, "xs");
               }
-              child.remove();
             });
-          }
-          lmhistory.push(builder.serialize(), lmhistory.get().preset);
+            if (columns.length > blocks.length) {
+              columns.slice(blocks.length).forEach(function(count) {
+                builder.insert(void 0, {
+                  type: "block",
+                  subtype: "block",
+                  attributes: { columns: { xs: count } }
+                }, gridId);
+              });
+            } else if (columns.length < blocks.length) {
+              blocks.slice(columns.length).forEach(function(child) {
+                child.querySelectorAll("[data-lm-id]").forEach(function(descendant) {
+                  builder.remove(descendant.getAttribute("data-lm-id"));
+                });
+                let mapped = builder.get(child.getAttribute("data-lm-id"));
+                if (mapped) {
+                  builder.remove(mapped);
+                }
+                child.remove();
+              });
+            }
+          });
         }
       });
     };
@@ -8411,33 +10701,34 @@
         return false;
       }
       let columnId = column.data("lm-id");
-      modal6.open({
+      modal8.open({
         content: '<div class="lm-column-chooser"><h3>' + translate9("GENESIS_PLATFORM_JS_LM_COLUMN_ADD_TITLE") + '</h3><div class="lm-column-chooser-actions"><button type="button" class="lm-column-choice" data-lm-column-choice="particle"><i class="fa fa-cube" aria-hidden="true"></i><span>' + translate9("GENESIS_PLATFORM_JS_LM_COLUMN_ADD_PARTICLE") + '</span></button><button type="button" class="lm-column-choice" data-lm-column-choice="row"><i class="fa fa-columns" aria-hidden="true"></i><span>' + translate9("GENESIS_PLATFORM_JS_LM_COLUMN_ADD_ROW") + '</span></button><button type="button" class="lm-column-choice" data-lm-column-choice="div"><i class="fa fa-vector-square" aria-hidden="true"></i><span>' + translate9("GENESIS_PLATFORM_JS_LM_COLUMN_ADD_DIV") + "</span></button></div></div>",
         className: "genesis-dialog-theme-default lm-column-chooser-dialog",
         afterOpen: function(content) {
           let root2 = content[0];
           root2.querySelector('[data-lm-column-choice="particle"]').addEventListener("click", function() {
-            modal6.close();
+            modal8.close();
             setTimeout(function() {
               openParticlePicker(columnId);
             }, 0);
           });
           root2.querySelector('[data-lm-column-choice="row"]').addEventListener("click", function() {
-            modal6.close();
+            modal8.close();
             setTimeout(function() {
               openNestedRowPicker(columnId);
             }, 0);
           });
           root2.querySelector('[data-lm-column-choice="div"]').addEventListener("click", function() {
-            modal6.close();
-            let div = builder.insert(void 0, {
-              type: "div",
-              subtype: "div",
-              title: "Div",
-              attributes: { tag: "div" }
-            }, columnId);
-            insertPresetRow(div.getId(), [12]);
-            lmhistory.push(builder.serialize(), lmhistory.get().preset);
+            modal8.close();
+            editor.operations.transaction(translate9("GENESIS_PLATFORM_JS_LM_ADDED", translate9("GENESIS_PLATFORM_JS_LM_DIV")), function() {
+              let div = builder.insert(void 0, {
+                type: "div",
+                subtype: "div",
+                title: "Div",
+                attributes: { tag: "div" }
+              }, columnId);
+              insertPresetRow(div.getId(), [12]);
+            });
           });
         }
       });
@@ -8449,51 +10740,6 @@
         openNestedRowPicker(div.data("lm-id"));
       }
     });
-    body.delegate("click", "[data-lm-structure-menu]", function(event, element) {
-      event.preventDefault();
-      event.stopPropagation();
-      let structure = element.parent('[data-lm-blocktype="grid"], [data-lm-blocktype="div"]');
-      if (!structure) {
-        return false;
-      }
-      let node = structure[0], type = structure.data("lm-blocktype"), settings = node.querySelector(":scope > .g-lm-div-header [data-lm-settings]");
-      modal6.open({
-        content: '<div class="lm-structure-actions"><h3>' + translate9(type === "div" ? "GENESIS_PLATFORM_JS_LM_DIV" : "GENESIS_PLATFORM_JS_LM_ROW") + "</h3>" + (settings ? '<button type="button" data-lm-structure-action="settings"><i class="fa fa-cog"></i>' + translate9("GENESIS_PLATFORM_JS_LM_SETTINGS", type === "div" ? "Div" : "Row") + "</button>" : "") + (type === "grid" ? '<button type="button" data-lm-structure-action="layout"><i class="fa fa-columns"></i>' + translate9("GENESIS_PLATFORM_JS_LM_ROW_CHANGE_LAYOUT") + "</button>" : "") + '<button type="button" data-lm-structure-action="duplicate"><i class="fa fa-copy"></i>' + translate9("GENESIS_PLATFORM_JS_LM_DUPLICATE") + '</button><button type="button" class="danger" data-lm-structure-action="remove"><i class="fa fa-trash"></i>' + translate9("GENESIS_PLATFORM_JS_LM_REMOVE") + "</button></div>",
-        className: "genesis-dialog-theme-default lm-structure-actions-modal",
-        afterOpen: function(content) {
-          let root2 = content[0], settingsButton = root2.querySelector('[data-lm-structure-action="settings"]');
-          if (settingsButton) {
-            settingsButton.addEventListener("click", function() {
-              modal6.close();
-              settings.click();
-            });
-          }
-          let layoutButton = root2.querySelector('[data-lm-structure-action="layout"]');
-          if (layoutButton) {
-            layoutButton.addEventListener("click", function() {
-              modal6.close();
-              setTimeout(function() {
-                changeRowLayout(structure);
-              }, 0);
-            });
-          }
-          root2.querySelector('[data-lm-structure-action="duplicate"]').addEventListener("click", function() {
-            let data2 = clearIds(JSON.parse(JSON.stringify(serializedElement(node)))), parent = node.parentElement.closest("[data-lm-id]");
-            modal6.close();
-            builder.recursiveLoad([data2], builder.insert, 0, parent ? parent.getAttribute("data-lm-id") : false);
-            let duplicate = parent ? parent.lastElementChild : document.querySelector("[data-lm-root]").lastElementChild;
-            if (duplicate && duplicate !== node) {
-              node.after(duplicate);
-            }
-            lmhistory.push(builder.serialize(), lmhistory.get().preset);
-          });
-          root2.querySelector('[data-lm-structure-action="remove"]').addEventListener("click", function() {
-            modal6.close();
-            removeStructure(node);
-          });
-        }
-      });
-    });
     body.delegate("click", ".section-addrow", function(event, element) {
       event.preventDefault();
       let section = element.parent("[data-lm-blocktype]");
@@ -8501,15 +10747,13 @@
         return false;
       }
       let sectionBlock = section[0];
-      let lastGrid = sectionBlock.querySelector(':scope > .row:last-child, :scope > [data-lm-blocktype="container"] > .row:last-child');
-      if (lastGrid && !lastGrid.querySelector(':scope > [data-lm-blocktype="block"]')) {
+      if (editor.operations.isLocked(sectionBlock) || sectionBlock.classList.contains("g-inheriting-children")) {
         return false;
       }
       let container = dom11(sectionBlock.querySelector(':scope > [data-lm-blocktype="container"]')), parentId = (container || section).data("lm-id");
       openRowPicker2({
         onSelect: function(columns) {
-          insertPresetRow(parentId, columns);
-          lmhistory.push(builder.serialize(), lmhistory.get().preset);
+          addPresetRow(parentId, columns);
         }
       });
     });
@@ -8530,6 +10774,9 @@
     // instead of the undefined value captured while this module is evaluated.
     get layoutmanager() {
       return layoutmanager;
+    },
+    get editor() {
+      return editor;
     },
     history: lmhistory,
     savestate
@@ -8573,9 +10820,9 @@
     return Math.round(value * multiplier) / multiplier;
   };
   var Resizer = class {
-    constructor(container, options, menumanager3) {
+    constructor(container, options2, menumanager3) {
       this.DRAG_EVENTS = DragEvents2;
-      this.options = Object.assign({ minSize: 5 }, options || {});
+      this.options = Object.assign({ minSize: 5 }, options2 || {});
       this.history = this.options.history || {};
       this.builder = this.options.builder || {};
       this.map = this.builder.map;
@@ -8647,8 +10894,8 @@
       if (!parent) {
         return false;
       }
-      let current = this.element.closest("[data-mm-id]"), next = current && current.nextElementSibling, nextColumn = next && next.querySelector(":scope > .submenu-column");
-      if (!current || !nextColumn) {
+      let current2 = this.element.closest("[data-mm-id]"), next = current2 && current2.nextElementSibling, nextColumn = next && next.querySelector(":scope > .submenu-column");
+      if (!current2 || !nextColumn) {
         return false;
       }
       parent.classList.add("moving");
@@ -8656,7 +10903,7 @@
         occupied: 0,
         elements: asElements(siblings),
         next: nextColumn,
-        prevs: previousSiblings(current),
+        prevs: previousSiblings(current2),
         sizeBefore: 0
       };
       if (this.siblings.elements.length > 1) {
@@ -8842,12 +11089,12 @@
     if (seen.has(value)) {
       return seen.get(value);
     }
-    let clone3 = Array.isArray(value) ? [] : {};
-    seen.set(value, clone3);
+    let clone4 = Array.isArray(value) ? [] : {};
+    seen.set(value, clone4);
     Object.keys(value).forEach(function(key) {
-      clone3[key] = cloneValue2(value[key], seen);
+      clone4[key] = cloneValue2(value[key], seen);
     });
-    return clone3;
+    return clone4;
   };
   var deepClone = function(value) {
     return cloneValue2(value, /* @__PURE__ */ new WeakMap());
@@ -8866,8 +11113,8 @@
   };
   var MenuManagerDefinition = {
     options: {},
-    initialize: function(element, options) {
-      this.setOptions(options);
+    initialize: function(element, options2) {
+      this.setOptions(options2);
       this.refElement = element;
       this.map = {};
       if (!element || !dom12(element)) {
@@ -8980,12 +11227,12 @@
         this.ParticleIndex = indexOf2(children, element[0]);
       }
       root.addClass("moving");
-      let type = dom12(element).data("mm-id"), clone3 = element[0].cloneNode(true);
+      let type = dom12(element).data("mm-id"), clone4 = element[0].cloneNode(true);
       if (!this.placeholder) {
         this.placeholder = zen6((this.type == "column" ? "div" : "li") + ".block.placeholder[data-mm-placeholder]");
       }
       this.placeholder.style({ display: "none" });
-      this.original = dom12(clone3).after(element).style({
+      this.original = dom12(clone4).after(element).style({
         display: "inline-block",
         opacity: 1
       }).addClass("original-placeholder").data("lm-dropzone", null);
@@ -9002,15 +11249,15 @@
         }).addClass("active");
         this.placeholder.before(element);
       } else {
-        let position = element.position();
+        let position2 = element.position();
         this.original.style({
           position: "fixed",
           opacity: 0.5
         }).style({
           left: coords.left,
           top: coords.top,
-          width: position.width,
-          height: position.height
+          width: position2.width,
+          height: position2.height
         });
         this.element = this.dragdrop.element;
         this.block = this.dragdrop.element;
@@ -9331,13 +11578,13 @@
     }
   };
   var MenuManager = class extends EventEmitter7 {
-    constructor(element, options) {
+    constructor(element, options2) {
       super();
       this._boundMethods = /* @__PURE__ */ Object.create(null);
-      MenuManagerDefinition.initialize.call(this, element, options);
+      MenuManagerDefinition.initialize.call(this, element, options2);
     }
-    setOptions(options) {
-      this.options = Object.assign({}, MenuManagerDefinition.options, options || {});
+    setOptions(options2) {
+      this.options = Object.assign({}, MenuManagerDefinition.options, options2 || {});
       return this;
     }
     bound(method) {
@@ -9395,7 +11642,7 @@
     });
   };
   var DraggableGroup = class {
-    constructor(root, options = {}) {
+    constructor(root, options2 = {}) {
       this.root = root;
       this.options = Object.assign({
         lists: "ul",
@@ -9416,7 +11663,7 @@
         onStart: null,
         onTrashOver: null,
         onEnd: null
-      }, options);
+      }, options2);
       this.drag = null;
       this.trashOver = false;
       this.onPointerDown = this.onPointerDown.bind(this);
@@ -9665,8 +11912,8 @@
     eraser: null,
     lists: [],
     state: [],
-    init(position) {
-      Positions.state = Positions.serialize(position);
+    init(position2) {
+      Positions.state = Positions.serialize(position2);
       return Positions.state;
     },
     equals() {
@@ -9677,9 +11924,9 @@
       updateSaveIndicator(!equal);
       flags3.set("pending", !equal);
     },
-    serialize(position) {
+    serialize(position2) {
       const output = [];
-      const positions = position ? elementsFrom2(position) : Array.from(document.querySelectorAll("[data-genesis-position]"));
+      const positions = position2 ? elementsFrom2(position2) : Array.from(document.querySelectorAll("[data-genesis-position]"));
       if (!positions.length) return "[]";
       positions.forEach((positionElement) => {
         const data = JSON.parse(positionElement.getAttribute("data-genesis-position"));
@@ -9760,7 +12007,7 @@
   // platforms/common/application/menu/extra-items.js
   var dom13 = dom_default;
   var Submit2 = submit;
-  var modal7 = ui_default.modal;
+  var modal9 = ui_default.modal;
   var toastr3 = ui_default.toastr;
   var Selectize4 = selectize_default;
   var request7 = request_default;
@@ -9807,13 +12054,13 @@
     }
     this.resizer.updateItemSizes();
     menumanager = this;
-    let save = document.querySelector("[data-save]"), current = {
+    let save = document.querySelector("[data-save]"), current2 = {
       settings: this.settings,
       ordering: this.ordering,
       items: this.items
     };
     if (!this.isNewParticle && save) {
-      if (!deepEquals3(map, current)) {
+      if (!deepEquals3(map, current2)) {
         indicator4.show(save, "far fa-fw changes-indicator fa-circle");
         flags4.set("pending", true);
       } else {
@@ -9836,7 +12083,7 @@
         title.after(badge);
       }
       let config2 = block.querySelector(".config-cog");
-      modal7.open({
+      modal9.open({
         content: translate10("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
         remote: parseAjaxURI7((config2 ? config2.getAttribute("href") : "") + getAjaxSuffix7()),
@@ -9846,7 +12093,7 @@
           }
         },
         remoteLoaded: function(response, modalInstance) {
-          let content = modal7.element(modalInstance.elements.content), search = content && content.querySelector(".search input"), blocks = content ? content.querySelectorAll("[data-mm-type]") : [], filters = content ? content.querySelectorAll("[data-mm-filter]") : [];
+          let content = modal9.element(modalInstance.elements.content), search = content && content.querySelector(".search input"), blocks = content ? content.querySelectorAll("[data-mm-type]") : [], filters = content ? content.querySelectorAll("[data-mm-filter]") : [];
           if (!search || !filters.length || !blocks.length) {
             return;
           }
@@ -9889,7 +12136,7 @@
     request7("post", parseAjaxURI7(uri + getAjaxSuffix7()), data, function(error, stepResponse) {
       let result = stepResponse && stepResponse.body;
       if (!result || !result.success) {
-        modal7.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
+        modal9.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
         indicator4.hide(button);
         return;
       }
@@ -9915,7 +12162,7 @@
           request7(method, parseAjaxURI7(action + getAjaxSuffix7()), post.valid.join("&") || {}, function(submitError, submitResponse) {
             let submitResult = submitResponse && submitResponse.body, field = null;
             if (!submitResult || !submitResult.success) {
-              modal7.open({
+              modal9.open({
                 content: submitResult ? submitResult.html || submitResult.message || submitResult : submitError ? submitError.message : "Request failed."
               });
             } else if (!picker) {
@@ -9943,11 +12190,11 @@
                 menumanager.emit("dragEnd", menumanager.map);
                 toastr3.success(translate10("GENESIS_PLATFORM_JS_MENU_SETTINGS_APPLIED"), translate10("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
               } else {
-                let position = document.querySelector('[data-genesis-position-name="' + CSS.escape(submitResult.position) + '"]'), list2 = position && position.querySelector(":scope > ul");
+                let position2 = document.querySelector('[data-genesis-position-name="' + CSS.escape(submitResult.position) + '"]'), list2 = position2 && position2.querySelector(":scope > ul");
                 if (list2) {
                   list2.appendChild(fragmentFromHTML(submitResult.html));
                 }
-                Cards.serialize(position);
+                Cards.serialize(position2);
                 Cards.updatePendingChanges();
                 toastr3.success(translate10("GENESIS_PLATFORM_JS_POSITIONS_SETTINGS_APPLIED"), translate10("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
               }
@@ -9965,7 +12212,7 @@
                 btnPicker.textContent = btnPicker.getAttribute("data-g-instancepicker-alttext") || "";
               }
             }
-            modal7.close();
+            modal9.close();
             indicator4.hide(submit3);
             WordpressWidgetsCustomizer(field);
           });
@@ -10019,7 +12266,7 @@
           field.dispatchEvent(new Event("input", { bubbles: true }));
         }
         indicator4.hide(element);
-        modal7.close();
+        modal9.close();
         return;
       }
       element.removeAttribute("data-g-instancepicker");
@@ -10035,7 +12282,7 @@
   var dom14 = dom_default;
   var MenuManager2 = menumanager_default;
   var Submit3 = submit;
-  var modal8 = ui_default.modal;
+  var modal10 = ui_default.modal;
   var toastr4 = ui_default.toastr;
   var extraItems = extra_items_default;
   var request8 = request_default;
@@ -10059,7 +12306,7 @@
         let type = item.getAttribute("data-mm-blocktype"), title = item.querySelector(".title");
         return '<button type="button" class="menu-add-choice" data-mm-add-type="' + type + '"><i class="fa ' + (type === "particle" ? "fa-cube" : "fa-puzzle-piece") + '" aria-hidden="true"></i><span>' + (title ? title.textContent : type) + "</span></button>";
       }).join("");
-      modal8.open({
+      modal10.open({
         content: '<div class="menu-add-dialog"><h2>Add to Menu</h2><div class="menu-add-choices">' + choices + "</div></div>",
         afterClose: function() {
           addTarget = null;
@@ -10108,7 +12355,7 @@
       let type = element.getAttribute("data-mm-add-type");
       let target = addTarget;
       addTarget = null;
-      modal8.close();
+      modal10.close();
       window.setTimeout(function() {
         if (target && target.isConnected) {
           menumanager2.beginSubmenuAdd(type, target);
@@ -10241,7 +12488,7 @@
         }
         data.item = JSON.stringify(menumanager2.items[itemId]);
       }
-      modal8.open({
+      modal10.open({
         content: translate11("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
         data,
@@ -10249,10 +12496,10 @@
         remote: parseAjaxURI8(element.getAttribute("href") + getAjaxSuffix8()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal8.enableCloseByOverlay();
+            modal10.enableCloseByOverlay();
             return;
           }
-          let container = modal8.element(content.elements.content), form = container && container.querySelector("form"), submit3 = container ? container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]') : [], actionForm = form, path;
+          let container = modal10.element(content.elements.content), form = container && container.querySelector("form"), submit3 = container ? container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]') : [], actionForm = form, path;
           let search = container.querySelector(".search input"), blocks = container.querySelectorAll("[data-mm-type]"), filters = container.querySelectorAll("[data-mm-filter]"), urlTemplate = container.querySelector(".g-urltemplate");
           if (urlTemplate) {
             urlTemplate.dispatchEvent(new Event("input", { bubbles: true }));
@@ -10316,10 +12563,10 @@
                 post.valid.join("&"),
                 function(error, response2) {
                   if (!response2.body.success) {
-                    modal8.open({
+                    modal10.open({
                       content: response2.body.html || response2.body.message || response2.body,
                       afterOpen: function(container2) {
-                        container2 = modal8.element(container2);
+                        container2 = modal10.element(container2);
                         if (container2 && !response2.body.html && !response2.body.message) {
                           container2.style.width = "90%";
                         }
@@ -10348,7 +12595,7 @@
                         save.click();
                       }
                     }
-                    modal8.close();
+                    modal10.close();
                     toastr4.success(translate11("GENESIS_PLATFORM_JS_MENU_SETTINGS_APPLIED"), translate11("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
                   }
                   indicator5.hide(target);
@@ -10370,7 +12617,7 @@
   // platforms/common/application/configurations/dropdown-edit.js
   var dom15 = dom_default;
   var request9 = request_default;
-  var modal9 = ui_default.modal;
+  var modal11 = ui_default.modal;
   var getAjaxSuffix9 = get_ajax_suffix_default;
   var parseAjaxURI9 = get_ajax_url_default.parse;
   var History3 = history_default;
@@ -10410,13 +12657,13 @@
         editable.gConfEditAttached = true;
         editable.addEventListener("genesis:title-edit-end", function(titleEvent) {
           let detail = titleEvent.detail || { canceled: true }, title = String(detail.title || "").trim(), original = detail.original, canceled = detail.canceled;
-          let finish = function() {
+          let finish2 = function() {
             selectized.style.display = "inline-block";
             editable.style.display = "none";
             editable.removeAttribute("contenteditable");
           };
           if (canceled || title === original) {
-            finish();
+            finish2();
             return;
           }
           editButton.classList.add("disabled", "fa-spin-fast", "fa-spinner");
@@ -10425,10 +12672,10 @@
           request9("post", parseAjaxURI9(href + getAjaxSuffix9()), { title }, function(error, response) {
             let bodyResponse = response && response.body;
             if (!bodyResponse || !bodyResponse.success) {
-              modal9.open({
+              modal11.open({
                 content: bodyResponse ? bodyResponse.html || bodyResponse.message || bodyResponse : error ? error.message : "Unable to rename outline.",
                 afterOpen: function(container) {
-                  container = modal9.element(container);
+                  container = modal11.element(container);
                   if (bodyResponse && !bodyResponse.html && !bodyResponse.message && container) {
                     container.style.width = "90%";
                   }
@@ -10444,7 +12691,7 @@
               }
               refreshWordpressLinks(title, value);
             }
-            finish();
+            finish2();
             editButton.classList.remove("disabled", "fa-spin-fast", "fa-spinner");
             editButton.classList.add("fa-pencil");
           });
@@ -10458,7 +12705,7 @@
 
   // platforms/common/application/configurations/index.js
   var dom16 = dom_default;
-  var modal10 = ui_default.modal;
+  var modal12 = ui_default.modal;
   var toastr5 = ui_default.toastr;
   var request10 = request_default;
   var indicator6 = indicator_default;
@@ -10499,10 +12746,10 @@
           request10(method, parseAjaxURI10(href + getAjaxSuffix10()), { title: String(title).trim() }, function(error, response) {
             let result = response && response.body;
             if (!result || !result.success) {
-              modal10.open({
+              modal12.open({
                 content: result ? result.html || result.message || result : error ? error.message : "Unable to rename outline.",
                 afterOpen: function(container) {
-                  container = modal10.element(container);
+                  container = modal12.element(container);
                   if (result && !result.html && !result.message && container) {
                     container.style.width = "90%";
                   }
@@ -10531,17 +12778,17 @@
     };
     dom16.delegate(body, "click", "[data-genesis-outline-create], [data-genesis-outline-duplicate]", function(event, trigger) {
       event.preventDefault();
-      modal10.open({
+      modal12.open({
         content: "Loading",
         method: "post",
         overlayClickToClose: false,
         remote: parseAjaxURI10(trigger.href + getAjaxSuffix10()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal10.enableCloseByOverlay();
+            modal12.enableCloseByOverlay();
             return;
           }
-          let container = modal10.element(content.elements.content), title = container.querySelector('[name="title"]'), confirm = container.querySelector("[data-g-outline-create-confirm]");
+          let container = modal12.element(content.elements.content), title = container.querySelector('[name="title"]'), confirm = container.querySelector("[data-g-outline-create-confirm]");
           if (!title || !confirm) {
             return;
           }
@@ -10571,7 +12818,7 @@
               indicator6.hide(confirm);
               let result = resultResponse && resultResponse.body;
               if (!result || !result.success) {
-                modal10.open({ content: result ? result.html || result.message || result : error.message });
+                modal12.open({ content: result ? result.html || result.message || result : error.message });
                 return;
               }
               let base = document.querySelector("#configurations ul li"), created = document.createElement("li");
@@ -10582,7 +12829,7 @@
                 attachEditables(created.querySelectorAll("[data-title-editable]"));
               }
               toastr5.success(result.html || "Action successfully completed.", result.title || "");
-              modal10.close();
+              modal12.close();
             });
           });
           setTimeout(function() {
@@ -10622,7 +12869,7 @@
                 cancel.disabled = true;
               }
               element.click();
-              modal10.close();
+              modal12.close();
             });
             if (cancel) {
               cancel.addEventListener("click", function(cancelEvent) {
@@ -10633,7 +12880,7 @@
                 confirm.disabled = true;
                 cancel.disabled = true;
                 flags5.set("free:to:delete:" + encoded, false);
-                modal10.close();
+                modal12.close();
               });
             }
           }
@@ -10645,7 +12892,7 @@
       request10(method, parseAjaxURI10((hrefConfirm || href) + getAjaxSuffix10()), {}, function(error, response) {
         let result = response && response.body;
         if (!result || !result.success) {
-          modal10.open({ content: result ? result.html || result.message || result : error.message });
+          modal12.open({ content: result ? result.html || result.message || result : error.message });
         } else {
           let selector = document.querySelector("#configuration-selector"), currentOutline = selector ? selector.value : null, outlineDeleted = result.outline, reload = Array.from(document.querySelectorAll("[href]")).find(function(link) {
             return link.getAttribute("href") === getAjaxURL14("configurations");
@@ -10677,7 +12924,7 @@
 
   // platforms/common/application/positions/index.js
   var dom17 = dom_default;
-  var modal11 = ui_default.modal;
+  var modal13 = ui_default.modal;
   var toastr6 = ui_default.toastr;
   var request11 = request_default;
   var indicator7 = indicator_default;
@@ -10701,10 +12948,10 @@
   };
   var showError = function(error, response) {
     let result = response && response.body;
-    modal11.open({
+    modal13.open({
       content: result ? result.html || result.message || result : error ? error.message : "Request failed.",
       afterOpen: function(container) {
-        container = modal11.element(container);
+        container = modal13.element(container);
         if (result && !result.html && !result.message && container) {
           container.style.width = "90%";
         }
@@ -10744,11 +12991,11 @@
           if (detail.canceled || detail.title === detail.original) {
             return;
           }
-          let href = editable.getAttribute("data-g-config-href"), type = editable.getAttribute("data-title-editable-type"), method = (editable.getAttribute("data-g-config-method") || "post").toLowerCase(), parent = editable.closest("[id]"), editButton = parent && parent.querySelector("[data-title-edit]"), data = type === "title" ? { title: trim4(detail.title) } : { key: trim4(detail.title) }, position = parent && parent.querySelector("[data-genesis-position]");
-          if (!parent || !position) {
+          let href = editable.getAttribute("data-g-config-href"), type = editable.getAttribute("data-title-editable-type"), method = (editable.getAttribute("data-g-config-method") || "post").toLowerCase(), parent = editable.closest("[id]"), editButton = parent && parent.querySelector("[data-title-edit]"), data = type === "title" ? { title: trim4(detail.title) } : { key: trim4(detail.title) }, position2 = parent && parent.querySelector("[data-genesis-position]");
+          if (!parent || !position2) {
             return;
           }
-          data.data = position.getAttribute("data-genesis-position");
+          data.data = position2.getAttribute("data-genesis-position");
           indicator7.show(parent);
           if (editButton) {
             editButton.classList.add("disabled");
@@ -10797,7 +13044,7 @@
                 cancel.disabled = true;
               }
               element.click();
-              modal11.close();
+              modal13.close();
             });
             if (cancel) {
               cancel.addEventListener("click", function(cancelEvent) {
@@ -10808,7 +13055,7 @@
                 confirm.disabled = true;
                 cancel.disabled = true;
                 flags6.set("free:to:delete:" + encoded, false);
-                modal11.close();
+                modal13.close();
               });
             }
           }
@@ -10840,17 +13087,17 @@
     });
     dom17.delegate(body, "click", "#positions .position-add", function(event, element) {
       event.preventDefault();
-      modal11.open({
+      modal13.open({
         content: translate12("GENESIS_PLATFORM_JS_LOADING"),
         method: "get",
         overlayClickToClose: false,
         remote: parseAjaxURI11(element.href + getAjaxSuffix11()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal11.enableCloseByOverlay();
+            modal13.enableCloseByOverlay();
             return;
           }
-          let container = modal11.element(content.elements.content), search = container.querySelector(".search input"), blocks = container.querySelectorAll("[data-mm-type]"), filters = container.querySelectorAll("[data-mm-filter]"), urlTemplate = container.querySelector(".g-urltemplate");
+          let container = modal13.element(content.elements.content), search = container.querySelector(".search input"), blocks = container.querySelectorAll("[data-mm-type]"), filters = container.querySelectorAll("[data-mm-filter]"), urlTemplate = container.querySelector(".g-urltemplate");
           if (urlTemplate) {
             urlTemplate.dispatchEvent(new Event("input", { bubbles: true }));
           }
@@ -10886,19 +13133,19 @@
       if (!item || !positionElement) {
         return;
       }
-      let position = JSON.parse(positionElement.getAttribute("data-genesis-position"));
-      modal11.open({
+      let position2 = JSON.parse(positionElement.getAttribute("data-genesis-position"));
+      modal13.open({
         content: translate12("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
-        data: { position: position.name, item: item.getAttribute("data-pm-data") },
+        data: { position: position2.name, item: item.getAttribute("data-pm-data") },
         overlayClickToClose: false,
         remote: parseAjaxURI11(getAjaxURL15("positions/edit/" + item.getAttribute("data-pm-blocktype")) + getAjaxSuffix11()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal11.enableCloseByOverlay();
+            modal13.enableCloseByOverlay();
             return;
           }
-          let container = modal11.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]');
+          let container = modal13.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]');
           attachEditableValidation(container);
           if (!form || !submits.length) {
             return true;
@@ -10937,7 +13184,7 @@
                   }
                   Cards2.serialize(positionElement);
                   Cards2.updatePendingChanges();
-                  modal11.close();
+                  modal13.close();
                   toastr6.success(translate12("GENESIS_PLATFORM_JS_POSITIONS_SETTINGS_APPLIED"), translate12("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
                 }
                 target.disabled = false;
@@ -10966,7 +13213,7 @@
   });
 
   // platforms/common/application/changelog/index.js
-  var modal12 = ui_default.modal;
+  var modal14 = ui_default.modal;
   var parseAjaxURI12 = get_ajax_url_default.parse;
   var getAjaxURL16 = get_ajax_url_default.global;
   var getAjaxSuffix12 = get_ajax_suffix_default;
@@ -10987,7 +13234,7 @@
   ready8(() => {
     delegate6(document.body, "click", "[data-changelog]", (event, link) => {
       event.preventDefault();
-      modal12.open({
+      modal14.open({
         content: "Loading",
         method: "post",
         className: "genesis-dialog-theme-default genesis-modal-changelog",
@@ -10998,12 +13245,12 @@
           const wrapper = content.elements.content[0] || content.elements.content;
           wrapper.querySelectorAll("#g-changelog > ol > li > a").forEach((section) => {
             if (!section.textContent.trim()) return;
-            const current = new RegExp("#(common|".concat(window.GENESIS_PLATFORM, ")$"), "i").test(section.href);
+            const current2 = new RegExp("#(common|".concat(window.GENESIS_PLATFORM, ")$"), "i").test(section.href);
             const icon = document.createElement("i");
-            icon.className = "fa g-changelog-toggle fa-fw fa-chevron-".concat(current ? "up" : "down");
+            icon.className = "fa g-changelog-toggle fa-fw fa-chevron-".concat(current2 ? "up" : "down");
             icon.setAttribute("aria-hidden", "true");
             section.append(icon);
-            setCollapsed(section, !current);
+            setCollapsed(section, !current2);
             section.addEventListener("click", (clickEvent) => {
               clickEvent.preventDefault();
               const details = section.nextElementSibling;
@@ -11037,9 +13284,9 @@
           value[box.value] = box.checked;
         });
       } else {
-        const current = parseValue(hidden.value);
-        const options = new Set(boxes.map((box) => box.value));
-        value = (Array.isArray(current) ? current : Object.values(current || {})).map(String).filter((item) => !options.has(item));
+        const current2 = parseValue(hidden.value);
+        const options2 = new Set(boxes.map((box) => box.value));
+        value = (Array.isArray(current2) ? current2 : Object.values(current2 || {})).map(String).filter((item) => !options2.has(item));
         boxes.forEach((box) => {
           if (box.checked) value.push(box.value);
         });
@@ -11324,7 +13571,7 @@
       if (!originals) {
         return;
       }
-      let current = collectFieldsValues(force ? Array.from(originals.keys()) : null), equals = mapsEqual(originals, current, function(a, b) {
+      let current2 = collectFieldsValues(force ? Array.from(originals.keys()) : null), equals = mapsEqual(originals, current2, function(a, b) {
         if (typeof a === "string" && typeof b === "string" && a[0] === "#" && b[0] === "#") {
           return a.toLowerCase() === b.toLowerCase();
         }
@@ -11422,8 +13669,8 @@
 
   // platforms/common/application/utils/ajaxify-links.js
   var dom19 = dom_default;
-  var storage3 = /* @__PURE__ */ new Map();
-  var modal13 = ui_default.modal;
+  var storage4 = /* @__PURE__ */ new Map();
+  var modal15 = ui_default.modal;
   var Selectize5 = selectize_default;
   var indicator8 = indicator_default;
   var request12 = request_default();
@@ -11498,7 +13745,7 @@
     });
   };
   var warningButtons = function(content) {
-    content = modal13.element(content);
+    content = modal15.element(content);
     return {
       save: content && content.querySelector("[data-g-unsaved-save]"),
       discard: content && content.querySelector("[data-g-unsaved-discard]")
@@ -11525,13 +13772,13 @@
           TMP_SELECTIZE_DISABLE = false;
           return;
         }
-        let value = selectize2.getValue(), options = selectize2.Options;
-        if (!options[value]) {
+        let value = selectize2.getValue(), options2 = selectize2.Options;
+        if (!options2[value]) {
           return;
         }
         let flagCallback = function() {
           flags8.off("update:pending", flagCallback);
-          modal13.close();
+          modal15.close();
           let input = asElement8(selectize2.input);
           input.setAttribute("data-genesis-ajaxify", "");
           input.setAttribute("data-genesis-ajaxify-target", selector.getAttribute("data-genesis-ajaxify-target") || "[data-genesis-content-wrapper]");
@@ -11541,9 +13788,9 @@
           } else {
             input.removeAttribute("data-genesis-ajaxify-target-parent");
           }
-          input.setAttribute("data-genesis-ajaxify-href", options[value].url);
-          if (options[value].params) {
-            input.setAttribute("data-genesis-ajaxify-params", JSON.stringify(options[value].params));
+          input.setAttribute("data-genesis-ajaxify-href", options2[value].url);
+          if (options2[value].params) {
+            input.setAttribute("data-genesis-ajaxify-params", JSON.stringify(options2[value].params));
           } else {
             input.removeAttribute("data-genesis-ajaxify-params");
           }
@@ -11604,8 +13851,8 @@
     if (Data.doNothing) {
       return true;
     }
-    if (Object.keys(Data).length && Data.parsed !== false && storage3.has(Data.uuid)) {
-      Data = storage3.get(Data.uuid);
+    if (Object.keys(Data).length && Data.parsed !== false && storage4.has(Data.uuid)) {
+      Data = storage4.get(Data.uuid);
     }
     Data.element = asElement8(Data.element);
     let isTopNavOrMenu = false;
@@ -11648,14 +13895,14 @@
       }
     }
     if (!ERROR) {
-      modal13.closeAll();
+      modal15.closeAll();
     }
     request12.url(URI + params).data(Data.extras || {}).method(Data.extras ? "post" : "get").send(function(error, response) {
       let result = response && response.body;
       if (!result || !result.success) {
         if (!ERROR) {
           ERROR = true;
-          modal13.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
+          modal15.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
           History4.back();
         } else {
           ERROR = false;
@@ -11720,7 +13967,7 @@
       }
       let continueBack = function() {
         flags8.off("update:pending", continueBack);
-        modal13.close();
+        modal15.close();
         item.click();
         navbar.removeAttribute("tabindex");
         navbar.setAttribute("aria-hidden", "false");
@@ -11783,7 +14030,7 @@
       event.preventDefault();
       let replay = function() {
         flags8.off("update:pending", replay);
-        modal13.close();
+        modal15.close();
         element.click();
       };
       if (flags8.get("pending") && !element.matches("a.menu-item") && !element.closest("[data-menu-items]")) {
@@ -11835,7 +14082,7 @@
             };
           }
         }
-        storage3.set(uuid, Object.assign({}, data, {
+        storage4.set(uuid, Object.assign({}, data, {
           target,
           parent,
           element,
@@ -12032,7 +14279,7 @@
   var assignments_default = Assignments;
 
   // platforms/common/application/styles/index.js
-  var modal14 = ui_default.modal;
+  var modal16 = ui_default.modal;
   var fields = fields_default;
   var { ready: ready12, delegate: delegate10 } = dom_default;
   var escapeSelector2 = (value) => window.CSS && CSS.escape ? CSS.escape(value) : String(value).replace(/["\\]/g, "\\$&");
@@ -12062,7 +14309,7 @@
       const preset = swatch.closest("[data-g-styles]");
       const image = preset ? preset.querySelector("img") : null;
       if (!image) return;
-      modal14.open({
+      modal16.open({
         content: image.outerHTML,
         afterOpen(container) {
           const element = container && container[0] ? container[0] : container;
@@ -12343,8 +14590,8 @@
   var MOUSEUP = supportsPointerEvents ? ["pointerup", "pointercancel"] : ["mouseup", "touchend", "touchcancel"];
   var FOCUSIN = "focusin";
   var ColorPicker = class {
-    constructor(options) {
-      this.options = Object.assign({}, options || {});
+    constructor(options2) {
+      this.options = Object.assign({}, options2 || {});
       this._bound = /* @__PURE__ */ Object.create(null);
       this._events = /* @__PURE__ */ new Map();
       this.built = false;
@@ -12779,33 +15026,33 @@
       rgb.r = rgb.g = rgb.b = v;
     } else {
       let t1 = v;
-      let t2 = (255 - s) * v / 255;
-      let t3 = (t1 - t2) * (h % 60) / 60;
+      let t22 = (255 - s) * v / 255;
+      let t32 = (t1 - t22) * (h % 60) / 60;
       if (h === 360) h = 0;
       if (h < 60) {
         rgb.r = t1;
-        rgb.b = t2;
-        rgb.g = t2 + t3;
+        rgb.b = t22;
+        rgb.g = t22 + t32;
       } else if (h < 120) {
         rgb.g = t1;
-        rgb.b = t2;
-        rgb.r = t1 - t3;
+        rgb.b = t22;
+        rgb.r = t1 - t32;
       } else if (h < 180) {
         rgb.g = t1;
-        rgb.r = t2;
-        rgb.b = t2 + t3;
+        rgb.r = t22;
+        rgb.b = t22 + t32;
       } else if (h < 240) {
         rgb.b = t1;
-        rgb.r = t2;
-        rgb.g = t1 - t3;
+        rgb.r = t22;
+        rgb.g = t1 - t32;
       } else if (h < 300) {
         rgb.b = t1;
-        rgb.g = t2;
-        rgb.r = t2 + t3;
+        rgb.g = t22;
+        rgb.r = t22 + t32;
       } else if (h < 360) {
         rgb.r = t1;
-        rgb.g = t2;
-        rgb.b = t1 - t3;
+        rgb.g = t22;
+        rgb.b = t1 - t32;
       } else {
         rgb.r = 0;
         rgb.g = 0;
@@ -12905,7 +15152,7 @@
   var colorpicker_default = ColorPicker;
 
   // platforms/common/application/utils/frame-listener.js
-  function frameListener(element, eventName, callback, options = {}) {
+  function frameListener(element, eventName, callback, options2 = {}) {
     const target = element && element[0] ? element[0] : element;
     let frame = 0;
     let latestEvent;
@@ -12918,11 +15165,11 @@
       });
     };
     target.addEventListener(eventName, listener, {
-      capture: Boolean(options.capture),
-      passive: options.passive !== false
+      capture: Boolean(options2.capture),
+      passive: options2.passive !== false
     });
     return () => {
-      target.removeEventListener(eventName, listener, Boolean(options.capture));
+      target.removeEventListener(eventName, listener, Boolean(options2.capture));
       if (frame) window.cancelAnimationFrame(frame);
       frame = 0;
     };
@@ -12943,13 +15190,13 @@
   // platforms/common/application/particles/fonts/index.js
   var dom21 = dom_effects_default;
   var zen8 = createElement;
-  var storage4 = /* @__PURE__ */ new WeakMap();
+  var storage5 = /* @__PURE__ */ new WeakMap();
   var ready14 = dom_default.ready;
   var frameListener2 = frameListener;
   var getAjaxSuffix14 = get_ajax_suffix_default;
   var parseAjaxURI14 = get_ajax_url_default.parse;
   var getAjaxURL17 = get_ajax_url_default.global;
-  var modal15 = ui_default.modal;
+  var modal17 = ui_default.modal;
   var asyncForEach3 = async_foreach_default;
   var translate13 = translate_default;
   var inViewport = elements_viewport_default;
@@ -13066,7 +15313,7 @@
       }
       data = JSON.parse(data);
       this.field = dom21(data.field);
-      modal15.open({
+      modal17.open({
         content: translate13("GENESIS_PLATFORM_JS_LOADING"),
         className: "genesis-dialog-theme-default genesis-modal-fonts",
         remote: parseAjaxURI14(getAjaxURL17("fontpicker") + getAjaxSuffix14()),
@@ -13345,10 +15592,10 @@
           element.on("beforeshow.popover", (function(popover2) {
             let subsets = element.parent("[data-subsets]").data("subsets").split(","), content = popover2.$target.find(".genesis-popover-content"), checked2;
             content[0].replaceChildren();
-            let div, current;
+            let div, current2;
             subsets.forEach(function(cs) {
-              current = this.selected.charsets.includes(cs) ? cs == "latin" ? "checked disabled" : "checked" : "";
-              zen8("div").html('<label><input type="checkbox" ' + current + ' value="' + cs + '"/> ' + labelize(cs.replace("ext", "extended")) + "</label>").bottom(content);
+              current2 = this.selected.charsets.includes(cs) ? cs == "latin" ? "checked disabled" : "checked" : "";
+              zen8("div").html('<label><input type="checkbox" ' + current2 + ' value="' + cs + '"/> ' + labelize(cs.replace("ext", "extended")) + "</label>").bottom(content);
             }, this);
             content[0].querySelectorAll('input[type="checkbox"]').forEach(function(input) {
               input.addEventListener("change", (function() {
@@ -13387,11 +15634,11 @@
       }).bind(this));
     }
     attachFooter(container) {
-      let footer = container.find(".g-particles-footer"), select = footer.find("button.button-primary"), categories = footer.find(".font-category"), subsets = footer.find(".font-subsets"), current;
+      let footer = container.find(".g-particles-footer"), select = footer.find("button.button-primary"), categories = footer.find(".font-category"), subsets = footer.find(".font-subsets"), current2;
       select.on("click", (function() {
         if (!dom21('ul.g-fonts-list > [data-font] input[type="checkbox"]:checked')) {
           this.field.value("");
-          modal15.close();
+          modal17.close();
           return;
         }
         let name = this.selected.font.replace(/\s/g, "+"), variation = this.selected.selected, charset = this.selected.charsets;
@@ -13416,7 +15663,7 @@
         }
         this.field.emit("input");
         dom21("body").emit("input", { target: this.field });
-        modal15.close();
+        modal17.close();
       }).bind(this));
       categories.popover({
         placement: "top",
@@ -13430,8 +15677,8 @@
           if (category == "local-fonts") {
             return;
           }
-          current = this.filters.categories.includes(category) ? "checked" : "";
-          zen8("div").html('<label><input type="checkbox" ' + current + ' value="' + category + '"/> ' + labelize(category) + "</label>").bottom(content);
+          current2 = this.filters.categories.includes(category) ? "checked" : "";
+          zen8("div").html('<label><input type="checkbox" ' + current2 + ' value="' + category + '"/> ' + labelize(category) + "</label>").bottom(content);
         }, this);
         content[0].querySelectorAll('input[type="checkbox"]').forEach(function(input) {
           input.addEventListener("change", (function() {
@@ -13458,8 +15705,8 @@
         content[0].replaceChildren();
         let div;
         subs.forEach(function(sub) {
-          current = sub == this.filters.script ? "checked" : "";
-          zen8("div").html('<label><input name="font-subset[]" type="radio" ' + current + ' value="' + sub + '"/> ' + labelize(sub.replace("ext", "extended")) + "</label>").bottom(content);
+          current2 = sub == this.filters.script ? "checked" : "";
+          zen8("div").html('<label><input name="font-subset[]" type="radio" ' + current2 + ' value="' + sub + '"/> ' + labelize(sub.replace("ext", "extended")) + "</label>").bottom(content);
         }, this);
         content[0].querySelectorAll('input[type="radio"]').forEach(function(input) {
           input.addEventListener("change", (function() {
@@ -13601,10 +15848,10 @@
       if (event && event.preventDefault) {
         event.preventDefault();
       }
-      let node = element[0], FontPicker = storage4.get(node);
+      let node = element[0], FontPicker = storage5.get(node);
       if (!FontPicker) {
         FontPicker = new Fonts();
-        storage4.set(node, FontPicker);
+        storage5.set(node, FontPicker);
       }
       FontPicker.open(event, element);
     });
@@ -13625,13 +15872,13 @@
 
   // platforms/common/application/particles/icons/index.js
   var dom22 = dom_default;
-  var modal16 = ui_default.modal;
+  var modal18 = ui_default.modal;
   var popovers = popover_default;
   var getAjaxSuffix15 = get_ajax_suffix_default;
   var parseAjaxURI15 = get_ajax_url_default.parse;
   var getAjaxURL18 = get_ajax_url_default.global;
   var translate14 = translate_default;
-  var escapeHTML2 = function(value) {
+  var escapeHTML7 = function(value) {
     return String(value).replace(/[&<>"']/g, function(character) {
       return {
         "&": "&amp;",
@@ -13664,7 +15911,7 @@
       if (!field) {
         return;
       }
-      modal16.open({
+      modal18.open({
         content: translate14("GENESIS_PLATFORM_JS_LOADING"),
         className: "genesis-dialog-theme-default genesis-modal-icons",
         remote: parseAjaxURI15(getAjaxURL18("icons") + getAjaxSuffix15()),
@@ -13674,24 +15921,24 @@
           });
         },
         remoteLoaded: function(response, content) {
-          let container = modal16.element(content.elements.content), icons = container.querySelectorAll("[data-g-icon]");
+          let container = modal18.element(content.elements.content), icons = container.querySelectorAll("[data-g-icon]");
           if (!icons.length || !response.body.success) {
             container.innerHTML = response.body.html || response.body;
             return false;
           }
           let selectButton = container.querySelector("[data-g-select]"), updatePreview = function() {
-            let data = [], active = container.querySelector("[data-g-icon].active"), activeLibrary = active ? active.getAttribute("data-g-icon-library") : "", options = activeLibrary === "font-awesome" ? container.querySelectorAll("[data-g-icon-modifiers] input:checked, [data-g-icon-modifiers] select") : [];
+            let data = [], active = container.querySelector("[data-g-icon].active"), activeLibrary = active ? active.getAttribute("data-g-icon-library") : "", options2 = activeLibrary === "font-awesome" ? container.querySelectorAll("[data-g-icon-modifiers] input:checked, [data-g-icon-modifiers] select") : [];
             if (active) {
               data.push(active.getAttribute("data-g-icon"));
             }
-            options.forEach(function(option) {
+            options2.forEach(function(option) {
               if (option.value && option.value !== "fa-") {
                 data.push(option.value);
               }
             });
             let preview = container.querySelector(".g-icon-preview");
             if (preview) {
-              preview.innerHTML = '<i class="' + escapeHTML2(data.join(" ")) + '" aria-hidden="true"></i> <span>' + escapeHTML2(data[0] || "") + "</span>";
+              preview.innerHTML = '<i class="' + escapeHTML7(data.join(" ")) + '" aria-hidden="true"></i> <span>' + escapeHTML7(data[0] || "") + "</span>";
             }
             if (selectButton) {
               selectButton.disabled = !active;
@@ -13737,7 +15984,7 @@
               previewIcon.className = outputClass;
             }
             field.dispatchEvent(new Event("input", { bubbles: true }));
-            modal16.close();
+            modal18.close();
           });
           dom22.delegate(container, "change", '[data-g-icon-modifiers] input[type="checkbox"], [data-g-icon-modifiers] select', updatePreview);
           dom22.delegate(container, "change", "[data-g-icon-library], [data-g-icon-style]", applyFilters);
@@ -13751,9 +15998,9 @@
             icon.setAttribute("data-g-icon-popover", "");
             let iconName = icon.getAttribute("data-g-icon"), html = "";
             for (let size3 = 5; size3 > 0; size3--) {
-              html += '<i class="' + escapeHTML2(iconName) + " g-icon-preview-" + size3 + 'x" aria-hidden="true"></i> ';
+              html += '<i class="' + escapeHTML7(iconName) + " g-icon-preview-" + size3 + 'x" aria-hidden="true"></i> ';
             }
-            html += "<h3>" + escapeHTML2(iconName) + "</h3>";
+            html += "<h3>" + escapeHTML7(iconName) + "</h3>";
             let popover = popovers.create(icon, {
               content: html,
               placement: "auto",
@@ -13809,7 +16056,7 @@
   // platforms/common/application/particles/filepicker/index.js
   var dom23 = dom_default;
   var request13 = request_default;
-  var modal17 = ui_default.modal;
+  var modal19 = ui_default.modal;
   var popovers2 = popover_default;
   var Progresser2 = progresser_default;
   var indicator9 = indicator_default;
@@ -13818,7 +16065,7 @@
   var getAjaxURL19 = get_ajax_url_default.global;
   var translate15 = translate_default;
   var Cookie3 = cookie_default;
-  var clone2 = function(value) {
+  var clone3 = function(value) {
     return JSON.parse(JSON.stringify(value));
   };
   var parseElement = function(html) {
@@ -13848,14 +16095,14 @@
       }
     });
   };
-  var updateProgress = function(element, options) {
+  var updateProgress = function(element, options2) {
     if (!element) {
       return null;
     }
     if (!element.genesisProgresser) {
-      element.genesisProgresser = new Progresser2(element, options);
+      element.genesisProgresser = new Progresser2(element, options2);
     } else {
-      element.genesisProgresser.update(options);
+      element.genesisProgresser.update(options2);
     }
     return element.genesisProgresser;
   };
@@ -14122,7 +16369,7 @@
         let field = this.getField();
         this.data.value = field ? field.value : "";
       }
-      modal17.open({
+      modal19.open({
         method: "post",
         data: this.data,
         content: translate15("GENESIS_PLATFORM_JS_LOADING"),
@@ -14149,7 +16396,7 @@
       return '<li data-file><div class="g-thumb" data-upload-thumbnail><div></div></div><span class="g-file-name"></span><span class="g-file-size"></span><span class="g-file-mtime"></span><span class="g-file-progress" data-file-uploadprogress><span class="g-file-progress-text"></span></span></li>';
     }
     loaded(response, modalInstance) {
-      let content = modal17.element(modalInstance.elements.content), files = content && content.querySelector(".g-files"), fieldData = clone2(this.data), colors = this.colors, self2 = this;
+      let content = modal19.element(modalInstance.elements.content), files = content && content.querySelector(".g-files"), fieldData = clone3(this.data), colors = this.colors, self2 = this;
       if (!content) {
         return false;
       }
@@ -14181,7 +16428,7 @@
           this.addActiveState(element);
           let result = folderResponse && folderResponse.body;
           if (!result || !result.success) {
-            modal17.open({
+            modal19.open({
               content: result ? result.html || result.message || result : error ? error.message : "Request failed."
             });
             return;
@@ -14219,7 +16466,7 @@
         }
         let thumb = parent.querySelector(".g-thumb > div"), background = thumb && thumb.style.backgroundImage;
         if (background) {
-          modal17.open({
+          modal19.open({
             className: "genesis-dialog-theme-default genesis-modal-filepreview center",
             content: '<img src="' + background.slice(4, -1).replace(/"/g, "") + '" />'
           });
@@ -14235,7 +16482,7 @@
         request13("delete", deleteURI, function(error, deleteResponse) {
           let result = deleteResponse && deleteResponse.body;
           if (!result || !result.success) {
-            modal17.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
+            modal19.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
             return;
           }
           parent.classList.add("g-file-deleted");
@@ -14264,7 +16511,7 @@
           field.dispatchEvent(new Event("input", { bubbles: true }));
           field.dispatchEvent(new Event("change", { bubbles: true }));
         }
-        modal17.close();
+        modal19.close();
       }).bind(this));
       dom23.delegate(content, "click", "[data-files-mode]", function(event, element) {
         event.preventDefault();
@@ -14290,7 +16537,7 @@
           };
           files.className = "g-files col g-filemode-" + mode2;
           files.querySelectorAll("[data-file-uploadprogress]").forEach(function(progressElement) {
-            let config2 = clone2(progressConf);
+            let config2 = clone3(progressConf);
             if (progressElement.closest(".g-file-error")) {
               config2.fill = { color: colors.error };
               config2.value = 1;
@@ -14356,7 +16603,7 @@
   // platforms/common/application/utils/reorderable-list.js
   var directItems2 = (list2, selector, excluded) => Array.from(list2.children).filter((item) => item !== excluded && item.matches(selector));
   var ReorderableList = class {
-    constructor(list2, options = {}) {
+    constructor(list2, options2 = {}) {
       this.list = list2;
       this.options = Object.assign({
         // Items are always direct children of the list (see getItem); ':scope'
@@ -14368,7 +16615,7 @@
         draggingClass: "native-reorder-dragging",
         onStart: null,
         onEnd: null
-      }, options);
+      }, options2);
       this.drag = null;
       this.onPointerDown = this.onPointerDown.bind(this);
       this.onPointerMove = this.onPointerMove.bind(this);
@@ -14508,7 +16755,7 @@
   // platforms/common/application/particles/collections/index.js
   var dom24 = dom_default;
   var Submit5 = submit;
-  var modal18 = ui_default.modal;
+  var modal20 = ui_default.modal;
   var toastr7 = ui_default.toastr;
   var indicator10 = indicator_default;
   var request14 = request_default;
@@ -14578,20 +16825,20 @@
       if (!list2 || !template || !dataField) {
         return;
       }
-      let items = directItems3(list2), clone3 = template.cloneNode(true), title = clone3.querySelector("a"), editable = title && title.querySelector("[data-title-editable]"), editAll = list2.closest("[data-field-name]") && list2.closest("[data-field-name]").querySelector("[data-collection-editall]");
+      let items = directItems3(list2), clone4 = template.cloneNode(true), title = clone4.querySelector("a"), editable = title && title.querySelector("[data-title-editable]"), editAll = list2.closest("[data-field-name]") && list2.closest("[data-field-name]").querySelector("[data-collection-editall]");
       if (items.length) {
-        items[items.length - 1].after(clone3);
+        items[items.length - 1].after(clone4);
       } else {
-        list2.insertBefore(clone3, list2.firstChild);
+        list2.insertBefore(clone4, list2.firstChild);
       }
       if (items.length && editAll) {
         editAll.style.display = "inline-block";
       }
       title.href = title.href.replace(/%id%/g, items.length);
-      clone3.removeAttribute("style");
-      clone3.setAttribute("data-collection-item", clone3.getAttribute("data-collection-template"));
-      clone3.removeAttribute("data-collection-template");
-      clone3.removeAttribute("data-collection-nosort");
+      clone4.removeAttribute("style");
+      clone4.setAttribute("data-collection-item", clone4.getAttribute("data-collection-template"));
+      clone4.removeAttribute("data-collection-template");
+      clone4.removeAttribute("data-collection-nosort");
       if (editable) {
         editable.CollectionNew = true;
         editable.addEventListener("genesis:title-edit-exit", addNewByExit);
@@ -14640,9 +16887,9 @@
       if (!item || !list2 || !param || !dataField) {
         return;
       }
-      let items = directItems3(list2), index = items.indexOf(item), templateLink = param.querySelector("[data-collection-template] a"), clone3 = item.cloneNode(true), data = JSON.parse(dataField.value || "[]"), editAll = list2.closest("[data-field-name]") && list2.closest("[data-field-name]").querySelector("[data-collection-editall]");
-      item.after(clone3);
-      let cloneLink = clone3.querySelector("a");
+      let items = directItems3(list2), index = items.indexOf(item), templateLink = param.querySelector("[data-collection-template] a"), clone4 = item.cloneNode(true), data = JSON.parse(dataField.value || "[]"), editAll = list2.closest("[data-field-name]") && list2.closest("[data-field-name]").querySelector("[data-collection-editall]");
+      item.after(clone4);
+      let cloneLink = clone4.querySelector("a");
       if (cloneLink && templateLink) {
         cloneLink.href = templateLink.href.replace(/%id%/g, items.length + 1);
       }
@@ -14674,7 +16921,7 @@
         return;
       }
       let items = directItems3(list2), data = dataField.value || "[]", itemIndex = item ? items.indexOf(item) : -1, dataPost = { data: isEditAll ? data : JSON.stringify(JSON.parse(data)[itemIndex]) };
-      modal18.open({
+      modal20.open({
         content: translate16("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
         className: "genesis-dialog-theme-default genesis-modal-collection genesis-modal-collection-" + (isEditAll ? "editall" : "single"),
@@ -14683,11 +16930,11 @@
         remote: parseAjaxURI17(element.getAttribute("href") + getAjaxSuffix17()),
         remoteLoaded: function(response, content) {
           if (!response.body.success) {
-            modal18.enableCloseByOverlay();
+            modal20.enableCloseByOverlay();
             return;
           }
-          let container = modal18.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]'), dataValue = JSON.parse(data);
-          if (modal18.getAll().length > 1) {
+          let container = modal20.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]'), dataValue = JSON.parse(data);
+          if (modal20.getAll().length > 1) {
             container.querySelectorAll("[data-apply-and-save]").forEach(function(button) {
               button.remove();
             });
@@ -14712,7 +16959,7 @@
               request14(form.method, parseAjaxURI17(form.action + getAjaxSuffix17()), post.valid.join("&") || {}, function(error, resultResponse) {
                 let result = resultResponse && resultResponse.body;
                 if (!result || !result.success) {
-                  modal18.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
+                  modal20.open({ content: result ? result.html || result.message || result : error ? error.message : "Request failed." });
                 } else {
                   if (itemIndex !== -1) {
                     dataValue[itemIndex] = result.data;
@@ -14734,7 +16981,7 @@
                       save.click();
                     }
                   }
-                  modal18.close();
+                  modal20.close();
                   toastr7.success(translate16("GENESIS_PLATFORM_JS_GENERIC_SETTINGS_APPLIED", "Collection"), translate16("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
                 }
                 indicator10.hide(target);
@@ -14793,15 +17040,15 @@
       const template = param && param.querySelector("[data-keyvalue-template]");
       if (!list2 || !template) return;
       const items = Array.from(list2.querySelectorAll(":scope > [data-keyvalue-item]"));
-      const clone3 = template.cloneNode(true);
+      const clone4 = template.cloneNode(true);
       const last3 = items[items.length - 1];
-      if (last3) last3.after(clone3);
-      else list2.prepend(clone3);
-      clone3.removeAttribute("style");
-      clone3.setAttribute("data-keyvalue-item", clone3.getAttribute("data-keyvalue-template") || "");
-      clone3.removeAttribute("data-keyvalue-template");
-      clone3.removeAttribute("data-keyvalue-nosort");
-      const keyInput = clone3.querySelector("[data-keyvalue-key]");
+      if (last3) last3.after(clone4);
+      else list2.prepend(clone4);
+      clone4.removeAttribute("style");
+      clone4.setAttribute("data-keyvalue-item", clone4.getAttribute("data-keyvalue-template") || "");
+      clone4.removeAttribute("data-keyvalue-template");
+      clone4.removeAttribute("data-keyvalue-nosort");
+      const keyInput = clone4.querySelector("[data-keyvalue-key]");
       if (keyInput) keyInput.focus();
     });
     delegate12(body, "click", "[data-keyvalue-remove]", (event, element) => {
@@ -14876,15 +17123,15 @@
       if (!parent || !list2 || !template) return;
       parent.querySelectorAll("[data-keyvalue-item]").forEach((item) => item.remove());
       JSON.parse(element.value).forEach((object) => {
-        const clone3 = template.cloneNode(true);
+        const clone4 = template.cloneNode(true);
         const key = Object.keys(object).shift();
-        list2.appendChild(clone3);
-        clone3.removeAttribute("style");
-        clone3.setAttribute("data-keyvalue-item", clone3.getAttribute("data-keyvalue-template") || "");
-        clone3.removeAttribute("data-keyvalue-template");
-        clone3.removeAttribute("data-keyvalue-nosort");
-        clone3.querySelector("[data-keyvalue-key]").value = key;
-        clone3.querySelector("[data-keyvalue-value]").value = object[key];
+        list2.appendChild(clone4);
+        clone4.removeAttribute("style");
+        clone4.setAttribute("data-keyvalue-item", clone4.getAttribute("data-keyvalue-template") || "");
+        clone4.removeAttribute("data-keyvalue-template");
+        clone4.removeAttribute("data-keyvalue-nosort");
+        clone4.querySelector("[data-keyvalue-key]").value = key;
+        clone4.querySelector("[data-keyvalue-value]").value = object[key];
       });
     });
   });
@@ -14892,7 +17139,7 @@
 
   // platforms/common/application/particles/instancepicker/index.js
   var Submit6 = submit;
-  var modal19 = ui_default.modal;
+  var modal21 = ui_default.modal;
   var request15 = request_default;
   var { ready: ready17, delegate: delegate13 } = dom_default;
   var parseAjaxURI18 = get_ajax_url_default.parse;
@@ -14956,7 +17203,7 @@
       }
       if (data.modal_close) return;
       const remoteURL = parseAjaxURI18(getAjaxURL20(uri) + getAjaxSuffix18());
-      modal19.open({
+      modal21.open({
         content: translate18("GENESIS_PLATFORM_JS_LOADING"),
         method: !value || data.type === "module" ? "get" : "post",
         data: !value || data.type === "module" ? {} : value,
@@ -14964,7 +17211,7 @@
         remote: remoteURL,
         remoteLoaded: (response, modalInstance) => {
           if (!response.body.success) {
-            modal19.enableCloseByOverlay();
+            modal21.enableCloseByOverlay();
             return;
           }
           const content = modalInstance.elements.content[0];
@@ -15008,7 +17255,7 @@
               post.valid.join("&") || {},
               (error, saveResponse) => {
                 if (!saveResponse.body.success) {
-                  modal19.open({
+                  modal21.open({
                     content: saveResponse.body.html || saveResponse.body.message || saveResponse.body,
                     afterOpen: (container) => {
                       if (!saveResponse.body.html && !saveResponse.body.message) container.style({ width: "90%" });
@@ -15020,7 +17267,7 @@
                   field.dispatchEvent(new Event("change", { bubbles: true }));
                   if (title) title.textContent = saveResponse.body.item.title;
                 }
-                modal19.close();
+                modal21.close();
                 hideIndicator2(submit3);
                 WordpressWidgetsCustomizer2(field);
               }
@@ -15047,7 +17294,7 @@
   // platforms/common/application/pagesettings/index.js
   var dom25 = dom_default;
   var Submit7 = submit;
-  var modal20 = ui_default.modal;
+  var modal22 = ui_default.modal;
   var toastr8 = ui_default.toastr;
   var indicator11 = indicator_default;
   var request16 = request_default;
@@ -15132,15 +17379,15 @@
         return;
       }
       let itemData = item.getAttribute("data-atom-picked"), dataValue = JSON.parse(dataField.value || "[]");
-      modal20.open({
+      modal22.open({
         content: translate19("GENESIS_PLATFORM_JS_LOADING"),
         method: "post",
         data: { data: itemData },
         overlayClickToClose: false,
         remote: parseAjaxURI19(trigger.getAttribute("href") + getAjaxSuffix19()),
         remoteLoaded: function(response, content) {
-          let container = modal20.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]');
-          if (modal20.getAll().length > 1) {
+          let container = modal22.element(content.elements.content), form = container.querySelector("form"), submits = container.querySelectorAll('input[type="submit"], button[type="submit"], [data-apply-and-save]');
+          if (modal22.getAll().length > 1) {
             container.querySelectorAll("[data-apply-and-save]").forEach(function(button) {
               button.remove();
             });
@@ -15165,10 +17412,10 @@
               request16(form.method, parseAjaxURI19(form.action + getAjaxSuffix19()), post.valid.join("&") || {}, function(error, resultResponse) {
                 let result = resultResponse && resultResponse.body;
                 if (!result || !result.success) {
-                  modal20.open({
+                  modal22.open({
                     content: result ? result.html || result.message || result : error ? error.message : "Request failed.",
                     afterOpen: function(modalContainer) {
-                      modalContainer = modal20.element(modalContainer);
+                      modalContainer = modal22.element(modalContainer);
                       if (result && !result.html && !result.message && modalContainer) {
                         modalContainer.style.width = "90%";
                       }
@@ -15202,7 +17449,7 @@
                       save.click();
                     }
                   }
-                  modal20.close();
+                  modal22.close();
                   toastr8.success(translate19("GENESIS_PLATFORM_JS_GENERIC_SETTINGS_APPLIED", "Atom"), translate19("GENESIS_PLATFORM_JS_SETTINGS_APPLIED"));
                 }
                 indicator11.hide(target);
@@ -15245,9 +17492,9 @@
     return Number.isFinite(parsed) ? parsed : fallback;
   };
   var Tooltip = class {
-    constructor(target, options = {}) {
+    constructor(target, options2 = {}) {
       this.target = target;
-      this.options = Object.assign({}, defaults5, options);
+      this.options = Object.assign({}, defaults5, options2);
       this.element = document.createElement("div");
       this.element.setAttribute("role", "tooltip");
       this.hidden = true;
@@ -15477,7 +17724,7 @@
   var ready18 = dom_default.ready;
   var request17 = request_default;
   var ui = ui_default;
-  var modal21 = ui.modal;
+  var modal23 = ui.modal;
   var toastr9 = ui.toastr;
   var parseAjaxURI20 = get_ajax_url_default.parse;
   var getAjaxURL21 = get_ajax_url_default.global;
@@ -15498,8 +17745,8 @@
   };
   var interpolate = function(template, replacements) {
     return String(template == null ? "" : template).replace(/\{\{([^}]+)}}/g, function(match, path) {
-      let value = path.split(".").reduce(function(current, key) {
-        return current == null ? void 0 : current[key];
+      let value = path.split(".").reduce(function(current2, key) {
+        return current2 == null ? void 0 : current2[key];
       }, replacements);
       return value == null ? "" : String(value);
     });
@@ -15722,17 +17969,17 @@
       body[0].dispatchEvent(new CustomEvent("updateOriginalFields"));
       request17("post", saveURL, data, function(error, response) {
         if (!response.body.success) {
-          modal21.open({
+          modal23.open({
             content: response.body.html || response.body.message || response.body,
             afterOpen: function(container) {
-              container = modal21.element(container);
+              container = modal23.element(container);
               if (container && !response.body.html && !response.body.message) {
                 container.style.width = "90%";
               }
             }
           });
         } else {
-          modal21.close();
+          modal23.close();
           if (dom26("#styles")) {
             extras = "<br />" + (response.body.warning ? "<hr />" + response.body.title + "<br />" + response.body.html : translate20("GENESIS_PLATFORM_JS_CSS_COMPILED"));
           }
@@ -15774,11 +18021,11 @@
       $title.text(trim5($title.text()));
       $title.attribute("contenteditable", true);
       title.focus();
-      let range = document.createRange(), selection;
-      range.selectNodeContents(title);
+      let range2 = document.createRange(), selection;
+      range2.selectNodeContents(title);
       selection = window.getSelection();
       selection.removeAllRanges();
-      selection.addRange(range);
+      selection.addRange(range2);
       title.gStoredTitle = trim5($title.text());
       title.gTitleEditCanceled = false;
       $title.emit("title-edit-start", title.gStoredTitle);
@@ -15845,10 +18092,10 @@
       indicator12.showIndicator();
       request17(method, parseAjaxURI20(href + getAjaxSuffix20()), function(error, response) {
         if (!response.body.success) {
-          modal21.open({
+          modal23.open({
             content: response.body.html || response.body.message || response.body,
             afterOpen: function(container) {
-              container = modal21.element(container);
+              container = modal23.element(container);
               if (container && !response.body.html && !response.body.message) {
                 container.style.width = "90%";
               }

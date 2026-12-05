@@ -6,6 +6,7 @@ import __module4 from '../ui/drag.drop.js';
 import __module5 from '../ui/eraser.js';
 import __module6 from '../utils/flags-state.js';
 import __module7 from '../utils/deep-equals.js';
+import LayoutOperations from './operations.js';
 
 "use strict";
 let EventEmitter = __module0,
@@ -68,6 +69,26 @@ let singles = {
 
 };
 
+/**
+ * The destination (structure.js) a drop placeholder stands for: after the layout element before
+ * it, before the one after it, or inside its parent when it is alone there.
+ */
+let destinationAt = function(placeholder, moving) {
+    let parent = placeholder.parentElement,
+        siblings = Array.from(parent.children),
+        index = siblings.indexOf(placeholder),
+        usable = function(element) {
+            return element !== moving && element.hasAttribute('data-lm-id') && !element.classList.contains('original-placeholder');
+        },
+        previous = siblings.slice(0, index).reverse().find(usable),
+        next = siblings.slice(index + 1).find(usable);
+
+    if (previous) { return { target: previous, position: 'after' }; }
+    if (next) { return { target: next, position: 'before' }; }
+    let container = parent.hasAttribute('data-lm-root') ? null : parent.closest('[data-lm-id]');
+    return { target: container, position: 'inside' };
+};
+
 let LayoutManagerDefinition = {
     options: {},
 
@@ -89,11 +110,17 @@ let LayoutManagerDefinition = {
             .on('dragdrop:location', this.bound('location'))
             .on('dragdrop:nolocation', this.bound('nolocation'))
             .on('dragdrop:stop', this.bound('stop'))
+            .on('dragdrop:stop:erase', this.bound('removeElement'))
             .on('dragdrop:stop:animation', this.bound('stopAnimation'));
 
         this.builder = this.options.builder;
         this.history = this.options.history;
         this.savestate = this.options.savestate || null;
+        // Drag and drop changes the layout through the shared layout operations (the editor
+        // replaces this instance with its own, see editor.js).
+        if (!this.operations) {
+            this.operations = this.options.operations || new LayoutOperations({ builder: this.builder, history: this.history });
+        }
 
         singles.disable();
     },
@@ -429,29 +456,13 @@ let LayoutManagerDefinition = {
 
         this.dragdrop.detachDragEvents();
 
-        this.builder.remove(this.block.getId());
-
-        let children = this.block.block.search('[data-lm-id]');
-        if (children && children.length) {
-            children.forEach(function(child) {
-                this.builder.remove(dom(child).data('lm-id'));
-            }, this);
-        }
-
-        this.block.block.remove();
-
-        // Rebalance the surviving Bootstrap spans after the removed column is
-        // gone. No percentage widths or inline flex styles are involved.
-        this.builder.normalizeGridColumns(root[0]);
-
         if (this.placeholder) { this.placeholder.remove(); }
         if (this.original) { this.original.remove(); }
+
+        let node = this.block.block[0];
         this.element = this.block = null;
-
         singles.disable();
-        singles.cleanup(this.builder);
-
-        this.history.push(this.builder.serialize(), this.history.get().preset);
+        this.operations.remove(node);
         root.removeClass('moving');
 
     },
@@ -480,88 +491,25 @@ let LayoutManagerDefinition = {
             return;
         }
 
-        target = dom(target);
-
-        let wrapper, insider,
-            blockWasNew         = this.block.isNew(),
-            type                = this.block.getType(),
-            targetId            = target.data('lm-id'),
-            targetType          = !targetId ? false : get(this.builder.map, targetId) ? get(this.builder.map, targetId).getType() : target.data('lm-blocktype'),
-            placeholderParent   = this.placeholder.parent();
-
-        if (!placeholderParent) { return; }
-
-        let parentId   = placeholderParent.data('lm-id'),
-            parentType = get(this.builder.map, parentId || '') ? get(this.builder.map, parentId).getType() : false;
+        let placeholder = this.placeholder[0],
+            node = this.block.block[0];
+        if (!placeholder.parentElement || this.block.isNew()) {
+            this.placeholder.remove();
+            return;
+        }
 
         this.original.remove();
-
-        // A preset already owns its Bootstrap block. Register the dragged
-        // particle as that block's child instead of manufacturing another
-        // wrapper block (which would appear as a new column beside it).
-        if (blockWasNew && type !== 'block' && type !== 'grid' && targetType === 'block' && parentType === 'block') {
-            insider = new Blocks[type]({
-                id: this.block.block.data('lm-id'),
-                type: type,
-                subtype: this.element.data('lm-blocksubtype'),
-                title: this.element.text(),
-                builder: this.builder
-            }).setLayout(this.block.block);
-
-            this.block = insider;
-            this.builder.add(insider);
-            insider.emit('rendered', insider, get(this.builder.map, parentId));
-        }
-
-        // case 1: it's a new particle dropped in the LM, we need to wrap it inside a block
-        if (type !== 'block' && type !== 'grid' && ((targetType === 'section' || targetType === 'grid') || (targetType === 'block' && parentType !== 'block'))) {
-            wrapper = new Blocks.block({
-                builder: this.builder
-            }).adopt(this.block.block);
-
-            insider = new Blocks[type]({
-                id: this.block.block.data('lm-id'),
-                type: type,
-                subtype: this.element.data('lm-blocksubtype'),
-                title: this.element.text(),
-                builder: this.builder
-            }).setLayout(this.block.block);
-
-            wrapper.setColumnSpan(12);
-
-            this.block = wrapper;
-            this.builder.add(wrapper);
-            this.builder.add(insider);
-
-            insider.emit('rendered', insider, wrapper);
-            wrapper.emit('rendered', wrapper, null);
-
-        }
-
-        // Moving an existing Bootstrap column only changes its DOM location.
-        // The shared normalizer assigns integer spans after insertion.
-        if (this.originalType === 'block' && this.block.getType() === 'block') {
-            this.block.block.attribute('style', null);
-        }
-
-        if (type === 'grid' && !siblings) {
-            let plus = this.block.block.parent('[data-lm-blocktype="section"]').find('.fa-plus');
-            if (plus) { plus.emit('click'); }
-        }
-
-        this.block.insert(this.placeholder);
+        let destination = destinationAt(placeholder, node);
         this.placeholder.remove();
 
-        if (blockWasNew) {
-            this.element.attribute('style', null);
-        }
-
+        // Moving an existing Bootstrap column only changes its DOM location.
+        if (this.originalType === 'block') { this.block.block.attribute('style', null); }
 
         singles.disable();
-        singles.cleanup(this.builder);
-        this.builder.normalizeGridColumns();
-
-        this.history.push(this.builder.serialize(), this.history.get().preset);
+        if (!this.operations.move(node, destination)) {
+            // An invalid destination changes nothing: the element stays where it was.
+            singles.cleanup(this.builder);
+        }
     },
 
     stopAnimation: function(element) {

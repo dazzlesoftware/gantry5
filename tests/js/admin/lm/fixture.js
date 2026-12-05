@@ -50,3 +50,19 @@ export const node = (id) => document.querySelector('[data-lm-root] [data-lm-id="
 export const openDialog = () => document.querySelector('.genesis-dialog:not(.genesis-closing) .genesis-content');
 export const openDialogs = () => Array.from(document.querySelectorAll('.genesis-dialog:not(.genesis-closing) .genesis-content'));
 export const childIds = (id) => Array.from(node(id).children).map((child) => child.getAttribute('data-lm-id')).filter(Boolean);
+
+/** The actions menu button of a layout element (lm/editor.js). */
+export const actionsButton = (id) => Array.from(node(id).querySelectorAll('[data-lm-actions]')).find((button) => button.closest('[data-lm-id]') === node(id));
+export const openMenu = () => document.querySelector('.lm-action-menu');
+/** A menu entry by its translation key (tests run without translations: the labels are the keys). */
+export const menuItem = (key) => Array.from(document.querySelectorAll('.lm-action-menu [role="menuitem"]'))
+    .find((item) => item.querySelector('.lm-action-menu-label').textContent === 'GENESIS_PLATFORM_JS_LM_' + key) || null;
+export const menuLabels = () => Array.from(document.querySelectorAll('.lm-action-menu [role="menuitem"] .lm-action-menu-label'))
+    .map((label) => label.textContent.replace('GENESIS_PLATFORM_JS_LM_', ''));
+/** Opens the actions menu of an element and runs one of its entries. */
+export const runAction = (id, key) => {
+    actionsButton(id).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    const item = menuItem(key);
+    if (!item) throw new Error('No "' + key + '" action for ' + id + ': ' + menuLabels().join(', '));
+    item.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+};

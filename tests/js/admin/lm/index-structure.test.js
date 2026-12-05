@@ -2,7 +2,7 @@
 // layout picker edge cases.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { click, finishModalAnimations, flush, mockFetch } from '../../helpers.js';
-import { childIds, layout, load, node, openDialog } from './fixture.js';
+import { childIds, layout, load, node, openDialog, runAction, menuLabels, actionsButton } from './fixture.js';
 
 let lm;
 const lastSnapshot = () => lm.history.get().data;
@@ -14,34 +14,36 @@ describe('lm/index: structure actions', () => {
         lm = await load();
     });
 
-    it('ignores structure, add-row and row-layout buttons outside their block', () => {
+    it('ignores add-row, row-layout and actions buttons outside their block', () => {
         document.querySelector('[data-genesis-container]').insertAdjacentHTML('beforeend',
-            '<button data-lm-structure-menu></button><span class="section-addrow"></span><button data-lm-row-layout></button><button data-lm-div-addrow></button>');
-        ['[data-lm-structure-menu]', '.section-addrow', '[data-lm-row-layout]', '[data-lm-div-addrow]'].forEach((selector) => {
+            '<span class="section-addrow"></span><button data-lm-row-layout></button><button data-lm-div-addrow></button><button data-lm-actions></button>');
+        ['.section-addrow', '[data-lm-row-layout]', '[data-lm-div-addrow]'].forEach((selector) => {
             const event = click(document.querySelector('[data-genesis-container] > ' + selector));
             expect(event.defaultPrevented).toBe(true);
             expect(openDialog()).toBeNull();
         });
+        click(document.querySelector('[data-genesis-container] > [data-lm-actions]'));
+        expect(document.querySelector('.lm-action-menu')).toBeNull();
     });
 
     it('the div menu offers settings but no row layout, and settings opens the div settings', async () => {
         lm.builder.insert('d1', { type: 'div', subtype: 'div', attributes: { tag: 'div' } }, 'b2');
         const fetchMock = mockFetch(() => ({ success: true, html: '<p>Div settings</p>' }));
-        click(node('d1').querySelector('[data-lm-structure-menu]'));
-        const dialog = openDialog();
-        expect(dialog.querySelector('h3').textContent).toBe('GENESIS_PLATFORM_JS_LM_DIV');
-        expect(dialog.querySelector('[data-lm-structure-action="layout"]')).toBeNull();
-        click(dialog.querySelector('[data-lm-structure-action="settings"]'));
+        click(actionsButton('d1'));
+        expect(document.querySelector('.lm-action-menu').getAttribute('aria-label')).toBe('GENESIS_PLATFORM_JS_LM_ACTIONS_FOR');
+        expect(menuLabels()).toContain('CONFIGURE');
+        expect(menuLabels()).not.toContain('ROW_CHANGE_LAYOUT');
+        runAction('d1', 'CONFIGURE');
         await flush();
         expect(fetchMock.calls).toHaveLength(1);
         expect(fetchMock.calls[0].url).toContain('/layout/div/d1');
         expect(openDialog().textContent).toContain('Div settings');
     });
 
-    it('the row menu has no settings entry', () => {
-        click(node('g1').querySelector('[data-lm-structure-menu]'));
-        expect(openDialog().querySelector('h3').textContent).toBe('GENESIS_PLATFORM_JS_LM_ROW');
-        expect(openDialog().querySelector('[data-lm-structure-action="settings"]')).toBeNull();
+    it('the row menu offers the row settings, the column layout and the row moves', () => {
+        click(actionsButton('g1'));
+        expect(menuLabels()).toEqual(expect.arrayContaining(['ROW_SETTINGS', 'ROW_CHANGE_LAYOUT', 'DUPLICATE', 'REMOVE']));
+        expect(menuLabels()).not.toContain('CONFIGURE');
     });
 
     it('the row layout button opens the picker for that row', async () => {
@@ -65,8 +67,7 @@ describe('lm/index: structure actions', () => {
         lm = await load([{ id: 'g1', type: 'grid', attributes: { layoutPreset: 'bootstrap' }, children: [
             { id: 'b1', type: 'block', attributes: { columns: { xs: 12 } }, children: [] }
         ] }, { id: 's1', type: 'section', subtype: 'main', title: 'Main', children: [] }]);
-        click(node('g1').querySelector('[data-lm-structure-menu]'));
-        click(openDialog().querySelector('[data-lm-structure-action="duplicate"]'));
+        runAction('g1', 'DUPLICATE');
         const top = Array.from(document.querySelector('[data-lm-root]').children).map((child) => child.getAttribute('data-lm-blocktype'));
         expect(top).toEqual(['grid', 'grid', 'section']);
         expect(lastSnapshot().map((item) => item.type)).toEqual(['grid', 'grid', 'section']);
@@ -122,8 +123,7 @@ describe('lm/index: row layout edge cases', () => {
 
     const openLayout = async (id = 'g1') => {
         finishModalAnimations();
-        click(node(id).querySelector('[data-lm-structure-menu]'));
-        click(openDialog().querySelector('[data-lm-structure-action="layout"]'));
+        runAction(id, 'ROW_CHANGE_LAYOUT');
         finishModalAnimations();
         await flush();
         return openDialog();

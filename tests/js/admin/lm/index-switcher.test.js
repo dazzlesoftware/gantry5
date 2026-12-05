@@ -2,14 +2,14 @@
 // layout preset switcher popover.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { click, finishModalAnimations, fire, flush, formBody, mockFetch, textResponse } from '../../helpers.js';
-import { layout, load, node, openDialog, openDialogs } from './fixture.js';
+import { layout, load, node, openDialog, openDialogs, runAction, menuLabels, actionsButton } from './fixture.js';
 
 let lm;
 const back = () => document.querySelector('[data-lm-back]');
 const forward = () => document.querySelector('[data-lm-forward]');
 const notice = () => document.querySelector('#lm-no-layout');
 const title = () => document.querySelector('.layout-title small').textContent;
-const removeLogo = () => click(node('logo-1').querySelector('[data-lm-particle-remove]'));
+const removeLogo = () => runAction('logo-1', 'REMOVE');
 
 describe('lm/index: history buttons', () => {
     beforeEach(async () => {
@@ -29,8 +29,7 @@ describe('lm/index: history buttons', () => {
         removeLogo();
         click(back());
         expect(forward().classList.contains('disabled')).toBe(false);
-        click(node('g1').querySelector('[data-lm-structure-menu]'));
-        click(openDialog().querySelector('[data-lm-structure-action="remove"]'));
+        runAction('g1', 'REMOVE');
         expect(forward().classList.contains('disabled')).toBe(true);
         expect(back().classList.contains('disabled')).toBe(false);
         expect(lm.history.session).toHaveLength(2);
@@ -46,8 +45,7 @@ describe('lm/index: history buttons', () => {
 
     it('redo keeps forward enabled until the last step', () => {
         removeLogo();
-        click(node('g1').querySelector('[data-lm-structure-menu]'));
-        click(openDialog().querySelector('[data-lm-structure-action="remove"]'));
+        runAction('g1', 'REMOVE');
         click(back());
         click(back());
         click(forward());
@@ -103,10 +101,10 @@ describe('lm/index: pages without a title or notice', () => {
         expect(node('s9')).not.toBeNull();
     });
 
-    it('a remove button outside a particle does nothing', () => {
-        document.querySelector('[data-genesis-container]').insertAdjacentHTML('beforeend', '<i data-lm-particle-remove></i>');
-        const event = click(document.querySelector('[data-genesis-container] > [data-lm-particle-remove]'));
-        expect(event.defaultPrevented).toBe(true);
+    it('an actions button outside the layout does nothing', () => {
+        document.querySelector('[data-genesis-container]').insertAdjacentHTML('beforeend', '<button data-lm-actions></button>');
+        click(document.querySelector('[data-genesis-container] > [data-lm-actions]'));
+        expect(document.querySelector('.lm-action-menu')).toBeNull();
         expect(lm.history.session).toHaveLength(1);
     });
 

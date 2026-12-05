@@ -16,7 +16,7 @@ describe('lm/index: keyboard access to block actions', () => {
     });
 
     it('every icon action is a focusable, named button that is not hidden from assistive technology', () => {
-        const icons = [...document.querySelectorAll('[data-lm-root] i[data-lm-settings], [data-lm-root] i[data-lm-particle-remove]')];
+        const icons = [...document.querySelectorAll('[data-lm-root] i[data-lm-settings], [data-lm-root] i[role="button"]')];
         expect(icons.length).toBeGreaterThan(0);
         for (const icon of icons) {
             expect(icon.getAttribute('role')).toBe('button');

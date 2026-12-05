@@ -1,5 +1,6 @@
 import __module0 from './base.js';
 import __module1 from '../../utils/get-ajax-url.js';
+import translate from '../../utils/translate.js';
 
 "use strict";
 
@@ -16,8 +17,10 @@ class Atom extends Base {
     // A narrow block cuts its title with an ellipsis; the title attribute keeps
     // the full text available on hover.
     syncTitleTooltip() {
-        let titleElement = this.block && this.block[0] && this.block[0].querySelector('.title');
+        let titleElement = this.block && this.block[0] && this.block[0].querySelector('.title'),
+            actions = this.block && this.block[0] && this.block[0].querySelector('[data-lm-actions]');
         if (titleElement) { titleElement.setAttribute('title', titleElement.textContent); }
+        if (titleElement && actions) { actions.setAttribute('aria-label', translate('GENESIS_PLATFORM_JS_LM_ACTIONS_FOR', titleElement.textContent)); }
         return this;
     }
 

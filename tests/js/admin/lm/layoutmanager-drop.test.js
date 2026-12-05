@@ -265,69 +265,44 @@ describe('lm/layoutmanager: nolocation, removeElement and stop', () => {
         expect(builder.map.b1).toBeDefined();
     });
 
-    it('stop() on an unmatched new particle without placeholder drops nothing', () => {
-        newParticle();
-        lm.placeholder = null;
-        lm.dragdrop.matched = false;
-        lm.stop({}, node('b0'));
-        expect(history.index).toBe(0);
-    });
-
-    it('stop() registers a new particle as the child of an empty preset column', () => {
-        builder.insert('be', { type: 'block', attributes: { columns: { xs: 6 } } }, 'g2');
-        newParticle();
-        lm.location({}, { x: 'before', y: 'above' }, node('be'));
-        lm.dragdrop.matched = node('be');
-        lm.stop({}, node('be'));
-        const particle = node('be').querySelector(':scope > [data-lm-blocktype="particle"]');
-        expect(particle).not.toBeNull();
-        expect(builder.get(particle.dataset.lmId).getTitle()).toBe('Custom HTML');
-        // No extra column was created next to the preset one.
-        expect(ids(node('g2'))).toEqual(['b2', 'be']);
-        const serial = history.get().data[0].children[1].children[1];
-        expect(serial.children[0]).toMatchObject({ type: 'particle', subtype: 'custom', title: 'Custom HTML' });
-    });
-
-    it('stop() wraps a new particle dropped on a target the builder does not know', () => {
-        builder.insert('g3', { type: 'grid', attributes: {} }, 's1');
-        newParticle();
-        lm.location({}, { x: 'before', y: 'above' }, node('g3'));
-        lm.dragdrop.matched = node('g3');
-        const unknown = document.createElement('div');
-        unknown.setAttribute('data-lm-id', 'unknown');
-        unknown.setAttribute('data-lm-blocktype', 'section');
-        lm.stop({}, unknown);
-        const wrapper = node('g3').querySelector(':scope > [data-lm-blocktype="block"]');
-        expect(wrapper).not.toBeNull();
-        expect(wrapper.querySelector('[data-lm-blocktype="particle"]')).not.toBeNull();
-    });
-
-    it('stop() on a target without an id keeps the dragged particle as is', () => {
-        builder.get('b2').setAttributes({});
+    it('stop() moves a dropped particle through the operations layer as one history step', () => {
+        const moved = vi.fn();
+        lm.operations.on('change', moved);
         lm.start({}, dom(node('p1')));
-        lm.location({}, { x: 'other', y: 'below' }, node('b2'));
+        node('b2').appendChild(placeholder()); // DragDrop/location() put it after the menu
         lm.dragdrop.matched = node('b2');
-        lm.stop({}, document.createElement('div'));
-        expect(node('b2').lastElementChild).toBe(node('p1'));
+        lm.stop({}, node('b2'));
+        expect(ids(node('b2'))).toEqual(['p2', 'p1']);
+        // The emptied column went away and the row was rebalanced.
+        expect(builder.map.b1).toBeUndefined();
+        expect(ids(node('g1'))).toEqual(['bA', 'b0']);
+        expect(history.index).toBe(1);
+        expect(moved).toHaveBeenCalledTimes(1);
         expect(history.get().data[0].children[1].children[0].children.map((p) => p.id)).toEqual(['p2', 'p1']);
     });
 
-    it('stop() moving the only row out of a section emits click on its add-row icon', () => {
+    it('stop() on an invalid destination leaves the element where it was', () => {
+        lm.start({}, dom(node('p1')));
+        // A particle can never sit at the top level of the page.
+        document.querySelector('[data-lm-root]').appendChild(placeholder());
+        lm.dragdrop.matched = document.querySelector('[data-lm-root]');
+        lm.stop({}, document.querySelector('[data-lm-root]'));
+        expect(node('p1').parentElement).toBe(node('b1'));
+        expect(history.index).toBe(0);
+    });
+
+    it('stop() moving the only row out of a section leaves that section an empty row', () => {
         builder.insert('s2', { type: 'section', subtype: 'footer', title: 'Footer' }, false);
         builder.insert('g9', { type: 'grid', attributes: {} }, 's2');
-        const lone = node('g9');
-        builder.insert('b9', { type: 'block', attributes: { columns: { xs: 12 } } }, lone.dataset.lmId);
-        // The section's own add-row icon; emit() reaches listeners bound with on().
-        const plus = node('s2').querySelector('.section-addrow .fa-plus');
-        const clicked = vi.fn();
-        dom(plus).on('click', clicked);
-        const element = dom(lone);
-        lm.start({}, element);
+        builder.insert('b9', { type: 'block', attributes: { columns: { xs: 12 } } }, 'g9');
+        lm.start({}, dom(node('g9')));
         lm.location({}, { x: 'before', y: 'above' }, node('g1'));
         lm.dragdrop.matched = node('g1');
         lm.stop({}, node('g1'));
-        expect(ids(node('s1'))[0]).toBe(lone.dataset.lmId);
-        expect(clicked).toHaveBeenCalled();
+        expect(ids(node('s1'))[0]).toBe('g9');
+        const rows = node('s2').querySelectorAll(':scope > [data-lm-blocktype="grid"]');
+        expect(rows).toHaveLength(1);
+        expect(rows[0].querySelector('[data-lm-blocktype="block"]')).toBeNull();
     });
 });
 

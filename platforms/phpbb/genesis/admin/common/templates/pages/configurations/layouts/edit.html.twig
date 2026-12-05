@@ -84,15 +84,37 @@
             <span class="title">{{ 'GENESIS_PLATFORM_LAYOUT'|trans }} <small>({{ preset_title|default('GENESIS_PLATFORM_LM_PRESET_UNKNOWN'|trans) }})</small></span>
         </h2>
 
-        <div class="lm-newblocks clearfix" data-lm-blocktypes="">
-            {#<a class="button" href="{{ genesis.route('picker/particles')|e }}" data-lm-addparticle=""><i class="fa fa-plus" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_NEW_PARTICLE'|trans }}</span></a>#}
+        <div class="lm-newblocks lm-toolbar clearfix" data-lm-blocktypes="">
+            <span class="lm-toolbar-start">
+                {# Reorder mode: the layout as an outline next to the visual layout (lm/reorder-tree.js). #}
+                <button type="button" class="button" data-lm-reorder aria-pressed="false" aria-controls="lm-reorder-panel">
+                    <i class="fa fa-fw fa-sitemap" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LM_REORDER'|trans }}</span>
+                </button>
+                {# Drag and drop is optional: every rearrangement is also available from the element menus. #}
+                <button type="button" class="button" data-lm-dragdrop aria-pressed="true">
+                    <i class="fa fa-fw fa-hand-paper" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LM_DRAGDROP'|trans }}</span>
+                </button>
+                <details class="lm-shortcuts">
+                    <summary class="button"><i class="fa fa-fw fa-keyboard" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LM_SHORTCUTS'|trans }}</span></summary>
+                    <dl class="lm-shortcuts-list">
+                        <dt><kbd>Ctrl</kbd> / <kbd>&#8984;</kbd> + <kbd>Z</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_UNDO'|trans }}</dd>
+                        <dt><kbd>Ctrl</kbd> / <kbd>&#8984;</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>, <kbd>Ctrl</kbd> + <kbd>Y</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_REDO'|trans }}</dd>
+                        <dt><kbd>Alt</kbd> + <kbd>&larr;</kbd> <kbd>&rarr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_MOVE'|trans }}</dd>
+                        <dt><kbd>Alt</kbd> + <kbd>Home</kbd> / <kbd>End</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_FIRST_LAST'|trans }}</dd>
+                        <dt><kbd>Shift</kbd> + <kbd>F10</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_MENU'|trans }}</dd>
+                        <dt><kbd>Esc</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_CANCEL'|trans }}</dd>
+                        <dt><kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>Space</kbd> <kbd>Enter</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_TREE'|trans }}</dd>
+                    </dl>
+                </details>
+            </span>
             <span class="float-end">
-                <button data-lm-back="" href="#" class="button disabled" aria-disabled="true"><i class="fa fa-fw fa-arrow-left" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_UNDO'|trans }}</button>
-                {#<a href="#" class="button"><i class="fa fa-fw fa-history" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_HISTORY'|trans }}</span></a>#}
-                <button data-lm-forward="" href="#" class="button disabled" aria-disabled="true">{{ 'GENESIS_PLATFORM_REDO'|trans }} <i class="fa fa-fw fa-arrow-right" aria-hidden="true"></i></button>
+                <span class="lm-unsaved-status" data-lm-unsaved hidden><i class="far fa-fw fa-circle" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_LM_UNSAVED'|trans }}</span>
+                <button type="button" data-lm-back="" class="button disabled" aria-disabled="true" aria-keyshortcuts="Control+Z"><i class="fa fa-fw fa-arrow-left" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_UNDO'|trans }}</button>
+                <button type="button" data-lm-forward="" class="button disabled" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z Control+Y">{{ 'GENESIS_PLATFORM_REDO'|trans }} <i class="fa fa-fw fa-arrow-right" aria-hidden="true"></i></button>
             </span>
         </div>
-        <div id="page">
+        <div id="page" class="lm-editor-area">
+            <aside id="lm-reorder-panel" data-lm-reorder-panel hidden aria-labelledby="lm-reorder-title"></aside>
             <div class="lm-blocks"
                  data-lm-page="{{ page_id }}"
                  data-lm-preset="{{ preset|json_encode|e('html_attr') }}"

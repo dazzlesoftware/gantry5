@@ -169,14 +169,9 @@ describe('lm/layoutmanager', () => {
         expect(builder.map.b1).toBeDefined();
     });
 
-    it('stop() wraps a new particle dropped into an empty grid in a new block', () => {
+    it('stop() drops a particle into an empty row inside a new full-width column', () => {
         builder.insert('g3', { type: 'grid', attributes: {} }, 's1');
-        const picker = document.createElement('div');
-        picker.className = 'particles-container';
-        picker.innerHTML = '<div data-lm-blocktype="particle" data-lm-blocksubtype="custom" data-lm-subtype="custom">Custom HTML</div>';
-        document.body.appendChild(picker);
-        const element = dom(picker.firstElementChild);
-        lm.dragdrop.element = element;
+        const element = dom(node('p1'));
         lm.start({}, element);
         lm.location({}, { x: 'before', y: 'above' }, node('g3'));
         expect(lm.placeholder[0].parentElement).toBe(node('g3'));
@@ -186,10 +181,9 @@ describe('lm/layoutmanager', () => {
         const block = node('g3').querySelector(':scope > [data-lm-blocktype="block"]');
         expect(block).not.toBeNull();
         expect(block.classList.contains('col-12')).toBe(true);
-        const particle = block.querySelector('[data-lm-blocktype="particle"]');
-        expect(builder.get(particle.dataset.lmId).getTitle()).toBe('Custom HTML');
+        expect(block.querySelector('[data-lm-id="p1"]')).not.toBeNull();
         const serialGrid = history.get().data[0].children.find((grid) => grid.id === 'g3');
-        expect(serialGrid.children[0].children[0]).toMatchObject({ type: 'particle', subtype: 'custom', title: 'Custom HTML' });
+        expect(serialGrid.children[0].children[0]).toMatchObject({ id: 'p1' });
     });
 
     it('removeElement() erases the dragged block and its children and rebalances spans', () => {

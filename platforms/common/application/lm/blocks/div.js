@@ -20,8 +20,8 @@ class Div extends Base {
                         translate('GENESIS_PLATFORM_JS_LM_ADD_NESTED_ROW') + '"><i class="fa fa-plus" aria-hidden="true"></i></button>' +
                     '<i role="button" tabindex="0" class="fa fa-cog" data-lm-nodrag data-lm-settings="' + settingsUri + '" aria-label="' +
                         translate('GENESIS_PLATFORM_JS_LM_CONFIGURE_SETTINGS', 'Div') + '"></i>' +
-                    '<button type="button" data-lm-nodrag data-lm-structure-menu aria-label="' +
-                        translate('GENESIS_PLATFORM_JS_LM_MORE_ACTIONS') + '"><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button>' +
+                    '<button type="button" data-lm-nodrag data-lm-actions aria-haspopup="menu" aria-expanded="false" aria-label="' +
+                        translate('GENESIS_PLATFORM_JS_LM_ACTIONS_FOR', translate('GENESIS_PLATFORM_JS_LM_DIV')) + '"><i class="fa fa-ellipsis-h" aria-hidden="true"></i></button>' +
                 '</span>' +
             '</div>' +
         '</div>';
