@@ -110,8 +110,10 @@ pending or partial, `[ ]` not done, `[!]` blocked (reason given).
 
 ## 11. Blockers and follow-ups
 
-- Full integration suite exhausted 1 GB of memory in scssphp at ~30% in the baseline run before Pulse was complete
-  (a test that compiles many themes in one process); run the theme-related tests with `--filter`.
+- Resolved: the full integration suite exhausted 1 GB of memory in one process. Cause: without OPcache, PHP keeps the
+  strings of every included file until the process ends, and the suite includes thousands of compiled configuration,
+  blueprint and Twig files of every theme (10 themes of ThemeSettingsValidationTest: 114 MB without OPcache, 35 MB
+  with). `bin/test` now passes `-d opcache.enable_cli=1` (tests/README.md).
 - Core particles in dark mode (light surfaces): see README, *Known limitations*.
 - WordPress/Grav/phpBB variants: done (see README, *Other platforms*). Grav and phpBB have no content provider, and Grav's
   header search needs the SimpleSearch plugin (not in the e2e images; without it the Search Bar is hidden).

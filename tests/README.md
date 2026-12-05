@@ -18,6 +18,15 @@ Shortcuts: `bin/tools/windows/php-tests.bat` and `bin/tools/unix/php-tests.sh` (
 WampServer folders (`C:/wamp64/bin/php/php8.4.*`). CI runs every suite on each
 version (`.github/workflows/tests.yaml`).
 
+`bin/test` runs PHP with OPcache enabled (`-d opcache.enable_cli=1`, see `OPCACHE` in `bin/test`). The integration
+tests include thousands of compiled configuration, blueprint and Twig files; without OPcache PHP keeps them in the
+process until it ends, and the integration suite outgrows the 1 GB memory limit. When running PHPUnit directly on
+`phpunit.integration.xml.dist`, pass the same options:
+
+```bash
+php -d opcache.enable_cli=1 -d opcache.memory_consumption=512 -d opcache.interned_strings_buffer=64     -d opcache.max_accelerated_files=100000 tests/phpunit.phar -c phpunit.integration.xml.dist
+```
+
 ## Layout
 
 One folder per PHP version. **Every folder runs on every PHP version**: code

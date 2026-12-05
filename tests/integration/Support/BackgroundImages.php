@@ -23,6 +23,12 @@ final class BackgroundImages
     /** @var array<string, ?array{colours: list<array{float, float, float, float}>, covers: bool}> */
     private static array $cache = [];
 
+    /** Empties the cache (IntegrationTestCase::tearDownAfterClass(): it is shared by the tests of a class only). */
+    public static function clearCache(): void
+    {
+        self::$cache = [];
+    }
+
     /**
      * @param string $layer one layer of a background-image value
      * @param list<string> $folders folders that relative url()s are resolved against (the stylesheet's first)

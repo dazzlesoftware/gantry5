@@ -68,6 +68,12 @@ final class CssCascade
     /** @var array<string, array{0: list<array<string, mixed>>, 1: int}> parsed stylesheets (md5 => selectors, rule count) */
     private static array $parsed = [];
 
+    /** Empties the cache (IntegrationTestCase::tearDownAfterClass(): it is shared by the tests of a class only). */
+    public static function clearCache(): void
+    {
+        self::$parsed = [];
+    }
+
     /** @var list<array<string, mixed>> selectors of the stylesheet being parsed */
     private array $sheet = [];
 
