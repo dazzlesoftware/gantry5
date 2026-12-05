@@ -4642,6 +4642,16 @@
     constructor(options) {
       super(options);
       this.on("changed", this.hasChanged);
+      this.syncTitleTooltip();
+    }
+    // A narrow block cuts its title with an ellipsis; the title attribute keeps
+    // the full text available on hover.
+    syncTitleTooltip() {
+      let titleElement = this.block && this.block[0] && this.block[0].querySelector(".title");
+      if (titleElement) {
+        titleElement.setAttribute("title", titleElement.textContent);
+      }
+      return this;
     }
     updateTitle(title) {
       let titleElement = this.block[0].querySelector(".title");
@@ -4649,7 +4659,7 @@
         titleElement.textContent = title;
       }
       this.setTitle(title);
-      return this;
+      return this.syncTitleTooltip();
     }
     layout() {
       let settingsUri = getAjaxURL5(this.getPageId() + "/layout/" + this.getType() + "/" + this.getId()), subtype = this.getSubType() ? 'data-lm-blocksubtype="' + this.getSubType() + '"' : "";

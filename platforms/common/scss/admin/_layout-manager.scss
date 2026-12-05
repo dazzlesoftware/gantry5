@@ -483,6 +483,12 @@ $atom: #9055AF;
             margin-right: 6px;
             position: relative;
             white-space: nowrap;
+            // The text and the action icons share the row: the text shrinks (and
+            // ends with an ellipsis) instead of running under the icons of a
+            // narrow block. Flex order follows the writing direction (RTL).
+            display: flex;
+            align-items: flex-start;
+            min-height: 52px; // atoms (no icon) as tall as particles
 
 
             &.g-inheriting {
@@ -501,8 +507,9 @@ $atom: #9055AF;
             > span {
                 position: relative;
                 z-index: 2;
-                display: inline-block;
-                width: 100%;
+                display: block;
+                flex: 1 1 auto;
+                min-width: 0;
 
                 span {
                     display: block;
@@ -519,9 +526,9 @@ $atom: #9055AF;
 
                 .icon {
                     width: auto;
-                    float: left;
+                    float: inline-start;
                     line-height: 2.5rem;
-                    margin-right: 13px;
+                    margin-inline-end: 13px;
                     opacity: 0.7;
                 }
 
@@ -535,16 +542,20 @@ $atom: #9055AF;
                 }
             }
 
+            // In the flow (not absolutely positioned over the text): it keeps its
+            // width and spans the block's full height, the padding cancelled.
             .float-end {
-                position: absolute;
-                right: 13px;
-                top: 0;
-                bottom: 0;
-                line-height: 50px;
-                float: inherit;
+                position: relative;
+                flex: 0 0 auto;
+                align-self: stretch;
+                display: flex;
+                align-items: center;
+                margin-block: -6px;
+                margin-inline-start: 6px;
+                float: none;
 
                 i {
-                    line-height: 52px;
+                    line-height: 1;
                     cursor: pointer;
                     position: relative;
                     z-index: 2;
@@ -552,14 +563,13 @@ $atom: #9055AF;
 
                 .particle-actions {
                     display: inline-flex;
+                    align-self: flex-start;
                     align-items: center;
                     gap: 9px;
                     height: 30px;
-                    margin-left: 7px;
                     padding: 0 9px;
-                    border-radius: 0 0 0 5px;
+                    border-end-start-radius: 5px;
                     background: rgba($black, 0.16);
-                    vertical-align: top;
 
                     i {
                         line-height: 30px;
@@ -699,7 +709,7 @@ $atom: #9055AF;
             }
 
             > span .title, > span .font-small, > span .icon {
-                margin-left: 15px;
+                margin-inline-start: 15px;
             }
         }
     }

@@ -52,6 +52,32 @@ adminTest.describe('Genesis admin', () => {
     await expect(page.locator('[data-save="Layout"]').first()).toBeVisible();
   });
 
+  adminTest('layout manager: a narrow block truncates its title instead of putting the actions over it', async ({ page, platform }) => {
+    await openGenesis(page, platform);
+    await gotoNav(page, platform, 'layout');
+    const block = page.locator('.lm-blocks [data-lm-blocktype="particle"]').first();
+    await expect(block).toBeVisible();
+    // Read-only: the block is narrowed in the page only, nothing is saved.
+    for (const dir of ['ltr', 'rtl']) {
+      const result = await block.evaluate((node: HTMLElement, direction) => {
+        document.documentElement.setAttribute('dir', direction);
+        node.style.width = '140px';
+        node.style.maxWidth = '140px';
+        const title = node.querySelector<HTMLElement>('.title')!;
+        title.textContent = 'A particle title far too long for its column';
+        const t = title.getBoundingClientRect();
+        const a = node.querySelector('.float-end')!.getBoundingClientRect();
+        return {
+          overlap: Math.min(t.right, a.right) > Math.max(t.left, a.left) && Math.min(t.bottom, a.bottom) > Math.max(t.top, a.top),
+          truncated: title.scrollWidth > title.clientWidth,
+          ellipsis: getComputedStyle(title).textOverflow,
+          actionsInside: a.left >= node.getBoundingClientRect().left - 1 && a.right <= node.getBoundingClientRect().right + 1,
+        };
+      }, dir);
+      expect(result, `${dir}: title and actions of a 140px block`).toEqual({ overlap: false, truncated: true, ellipsis: 'ellipsis', actionsInside: true });
+    }
+  });
+
   adminTest('styles page renders the style panels', async ({ page, platform }) => {
     await openGenesis(page, platform);
     await gotoNav(page, platform, 'styles');

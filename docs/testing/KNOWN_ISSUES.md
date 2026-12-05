@@ -112,8 +112,9 @@ up every instance, and Kovana's menus open and close independently. Guard:
   transparent middle; measuring that would need layout geometry the helpers do not compute.
 - Not fixed: some theme menus use Font Awesome carets without loading the icon font (empty glyph
   boxes); this predates the current work.
-- Not fixed (cosmetic): in the layout manager, the block action icons overlap a narrow block's
-  title (for example "Logo / Image" in a small column).
+- Fixed: in the layout manager, the block action icons no longer overlap a narrow block's title
+  (for example "Logo / Image" in a small column): the title ends with an ellipsis and keeps its
+  full text in a tooltip, also right to left (`block-title.test.js`, `admin.spec.ts`).
 
 ## Visual baselines
 
