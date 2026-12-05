@@ -20,6 +20,8 @@
         {% endfor %}
     {% endif %}
     {% set method = (platform ? platform.method : particle.method)|default('get') == 'post' ? 'post' : 'get' %}
+    {# No site search (Grav without SimpleSearch, ...) and no action of its own: nothing to submit to, no form. #}
+    {% if action %}
     <div class="pulse-search {{ particle.class|e }}" data-pulse-search{% if particle.shortcut|default(1) %} data-pulse-search-shortcut{% endif %}>
         <button type="button" class="btn btn-icon btn-ghost pulse-search-open" aria-expanded="false" aria-controls="{{ id|e }}-form">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="visually-hidden">{{ particle.label|default('Search') }}</span>
@@ -39,10 +41,13 @@
             {% if method == 'get' %}
                 {% for name, value in query %}<input type="hidden" name="{{ name|e }}" value="{{ value|e }}">{% endfor %}
             {% endif %}
-            {% for name, value in (platform ? platform.hidden : particle.hidden)|default({}) %}<input type="hidden" name="{{ name|e }}" value="{{ value|e }}">{% endfor %}
+            {# The platform's hidden fields are a map; the particle's Extra Parameters (collection.keyvalue) a list of maps. #}
+            {% set hidden = platform ? [platform.hidden|default({})] : particle.hidden|default([]) %}
+            {% for pairs in hidden %}{% for name, value in pairs %}<input type="hidden" name="{{ name|e }}" value="{{ value|e }}">{% endfor %}{% endfor %}
             <button type="submit" class="btn btn-secondary-soft pulse-search-submit">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="visually-hidden">Submit search</span>
             </button>
         </form>
     </div>
+    {% endif %}
 {% endblock %}

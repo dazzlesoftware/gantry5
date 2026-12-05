@@ -247,8 +247,6 @@ function gravScss(string $slug): string
 {
     return <<<SCSS
 // Grav platform styles for {$slug}.
-\$output-bourbon-deprecation-warnings: false;
-@import "vendor/bourbon/bourbon";
 
 @import "configuration/genesis-core/base";
 @import "configuration/grav/base";
@@ -266,7 +264,7 @@ function gravCoreScss(): string
 #g-page-surround {
     #grav-login {
         .secondary-accent {
-            @include breakpoint(mobile-only) {
+            @include media-breakpoint-down(md) {
                 text-align: center;
             }
 
@@ -283,7 +281,7 @@ function gravCoreScss(): string
             .rememberme {
                 padding-top: 12px;
 
-                @include breakpoint(mobile-only) {
+                @include media-breakpoint-down(md) {
                     display: block;
                     float: none;
                 }

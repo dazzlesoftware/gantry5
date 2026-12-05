@@ -69,12 +69,17 @@ class Platform extends BasePlatform
 
     /**
      * The site search: the SimpleSearch plugin, opened by a script (route/query + separator + keywords).
+     * None (null: search particles render no form) when SimpleSearch is not installed or is disabled, as its
+     * results page would not exist.
      *
-     * @return array{action: string, method: string, field: string, type: string, client: string, separator: string, min_length: mixed}
+     * @return array{action: string, method: string, field: string, type: string, client: string, separator: string, min_length: mixed}|null
      */
     public function searchForm(): ?array
     {
         $config = Grav::instance()['config'];
+        if (!$config->get('plugins.simplesearch.enabled')) {
+            return null;
+        }
         $route = (string) $config->get('plugins.simplesearch.route');
         $minLength = $config->get('plugins.simplesearch.min_query_length');
 

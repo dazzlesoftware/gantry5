@@ -477,7 +477,8 @@ class OutlineArchive
     /**
      * Reads and parses the outline files of an extracted archive (outlines/<outline>/...yaml)
      * without writing anything: [outline => [relative path => YAML]], the base outline first.
-     * Outlines without configuration files are left out; invalid or non-map YAML is refused.
+     * Outlines without configuration files are left out; invalid or non-map YAML is refused, and so is a layout
+     * that is not in layout format 3 (assertLayoutFormat()).
      *
      * @param bool $includeAssignments false to leave out the assignments.yaml files
      * @return array<string, array<string, string>>
@@ -505,7 +506,10 @@ class OutlineArchive
                     throw new \RuntimeException('Invalid export file.', 400);
                 }
 
-                $this->parseConfiguration($raw);
+                $data = $this->parseConfiguration($raw);
+                if (strcasecmp($relPath, 'layout.yaml') === 0) {
+                    static::assertLayoutFormat($data, $entry);
+                }
                 $files[$relPath] = $raw;
             }
 
@@ -834,6 +838,25 @@ class OutlineArchive
         }
 
         return $data;
+    }
+
+    /**
+     * A layout of an archive must be in layout format 3 (`version: 3` and a `layout` map), the only one Genesis
+     * reads (LayoutReader). Older layouts would be imported as outlines that cannot be loaded, reported only in the
+     * PHP error log ("Only Bootstrap layout format 3 is supported."); the archive is refused instead.
+     */
+    public static function assertLayoutFormat(mixed $layout, string $outline): void
+    {
+        if ($layout === null) {
+            return;
+        }
+
+        if (!is_array($layout) || (int) ($layout['version'] ?? 0) !== 3 || !is_array($layout['layout'] ?? null)) {
+            throw new \RuntimeException(sprintf(
+                'The layout of outline "%s" is not in layout format 3. Export the outline again with this version of Genesis.',
+                $outline
+            ), 400);
+        }
     }
 
     /**

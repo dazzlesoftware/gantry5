@@ -25,9 +25,9 @@
     "totalFiles": 335,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 309,
+      "first_party_source": 306,
       "generated_bundle": 4,
-      "platform_owned_integration": 3,
+      "platform_owned_integration": 6,
       "third_party_vendored": 14
     },
     "areas": {
@@ -4094,9 +4094,9 @@
         "tests/js/README.md",
         "tests/php83/JavaScriptInventoryTest.php"
       ],
-      "bytes": 11423,
-      "lines": 233,
-      "sha256": "bfb561c3480b5867b5eceb37eac2c79b8f427718ae93d53f9f68d771d6afe5e3",
+      "bytes": 11501,
+      "lines": 234,
+      "sha256": "9a6ba0dec9505c5cb418f52def0d00ead547a69fa870546a50d91545777dd73d",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -14479,8 +14479,8 @@
     {
       "path": "themes/pulse/phpbb/template/ajax.js",
       "area": "recovered_theme",
-      "classification": "first_party_source",
-      "owner": "Genesis",
+      "classification": "platform_owned_integration",
+      "owner": "phpBB platform integration",
       "generatedFrom": null,
       "entryPoint": false,
       "activeReferenceCount": 2,
@@ -14515,8 +14515,8 @@
     {
       "path": "themes/pulse/phpbb/template/forum_fn.js",
       "area": "recovered_theme",
-      "classification": "first_party_source",
-      "owner": "Genesis",
+      "classification": "platform_owned_integration",
+      "owner": "phpBB platform integration",
       "generatedFrom": null,
       "entryPoint": false,
       "activeReferenceCount": 6,
@@ -14562,8 +14562,8 @@
     {
       "path": "themes/pulse/phpbb/template/timezone.js",
       "area": "recovered_theme",
-      "classification": "first_party_source",
-      "owner": "Genesis",
+      "classification": "platform_owned_integration",
+      "owner": "phpBB platform integration",
       "generatedFrom": null,
       "entryPoint": false,
       "activeReferenceCount": 1,

@@ -23,16 +23,17 @@ interface Expected {
   login: RegExp;
   /** Registration link of a guest, or null when the site does not allow registration (the default). */
   register: RegExp | null;
-  /** The site search: the field name, and the URL a search for "Genesis" opens. */
-  search: { field: string; url: RegExp };
+  /** The site search: the field name, and the URL a search for "Genesis" opens; null: none (no search form). */
+  search: { field: string; url: RegExp } | null;
 }
 
 const EXPECTED: Record<Other, Expected> = {
   // WordPress: Settings > General > Membership is off by default.
   wordpress: { css: 'wordpress', login: /\/wp-login\.php\?redirect_to=/, register: null, search: { field: 's', url: /[?&]s=Genesis/ } },
-  // Grav: the Login plugin (registration off by default); SimpleSearch takes the keywords in the path.
-  grav: { css: 'grav', login: /\/login$/, register: null, search: { field: 'searchfield', url: /\/query:Genesis$/ } },
-  grav2: { css: 'grav', login: /\/login$/, register: null, search: { field: 'searchfield', url: /\/query:Genesis$/ } },
+  // Grav: the Login plugin (registration off by default). No search form: the test images have no SimpleSearch
+  // plugin, so Platform::searchForm() is null (with SimpleSearch, pulse.js opens <route>/query:<words>).
+  grav: { css: 'grav', login: /\/login$/, register: null, search: null },
+  grav2: { css: 'grav', login: /\/login$/, register: null, search: null },
   // phpBB: registration is open by default; the board search.
   phpbb: { css: 'phpbb', login: /ucp\.php\?mode=login/, register: /ucp\.php\?mode=register/, search: { field: 'keywords', url: /search\.php\?keywords=Genesis/ } },
 };
@@ -139,6 +140,10 @@ test.describe('Pulse search and accounts', () => {
   test('the header search uses the platform search', async ({ page, platform }) => {
     const search = expected(platform.name).search;
     await open(page, '/');
+    if (!search) {
+      await expect(page.locator('.pulse-header .pulse-search')).toHaveCount(0);
+      return;
+    }
     const input = page.locator('.pulse-header input[type="search"]');
     await expect(input).toHaveAttribute('name', search.field);
     if (page.viewportSize()!.width < 768) {

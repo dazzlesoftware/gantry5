@@ -52,7 +52,8 @@ const classify = (file, source) => {
     const name = posix.basename(file);
     if (generatedFiles.has(file)) return 'generated_bundle';
     if (name === 'gulpfile.js' || file === 'bin/audit-javascript.mjs') return 'build_tool';
-    if (/themes\/argon\/phpbb\/template\//.test(file)) return 'platform_owned_integration';
+    // phpBB styles: prosilver's own scripts, copied into each Genesis style.
+    if (/themes\/[^/]+\/phpbb\/template\//.test(file)) return 'platform_owned_integration';
     if (file.startsWith('assets/common/application/') || file.startsWith('platforms/common/application/')) {
         return 'first_party_source';
     }

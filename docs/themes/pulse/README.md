@@ -103,7 +103,7 @@ under *Appearance > Themes > Add New*, and activate Pulse (or the child theme, c
 
 **Grav**: build with `php bin/build grav-dev`, install the Genesis plugin and `grav-tpl_pulse_*.zip` (Admin plugin or
 `bin/gpm direct-install`), and set `system.pages.theme: pulse`. The Login plugin enables the account menu; the
-SimpleSearch plugin is needed for the header search.
+SimpleSearch plugin enables the header search (without it the Search Bar is hidden).
 
 **phpBB**: build with `php bin/build phpbb-dev`, install the Genesis extension, copy the style to `styles/pulse` from
 `phpbb-style_pulse_*.zip`, install it under *ACP > Customise > Styles* and make it the default style.
@@ -384,8 +384,8 @@ Pulse is ready for, but does not implement, a streaming platform:
 - `genesis.platform.searchForm()` on Joomla builds a com_search form, which Joomla 4+ no longer has; Pulse's search
   bar uses Smart Search directly and only falls back to that form when its action is emptied.
 - Grav without the Login plugin has no account service: the Account Menu shows the sign-in and register links entered
-  in the particle, and Action Buttons treat every visitor as a guest. The header search on Grav needs the SimpleSearch
-  plugin (otherwise its results page does not exist).
+  in the particle, and Action Buttons treat every visitor as a guest. Without the SimpleSearch plugin Grav has no site
+  search, and the Search Bar renders nothing (unless an action is set in the particle).
 - Grav and phpBB have no Genesis content provider: media particles there use manual items, and their `home` preset
   is the default shell.
 - Videos are files only (MP4/WebM URLs); there is no streaming (HLS/DASH), captions track or audio in the

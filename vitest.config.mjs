@@ -7,10 +7,13 @@ const fromRoot = (path) => fileURLToPath(new URL(path, import.meta.url));
 // and the frontend scripts (assets/common/application). See tests/js/README.md.
 export default defineConfig({
     resolve: {
-        alias: {
-            '@admin': fromRoot('./platforms/common/application'),
-            '@frontend': fromRoot('./assets/common/application')
-        }
+        alias: [
+            { find: '@admin', replacement: fromRoot('./platforms/common/application') },
+            { find: '@frontend', replacement: fromRoot('./assets/common/application') },
+            // Bootstrap's ES module build, as in the bundle (esbuild): Node's resolution would load its CommonJS
+            // build, whose module namespace has only a default export, so window.bootstrap had no components.
+            { find: /^bootstrap$/, replacement: fromRoot('./assets/common/node_modules/bootstrap/dist/js/bootstrap.esm.js') }
+        ]
     },
     test: {
         environment: 'jsdom',

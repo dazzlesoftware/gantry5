@@ -180,6 +180,52 @@ final class OutlineArchiveTest extends IntegrationTestCase
     }
 
     /**
+     * Layouts must be in layout format 3: an older layout (version 2, or format 3 without its layout map) is
+     * refused before anything is written, instead of becoming an outline that cannot be loaded.
+     */
+    public function testLayoutsOfAnOlderFormatAreRefused(): void
+    {
+        $this->siteFile('target/default/styles.yaml', "accent: {}
+");
+        $layouts = [
+            "version: 2
+preset:
+  name: default
+layout:
+  /header/: []
+",
+            "version: 3
+preset:
+  name: default
+",
+            "preset:
+  name: default
+layout:
+  /header/: []
+",
+        ];
+        foreach ($layouts as $layout) {
+            $this->siteFile('archive/default/layout.yaml', $layout);
+            try {
+                $this->archive->importOutlines($this->site . '/archive', $this->site . '/target');
+                self::fail('A layout that is not format 3 is refused: ' . $layout);
+            } catch (\RuntimeException $e) {
+                self::assertSame(400, $e->getCode());
+                self::assertStringContainsString('"default" is not in layout format 3', $e->getMessage());
+            }
+            self::assertSame(['accent' => []], Yaml::parseFile($this->site . '/target/default/styles.yaml'), 'Nothing was replaced.');
+        }
+
+        $this->siteFile('archive/default/layout.yaml', "version: 3
+preset:
+  name: default
+layout:
+  /header/: []
+");
+        self::assertSame(['default'], $this->archive->importOutlines($this->site . '/archive', $this->site . '/target'));
+    }
+
+    /**
      * Media files of an archive: only allowed types with safe names are copied; theme files only
      * from images/; SVG files with scripts and files without a target are skipped.
      */

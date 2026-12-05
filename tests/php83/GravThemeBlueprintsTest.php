@@ -45,4 +45,20 @@ final class GravThemeBlueprintsTest extends TestCase
         self::assertStringContainsString("grav: ['1.7', '2.0']", $generator, 'The generator writes the same compatibility.');
         self::assertStringContainsString("name: genesis, version: '>=1.0'", $generator);
     }
+
+    /**
+     * The generated adapters (blueprints, theme class, SCSS) are what the generator writes today.
+     *
+     * Regression: the generator still wrote the former breakpoint mixins and Bourbon after the adapters had moved to
+     * Bootstrap's, so running it rewrote the SCSS of 46 themes.
+     */
+    public function testTheGeneratedGravAdaptersAreUpToDate(): void
+    {
+        $command = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__, 2) . '/bin/generate-grav-themes.php') . ' --check';
+        exec($command . ' 2>&1', $output, $code);
+
+        self::assertSame(0, $code, "Run php bin/generate-grav-themes.php:
+" . implode("
+", $output));
+    }
 }
