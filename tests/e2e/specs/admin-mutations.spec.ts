@@ -1,74 +1,12 @@
-import type { Page, TestInfo } from '@playwright/test';
 import { adminTest as test, expect } from '../support/fixtures';
-import { gotoHeader, gotoNav, mouseDrag, openGenesis, saveAndWait, waitForGenesisAjax, waitForIdle } from '../support/genesis';
-import type { Platform } from '../support/platforms';
+import { gotoNav, mouseDrag, openGenesis, saveAndWait, waitForGenesisAjax } from '../support/genesis';
+import { createOutline, deleteOutline, openOutlineLayout, openOutlines, titleMatch, uniq } from '../support/outlines';
 
 /**
  * Admin checks that change data (desktop viewport only, tagged @mutating).
  * Tests of a file run in order in one worker (fullyParallel: false); bin/e2e runs them with one worker,
  * after the read-only checks. They restore what they change: outlines they create are deleted, edited particle/style values are put back.
  */
-
-/** Genesis title-cases outline titles ("E2E abc" -> "E2e Abc"). */
-const titleMatch = (title: string) => new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-
-const uniq = (testInfo: TestInfo) => `${testInfo.project.metadata.browser}${Date.now().toString(36).slice(-5)}`;
-
-async function openOutlines(page: Page, platform: Platform) {
-  await openGenesis(page, platform);
-  await gotoHeader(page, platform, 'Outlines');
-  await expect(page.locator('[data-genesis-outline-create]').first()).toBeVisible();
-}
-
-/** Creates an outline from the default preset and returns its id. */
-async function createOutline(page: Page, platform: Platform, title: string): Promise<string> {
-  await openOutlines(page, platform);
-  const form = waitForGenesisAjax(page, platform, 'configurations/create', 'POST');
-  await page.locator('[data-genesis-outline-create]').first().click();
-  await form;
-  const dialog = page.locator('.genesis-dialog');
-  await expect(dialog.locator('input[name="title"]')).toBeVisible();
-  await dialog.locator('input[name="title"]').fill(title);
-  const created = waitForGenesisAjax(page, platform, 'create/new', 'POST');
-  await dialog.locator('[data-g-outline-create-confirm]').click();
-  const json = await (await created).json();
-  expect(json.success, JSON.stringify(json).slice(0, 300)).not.toBe(false);
-  const id = String(json.id ?? '').replace(/^outline-/, '');
-  expect(id, 'id of the created outline').not.toBe('');
-  await expect(page.locator(`#outline-${id}`)).toBeVisible();
-  await expect(page.locator(`#outline-${id}`)).toContainText(titleMatch(title));
-  // Persisted: listed after a full reload. (The card inserted right after creation lacks the Duplicate
-  // button until the page is reloaded: OutlineCollection is a container factory, see tests/e2e/README.md.)
-  await openOutlines(page, platform);
-  await expect(page.locator(`#outline-${id}`)).toContainText(titleMatch(title));
-  return id;
-}
-
-async function deleteOutline(page: Page, platform: Platform, id: string) {
-  await openOutlines(page, platform);
-  const card = page.locator(`#outline-${id}`);
-  await expect(card).toBeVisible();
-  const confirm = waitForGenesisAjax(page, platform, new RegExp(`${id}/delete(?!/)`), 'GET');
-  await card.locator('[data-g-config="delete"]').click();
-  await confirm;
-  const deleted = waitForGenesisAjax(page, platform, `${id}/delete/confirm`, 'POST');
-  await page.locator('.genesis-dialog [data-g-delete-confirm]').click();
-  const json = await (await deleted).json();
-  expect(json.success, JSON.stringify(json).slice(0, 300)).not.toBe(false);
-  await expect(card).toHaveCount(0);
-  // Persisted: still gone after a full reload.
-  await openOutlines(page, platform);
-  await expect(page.locator(`#outline-${id}`)).toHaveCount(0);
-}
-
-async function openOutlineLayout(page: Page, platform: Platform, id: string) {
-  await openOutlines(page, platform);
-  const ajax = waitForGenesisAjax(page, platform, `configurations/${id}/layout`);
-  await page.locator(`#outline-${id} .outline-actions a.button-primary`).click();
-  expect((await ajax).status()).toBe(200);
-  await expect(page.locator('.lm-blocks[data-lm-root]')).toBeVisible();
-  await waitForIdle(page);
-}
 
 test.describe('@mutating Genesis admin changes', () => {
   test('outline create, duplicate and delete', async ({ page, platform }, testInfo) => {

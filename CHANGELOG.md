@@ -1,5 +1,20 @@
 # 1.0.0
 
+## Layout manager rearrangement (unreleased)
+
+1. [Common](#common)
+
+   1.
+
+      - Added rearranging layouts without drag and drop: an actions menu on every element (configure, move, move to, move up/down/left/right/first/last, duplicate, enable/disable, responsive settings, delete; only the possible entries), click-to-move with insertion slots (keyboard and touch, Escape cancels), a Move To dialog (region, section, row, position) and a Reorder tree (search, expand/collapse, multi-select, inherited/locked/system/disabled flags, Alt+arrow moves).
+      - Added row header buttons (move up, move down, move) and row moves between sections; sections and containers can be swapped.
+      - Added Bootstrap row settings (id, classes, gutters, horizontal and vertical alignment) and column settings per breakpoint (width 1-12, automatic or fill, offset, order, vertical alignment), rendered as Bootstrap classes on the frontend.
+      - Added Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z and Ctrl+Y for undo and redo, an unsaved changes indicator and screen reader announcements for every change.
+      - Added a toolbar toggle to turn drag and drop off (remembered per browser). Drops go through the same rules as every other move: an invalid drop changes nothing.
+      - Changed: every structural change goes through one operations layer (`lm/operations.js`, rules in `lm/structure.js`) that prevents circular nesting, duplicate ids, orphaned rows and columns and rows over 12 columns, and records one undo step per change. See `docs/architecture/layout-manager.md`.
+      - Changed: a section keeps an empty row when its last row is deleted or moved away; particles can be stacked in a column that holds one particle.
+      - Fixed applying particle settings overwriting the column layout values (sizing, offset, order, alignment) of its column.
+
 ## Content providers and platform isolation (unreleased)
 
 1. [Common](#common)

@@ -1,20 +1,55 @@
 {% set attr_extra = segment.attributes.extra|attribute_array %}
 
 {% set columns = segment.attributes.columns|default({}) %}
+{% set sizing = segment.attributes.sizing|default({}) %}
+{% set offset = segment.attributes.offset|default({}) %}
+{% set order = segment.attributes.order|default({}) %}
 {% set span = columns.xs|default(12) %}
 {#- The block span is its width from the tablet breakpoint up; below it blocks stack (as in
     Gantry 5, where every block was full width on mobile). Explicit small-screen widths
-    (sm or md overrides) replace this behaviour. -#}
-{% if span != 12 and not columns.sm|default(false) and not columns.md|default(false) %}
-    {% set column_classes = ['col-12', 'col-md-' ~ span] %}
-{% else %}
-    {% set column_classes = ['col-' ~ span] %}
-{% endif %}
-{% for breakpoint in ['sm', 'md', 'lg', 'xl'] %}
-    {% if attribute(segment.attributes.columns, breakpoint)|default(false) %}
-        {% set column_classes = column_classes|merge(['col-' ~ breakpoint ~ '-' ~ attribute(segment.attributes.columns, breakpoint)]) %}
+    (sm or md overrides, or an automatic/fill width on xs or sm) replace this behaviour.
+    Layout manager column settings (lm/layout-settings.js):
+      sizing.{bp}  auto | fill  -> col-{bp}-auto / col-{bp}, instead of the span at that breakpoint
+      offset.{bp}  0-11         -> offset-{bp}-N
+      order.{bp}   first | last | 0-5 -> order-{bp}-*
+      align        start | center | end | stretch | baseline -> align-self-* -#}
+{% set stack = span != 12 and not columns.sm|default(false) and not columns.md|default(false)
+    and not sizing.xs|default(false) and not sizing.sm|default(false) %}
+{% set column_classes = [] %}
+{% for breakpoint in ['xs', 'sm', 'md', 'lg', 'xl'] %}
+    {% set infix = breakpoint == 'xs' ? '' : '-' ~ breakpoint %}
+    {% set size = attribute(sizing, breakpoint)|default(false) %}
+    {% if breakpoint == 'xs' %}
+        {% set width = stack ? 12 : span %}
+    {% elseif breakpoint == 'md' and stack %}
+        {% set width = span %}
+    {% else %}
+        {% set width = attribute(columns, breakpoint)|default(false) %}
+    {% endif %}
+    {% if size == 'auto' %}
+        {% set column_classes = column_classes|merge(['col' ~ infix ~ '-auto']) %}
+    {% elseif size == 'fill' %}
+        {#- On xs the leading "col" class already fills. -#}
+        {% if breakpoint != 'xs' %}{% set column_classes = column_classes|merge(['col' ~ infix]) %}{% endif %}
+    {% elseif width %}
+        {% set column_classes = column_classes|merge(['col' ~ infix ~ '-' ~ width]) %}
     {% endif %}
 {% endfor %}
+{% for breakpoint in ['xs', 'sm', 'md', 'lg', 'xl'] %}
+    {% set infix = breakpoint == 'xs' ? '' : '-' ~ breakpoint %}
+    {% set value = attribute(offset, breakpoint) ?? null %}
+    {#- Bootstrap has no offset-0 below sm: nothing to reset there. -#}
+    {% if value is not null and value is not same as('') and value matches '/^([0-9]|1[01])$/' and not (breakpoint == 'xs' and value == 0) %}
+        {% set column_classes = column_classes|merge(['offset' ~ infix ~ '-' ~ value]) %}
+    {% endif %}
+    {% set value = attribute(order, breakpoint) ?? null %}
+    {% if value is not null and value is not same as('') and value matches '/^(first|last|[0-5])$/' %}
+        {% set column_classes = column_classes|merge(['order' ~ infix ~ '-' ~ value]) %}
+    {% endif %}
+{% endfor %}
+{% if segment.attributes.align|default('') in ['start', 'center', 'end', 'stretch', 'baseline'] %}
+    {% set column_classes = column_classes|merge(['align-self-' ~ segment.attributes.align]) %}
+{% endif %}
 {% set class = 'col ' ~ column_classes|join(' ')
     ~ (segment.attributes.variations ? ' ' ~ segment.attributes.variations|join(' '))
     ~ (segment.attributes.class ? ' ' ~ segment.attributes.class|join(' ')) %}

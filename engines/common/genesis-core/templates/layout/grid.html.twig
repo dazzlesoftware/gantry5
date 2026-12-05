@@ -1,5 +1,20 @@
 {% set attr_extra = segment.attributes.extra|attribute_array %}
-{% set class = 'row' ~ (segment.attributes.class ? ' ' ~ segment.attributes.class|join(' ')) %}
+{#- Layout manager row settings (lm/layout-settings.js): gutter.x / gutter.y (0-5), justify, align. -#}
+{% set row_classes = [] %}
+{% for axis in ['x', 'y'] %}
+    {% set value = attribute(segment.attributes.gutter|default({}), axis) ?? null %}
+    {% if value is not null and value is not same as('') and value matches '/^[0-5]$/' %}
+        {% set row_classes = row_classes|merge(['g' ~ axis ~ '-' ~ value]) %}
+    {% endif %}
+{% endfor %}
+{% if segment.attributes.justify|default('') in ['start', 'center', 'end', 'between', 'around', 'evenly'] %}
+    {% set row_classes = row_classes|merge(['justify-content-' ~ segment.attributes.justify]) %}
+{% endif %}
+{% if segment.attributes.align|default('') in ['start', 'center', 'end', 'stretch', 'baseline'] %}
+    {% set row_classes = row_classes|merge(['align-items-' ~ segment.attributes.align]) %}
+{% endif %}
+{% set class = 'row' ~ (row_classes ? ' ' ~ row_classes|join(' '))
+    ~ (segment.attributes.class ? ' ' ~ segment.attributes.class|join(' ')) %}
 
 {%- set html %}
     {% if segment.children %}

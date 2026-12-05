@@ -88,6 +88,33 @@ final class Format3Test extends TestCase
     }
 
     /**
+     * The Bootstrap settings of the layout manager (row gutters and alignment, column sizing,
+     * offsets, order and alignment) are saved with the layout and come back unchanged.
+     */
+    public function testRowAndColumnLayoutSettingsSurviveStoreAndLoad(): void
+    {
+        $column = ['columns' => ['xs' => 6, 'lg' => 4], 'sizing' => ['md' => 'auto'], 'offset' => ['lg' => 2], 'order' => ['xs' => 'last', 'md' => 1], 'align' => 'center'];
+        $row = ['gutter' => ['x' => 2, 'y' => 4], 'justify' => 'between', 'align' => 'end', 'class' => 'my-row'];
+        $section = $this->section([$this->block($column, 'logo-1'), $this->block(['columns' => ['xs' => 6]], 'logo-2')]);
+        $section['children'][0]['attributes'] = $row;
+
+        $stored = (new Format3())->store(['name' => 'test'], [$section]);
+        $loaded = (new Format3($stored))->load();
+
+        $grid = $loaded[0]->children[0];
+        self::assertSame('grid', $grid->type);
+        $attributes = json_decode((string) json_encode($grid->attributes), true);
+        self::assertSame($row, array_intersect_key($attributes, $row), 'Row: ' . json_encode($stored));
+
+        $block = json_decode((string) json_encode($grid->children[0]->attributes), true);
+        self::assertSame(6, $block['columns']['xs']);
+        self::assertSame(4, $block['columns']['lg']);
+        foreach (['sizing', 'offset', 'order', 'align'] as $key) {
+            self::assertSame($column[$key], $block[$key] ?? null, $key . ': ' . json_encode($stored));
+        }
+    }
+
+    /**
      * @param array<int, array<string, mixed>> $blocks
      * @return array<string, mixed>
      */
