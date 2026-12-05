@@ -31,8 +31,9 @@ for that element, in this order:
 Locked elements (inherited from another outline, or the children of a section that inherits its rows) show a note
 instead of changes.
 
-The row header also has **Move up**, **Move down** and **Move…** buttons; on narrow rows only the menu stays (all of
-them are in it).
+The row header also has **Move up** and **Move down** buttons; on narrow rows only the menu stays (everything is in it).
+Particles have a small bar under their name with the moves that are possible: **←** **→** for particles side by side
+(each in its own column), **↑** **↓** for particles stacked in a column, then their settings and the menu.
 
 ### Click-to-move
 
@@ -60,8 +61,9 @@ The **Reorder** toolbar button opens a tree of the whole layout next to it (reme
 
 ### Drag and drop
 
-Drag and drop still works and goes through the same rules: a drop at an invalid place changes nothing. The **Drag
-and drop** toolbar toggle turns it off (remembered per browser), for touch screens or to avoid accidental drags.
+Drag and drop is **off by default**: everything is done with the controls above. The **Drag and drop** toolbar
+toggle turns it on (remembered per browser); drops then go through the same rules, and a drop at an invalid place
+changes nothing.
 
 ### Undo, redo and unsaved changes
 
